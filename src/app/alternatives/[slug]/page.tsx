@@ -81,7 +81,7 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
           <Link href="/alternatives" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
             All comparisons
           </Link>{" "}
-          · Details about {page.name} last checked {formatPostDate(CHECKED)}. Products change, so check {page.site} too.
+          · Details about {page.name} last checked {formatPostDate(page.detailsChecked || CHECKED)}. Products change, so check {page.site} too.
         </p>
       </PageHero>
 

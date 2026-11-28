@@ -25,7 +25,7 @@ export const GROWX_PRICES_CHECKED = "2026-11-27";
 /** Table text for a detail about the other tool that our own copy does not confirm. Shown muted; never a guess. */
 export const CHECK_THEIR_SITE = "Check";
 
-export type AlternativeSlug = "tweet-hunter" | "hypefury" | "typefully" | "circleboom";
+export type AlternativeSlug = "tweet-hunter" | "hypefury" | "typefully" | "circleboom" | "phantombuster" | "fedica" | "socialdog";
 
 export interface ComparisonRow {
   label: string;
@@ -46,6 +46,11 @@ export interface AlternativePage {
    * Empty until then: the page then says only when GrowX's own prices were checked, never that theirs were.
    */
   theirPricesChecked: string;
+  /**
+   * When the details about the other tool were read on its own pages (YYYY-MM-DD). Defaults to CHECKED, the date of the
+   * GrowX posts the older pages come from.
+   */
+  detailsChecked?: string;
   /** <title>, at most 60 characters with the brand suffix. */
   seoTitle: string;
   /** Meta description, 140-155 characters (scripts/seo-check.mjs wants 140-160, tests/seo.test.ts at most 155). */
@@ -735,6 +740,394 @@ export const alternativePages: AlternativePage[] = [
     ],
     relatedPosts: ["unfollow-non-followers-twitter", "unfollow-inactive-accounts-twitter", "best-twitter-growth-tools"],
     relatedFeatures: ["twitter-auto-follow", "twitter-unfollow-tool", "twitter-post-scheduler"],
+  },
+  // PhantomBuster: every detail read on its own pages on 28 Nov 2026 (SEO_CHANGES.md lists the URLs):
+  // phantombuster.com/pricing, support.phantombuster.com "What Each PhantomBuster Plan Includes" (updated 23 Oct 2026),
+  // "How to Make the Most of Your PhantomBuster Free Trial" (18 May 2026) and "How to Use the Twitter/X Auto Follow"
+  // (3 Jun 2026). Anything those pages do not say is CHECK_THEIR_SITE.
+  {
+    slug: "phantombuster",
+    name: "PhantomBuster",
+    site: "phantombuster.com",
+    pricingUrl: "https://phantombuster.com/pricing",
+    theirPricesChecked: "2026-11-28",
+    detailsChecked: "2026-11-28",
+    seoTitle: "PhantomBuster Alternative for X Auto Follow: GrowX",
+    description:
+      "Looking for a PhantomBuster alternative for X? Compare GrowX on auto follow, unfollow, safety and price, and see when PhantomBuster fits better. Try free.",
+    h1: "A PhantomBuster alternative built for growing on X",
+    lead:
+      "For auto follow on X (Twitter), the best PhantomBuster alternative is GrowX. It is a Chrome extension that finds people likely to follow you back, follows them at a human pace, cleans up non-followers, schedules posts and tracks who unfollowed you, with a free plan forever. PhantomBuster still fits better if you automate many platforms, need runs while your computer is off, or feed a CRM.",
+    blurb: "A cloud automation platform for many networks, compared with an X growth extension.",
+    keywords: [
+      "PhantomBuster alternative",
+      "PhantomBuster alternatives",
+      "PhantomBuster Twitter auto follow alternative",
+      "PhantomBuster vs GrowX",
+      "Twitter auto follow tool",
+      "GrowX",
+    ],
+    summary: [
+      "**PhantomBuster** is a cloud automation platform. Its automations, called Phantoms, extract data and take actions on more than 15 platforms, including LinkedIn, X (Twitter) and Instagram, and chains of them run as Workflows. On X, its Auto Follow Phantom follows the profile URLs you give it, from a single link, a Google Sheet or a CSV file, using your X session cookie connected through its browser extension.",
+      "**GrowX** is a Chrome extension built only for growing on X. It decides who to follow for you (the newest followers of accounts in your niche, scored 1-99 for follow-back), follows at a human pace with breaks and caps, and adds a post scheduler, an on-device AI writer, analytics, an unfollower tracker and cleanup.",
+      "Choose PhantomBuster for automation across many networks, cloud runs and CRM exports. Choose GrowX if X growth is the job and you want it planned, paced and measured in one place.",
+    ],
+    theyDoWell: [
+      "**Many platforms in one place.** More than 15 platforms and over 100 automations and workflows, including LinkedIn and Sales Navigator automation.",
+      "**Runs in the cloud.** Once a Phantom is launched, it keeps running with your browser closed.",
+      "**Chains and schedules.** Launch a Phantom once, on a schedule or right after another one finishes, such as a follower collector feeding Auto Follow.",
+      "**Data out.** Results download as CSV or JSON on paid plans, and integrations include HubSpot and other CRMs, Zapier, Make, n8n and an API.",
+    ],
+    growxDiffers: [
+      "**It picks who to follow.** PhantomBuster's Auto Follow follows the list you bring. GrowX finds the people: the newest followers of accounts in your niche, ranked by a follow-back score, with filters and a source leaderboard. [Auto follow](/features/twitter-auto-follow) explains how.",
+      "**Pacing is built in.** Random delays, breaks, hourly and daily caps, a slow-down after any X warning and an emergency stop are always on, not settings to work out per launch.",
+      "**Growth around the follows.** A post scheduler, GrowX AI, analytics with who followed back, an unfollower tracker and cleanup sit in the same dashboard and plan.",
+      "**No session cookie to copy.** GrowX works inside the x.com tab you are already signed in to in Chrome, and your queue, history and analytics stay in your browser.",
+      "**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.",
+    ],
+    table: [
+      { label: "Free plan", them: "A 14-day free trial with no card, then a Free plan: 30 minutes of execution time a month, 1 slot, result files capped at 10 rows", growx: GROWX.free },
+      { label: "Starting price", them: "Start: $69 a month, or $56 a month billed yearly (Grow $159, Scale $439 a month)", growx: GROWX.price },
+      { label: "Platform", them: "Cloud automation platform for more than 15 networks, with a browser extension to connect accounts", growx: GROWX.platform },
+      {
+        label: "Auto follow",
+        them: "Auto Follow Phantom: follows the X profile URLs you provide (one link, a Google Sheet, or a CSV on paid plans); its own guide suggests 50 to 80 follows or unfollows a day",
+        growx: GROWX.follow,
+      },
+      { label: "Scheduler", them: "Schedules when automations run (once, repeatedly or after another Phantom). For posting to X, check its automations list", growx: GROWX.schedule },
+      { label: "AI writing", them: "AI filtering and writing with monthly AI credits on paid plans", growx: GROWX.ai },
+      { label: "Analytics", them: "Extracts data such as profiles and engagement to CSV, JSON or a CRM. For X post analytics, check its site", growx: GROWX.analytics },
+      { label: "Unfollower tracking", them: CHECK_THEIR_SITE, growx: GROWX.unfollowers }, // TODO: confirm on phantombuster.com whether a Phantom tracks unfollowers on X
+      {
+        label: "Unfollow non-followers",
+        them: "Auto Follow can unfollow, or unfollow only if they don't follow you, for the profile URLs you give it",
+        growx: "Cleanup: not following back, or no post for 30, 90, 180 or 365 days. Up to 30 an hour and 200 a day, each account re-checked first. 200 per run free, up to 5,000 at once on Premium",
+      },
+      { label: "How it reaches X", them: "Your X session cookie, connected through the PhantomBuster browser extension", growx: GROWX.connect },
+      { label: "Runs while your computer is off", them: "Yes, it runs in the cloud", growx: "No. GrowX runs in your Chrome, which must be running; it keeps the computer awake while the autopilot runs" },
+      { label: "Billing", them: "Monthly or yearly subscription, charged at the start of each billing cycle; cancel any time", growx: GROWX.billing },
+    ],
+    pickThem: [
+      "You automate more than X: LinkedIn, Sales Navigator, Instagram or other platforms, from one account.",
+      "Your automations must keep running while your computer is off.",
+      "You want results in a CRM, a spreadsheet or another tool through integrations or an API.",
+      "You already have exact lists of profiles and want a tool that follows exactly those, on a schedule you set.",
+      "You need to pay by card on a subscription.",
+    ],
+    pickGrowx: [
+      "Growing on X is the job, and you want the tool to find people likely to follow back.",
+      "You want pacing, caps and an emergency stop built in rather than tuned per launch.",
+      "You want auto follow, cleanup, scheduling, AI writing and analytics in one plan.",
+      "You would rather not copy a session cookie, and you work from desktop Chrome.",
+      "You prefer prepaid plans that never renew by themselves.",
+    ],
+    sections: [
+      {
+        heading: "Why people look for a PhantomBuster alternative for X",
+        paragraphs: ["PhantomBuster is a strong general automation tool. People who mainly want to grow on X tend to look elsewhere for a few reasons:"],
+        bullets: [
+          "**They need the people, not only the follows.** Auto Follow follows the profiles you give it, so finding the right audience is still your job, or another Phantom's.",
+          "**Execution time and slots.** Plans are measured in monthly execution time and automation slots. For one X account, that can be more machinery than the job needs.",
+          "**Safety is up to you.** Its own guide recommends 50 to 80 follows or unfollows a day, spread across several launches, and about 10 profiles per launch to stay extra safe.",
+          "**One job, one tool.** Growth on X also means posting, replying and checking what worked, which an automation platform leaves to other tools.",
+        ],
+      },
+      {
+        heading: "Auto follow: a list you bring vs. an audience GrowX finds",
+        paragraphs: [
+          "With PhantomBuster, you collect profile URLs first, for example with its Twitter Follower Collector, then feed them to Auto Follow on a schedule. Each launch processes a batch, 50 profiles by default.",
+          "GrowX starts from **source profiles**: accounts your ideal audience already follows. It reads their newest followers every hour, follows the most recent ones first and ranks everyone else by a follow-back score from 1 to 99, with filters for private, photo-less, inactive or very large accounts. On Premium, sources can also be a post's reposts, replies and likes, searches and #hashtags, or X Lists. If you already have a list, [bulk follow](/features/bulk-follow-twitter) works through it at the same careful pace.",
+        ],
+      },
+      {
+        heading: "Pace and safety",
+        paragraphs: [
+          "Any tool that follows accounts for you carries some risk on X, and no tool can promise zero risk. PhantomBuster's guidance is to start slowly, stay around 50 to 80 actions a day and refresh your session cookie when asked.",
+          "GrowX builds the pacing in. The Slow pace (about 100 follows a day, 50 to 120 seconds apart, a 20-minute break every 10) is free forever; Balanced, Turbo and X Premium paces are part of Premium. It slows down after any X warning, holds just under X's daily limit when X sets one, stops when your account needs attention, and **Alt+Shift+S** stops everything.",
+        ],
+      },
+      {
+        heading: "Price: execution time vs. a growth plan",
+        paragraphs: [
+          "PhantomBuster's paid plans start at $69 a month (or $56 a month billed yearly) for Start, with Grow at $159 and Scale at $439 a month, each with a set amount of execution time, slots and credits. Its 14-day trial needs no card and moves to a Free plan afterwards. Prices checked on its pricing and help pages on 28 Nov 2026.",
+          "GrowX has a free plan forever and a free 30-day Premium trial, then Premium for $1.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid in crypto. See [pricing](/pricing) for what each plan includes.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "What is the best PhantomBuster alternative for X (Twitter)?",
+        a: "For growing an X account, GrowX: a Chrome extension that finds people likely to follow back, follows them at a human pace and adds scheduling, AI writing, analytics and cleanup, with a free plan forever. For automation across many platforms or CRM exports, PhantomBuster remains the stronger fit.",
+      },
+      {
+        q: "Does PhantomBuster have a free plan?",
+        a: "It has a 14-day free trial with no card, after which the workspace moves to a Free plan with 30 minutes of execution time a month, 1 slot and result files capped at 10 rows, according to its help center on 28 Nov 2026.",
+      },
+      {
+        q: "How many people does PhantomBuster recommend following per day on X?",
+        a: "Its Auto Follow guide recommends no more than 50 to 80 follows or unfollows a day, spread across several launches. GrowX's free Slow pace allows about 100 a day with breaks and caps built in.",
+      },
+      {
+        q: "Does GrowX run in the cloud like PhantomBuster?",
+        a: "No. GrowX runs in your own Chrome, inside the x.com tab you are signed in to, so Chrome must be running. That is also why it never needs your X password or a session cookie.",
+      },
+      {
+        q: "Can I use GrowX and PhantomBuster together?",
+        a: "Yes, but run only one tool that follows or unfollows at a time, so your daily activity stays at a careful level. Many people keep PhantomBuster for other platforms and use GrowX for X.",
+      },
+    ],
+    relatedPosts: ["mass-follow-twitter-limits", "best-twitter-growth-tools", "best-chrome-extensions-for-twitter"],
+    relatedFeatures: ["twitter-auto-follow", "twitter-list-follow", "twitter-unfollow-tool"],
+  },
+  // Fedica: every detail read on its own pages on 28 Nov 2026: fedica.com/signup/ (where fedica.com/pricing redirects),
+  // fedica.com/twitter/who-unfollowed and fedica.com/twitter/tweet-scheduler. Anything else is CHECK_THEIR_SITE.
+  {
+    slug: "fedica",
+    name: "Fedica",
+    site: "fedica.com",
+    pricingUrl: "https://fedica.com/pricing",
+    theirPricesChecked: "2026-11-28",
+    detailsChecked: "2026-11-28",
+    seoTitle: "Fedica Alternative for X (Twitter): GrowX Compared",
+    description:
+      "Need a Fedica alternative? Compare GrowX on auto follow, unfollow tracking, scheduling, analytics and price, and see when Fedica fits better. Try it free.",
+    h1: "A Fedica alternative that grows your X account",
+    lead:
+      "For growing an X (Twitter) account, the best Fedica alternative is GrowX. It is a Chrome extension that follows the right people for you, cleans up non-followers, schedules posts and threads, writes with on-device AI and tracks who unfollowed you, with follower tracking on the free plan. Fedica still fits better if you publish to many networks or need deep audience research.",
+    blurb: "A publishing and audience analytics platform, compared with an X growth extension.",
+    keywords: ["Fedica alternative", "Fedica alternatives", "Fedica vs GrowX", "Twitter unfollow tracker", "X analytics tool", "GrowX"],
+    summary: [
+      "**Fedica** is a web platform for publishing, analytics and listening across 15 networks, including X (Twitter), Bluesky, Instagram, LinkedIn, Threads and YouTube. Its scheduler is free on every plan, with threads, polls, replies and reposts, and its paid plans add follower tracking, demographics, audience research and listening.",
+      "**GrowX** is a Chrome extension built only for growing on X. It follows the newest followers of accounts in your niche, scored 1-99 for follow-back, at a human pace, and adds a post scheduler, an on-device AI writer, analytics, an unfollower tracker and cleanup, with a free plan forever.",
+      "Choose Fedica for multi-network publishing and deep audience analysis. Choose GrowX if you want X growth itself: finding and following the right people, then measuring and cleaning up.",
+    ],
+    theyDoWell: [
+      "**Publishing to many networks.** One plan covers 15 networks, and the free plan already schedules threads, polls and reposts.",
+      "**A generous free scheduler on X.** Threads with automatic numbering, posted all at once or spread over time, plus polls and replies.",
+      "**Audience analysis.** Demographics, follower segmentation, top interactors, fake or low quality followers and inactive accounts, depending on the plan.",
+      "**Unfollow tracking with reasons.** It tells apart an unfollow, a deactivated account and a suspension, and can email you daily, weekly or monthly briefs.",
+    ],
+    growxDiffers: [
+      "**Growth, not only measurement.** [Auto follow](/features/twitter-auto-follow) finds and follows people likely to follow you back, at a human pace with breaks and caps. Analysis alone does not bring new followers.",
+      "**Follower tracking on the free plan.** GrowX's daily follower tracker and who followed back are free (7 days of history); Fedica's unfollow tracking needs its Grow plan or higher.",
+      "**No X app connection.** GrowX works inside the x.com tab you are already signed in to, and your queue, history and analytics stay in your browser.",
+      "**AI on your computer.** GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key.",
+      "**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.",
+    ],
+    table: [
+      { label: "Free plan", them: "Yes: 12 accounts (1 per network), up to 10 scheduled posts at a time, threads, polls and reposts, unlimited drafts", growx: GROWX.free },
+      { label: "Starting price", them: "Publish: $10 a month billed yearly, or $15 month to month (Grow $19 or $29, Research $79 or $129)", growx: GROWX.price },
+      { label: "Platform", them: "Web platform for 15 networks, including X, Bluesky, Instagram, LinkedIn, Threads and YouTube", growx: GROWX.platform },
+      { label: "Auto follow", them: "Not among the features on its pricing page; Grow helps you find accounts relevant to your community", growx: GROWX.follow },
+      { label: "Scheduler", them: "Free on every plan: posts, threads, polls, replies and reposts, best time to post by region, RSS and API automation", growx: GROWX.schedule },
+      { label: "AI writing", them: "AI to improve your messaging and an AI Optimizer in its publishing tools", growx: GROWX.ai },
+      { label: "Analytics", them: "Engagement metrics, best times to post, follower demographics and, on higher plans, research and listening", growx: GROWX.analytics },
+      { label: "Unfollower tracking", them: "Yes, on the Grow plan or higher: who unfollowed, why (unfollow, deactivation or suspension), dated history and email briefs", growx: GROWX.unfollowers },
+      {
+        label: "Unfollow non-followers",
+        them: "Flags everyone who doesn't follow back and unfollows them in a click from Fedica (Grow plan or higher)",
+        growx: "Cleanup: not following back, or no post for 30, 90, 180 or 365 days. Up to 30 an hour and 200 a day, each account re-checked first. 200 per run free, up to 5,000 at once on Premium",
+      },
+      { label: "How it reaches X", them: "You connect your X account to Fedica", growx: GROWX.connect },
+      { label: "Posts while your computer is off", them: "Yes: Fedica publishes your scheduled posts", growx: GROWX.offline },
+      { label: "Billing", them: "Monthly or yearly plans", growx: GROWX.billing },
+    ],
+    pickThem: [
+      "You publish to several networks, such as Bluesky, LinkedIn or Instagram, not only X.",
+      "You want a free scheduler with threads and polls and do not need growth tools.",
+      "You need audience research: demographics, segmentation, competitor analysis or listening.",
+      "Your scheduled posts must go out while your computer is off.",
+      "You need to pay by card, or you work as a team with several users.",
+    ],
+    pickGrowx: [
+      "You want to grow an X account, not only measure it: follow the right people, reply early and clean up.",
+      "You want follower tracking and who followed back on a free plan.",
+      "You want auto follow, cleanup, scheduling, AI writing and analytics in one plan.",
+      "You would rather not connect an X app, and you work from desktop Chrome.",
+      "You prefer prepaid plans that never renew by themselves.",
+    ],
+    sections: [
+      {
+        heading: "Why people look for a Fedica alternative",
+        paragraphs: ["Fedica covers publishing and analysis well. People usually look further for one of these reasons:"],
+        bullets: [
+          "**They want new followers, not only reports.** Knowing who left and who engages is useful, but someone still has to find and follow new people.",
+          "**Unfollow tracking costs extra.** On Fedica it needs the Grow plan or higher.",
+          "**X is their only network.** A tool built for 15 networks has a lot they will never use.",
+          "**Privacy and access.** Some prefer a tool that works inside their own browser to one that connects to their X account.",
+        ],
+      },
+      {
+        heading: "Unfollow tracking and cleanup",
+        paragraphs: [
+          "Fedica's tracker shows who unfollowed you, flags everyone who doesn't follow back and unfollows them in a click, with a dated history and a reason for each drop: an unfollow, a deactivated account or a suspension. Tracking starts when you connect your account and needs the Grow plan or higher.",
+          "GrowX's [follower tracker](/features/twitter-follower-tracker) checks once a day who followed and who unfollowed you, free with 7 days of history, and Premium keeps the full history with one-click unfollow back. **Cleanup** scans your following for non-followers and inactive accounts and unfollows the ones you select at a safe pace, and Premium's [auto unfollow](/features/auto-unfollow-non-followers) removes GrowX's own follows that didn't follow back after 2, 5 or 7 days.",
+        ],
+      },
+      {
+        heading: "Scheduling, AI and analytics",
+        paragraphs: [
+          "Both schedule threads. Fedica's scheduler is free on every plan, posts threads all at once or spread out, picks a best time by region and can pull posts from RSS or an API. GrowX schedules posts and threads of up to 25 parts with a best-time heat map from your own posts, up to 10 waiting on the free plan and unlimited on Premium, from your own Chrome.",
+          "For analysis, Fedica goes deeper into your audience: demographics, segmentation and, on higher plans, research and listening. GrowX focuses on what to do next: post analytics, who followed back, a Growth Score with an AI Growth Coach, [audience quality](/features/twitter-audience-quality) and [top fans](/features/twitter-top-fans).",
+        ],
+      },
+      {
+        heading: "Price",
+        paragraphs: [
+          "Fedica's free plan schedules up to 10 posts at a time. Publish is $10 a month billed yearly or $15 month to month, Grow (which adds follower tracking) $19 or $29, and Research $79 or $129. Prices checked on its pricing page on 28 Nov 2026.",
+          "GrowX has a free plan forever and a free 30-day Premium trial, then Premium for $1.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid in crypto. See [pricing](/pricing).",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "What is the best Fedica alternative for X (Twitter)?",
+        a: "For growing an X account, GrowX: a Chrome extension that follows the right people for you and adds scheduling, AI writing, analytics, an unfollower tracker and cleanup, with a free plan forever. For publishing to many networks or deep audience research, Fedica remains the stronger fit.",
+      },
+      {
+        q: "Is Fedica's unfollow tracker free?",
+        a: "No. According to its own page, unfollow tracking needs Fedica's Grow plan or higher. GrowX's follower tracker is free with 7 days of history.",
+      },
+      {
+        q: "Does Fedica have auto follow?",
+        a: "Auto follow was not among the features on Fedica's pricing page when we checked on 28 Nov 2026. Its Grow plan helps you find accounts relevant to your community. GrowX follows people likely to follow you back, at a human pace.",
+      },
+      {
+        q: "Does GrowX post while my computer is off?",
+        a: "No. GrowX posts from your own Chrome, so Chrome must be running at the scheduled time. A post more than 6 hours late waits as missed instead of going out late.",
+      },
+      {
+        q: "Can I use GrowX and Fedica together?",
+        a: "Yes. Some people keep Fedica for publishing to other networks and use GrowX for growing on X. Just run only one tool that follows or unfollows at a time.",
+      },
+    ],
+    relatedPosts: ["who-unfollowed-me-on-twitter", "twitter-analytics-tools", "best-twitter-growth-tools"],
+    relatedFeatures: ["twitter-unfollower-tracker", "twitter-analytics", "twitter-auto-follow"],
+  },
+  // SocialDog: every detail read on its own pages on 28 Nov 2026: social-dog.net/en/pricing/, help.social-dog.net (Free
+  // Plan overview, plan features, security). Prices are in US dollars and exclude tax. Anything else is CHECK_THEIR_SITE.
+  {
+    slug: "socialdog",
+    name: "SocialDog",
+    site: "social-dog.net",
+    pricingUrl: "https://social-dog.net/en/pricing/",
+    theirPricesChecked: "2026-11-28",
+    detailsChecked: "2026-11-28",
+    seoTitle: "SocialDog Alternative for X (Twitter): GrowX Compared",
+    description:
+      "Looking for a SocialDog alternative? Compare GrowX on auto follow, follower management, scheduling, AI and price, and see when SocialDog fits better.",
+    h1: "A SocialDog alternative for growing on X",
+    lead:
+      "For growing on X (Twitter), the best SocialDog alternative is GrowX. It is a Chrome extension that follows people likely to follow you back at a human pace, cleans up non-followers, schedules posts and threads, writes with on-device AI and tracks unfollowers, with a free plan forever. SocialDog still fits better if you manage several social networks or work as a team.",
+    blurb: "A social media management suite with follower tools, compared with an X growth extension.",
+    keywords: ["SocialDog alternative", "SocialDog alternatives", "SocialDog vs GrowX", "Twitter follower management tool", "X growth tool", "GrowX"],
+    summary: [
+      "**SocialDog** is a social media management tool for X, Instagram, Threads, Facebook, YouTube, TikTok and LinkedIn. It schedules posts, tracks your followers every day (who followed and who unfollowed you), lists non-followers and inactive accounts, analyzes posts, and adds campaigns, listening, competitor analysis and team approvals on higher plans.",
+      "**GrowX** is a Chrome extension built only for growing on X. It follows the newest followers of accounts in your niche, scored 1-99 for follow-back, at a human pace, and adds a post scheduler, an on-device AI writer, analytics, an unfollower tracker and cleanup, with a free plan forever.",
+      "Choose SocialDog to manage several networks or a team. Choose GrowX if X growth is the job and you want the following itself done for you, carefully.",
+    ],
+    theyDoWell: [
+      "**Follower management.** Daily follower data, new followers, and lists of accounts that don't follow back or are inactive, with follow and unfollow buttons.",
+      "**Many networks and teams.** Seven networks, team members and post approval workflows on its Business plan and above.",
+      "**AI help on every plan.** Writing Assist AI checks text and generates post text, even on the Free plan.",
+      "**Campaigns and listening.** Prize campaigns, mention monitoring and competitor analysis on higher plans.",
+    ],
+    growxDiffers: [
+      "**It does the following for you.** SocialDog lets you follow and unfollow from its lists, and its Free plan allows 25 follows a day. GrowX's [auto follow](/features/twitter-auto-follow) finds people likely to follow back and follows them at a human pace, about 100 a day free on the Slow pace.",
+      "**Built for X growth.** Sources, a follow-back score, a source leaderboard, who followed back and cleanup are all aimed at one job.",
+      "**No X app connection.** GrowX works inside the x.com tab you are already signed in to, and your queue, history and analytics stay in your browser.",
+      "**AI on your computer.** GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key.",
+      "**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.",
+    ],
+    table: [
+      { label: "Free plan", them: "Yes, forever: 2 accounts (1 X account), 10 scheduled posts, 2 weeks of analysis, Writing Assist AI, basic follower management; 25 follows and 100 unfollows a day", growx: GROWX.free },
+      { label: "Starting price", them: "Personal: $9 a month billed yearly, or $14 month to month, plus tax (7-day free trial on paid plans)", growx: GROWX.price },
+      { label: "Platform", them: "Web service for X, Instagram, Threads, Facebook, YouTube, TikTok and LinkedIn", growx: GROWX.platform },
+      { label: "Auto follow", them: "Follow and unfollow from its follower lists yourself; the Free plan allows 25 follows and 100 unfollows a day", growx: GROWX.follow },
+      { label: "Scheduler", them: "Posts with images and videos, bulk scheduling by CSV on higher plans; 10 scheduled posts free, 30 on Personal, unlimited on Professional", growx: GROWX.schedule },
+      { label: "AI writing", them: "Writing Assist AI: text check and post text generation, on every plan", growx: GROWX.ai },
+      { label: "Analytics", them: "Post engagement and follower growth, with longer analysis periods and reports on higher plans", growx: GROWX.analytics },
+      { label: "Unfollower tracking", them: "Yes: daily follower data showing who followed or unfollowed you and when", growx: GROWX.unfollowers },
+      {
+        label: "Unfollow non-followers and inactive accounts",
+        them: "Lists accounts that don't follow back or are inactive, and you unfollow from the list",
+        growx: "Cleanup: not following back, or no post for 30, 90, 180 or 365 days. Up to 30 an hour and 200 a day, each account re-checked first. 200 per run free, up to 5,000 at once on Premium",
+      },
+      { label: "X accounts", them: "Up to 1 X account on the Free, Personal and Professional plans; Business and Enterprise allow 5 and 10 accounts in total", growx: "2 X accounts free per GrowX account, $0.99 per extra slot, a workspace per account on Premium" },
+      { label: "Posts while your computer is off", them: "Yes: SocialDog publishes your scheduled posts", growx: GROWX.offline },
+      { label: "Billing", them: "Monthly or yearly plans, prices exclude tax", growx: GROWX.billing },
+    ],
+    pickThem: [
+      "You manage several networks, such as Instagram, TikTok or LinkedIn, next to X.",
+      "You work as a team and need approvals, permissions and reports.",
+      "You run prize campaigns or need mention monitoring and competitor analysis.",
+      "Your scheduled posts must go out while your computer is off.",
+      "You prefer to follow and unfollow by hand from a list, or need to pay by card.",
+    ],
+    pickGrowx: [
+      "You want to grow an X account and want the following done for you, at a careful pace.",
+      "You want auto follow, cleanup, scheduling, AI writing and analytics in one plan.",
+      "You want more than one X account without a business plan: 2 are free, and extra slots cost $0.99 once.",
+      "You would rather not connect an X app, and you work from desktop Chrome.",
+      "You prefer prepaid plans that never renew by themselves.",
+    ],
+    sections: [
+      {
+        heading: "Why people look for a SocialDog alternative",
+        paragraphs: ["SocialDog is a capable management tool. People who mainly want growth on X tend to look further because:"],
+        bullets: [
+          "**Following is manual.** You follow from its lists yourself, within daily limits, rather than having a tool find and follow people for you.",
+          "**One X account on the lower plans.** The Free, Personal and Professional plans include up to 1 X account.",
+          "**X is their only network.** A suite for seven networks and teams has a lot they will not use.",
+          "**Limits for bigger accounts.** SocialDog says some features may not be available for X accounts with 30,000 or more followers.",
+        ],
+      },
+      {
+        heading: "Follower management vs. auto follow",
+        paragraphs: [
+          "SocialDog's follower management tracks your follower data every day, shows new followers and lists accounts that don't follow back or are inactive, so you can follow or unfollow from the list. On the Free plan the daily limits are 25 follows and 100 unfollows, and SocialDog notes that X or its own safety limits can stop you earlier.",
+          "GrowX does the following itself: it reads the newest followers of accounts in your niche, ranks them by a follow-back score and follows them one at a time with random delays, breaks and caps, about 100 a day free on the Slow pace. Its [follower tracker](/features/twitter-follower-tracker) and **Cleanup** cover the same daily record and non-follower lists, and Premium's [auto unfollow](/features/auto-unfollow-non-followers) tidies up GrowX's own follows.",
+        ],
+      },
+      {
+        heading: "Scheduling, AI and analytics",
+        paragraphs: [
+          "SocialDog schedules posts with images and videos, with 10 scheduled posts on the Free plan, 30 on Personal and unlimited on Professional, and its Writing Assist AI checks and drafts text on every plan. Analysis periods grow with the plan, from 2 weeks free to unlimited on Business.",
+          "GrowX schedules posts and threads of up to 25 parts, with up to 10 waiting free and unlimited on Premium, a best-time heat map and queue slots. GrowX AI (Premium) writes on your computer. Analytics cover your latest 30 posts free, who followed back, a Growth Score and an AI Growth Coach.",
+        ],
+      },
+      {
+        heading: "Price",
+        paragraphs: [
+          "SocialDog's Free plan is free forever. Personal is $9 a month billed yearly or $14 month to month, Professional $49 or $64, Business $149 or $199 and Enterprise $299 or $399, all excluding tax, with a 7-day free trial on paid plans. Prices checked on its English pricing page on 28 Nov 2026.",
+          "GrowX has a free plan forever and a free 30-day Premium trial, then Premium for $1.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid in crypto. See [pricing](/pricing).",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "What is the best SocialDog alternative for X (Twitter)?",
+        a: "For growing an X account, GrowX: a Chrome extension that follows people likely to follow you back, at a human pace, and adds scheduling, AI writing, analytics, an unfollower tracker and cleanup, with a free plan forever. For managing several networks or a team, SocialDog remains the stronger fit.",
+      },
+      {
+        q: "How many follows a day does SocialDog's free plan allow?",
+        a: "Its Free Plan overview lists 25 follows and 100 unfollows a day, and notes that limits from X or SocialDog's own safety rules may stop you earlier. GrowX's free Slow pace allows about 100 follows a day with breaks and caps built in.",
+      },
+      {
+        q: "Does SocialDog follow people automatically?",
+        a: "Its follower management lets you follow and unfollow from its lists. Automatic following was not among the features we read on its pricing and help pages on 28 Nov 2026. GrowX finds and follows people for you at a careful pace.",
+      },
+      {
+        q: "Can I manage more than one X account?",
+        a: "SocialDog's Free, Personal and Professional plans include up to 1 X account. GrowX links 2 X accounts free per GrowX account, with extra slots at $0.99 each, one time, and a workspace per account on Premium.",
+      },
+      {
+        q: "Can I use GrowX and SocialDog together?",
+        a: "Yes. Just run only one tool that follows or unfollows at a time, so your daily activity stays at a careful level.",
+      },
+    ],
+    relatedPosts: ["unfollow-non-followers-twitter", "best-twitter-growth-tools", "who-unfollowed-me-on-twitter"],
+    relatedFeatures: ["twitter-auto-follow", "twitter-unfollower-tracker", "twitter-unfollow-tool"],
   },
 ];
 

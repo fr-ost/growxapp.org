@@ -199,9 +199,14 @@ describe("alternatives pages", () => {
     expect(a.theyDoWell.length).toBeGreaterThanOrEqual(2);
     expect(a.pickThem.length).toBeGreaterThanOrEqual(2);
     expect(a.table.length).toBeGreaterThanOrEqual(8);
-    // no competitor prices, ratings or review language
-    const them = JSON.stringify([a.summary, a.theyDoWell, a.table.map((r) => r.them), a.pickThem]);
+    // No ratings or review language about the other tool, ever. Competitor prices only in the price rows, and only once
+    // someone read them on the competitor's own pricing page (theirPricesChecked).
+    const priceRows = new Set(["Free plan", "Starting price"]);
+    const them = JSON.stringify([a.summary, a.theyDoWell, a.table.filter((r) => !priceRows.has(r.label)).map((r) => r.them), a.pickThem]);
     expect(them).not.toMatch(/\$\d|per month|\/mo\b|rating|stars?\b|reviews?\b/i);
+    const prices = JSON.stringify(a.table.filter((r) => priceRows.has(r.label)).map((r) => r.them));
+    expect(prices).not.toMatch(/rating|stars?\b|reviews?\b/i);
+    if (/\$\d/.test(prices)) expect(a.theirPricesChecked, `${a.slug}: prices need a checked date`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     for (const p of a.relatedPosts) expect(getPost(p), p).toBeTruthy();
     for (const l of linksIn(JSON.stringify(a))) expect(routeExists(l), l).toBe(true);
   });

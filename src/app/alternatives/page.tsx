@@ -12,6 +12,8 @@ import { LinkButton } from "@/components/ui/button";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { TRIAL_DAYS, getTier } from "@/config/pricing";
 import { CHECKED, alternativePages } from "@/content/alternatives";
+
+const checkedDates = alternativePages.map((a) => a.detailsChecked || CHECKED).sort();
 import { getPost } from "@/content/posts";
 import { pageMetadata } from "@/lib/seo";
 
@@ -126,7 +128,7 @@ export default function AlternativesPage() {
       <Section className="pt-12 sm:pt-16">
         <Container>
           <SectionHeading eyebrow="Comparisons" title="Pick the tool you are comparing" center>
-            Details about other tools last checked {formatPostDate(CHECKED)}. Products change, so confirm on their own sites.
+            Details about other tools last checked between {formatPostDate(checkedDates[0])} and {formatPostDate(checkedDates[checkedDates.length - 1])}; each page shows its own date. Products change, so confirm on their own sites.
           </SectionHeading>
           <ul data-spotlight-group="" className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {alternativePages.map((a, i) => (
