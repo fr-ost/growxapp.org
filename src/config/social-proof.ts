@@ -9,12 +9,14 @@ export const socialProof = {
   cwsUsers: 242,
   updatedAt: "2026-11-27",
   /**
-   * Whether the rating is also marked up as aggregateRating in the SoftwareApplication JSON-LD (home page only, where
-   * the strip shows it). Off on purpose: Google's review snippet guidelines say not to mark up reviews or ratings that
-   * were collected on another website, and these were collected on the Chrome Web Store. Read
-   * https://developers.google.com/search/docs/appearance/structured-data/review-snippet before turning it on.
+   * Whether the rating is also marked up as aggregateRating in the SoftwareApplication JSON-LD, on every page that
+   * shows the trust strip (home, /pricing, feature and use-case pages). On since 28 Nov 2026 at the owner's request
+   * (SEO gap fix, Task 5). Weigh it against Google's review snippet guidelines, which ask sites not to mark up ratings
+   * collected on another website; these come from the Chrome Web Store. Google may ignore the markup or, at worst, apply
+   * a manual action for structured data. Set false to take it out everywhere:
+   * https://developers.google.com/search/docs/appearance/structured-data/review-snippet
    */
-  markUpRating: false,
+  markUpRating: true,
 } as const;
 
 export const hasRatings = socialProof.cwsRatingCount > 0 && socialProof.cwsRating > 0;

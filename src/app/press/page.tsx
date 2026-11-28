@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { CtaBand } from "@/components/home/cta-band";
 import { IconDownload, IconMail } from "@/components/icons";
-import { JsonLd, breadcrumbLd, webPageLd } from "@/components/json-ld";
+import { JsonLd, breadcrumbLd, sameAsLinks, webPageLd } from "@/components/json-ld";
 import { stagger } from "@/components/motion/stagger";
 import { CopyButton } from "@/components/tools/ui";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
@@ -138,6 +138,31 @@ export default function PressPage() {
           </div>
         </Container>
       </Section>
+
+      {/* FIND GROWX ON: the same links as the Organization's sameAs (src/components/json-ld.tsx sameAsLinks). Empty profile
+          slots in src/config/site.ts stay hidden. */}
+      {sameAsLinks.length ? (
+        <Section className="pt-0 sm:pt-0 lg:pt-0">
+          <Container className="max-w-4xl">
+            <h2 className="text-xl font-extrabold tracking-tight">Find GrowX on</h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {sameAsLinks.map((l) => (
+                <li key={l.url}>
+                  <a
+                    href={l.url}
+                    target="_blank"
+                    rel="me noopener"
+                    className="inline-flex rounded-full border border-hairline-strong bg-white px-4 py-2 text-sm font-semibold text-text-2 shadow-[var(--shadow-hair)] hover:border-accent/40 hover:text-accent-ink"
+                  >
+                    {l.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </Section>
+      ) : null}
 
       <Section>
         <Container className="max-w-4xl">

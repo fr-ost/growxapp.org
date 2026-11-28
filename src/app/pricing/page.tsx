@@ -5,7 +5,7 @@ import { Faq } from "@/components/home/faq";
 import { TrialTicket } from "@/components/conversion/trial-ticket";
 import { IconCheck, IconInfo } from "@/components/icons";
 import { PricingCards } from "@/components/pricing-cards";
-import { JsonLd, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
+import { JsonLd, breadcrumbLd, faqLd, softwareLdFor, webPageLd } from "@/components/json-ld";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { featureGroups } from "@/config/features";
 import { TRIAL_DAYS } from "@/config/pricing";
@@ -37,6 +37,8 @@ export default function PricingPage() {
           breadcrumbLd([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }]),
           webPageLd({ path: "/pricing", name: "GrowX pricing", description: "The GrowX Free plan and Premium for 30 days, 365 days or lifetime, paid in crypto, with a free 30-day trial." }),
           faqLd(faqs),
+          // Every plan and the trust strip's rating are on this page.
+          softwareLdFor(),
         ]}
       />
       <PageHero eyebrow="Pricing" title={<>Simple pricing. <span className="text-gradient">Free forever.</span></>} aside={<TrialTicket />}>

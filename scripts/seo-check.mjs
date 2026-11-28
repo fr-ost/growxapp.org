@@ -117,7 +117,7 @@ function checkJsonLd(route, html, text) {
     for (const top of Array.isArray(data) ? data : [data]) {
       if (top["@context"] !== "https://schema.org") fail(route, `JSON-LD block without "@context": "https://schema.org"`);
     }
-    if (/"(aggregateRating|review|reviewRating)"\s*:/.test(raw)) fail(route, "review or rating markup is not allowed");
+    if (/"(review|reviewRating)"\s*:/.test(raw)) fail(route, "review markup is not allowed");
     for (const n of nodesOf(data)) {
       all.push(n);
       if (n["@id"] && Object.keys(n).length > 2) defined.add(n["@id"]);
@@ -145,6 +145,15 @@ function checkJsonLd(route, html, text) {
       });
     }
     if (n["@type"] === "Offer" && !/^\d+(\.\d{1,2})?$/.test(String(n.price))) fail(route, `Offer price "${n.price}" is not a number`);
+    // Offers and the store rating must match what the page shows (SEO gap fix, Task 8).
+    // A $0 offer counts as shown when the page says "free"; any other price must appear as written ("$1.99").
+    const priceShown = Number(n.price) === 0 ? /\$0\b|\bfree\b/i.test(text) : text.includes("$" + n.price);
+    if (n["@type"] === "Offer" && !priceShown) fail(route, `Offer price $${n.price} is not shown on the page`);
+    if (n.aggregateRating) {
+      const r = n.aggregateRating;
+      const shown = `Rated ${r.ratingValue} (${r.ratingCount} rating${Number(r.ratingCount) === 1 ? "" : "s"}) on the Chrome Web Store`;
+      if (!text.includes(shown)) fail(route, `aggregateRating (${r.ratingValue}, ${r.ratingCount}) does not match the visible trust strip`);
+    }
     if (n["@type"] === "FAQPage") {
       for (const q of n.mainEntity) {
         if (q["@type"] !== "Question" || !q.name || q.acceptedAnswer?.["@type"] !== "Answer" || !q.acceptedAnswer.text) {

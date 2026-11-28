@@ -36,7 +36,7 @@ export const site = {
   alternateNames: ["GrowX App", "growxapp", "GrowX: The Ultimate X (Twitter) Growth Tool"],
   /** One factual line that tells GrowX apart from other products called GrowX (on /about and /press). */
   disambiguation:
-    "GrowX (growxapp.org) is the Chrome extension for X made by Shahriar Ahmed. It is not connected to other products or companies that use the name GrowX.",
+    "GrowX (growxapp.org) is the Chrome extension for X made by Shahriar Ahmed. It is not connected to other products or companies named GrowX.",
   /** When GrowX first launched (YYYY-MM-DD). TODO: fill in; the fact sheet row stays hidden while it is empty. */
   launchDate: "" as string,
   /** The founder's own public profiles (Person sameAs). */
@@ -44,16 +44,38 @@ export const site = {
   /** The founder's X handle: twitter:creator on every page. */
   creatorHandle: "@0x_nation",
   /**
-   * GrowX's own profiles. TODO: fill in when they exist (never a guess). Empty values are left out of the
-   * Organization's sameAs; twitter:site is set only when `x` has a handle.
+   * GrowX's own profiles: the Organization's sameAs and the "Find GrowX on" block on /press. Fill a slot only with a
+   * real URL for GrowX's own listing or account (never a guess). Empty slots are left out everywhere; twitter:site is set
+   * only when `x` has a handle.
    */
   profiles: {
-    /** GrowX's own X handle, with @ (for twitter:site), e.g. "@growxapp" once the account exists. */
+    /** TODO: GrowX's own X handle, with @ (for twitter:site), e.g. "@growxapp" once the account exists. */
     x: "" as string,
-    productHunt: "" as string,
-    youtube: "" as string,
+    /** The Product Hunt listing behind the badge on /featured (src/data/badges.ts). */
+    productHunt: "https://www.producthunt.com/products/growx-smarter-audience-growth-on-x" as string,
+    /** TODO: the G2 listing URL once it exists. */
+    g2: "" as string,
+    /** TODO: the Capterra listing URL once it exists. */
+    capterra: "" as string,
+    /** TODO: the AlternativeTo listing URL once it exists. */
+    alternativeTo: "" as string,
+    /** TODO: the Crunchbase profile URL once it exists. */
     crunchbase: "" as string,
+    /** TODO: the YouTube channel URL once it exists. */
+    youtube: "" as string,
+    /** TODO: the F6S profile URL once it exists. */
     f6s: "" as string,
+  },
+  /** Display names for `profiles` (the "Find GrowX on" block). */
+  profileLabels: {
+    x: "X",
+    productHunt: "Product Hunt",
+    g2: "G2",
+    capterra: "Capterra",
+    alternativeTo: "AlternativeTo",
+    crunchbase: "Crunchbase",
+    youtube: "YouTube",
+    f6s: "F6S",
   },
   url: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL, process.env.VERCEL_ENV ?? process.env.NEXT_PUBLIC_VERCEL_ENV),
   supportEmail: trim(process.env.NEXT_PUBLIC_SUPPORT_EMAIL) || "support@growxapp.org",

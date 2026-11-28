@@ -1,5 +1,6 @@
+import { TWITTER_HANDLES } from "@/lib/seo";
 import { describe, expect, it } from "vitest";
-import { founderLd, organizationLd, ORG_ID, PERSON_ID, softwareLd, softwareOffers } from "@/components/json-ld";
+import { founderLd, organizationLd, ORG_ID, PERSON_ID, softwareLd, softwareOffers, sameAsLinks } from "@/components/json-ld";
 import { pricingTiers } from "@/config/pricing";
 import { site } from "@/config/site";
 import { CURRENT_VERSION } from "@/content/releases";
@@ -41,5 +42,23 @@ describe("one GrowX entity, described the same way everywhere", () => {
   it("the founder's profiles", () => {
     expect(founderLd.name).toBe("Shahriar Ahmed");
     expect(founderLd.sameAs).toEqual(["https://x.com/0x_nation", "https://bd.linkedin.com/in/shahriar-bmb", "https://www.shahriarahmed.net"]);
+  });
+});
+
+describe("brand signals (SEO gap fix, Task 5)", () => {
+  it("the disambiguation line, word for word", () => {
+    expect(site.disambiguation).toBe(
+      "GrowX (growxapp.org) is the Chrome extension for X made by Shahriar Ahmed. It is not connected to other products or companies named GrowX.",
+    );
+  });
+  it("sameAs carries the store listing plus only the profile slots that are filled", () => {
+    const filled = Object.values(site.profiles).filter((v) => v.trim()).length;
+    expect(organizationLd.sameAs).toHaveLength(1 + filled);
+    expect(sameAsLinks.map((l) => l.url)).toEqual(organizationLd.sameAs);
+    for (const k of ["x", "productHunt", "g2", "capterra", "alternativeTo", "crunchbase", "youtube"] as const) expect(site.profiles).toHaveProperty(k);
+  });
+  it("twitter:site appears only once GrowX's own X handle is filled in", () => {
+    if (site.profiles.x) expect(TWITTER_HANDLES).toHaveProperty("site", site.profiles.x);
+    else expect(TWITTER_HANDLES).not.toHaveProperty("site");
   });
 });

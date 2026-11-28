@@ -9,7 +9,7 @@ import { LimitsTable } from "@/components/features/limits-table";
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
 import { IconArrowRight, IconCheck, IconChrome, IconStar } from "@/components/icons";
-import { JsonLd, abs, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
+import { JsonLd, abs, breadcrumbLd, faqLd, softwareLdFor, webPageLd } from "@/components/json-ld";
 import { Screenshot } from "@/components/marketing/screenshot";
 import { Backdrop } from "@/components/motion/backdrop";
 import { BorderBeam } from "@/components/motion/border-beam";
@@ -22,7 +22,7 @@ import { CwsButton } from "@/components/cws-link";
 import { LinkButton } from "@/components/ui/button";
 import { Badge, Container, Eyebrow, Section, SectionHeading } from "@/components/ui/primitives";
 import { toolNav } from "@/config/nav";
-import { TRIAL_DAYS } from "@/config/pricing";
+import { TRIAL_DAYS, getTier } from "@/config/pricing";
 import { getFeaturePage } from "@/content/feature-pages";
 import { getLanding, landingCard, landingPages } from "@/content/landing";
 import { jobPages } from "@/content/job-pages";
@@ -86,6 +86,8 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
             extra: { primaryImageOfPage: abs(page.image.src), ...(updated ? { dateModified: updated } : {}) },
           }),
           faqLd(page.faq),
+          // The trust strip shows the rating; the plan cards and limits show $0 and "Premium from $1.99".
+          softwareLdFor(["FREE", "PRO_MONTHLY"]),
         ]}
       />
 
@@ -123,7 +125,7 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
                 Try Premium free for {TRIAL_DAYS} days
               </LinkButton>
             </div>
-            <TrustStrip campaign={`feature-${page.slug}`} className="hero-settle mt-5" style={stagger(5)} />
+            <TrustStrip variant="feature" campaign={`feature-${page.slug}`} className="hero-settle mt-5" style={stagger(5)} />
             {updated || parent ? (
               <p className="hero-settle mt-3 text-sm text-muted" style={stagger(6)}>
                 {updated ? (
@@ -313,7 +315,12 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
               </div>
             </div>
           </div>
-          ) : null}
+          ) : (
+            <p className="mt-8 text-center text-text-2">
+              Free plan forever. Premium from {getTier("PRO_MONTHLY").priceLabel} for 30 days, {getTier("PRO_YEARLY").priceLabel} for 365 days or{" "}
+              {getTier("PRO_LIFETIME").priceLabel} lifetime, prepaid.
+            </p>
+          )}
           <div className="mt-10 text-center">
             <LinkButton href="/pricing" variant="secondary">
               See all plans <IconArrowRight size={16} className="nudge" />

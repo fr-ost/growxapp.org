@@ -6,7 +6,7 @@ import { FeatureLinkCard } from "@/components/features/feature-card";
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
 import { IconArrowRight, IconChrome } from "@/components/icons";
-import { JsonLd, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
+import { JsonLd, breadcrumbLd, faqLd, softwareLdFor, webPageLd } from "@/components/json-ld";
 import { stagger } from "@/components/motion/stagger";
 import { RichText } from "@/components/rich-text";
 import { CwsButton } from "@/components/cws-link";
@@ -15,7 +15,7 @@ import { LinkButton } from "@/components/ui/button";
 import { IntentLink } from "@/components/ui/intent-link";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { toolNav } from "@/config/nav";
-import { TRIAL_DAYS } from "@/config/pricing";
+import { TRIAL_DAYS, getTier } from "@/config/pricing";
 import { featurePages } from "@/content/feature-pages";
 import { getPost } from "@/content/posts";
 import { getUseCase, useCases } from "@/content/use-cases";
@@ -53,6 +53,8 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
           ]),
           webPageLd({ path, name: u.h1, description: u.description, extra: { dateModified: u.dateModified } }),
           faqLd(u.faq),
+          // The trust strip shows the rating; the line under it shows the free plan and Premium from $1.99.
+          softwareLdFor(["FREE", "PRO_MONTHLY"]),
         ]}
       />
       <PageHero
@@ -74,7 +76,8 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
         </p>
         <TrustStrip campaign={campaign} className="mt-4" />
         <p className="mt-2 text-sm text-muted">
-          Updated <time dateTime={u.dateModified}>{formatPostDate(u.dateModified)}</time>
+          Free plan forever · Premium from {getTier("PRO_MONTHLY").priceLabel} for 30 days · Updated{" "}
+          <time dateTime={u.dateModified}>{formatPostDate(u.dateModified)}</time>
         </p>
       </PageHero>
 

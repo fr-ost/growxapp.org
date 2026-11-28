@@ -86,14 +86,21 @@ export const founderLd = {
   sameAs: [...site.founderProfiles],
 };
 
-/** GrowX's own profiles that exist (src/config/site.ts `profiles`); empty TODO slots are left out. */
-export const orgProfiles = [
-  site.profiles.x ? `https://x.com/${site.profiles.x.replace(/^@/, "")}` : "",
-  site.profiles.productHunt,
-  site.profiles.youtube,
-  site.profiles.crunchbase,
-  site.profiles.f6s,
-].filter(Boolean);
+type ProfileKey = keyof typeof site.profiles;
+const profileUrl = (k: ProfileKey) => {
+  const v = site.profiles[k].trim();
+  return k === "x" && v ? `https://x.com/${v.replace(/^@/, "")}` : v;
+};
+
+/** GrowX's own profiles that exist (src/config/site.ts `profiles`), with display names; empty TODO slots are left out. */
+export const profileLinks: { label: string; url: string }[] = (Object.keys(site.profiles) as ProfileKey[])
+  .map((k) => ({ label: site.profileLabels[k], url: profileUrl(k) }))
+  .filter((p) => p.url);
+
+export const orgProfiles = profileLinks.map((p) => p.url);
+
+/** Every page that says who GrowX is elsewhere: the Organization's sameAs, and the "Find GrowX on" block on /press. */
+export const sameAsLinks: { label: string; url: string }[] = [{ label: "Chrome Web Store", url: CWS_URL }, ...profileLinks];
 
 export const organizationLd = {
   "@type": "Organization",
@@ -109,7 +116,7 @@ export const organizationLd = {
     { "@type": "ContactPoint", contactType: "customer support", email: site.supportEmail, url: abs("/contact"), availableLanguage: ["English"] },
   ],
   founder: { "@id": PERSON_ID },
-  sameAs: [CWS_URL, ...orgProfiles],
+  sameAs: sameAsLinks.map((p) => p.url),
 };
 
 export const websiteLd = {
@@ -125,7 +132,7 @@ export const websiteLd = {
 const DURATION_DAYS: Partial<Record<PricingTier["id"], number>> = { PRO_MONTHLY: 30, PRO_YEARLY: 365 };
 
 /** The real plans from src/config/pricing.ts, as schema.org Offers (the same text as the /pricing plans table). */
-export const softwareOffers = pricingTiers.map((t) => ({
+const offerFor = (t: PricingTier) => ({
   "@type": "Offer",
   name: t.name,
   price: t.priceCents ? (t.priceCents / 100).toFixed(2) : "0",
@@ -134,19 +141,23 @@ export const softwareOffers = pricingTiers.map((t) => ({
   availability: "https://schema.org/InStock",
   description: planSummary(t),
   ...(DURATION_DAYS[t.id] ? { eligibleDuration: { "@type": "QuantitativeValue", value: DURATION_DAYS[t.id], unitCode: "DAY" } } : {}),
-}));
+});
+export const softwareOffers = pricingTiers.map(offerFor);
 
 /**
- * The Chrome Web Store rating as schema.org AggregateRating, only when socialProof.markUpRating is on (it is off: Google
- * says not to mark up ratings collected on another website; see src/config/social-proof.ts). The software node is
- * defined on the home page only, which shows the same rating in its trust strip.
+ * The Chrome Web Store rating as schema.org AggregateRating, only when socialProof.markUpRating is on. It goes on the
+ * software node of every page that shows the trust strip, which shows the same rating and count (see
+ * src/config/social-proof.ts for the Google guideline this weighs against).
  */
 export const ratingLd =
   socialProof.markUpRating && hasRatings
     ? { "@type": "AggregateRating", ratingValue: socialProof.cwsRating.toFixed(1), ratingCount: socialProof.cwsRatingCount, bestRating: 5, worstRating: 1 }
     : null;
 
-/** The GrowX extension. Defined once (home page); every other page refers to it by SOFTWARE_ID. No reviews or user counts. */
+/**
+ * The GrowX extension. Defined in full on the pages that show the trust strip (home, pricing, feature and use-case
+ * pages, see softwareLdFor); every other page refers to it by SOFTWARE_ID. No reviews or user counts.
+ */
 export const softwareLd = {
   "@type": "SoftwareApplication",
   "@id": SOFTWARE_ID,
@@ -182,3 +193,11 @@ export const softwareLd = {
     "Cleanup of non-followers and inactive accounts",
   ],
 };
+
+/**
+ * The software node with only the offers a page shows in its visible text, so the structured data never claims a price
+ * the page does not show (scripts/check-structured-data.ts checks it). Without ids: every plan (home and /pricing).
+ */
+export function softwareLdFor(ids?: readonly PricingTier["id"][]) {
+  return ids ? { ...softwareLd, offers: pricingTiers.filter((t) => ids.includes(t.id)).map(offerFor) } : softwareLd;
+}

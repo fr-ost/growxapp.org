@@ -16,6 +16,7 @@ import { getUseCase } from "@/content/use-cases";
 import { featurePages } from "@/content/feature-pages";
 import { featuresForPost } from "@/content/post-features";
 import { toolNav } from "@/config/nav";
+import { socialProof } from "@/config/social-proof";
 import { fullTitle as titleOf } from "@/lib/seo";
 
 const appDir = path.resolve(import.meta.dirname, "../src/app");
@@ -134,9 +135,12 @@ describe("structured data", () => {
     expect(s).not.toContain("</script>");
     expect(JSON.parse(s).a).toContain("</script>");
   });
-  it("software markup has the real plans as offers and no ratings or review counts", () => {
+  it("software markup has the real plans as offers, no reviews, and only the store rating the trust strip shows", () => {
     const text = JSON.stringify(softwareLd);
-    expect(text).not.toMatch(/aggregateRating|ratingValue|reviewCount|review"/);
+    expect(text).not.toMatch(/reviewCount|review"/);
+    // aggregateRating is the Chrome Web Store rating from src/config/social-proof.ts, and only while markUpRating is on.
+    if (socialProof.markUpRating) expect(softwareLd).toHaveProperty("aggregateRating.ratingValue", socialProof.cwsRating.toFixed(1));
+    else expect(text).not.toMatch(/aggregateRating|ratingValue/);
     expect(softwareLd["@id"]).toBe(SOFTWARE_ID);
     expect(softwareLd.offers.map((o) => [o.name, o.price, o.priceCurrency])).toEqual([
       ["Free", "0", "USD"],
