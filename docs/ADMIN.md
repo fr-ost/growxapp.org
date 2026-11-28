@@ -41,12 +41,16 @@ Page: `/admin` (signed-in administrators only; everyone else gets a 404). Migrat
 * Entitlement (`/api/entitlement`, the dashboard, the extension): paid and trial access is computed exactly as before; a valid gift becomes the effective plan (reported as `PRO_MONTHLY` for 7/30 days, `PRO_YEARLY` for 90 days/1 year, `PRO_LIFETIME` for lifetime, with `source: "subscription"` and `gift.effective: true`, because the extension accepts only those values) only when it keeps Premium **longer** (ties go to the paid plan). So revoking or expiring a gift can never remove purchased access, and a paid lifetime stays `PRO_LIFETIME`.
 * Recipients can read their own gift's dates and status (RLS), never the internal reason or the admin.
 
-## Gifted X account slots (migration written 2026-11-28, not yet applied)
+## Gifted X account slots (applied 2026-11-28)
 * Page: `/admin`, in the Premium Gifts panel ("Gift extra X account slots"). Find a user by email, pick 1 to 20 slots
   (quick picks 1, 2, 3, 5, 10), add an optional internal reason, confirm. Revoke from the list. API:
   `POST /api/admin/slot-gifts` and `POST /api/admin/slot-gifts/:id` (`{action: "revoke"}`), admin only, audited.
-* Migration: `supabase/migrations/20261128120000_admin_slot_gifts.sql`. Until it is applied the section shows a notice,
-  the admin user page counts 0 gifted slots, and users' X account summaries are unchanged (gifted slots read as 0).
+* Migration: `supabase/migrations/20261128191234_admin_slot_gifts.sql`. **Applied to production on 2026-11-28** (recorded as
+  version 20261128191234) and verified: RLS on both tables, no browser-role access, admin functions service-role only,
+  allowed slots unchanged for everyone (no gifts yet). If the tables were ever missing, the section shows a notice and
+  gifted slots read as 0.
+* Gifted slots also raise the device limit, because `session_device_limit()` is the X account slot count (2 devices
+  plus 1 per extra slot, purchased or gifted).
 * Stored in `account_slot_gifts` (recipient, admin, slots, status, reason) with an append-only log
   `account_slot_gift_events` (grant / revoke, admin, slots, reason, time). Several gifts per user can be active; they add up.
 * Capacity: `x_account_allowed_slots()` = 2 included + active purchased slots + active gifted slots. `register_x_account`

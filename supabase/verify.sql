@@ -77,7 +77,7 @@ with checks(item, ok) as (
          to_regprocedure('public.' || f) is null or not has_function_privilege('authenticated', to_regprocedure('public.' || f), 'EXECUTE')
   from unnest(array['admin_grant_gift(uuid,uuid,text,text)','admin_extend_gift(uuid,uuid,text,text)','admin_revoke_gift(uuid,uuid,text)','admin_set_early_bird(uuid,integer,boolean,text,timestamptz)','admin_increase_early_bird_allocation(uuid,integer,text)','admin_find_user(uuid,text)','early_bird_status()','admin_change_x_account(uuid,uuid,text,text,text)']) f
   union all
-  -- admin: gifted X account slots (20261128120000_admin_slot_gifts.sql)
+  -- admin: gifted X account slots (20261128191234_admin_slot_gifts.sql)
   select 'table public.' || t || ' (RLS on, no anon, no authenticated writes)',
          to_regclass('public.' || t) is not null
          and (select relrowsecurity from pg_class where oid = to_regclass('public.' || t))

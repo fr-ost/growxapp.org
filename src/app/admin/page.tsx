@@ -118,7 +118,7 @@ export default async function AdminPage() {
             </div>
           ) : (
             <div className="mt-5">
-              <Notice tone="warn">Slot gifts are not available yet: apply the migration supabase/migrations/20261128120000_admin_slot_gifts.sql first.</Notice>
+              <Notice tone="warn">Slot gifts are not available yet: apply the migration supabase/migrations/20261128191234_admin_slot_gifts.sql first.</Notice>
             </div>
           )}
         </div>
