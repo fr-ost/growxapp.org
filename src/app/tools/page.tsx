@@ -11,9 +11,9 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Free X (Twitter) Tools: Templates, Counters & More",
-  description: "8 free X (Twitter) tools from GrowX: shadowban checker, tweet templates, bio generator, character counter, thread maker and calculators. No sign-up.",
+  description: "11 free X (Twitter) tools from GrowX: shadowban checker, growth calculator, profile checker, username and bio generators, templates and more. No sign-up.",
   path: "/tools", defaultImage: false,
-  keywords: ["free Twitter tools", "free X tools", "tweet character counter", "Twitter thread maker", "Twitter engagement rate calculator", "Twitter bold text generator", "tweet templates", "Twitter bio generator", "Twitter tools online"],
+  keywords: ["free Twitter tools", "free X tools", "tweet character counter", "Twitter thread maker", "Twitter engagement rate calculator", "Twitter bold text generator", "tweet templates", "Twitter bio generator", "Twitter growth calculator", "Twitter username generator", "X profile checker", "Twitter tools online"],
 });
 
 /** Static, aria-hidden 2x4 instrument panel: the seven tool glyphs plus a "no sign-up" tile. */

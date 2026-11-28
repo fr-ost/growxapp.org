@@ -1,6 +1,6 @@
 import { CountUp } from "./count-up";
 
-export type ToolKey = "counter" | "thread" | "engagement" | "ratio" | "bold" | "templates" | "bio" | "shadowban";
+export type ToolKey = "counter" | "thread" | "engagement" | "ratio" | "bold" | "templates" | "bio" | "shadowban" | "growth" | "username" | "profile";
 
 const BY_SLUG: Record<string, ToolKey> = {
   "tweet-character-counter": "counter",
@@ -11,6 +11,9 @@ const BY_SLUG: Record<string, ToolKey> = {
   "tweet-templates": "templates",
   "twitter-bio-generator": "bio",
   "twitter-shadowban-checker": "shadowban",
+  "twitter-growth-calculator": "growth",
+  "twitter-username-generator": "username",
+  "x-profile-checker": "profile",
 };
 
 /** Maps a tool href (e.g. "/tools/tweet-templates") to its glyph. */
@@ -118,6 +121,43 @@ function Glyph({ tool, lg }: { tool: ToolKey; lg: boolean }) {
             style={{ transformBox: "fill-box" }}
           />
         </svg>
+      );
+    case "growth":
+      return (
+        <svg width={38 * s} height={38 * s} viewBox="0 0 40 40" fill="none" aria-hidden="true" className="overflow-visible">
+          <path d="M5 33h30" stroke="var(--border)" strokeWidth="2.5" strokeLinecap="round" />
+          <path
+            d="M6 28l9-8 6 5 12-13"
+            stroke="var(--accent)"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="origin-bottom-left fx:transition-[scale] fx:duration-300 fx:ease-glide fx:group-hover:scale-105"
+            style={{ transformBox: "fill-box" }}
+          />
+          <path d="M27 12h6v6" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "username":
+      return (
+        <span className="grid place-items-center leading-none">
+          <span className="font-display font-black text-accent-ink" style={{ fontSize: `${1.9 * s}em` }}>
+            @
+          </span>
+          <span className="mt-1 font-mono text-[0.75em] font-semibold text-text-2">4-15</span>
+        </span>
+      );
+    case "profile":
+      return (
+        <span className="relative grid place-items-center">
+          <svg width={38 * s} height={38 * s} viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="15" r="7" stroke="var(--text-2)" strokeWidth="2.5" />
+            <path d="M7 34c2-7 7-10 13-10s11 3 13 10" stroke="var(--text-2)" strokeWidth="2.5" strokeLinecap="round" />
+          </svg>
+          <span className="absolute -bottom-1 -right-1 grid size-[1.4em] place-items-center rounded-full bg-accent text-[0.8em] font-black text-white fx:transition-[scale] fx:duration-300 fx:ease-glide fx:group-hover:scale-110">
+            &#10003;
+          </span>
+        </span>
       );
     case "bio":
       return (

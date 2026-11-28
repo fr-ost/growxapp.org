@@ -77,4 +77,7 @@ export const toolNav = [
   { href: "/tools/twitter-bold-text-generator", label: "Bold text generator", blurb: "Bold and italic letters for posts and bios" },
   { href: "/tools/tweet-templates", label: "52 tweet templates", blurb: "Fill-in formats for hooks, threads and more" },
   { href: "/tools/twitter-bio-generator", label: "Bio generator", blurb: "X bio ideas that fit 160 characters" },
+  { href: "/tools/twitter-growth-calculator", label: "Growth calculator", blurb: "Days and follows to reach your follower goal" },
+  { href: "/tools/twitter-username-generator", label: "Username generator", blurb: "X handle ideas that fit 4 to 15 characters" },
+  { href: "/tools/x-profile-checker", label: "Profile checker", blurb: "Score your X profile and get a list of fixes" },
 ] as const;
