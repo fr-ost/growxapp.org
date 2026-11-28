@@ -34,7 +34,7 @@ export const profilePosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-11-28",
     readMinutes: 7,
     related: ["first-1000-followers-on-x", "personal-branding-on-twitter", "follow-for-follow-twitter"],
     sections: [
@@ -160,6 +160,7 @@ export const profilePosts: Post[] = [
         heading: "Grow your X profile with GrowX",
         blocks: [
           p(`${TRY} Once your profile is ready, the post scheduler and smart auto follow help the right people find it.`),
+          { type: "p", text: "Choosing a handle too? The free [username generator](/tools/twitter-username-generator) suggests X usernames that fit 4 to 15 characters, and the [X profile checker](/tools/x-profile-checker) scores your bio, photo, header and pinned post together." },
         ],
       },
     ],
@@ -377,7 +378,7 @@ export const profilePosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-11-28",
     readMinutes: 5,
     related: ["mass-follow-twitter-limits", "unfollow-non-followers-twitter", "twitter-follower-ratio"],
     sections: [
@@ -471,6 +472,7 @@ export const profilePosts: Post[] = [
         heading: "Grow with real followers using GrowX",
         blocks: [
           p(`${TRY} Set your boost words to match the audience you actually want before you press Start.`),
+          { type: "p", text: "If you follow people in the hope of a follow-back, plan it with real numbers in the free [growth calculator](/tools/twitter-growth-calculator), and let [auto unfollow](/features/auto-unfollow-non-followers) (Premium) tidy up GrowX's own follows that never followed back." },
         ],
       },
     ],
@@ -516,7 +518,7 @@ export const profilePosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-11-28",
     readMinutes: 5,
     related: ["unfollow-non-followers-twitter", "mass-follow-twitter-limits", "follow-for-follow-twitter"],
     sections: [
@@ -611,6 +613,7 @@ export const profilePosts: Post[] = [
         heading: "Improve your X follower ratio with GrowX",
         blocks: [
           p(`${TRY} Check where you stand first with the [follower ratio calculator](/tools/twitter-follower-ratio-calculator).`),
+          { type: "p", text: "To see how long a follower goal takes at your own follow-back rate, try the free [growth calculator](/tools/twitter-growth-calculator). To make room under your following cap, [unfollow inactive Twitter accounts](/features/unfollow-inactive-twitter-accounts) first." },
         ],
       },
     ],

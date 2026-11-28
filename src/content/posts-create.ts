@@ -32,7 +32,7 @@ export const createPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-11-28",
     readMinutes: 7,
     related: ["best-time-to-post-on-twitter", "how-to-write-a-twitter-thread", "how-often-to-post-on-twitter"],
     sections: [
@@ -146,6 +146,7 @@ export const createPosts: Post[] = [
         heading: "Schedule your next week of posts",
         blocks: [
           p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature, including unlimited scheduling, free for 30 days, no credit card needed."),
+          { type: "p", text: "Threads work the same way: the [thread scheduler](/features/twitter-thread-scheduler) takes up to 25 posts with images, and your [best time to post on X](/features/best-time-to-post-on-twitter) shows which hours to give your queue slots." },
         ],
       },
     ],
@@ -191,7 +192,7 @@ export const createPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-11-28",
     readMinutes: 6,
     related: ["how-to-schedule-tweets", "how-often-to-post-on-twitter", "first-1000-followers-on-x"],
     sections: [
@@ -292,6 +293,7 @@ export const createPosts: Post[] = [
         heading: "Find your best time with your own data",
         blocks: [
           p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature free for 30 days, no credit card needed."),
+          { type: "p", text: "To see your own numbers instead of a general rule, GrowX builds a week-by-hour heat map from your posts and your followers' active hours: [find your best time to post on X](/features/best-time-to-post-on-twitter). Free in Chrome." },
         ],
       },
     ],
@@ -337,7 +339,7 @@ export const createPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-11-28",
     readMinutes: 6,
     related: ["twitter-hooks", "how-to-schedule-tweets", "best-time-to-post-on-twitter"],
     sections: [
@@ -454,6 +456,7 @@ export const createPosts: Post[] = [
         heading: "Write your next thread with GrowX",
         blocks: [
           p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature, including GrowX AI, free for 30 days, no credit card needed."),
+          { type: "p", text: "Once a thread is written, the [Twitter thread scheduler](/features/twitter-thread-scheduler) posts it at the time you pick, up to 25 posts with up to 4 images each, from your own Chrome." },
         ],
       },
     ],

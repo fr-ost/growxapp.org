@@ -34,7 +34,7 @@ export const insightPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-11-28",
     readMinutes: 6,
     related: ["twitter-analytics-guide", "unfollow-non-followers-twitter", "how-to-get-more-followers-on-twitter"],
     sections: [
@@ -138,6 +138,7 @@ export const insightPosts: Post[] = [
         heading: "Track your unfollowers with GrowX",
         blocks: [
           p(`${TRY} The free plan already shows who unfollowed you over the last 7 days; compare plans on the [pricing page](/pricing).`),
+          { type: "p", text: "The same daily check also shows who followed you and who followed back after GrowX followed them: see [track new followers on Twitter](/features/twitter-follower-tracker)." },
         ],
       },
     ],
@@ -183,7 +184,7 @@ export const insightPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-11-28",
     readMinutes: 6,
     related: ["how-to-increase-twitter-engagement", "who-unfollowed-me-on-twitter", "how-to-get-more-followers-on-twitter"],
     sections: [
@@ -287,6 +288,7 @@ export const insightPosts: Post[] = [
         heading: "Read your X analytics with GrowX",
         blocks: [
           p(`${TRY} Then use the [engagement guide](/blog/how-to-increase-twitter-engagement) to act on what you find.`),
+          { type: "p", text: "Two more views help you read your audience, not only your posts: [how real your Twitter audience is](/features/twitter-audience-quality) (Premium) and your [top fans on X](/features/twitter-top-fans), the people who like and reply to you most." },
         ],
       },
     ],
@@ -332,7 +334,7 @@ export const insightPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-11-28",
     readMinutes: 6,
     related: ["how-to-increase-twitter-engagement", "first-1000-followers-on-x", "how-to-get-more-followers-on-twitter"],
     sections: [
@@ -441,7 +443,9 @@ export const insightPosts: Post[] = [
       {
         id: "try",
         heading: "Find posts to reply to with GrowX",
-        blocks: [p(`${TRY} The list of fresh posts to reply to and the People list are part of the free plan; AI reply drafts are Premium.`)],
+        blocks: [p(`${TRY} The list of fresh posts to reply to and the People list are part of the free plan; AI reply drafts are Premium.`),
+          { type: "p", text: "When you reply from X itself, GrowX's [one-click AI replies](/features/x-reply-buttons) (Premium) draft a reply in X's reply box for you to edit and send. The people who replied to a popular post in your niche are also a strong source to [follow people who liked or replied to a post](/features/follow-from-post-likes-and-replies)." },
+        ],
       },
     ],
     faq: [
@@ -486,7 +490,7 @@ export const insightPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-11-28",
     readMinutes: 7,
     related: ["twitter-reply-strategy", "twitter-analytics-guide", "how-to-get-more-followers-on-twitter"],
     sections: [
@@ -589,7 +593,9 @@ export const insightPosts: Post[] = [
       {
         id: "try",
         heading: "Grow your X engagement with GrowX",
-        blocks: [p(`${TRY} Start with one tactic from this list, measure it for two weeks, and keep what works.`)],
+        blocks: [p(`${TRY} Start with one tactic from this list, measure it for two weeks, and keep what works.`),
+          { type: "p", text: "Start with the people who already engage: GrowX shows your [top fans on X](/features/twitter-top-fans), and its [one-click AI replies](/features/x-reply-buttons) (Premium) help you answer their posts faster, always with your own final edit." },
+        ],
       },
     ],
     faq: [

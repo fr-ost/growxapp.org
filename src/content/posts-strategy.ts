@@ -359,7 +359,7 @@ export const strategyPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-11-28",
     readMinutes: 6,
     related: ["how-to-schedule-tweets", "best-time-to-post-on-twitter", "tweet-ideas"],
     sections: [
@@ -477,6 +477,7 @@ export const strategyPosts: Post[] = [
         heading: "Set up your posting rhythm",
         blocks: [
           p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature, including unlimited scheduling, free for 30 days, no credit card needed."),
+          { type: "p", text: "Once you know how often, decide when: GrowX's heat map shows your [best time to post on X](/features/best-time-to-post-on-twitter) from your own posts." },
         ],
       },
     ],
@@ -754,7 +755,7 @@ export const strategyPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-11-28",
     readMinutes: 6,
     related: ["how-to-get-more-views-on-twitter", "how-to-increase-twitter-engagement", "twitter-algorithm-explained"],
     sections: [
@@ -872,6 +873,7 @@ export const strategyPosts: Post[] = [
         heading: "Find your audience with GrowX",
         blocks: [
           p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature, including hashtag sources, free for 30 days, no credit card needed."),
+          { type: "p", text: "If you want to meet the people posting under a tag, GrowX can use the tag as a source: [follow Twitter users by hashtag or keyword](/features/follow-from-hashtags-and-search) (Premium), with your filters and a human pace." },
         ],
       },
     ],

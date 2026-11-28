@@ -147,7 +147,7 @@ export const growthPosts: Post[] = [
     category: "Guides",
     keywords: ["Twitter follow limit per day", "X follow limit per day", "Twitter follow limit", "Twitter follow limit reached", "mass follow Twitter", "bulk follow Twitter", "safe Twitter auto follow", "GrowX"],
     datePublished: DATE,
-    dateModified: "2026-11-27",
+    dateModified: "2026-11-28",
     readMinutes: 11,
     related: ["twitter-follower-ratio", "first-1000-followers-on-x", "how-to-build-a-twitter-follow-list"],
     sections: [
@@ -291,7 +291,9 @@ export const growthPosts: Post[] = [
       {
         id: "try",
         heading: "Follow smarter",
-        blocks: [p(TRY)],
+        blocks: [p(TRY),
+          { type: "p", text: "To follow a long list without bursts, [bulk follow on Twitter, safely](/features/bulk-follow-twitter) explains how GrowX works through it one account at a time, within these limits." },
+        ],
       },
     ],
     faq: [
@@ -315,7 +317,7 @@ export const growthPosts: Post[] = [
     category: "Guides",
     keywords: ["unfollow non-followers Twitter", "bulk unfollow Twitter", "mass unfollow Twitter", "who doesn't follow me back on Twitter", "who unfollowed me on Twitter", "Twitter unfollow tool", "GrowX"],
     datePublished: DATE,
-    dateModified: UPDATED,
+    dateModified: "2026-11-28",
     readMinutes: 7,
     related: ["mass-follow-twitter-limits", "unfollow-inactive-accounts-twitter", "how-to-get-more-followers-on-twitter"],
     sections: [
@@ -426,7 +428,9 @@ export const growthPosts: Post[] = [
       {
         id: "try",
         heading: "Clean up with GrowX",
-        blocks: [p(TRY)],
+        blocks: [p(TRY),
+          { type: "p", text: "To let GrowX handle the follows it made for you, [auto unfollow](/features/auto-unfollow-non-followers) (Premium) removes the ones that did not follow back after 2, 5 or 7 days, and the [inactive accounts cleanup](/features/unfollow-inactive-twitter-accounts) clears accounts that went quiet." },
+        ],
       },
     ],
     faq: [

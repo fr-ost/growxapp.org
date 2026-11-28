@@ -1,4 +1,4 @@
-import type { FeatureSlug } from "./feature-slugs";
+import { FEATURE_SLUGS, type FeatureSlug } from "./feature-slugs";
 import type { Post } from "./posts";
 
 /** Words that tie a post to a feature page, checked against the post's title and keywords. */
@@ -22,7 +22,9 @@ export function featuresForPost(post: Post, max = 2): FeatureSlug[] {
   const add = (s: FeatureSlug) => {
     if (!out.includes(s) && out.length < max) out.push(s);
   };
-  for (const m of JSON.stringify(post.sections).matchAll(/\]\(\/features\/([a-z-]+)\)/g)) add(m[1] as FeatureSlug);
+  // Only the eight feature pages count here (job pages are linked in the text, but the post page's feature cards and
+  // store CTA are built from feature pages).
+  for (const m of JSON.stringify(post.sections).matchAll(/\]\(\/features\/([a-z-]+)\)/g)) if ((FEATURE_SLUGS as readonly string[]).includes(m[1])) add(m[1] as FeatureSlug);
   const text = `${post.title} ${post.keywords.join(" ")}`;
   for (const [slug, re] of SIGNALS) if (re.test(text)) add(slug);
   add("twitter-auto-follow");

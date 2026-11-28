@@ -430,7 +430,7 @@ export const round5Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-11-28",
     readMinutes: 8,
     related: ["unfollow-non-followers-twitter", "twitter-follower-ratio", "who-unfollowed-me-on-twitter"],
     sections: [
@@ -549,6 +549,7 @@ export const round5Posts: Post[] = [
             "**Repeat the inactive scan every few months.** Accounts go quiet all the time; a 365-day pass once or twice a year keeps the list current with little effort.",
           ),
           p(TRY),
+          { type: "p", text: "For the tool side of this job, see [unfollow inactive Twitter accounts](/features/unfollow-inactive-twitter-accounts): the scan, the cut-offs and the safe pace in one place." },
         ],
       },
     ],

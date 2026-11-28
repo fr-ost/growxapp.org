@@ -341,7 +341,7 @@ export const round4Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-11-28",
     readMinutes: 7,
     related: ["how-to-get-more-followers-on-twitter", "tweet-ideas", "personal-branding-on-twitter"],
     sections: [
@@ -432,6 +432,7 @@ export const round4Posts: Post[] = [
         heading: "Grow your niche with GrowX",
         blocks: [
           p("Once you know your niche, GrowX turns it into a routine. Add a few accounts in your niche as **sources**, or press **Find sources for me**, and [smart auto follow](/features/twitter-auto-follow) follows their newest followers, people already interested in your topic. The **AI Reply Assistant** lists fresh posts from big niche accounts to reply early, and **analytics** show which topics within your niche work best. " + TRY),
+          { type: "p", text: "Once you know your niche, its best accounts become your sources: [follow the followers of any X account](/features/follow-followers-of-any-account) shows how GrowX follows their newest followers." },
         ],
       },
     ],
@@ -461,7 +462,7 @@ export const round4Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-27",
+    dateModified: "2026-11-28",
     readMinutes: 7,
     related: ["follow-for-follow-twitter", "twitter-lists-guide", "mass-follow-twitter-limits"],
     sections: [
@@ -554,6 +555,7 @@ export const round4Posts: Post[] = [
             "Free: lists of 50 accounts at a time. Premium: lists of up to 5,000.",
           ),
           p(TRY),
+          { type: "p", text: "When the list is ready, [bulk follow on Twitter](/features/bulk-follow-twitter) shows how GrowX follows it at a human pace, with a status for every name." },
         ],
       },
     ],

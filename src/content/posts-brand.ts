@@ -367,7 +367,7 @@ export const brandPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-11-28",
     readMinutes: 6,
     related: ["twitter-bio-ideas", "first-1000-followers-on-x", "how-to-write-a-twitter-thread"],
     sections: [
@@ -482,6 +482,7 @@ export const brandPosts: Post[] = [
         heading: "Get your profile ready with GrowX",
         blocks: [
           p(`${TRY} Once your bio and pinned post are ready, the post scheduler and smart auto follow help the right people find your profile.`),
+          { type: "p", text: "Check your pinned post together with the rest of your profile in the free [X profile checker](/tools/x-profile-checker): six questions, a score out of 100 and a list of fixes." },
         ],
       },
     ],
@@ -527,7 +528,7 @@ export const brandPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-11-28",
     readMinutes: 6,
     related: ["how-to-get-more-followers-on-twitter", "twitter-bio-ideas", "twitter-reply-strategy"],
     sections: [
@@ -651,6 +652,7 @@ export const brandPosts: Post[] = [
         heading: "Build your personal brand with GrowX",
         blocks: [
           p(`${TRY} Set your niche and voice, plan your pillars and let the scheduler keep you consistent.`),
+          { type: "p", text: "Two free tools help with the basics: the [username generator](/tools/twitter-username-generator) for a handle that fits your name, and the [X profile checker](/tools/x-profile-checker) for your photo, header, bio and pinned post." },
         ],
       },
     ],
