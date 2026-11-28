@@ -25,13 +25,13 @@ export const site = {
   author: "Shahriar Ahmed",
   authorUrl: "https://www.shahriarahmed.net",
   description:
-    "GrowX is the all-in-one X (Twitter) growth tool for Chrome: smart auto follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker and cleanup.",
+    "GrowX is the all-in-one X (Twitter) growth tool for Chrome: smart follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker and cleanup.",
   /**
    * The one canonical definition of GrowX, said the same way everywhere: the home page intro, /about, /press, the
    * footer, the Organization and SoftwareApplication descriptions and llms.txt. Change it here only.
    */
   definition:
-    "GrowX is a Chrome extension for X (Twitter) that grows your account with safe auto follow, a post scheduler, on-device AI writing and replies, analytics, and an unfollower tracker. It is free to start.",
+    "GrowX is a Chrome extension for X (Twitter) that grows your account with safe smart follow, a post scheduler, on-device AI writing and replies, analytics, and an unfollower tracker. It is free to start.",
   /** Other names GrowX is known by (the Chrome Web Store name must not change). */
   alternateNames: ["GrowX App", "growxapp", "GrowX: The Ultimate X (Twitter) Growth Tool"],
   /** One factual line that tells GrowX apart from other products called GrowX (on /about and /press). */

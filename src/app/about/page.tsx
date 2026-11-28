@@ -48,12 +48,12 @@ export default function AboutPage() {
             <p>
               Growing an audience on X means a lot of repetitive work: finding relevant people, following them without hitting limits,
               posting at the right times, replying early, remembering who followed back and cleaning up later. Most people juggle several
-              tools for that, and many auto follow tools simply go as fast as possible, which puts accounts at risk. GrowX takes the
+              tools for that, and many follow tools simply go as fast as possible, which puts accounts at risk. GrowX takes the
               opposite approach:{" "}
               <mark className={`marker-sweep ${styles.marker}`}>one simple extension that acts like a careful person, measures results and stops when X says stop</mark>.
             </p>
             <p>
-              It started as an auto follow engine with source targeting, a follow-back score and cleanup tools. Version 2.4.4 turned it
+              It started as a smart follow engine with source targeting, a follow-back score and cleanup tools. Version 2.4.4 turned it
               into a complete growth tool: a post and thread scheduler, the GrowX AI writer that runs on your computer, post analytics, an
               unfollower tracker and reply targets. Version 2.4.6 added List follow, for following exactly the accounts on your own list, and version 2.5.0 the
               AI Reply Assistant, which drafts replies in your tone that you approve. Version 2.5.1 brought AI Creator Studio and Analytics, with who followed you back,
@@ -73,7 +73,7 @@ export default function AboutPage() {
           >
             <div className="flex items-center gap-3">
               <span className="size-3.5 shrink-0 rounded-full bg-white ring-2 ring-accent" />
-              <span className="text-sm font-semibold text-text">Started as an auto follow engine</span>
+              <span className="text-sm font-semibold text-text">Started as a smart follow engine</span>
             </div>
             <div className="relative h-12 sm:h-16">
               <span className="absolute inset-x-0 top-1/2 hidden h-0.5 -translate-y-1/2 rounded-full bg-hairline-strong sm:block" />

@@ -481,7 +481,7 @@ export const brandPosts: Post[] = [
         id: "try",
         heading: "Get your profile ready with GrowX",
         blocks: [
-          p(`${TRY} Once your bio and pinned post are ready, the post scheduler and smart auto follow help the right people find your profile.`),
+          p(`${TRY} Once your bio and pinned post are ready, the post scheduler and smart follow help the right people find your profile.`),
         ],
       },
     ],

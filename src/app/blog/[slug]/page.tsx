@@ -146,7 +146,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 <div data-spotlight="ink" className="on-ink relative rounded-3xl bg-ink p-5 text-white">
                   <BorderBeam mode="scroll" tone="white" />
                   <p className="font-display text-lg font-extrabold leading-snug">Grow on X with GrowX</p>
-                  <p className="mt-2 text-sm text-white/70">Auto follow, scheduler, AI writer and analytics in one free Chrome extension.</p>
+                  <p className="mt-2 text-sm text-white/70">Smart follow, scheduler, AI writer and analytics in one free Chrome extension.</p>
                   <div className="mt-4 grid gap-2">
                     <CwsButton campaign={`blog-${post.slug}`} content="inline-cta" size="sm">
                       <IconChrome size={16} /> Add to Chrome

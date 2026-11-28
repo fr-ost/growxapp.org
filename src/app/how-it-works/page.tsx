@@ -14,10 +14,10 @@ import { CURRENT_VERSION } from "@/content/releases";
 export const metadata = pageMetadata({
   title: "How GrowX Works: Grow on X (Twitter) Step by Step",
   description:
-    "How the GrowX Chrome extension works: add sources and auto follow safely, schedule posts for your best times, reply early, read analytics, clean up.",
+    "How the GrowX Chrome extension works: add sources and follow safely, schedule posts for your best times, reply early, read analytics, clean up.",
   path: "/how-it-works",
   defaultImage: false,
-  keywords: ["how to grow on Twitter", "how GrowX works", "Twitter growth routine", "how X auto follow works", "X follow limits per day", "schedule tweets"],
+  keywords: ["how to grow on Twitter", "how GrowX works", "Twitter growth routine", "how GrowX smart follow works", "X follow limits per day", "schedule tweets"],
 });
 
 const steps = [
@@ -69,7 +69,7 @@ export default function HowItWorksPage() {
             "@context": "https://schema.org",
             "@type": "HowTo",
             name: "How to grow on X (Twitter) with GrowX",
-            description: "Set up the GrowX Chrome extension, auto follow likely follow-backs at a safe pace, schedule posts for your best times, reply early and measure what works.",
+            description: "Set up the GrowX Chrome extension, follow likely follow-backs at a safe pace, schedule posts for your best times, reply early and measure what works.",
             totalTime: "PT10M",
             tool: [{ "@type": "HowToTool", name: "GrowX Chrome extension" }],
             step: steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.name, text: s.text, url: `${abs("/how-it-works")}#step-${i + 1}` })),
@@ -104,7 +104,7 @@ export default function HowItWorksPage() {
             />
             <p className="mt-10 text-text-2">
               Want the details? Read{" "}
-              <Link href="/features/twitter-auto-follow" className="link-draw font-semibold text-accent-ink">how GrowX auto follow works</Link>,{" "}
+              <Link href="/features/twitter-auto-follow" className="link-draw font-semibold text-accent-ink">how GrowX smart follow works</Link>,{" "}
               <Link href="/blog/how-to-schedule-tweets" className="link-draw font-semibold text-accent-ink">how to schedule tweets</Link> or see every{" "}
               <Link href="/features" className="link-draw font-semibold text-accent-ink">feature</Link>.
             </p>

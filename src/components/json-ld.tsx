@@ -170,7 +170,7 @@ export const softwareLd = {
   offers: softwareOffers,
   ...(ratingLd ? { aggregateRating: ratingLd } : {}),
   featureList: [
-    "Smart auto follow from source profiles with a follow-back score from 1 to 99",
+    "Smart follow from source profiles with a follow-back score from 1 to 99",
     "Human-like pacing with hourly and daily caps, warm-up and automatic slow-down",
     "Post and thread scheduler with queue slots and best time to post",
     "GrowX AI writer that runs on your computer",

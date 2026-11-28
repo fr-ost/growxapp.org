@@ -50,7 +50,7 @@ export const round4Posts: Post[] = [
           ul(
             "**Typefully** is a writing and scheduling app. Its strength is a calm editor for posts and threads, drafts and scheduling, with support for several networks besides X.",
             "**Tweet Hunter** is an X content suite. It is known for a large library of popular posts for inspiration, AI writing, scheduling and automation.",
-            "**GrowX** is a Chrome extension for growing on X. It combines smart auto follow, a scheduler, an on-device AI writer, analytics, an unfollower tracker, an AI Reply Assistant and cleanup.",
+            "**GrowX** is a Chrome extension for growing on X. It combines smart follow, a scheduler, an on-device AI writer, analytics, an unfollower tracker, an AI Reply Assistant and cleanup.",
           ),
           p("For side-by-side tables, see GrowX as a [Typefully alternative](/alternatives/typefully) and as a [Tweet Hunter alternative](/alternatives/tweet-hunter)."),
         ],
@@ -76,7 +76,7 @@ export const round4Posts: Post[] = [
         heading: "Growth: the biggest difference",
         blocks: [
           p("Typefully and Tweet Hunter help you publish better content. Neither is built to find and follow new people for you."),
-          p("That is GrowX's core. [Smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, ranks everyone else by a follow-back score from 1 to 99, and works at a human pace with random delays, breaks and caps. [List follow](/features/twitter-list-follow) follows exactly the accounts on your own list. The AI Reply Assistant surfaces fresh posts from big accounts so you can reply early, and Cleanup finds accounts that don't follow back."),
+          p("That is GrowX's core. [Smart follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, ranks everyone else by a follow-back score from 1 to 99, and works at a human pace with random delays, breaks and caps. [List follow](/features/twitter-list-follow) follows exactly the accounts on your own list. The AI Reply Assistant surfaces fresh posts from big accounts so you can reply early, and Cleanup finds accounts that don't follow back."),
           note("No tool can promise zero risk on X. GrowX slows down by itself after any warning from X and stops completely if your account needs attention."),
         ],
       },
@@ -116,8 +116,8 @@ export const round4Posts: Post[] = [
     ],
     faq: [
       { q: "Is Typefully or Tweet Hunter better?", a: "They suit different people. Typefully is focused on writing and scheduling across several networks; Tweet Hunter is an X content suite with an inspiration library and automation. Try both with your own drafts." },
-      { q: "What is a good Typefully alternative for growth?", a: "If you want to grow your audience, not only publish, GrowX adds smart auto follow, List follow, an AI Reply Assistant, an unfollower tracker and cleanup on top of a scheduler and an on-device AI writer." },
-      { q: "Is there a free alternative to Tweet Hunter?", a: "GrowX has a free plan forever with auto follow at the Slow pace, the scheduler with up to 10 posts waiting, analytics for your latest 30 posts and 52 templates. Every Premium feature can be tried free for 30 days." },
+      { q: "What is a good Typefully alternative for growth?", a: "If you want to grow your audience, not only publish, GrowX adds smart follow, List follow, an AI Reply Assistant, an unfollower tracker and cleanup on top of a scheduler and an on-device AI writer." },
+      { q: "Is there a free alternative to Tweet Hunter?", a: "GrowX has a free plan forever with smart follow at the Slow pace, the scheduler with up to 10 posts waiting, analytics for your latest 30 posts and 52 templates. Every Premium feature can be tried free for 30 days." },
       { q: "Can I use GrowX together with Typefully?", a: "Yes. Just let only one tool post a given post, so nothing goes out twice." },
     ],
   },
@@ -205,7 +205,7 @@ export const round4Posts: Post[] = [
         id: "growx",
         heading: "Where GrowX fits for verified accounts",
         blocks: [
-          p("If your account has X Premium, GrowX offers an **X Premium pace** (about 800 follows a day, Premium in GrowX) for [smart auto follow](/features/twitter-auto-follow), meant only for accounts with X's own Premium subscription, and its composer supports long posts of up to 25,000 characters for X Premium accounts. Every pace keeps the same safety rules: random delays, breaks, hourly and daily caps and a slow-down after any X warning."),
+          p("If your account has X Premium, GrowX offers an **X Premium pace** (about 800 follows a day, Premium in GrowX) for [smart follow](/features/twitter-auto-follow), meant only for accounts with X's own Premium subscription, and its composer supports long posts of up to 25,000 characters for X Premium accounts. Every pace keeps the same safety rules: random delays, breaks, hourly and daily caps and a slow-down after any X warning."),
           p(TRY),
         ],
       },
@@ -431,7 +431,7 @@ export const round4Posts: Post[] = [
         id: "growx",
         heading: "Grow your niche with GrowX",
         blocks: [
-          p("Once you know your niche, GrowX turns it into a routine. Add a few accounts in your niche as **sources**, or press **Find sources for me**, and [smart auto follow](/features/twitter-auto-follow) follows their newest followers, people already interested in your topic. The **AI Reply Assistant** lists fresh posts from big niche accounts to reply early, and **analytics** show which topics within your niche work best. " + TRY),
+          p("Once you know your niche, GrowX turns it into a routine. Add a few accounts in your niche as **sources**, or press **Find sources for me**, and [smart follow](/features/twitter-auto-follow) follows their newest followers, people already interested in your topic. The **AI Reply Assistant** lists fresh posts from big niche accounts to reply early, and **analytics** show which topics within your niche work best. " + TRY),
         ],
       },
     ],
@@ -439,7 +439,7 @@ export const round4Posts: Post[] = [
       { q: "Do I need a niche to grow on Twitter?", a: "It is not required, but a clear niche makes it much easier for strangers to decide to follow you and for you to find the right people to reply to and follow." },
       { q: "Can I have more than one niche?", a: "Yes, but keep one main topic and one or two neighbouring ones. Too many unrelated topics make it hard for people to know what they get by following." },
       { q: "How long should I test a niche?", a: "Two weeks of daily posting and replying is usually enough to see whether engagement and new followers trend up." },
-      { q: "How does GrowX use my niche?", a: "Source accounts in your niche decide who smart auto follow targets, the AI Reply Assistant shows posts from big accounts in your niche, and GrowX AI uses your niche and voice settings when writing." },
+      { q: "How does GrowX use my niche?", a: "Source accounts in your niche decide who smart follow targets, the AI Reply Assistant shows posts from big accounts in your niche, and GrowX AI uses your niche and voice settings when writing." },
     ],
   },
   {
@@ -467,10 +467,10 @@ export const round4Posts: Post[] = [
     sections: [
       {
         id: "when",
-        heading: "When does a follow list beat auto follow?",
+        heading: "When does a follow list beat smart follow?",
         blocks: [
           p("To build a Twitter follow list, collect handles from a real connection, such as an event, a community or your customers, and keep the list relevant. Save them one per line or in a CSV file, then follow them at a human pace with breaks and daily limits, and stop if X shows a warning."),
-          p("Auto follow tools find people for you. A **follow list** is the opposite: you already know who you want to follow, and you want to follow exactly those accounts. Good reasons:"),
+          p("Follow tools find people for you. A **follow list** is the opposite: you already know who you want to follow, and you want to follow exactly those accounts. Good reasons:"),
           ul(
             "Speakers, sponsors and attendees of an event you went to.",
             "Members of a community, course or mastermind you belong to.",
@@ -667,7 +667,7 @@ export const round4Posts: Post[] = [
         heading: "GrowX speaks your language too",
         blocks: [
           p("Since version 2.4.7, GrowX itself is available in 21 languages, including Español, Português (Brasil), Français, Deutsch, Türkçe, Русский, العربية, हिन्दी, Bahasa Indonesia, Filipino, Tiếng Việt, ไทย, 日本語, 한국어 and Chinese. It picks your browser's language by itself, Arabic reads right to left, and your own posts are never translated. See the full list in [what's new](/whats-new)."),
-          p("Add accounts that post in your language as **sources**, and [smart auto follow](/features/twitter-auto-follow) follows their newest followers: people who read your language and care about your topic. **Best time to post** learns from your own posts and followers, wherever they live. " + TRY),
+          p("Add accounts that post in your language as **sources**, and [smart follow](/features/twitter-auto-follow) follows their newest followers: people who read your language and care about your topic. **Best time to post** learns from your own posts and followers, wherever they live. " + TRY),
         ],
       },
     ],

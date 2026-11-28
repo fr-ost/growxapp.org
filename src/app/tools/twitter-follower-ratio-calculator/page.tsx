@@ -45,7 +45,7 @@ export default function Page() {
       <h2 className="h-rule">Improve your ratio with GrowX</h2>
       <p>
         GrowX&apos;s <Link href="/features/twitter-unfollow-tool">unfollow tool</Link> finds accounts that don&apos;t follow you back or went quiet so
-        you can review and unfollow them at a safe pace, and its <Link href="/features/twitter-auto-follow">smart auto follow</Link> targets people
+        you can review and unfollow them at a safe pace, and its <Link href="/features/twitter-auto-follow">smart follow</Link> targets people
         likely to follow back, with a cap guard that pauses at your following limit instead of hammering it.
       </p>
     </ToolPage>

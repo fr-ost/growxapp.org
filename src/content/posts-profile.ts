@@ -137,8 +137,8 @@ export const profilePosts: Post[] = [
         heading: "Why a complete profile matters for follow-backs",
         blocks: [
           p("When you follow or reply to someone, many people check your profile before deciding whether to follow back. A default avatar, an empty bio and no posts look like a bot or a throwaway account, and plenty of people skip those. Growth tools that score accounts often make the same judgement."),
-          p("GrowX, a Chrome extension for growing on X, is one example. Its filters skip accounts without a profile photo, and its follow-back score counts a photo and a bio among its signals, so an account without a bio scores lower. That is how one tool rates accounts, not a statement about how X itself ranks anyone, but it reflects a common instinct: a complete profile looks like a real person who might follow back. The [Twitter auto follow page](/features/twitter-auto-follow) explains every signal."),
-          p("The practical lesson: finish your profile before you follow people at any scale, whether by hand or with [Twitter auto follow](/features/twitter-auto-follow). Every follow you send is an invitation to look at your profile."),
+          p("GrowX, a Chrome extension for growing on X, is one example. Its filters skip accounts without a profile photo, and its follow-back score counts a photo and a bio among its signals, so an account without a bio scores lower. That is how one tool rates accounts, not a statement about how X itself ranks anyone, but it reflects a common instinct: a complete profile looks like a real person who might follow back. The [Twitter smart follow page](/features/twitter-auto-follow) explains every signal."),
+          p("The practical lesson: finish your profile before you follow people at any scale, whether by hand or with [Twitter smart follow](/features/twitter-auto-follow). Every follow you send is an invitation to look at your profile."),
         ],
       },
       {
@@ -159,7 +159,7 @@ export const profilePosts: Post[] = [
         id: "try",
         heading: "Grow your X profile with GrowX",
         blocks: [
-          p(`${TRY} Once your profile is ready, the post scheduler and smart auto follow help the right people find it.`),
+          p(`${TRY} Once your profile is ready, the post scheduler and smart follow help the right people find it.`),
         ],
       },
     ],
@@ -286,7 +286,7 @@ export const profilePosts: Post[] = [
         heading: "How to fix a shadowban: what actually helps",
         blocks: [
           ol(
-            "**Pause automation.** Stop auto follow, auto unfollow and any bulk actions for a few days, whatever tool you use.",
+            "**Pause automation.** Stop smart follow, auto unfollow and any bulk actions for a few days, whatever tool you use.",
             "**Stop aggressive patterns.** No follow and unfollow churn, no mass tagging, no copy-and-paste replies.",
             "**Read X's notices.** If X tells you an account or a post was limited, follow its instructions. If it asks you to confirm an email address or phone number, or to remove a post, do it through X's own screens. If you think a decision is a mistake, appeal through X's Help Center.",
             "**Post normally.** Original posts at a steady, human pace and replies that add something. Normal activity is what rebuilds a normal pattern.",
@@ -308,7 +308,7 @@ export const profilePosts: Post[] = [
             "**Posting safety**: a daily post cap (20 by default), a minimum gap of 5 minutes between posts and a pause on any X warning.",
             "**Emergency stop**: press **Alt+Shift+S** to stop everything at once.",
           ),
-          p("GrowX never sends DMs, and it never replies to or likes other people's posts by itself. The [Twitter auto follow](/features/twitter-auto-follow) page lists every safety setting, and the guides to [X follow limits](/blog/mass-follow-twitter-limits) and [bulk following safely](/blog/mass-follow-twitter-limits) explain the paces in detail."),
+          p("GrowX never sends DMs, and it never replies to or likes other people's posts by itself. The [Twitter smart follow](/features/twitter-auto-follow) page lists every safety setting, and the guides to [X follow limits](/blog/mass-follow-twitter-limits) and [bulk following safely](/blog/mass-follow-twitter-limits) explain the paces in detail."),
           note("No tool can promise zero risk on X. GrowX lowers the chance of tripping limits, but you remain responsible for following X's rules."),
         ],
       },
@@ -349,7 +349,7 @@ export const profilePosts: Post[] = [
         a: "No. Only X knows how it treats your account, and checkers see the same public views you do. A manual check from an account that does not follow you is just as informative.",
       },
       {
-        q: "Can an auto follow tool get me shadowbanned?",
+        q: "Can a follow tool get me shadowbanned?",
         a: "Aggressive automation is one of the common causes, so pace matters. GrowX verifies follows, slows down after warnings and stops on locks or challenges, but no tool can promise zero risk on X.",
       },
       {
@@ -435,7 +435,7 @@ export const profilePosts: Post[] = [
         id: "growx-score",
         heading: "How GrowX scores follow back words",
         blocks: [
-          p("GrowX is a Chrome extension for X growth whose **smart auto follow** works the targeted way. You add source profiles in your niche, it follows each source's newest followers first, and it queues everyone else by a **follow-back score** from 1 to 99. The score looks at signals such as follow ratio, audience size, recent activity, account age, photo and bio, and **follow-back words in the bio**. The default minimum score is 55."),
+          p("GrowX is a Chrome extension for X growth whose **smart follow** works the targeted way. You add source profiles in your niche, it follows each source's newest followers first, and it queues everyone else by a **follow-back score** from 1 to 99. The score looks at signals such as follow ratio, audience size, recent activity, account age, photo and bio, and **follow-back words in the bio**. The default minimum score is 55."),
           p("Out of the box, the boost list includes words such as `follow back`, `f4f`, `ifb` and `mutuals`, because people who write them usually mean it. That can lift your follow-back rate, but it also tilts your queue towards F4F accounts. If you would rather build a real niche audience, change it:"),
           ul(
             "**Remove the F4F words** from the boost list in the Grow filters, so those bios are scored like everyone else.",
@@ -443,7 +443,7 @@ export const profilePosts: Post[] = [
             "**Use include keywords (Premium)** to require niche words in a bio, such as your industry or the tools you write about.",
             "**Choose sources carefully.** Niche sources matter more than any word list, and the source leaderboard shows the follow-back rate, retention and cost of each one.",
           ),
-          p("The [Twitter auto follow](/features/twitter-auto-follow) page explains every signal of the follow-back score and covers sources, filters and paces."),
+          p("The [Twitter smart follow](/features/twitter-auto-follow) page explains every signal of the follow-back score and covers sources, filters and paces."),
         ],
       },
       {
@@ -642,7 +642,7 @@ export const profilePosts: Post[] = [
     seoTitle: "Twitter Lists: How to Use X Lists (+ List Ideas)",
     title: "Twitter Lists Guide: How to Use X Lists to Follow Your Niche, Find Replies and Grow",
     description:
-      "How to use Twitter Lists on X: private vs public Lists, list ideas for your niche, finding reply chances, and using Lists as auto follow sources.",
+      "How to use Twitter Lists on X: private vs public Lists, list ideas for your niche, finding reply chances, and using Lists as smart follow sources.",
     excerpt:
       "Lists turn X into a set of focused feeds you control. Here is how to set them up, which Lists are worth making and how to use them to find conversations worth joining.",
     category: "Engage",
@@ -737,11 +737,11 @@ export const profilePosts: Post[] = [
       },
       {
         id: "growx-sources",
-        heading: "Lists as auto follow sources in GrowX",
+        heading: "Lists as smart follow sources in GrowX",
         blocks: [
-          p("GrowX is a Chrome extension for X (Twitter) growth. Its **smart auto follow** normally starts from source profiles: accounts in your niche whose newest followers it follows. On Premium, sources can also be a post's reposts, replies and likes, searches and #hashtags, and **X Lists**. With a List as a source, its members become follow candidates."),
+          p("GrowX is a Chrome extension for X (Twitter) growth. Its **smart follow** normally starts from source profiles: accounts in your niche whose newest followers it follows. On Premium, sources can also be a post's reposts, replies and likes, searches and #hashtags, and **X Lists**. With a List as a source, its members become follow candidates."),
           p("That makes a well-curated List a ready-made audience. A public List of active practitioners that someone in your niche has built can be a tighter group than the followers of one big account. Candidates from a List still go through the same filters (private accounts, missing photos, follower range, exclude keywords and more) and the follow-back score, and the same paces and safety stops apply. Accounts above your maximum followers filter, 8,000 by default, are skipped, so a List of celebrities makes a poor source."),
-          p("The **source leaderboard** shows the follow-back rate, retention and cost of each source, so you can tell whether a List is working and drop it if it is not. The [Twitter auto follow](/features/twitter-auto-follow) page covers sources and filters."),
+          p("The **source leaderboard** shows the follow-back rate, retention and cost of each source, so you can tell whether a List is working and drop it if it is not. The [Twitter smart follow](/features/twitter-auto-follow) page covers sources and filters."),
         ],
       },
       {
@@ -761,7 +761,7 @@ export const profilePosts: Post[] = [
         id: "try",
         heading: "Find your niche on X with GrowX",
         blocks: [
-          p(`${TRY} The list of fresh posts to reply to and the People list are part of the free plan, and X Lists as auto follow sources come with Premium.`),
+          p(`${TRY} The list of fresh posts to reply to and the People list are part of the free plan, and X Lists as smart follow sources come with Premium.`),
         ],
       },
     ],

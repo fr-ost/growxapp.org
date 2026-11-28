@@ -25,7 +25,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "What is GrowX?",
-        a: "GrowX is a Chrome extension that brings the main X (Twitter) growth jobs into one dashboard: smart auto follow, a post and thread scheduler, the GrowX AI writer, post analytics, an unfollower tracker, an AI Reply Assistant and cleanup tools for non-followers and inactive accounts.",
+        a: "GrowX is a Chrome extension that brings the main X (Twitter) growth jobs into one dashboard: smart follow, a post and thread scheduler, the GrowX AI writer, post analytics, an unfollower tracker, an AI Reply Assistant and cleanup tools for non-followers and inactive accounts.",
         more: { href: "/features", label: "See all features" },
       },
       {
@@ -60,7 +60,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "Is GrowX free?",
-        a: "Yes. The free plan is free forever and includes auto follow at the Slow pace (about 100 a day), sources and core filters, scheduling with up to 10 posts waiting, best time to post, 52 templates, fresh posts to reply to, analytics for your latest 30 posts, who followed back, the Growth Score and AI Growth Coach, 7 days of follower history, goals, List follow with up to 50 accounts at a time and the cleanup scan with up to 200 unfollows per run.",
+        a: "Yes. The free plan is free forever and includes smart follow at the Slow pace (about 100 a day), sources and core filters, scheduling with up to 10 posts waiting, best time to post, 52 templates, fresh posts to reply to, analytics for your latest 30 posts, who followed back, the Growth Score and AI Growth Coach, 7 days of follower history, goals, List follow with up to 50 accounts at a time and the cleanup scan with up to 200 unfollows per run.",
       },
       {
         q: "How much does GrowX Premium cost?",
@@ -126,13 +126,13 @@ export const faqGroups: FaqGroup[] = [
     ],
   },
   {
-    id: "auto-follow",
-    title: "Auto follow and safety",
+    id: "smart-follow",
+    title: "Smart follow and safety",
     items: [
       {
-        q: "How does GrowX auto follow work?",
+        q: "How does GrowX smart follow work?",
         a: "You add source profiles, accounts in your niche, or let GrowX find them for you. GrowX follows the newest followers of those sources first, then everyone else in order of a follow-back score from 1 to 99 (minimum 55 by default), one account at a time with random delays, breaks and caps.",
-        more: { href: "/features/twitter-auto-follow", label: "Smart auto follow" },
+        more: { href: "/features/twitter-auto-follow", label: "Smart follow" },
       },
       {
         q: "Can GrowX follow a list of accounts I already have?",
@@ -158,11 +158,11 @@ export const faqGroups: FaqGroup[] = [
         a: "GrowX backs off automatically: it lowers its limits and rests before continuing, and posting pauses too. If you are signed out, the account is locked or X shows repeated automation warnings, it stops completely and never clicks through a challenge.",
       },
       {
-        q: "Does auto follow keep running if I close the X tab?",
+        q: "Does smart follow keep running if I close the X tab?",
         a: "Yes. The engine runs in the extension's background and keeps going until you press Stop, and it resumes after Chrome restarts. Chrome itself has to stay open, and GrowX keeps the computer awake while it runs.",
       },
       {
-        q: "Why did auto follow stop following people?",
+        q: "Why did smart follow stop following people?",
         a: "Common reasons: you reached the daily or hourly cap, you are outside your active hours, the following-cap guard stopped it near X's following limit (5,000, or about 10% above your follower count), X showed a warning, or you were signed out. The popup shows the current state and when it will continue.",
         more: { href: "/tools/twitter-follower-ratio-calculator", label: "Check your following limit" },
       },

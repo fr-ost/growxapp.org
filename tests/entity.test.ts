@@ -8,7 +8,7 @@ import { CWS_URL } from "@/lib/cws";
 describe("one GrowX entity, described the same way everywhere", () => {
   it("has one canonical definition", () => {
     expect(site.definition).toBe(
-      "GrowX is a Chrome extension for X (Twitter) that grows your account with safe auto follow, a post scheduler, on-device AI writing and replies, analytics, and an unfollower tracker. It is free to start.",
+      "GrowX is a Chrome extension for X (Twitter) that grows your account with safe smart follow, a post scheduler, on-device AI writing and replies, analytics, and an unfollower tracker. It is free to start.",
     );
     expect(organizationLd.description).toBe(site.definition);
     expect(softwareLd.description).toBe(site.definition);

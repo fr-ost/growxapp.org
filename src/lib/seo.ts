@@ -8,7 +8,7 @@ export const baseKeywords = [
   "Twitter growth tool",
   "grow on Twitter",
   "grow X followers",
-  "X auto follow",
+  "X smart follow",
   "Twitter scheduler",
   "Twitter analytics",
   "Chrome extension for Twitter",

@@ -46,7 +46,7 @@ const chapters: Chapter[] = [
     ],
     image: "/screens/grow-251.webp",
     alt: "GrowX Grow page: Sources and pace with the Slow (free forever), Balanced, Turbo, X Premium and Custom presets",
-    links: [{ href: "/features/twitter-auto-follow", label: "Smart auto follow" }],
+    links: [{ href: "/features/twitter-auto-follow", label: "Smart follow" }],
     ring: { l: 11, t: 61, w: 88, h: 17 },
     chip: "Slow ~100 a day, free forever",
   },

@@ -106,7 +106,7 @@ export const round5Posts: Post[] = [
           p("Followers also come from the people you follow and the groups you join, as long as you choose them well."),
           ul(
             "**19. Follow active people in your niche.** When you follow someone, they may look at your profile, and if it matches their interests some will follow back. Keep it to a human pace; the guide to the [Twitter follow limit per day](/blog/mass-follow-twitter-limits) covers delays and daily limits.",
-            "**20. Follow the newest followers of accounts in your niche.** Someone who followed a niche account a few hours ago is active and interested in the topic right now. This is how GrowX [smart auto follow](/features/twitter-auto-follow) picks people.",
+            "**20. Follow the newest followers of accounts in your niche.** Someone who followed a niche account a few hours ago is active and interested in the topic right now. This is how GrowX [smart follow](/features/twitter-auto-follow) picks people.",
             "**21. Join X Communities for your topic.** Posts inside a community reach people who chose that topic. The [X Communities guide](/blog/x-communities-guide) explains how to contribute without spamming.",
             "**22. Build a small peer circle.** A few people at your level who genuinely read and reply to each other help everyone get started. Keep it voluntary; coordinated like-trading is a different thing, explained in [engagement groups](/blog/twitter-engagement-groups).",
             "**23. Keep your key accounts in an X List.** A private list of the 30 or 50 accounts you most want to build relationships with makes it easy to see their posts first and reply early. See the [X Lists guide](/blog/twitter-lists-guide).",
@@ -160,7 +160,7 @@ export const round5Posts: Post[] = [
           ul(
             "**Monday (30 minutes):** write the week's posts and queue them for your best hours.",
             "**Every day (15 minutes):** reply early to three to five fresh posts in your niche, and answer everyone who replied to you.",
-            "**Every day (in the background):** follow relevant people at a slow, human pace. GrowX smart auto follow can do this while Chrome is open.",
+            "**Every day (in the background):** follow relevant people at a slow, human pace. GrowX smart follow can do this while Chrome is open.",
             "**Friday (15 minutes):** check which posts and which follows brought followers and who unfollowed you, then change one thing for next week.",
             "**Every two weeks:** review the accounts that never followed back and unfollow them at a safe pace.",
           ),
@@ -174,7 +174,7 @@ export const round5Posts: Post[] = [
         blocks: [
           p("Most of these tactics are habits only you can build: your profile, your posts, your replies. GrowX, a Chrome extension for X, takes over the repetitive parts so you have more time for them."),
           ul(
-            "**Grow**: [smart auto follow](/features/twitter-auto-follow) follows the newest followers of your source accounts and ranks everyone else by a follow-back score from 1 to 99, with random delays, breaks and daily caps. The **source leaderboard** shows the follow-back rate, retention and cost of each source.",
+            "**Grow**: [smart follow](/features/twitter-auto-follow) follows the newest followers of your source accounts and ranks everyone else by a follow-back score from 1 to 99, with random delays, breaks and daily caps. The **source leaderboard** shows the follow-back rate, retention and cost of each source.",
             "**AI Creator Studio**: a [post scheduler](/features/twitter-post-scheduler) for posts and threads (up to 25 parts and 4 images per post) with queue slots (09:00, 13:00 and 18:30 by default), a best-time-to-post heat map built from your own posts and 52 templates. The free plan keeps up to 10 posts waiting; Premium removes the limit and adds GrowX AI, which drafts on your own computer. The [AI Reply Assistant](/features/twitter-reply-targets) lists fresh posts from your sources and VIPs so you can reply early. Nothing is sent until you press the button.",
             "**Analytics**: who followed you back, a Growth Score, post analytics, **What works** for topics and formats, a daily follower tracker and, on Premium, which posts brought followers.",
             "**Goals**: daily goals for posts, replies and new followers, streaks and milestones, and a monthly goal planner that shows the daily pace a target would need.",
@@ -192,7 +192,7 @@ export const round5Posts: Post[] = [
       { q: "Is it better to follow people or to post?", a: "Both. Posting gives people a reason to follow you; following relevant people and replying early tell them you exist. GrowX schedules your posts and automates the following part, so your own time goes into writing and conversations." },
       { q: "Do I need a paid X subscription to grow?", a: "No. Free X accounts grow the same way: a clear profile, regular posts, early replies and relevant follows. GrowX works with free X accounts. It also has an X Premium pace (part of GrowX Premium) for accounts with X's own Premium subscription, because those accounts have higher platform limits." },
       { q: "Should I buy Twitter followers?", a: "No. Bought followers don't read or engage, X can remove them, and they make your account look less credible to the real people who visit your profile." },
-      { q: "Is auto following against X's rules?", a: "X restricts spam-like and aggressive automation, and its rules can change, so read them yourself. GrowX is built to be conservative: human-like pacing, caps and hard stops. You stay responsible for how you use it." },
+      { q: "Is following with a tool against X's rules?", a: "X restricts spam-like and aggressive automation, and its rules can change, so read them yourself. GrowX is built to be conservative: human-like pacing, caps and hard stops. You stay responsible for how you use it." },
       { q: "Does GrowX get me followers automatically?", a: "GrowX follows relevant people at a paced rhythm, schedules your posts and shows what works, but whether people follow you still depends on your profile and posts. No tool can promise zero risk on X." },
       { q: "Can GrowX post for me?", a: "Only what you schedule. Scheduled posts go out at the time or queue slot you chose, with a daily cap and a minimum gap between posts. A post that is more than 6 hours late, for example because your computer was off, is never posted by itself; it waits as \"missed\" for you to decide." },
     ],
@@ -544,7 +544,7 @@ export const round5Posts: Post[] = [
         blocks: [
           ul(
             "**Check before you follow.** A quick look at the latest post date saves a cleanup later.",
-            "**Use activity filters.** GrowX [smart auto follow](/features/twitter-auto-follow) skips accounts that haven't been active recently (45 days by default) and accounts with fewer than 5 posts, among its free filters.",
+            "**Use activity filters.** GrowX [smart follow](/features/twitter-auto-follow) skips accounts that haven't been active recently (45 days by default) and accounts with fewer than 5 posts, among its free filters.",
             "**Let automatic cleanup handle GrowX's own follows (Premium).** It unfollows accounts GrowX followed that didn't follow back after 2, 5 or 7 days, only during autopilot breaks and within the same 30-an-hour and 200-a-day caps, and never touches accounts you followed yourself or imported.",
             "**Repeat the inactive scan every few months.** Accounts go quiet all the time; a 365-day pass once or twice a year keeps the list current with little effort.",
           ),
@@ -597,7 +597,7 @@ export const round5Posts: Post[] = [
         blocks: [
           p("GrowX is a Chrome extension for growing on X. It brings the daily jobs of an X account into one dashboard that works inside your own signed-in x.com tab:"),
           ul(
-            "**Grow**: [smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche and ranks everyone else by a follow-back score from 1 to 99, with the Slow pace (about 100 a day) on the free plan. [List follow](/features/twitter-list-follow) follows exactly the accounts on your own list.",
+            "**Grow**: [smart follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche and ranks everyone else by a follow-back score from 1 to 99, with the Slow pace (about 100 a day) on the free plan. [List follow](/features/twitter-list-follow) follows exactly the accounts on your own list.",
             "**AI Creator Studio**: a [post scheduler](/features/twitter-post-scheduler) for posts and threads with queue slots, a best-time-to-post heat map, a calendar, drafts and 52 templates.",
             "**GrowX AI (Premium)**: Write, Improve, Hooks, Thread it and AI replies, on your own computer with Chrome's built-in AI model.",
             "**AI Reply Assistant** (in AI Creator Studio): [fresh posts](/features/twitter-reply-targets) so you can reply early. Likes and replies are only sent when you press the button, and GrowX never sends DMs.",
@@ -605,7 +605,7 @@ export const round5Posts: Post[] = [
             "**Cleanup**: find accounts that don't follow back or are inactive and unfollow them at a safe pace.",
           ),
           p("GrowX has a free plan forever. Premium costs $1.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid with no automatic renewal, and every Premium feature can be tried free for 30 days without a card. See [pricing](/pricing)."),
-          note("Honest limits: because GrowX works in your browser, scheduled posts and auto follow need the computer on with Chrome open. GrowX is built only for X, so it won't post to other networks. And no tool can promise zero risk on X; GrowX slows down by itself after any warning and stops if your account needs attention."),
+          note("Honest limits: because GrowX works in your browser, scheduled posts and smart follow need the computer on with Chrome open. GrowX is built only for X, so it won't post to other networks. And no tool can promise zero risk on X; GrowX slows down by itself after any warning and stops if your account needs attention."),
         ],
       },
       {
@@ -683,7 +683,7 @@ export const round5Posts: Post[] = [
         id: "how-many",
         heading: "How many extensions is too many?",
         blocks: [
-          p("Every extension that runs on x.com adds code to the page, and two tools doing the same job can collide. Never run two auto-follow or auto-unfollow tools at the same time: they don't know about each other's pace, so together they can go faster than either would alone. Let only one tool publish a given post, so nothing goes out twice."),
+          p("Every extension that runs on x.com adds code to the page, and two tools doing the same job can collide. Never run two follow or unfollow tools at the same time: they don't know about each other's pace, so together they can go faster than either would alone. Let only one tool publish a given post, so nothing goes out twice."),
           p("A good setup is one tool per job, plus a habit of removing anything you haven't used in a month. Fewer extensions also means fewer places that can read the pages you visit."),
         ],
       },
@@ -858,11 +858,11 @@ export const round5Posts: Post[] = [
           ul(
             "**Goals**: the monthly goal planner, daily goals for posts, replies and new followers, and streaks and milestones keep the daily checklist honest.",
             "**AI Creator Studio**: queue slots, a best-time-to-post heat map from your own posts and followers, a calendar, drafts and 52 templates (see the [post scheduler](/features/twitter-post-scheduler)), and the [AI Reply Assistant](/features/twitter-reply-targets), which lists fresh posts from your sources and VIPs, ranked by freshness and how fast they take off.",
-            "**Grow**: [smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche. Slow is the free pace and a good start for a quiet or young account, with warm-up turned on; Balanced and the faster paces come with Premium.",
+            "**Grow**: [smart follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche. Slow is the free pace and a good start for a quiet or young account, with warm-up turned on; Balanced and the faster paces come with Premium.",
             "**Analytics**: who followed back, your Growth Score and the AI Growth Coach's next steps, post analytics, what works and a daily follower tracker. Premium adds which posts brought followers and a weekly report every Monday, handy for the weekly review.",
             "**Cleanup and evergreen**: unfollow non-followers and inactive accounts at a safe pace, and with Premium let evergreen recycling bring your best posts back with variants.",
           ),
-          p("Scheduled posts and auto follow run from your own Chrome, so keep the computer on with Chrome open when they are due. " + TRY),
+          p("Scheduled posts and smart follow run from your own Chrome, so keep the computer on with Chrome open when they are due. " + TRY),
         ],
       },
     ],

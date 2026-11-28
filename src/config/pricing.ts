@@ -77,7 +77,7 @@ export const pricingTiers: readonly PricingTier[] = [
  * the tiers above), so the page and the structured data can never drift apart.
  */
 export const PLAN_SUMMARY: Record<PricingTierId, string> = {
-  FREE: "Free forever: auto follow at the Slow pace (about 100 a day), up to 10 scheduled posts, analytics for your latest 30 posts, who followed back and 7 days of follower history.",
+  FREE: "Free forever: smart follow at the Slow pace (about 100 a day), up to 10 scheduled posts, analytics for your latest 30 posts, who followed back and 7 days of follower history.",
   PRO_MONTHLY: "Premium for 30 days, prepaid in crypto. Does not renew automatically.",
   PRO_YEARLY: "Premium for 365 days, prepaid in crypto. Does not renew automatically.",
   PRO_LIFETIME: "Premium for life, one payment in crypto.",

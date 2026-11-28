@@ -4,7 +4,7 @@ export const alt = "GrowX: the Chrome extension for X (Twitter) growth";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const chips = ["Smart auto follow", "Post scheduler", "GrowX AI writer", "Analytics", "Unfollower tracker"];
+const chips = ["Smart follow", "Post scheduler", "GrowX AI writer", "Analytics", "Unfollower tracker"];
 
 export default function OgImage() {
   return new ImageResponse(

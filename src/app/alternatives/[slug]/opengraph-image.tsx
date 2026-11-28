@@ -16,6 +16,6 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     kicker: `GrowX · ${page?.name ?? "Tool"} alternative`,
     title: page ? `${page.name} vs GrowX` : "GrowX compared",
     subtitle: page?.blurb,
-    chips: ["No X password", "On-device AI", "Smart auto follow", "Prepaid, no auto-renew"],
+    chips: ["No X password", "On-device AI", "Smart follow", "Prepaid, no auto-renew"],
   });
 }

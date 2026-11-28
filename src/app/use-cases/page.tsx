@@ -51,7 +51,7 @@ export default function UseCasesPage() {
         }
       >
         <p>
-          GrowX is a Chrome extension that grows an X (Twitter) account with safe auto follow, scheduling, on-device AI writing and replies,
+          GrowX is a Chrome extension that grows an X (Twitter) account with safe smart follow, scheduling, on-device AI writing and replies,
           analytics and an unfollower tracker. The same tools fit different accounts in different ways. Pick the case closest to yours for a
           concrete plan.
         </p>

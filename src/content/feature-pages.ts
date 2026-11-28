@@ -8,24 +8,24 @@ import type { FeaturePage } from "./feature-types";
 export const featurePages: FeaturePage[] = [
   {
     slug: "twitter-auto-follow",
-    nav: "Smart auto follow",
+    nav: "Smart follow",
     blurb: "Follow the newest followers of accounts in your niche, scored and paced like a person.",
     icon: "target",
-    seoTitle: "Twitter Auto Follow Tool: Smart X Auto Follow Extension",
+    seoTitle: "Twitter Follow Tool: Smart Follow for X Growth",
     description:
-      "GrowX is a Twitter auto follow Chrome extension: it follows the newest followers of accounts in your niche, scored 1-99 for follow-back, at a human pace.",
+      "GrowX is a smart Twitter follow Chrome extension: it follows the newest followers of accounts in your niche, scored 1-99 for follow-back, at a human pace.",
     keywords: [
-      "Twitter auto follow",
-      "X auto follow tool",
-      "auto follow Chrome extension",
-      "auto follow on X",
+      "Twitter follow tool",
+      "X follow tool",
+      "smart follow Chrome extension",
+      "smart follow on X",
       "Twitter follow back",
       "follow-back score",
       "Twitter growth tool",
       "GrowX",
     ],
-    eyebrow: "X auto follow",
-    h1: "Twitter auto follow that targets people likely to follow back",
+    eyebrow: "X smart follow",
+    h1: "A Twitter follow tool that targets people likely to follow back",
     lead:
       "GrowX follows the newest followers of accounts in your niche, scores every candidate for follow-back likelihood and works through the queue one account at a time, with random delays, breaks and caps. It runs inside your own signed-in x.com session in Chrome.",
     image: { src: "/screens/grow-251.webp", alt: "GrowX Grow page with Find sources for me, the Slow (free forever), Balanced, Turbo, X Premium and Custom pace presets and safety badges" },
@@ -73,9 +73,9 @@ export const featurePages: FeaturePage[] = [
     ],
     sections: [
       {
-        heading: "How GrowX auto follow on Twitter finds the right people",
+        heading: "How GrowX smart follow on Twitter finds the right people",
         paragraphs: [
-          "Many auto follow tools follow whoever shows up in a search. GrowX starts from **source profiles**: accounts your ideal audience already follows. It reads each source's newest followers, because someone who followed a niche account minutes or hours ago is active right now and clearly interested in the topic. If you are not sure which sources to use, **Find sources for me** checks the accounts you already follow and ranks them by how active, mid-sized and follow-back-prone their audiences are.",
+          "Many follow tools follow whoever shows up in a search. GrowX starts from **source profiles**: accounts your ideal audience already follows. It reads each source's newest followers, because someone who followed a niche account minutes or hours ago is active right now and clearly interested in the topic. If you are not sure which sources to use, **Find sources for me** checks the accounts you already follow and ranks them by how active, mid-sized and follow-back-prone their audiences are.",
           "**Recent followers first**: the newest followers of each source (the top 50 of the list by default) are followed before anyone else. They skip the score but still pass the safety checks: no private accounts, no accounts without a photo or posts, no giant accounts and nothing that matches your exclude keywords. Everyone else goes into a queue of about 250 candidates sorted by score. Sources are re-read every hour and candidates older than 72 hours are dropped, so the queue stays fresh.",
           "With **Premium** you can add more source types: the people who reposted, replied to or liked a specific post, the results of a search or #hashtag, and the members of an X List. The replies under a popular post in your niche are a strong source, because those people are engaged with exactly your topic at that moment.",
         ],
@@ -108,7 +108,7 @@ export const featurePages: FeaturePage[] = [
         heading: "Pace presets and safety controls",
         paragraphs: [
           "GrowX follows one account at a time from the extension's background, so it keeps working when the popup is closed and resumes after Chrome restarts. The pace preset sets the delay between follows, how often it rests and the rolling caps. **Slow** (about 100 a day, 50 to 120 seconds apart) is free forever and gentle on new accounts. **Balanced** (about 280 a day) is recommended for most accounts, **Turbo** (about 390) is for aged accounts and the **X Premium** pace (about 800) is only for accounts with X Premium; these three come with GrowX Premium and the 30-day trial.",
-          "These controls lower risk; they cannot remove it. **No tool can promise zero risk on X**, and X can change its limits at any time. Start on Slow with warm-up turned on for a new or quiet account, watch for warnings, and move up only after a few days without any. See [how GrowX auto follow works](/how-it-works) for the full pacing logic.",
+          "These controls lower risk; they cannot remove it. **No tool can promise zero risk on X**, and X can change its limits at any time. Start on Slow with warm-up turned on for a new or quiet account, watch for warnings, and move up only after a few days without any. See [how GrowX smart follow works](/how-it-works) for the full pacing logic.",
         ],
         bullets: [
           "Random delays, a break every few follows and occasional longer pauses",
@@ -128,7 +128,7 @@ export const featurePages: FeaturePage[] = [
         ],
       },
       {
-        heading: "Auto follow vs. following by hand",
+        heading: "Smart follow vs. following by hand",
         paragraphs: [
           "Following by hand works, but it is slow and inconsistent: you scroll a big account's followers, open profiles one by one and guess who might follow back. Most of the time goes into checking profiles rather than deciding. GrowX runs the same checks you would (photo, bio, activity, ratio, audience size) on every candidate, keeps the decisions consistent and spreads the follows across the day instead of doing them in a burst.",
           "It also shows which sources are worth keeping. The **source leaderboard** lists the follow-back rate, retention and cost of each source, so you can drop the ones that bring nobody. With Premium, **auto-replace weak sources** retires a source after a fair trial and swaps in the best auto-found one, and you can restore it later. Pair the autopilot with a regular [cleanup of non-followers](/features/twitter-unfollow-tool) to keep your following count healthy.",
@@ -153,19 +153,19 @@ export const featurePages: FeaturePage[] = [
     },
     faq: [
       {
-        q: "Is auto follow on Twitter (X) safe?",
+        q: "Is smart follow on Twitter (X) safe?",
         a: "No tool can promise zero risk on X. GrowX lowers the risk with random delays, breaks, hourly and daily caps, warm-up, an automatic slow-down after any X warning and an emergency stop (Alt+Shift+S).",
       },
       {
-        q: "How many people can I auto follow per day on X?",
+        q: "How many people can I follow per day on X with GrowX?",
         a: "GrowX's free Slow pace aims for about 100 a day. With Premium, Balanced aims for about 280, Turbo about 390 and the X Premium pace about 800 (X Premium accounts only). X's own limits can change, so start low and move up only after clean days.",
       },
       {
-        q: "Does the GrowX auto follow extension need my X password?",
+        q: "Does GrowX smart follow need my X password?",
         a: "No. GrowX works inside the x.com session you are already signed in to in Chrome. It never asks for your X password and does not use X OAuth.",
       },
       {
-        q: "Does auto follow keep running when I close the popup?",
+        q: "Does smart follow keep running when I close the popup?",
         a: "Yes. It runs in the extension's background service worker while Chrome is open, keeps the computer awake while it runs and resumes after Chrome restarts.",
       },
       {
@@ -173,11 +173,11 @@ export const featurePages: FeaturePage[] = [
         a: "Only if you turn on automatic cleanup (Premium), which unfollows GrowX's own follows that did not follow back after 2, 5 or 7 days. Accounts you followed yourself or imported are never touched.",
       },
       {
-        q: "Is there a free Twitter auto follow tool?",
-        a: "Yes. GrowX's smart auto follow is free forever on the Slow pace (about 100 follows a day), with source profiles, Find sources for me, recent followers first, the follow-back score, core filters, a never-follow list, the source leaderboard and every safety control. Premium adds the Balanced, Turbo and X Premium paces, the smart score, more source types, advanced filters, list import and auto-replace for weak sources, all included in the free 30-day trial.",
+        q: "Is there a free smart Twitter follow tool?",
+        a: "Yes. GrowX's smart follow is free forever on the Slow pace (about 100 follows a day), with source profiles, Find sources for me, recent followers first, the follow-back score, core filters, a never-follow list, the source leaderboard and every safety control. Premium adds the Balanced, Turbo and X Premium paces, the smart score, more source types, advanced filters, list import and auto-replace for weak sources, all included in the free 30-day trial.",
       },
     ],
-    xHeading: "Auto follow on X that picks the right people",
+    xHeading: "Smart follow on X that picks the right people",
     limits: [
       { label: "Pace presets", free: "Slow (~100/day), free forever", premium: "Also Balanced (~280/day), Turbo (~390/day), X Premium (~800/day) and custom paces faster than Slow" },
       { label: "Follow-back score", free: "1-99 score with core filters", premium: "Plus a smart score trained on your own follow-backs" },
@@ -930,7 +930,7 @@ export const featurePages: FeaturePage[] = [
       {
         heading: "Automatic cleanup for GrowX follows (Premium)",
         paragraphs: [
-          "If you use the [auto follow](/features/twitter-auto-follow) autopilot, your following count grows quickly. **Automatic cleanup** keeps it in balance: it unfollows accounts GrowX followed for you that did not follow back after 2, 5 or 7 days, whichever you choose. It only runs during autopilot breaks, waits 40 to 90 seconds between unfollows and stays within the same caps of 30 an hour and 200 a day.",
+          "If you use the [smart follow](/features/twitter-auto-follow) autopilot, your following count grows quickly. **Automatic cleanup** keeps it in balance: it unfollows accounts GrowX followed for you that did not follow back after 2, 5 or 7 days, whichever you choose. It only runs during autopilot breaks, waits 40 to 90 seconds between unfollows and stays within the same caps of 30 an hour and 200 a day.",
           "It never touches accounts you followed yourself or accounts you imported, so your hand-picked follows stay put. That separation matters: the people you chose to follow are not part of a numbers game, and cleanup should only reverse what automation did. Read [how to unfollow non-followers](/blog/unfollow-non-followers-twitter) for when to clean up and how often.",
         ],
       },
@@ -1052,7 +1052,7 @@ export const featurePages: FeaturePage[] = [
     steps: [
       {
         title: "Choose who to watch",
-        text: "Your auto follow sources are already included. Add VIPs and anyone else whose posts you want to reply to.",
+        text: "Your smart follow sources are already included. Add VIPs and anyone else whose posts you want to reply to.",
       },
       {
         title: "Open the AI Reply Assistant",
@@ -1068,7 +1068,7 @@ export const featurePages: FeaturePage[] = [
         heading: "Why replying early works on X",
         paragraphs: [
           "A good reply under a popular post can be read by many more people than a post from a small account, and some of those readers click through to profiles that add something useful. Timing matters: replies posted while a post is still fresh have a better chance of being seen near the top, while a reply added hours later often sits below many others.",
-          "The hard part is noticing those posts in time and then writing something worth reading, fast. GrowX does the watching: it keeps posts younger than 120 minutes by default from your [auto follow](/features/twitter-auto-follow) sources, your VIPs and anyone you add, and ranks each one by freshness and how fast it is taking off. Those sources are the accounts your ideal audience already follows, so a visible reply there puts you in front of the same people GrowX is following for you.",
+          "The hard part is noticing those posts in time and then writing something worth reading, fast. GrowX does the watching: it keeps posts younger than 120 minutes by default from your [smart follow](/features/twitter-auto-follow) sources, your VIPs and anyone you add, and ranks each one by freshness and how fast it is taking off. Those sources are the accounts your ideal audience already follows, so a visible reply there puts you in front of the same people GrowX is following for you.",
         ],
       },
       {
@@ -1217,7 +1217,7 @@ export const featurePages: FeaturePage[] = [
       {
         heading: "When to use List follow instead of the autopilot",
         paragraphs: [
-          "The [smart auto follow](/features/twitter-auto-follow) autopilot finds people for you: it reads the newest followers of accounts in your niche and ranks them by a follow-back score. **List follow** is for when you already know exactly who you want to follow: speakers from an event, members of a community, people from a spreadsheet you built, or accounts a colleague shared with you.",
+          "The [smart follow](/features/twitter-auto-follow) autopilot finds people for you: it reads the newest followers of accounts in your niche and ranks them by a follow-back score. **List follow** is for when you already know exactly who you want to follow: speakers from an event, members of a community, people from a spreadsheet you built, or accounts a colleague shared with you.",
           "The two are separate. List follow has its own page in the dashboard sidebar and its own Start button, and only one of them runs at a time, so your account never follows from two queues at once.",
         ],
       },
@@ -1243,7 +1243,7 @@ export const featurePages: FeaturePage[] = [
     ],
     plans: {
       free: ["List follow with up to 50 accounts at a time", "Paste, CSV or TXT import", "The free Slow pace and the same safety as the autopilot", "Retry, export and Stop without losing progress"],
-      premium: ["Lists of up to 5,000 accounts", "Balanced, Turbo and X Premium paces", "Everything in smart auto follow Premium"],
+      premium: ["Lists of up to 5,000 accounts", "Balanced, Turbo and X Premium paces", "Everything in smart follow Premium"],
     },
     faq: [
       { q: "How do I follow a list of Twitter accounts?", a: "Open List follow in the GrowX dashboard, paste the usernames or profile links or upload a CSV or TXT file, and press Start. GrowX follows exactly those accounts at your pace and shows the result for each one." },
@@ -1253,7 +1253,7 @@ export const featurePages: FeaturePage[] = [
       { q: "What happens to protected or suspended accounts on my list?", a: "A protected account gets a follow request and is marked requested. Accounts that are not found, suspended, blocked or already followed are skipped, with the reason shown next to each one." },
       {
         q: "Can I follow all members of an X (Twitter) List?",
-        a: "Not with List follow: it reads usernames, @mentions and profile or post links, not List links. To follow the members of an X List, add the List as a source in smart auto follow (Premium). The autopilot then works through its members with your filters and pace.",
+        a: "Not with List follow: it reads usernames, @mentions and profile or post links, not List links. To follow the members of an X List, add the List as a source in smart follow (Premium). The autopilot then works through its members with your filters and pace.",
       },
     ],
     xHeading: "List follow: follow a whole list on X at a safe pace",

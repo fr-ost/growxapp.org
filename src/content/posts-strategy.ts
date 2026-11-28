@@ -142,7 +142,7 @@ export const strategyPosts: Post[] = [
             "**Scheduler and best time to post.** The [post scheduler](/features/twitter-post-scheduler) has queue slots and a week by 24-hour heat map built from your own posts' engagement and from when your followers are active.",
             "**AI Reply Assistant.** The [AI Reply Assistant](/features/twitter-reply-targets) collects fresh posts (younger than 120 minutes by default) from your sources, VIPs and anyone you add, ranked by freshness and how fast they are taking off. GrowX never replies or likes by itself; you write the reply and press the button.",
             "**Analytics.** Post analytics show views, likes, reposts, replies, bookmarks and engagement rate for your recent posts (your latest 30 on the free plan), and **What works** compares topics and formats.",
-            "**Safe pacing.** Auto follow uses random delays, breaks and hourly and daily caps, and posting has a daily cap (20 by default) and a 5-minute minimum gap. Both slow down or pause when X shows a warning.",
+            "**Safe pacing.** Smart follow uses random delays, breaks and hourly and daily caps, and posting has a daily cap (20 by default) and a 5-minute minimum gap. Both slow down or pause when X shows a warning.",
           ),
           note("No tool can promise zero risk on X. GrowX is designed to respect the limits X signals, but you remain responsible for following X's rules."),
         ],
@@ -856,7 +856,7 @@ export const strategyPosts: Post[] = [
         id: "growx",
         heading: "Hashtags as a source of people to follow in GrowX",
         blocks: [
-          p("Hashtags are also a way to find people. Someone who posts under a niche tag today is active and interested in that topic, which makes them a good candidate to follow. GrowX's [smart auto follow](/features/twitter-auto-follow) can use **searches and #hashtags as sources** on Premium, alongside source profiles, a post's reposts, replies and likes, and X Lists."),
+          p("Hashtags are also a way to find people. Someone who posts under a niche tag today is active and interested in that topic, which makes them a good candidate to follow. GrowX's [smart follow](/features/twitter-auto-follow) can use **searches and #hashtags as sources** on Premium, alongside source profiles, a post's reposts, replies and likes, and X Lists."),
           p("Keywords also shape who GrowX follows from any source:"),
           ul(
             "**Follow-back boost words.** A bio with follow-back words, such as \"follow back\", \"mutuals\" or #followback, raises an account's follow-back score, because those accounts are more likely to follow back. The score also weighs recent activity, account age and profile quality, and you can edit the boost list.",
@@ -894,7 +894,7 @@ export const strategyPosts: Post[] = [
       },
       {
         q: "Can GrowX find people to follow from a hashtag?",
-        a: "Yes. On Premium, GrowX's auto follow can use searches and #hashtags as sources, and candidates still pass your filters and GrowX's safety checks, with follows paced at a human speed.",
+        a: "Yes. On Premium, GrowX's smart follow can use searches and #hashtags as sources, and candidates still pass your filters and GrowX's safety checks, with follows paced at a human speed.",
       },
     ],
   },
