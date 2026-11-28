@@ -51,7 +51,7 @@ export const useCases: UseCase[] = [
       "Web3 Twitter growth",
       "grow a Web3 project on X",
       "crypto KOL growth on X",
-      "crypto Twitter follow tool",
+      "crypto Twitter auto follow",
     ],
     eyebrow: "Crypto and Web3",
     h1: "How to grow on crypto Twitter without looking like a bot",
@@ -82,7 +82,7 @@ export const useCases: UseCase[] = [
         id: "big-account-followers",
         heading: "Should I follow the followers of big crypto accounts?",
         paragraphs: [
-          "It is the most direct way to reach people who care about crypto right now. Add those accounts as **source profiles**, and the [smart follow](/features/twitter-auto-follow) autopilot follows their **newest followers** first, because they are active today. Everyone else is scored from 1 to 99 for follow-back and followed only above your minimum, 55 by default.",
+          "It is the most direct way to reach people who care about crypto right now. Add those accounts as **source profiles**, and the [auto follow](/features/twitter-auto-follow) autopilot follows their **newest followers** first, because they are active today. Everyone else is scored from 1 to 99 for follow-back and followed only above your minimum, 55 by default.",
           "The biggest accounts also attract bots and people who never follow back, so mix one or two of them with mid-sized accounts in your exact lane, or press **Find sources for me**. The **source leaderboard** shows each source's follow-back rate, retention and cost, so you keep the ones that work.",
           "Safety checks skip private accounts, accounts without a photo or posts, giant accounts and bios that match your exclude keywords. Scored candidates must also be at least 30 days old and active in the last 45 days, by default. With **Premium**, a post's replies, reposts and likes, searches, #hashtags and X Lists can be sources too.",
         ],
@@ -234,7 +234,7 @@ export const useCases: UseCase[] = [
         id: "who-to-follow",
         heading: "Who should a new account follow?",
         paragraphs: [
-          "People who already care about your topic. Add 3 to 5 accounts in your niche as sources, and the [smart follow](/features/twitter-auto-follow) autopilot follows their newest followers first, then other candidates that clear your minimum follow-back score (55 by default). Mid-sized, closely related sources usually beat one giant account whose crowd does not care about your niche.",
+          "People who already care about your topic. Add 3 to 5 accounts in your niche as sources, and the [auto follow](/features/twitter-auto-follow) autopilot follows their newest followers first, then other candidates that clear your minimum follow-back score (55 by default). Mid-sized, closely related sources usually beat one giant account whose crowd does not care about your niche.",
           "**Find sources for me** suggests sources from the accounts you already follow, which is why a few hand-picked follows help on a fresh account. At first the standard score does the work: the **smart score** (Premium) learns from your own follow-backs, but only after about 80 settled follows with at least 12 follow-backs and 12 that did not follow back.",
         ],
       },
@@ -390,7 +390,7 @@ export const useCases: UseCase[] = [
         id: "reach-customers",
         heading: "How do I reach customers, not only other builders?",
         paragraphs: [
-          "A common trap: other founders cheer you on but never buy. Make some posts about the problem you solve, in your customers' words, not only about your build process. If you use [smart follow](/features/twitter-auto-follow), add sources your customers follow, such as accounts in their industry, and let **Who followed back** and the source leaderboard show which sources bring people who stay.",
+          "A common trap: other founders cheer you on but never buy. Make some posts about the problem you solve, in your customers' words, not only about your build process. If you use [auto follow](/features/twitter-auto-follow), add sources your customers follow, such as accounts in their industry, and let **Who followed back** and the source leaderboard show which sources bring people who stay.",
           "Running a personal account and a company account? Every GrowX account links 2 X usernames for free, a separate workspace per X account is Premium, and each post goes out only as the account it was written for.",
         ],
       },

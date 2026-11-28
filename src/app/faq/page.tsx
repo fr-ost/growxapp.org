@@ -10,11 +10,11 @@ import { allFaqs, faqGroups } from "@/content/faq";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "GrowX FAQ: Pricing, Safety, Smart Follow & Scheduler",
-  description: `Answers to every common GrowX question: pricing and crypto payments, the ${TRIAL_DAYS}-day free trial, smart follow safety, scheduler, GrowX AI, analytics and privacy.`,
+  title: "GrowX FAQ: Pricing, Safety, Auto Follow & Scheduler",
+  description: `Answers to every common GrowX question: pricing and crypto payments, the ${TRIAL_DAYS}-day free trial, auto follow safety, scheduler, GrowX AI, analytics and privacy.`,
   path: "/faq",
   defaultImage: false,
-  keywords: ["GrowX FAQ", "GrowX help", "GrowX pricing questions", "is GrowX safe", "GrowX free trial", "X smart follow FAQ", "Twitter growth tool FAQ"],
+  keywords: ["GrowX FAQ", "GrowX help", "GrowX pricing questions", "is GrowX safe", "GrowX free trial", "X auto follow FAQ", "Twitter growth tool FAQ"],
 });
 
 export default function FaqPage() {
@@ -22,7 +22,7 @@ export default function FaqPage() {
     <>
       <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "FAQ", path: "/faq" }]), faqLd(allFaqs)]} />
       <PageHero eyebrow="FAQ" title={<>Frequently asked <span className="text-gradient">questions</span></>}>
-        Everything about GrowX in one place: plans and payments, the {TRIAL_DAYS}-day free trial, smart follow and safety, the scheduler, GrowX AI,
+        Everything about GrowX in one place: plans and payments, the {TRIAL_DAYS}-day free trial, auto follow and safety, the scheduler, GrowX AI,
         analytics and your data. Search below or jump to a topic.
       </PageHero>
       <Section className="pt-4 sm:pt-6 lg:pt-8">

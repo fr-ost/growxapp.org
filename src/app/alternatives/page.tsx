@@ -44,7 +44,7 @@ const differences: { title: string; text: string }[] = [
     text: "GrowX AI (Premium) uses the AI model built into Chrome. Your drafts are not sent to GrowX, there is no API key and no per-use fee. When the model isn't available, the buttons fall back to templates.",
   },
   {
-    title: "Smart follow",
+    title: "Smart auto follow",
     text: "GrowX follows the newest followers of accounts in your niche, ranks everyone else by a follow-back score from 1 to 99 and works at a human pace with random delays, breaks and hourly and daily caps.",
   },
   {
@@ -56,7 +56,7 @@ const differences: { title: string; text: string }[] = [
 const faqs = [
   {
     q: "Which X tools does GrowX replace?",
-    a: "GrowX covers scheduling posts and threads, AI writing, post analytics, an unfollower tracker, an AI Reply Assistant, cleanup and smart follow in one Chrome extension. Many people still keep a separate writing app and use GrowX for growth.",
+    a: "GrowX covers scheduling posts and threads, AI writing, post analytics, an unfollower tracker, an AI Reply Assistant, cleanup and smart auto follow in one Chrome extension. Many people still keep a separate writing app and use GrowX for growth.",
   },
   {
     q: "What does GrowX not do that web apps do?",

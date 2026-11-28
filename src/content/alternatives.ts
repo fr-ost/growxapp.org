@@ -61,7 +61,7 @@ export interface AlternativePage {
   theyDoWell: string[];
   growxDiffers: string[];
   /**
-   * Every table starts with the same eight rows, in this order: Free plan, Starting price, Platform, Smart follow,
+   * Every table starts with the same eight rows, in this order: Free plan, Starting price, Platform, Auto follow,
    * Scheduler, AI writing, Analytics, Unfollower tracking. A few extra rows may follow.
    */
   table: ComparisonRow[];
@@ -83,10 +83,10 @@ const tier = (id: PaidPlanId) => {
 
 /** GrowX's side of the table, the same on every comparison (docs/PRODUCT_FACTS.md, prices as in src/config/pricing.ts). */
 const GROWX = {
-  free: "Yes, free forever: smart follow at the Slow pace (about 100 a day), up to 10 scheduled posts, analytics for your latest 30 posts, who followed back and 7 days of follower history",
+  free: "Yes, free forever: auto follow at the Slow pace (about 100 a day), up to 10 scheduled posts, analytics for your latest 30 posts, who followed back and 7 days of follower history",
   price: `$0 on the free plan. Premium is ${tier("PRO_MONTHLY")}, ${tier("PRO_YEARLY")} or ${tier("PRO_LIFETIME")} lifetime. Every Premium feature can be tried free for ${TRIAL_DAYS} days, no card`,
   platform: "Chrome extension for desktop Chrome 116 or newer (Windows, macOS, Linux, ChromeOS). X only, not a phone app",
-  follow: "Smart follow: newest followers of niche accounts first, a 1-99 follow-back score, a human pace with caps. The Slow pace is free",
+  follow: "Smart auto follow: newest followers of niche accounts first, a 1-99 follow-back score, a human pace with caps. The Slow pace is free",
   schedule: "Posts and threads (up to 25 parts, 4 images per post), queue slots, calendar, best time to post. Up to 10 waiting on the free plan, unlimited on Premium",
   ai: "GrowX AI (Premium) writes posts, threads and replies on your computer with Chrome's built-in model. No API key; drafts are not sent to GrowX",
   analytics: "Views, likes, reposts, replies, bookmarks and engagement rate, plus who followed back. Latest 30 posts free, full analytics on Premium",
@@ -99,7 +99,7 @@ const GROWX = {
 const sharedDiffers = [
   "**No X password, no X OAuth.** GrowX works inside the x.com tab you are already signed in to, and your queue, history and analytics stay in your browser.",
   "**AI on your computer.** GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key or per-use fee.",
-  "**Growth, not only publishing.** [Smart follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, scored 1-99 for follow-back, at a human pace with breaks and caps. The AI Reply Assistant, an unfollower tracker and cleanup sit next to the scheduler.",
+  "**Growth, not only publishing.** [Smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, scored 1-99 for follow-back, at a human pace with breaks and caps. The AI Reply Assistant, an unfollower tracker and cleanup sit next to the scheduler.",
   "**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.",
 ];
 
@@ -120,7 +120,7 @@ export const alternativePages: AlternativePage[] = [
     keywords: ["Tweet Hunter alternative", "Tweet Hunter alternatives", "Tweet Hunter vs GrowX", "Twitter growth tool", "X scheduler", "GrowX"],
     summary: [
       "**Tweet Hunter** is an X content suite. It is known for a large library of popular posts to borrow structures from, AI writing, scheduling and automation, all in a web app that connects to your X account and posts from its servers.",
-      "**GrowX** is a Chrome extension for growing on X. It schedules posts and threads, writes with AI on your own computer, and adds what a content suite is not built for: smart follow, an AI Reply Assistant, an unfollower tracker and cleanup.",
+      "**GrowX** is a Chrome extension for growing on X. It schedules posts and threads, writes with AI on your own computer, and adds what a content suite is not built for: smart auto follow, an AI Reply Assistant, an unfollower tracker and cleanup.",
       "If your main problem is what to write, Tweet Hunter's library is a real strength. If you write fine but too few people see it, GrowX covers more of the daily work that brings new followers.",
     ],
     theyDoWell: [
@@ -133,7 +133,7 @@ export const alternativePages: AlternativePage[] = [
       { label: "Free plan", them: CHECK_THEIR_SITE, growx: GROWX.free }, // TODO: verify on https://tweethunter.io/pricing
       { label: "Starting price", them: CHECK_THEIR_SITE, growx: GROWX.price }, // TODO: verify on https://tweethunter.io/pricing
       { label: "Platform", them: "Web app: an X content suite", growx: GROWX.platform },
-      { label: "Smart follow", them: CHECK_THEIR_SITE, growx: GROWX.follow }, // TODO: verify on https://tweethunter.io/pricing
+      { label: "Auto follow", them: CHECK_THEIR_SITE, growx: GROWX.follow }, // TODO: verify on https://tweethunter.io/pricing
       { label: "Scheduler", them: "Yes, posts and threads", growx: GROWX.schedule },
       { label: "AI writing", them: "Yes; check which plan includes it", growx: GROWX.ai },
       { label: "Analytics", them: "Yes, post performance", growx: GROWX.analytics },
@@ -167,7 +167,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Growth: the part a content suite leaves out",
         paragraphs: [
           "Good posts still need people to see them. On a small or medium account, most new followers come from the people you follow, the replies you write and the times you post. That daily work is GrowX's core.",
-          "Smart follow reads the newest followers of accounts in your niche every hour, follows the most recent ones first and ranks everyone else by a follow-back score from 1 to 99. The Slow pace (about 100 follows a day) is free forever, with Balanced, Turbo and X Premium in Premium; random delays, breaks, hourly and daily caps and an automatic slow-down after any X warning are always on, and active hours and warm-up are there when you want them. The [AI Reply Assistant](/features/twitter-reply-targets) lists fresh posts from your sources and VIPs so you can reply while it still counts (with Premium, GrowX AI drafts replies you approve), and [Cleanup](/features/twitter-unfollow-tool) finds accounts that don't follow back.",
+          "Smart auto follow reads the newest followers of accounts in your niche every hour, follows the most recent ones first and ranks everyone else by a follow-back score from 1 to 99. The Slow pace (about 100 follows a day) is free forever, with Balanced, Turbo and X Premium in Premium; random delays, breaks, hourly and daily caps and an automatic slow-down after any X warning are always on, and active hours and warm-up are there when you want them. The [AI Reply Assistant](/features/twitter-reply-targets) lists fresh posts from your sources and VIPs so you can reply while it still counts (with Premium, GrowX AI drafts replies you approve), and [Cleanup](/features/twitter-unfollow-tool) finds accounts that don't follow back.",
         ],
         bullets: ["No tool can promise zero risk on X. Start with the free Slow pace and let GrowX slow down by itself when X shows a warning."],
       },
@@ -199,11 +199,11 @@ export const alternativePages: AlternativePage[] = [
     faq: [
       {
         q: "Is GrowX a full Tweet Hunter replacement?",
-        a: "For scheduling, AI writing and analytics on X, yes. GrowX does not have a library of other people's popular posts; it has 52 templates and an AI writer that works from your own niche instead. It adds smart follow, an AI Reply Assistant, an unfollower tracker and cleanup.",
+        a: "For scheduling, AI writing and analytics on X, yes. GrowX does not have a library of other people's popular posts; it has 52 templates and an AI writer that works from your own niche instead. It adds smart auto follow, an AI Reply Assistant, an unfollower tracker and cleanup.",
       },
       {
         q: "Is there a free alternative to Tweet Hunter?",
-        a: "GrowX has a free plan forever with smart follow at the Slow pace, the scheduler with up to 10 posts waiting, analytics for your latest 30 posts, who followed back and 52 templates. Every Premium feature can be tried free for 30 days, no credit card.",
+        a: "GrowX has a free plan forever with auto follow at the Slow pace, the scheduler with up to 10 posts waiting, analytics for your latest 30 posts, who followed back and 52 templates. Every Premium feature can be tried free for 30 days, no credit card.",
       },
       {
         q: "Does GrowX need my X password?",
@@ -228,7 +228,7 @@ export const alternativePages: AlternativePage[] = [
       "Hypefury no longer supports X. See how GrowX covers its X jobs (queue, evergreen posts, auto-plug) and adds growth tools, with a fair comparison table.",
     h1: "A Hypefury alternative for X, with growth built in",
     lead:
-      "For X (Twitter), the best Hypefury alternative is GrowX. Hypefury's pricing page says it no longer supports X. GrowX is a Chrome extension that covers its X jobs: a posting queue, evergreen recycling and auto-plug (the last two on Premium). It also adds smart follow, analytics and an unfollower tracker, with a free plan forever.",
+      "For X (Twitter), the best Hypefury alternative is GrowX. Hypefury's pricing page says it no longer supports X. GrowX is a Chrome extension that covers its X jobs: a posting queue, evergreen recycling and auto-plug (the last two on Premium). It also adds smart auto follow, analytics and an unfollower tracker, with a free plan forever.",
     blurb: "Hypefury left X. Where your queue, evergreen posts and auto-plugs can go.",
     keywords: ["Hypefury alternative", "Hypefury alternatives", "Hypefury for X", "Hypefury replacement", "evergreen tweets", "auto plug Twitter", "GrowX"],
     summary: [
@@ -246,7 +246,7 @@ export const alternativePages: AlternativePage[] = [
       { label: "Free plan", them: CHECK_THEIR_SITE, growx: GROWX.free }, // TODO: verify on https://hypefury.com/pricing
       { label: "Starting price", them: CHECK_THEIR_SITE, growx: GROWX.price }, // TODO: verify on https://hypefury.com/pricing
       { label: "Platform", them: "A scheduling tool for Bluesky, Threads, LinkedIn, Instagram and TikTok", growx: GROWX.platform },
-      { label: "Smart follow", them: CHECK_THEIR_SITE, growx: GROWX.follow }, // TODO: verify on https://hypefury.com/pricing
+      { label: "Auto follow", them: CHECK_THEIR_SITE, growx: GROWX.follow }, // TODO: verify on https://hypefury.com/pricing
       { label: "Scheduler", them: "Yes, for the networks it supports; not X", growx: GROWX.schedule },
       { label: "AI writing", them: CHECK_THEIR_SITE, growx: GROWX.ai }, // TODO: verify on https://hypefury.com/pricing
       { label: "Analytics", them: "Not for X. BlackMagic, an X analytics tool owned by Hypefury, shut down in July 2026", growx: GROWX.analytics },
@@ -290,7 +290,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Growth: the part Hypefury never had",
         paragraphs: ["A queue keeps you posting, but it does not bring new people to your posts. GrowX adds the growth tools a scheduler leaves out:"],
         bullets: [
-          "[Smart follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche and ranks everyone else by a follow-back score from 1 to 99, at a human pace with breaks and caps. The Slow pace (about 100 a day) is free.",
+          "[Smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche and ranks everyone else by a follow-back score from 1 to 99, at a human pace with breaks and caps. The Slow pace (about 100 a day) is free.",
           "The [AI Reply Assistant](/features/twitter-reply-targets) lists fresh posts from your sources and VIPs, so you can reply early. You read and approve every reply.",
           "The [unfollower tracker](/features/twitter-unfollower-tracker) shows who followed and who unfollowed you each day.",
           "[Cleanup](/features/twitter-unfollow-tool) finds accounts that don't follow back or have gone inactive, and unfollows them at a safe pace.",
@@ -344,7 +344,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "What is the best Hypefury alternative for X?",
-        a: "If you used Hypefury for a queue, evergreen posts and auto-plugs on X, GrowX covers all three (evergreen and auto-plug are Premium) and adds smart follow, analytics, an unfollower tracker and an on-device AI writer.",
+        a: "If you used Hypefury for a queue, evergreen posts and auto-plugs on X, GrowX covers all three (evergreen and auto-plug are Premium) and adds auto follow, analytics, an unfollower tracker and an on-device AI writer.",
       },
       {
         q: "Does GrowX have evergreen posts and auto-plug like Hypefury?",
@@ -373,12 +373,12 @@ export const alternativePages: AlternativePage[] = [
       "A Typefully alternative for growing on X: compare GrowX on writing, scheduling, on-device AI, growth tools and prepaid pricing. See who should pick which.",
     h1: "A Typefully alternative for when you need reach, not only a better editor",
     lead:
-      "For growing on X (Twitter), the best Typefully alternative is GrowX. It is a Chrome extension for X with a composer, queue slots and an on-device AI writer, plus growth tools: smart follow, an AI Reply Assistant and an unfollower tracker. It has a free plan forever. Typefully still fits better if you mainly care about the editor or post to several networks.",
+      "For growing on X (Twitter), the best Typefully alternative is GrowX. It is a Chrome extension for X with a composer, queue slots and an on-device AI writer, plus growth tools: smart auto follow, an AI Reply Assistant and an unfollower tracker. It has a free plan forever. Typefully still fits better if you mainly care about the editor or post to several networks.",
     blurb: "A writing-first editor for several networks, compared with an X growth extension.",
     keywords: ["Typefully alternative", "Typefully alternatives", "Typefully vs GrowX", "thread writer", "X scheduler", "GrowX"],
     summary: [
       "**Typefully** is a writing and scheduling app. Its strength is a calm editor built around threads and long posts, with drafts, scheduling and support for several networks besides X. It is a web app that posts from its servers.",
-      "**GrowX** is a Chrome extension built only for X. It has a composer with threads, queue slots and a best time to post, an AI writer that runs on your computer, and growth tools a writing app is not built for: smart follow, an AI Reply Assistant, an unfollower tracker and cleanup.",
+      "**GrowX** is a Chrome extension built only for X. It has a composer with threads, queue slots and a best time to post, an AI writer that runs on your computer, and growth tools a writing app is not built for: smart auto follow, an AI Reply Assistant, an unfollower tracker and cleanup.",
       "If drafting is the job you want to enjoy, Typefully is a good home for it. If your posts are fine but your audience isn't growing, GrowX covers the work around them.",
     ],
     theyDoWell: [
@@ -391,7 +391,7 @@ export const alternativePages: AlternativePage[] = [
       { label: "Free plan", them: CHECK_THEIR_SITE, growx: GROWX.free }, // TODO: verify on https://typefully.com/pricing
       { label: "Starting price", them: CHECK_THEIR_SITE, growx: GROWX.price }, // TODO: verify on https://typefully.com/pricing
       { label: "Platform", them: "Web app for writing and scheduling, for X and several other networks", growx: GROWX.platform },
-      { label: "Smart follow", them: CHECK_THEIR_SITE, growx: GROWX.follow }, // TODO: verify on https://typefully.com/pricing
+      { label: "Auto follow", them: CHECK_THEIR_SITE, growx: GROWX.follow }, // TODO: verify on https://typefully.com/pricing
       { label: "Scheduler", them: "Yes, its core: posts and threads", growx: GROWX.schedule },
       { label: "AI writing", them: "Yes; check which plan includes it", growx: GROWX.ai },
       { label: "Analytics", them: "Yes, post performance", growx: GROWX.analytics },
@@ -423,7 +423,7 @@ export const alternativePages: AlternativePage[] = [
       {
         heading: "Growth: what happens after you post",
         paragraphs: [
-          "A well-written thread still needs readers. GrowX's [smart follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, the people most likely to be interested, and scores everyone else 1-99 for follow-back. It runs at a human pace with random delays, breaks and hourly and daily caps, and slows down by itself after any X warning.",
+          "A well-written thread still needs readers. GrowX's [smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, the people most likely to be interested, and scores everyone else 1-99 for follow-back. It runs at a human pace with random delays, breaks and hourly and daily caps, and slows down by itself after any X warning.",
           "Around that sit the [AI Reply Assistant](/features/twitter-reply-targets) for replying early to fresh posts, an [unfollower tracker](/features/twitter-unfollower-tracker) that shows who followed and unfollowed you each day, and Cleanup for accounts that don't follow back. No tool can promise zero risk on X; start with the free Slow pace.",
         ],
       },
@@ -448,7 +448,7 @@ export const alternativePages: AlternativePage[] = [
     faq: [
       {
         q: "Is GrowX a good Typefully alternative?",
-        a: "If you post only to X and want to grow, yes: it schedules posts and threads, writes with on-device AI and adds smart follow, an AI Reply Assistant, analytics and an unfollower tracker. If you publish to several networks or mainly want a writing editor, Typefully may suit you better.",
+        a: "If you post only to X and want to grow, yes: it schedules posts and threads, writes with on-device AI and adds smart auto follow, an AI Reply Assistant, analytics and an unfollower tracker. If you publish to several networks or mainly want a writing editor, Typefully may suit you better.",
       },
       {
         q: "Can I use GrowX together with Typefully?",
@@ -475,7 +475,7 @@ export const alternativePages: AlternativePage[] = [
     theirPricesChecked: "", // TODO: set after checking their pricing page and filling the price rows
     seoTitle: "Circleboom Alternative for X (Twitter): GrowX Compared",
     description:
-      "Need a Circleboom alternative? Compare GrowX on smart follow, cleanup, scheduling, analytics and price, and see when Circleboom fits better. Try it free.",
+      "Need a Circleboom alternative? Compare GrowX on auto follow, cleanup, scheduling, analytics and price, and see when Circleboom fits better. Try it free.",
     h1: "A Circleboom alternative that grows your X account, not only manages it",
     lead:
       "For growing an X (Twitter) account, the best Circleboom alternative is GrowX. It is a Chrome extension that follows the right people for you, cleans up accounts that don't follow back, schedules posts, writes with on-device AI and tracks who unfollowed you. It has a free plan forever. Circleboom still fits better if you work from a phone or manage clients as a team.",
@@ -492,7 +492,7 @@ export const alternativePages: AlternativePage[] = [
     ],
     summary: [
       "**Circleboom** is one of the best-known tools for managing an X (Twitter) account. Its X product is a web app that connects to your account. It helps you search and filter your followers and the accounts you follow, find accounts that don't follow back or look inactive, unfollow them in bulk, see audience analytics and delete old posts. Scheduling is a separate product, Circleboom Publish, which covers several social networks.",
-      "**GrowX** is a Chrome extension built around **growing** an X account. Smart follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker, an AI Reply Assistant and cleanup sit in one dashboard and one plan, with a free plan forever.",
+      "**GrowX** is a Chrome extension built around **growing** an X account. Smart auto follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker, an AI Reply Assistant and cleanup sit in one dashboard and one plan, with a free plan forever.",
       "Choose GrowX if you want growth and daily X work in one inexpensive tool on your desktop. Choose Circleboom if you need to work from any device, publish to several networks or manage client accounts as a team.",
     ],
     theyDoWell: [
@@ -502,8 +502,8 @@ export const alternativePages: AlternativePage[] = [
       "**Several networks and teams.** Circleboom Publish schedules for networks such as Facebook, Instagram and LinkedIn, and Circleboom suits agencies that manage client accounts as a team.",
     ],
     growxDiffers: [
-      "**Growth, not only management.** [Smart follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, scored 1-99 for follow-back, at a human pace with breaks and caps. Cleanup alone does not bring new followers.",
-      "**One plan for all of X.** Smart follow, cleanup, the scheduler, GrowX AI, analytics, the unfollower tracker and the AI Reply Assistant are in the same plan. There is no separate scheduling product to add.",
+      "**Growth, not only management.** [Smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, scored 1-99 for follow-back, at a human pace with breaks and caps. Cleanup alone does not bring new followers.",
+      "**One plan for all of X.** Auto follow, cleanup, the scheduler, GrowX AI, analytics, the unfollower tracker and the AI Reply Assistant are in the same plan. There is no separate scheduling product to add.",
       "**No X password, no X app connection.** GrowX works inside the x.com tab you are already signed in to, and your queue, history and analytics stay in your browser.",
       "**AI on your computer.** GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key or per-use fee.",
       "**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.",
@@ -513,7 +513,7 @@ export const alternativePages: AlternativePage[] = [
       { label: "Starting price", them: CHECK_THEIR_SITE, growx: GROWX.price }, // TODO: verify on Circleboom's pricing page (exact path not confirmed, see pricingUrl)
       { label: "Platform", them: "Web app that works in any browser, including on a phone", growx: GROWX.platform },
       {
-        label: "Smart follow",
+        label: "Auto follow",
         them: "Search and filters to find accounts by keywords, location and more; the following itself is largely up to you",
         growx: GROWX.follow,
       },
@@ -544,7 +544,7 @@ export const alternativePages: AlternativePage[] = [
     ],
     pickGrowx: [
       "You want to grow an X account, not only manage it: follow the right people, reply early and see who unfollows.",
-      "You want smart follow, cleanup, scheduling, AI writing and analytics in one plan.",
+      "You want auto follow, cleanup, scheduling, AI writing and analytics in one plan.",
       "You would rather never give a tool your X password or an X app connection.",
       "You work from desktop Chrome most days.",
       "You prefer prepaid plans that never renew by themselves.",
@@ -576,7 +576,7 @@ export const alternativePages: AlternativePage[] = [
       {
         heading: "Growth: finding new followers",
         paragraphs: [
-          "This is the biggest difference. GrowX's [smart follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, because people who just followed a similar account are active and interested in your topic. Everyone else is ranked by a follow-back score from 1 to 99. On Premium, a **smart score** learns from your own follow-backs. A source leaderboard shows which sources bring followers who stay.",
+          "This is the biggest difference. GrowX's [smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, because people who just followed a similar account are active and interested in your topic. Everyone else is ranked by a follow-back score from 1 to 99. On Premium, a **smart score** learns from your own follow-backs. A source leaderboard shows which sources bring followers who stay.",
           "It runs at a human pace. The Slow pace (about 100 follows a day) is free forever; Balanced (about 280 a day), Turbo and X Premium are part of Premium. Random delays, breaks and hourly and daily caps are always on.",
           "Circleboom's strength is search and filtering: finding accounts by keywords, location and other criteria in its interface. That is useful for research, but the following itself is largely up to you.",
         ],
@@ -624,7 +624,7 @@ export const alternativePages: AlternativePage[] = [
           "Premium includes everything: the Balanced, Turbo and X Premium paces, the smart score, unlimited scheduling, evergreen recycling, GrowX AI, full analytics with the weekly report, follower quality, bulk unfollow and automatic cleanup.",
         ],
         bullets: [
-          "**Free plan, forever:** smart follow at the Slow pace (about 100 a day), the scheduler with up to 10 posts waiting, analytics for your latest 30 posts, 7 days of unfollower history, fresh posts to reply to and cleanup runs of up to 200 accounts.",
+          "**Free plan, forever:** auto follow at the Slow pace (about 100 a day), the scheduler with up to 10 posts waiting, analytics for your latest 30 posts, 7 days of unfollower history, fresh posts to reply to and cleanup runs of up to 200 accounts.",
           "**30-day Premium trial:** every Premium feature free for 30 days, no credit card, once per account. It starts by itself when a new account is ready.",
           "**Premium, 30 days:** $1.99.",
           "**Premium, 365 days:** $14.99, about $1.25 a month.",
@@ -636,7 +636,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Where the savings come from",
         paragraphs: ["GrowX's prices are low, but the savings also come from how it is built:"],
         bullets: [
-          "**One product instead of several.** Smart follow, cleanup, the scheduler, the AI writer, analytics, the unfollower tracker and the AI Reply Assistant are all in the same plan, so there is nothing to add on.",
+          "**One product instead of several.** Auto follow, cleanup, the scheduler, the AI writer, analytics, the unfollower tracker and the AI Reply Assistant are all in the same plan, so there is nothing to add on.",
           "**No X API costs to pass on.** GrowX works inside your own signed-in x.com tab instead of through an X developer app, so there are no X API fees to cover.",
           "**AI that costs nothing to run.** GrowX AI uses the model built into Chrome on your own computer: no API key and no per-word fees.",
           "**No servers holding your data.** Your queue, history and analytics stay in your browser, which keeps running costs low.",
@@ -647,7 +647,7 @@ export const alternativePages: AlternativePage[] = [
       {
         heading: "Three common cases",
         paragraphs: [
-          "**The new creator.** You post a few times a week and want your first 1,000 followers. The free plan covers smart follow at the Slow pace, up to 10 queued posts and basic analytics, so the cost can be $0. Add the 30-day trial when you want to try the AI writer and full analytics. See [how to get your first 1,000 followers](/blog/first-1000-followers-on-x).",
+          "**The new creator.** You post a few times a week and want your first 1,000 followers. The free plan covers auto follow at the Slow pace, up to 10 queued posts and basic analytics, so the cost can be $0. Add the 30-day trial when you want to try the AI writer and full analytics. See [how to get your first 1,000 followers](/blog/first-1000-followers-on-x).",
           "**The consistent poster.** You post daily and want unlimited scheduling, evergreen posts and the weekly report. Yearly Premium at $14.99 covers all of it, about $1.25 a month.",
           "**The long-term user.** You plan to use X seriously for years. Lifetime Premium is $59.99 once, about the same as four years of the yearly plan, with no renewals after that. The early-bird price of $29.99, while it lasts, equals two years.",
         ],
@@ -684,7 +684,7 @@ export const alternativePages: AlternativePage[] = [
         steps: [
           "**Day 1:** install GrowX, open x.com in the same Chrome profile and finish the setup wizard. Write down your current follower and following counts so you can compare later.",
           "**Day 1:** pause any follow or unfollow automation in other tools, so only one tool acts on your account at a time.",
-          "**Day 2:** add three to five source accounts in your niche, or press **Find sources for me**, and start smart follow on the free **Slow** pace (or Balanced with Premium for an established account).",
+          "**Day 2:** add three to five source accounts in your niche, or press **Find sources for me**, and start auto follow on the free **Slow** pace (or Balanced with Premium for an established account).",
           "**Day 3:** run a **Cleanup** scan and unfollow non-followers in small batches at the safe pace.",
           "**Day 4:** move your scheduled X posts into GrowX's queue and set your queue slots in **AI Creator Studio**.",
           "**Day 5 to 7:** check Analytics (who followed back) and the source leaderboard, and drop weak sources. Use the free 30-day Premium trial, which starts with your account, to try the AI writer, smart score and full analytics.",
@@ -694,15 +694,15 @@ export const alternativePages: AlternativePage[] = [
     faq: [
       {
         q: "What is the best Circleboom alternative?",
-        a: "It depends on the job. For growing an X account with smart follow, cleanup, scheduling, analytics and AI writing in one place, GrowX is built for that. For scheduling across many networks, a multi-network scheduler such as Buffer may fit better.",
+        a: "It depends on the job. For growing an X account with auto follow, cleanup, scheduling, analytics and AI writing in one place, GrowX is built for that. For scheduling across many networks, a multi-network scheduler such as Buffer may fit better.",
       },
       {
         q: "Is there a free Circleboom alternative?",
-        a: "Yes. GrowX has a free plan forever with smart follow at the Slow pace, up to 10 posts waiting in the queue, analytics for your latest 30 posts, 7 days of unfollower history and cleanup runs of up to 200 accounts. Every Premium feature can also be tried free for 30 days without a card.",
+        a: "Yes. GrowX has a free plan forever with auto follow at the Slow pace, up to 10 posts waiting in the queue, analytics for your latest 30 posts, 7 days of unfollower history and cleanup runs of up to 200 accounts. Every Premium feature can also be tried free for 30 days without a card.",
       },
       {
         q: "What is the main difference between Circleboom and GrowX?",
-        a: "Circleboom is a web-based account manager focused on audience analysis and cleanup, with scheduling in a separate product. GrowX is a Chrome extension focused on growth, with smart follow, scheduling, AI writing, analytics, an unfollower tracker and cleanup in one plan.",
+        a: "Circleboom is a web-based account manager focused on audience analysis and cleanup, with scheduling in a separate product. GrowX is a Chrome extension focused on growth, with smart auto follow, scheduling, AI writing, analytics, an unfollower tracker and cleanup in one plan.",
       },
       {
         q: "Can GrowX unfollow people who don't follow me back?",

@@ -261,7 +261,7 @@ export const releases: Release[] = [
     version: "2.4.4",
     date: "2026-10-29",
     title: "The ultimate X growth tool",
-    intro: "GrowX grew from a smart follow engine into a full X growth tool.",
+    intro: "GrowX grew from an auto follow engine into a full X growth tool.",
     groups: [
       {
         title: "Create",
@@ -286,7 +286,7 @@ export const releases: Release[] = [
       {
         title: "Grow",
         items: [
-          "A smart score that learns from your follow-backs, and posts, searches, #hashtags and X Lists as sources (Premium). [Smart follow](/features/twitter-auto-follow)",
+          "A smart score that learns from your follow-backs, and posts, searches, #hashtags and X Lists as sources (Premium). [Smart auto follow](/features/twitter-auto-follow)",
           "Retention and cost per source on the source leaderboard",
         ],
       },

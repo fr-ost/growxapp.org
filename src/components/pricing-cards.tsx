@@ -9,7 +9,7 @@ import { pricingTiers } from "@/config/pricing";
 import type { ProductId } from "@/lib/billing/catalog";
 
 const perks: Record<string, string[]> = {
-  FREE: ["Smart follow at the Slow pace, about 100 a day", "Schedule up to 10 posts at a time", "Who followed back & Growth Score", "Who unfollowed you (7 days)", "Fresh posts to reply to & cleanup scan"],
+  FREE: ["Slow auto follow, about 100 a day", "Schedule up to 10 posts at a time", "Who followed back & Growth Score", "Who unfollowed you (7 days)", "Fresh posts to reply to & cleanup scan"],
   PRO_MONTHLY: ["Everything in Free", "Balanced, Turbo & X Premium paces", "GrowX AI writer & AI Reply Assistant", "Unlimited scheduling & evergreen", "Full analytics & follower history", "Bulk unfollow & auto cleanup"],
   PRO_YEARLY: ["Everything in Premium", "About $1.25 per month", "One payment for 365 days"],
   PRO_LIFETIME: ["Everything in Premium", "Pay once", "No renewal payments"],

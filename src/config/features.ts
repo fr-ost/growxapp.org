@@ -28,7 +28,7 @@ export interface FeatureGroup {
 export const featureGroups: readonly FeatureGroup[] = [
   {
     id: "grow",
-    title: "Grow: smart follow",
+    title: "Grow: smart auto follow",
     summary: "Follows the newest followers of accounts in your niche, the people most likely to follow you back, at a safe pace.",
     detail: [
       "Add source profiles, or press Find sources for me. GrowX reads each source's newest followers every hour and follows the most recent ones first. Everyone else is ranked by a follow-back score from 1 to 99 and must pass your filters.",

@@ -171,7 +171,7 @@ export const marketingPosts: Post[] = [
             "**Scheduler:** the [post scheduler](/features/twitter-post-scheduler) has queue slots (09:00, 13:00 and 18:30 by default), a calendar, drafts and a **best time to post** heat map built from your own posts' engagement and when your followers are active. Chrome needs to be running for scheduled posts to go out. The free plan keeps up to 10 posts waiting at once; Premium is unlimited.",
             "**Analytics:** views, likes, reposts, replies, bookmarks and engagement rate for your recent posts (your latest 30 on the free plan), plus **What works**, which compares topics and formats.",
             "**AI Reply Assistant:** the [AI Reply Assistant](/features/twitter-reply-targets) collects fresh posts from your sources, VIPs and anyone you add, ranked by freshness and how fast they take off. You write every reply, and nothing is sent until you press the button.",
-            "**Following a niche audience:** [smart follow](/features/twitter-auto-follow) follows the newest followers of source profiles you choose, such as peers and industry accounts, scores other candidates by how likely they are to follow back, and paces follows with random delays, breaks and caps. On Premium, include keywords and location keywords help a local or specialist business focus its follows.",
+            "**Auto follow of a niche audience:** [smart auto follow](/features/twitter-auto-follow) follows the newest followers of source profiles you choose, such as peers and industry accounts, scores other candidates by how likely they are to follow back, and paces follows with random delays, breaks and caps. On Premium, include keywords and location keywords help a local or specialist business focus its follows.",
           ),
           note(SAFETY_NOTE),
         ],
@@ -865,7 +865,7 @@ export const marketingPosts: Post[] = [
           ul(
             "**AI Reply Assistant:** add the members you want to keep talking with, and the [AI Reply Assistant](/features/twitter-reply-targets) collects their fresh posts (younger than 120 minutes by default), together with posts from your sources and VIPs, ranked by freshness and how fast they take off. You write every reply, and nothing is sent until you press the button.",
             "**People:** tag members with the Community's name, add notes about what you talked about, and use VIP and watch flags. With **VIP alerts** (Premium), you get a notification when a VIP posts.",
-            "**X Lists and source profiles:** put members you like in an X List, as explained in our [Twitter Lists guide](/blog/twitter-lists-guide). On Premium, [smart follow](/features/twitter-auto-follow) can use X Lists as a source, and any account in your niche can be a source profile whose newest followers GrowX follows at a paced, human speed.",
+            "**X Lists and source profiles:** put members you like in an X List, as explained in our [Twitter Lists guide](/blog/twitter-lists-guide). On Premium, [smart auto follow](/features/twitter-auto-follow) can use X Lists as a source, and any account in your niche can be a source profile whose newest followers GrowX follows at a paced, human speed.",
           ),
           note("GrowX never sends DMs. " + SAFETY_NOTE),
         ],
@@ -897,7 +897,7 @@ export const marketingPosts: Post[] = [
       },
       {
         q: "Does GrowX work with X Communities?",
-        a: "GrowX does not read or post to Communities. It complements them with the AI Reply Assistant, the People list and, on Premium, X Lists as a smart follow source for the members you meet.",
+        a: "GrowX does not read or post to Communities. It complements them with the AI Reply Assistant, the People list and, on Premium, X Lists as an auto follow source for the members you meet.",
       },
     ],
   },

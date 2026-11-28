@@ -10,12 +10,12 @@ const SIGNALS: [FeatureSlug, RegExp][] = [
   ["ai-tweet-writer", /\bai\b|hook|tweet ideas|write|thread|bio|copy/i],
   ["twitter-reply-targets", /repl(y|ies)|engagement group|lists guide|twitter lists/i],
   ["twitter-list-follow", /follow list|bulk follow|mass follow/i],
-  ["twitter-auto-follow", /smart follow|follow back|follow-back|followers|grow|niche|f4f|follow for follow/i],
+  ["twitter-auto-follow", /auto follow|follow back|follow-back|followers|grow|niche|f4f|follow for follow/i],
 ];
 
 /**
  * One or two feature pages a post should link to: those its own text already links to first, then the best keyword
- * matches on its title and keywords, falling back to smart follow (the core of GrowX).
+ * matches on its title and keywords, falling back to smart auto follow (the core of GrowX).
  */
 export function featuresForPost(post: Post, max = 2): FeatureSlug[] {
   const out: FeatureSlug[] = [];

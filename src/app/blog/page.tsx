@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Twitter (X) Growth Blog: Guides & Tips",
-  description: "Practical guides to grow on X (Twitter): smart follow, scheduling, best time to post, threads, analytics, replies and unfollowers. Start reading free.",
+  description: "Practical guides to grow on X (Twitter): auto follow, scheduling, best time to post, threads, analytics, replies and unfollowers. Start reading free.",
   path: "/blog", defaultImage: false,
   keywords: ["Twitter growth blog", "X growth guides", "how to grow on Twitter", "Twitter tips", "schedule tweets", "Twitter analytics guide"],
 });
@@ -72,7 +72,7 @@ export default function BlogIndexPage() {
             path: "/blog",
             type: "CollectionPage",
             name: "GrowX Blog",
-            description: "Guides on growing on X (Twitter): smart follow, scheduling, threads, analytics, replies and cleanup.",
+            description: "Guides on growing on X (Twitter): auto follow, scheduling, threads, analytics, replies and cleanup.",
             about: false,
             extra: {
               publisher: { "@id": ORG_ID },

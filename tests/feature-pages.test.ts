@@ -7,8 +7,9 @@ import { fullTitle } from "@/lib/seo";
 
 const words = (s: string) => s.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").split(/\s+/).filter(Boolean).length;
 
-/** A5 primary keywords: the title starts with them. twitter-auto-follow keeps its ranking title on purpose (SEO_CHANGES.md). */
+/** A5 primary keywords: the title starts with them ("auto follow" is the main search term, SEO_CHANGES.md, seo-gap-fix Task 1). */
 const PRIMARY: Record<string, string> = {
+  "twitter-auto-follow": "Twitter Auto Follow Extension",
   "twitter-unfollower-tracker": "Who Unfollowed Me on Twitter (X)",
   "twitter-unfollow-tool": "Twitter Unfollow Tool: Unfollow Non-Followers",
   "twitter-post-scheduler": "Free Tweet Scheduler Extension",

@@ -54,7 +54,7 @@ export default function Page() {
       faqs={faqs}
       cta={{
         title: "Grow without tripping X's limits.",
-        body: "GrowX's smart follow runs at a human pace with random delays, breaks and hourly and daily caps, and backs off by itself after any warning from X. Free to start, with a 30-day Premium trial and no credit card.",
+        body: "GrowX's auto follow runs at a human pace with random delays, breaks and hourly and daily caps, and backs off by itself after any warning from X. Free to start, with a 30-day Premium trial and no credit card.",
       }}
       extraLd={[
         {
@@ -128,7 +128,7 @@ export default function Page() {
       <h2 className="h-rule">Grow without tripping limits</h2>
       <p>
         If you use a growth tool, how it behaves when X pushes back matters more than its top speed. GrowX&apos;s{" "}
-        <Link href="/features/twitter-auto-follow">smart follow</Link> works one account at a time with random delays, breaks, hourly and daily
+        <Link href="/features/twitter-auto-follow">smart auto follow</Link> works one account at a time with random delays, breaks, hourly and daily
         caps, optional warm-up and active hours, and it slows down or stops by itself after any warning from X. See{" "}
         <Link href="/how-it-works">how it works</Link>, or clean up safely with the <Link href="/features/twitter-unfollow-tool">unfollow tool</Link>.
       </p>

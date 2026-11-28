@@ -52,9 +52,9 @@ import { TrustStrip } from "@/components/trust-strip";
 import { site } from "@/config/site";
 import { Testimonials } from "@/components/testimonials";
 
-const metadataTitle = "GrowX: Smart Follow & Growth Chrome Extension for X";
+const metadataTitle = "GrowX: Auto Follow & Growth Chrome Extension for X (Twitter)";
 const metadataDescription =
-  "GrowX is the all-in-one X (Twitter) growth tool for Chrome: smart follow, post scheduler, AI writer, analytics and unfollower tracker. Free to start.";
+  "Auto follow, unfollow tool, tweet scheduler, unfollower tracker and AI replies for X (Twitter). Safe pacing, no password. GrowX is free to start.";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
       "X growth tool",
       "Twitter growth tool",
       "how to grow on Twitter",
-      "Twitter follow tool",
+      "Twitter auto follow",
       "Twitter scheduler",
       "AI tweet writer",
       "Twitter analytics",
@@ -124,8 +124,8 @@ const moreInGrowX = [
 ] as const;
 
 const faqs = [
-  { q: "What is GrowX?", a: "GrowX is a Chrome extension that brings the main X (Twitter) growth jobs into one place: smart follow, a post and thread scheduler, the GrowX AI writer, post analytics, an unfollower tracker, an AI Reply Assistant and cleanup tools." },
-  { q: "Is GrowX free?", a: `Yes. The free plan includes smart follow at the Slow pace (about 100 a day, free forever), core filters, scheduling (up to 10 posts waiting), analytics for your latest 30 posts, who followed back, your Growth Score, 7 days of follower history, fresh posts to reply to and the cleanup scan. You can try every Premium feature free for ${TRIAL_DAYS} days, with no credit card.` },
+  { q: "What is GrowX?", a: "GrowX is a Chrome extension that brings the main X (Twitter) growth jobs into one place: smart auto follow, a post and thread scheduler, the GrowX AI writer, post analytics, an unfollower tracker, an AI Reply Assistant and cleanup tools." },
+  { q: "Is GrowX free?", a: `Yes. The free plan includes auto follow at the Slow pace (about 100 a day, free forever), core filters, scheduling (up to 10 posts waiting), analytics for your latest 30 posts, who followed back, your Growth Score, 7 days of follower history, fresh posts to reply to and the cleanup scan. You can try every Premium feature free for ${TRIAL_DAYS} days, with no credit card.` },
   { q: "Do I need to give GrowX my X password?", a: "No. GrowX works through the x.com session that is already signed in to your Chrome browser. It never asks for or stores your X password and does not use X OAuth." },
   { q: "Is it safe for my X account?", a: "No tool can promise zero risk; X makes its own decisions. GrowX is built to behave like a careful person: random delays, breaks, hourly and daily caps, optional active hours and warm-up, a posting cap, and an automatic slow-down or stop whenever X shows a warning." },
   { q: "How does the post scheduler work?", a: "Write a post or thread, add images, then post now, pick a time or add it to your queue slots. GrowX posts through your signed-in x.com tab in Chrome, so Chrome needs to be running at the scheduled time." },
@@ -408,7 +408,7 @@ export default function HomePage() {
                 <span className="font-display text-5xl font-extrabold tabular-nums">$0</span> <span className="text-muted">forever</span>
               </p>
               <ul className="mt-6 space-y-3 text-sm text-text-2">
-                {["Smart follow at the Slow pace, about 100 a day", "Schedule up to 10 posts at a time", "Who followed back & Growth Score", "Who unfollowed you (7 days)", "Fresh posts to reply to, cleanup scan"].map((t, i) => (
+                {["Slow auto follow, about 100 a day", "Schedule up to 10 posts at a time", "Who followed back & Growth Score", "Who unfollowed you (7 days)", "Fresh posts to reply to, cleanup scan"].map((t, i) => (
                   <li key={t} className="reveal flex gap-2" style={stagger(i)}>
                     <IconCheck size={18} className="shrink-0 text-ok" /> {t}
                   </li>

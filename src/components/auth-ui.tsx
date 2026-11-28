@@ -12,7 +12,7 @@ import { TRIAL_DAYS } from "@/config/pricing";
 import { isSupabaseConfigured } from "@/lib/env";
 
 const perks = [
-  { i: IconZap, t: "Smart follow, scheduler, AI writer and analytics" },
+  { i: IconZap, t: "Auto follow, scheduler, AI writer and analytics" },
   { i: IconCheck, t: `${TRIAL_DAYS}-day Premium trial, no credit card` },
   { i: IconLock, t: "Never asks for your X password" },
   { i: IconShield, t: "Safety limits built into every run" },

@@ -74,7 +74,7 @@ describe("pageMetadata", () => {
     expect(m.alternates?.canonical).toBe("/x");
     expect(m.twitter).toMatchObject({ card: "summary_large_image" });
     expect(m.keywords).toContain("custom");
-    expect(m.keywords).toContain("X smart follow");
+    expect(m.keywords).toContain("X auto follow");
   });
   it("noindex pages are excluded; articles carry dates and author", () => {
     expect(pageMetadata({ title: "t", description: "d", path: "/p", noindex: true }).robots).toEqual({ index: false, follow: false });
@@ -92,7 +92,7 @@ describe("pageMetadata", () => {
   });
   it("adds the brand suffix only when it is not redundant and the title stays within 60 characters", () => {
     expect(fullTitle("Pricing")).toBe("Pricing | GrowX");
-    expect(fullTitle("GrowX Features: Smart Follow, Scheduler, AI & Analytics")).toBe("GrowX Features: Smart Follow, Scheduler, AI & Analytics");
+    expect(fullTitle("GrowX Features: Auto Follow, Scheduler, AI & Analytics")).toBe("GrowX Features: Auto Follow, Scheduler, AI & Analytics");
     const long = "How to Schedule Tweets on X (Twitter): A Practical Guide";
     expect(fullTitle(long)).toBe(long);
     expect(fullTitle("x".repeat(52))).toHaveLength(60);

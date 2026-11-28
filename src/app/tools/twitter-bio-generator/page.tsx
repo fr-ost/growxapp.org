@@ -51,7 +51,7 @@ export default function Page() {
       <h2 className="h-rule">Turn profile visits into followers</h2>
       <p>
         A strong profile matters most when the right people see it. GrowX brings relevant people to your profile with{" "}
-        <Link href="/features/twitter-auto-follow">smart follow</Link> and helps you post consistently with the{" "}
+        <Link href="/features/twitter-auto-follow">smart auto follow</Link> and helps you post consistently with the{" "}
         <Link href="/features/twitter-post-scheduler">post scheduler</Link>.
       </p>
     </ToolPage>

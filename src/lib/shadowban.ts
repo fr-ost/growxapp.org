@@ -30,7 +30,7 @@ export const ISSUE_INFO: Record<CheckId, { label: string; fix: string }> = {
   },
   suggest: {
     label: "Search suggestion ban",
-    fix: "Your account is left out of the suggestions under the search box. Pause smart follow, auto unfollow and bulk actions for a few days, avoid repetitive posts and mass tagging, keep posting normally, then test again.",
+    fix: "Your account is left out of the suggestions under the search box. Pause auto follow, auto unfollow and bulk actions for a few days, avoid repetitive posts and mass tagging, keep posting normally, then test again.",
   },
   search: {
     label: "Search ban",

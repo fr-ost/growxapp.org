@@ -3,7 +3,7 @@ import type { PillarSlug } from "@/content/feature-slugs";
 
 /** The feature menu (header, footer, home). Kept small so the client header stays light. */
 export const featureNav: { slug: PillarSlug; label: string; blurb: string; icon: FeatureIcon }[] = [
-  { slug: "twitter-auto-follow", label: "Smart follow", blurb: "Follow people likely to follow back, at a safe pace", icon: "target" },
+  { slug: "twitter-auto-follow", label: "Smart auto follow", blurb: "Follow people likely to follow back, at a safe pace", icon: "target" },
   { slug: "twitter-post-scheduler", label: "Post scheduler", blurb: "Queue posts and threads for your best times", icon: "calendar" },
   { slug: "ai-tweet-writer", label: "GrowX AI writer", blurb: "Ideas, hooks and threads, written on your computer", icon: "wand" },
   { slug: "twitter-analytics", label: "Analytics", blurb: "Every post's numbers and your best time to post", icon: "chart" },

@@ -86,7 +86,7 @@ export default function ToolsPage() {
       <Section className="bg-surface-2">
         <Container>
           <SectionHeading eyebrow="Want more?" title="The full GrowX toolkit lives in Chrome." center>
-            Smart follow, scheduling, AI writing, analytics and cleanup, in one free extension.
+            Auto follow, scheduling, AI writing, analytics and cleanup, in one free extension.
           </SectionHeading>
           <ul className="reveal mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-2" style={stagger(3)}>
             {featureNav.map((f) => (

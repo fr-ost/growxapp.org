@@ -73,7 +73,7 @@ export interface SafetyBlock {
 
 export const SAFETY: Record<FeatureSlug, SafetyBlock> = {
   "twitter-auto-follow": {
-    question: "Is GrowX smart follow safe to use?",
+    question: "Is GrowX smart auto follow safe to use?",
     points: [
       "Starts on the free **Slow** pace: about 100 follows a day, with random delays, breaks and rolling hourly and daily caps.",
       "An optional warm-up starts the daily cap at 60 and raises it by 20 a day. Active hours keep GrowX to the hours and days you pick.",

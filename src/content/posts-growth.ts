@@ -145,7 +145,7 @@ export const growthPosts: Post[] = [
     excerpt:
       "The daily follow limit, the 5,000 following cap, the behaviour that gets accounts restricted, and how to follow in bulk at a pace that stays inside the limits.",
     category: "Guides",
-    keywords: ["Twitter follow limit per day", "X follow limit per day", "Twitter follow limit", "Twitter follow limit reached", "mass follow Twitter", "bulk follow Twitter", "safe Twitter follow tool", "GrowX"],
+    keywords: ["Twitter follow limit per day", "X follow limit per day", "Twitter follow limit", "Twitter follow limit reached", "mass follow Twitter", "bulk follow Twitter", "safe Twitter auto follow", "GrowX"],
     datePublished: DATE,
     dateModified: "2026-11-27",
     readMinutes: 11,
@@ -158,7 +158,7 @@ export const growthPosts: Post[] = [
           p("The **Twitter (X) follow limit per day** is roughly 400 follows on a normal account. New accounts and fast bursts can be limited sooner, because X also watches short-term pace. Separately, everyone can follow up to 5,000 accounts in total, and past that the cap grows with your follower count. X can change these limits, so check its Help Center."),
           p("Staying under the number is not the whole story. **Mass follow** means following a very large number of accounts quickly, hoping some follow back. X treats sudden, repetitive following as spam-like behaviour. Possible consequences range from a temporary \"you are unable to follow more accounts\" message to locked or suspended accounts."),
           p("**Bulk following** can be the same goal done carefully: following many relevant accounts without clicking the follow button hundreds of times. That is a fair goal. The risk is how it is done. Following as fast as possible gets accounts rate-limited, locked or suspended, and it fills your list with people who will never follow back."),
-          p("This guide explains how the limits work, which behaviours look automated, and how to follow in bulk with GrowX, an X (Twitter) growth tool whose smart follow is built around pacing. It cannot make mass following risk-free, and neither can any other tool."),
+          p("This guide explains how the limits work, which behaviours look automated, and how to follow in bulk with GrowX, an X (Twitter) growth tool whose smart auto follow is built around pacing. It cannot make mass following risk-free, and neither can any other tool."),
         ],
       },
       {
@@ -191,7 +191,7 @@ export const growthPosts: Post[] = [
         id: "bulk",
         heading: "How to follow in bulk without looking like a bot",
         blocks: [
-          p("Bulk following only works if the list is good. GrowX's [smart follow](/features/twitter-auto-follow) treats it as a pipeline: choose where candidates come from, filter and score them, then follow the best ones slowly, over hours and days. You still end up following hundreds of relevant accounts, but at a pace that looks human."),
+          p("Bulk following only works if the list is good. GrowX's [smart auto follow](/features/twitter-auto-follow) treats it as a pipeline: choose where candidates come from, filter and score them, then follow the best ones slowly, over hours and days. You still end up following hundreds of relevant accounts, but at a pace that looks human."),
           ol(
             "**Choose sources your audience already follows.** Add creators, brands or communities in your niche as **source profiles**. GrowX reads each source's newest followers and re-reads every source every hour. Three to five close matches beat twenty loose ones. **Find sources for me** suggests sources from the accounts you already follow, and **Find people now** harvests candidates at once. On Premium, a post's reposts, replies or likes, a search or #hashtag, or an X List can be a source too.",
             "**Follow the freshest followers first.** Each source's newest followers (the top 50 of its list by default) are followed first, because someone who followed a niche account in the last few hours is active right now. They skip the follow-back score but not the safety checks: GrowX still leaves out private accounts, accounts without a photo, accounts with zero posts, giant accounts and anyone matching your exclude keywords.",
@@ -228,7 +228,7 @@ export const growthPosts: Post[] = [
             "**Adaptive slow-down and hard stops** after any warning, rate limit, challenge, lock or sign-out. GrowX never clicks through a challenge, and Alt + Shift + S stops everything at once.",
             "**Follow verification** to detect silent limits, and a **following-cap guard** (5,000, or about 10% above your follower count) that pauses instead of hammering X's cap.",
           ),
-          p("The [Twitter smart follow](/features/twitter-auto-follow) page summarises every setting."),
+          p("The [Twitter auto follow](/features/twitter-auto-follow) page summarises every setting."),
           note("These measures reduce risk; they cannot remove it. No tool can promise zero risk on X. Start on the free Slow pace, and only move up once your account has a clean history."),
         ],
       },
@@ -324,7 +324,7 @@ export const growthPosts: Post[] = [
         heading: "Why clean up who you follow?",
         blocks: [
           p("After a growth push, your following list is full of people who never followed back and accounts that have gone quiet. Tidying it keeps your ratio healthy, makes your profile look more credible and leaves room under X's following cap. The trick is doing it **gradually and with review**, not by unfollowing everyone in one go."),
-          p("GrowX, an X (Twitter) growth tool for Chrome, has a dedicated **Cleanup** area for this, next to its smart follow, scheduler and Analytics. This guide shows how to find who to unfollow, how to do it at a safe pace, and how to keep an eye on who unfollows you."),
+          p("GrowX, an X (Twitter) growth tool for Chrome, has a dedicated **Cleanup** area for this, next to its smart auto follow, scheduler and Analytics. This guide shows how to find who to unfollow, how to do it at a safe pace, and how to keep an eye on who unfollows you."),
         ],
       },
       {
@@ -364,7 +364,7 @@ export const growthPosts: Post[] = [
         id: "auto",
         heading: "Automatic cleanup of GrowX's own follows (Premium)",
         blocks: [
-          p("If you use GrowX's smart follow, **automatic cleanup** can handle the follow-backs that never came. It unfollows accounts that GrowX itself followed and that did not follow back after **2, 5 or 7 days** (you choose)."),
+          p("If you use GrowX's smart auto follow, **automatic cleanup** can handle the follow-backs that never came. It unfollows accounts that GrowX itself followed and that did not follow back after **2, 5 or 7 days** (you choose)."),
           ul(
             "It only runs during the autopilot's breaks, 40 to 90 seconds apart.",
             "It uses the same caps as the Safe unfollow pace: 30 an hour and 200 a day.",
@@ -420,7 +420,7 @@ export const growthPosts: Post[] = [
             "Check the follower tracker and growth chart to see the effect on your ratio.",
           ),
           p("How often? For most accounts every two to four weeks is enough. If the autopilot follows a lot for you, a weekly scan keeps the list manageable, or Premium automatic cleanup can handle GrowX's own follows in the background so the manual scan only has to cover accounts you followed yourself."),
-          p("New to GrowX? Start with [how smart follow works](/features/twitter-auto-follow)."),
+          p("New to GrowX? Start with [how auto follow works](/features/twitter-auto-follow)."),
         ],
       },
       {
@@ -443,9 +443,9 @@ export const growthPosts: Post[] = [
     title: "Best Twitter (X) Growth Tools: What to Look for Before You Install One (and Where GrowX Fits)",
     description:
       "Comparing Twitter (X) growth tools? Use this checklist for safety, targeting, scheduling, analytics, privacy and price, and see honestly where GrowX fits.",
-    excerpt: "A buyer's checklist for X growth tools, from smart follow and scheduling to AI writing and analytics, with an honest look at where GrowX fits.",
+    excerpt: "A buyer's checklist for X growth tools, from auto follow and scheduling to AI writing and analytics, with an honest look at where GrowX fits.",
     category: "Guides",
-    keywords: ["best Twitter growth tools", "Twitter growth tool", "X growth tool", "best Twitter follow tool", "Twitter post scheduler", "Twitter analytics tool", "GrowX"],
+    keywords: ["best Twitter growth tools", "Twitter growth tool", "X growth tool", "best Twitter auto follow", "Twitter post scheduler", "Twitter analytics tool", "GrowX"],
     datePublished: DATE,
     dateModified: "2026-11-27",
     readMinutes: 9,
@@ -457,7 +457,7 @@ export const growthPosts: Post[] = [
         blocks: [
           p("We make GrowX. This list includes it, and we explain the trade-offs. The **best Twitter (X) growth tool** is the one that protects your account with a human pace, chooses who to follow, helps you post consistently, shows what is working, is clear about your login and data, and lets you try it free. Judge every tool, ours included, by that checklist."),
           p("Search for the best Twitter growth tool and you will meet many options with similar promises. Some only follow people, some only schedule posts, and a few try to do everything. Instead of trusting a ranking, run each one through the eight questions below."),
-          p("GrowX is an X (Twitter) growth tool for Chrome that combines smart follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker, an AI Reply Assistant and cleanup tools. We built it to do well on these points, and we will say plainly where it has limits. The [features overview](/features) lists everything in one place."),
+          p("GrowX is an X (Twitter) growth tool for Chrome that combines smart auto follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker, an AI Reply Assistant and cleanup tools. We built it to do well on these points, and we will say plainly where it has limits. The [features overview](/features) lists everything in one place."),
         ],
       },
       {
@@ -564,7 +564,7 @@ export const growthPosts: Post[] = [
         blocks: [
           ul(
             "A Chrome extension that works in your own signed-in X session, organised into Home, Grow, List follow, AI Creator Studio, Analytics, Cleanup and Settings.",
-            "**Grow**: smart follow with source profiles, recent followers first, filters, a follow-back score from 1 to 99 and four pacing presets (Slow, free forever; Balanced, Turbo and the X Premium pace with Premium).",
+            "**Grow**: smart auto follow with source profiles, recent followers first, filters, a follow-back score from 1 to 99 and four pacing presets (Slow, free forever; Balanced, Turbo and the X Premium pace with Premium).",
             "**AI Creator Studio**: posts and threads, a scheduler with queue slots, a best-time heat map, 52 templates, the AI Reply Assistant and a People list with tags, notes and VIPs; GrowX AI on Premium.",
             "**Analytics**: who followed back, Growth Score 2.0 and an AI Growth Coach, post analytics, a follower and unfollower tracker, top fans, goals, streaks and milestones.",
             "**Cleanup**: a scan for inactive and not-following-back accounts, with paced unfollowing.",
@@ -583,7 +583,7 @@ export const growthPosts: Post[] = [
       qa("Is GrowX free?", "Yes. The free plan includes the Slow pace (about 100 follows a day), core filters, the scheduler with up to 10 queued posts, analytics for your latest 30 posts, 7 days of follower history and cleanup of up to 200 per run. You can try every Premium feature free for 30 days without a credit card."),
       qa("Does GrowX need my X password?", "No. It works in your own signed-in x.com session and does not use X OAuth or store your X login."),
       qa("Does GrowX work on mobile?", "No. It is an extension for desktop Chrome (version 116 or later) on Windows, macOS, Linux and ChromeOS."),
-      qa("How is GrowX different from a simple follow script?", "A simple script usually only follows. GrowX is a full X growth tool: its smart follow chooses who to follow with sources, filters and a follow-back score and follows at a human pace with caps and stops, and it also includes a post scheduler, an on-device AI writer (Premium), post analytics, an unfollower tracker, an AI Reply Assistant and cleanup tools."),
+      qa("How is GrowX different from a simple auto follow script?", "A simple script usually only follows. GrowX is a full X growth tool: its smart auto follow chooses who to follow with sources, filters and a follow-back score and follows at a human pace with caps and stops, and it also includes a post scheduler, an on-device AI writer (Premium), post analytics, an unfollower tracker, an AI Reply Assistant and cleanup tools."),
       qa("Does the AI writer send my drafts to a server?", "No. GrowX AI (Premium) runs on your computer using the AI model built into Chrome, with no API key and nothing sent to GrowX. If your Chrome cannot run the model, the AI buttons fall back to templates and the plain thread splitter."),
     ],
   },
