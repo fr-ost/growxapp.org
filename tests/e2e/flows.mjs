@@ -903,6 +903,30 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   const entAfter = await up.evaluate(async () => (await fetch("/api/entitlement")).json());
   ok("revoking the gift returns the user to their own plan (trial kept)", entAfter.plan === "TRIAL" && entAfter.gift === null, entAfter.plan);
 
+  // Gift extra X account slots (same panel)
+  ok("admin page: slot gift section", (await ap.locator("#slot-gifts").innerText()).includes("Gift extra X account slots"));
+  const slotsBefore = await up.evaluate(async () => (await fetch("/api/entitlement")).json());
+  await ap.fill("#slot_gift_email", "demo@example.com");
+  await ap.click("form:has(#slot_gift_email) button:has-text('Find user')");
+  await ap.locator("[data-testid=slot-gift-grant]").waitFor({ timeout: 10000 });
+  await ap.locator("[data-testid=slot-gift-grant] button", { hasText: /^3$/ }).click();
+  await ap.fill("#slot_gift_reason", "Agency pilot");
+  await ap.click("button:has-text('Gift slots')");
+  await ap.click("button:has-text('Confirm gift')");
+  await ap.locator("text=Gifted 3 extra X account slots to demo@example.com").waitFor({ timeout: 10000 });
+  await ap.locator("[data-testid=slot-gift-row]", { hasText: "demo@example.com" }).waitFor({ timeout: 10000 });
+  const srow = await ap.locator("[data-testid=slot-gift-row]").first().innerText();
+  ok("slot gift granted: recipient, 3 slots, admin, reason, active", /demo@example\.com/.test(srow) && /3 extra X account slots/.test(srow) && /admin@example\.com/.test(srow) && /Agency pilot/.test(srow) && /Active/.test(srow), srow.replace(/\s+/g, " "));
+  ok("slot gift log records the grant", /grant\s+3 extra X account slots for demo@example\.com by admin@example\.com/.test(await ap.locator("[aria-label='Slot gift audit log']").innerText()));
+  await ap.screenshot({ path: process.env.SLOT_GIFT_SHOT || "/dev/null", fullPage: false, clip: await ap.locator("#slot-gifts").boundingBox() }).catch(() => {});
+  const slotsAfter = await up.evaluate(async () => (await fetch("/api/entitlement")).json());
+  ok("recipient's entitlement counts the gifted slots", slotsAfter.giftedExtraSlots === 3 && slotsAfter.allowedAccountSlots === slotsBefore.allowedAccountSlots + 3, JSON.stringify({ before: slotsBefore.allowedAccountSlots, after: slotsAfter.allowedAccountSlots, gifted: slotsAfter.giftedExtraSlots }));
+  await ap.locator("[data-testid=slot-gift-row]").first().locator("button:has-text('Revoke')").click();
+  await ap.click("#slot-gifts button:has-text('Confirm revoke')");
+  await ap.locator("[data-testid=slot-gift-row]", { hasText: "Revoked" }).waitFor({ timeout: 10000 });
+  const slotsRevoked = await up.evaluate(async () => (await fetch("/api/entitlement")).json());
+  ok("revoking the slot gift lowers the limit back, linked accounts untouched", slotsRevoked.giftedExtraSlots === 0 && slotsRevoked.allowedAccountSlots === slotsBefore.allowedAccountSlots && slotsRevoked.usedAccountSlots === slotsBefore.usedAccountSlots, JSON.stringify(slotsRevoked).slice(0, 200));
+
   // X Accounts: change a user's linked username
   await ap.fill("#xadmin_email", "demo@example.com");
   await ap.click("form:has(#xadmin_email) button:has-text('Find user')");

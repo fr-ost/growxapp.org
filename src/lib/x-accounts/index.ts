@@ -20,6 +20,8 @@ export interface XAccountSummary {
   linkedXAccounts: LinkedXAccount[];
   baseAccountSlots: number;
   purchasedExtraSlots: number;
+  /** Extra slots an administrator gifted (src/lib/admin, account_slot_gifts). */
+  giftedExtraSlots: number;
   allowedAccountSlots: number;
   usedAccountSlots: number;
   availableAccountSlots: number;
@@ -27,33 +29,47 @@ export interface XAccountSummary {
 
 export class XAccountsLoadError extends Error {}
 
-/** Pure: counts -> summary. Used slots can exceed allowed after a refunded slot; available never goes below 0. */
-export function summarize(bindings: { username: string; normalized_username: string; confirmed_at: string }[], activeGrantSlots: number): XAccountSummary {
-  const allowed = BASE_X_ACCOUNT_SLOTS + activeGrantSlots;
+/**
+ * Pure: counts -> summary. Used slots can exceed allowed after a refunded paid slot or a revoked gifted slot (linked
+ * accounts stay linked); available never goes below 0.
+ */
+export function summarize(
+  bindings: { username: string; normalized_username: string; confirmed_at: string }[],
+  activeGrantSlots: number,
+  activeGiftedSlots = 0,
+): XAccountSummary {
+  const allowed = BASE_X_ACCOUNT_SLOTS + activeGrantSlots + activeGiftedSlots;
   return {
     linkedXAccounts: bindings.map((b) => ({ username: b.username, normalizedUsername: b.normalized_username, linkedAt: b.confirmed_at })),
     baseAccountSlots: BASE_X_ACCOUNT_SLOTS,
     purchasedExtraSlots: activeGrantSlots,
+    giftedExtraSlots: activeGiftedSlots,
     allowedAccountSlots: allowed,
     usedAccountSlots: bindings.length,
     availableAccountSlots: Math.max(0, allowed - bindings.length),
   };
 }
 
-/** Reads the caller's ACTIVE bindings and ACTIVE slot grants through a user-scoped client (RLS). Throws on DB error. */
+/**
+ * Reads the caller's ACTIVE bindings, paid slot grants and gifted slots through a user-scoped client (RLS). Throws on a
+ * bindings or paid-grant DB error. A gifted-slot read error counts as 0 gifted slots (logged): the database still
+ * enforces the real capacity when linking, and the summary keeps working before the slot-gift migration is applied.
+ */
 export async function loadXAccounts(supabase: SupabaseClient, userId: string): Promise<XAccountSummary> {
-  const [b, g] = await Promise.all([
+  const [b, g, gifts] = await Promise.all([
     supabase.from("x_account_bindings").select(COLUMNS.x_account_bindings).eq("user_id", userId).eq("status", "active").order("created_at", { ascending: true }),
     supabase.from("account_slot_grants").select(COLUMNS.account_slot_grants).eq("user_id", userId).eq("status", "active"),
+    supabase.from("account_slot_gifts").select(COLUMNS.account_slot_gifts).eq("user_id", userId).eq("status", "active"),
   ]);
+  if (gifts.error) logDbIssue(toDbIssue("account_slot_gifts", gifts.error), gifts.error);
   if (b.error || g.error) {
     if (b.error) logDbIssue(toDbIssue("x_account_bindings", b.error), b.error);
     if (g.error) logDbIssue(toDbIssue("account_slot_grants", g.error), g.error);
     throw new XAccountsLoadError("x_accounts_unavailable");
   }
   const rows = (b.data ?? []) as unknown as { username: string; normalized_username: string; confirmed_at: string }[];
-  const slots = ((g.data ?? []) as unknown as { slots: number }[]).reduce((n, r) => n + Number(r.slots ?? 0), 0);
-  return summarize(rows, slots);
+  const sum = (data: unknown) => ((data ?? []) as { slots: number }[]).reduce((n, r) => n + Number(r.slots ?? 0), 0);
+  return summarize(rows, sum(g.data), gifts.error ? 0 : sum(gifts.data));
 }
 
 export type RegisterOutcome =

@@ -23,6 +23,7 @@ Returns the effective plan of the **authenticated caller**. There is no user-id 
   "linkedXAccounts": [{ "username": "MyMain", "normalizedUsername": "mymain" }],
   "baseAccountSlots": 2,
   "purchasedExtraSlots": 0,
+  "giftedExtraSlots": 0,
   "allowedAccountSlots": 2,
   "usedAccountSlots": 1,
   "availableAccountSlots": 1
@@ -36,10 +37,10 @@ Returns the effective plan of the **authenticated caller**. There is no user-id 
 - `checkedAt` is server time; clients must not use their own clock to decide expiry.
 - X account fields (added; every field above is unchanged). See [`X_ACCOUNTS.md`](X_ACCOUNTS.md).
   - `linkedXAccounts`: the X usernames this GrowX account has **permanently** linked (active bindings, oldest first). `username` keeps the case the user typed (without `@`); `normalizedUsername` is lower case, for comparisons.
-  - `allowedAccountSlots = baseAccountSlots (2) + purchasedExtraSlots` (paid, not refunded or charged back), computed on the server.
-  - `usedAccountSlots` = number of linked usernames. It can exceed `allowedAccountSlots` after a slot was refunded: nothing is unlinked automatically.
+  - `allowedAccountSlots = baseAccountSlots (2) + purchasedExtraSlots + giftedExtraSlots`, computed on the server. `purchasedExtraSlots` counts paid slots (not refunded or charged back); `giftedExtraSlots` counts slots an administrator gifted (not revoked). `giftedExtraSlots` was added on 28 Nov 2026; it is 0 when gifted slots cannot be read.
+  - `usedAccountSlots` = number of linked usernames. It can exceed `allowedAccountSlots` after a slot was refunded or a gifted slot revoked: nothing is unlinked automatically.
   - `availableAccountSlots = max(0, allowed - used)`.
-  - All six are `null` when they could not be read right now (the plan is still returned). Treat `null` as "unknown", never as permission.
+  - All seven are `null` when they could not be read right now (the plan is still returned). Treat `null` as "unknown", never as permission.
   - **Not a proof of identity:** these list usernames the user declared and confirmed. They do not prove which X account is signed in on x.com, and nothing here verifies ownership of the X account.
 
 **Errors:** `401 unauthenticated`, `401 session_revoked` (signed in elsewhere; definitive), `503 session_check_unavailable`, `503 unavailable` (database error: *never* treated as Premium; clients should keep a cached value), `503 not_configured`.

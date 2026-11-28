@@ -17,6 +17,8 @@ export const COLUMNS = {
   /** X Accounts: active permanent bindings and purchased slots (account page, /api/x-accounts, /api/entitlement). */
   x_account_bindings: "username, normalized_username, confirmed_at, created_at",
   account_slot_grants: "slots, status, created_at",
+  /** X Accounts: extra slots an administrator gifted (recipient-readable columns only). */
+  account_slot_gifts: "slots, status, created_at",
   /** Account page: slot purchase history. */
   slot_grant_history: "id, order_id, status, revoked_reason, created_at",
 } as const;

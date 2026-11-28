@@ -100,6 +100,7 @@ export function XAccountsManager({
           ["Available", String(summary.availableAccountSlots)],
           ["Included free", String(summary.baseAccountSlots)],
           ["Extra purchased", String(summary.purchasedExtraSlots)],
+          ...(summary.giftedExtraSlots ? [["Extra gifted", String(summary.giftedExtraSlots)]] : []),
         ].map(([k, v]) => (
           <div key={k} className="rounded-xl border border-border px-4 py-3">
             <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{k}</dt>

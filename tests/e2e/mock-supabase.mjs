@@ -17,7 +17,8 @@ function registerX({ p_user, p_username }) {
   const norm = d.toLowerCase(); const cur = xbindings.get(norm);
   if (cur) return cur.user_id === p_user ? { status: "already_linked", normalized_username: norm } : { status: "taken" };
   const used = [...xbindings.values()].filter((b) => b.user_id === p_user).length;
-  if (used >= 2) return { status: "no_slot", used, allowed: 2 };
+  const allowed = allowedSlots(p_user);
+  if (used >= allowed) return { status: "no_slot", used, allowed };
   const now = new Date().toISOString();
   xbindings.set(norm, { id: `dddddddd-0000-4000-8000-${String(++bindSeq).padStart(12, "0")}`, user_id: p_user, username: d, normalized_username: norm, status: "active", linked_by: "self", confirmed_at: now, created_at: now, released_at: null, released_by: null, release_reason: null });
   const t = trials.get(p_user);
@@ -25,7 +26,7 @@ function registerX({ p_user, p_username }) {
     if (trialNames.has(norm)) Object.assign(t, { status: "revoked", revoked_reason: "x_account_trial_used" });
     else { t.x_username_normalized = norm; trialNames.add(norm); }
   }
-  return { status: "linked", binding_id: "b-" + norm, username: d, normalized_username: norm, used: used + 1, allowed: 2 };
+  return { status: "linked", binding_id: "b-" + norm, username: d, normalized_username: norm, used: used + 1, allowed };
 }
 let n = 0;
 let sn = 0;
@@ -100,6 +101,9 @@ const INVOICE_PAYMENT_ID = "eeeeeeee-0000-4000-8000-000000000001";
 const mockPayments = [{ id: INVOICE_PAYMENT_ID, user_id: ADMIN_USER.id, provider: "nowpayments", provider_payment_id: "5599001", product: "PRO_LIFETIME_EARLY", amount_minor: 2999, currency: "USD", status: "succeeded", refunded_minor: 0, asset: "bnbbsc", order_id: null, created_at: "2026-10-18T15:50:00Z", updated_at: "2026-10-18T15:51:00Z" }];
 const paymentsFor = (url, userId) => { const id = (url.searchParams.get("id") || "").replace("eq.", ""); return mockPayments.filter((p) => (!userId || p.user_id === userId) && (!id || p.id === id)); };
 const gifts = []; const giftEvents = []; const ebEvents = [];
+// public.account_slot_gifts + events: extra X account slots gifted by an admin (capacity = 2 + active gifts here).
+const slotGifts = []; const slotGiftEvents = [];
+function allowedSlots(userId) { return 2 + slotGifts.filter((g) => g.user_id === userId && g.status === "active").reduce((n, g) => n + g.slots, 0); }
 const eb = { enabled: true, cap: 100, alloc: 100, sold: 37, updated_at: new Date().toISOString() };
 const ebStatus = () => ({ state: !eb.enabled ? "off" : eb.sold >= eb.cap ? "sold_out" : "available", enabled: eb.enabled, sold: eb.sold, open_reservations: 0, sales_cap: eb.cap, campaign_allocation: eb.alloc, remaining: Math.max(0, eb.cap - eb.sold), updated_at: eb.updated_at });
 const emailOf = (id) => [...users.values()].find((u) => u.id === id)?.email ?? null;
@@ -148,6 +152,19 @@ const adminRpc = {
   },
   admin_revoke_gift: ({ p_admin, p_gift, p_reason }) => { const g = gifts.find((x) => x.id === p_gift); if (!g) return { status: "not_found" }; if (g.status === "revoked") return { status: "already_revoked" }; Object.assign(g, { status: "revoked", revoked_at: new Date().toISOString(), revoked_by: p_admin, revoke_reason: p_reason }); giftEvents.unshift({ id: giftEvents.length + 1, user_id: g.user_id, admin_id: p_admin, action: "revoke", duration: g.duration, prev_expires_at: g.expires_at, new_expires_at: g.expires_at, reason: p_reason, created_at: g.revoked_at }); return { status: "revoked" }; },
   admin_extend_gift: () => ({ status: "extended", expires_at: null }),
+  admin_grant_slot_gift: ({ p_admin, p_user, p_slots, p_reason }) => {
+    if (!Number.isInteger(p_slots) || p_slots < 1 || p_slots > 20) return { status: "invalid_slots" };
+    if (!userById(p_user)) return { status: "user_not_found" };
+    const g = { id: `8${String(slotGifts.length + 1).padStart(7, "0")}-0000-4000-8000-000000000000`, user_id: p_user, granted_by: p_admin, slots: p_slots, status: "active", reason: p_reason, revoked_at: null, revoked_by: null, revoke_reason: null, created_at: new Date().toISOString() };
+    slotGifts.unshift(g); slotGiftEvents.unshift({ id: slotGiftEvents.length + 1, user_id: p_user, admin_id: p_admin, action: "grant", slots: p_slots, reason: p_reason, created_at: g.created_at });
+    return { status: "granted", gift_id: g.id, allowed_slots: allowedSlots(p_user) };
+  },
+  admin_revoke_slot_gift: ({ p_admin, p_gift, p_reason }) => {
+    const g = slotGifts.find((x) => x.id === p_gift); if (!g) return { status: "not_found" }; if (g.status === "revoked") return { status: "already_revoked" };
+    Object.assign(g, { status: "revoked", revoked_at: new Date().toISOString(), revoked_by: p_admin, revoke_reason: p_reason });
+    slotGiftEvents.unshift({ id: slotGiftEvents.length + 1, user_id: g.user_id, admin_id: p_admin, action: "revoke", slots: g.slots, reason: p_reason, created_at: g.revoked_at });
+    return { status: "revoked", allowed_slots: allowedSlots(g.user_id) };
+  },
   admin_set_early_bird: ({ p_admin, p_remaining, p_enabled, p_reason, p_expected_updated_at }) => {
     if (p_expected_updated_at && p_expected_updated_at !== eb.updated_at) return { status: "stale" };
     if (eb.sold + p_remaining > eb.alloc) return { status: "exceeds_allocation", max_remaining: eb.alloc - eb.sold };
@@ -371,6 +388,8 @@ http.createServer(async (req, res) => {
     if (table === "admins") return send(res, 200, adminIds.has(eqId) ? [{ user_id: eqId }] : []);
     if (table === "premium_gifts") return send(res, 200, eqId ? gifts.filter((g) => g.user_id === eqId) : gifts);
     if (table === "premium_gift_events") return send(res, 200, giftEvents);
+    if (table === "account_slot_gifts") return send(res, 200, eqId ? slotGifts.filter((g) => g.user_id === eqId) : slotGifts);
+    if (table === "account_slot_gift_events") return send(res, 200, slotGiftEvents);
     if (table === "early_bird_events") return send(res, 200, ebEvents);
     if (table === "x_account_bindings") return send(res, 200, [...xbindings.values(), ...releasedBindings].filter((b) => b.user_id === eqId));
     if (table === "x_account_binding_events") return send(res, 200, eqId ? xEvents.filter((e) => e.user_id === eqId) : xEvents.filter((e) => String(e.actor).startsWith("support:")));
@@ -391,6 +410,7 @@ http.createServer(async (req, res) => {
   if (table === "payments") return send(res, 200, paymentsFor(url, u.id));
   if (["subscriptions", "checkout_orders", "subscription_details", "account_slot_grants"].includes(table)) return send(res, 200, []);
   if (table === "premium_gifts") return send(res, 200, gifts.filter((g) => g.user_id === u.id).map(({ status, duration, starts_at, expires_at }) => ({ status, duration, starts_at, expires_at })));
+  if (table === "account_slot_gifts") return send(res, 200, slotGifts.filter((g) => g.user_id === u.id && g.status === "active").map(({ slots, status, created_at }) => ({ slots, status, created_at })));
   if (table === "x_account_bindings") {
     if (req.method !== "GET") return send(res, 403, { code: "42501", message: "permission denied for table x_account_bindings" });
     const mine = [...xbindings.values()].filter((b) => b.user_id === u.id);

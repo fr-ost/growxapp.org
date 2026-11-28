@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Spinner } from "@/components/auth-form";
 import { Button } from "@/components/ui/button";
 import { Badge, Notice } from "@/components/ui/primitives";
-import { GIFT_DURATIONS, durationLabel, type GiftDuration } from "@/lib/admin/durations";
+import { GIFT_DURATIONS, MAX_SLOT_GIFT, SLOT_GIFT_CHOICES, durationLabel, type GiftDuration } from "@/lib/admin/durations";
 
 const fmt = (iso: string | null) => (iso ? new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(new Date(iso)) + " UTC" : "Never (lifetime)");
 const input = "h-10 w-full rounded-lg border border-border-strong bg-white px-3 text-sm focus:border-accent focus:outline-none";
@@ -197,6 +197,206 @@ export function GiftAudit({ rows }: { rows: GiftAuditView[] }) {
         <li key={r.id}>
           {fmt(r.createdAt)} · <strong>{r.action}</strong> {r.duration ? durationLabel(r.duration) : ""} for {r.recipient} by {r.admin}
           {r.action !== "grant" ? ` · expiry ${r.prevExpiresAt ? fmt(r.prevExpiresAt) : "lifetime"} → ${r.newExpiresAt ? fmt(r.newExpiresAt) : "lifetime"}` : ""}
+          {r.reason ? ` · "${r.reason}"` : ""}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// ===================================================================== extra X account slots
+
+export interface SlotGiftView {
+  id: string;
+  recipient: string | null;
+  slots: number;
+  status: "active" | "revoked";
+  reason: string | null;
+  grantedBy: string | null;
+  createdAt: string;
+  revokedAt: string | null;
+  revokedBy: string | null;
+  revokeReason: string | null;
+}
+export interface SlotGiftAuditView {
+  id: number;
+  action: string;
+  admin: string | null;
+  recipient: string | null;
+  slots: number;
+  reason: string | null;
+  createdAt: string;
+}
+
+const slotsLabel = (n: number) => `${n} extra X account slot${n === 1 ? "" : "s"}`;
+
+/** Picks how many slots to gift: quick choices, or any number from 1 to MAX_SLOT_GIFT. */
+function SlotPicker({ value, onChange }: { value: number; onChange: (n: number) => void }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Number of extra slots">
+      {SLOT_GIFT_CHOICES.map((n) => (
+        <button
+          key={n}
+          type="button"
+          aria-pressed={value === n}
+          onClick={() => onChange(n)}
+          className={`rounded-lg border px-3 py-1.5 text-sm font-semibold ${value === n ? "border-accent bg-accent-soft text-accent" : "border-border-strong"}`}
+        >
+          {n}
+        </button>
+      ))}
+      <label className="flex items-center gap-2 text-sm">
+        <span className="text-muted">or</span>
+        <input
+          type="number"
+          min={1}
+          max={MAX_SLOT_GIFT}
+          value={value}
+          onChange={(e) => onChange(Math.max(1, Math.min(MAX_SLOT_GIFT, Math.trunc(Number(e.target.value) || 1))))}
+          className="h-9 w-20 rounded-lg border border-border-strong bg-white px-2 text-sm focus:border-accent focus:outline-none"
+          aria-label="Custom number of slots"
+          id="slot_gift_count"
+        />
+      </label>
+    </div>
+  );
+}
+
+/**
+ * Gift extra X account slots: find a user by email, pick how many, confirm. They add to the 2 included slots and any
+ * purchased ones, right away. The server re-checks admin rights; payments and paid slots are never touched.
+ */
+export function GrantSlotGift() {
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [user, setUser] = useState<{ userId: string; email: string } | null>(null);
+  const [slots, setSlots] = useState(1);
+  const [reason, setReason] = useState("");
+  const [confirming, setConfirming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ tone: "success" | "error"; text: string } | null>(null);
+
+  const search = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setMsg(null);
+    setUser(null);
+    setConfirming(false);
+    const r = await call(`/api/admin/users?email=${encodeURIComponent(email.trim())}`, "GET");
+    if (r.ok) setUser({ userId: String(r.json.userId), email: String(r.json.email) });
+    else setMsg({ tone: "error", text: r.json.error?.message ?? "Not found." });
+    setBusy(false);
+  };
+
+  const grant = async () => {
+    if (!user) return;
+    setBusy(true);
+    const r = await call("/api/admin/slot-gifts", "POST", { userId: user.userId, slots, ...(reason.trim() ? { reason: reason.trim() } : {}) });
+    if (r.ok) {
+      const total = typeof r.json.allowedSlots === "number" ? ` They can now link ${r.json.allowedSlots} X accounts in total.` : "";
+      setMsg({ tone: "success", text: `Gifted ${slotsLabel(slots)} to ${user.email}.${total}` });
+      setUser(null);
+      setEmail("");
+      setReason("");
+      setSlots(1);
+      router.refresh();
+    } else setMsg({ tone: "error", text: r.json.error?.message ?? "Could not gift the slots." });
+    setConfirming(false);
+    setBusy(false);
+  };
+
+  return (
+    <div className="space-y-4">
+      <form onSubmit={search} className="flex flex-col gap-2 sm:flex-row">
+        <label className="sr-only" htmlFor="slot_gift_email">User email</label>
+        <input id="slot_gift_email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="user@example.com" className={input} />
+        <Button type="submit" variant="secondary" disabled={busy}>Find user</Button>
+      </form>
+      {msg ? <Notice tone={msg.tone}>{msg.text}</Notice> : null}
+      {user ? (
+        <div className="space-y-3 rounded-xl border border-border p-4" data-testid="slot-gift-grant">
+          <p className="text-sm">Recipient: <strong>{user.email}</strong></p>
+          <SlotPicker value={slots} onChange={setSlots} />
+          <label className="block text-sm">
+            <span className="mb-1 block font-semibold">Internal reason (optional, not shown to the user)</span>
+            <input value={reason} maxLength={500} onChange={(e) => setReason(e.target.value)} className={input} id="slot_gift_reason" />
+          </label>
+          {confirming ? (
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-sm">Gift <strong>{slotsLabel(slots)}</strong> to <strong>{user.email}</strong> now?</span>
+              <Button onClick={grant} disabled={busy}>{busy ? <Spinner /> : null} Confirm gift</Button>
+              <Button variant="ghost" onClick={() => setConfirming(false)} disabled={busy}>Cancel</Button>
+            </div>
+          ) : (
+            <Button onClick={() => setConfirming(true)}>Gift slots</Button>
+          )}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function SlotGiftRevoke({ gift }: { gift: SlotGiftView }) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  if (gift.status === "revoked") return null;
+  const submit = async () => {
+    setBusy(true);
+    setErr(null);
+    const r = await call(`/api/admin/slot-gifts/${gift.id}`, "POST", { action: "revoke", ...(reason.trim() ? { reason: reason.trim() } : {}) });
+    setBusy(false);
+    if (r.ok) {
+      setOpen(false);
+      setReason("");
+      router.refresh();
+    } else setErr(r.json.error?.message ?? "The change was not saved.");
+  };
+  if (!open) return <Button size="sm" variant="ghost" onClick={() => setOpen(true)}>Revoke</Button>;
+  return (
+    <div className="mt-2 w-full space-y-2 rounded-lg bg-surface-2 p-3">
+      <p className="text-sm">Revoke these slots? X accounts already linked stay linked; the user just cannot link new ones beyond the new limit. Purchased slots are not affected.</p>
+      <input value={reason} maxLength={500} onChange={(e) => setReason(e.target.value)} placeholder="Reason (optional)" className={input} aria-label="Reason" />
+      {err ? <Notice tone="error">{err}</Notice> : null}
+      <span className="flex gap-2">
+        <Button size="sm" onClick={submit} disabled={busy}>{busy ? <Spinner /> : null}Confirm revoke</Button>
+        <Button size="sm" variant="ghost" onClick={() => setOpen(false)} disabled={busy}>Cancel</Button>
+      </span>
+    </div>
+  );
+}
+
+export function SlotGiftList({ gifts }: { gifts: SlotGiftView[] }) {
+  if (!gifts.length) return <p className="text-sm text-muted">No slot gifts yet.</p>;
+  return (
+    <ul className="divide-y divide-border" aria-label="Slot gifts">
+      {gifts.map((g) => (
+        <li key={g.id} className="flex flex-wrap items-start justify-between gap-3 py-3 text-sm" data-testid="slot-gift-row">
+          <div className="min-w-0 space-y-0.5">
+            <p className="font-semibold">
+              {g.recipient ?? "(deleted account)"} · {slotsLabel(g.slots)}{" "}
+              <Badge tone={g.status === "active" ? "ok" : "warn"}>{g.status === "active" ? "Active" : "Revoked"}</Badge>
+            </p>
+            <p className="text-text-2">Granted {fmt(g.createdAt)} by {g.grantedBy}</p>
+            {g.reason ? <p className="text-muted">Reason: {g.reason}</p> : null}
+            {g.revokedAt ? <p className="text-muted">Revoked {fmt(g.revokedAt)} by {g.revokedBy}{g.revokeReason ? ` (${g.revokeReason})` : ""}</p> : null}
+          </div>
+          <SlotGiftRevoke gift={g} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function SlotGiftAudit({ rows }: { rows: SlotGiftAuditView[] }) {
+  if (!rows.length) return <p className="text-sm text-muted">No slot gift activity yet.</p>;
+  return (
+    <ul className="space-y-1 text-xs text-text-2" aria-label="Slot gift audit log">
+      {rows.map((r) => (
+        <li key={r.id}>
+          {fmt(r.createdAt)} · <strong>{r.action}</strong> {slotsLabel(r.slots)} for {r.recipient} by {r.admin}
           {r.reason ? ` · "${r.reason}"` : ""}
         </li>
       ))}

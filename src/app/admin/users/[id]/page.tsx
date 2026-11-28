@@ -167,8 +167,11 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
         ) : (
           <Empty>No orders.</Empty>
         )}
-        {u.slotGrants.length ? (
-          <p className="mt-4 text-sm text-text-2">Extra X account slots: {u.slotGrants.filter((s) => s.status === "active").reduce((n, s) => n + s.slots, 0)} active.</p>
+        {u.slotGrants.length || u.slotGifts.length ? (
+          <p className="mt-4 text-sm text-text-2">
+            Extra X account slots: {u.slotGrants.filter((s) => s.status === "active").reduce((n, s) => n + s.slots, 0)} purchased,{" "}
+            {u.slotGifts.filter((s) => s.status === "active").reduce((n, s) => n + s.slots, 0)} gifted (active).
+          </p>
         ) : null}
       </Panel>
 

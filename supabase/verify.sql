@@ -77,6 +77,21 @@ with checks(item, ok) as (
          to_regprocedure('public.' || f) is null or not has_function_privilege('authenticated', to_regprocedure('public.' || f), 'EXECUTE')
   from unnest(array['admin_grant_gift(uuid,uuid,text,text)','admin_extend_gift(uuid,uuid,text,text)','admin_revoke_gift(uuid,uuid,text)','admin_set_early_bird(uuid,integer,boolean,text,timestamptz)','admin_increase_early_bird_allocation(uuid,integer,text)','admin_find_user(uuid,text)','early_bird_status()','admin_change_x_account(uuid,uuid,text,text,text)']) f
   union all
+  -- admin: gifted X account slots (20261128120000_admin_slot_gifts.sql)
+  select 'table public.' || t || ' (RLS on, no anon, no authenticated writes)',
+         to_regclass('public.' || t) is not null
+         and (select relrowsecurity from pg_class where oid = to_regclass('public.' || t))
+         and not has_table_privilege('anon', 'public.' || t, 'SELECT')
+         and not (has_table_privilege('authenticated', 'public.' || t, 'INSERT') or has_table_privilege('authenticated', 'public.' || t, 'UPDATE') or has_table_privilege('authenticated', 'public.' || t, 'DELETE'))
+  from unnest(array['account_slot_gifts','account_slot_gift_events']) t
+  union all
+  select 'function public.' || f || ' exists, executable by service_role only',
+         to_regprocedure('public.' || f) is not null
+         and has_function_privilege('service_role', to_regprocedure('public.' || f), 'EXECUTE')
+         and not has_function_privilege('authenticated', to_regprocedure('public.' || f), 'EXECUTE')
+         and not has_function_privilege('anon', to_regprocedure('public.' || f), 'EXECUTE')
+  from unnest(array['admin_grant_slot_gift(uuid,uuid,integer,text)','admin_revoke_slot_gift(uuid,uuid,text)']) f
+  union all
   -- automatic trial (20261127185031_auto_trial.sql)
   select 'trials.x_username_normalized allows NULL (unbound trial)',
          exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'trials' and column_name = 'x_username_normalized' and is_nullable = 'YES')

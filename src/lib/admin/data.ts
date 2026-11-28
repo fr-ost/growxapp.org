@@ -85,6 +85,68 @@ export async function loadGifts(admin: SupabaseClient, now = Date.now()): Promis
   };
 }
 
+export interface SlotGiftRow {
+  id: string;
+  userId: string;
+  recipient: string | null;
+  slots: number;
+  status: "active" | "revoked";
+  reason: string | null;
+  grantedBy: string | null;
+  createdAt: string;
+  revokedAt: string | null;
+  revokedBy: string | null;
+  revokeReason: string | null;
+}
+
+export interface SlotGiftAuditRow {
+  id: number;
+  action: string;
+  admin: string | null;
+  recipient: string | null;
+  slots: number;
+  reason: string | null;
+  createdAt: string;
+}
+
+/** Gifted extra X account slots and their log (newest first). Throws when the tables cannot be read (migration missing). */
+export async function loadSlotGifts(admin: SupabaseClient): Promise<{ gifts: SlotGiftRow[]; audit: SlotGiftAuditRow[] }> {
+  const [g, e] = await Promise.all([
+    admin.from("account_slot_gifts").select("id, user_id, granted_by, slots, status, reason, revoked_at, revoked_by, revoke_reason, created_at").order("created_at", { ascending: false }).limit(200),
+    admin.from("account_slot_gift_events").select("id, user_id, admin_id, action, slots, reason, created_at").order("id", { ascending: false }).limit(100),
+  ]);
+  if (g.error || e.error) throw new Error(`slot gift read failed: ${(g.error ?? e.error)?.code ?? "unknown"}`);
+  type G = { id: string; user_id: string; granted_by: string; slots: number; status: string; reason: string | null; revoked_at: string | null; revoked_by: string | null; revoke_reason: string | null; created_at: string };
+  type E = { id: number; user_id: string; admin_id: string; action: string; slots: number; reason: string | null; created_at: string };
+  const gifts = (g.data ?? []) as G[];
+  const events = (e.data ?? []) as E[];
+  const emails = await emailsFor(admin, [...gifts.flatMap((x) => [x.user_id, x.granted_by, x.revoked_by]), ...events.flatMap((x) => [x.user_id, x.admin_id])]);
+  return {
+    gifts: gifts.map((x) => ({
+      id: x.id,
+      userId: x.user_id,
+      recipient: emails.get(x.user_id) ?? null,
+      slots: x.slots,
+      status: x.status === "revoked" ? "revoked" : "active",
+      reason: x.reason,
+      grantedBy: emails.get(x.granted_by) ?? x.granted_by,
+      createdAt: x.created_at,
+      revokedAt: x.revoked_at,
+      revokedBy: x.revoked_by ? (emails.get(x.revoked_by) ?? x.revoked_by) : null,
+      revokeReason: x.revoke_reason,
+    })),
+    audit: events.map((x) => ({
+      id: x.id,
+      action: x.action,
+      admin: emails.get(x.admin_id) ?? x.admin_id,
+      recipient: emails.get(x.user_id) ?? x.user_id,
+      slots: x.slots,
+      reason: x.reason,
+      createdAt: x.created_at,
+    })),
+  };
+}
+
 export interface EarlyBirdEventRow {
   id: number;
   action: string;

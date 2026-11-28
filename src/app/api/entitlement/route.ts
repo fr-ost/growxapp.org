@@ -21,6 +21,7 @@ function xAccountFields(x: XAccountSummary | null) {
     linkedXAccounts: x ? x.linkedXAccounts.map((a) => ({ username: a.username, normalizedUsername: a.normalizedUsername })) : null,
     baseAccountSlots: x?.baseAccountSlots ?? null,
     purchasedExtraSlots: x?.purchasedExtraSlots ?? null,
+    giftedExtraSlots: x?.giftedExtraSlots ?? null,
     allowedAccountSlots: x?.allowedAccountSlots ?? null,
     usedAccountSlots: x?.usedAccountSlots ?? null,
     availableAccountSlots: x?.availableAccountSlots ?? null,

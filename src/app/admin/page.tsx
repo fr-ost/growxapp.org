@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { AdminNav, fmtDate as fmtAdminDate, fmtMoney } from "@/components/admin/admin-nav";
 import { AllocationIncrease, EarlyBirdEditor } from "@/components/admin/early-bird-admin";
-import { GiftAudit, GiftList, GrantGift } from "@/components/admin/gifts-admin";
+import { GiftAudit, GiftList, GrantGift, GrantSlotGift, SlotGiftAudit, SlotGiftList } from "@/components/admin/gifts-admin";
 import { XAccountsAdmin } from "@/components/admin/x-accounts-admin";
 import { AppShell, Panel } from "@/components/app-shell";
 import { IconAt, IconChart, IconGift, IconMail, IconStar, IconUsers } from "@/components/icons";
@@ -10,7 +10,7 @@ import { Notice } from "@/components/ui/primitives";
 import { getTier } from "@/config/pricing";
 import { isAdmin } from "@/lib/admin/auth";
 import { listUsers, loadAdminActions, loadStats, planLabel, type AdminStats } from "@/lib/admin/console";
-import { loadEarlyBirdAdmin, loadGifts, loadInvoices } from "@/lib/admin/data";
+import { loadEarlyBirdAdmin, loadGifts, loadInvoices, loadSlotGifts } from "@/lib/admin/data";
 import { pageMetadata } from "@/lib/seo";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/lib/supabase/require-user";
@@ -27,8 +27,9 @@ export default async function AdminPage() {
   if (!(await isAdmin(user.id))) notFound();
 
   const admin = createAdminClient();
-  const [gifts, eb, invoices, stats, recent, actions] = await Promise.all([
+  const [gifts, slotGifts, eb, invoices, stats, recent, actions] = await Promise.all([
     loadGifts(admin).catch(() => null),
+    loadSlotGifts(admin).catch(() => null),
     loadEarlyBirdAdmin(admin).catch(() => null),
     loadInvoices(admin).catch(() => null),
     loadStats(admin, user.id).catch(() => null),
@@ -96,6 +97,31 @@ export default async function AdminPage() {
         ) : (
           <Notice tone="error">Gifts could not be loaded. Check that the admin migration is applied (/api/health).</Notice>
         )}
+
+        <div className="mt-10 border-t border-border pt-8" id="slot-gifts">
+          <h3 className="text-base font-bold">Gift extra X account slots</h3>
+          <p className="mt-1 text-sm text-text-2">
+            Every account includes 2 X account slots. Gifted slots add to those and to any purchased ones, right away. They are free, never
+            expire, and never touch payments or purchased slots. Revoking lowers the limit for new links only: linked X accounts stay linked.
+          </p>
+          {slotGifts ? (
+            <div className="mt-5 space-y-6">
+              <GrantSlotGift />
+              <div>
+                <h4 className="mb-2 text-sm font-bold uppercase tracking-wider text-muted">Slot gifts</h4>
+                <SlotGiftList gifts={slotGifts.gifts} />
+              </div>
+              <div>
+                <h4 className="mb-2 text-sm font-bold uppercase tracking-wider text-muted">Slot gift log</h4>
+                <SlotGiftAudit rows={slotGifts.audit} />
+              </div>
+            </div>
+          ) : (
+            <div className="mt-5">
+              <Notice tone="warn">Slot gifts are not available yet: apply the migration supabase/migrations/20261128120000_admin_slot_gifts.sql first.</Notice>
+            </div>
+          )}
+        </div>
       </Panel>
 
       <Panel title="Invoices" icon={<IconMail size={17} />}>

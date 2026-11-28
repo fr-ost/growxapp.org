@@ -180,6 +180,8 @@ export interface UserDetail {
     events: { id: number; action: string; username: string; actor: string; reason: string | null; created_at: string }[];
   };
   slotGrants: { slots: number; status: string; createdAt: string }[];
+  /** Extra slots gifted by an administrator (empty if the slot-gift migration is not applied yet). */
+  slotGifts: { slots: number; status: string; createdAt: string }[];
   sessions: { slot: string; activatedAt: string }[];
   actions: AdminActionRow[];
 }
@@ -190,7 +192,7 @@ export async function loadUserDetail(admin: SupabaseClient, userId: string, now 
   if (auErr || !au?.user) return null;
   const user = au.user as typeof au.user & { banned_until?: string | null };
   const by = (t: string, cols: string) => admin.from(t).select(cols).eq("user_id", userId);
-  const [trials, subs, pays, orders, gifts, binds, xev, slots, sess, adminRow, entitlement, actions] = await Promise.all([
+  const [trials, subs, pays, orders, gifts, binds, xev, slots, slotGifts, sess, adminRow, entitlement, actions] = await Promise.all([
     by("trials", "started_at, expires_at, status, x_username_normalized").order("started_at", { ascending: false }),
     by("subscriptions", "plan, status, provider, current_period_end, access_revoked_at, created_at").order("created_at", { ascending: false }),
     by("payments", "id, product, amount_minor, currency, status, refunded_minor, created_at").order("created_at", { ascending: false }).limit(100),
@@ -199,6 +201,7 @@ export async function loadUserDetail(admin: SupabaseClient, userId: string, now 
     by("x_account_bindings", "id, username, status, linked_by, created_at, released_at, released_by, release_reason").order("created_at", { ascending: true }),
     by("x_account_binding_events", "id, action, username, actor, reason, created_at").order("id", { ascending: false }).limit(50),
     by("account_slot_grants", "slots, status, created_at").order("created_at", { ascending: false }),
+    by("account_slot_gifts", "slots, status, created_at").order("created_at", { ascending: false }),
     by("active_sessions", "slot, activated_at"),
     admin.from("admins").select("user_id").eq("user_id", userId).maybeSingle(),
     loadEntitlement(admin, userId).catch(() => null),
@@ -232,6 +235,7 @@ export async function loadUserDetail(admin: SupabaseClient, userId: string, now 
     gifts: giftRows.map((g) => ({ id: g.id, duration: g.duration, status: g.status === "revoked" ? "revoked" : g.expires_at && new Date(g.expires_at).getTime() <= now ? "expired" : "active", startsAt: g.starts_at, expiresAt: g.expires_at, reason: g.reason, grantedBy: grantors.get(g.granted_by) ?? g.granted_by, revokedAt: g.revoked_at })),
     x: { bindings: rows<UserDetail["x"]["bindings"][number]>(binds), events: rows<UserDetail["x"]["events"][number]>(xev) },
     slotGrants: rows<{ slots: number; status: string; created_at: string }>(slots).map((s) => ({ slots: s.slots, status: s.status, createdAt: s.created_at })),
+    slotGifts: slotGifts.error ? [] : rows<{ slots: number; status: string; created_at: string }>(slotGifts).map((s) => ({ slots: s.slots, status: s.status, createdAt: s.created_at })),
     sessions: rows<{ slot: string; activated_at: string }>(sess).map((s) => ({ slot: s.slot, activatedAt: s.activated_at })),
     actions: actions as AdminActionRow[],
   };

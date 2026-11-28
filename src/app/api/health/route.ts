@@ -30,6 +30,7 @@ const TABLE_PROBES: Record<string, string> = {
   early_bird_settings: "id",
   early_bird_events: "id",
   admin_actions: "id",
+  account_slot_gift_events: "id",
 };
 
 /**
