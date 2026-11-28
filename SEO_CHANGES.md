@@ -355,3 +355,44 @@ Do these after the branch is merged and deployed. Each one needs your accounts o
     Claude, Copilot and Google AI Mode, and log whether GrowX is mentioned and cited.
 17. **Backlinks already placed.** Links to the eleven old URLs still work through the redirects. Where you can edit a
     placed link, point it at the new URL (the redirect map above).
+
+---
+
+# SEO gap fix: GrowX vs Circleboom (branch `seo-gap-fix`)
+
+Started 28 Nov 2026 (audit dated 29 Nov 2026). Work is on the `seo-gap-fix` branch only; nothing goes to `main`.
+It builds on the overhaul above and keeps all of it (UTM helper, trust strip, AI crawler rules, use cases, comparison
+pages, llms.txt, redirects).
+
+## Plan (written before any edit)
+
+Product claims come only from `docs/PRODUCT_FACTS.md` (taken from the extension source), the site copy and the
+changelog (`src/content/releases.ts`). Anything else is skipped and listed as "skipped: not confirmed".
+
+1. **Auto follow back as the primary keyword.** Revert the temporary "smart follow" wording (commit 48e7b0b) so the copy
+   that ranked returns, then set the requested titles: home "GrowX: Auto Follow & Growth Chrome Extension for X
+   (Twitter)", /features "GrowX Features: Auto Follow, Scheduler, AI & Analytics", /features/twitter-auto-follow
+   "Twitter Auto Follow Extension: Smart, Safe Follows" with the H1 "Twitter auto follow that targets people likely to
+   follow back". Home description starts with the store description. "Smart follow" stays as a secondary phrase.
+2. **Job pages.** Thirteen pages, one job each, on the feature page template (same route, same components), each with a
+   40 to 70 word answer, steps, safety and limits, 4 to 6 FAQs (FAQPage), a link to its parent feature page, two posts,
+   one tool and the `cwsUrl` CTA. All thirteen candidates are backed by PRODUCT_FACTS.md (checked one by one), so none is
+   skipped. Where a post already owns the how-to keyword, the job page takes the tool intent and both link to each
+   other. /features becomes a hub grouped by job (Follow, Unfollow and cleanup, Write and schedule, Analytics); the
+   header menu, footer, sitemap, parent pages and related posts link the new pages.
+3. **Three free tools** on the tool template, all client-side: growth calculator, username generator, profile checker.
+4. **Three comparison pages** on the Circleboom template: PhantomBuster, Fedica, SocialDog. Competitor facts only from
+   their own public pages read on the day; otherwise "Check" with a TODO.
+5. **Brand and trust.** `sameAs` from config with TODO slots (X, Product Hunt, G2, Capterra, AlternativeTo, Crunchbase,
+   YouTube), `twitter:site` from config, `aggregateRating` from `config/social-proof.ts` on every page that shows the
+   trust strip (the brief asks for it; the Google guideline risk is noted below), a config-driven trust line on feature
+   pages, the exact disambiguation line on /about and /press, and a "Find GrowX on" block on /press.
+6. **Page weight.** Measure, then cut the RSC payload and repeated markup: decorative demos load on the client, one
+   SVG sprite for repeated icons, no duplicate hero demo. Before and after sizes recorded here.
+7. **Freshness.** Only posts that get a real content change (links to the new pages and tools, facts checked against
+   the changelog) get a new `dateModified`.
+8. **Checks.** Internal links, redirects, JSON-LD parse, rating and offers matching the visible text, new page metadata;
+   then lint, typecheck, tests and a production build.
+
+Baseline sizes (local production build of `main` at 48e7b0b): home 430 KB, /features 332 KB, feature pages 192 to
+275 KB (/features/twitter-auto-follow 259 KB). About 55% of each page is the inline RSC payload.
