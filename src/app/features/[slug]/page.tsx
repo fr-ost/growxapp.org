@@ -13,7 +13,8 @@ import { JsonLd, abs, breadcrumbLd, faqLd, softwareLdFor, webPageLd } from "@/co
 import { Screenshot } from "@/components/marketing/screenshot";
 import { Backdrop } from "@/components/motion/backdrop";
 import { BorderBeam } from "@/components/motion/border-beam";
-import { demoForFeature } from "@/components/motion/demos/demo-map";
+import { FEATURE_DEMO } from "@/components/motion/demos/demo-map";
+import { LazyDemo } from "@/components/motion/demos/lazy-demo";
 import { Stage3D } from "@/components/motion/stage";
 import { StepRail } from "@/components/motion/step-rail";
 import { stagger } from "@/components/motion/stagger";
@@ -55,7 +56,7 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
   const job = found.kind === "job" ? found.page : null;
   const parent = job ? getFeaturePage(job.parent) : undefined;
   const demoSlug = found.kind === "feature" ? found.page.slug : found.page.parent;
-  const posts = page.relatedPosts.map((s) => getPost(s)).filter((p): p is NonNullable<typeof p> => !!p).slice(0, 6);
+  const posts = page.relatedPosts.map((s) => getPost(s)).filter((p): p is NonNullable<typeof p> => !!p).slice(0, 3);
   const related = (job ? [job.parent, ...job.related.filter((s) => s !== job.parent)] : found.page.related)
     .map((s) => landingCard(s))
     .filter((c): c is NonNullable<typeof c> => !!c);
@@ -152,9 +153,13 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
               caption={<span className="block lg:text-right">Screenshot shows demo data.</span>}
             >
               <Screenshot src={page.image.src} alt={page.image.alt} priority sizes="(min-width: 1024px) 600px, 100vw" />
-              <div className="absolute -bottom-8 -left-6 z-10 hidden w-[19rem] lg:block">{demoForFeature(demoSlug, { size: "sm" })}</div>
+              {/* The demo is decorative extra on large screens only; it loads in the browser (no HTML, no RSC payload). */}
+              {FEATURE_DEMO[demoSlug] ? (
+                <div className="absolute -bottom-8 -left-6 z-10 hidden w-[19rem] lg:block">
+                  <LazyDemo name={FEATURE_DEMO[demoSlug]} size="sm" minWidth={1024} reserve={false} />
+                </div>
+              ) : null}
             </Stage3D>
-            <div className="mx-auto mt-8 max-w-sm lg:hidden">{demoForFeature(demoSlug, { size: "sm" })}</div>
           </div>
         </Container>
       </section>
@@ -166,9 +171,9 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
           <ul data-spotlight-group="" className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {page.highlights.map((h, i) => (
               <li key={h.title} className="reveal" style={stagger(i % 3)}>
-                <div data-spotlight="" className="lift h-full rounded-3xl border border-hairline bg-white p-6 shadow-[var(--shadow-hair)]">
+                <div data-spotlight="" className="lift h-full card-hair p-6">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent-soft text-accent-ink ring-1 ring-accent/10">
+                    <span className="icon-box">
                       <IconCheck size={18} />
                     </span>
                     {h.premium ? (
@@ -231,8 +236,8 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
           <div className="space-y-14">
             {page.sections.map((s) => (
               <section key={s.heading}>
-                <h2 className="h-rule text-2xl font-extrabold tracking-tight [text-wrap:balance] sm:text-3xl">{s.heading}</h2>
-                <div className="mt-4 space-y-4 text-[1.05rem] leading-8 text-text-2 [text-wrap:pretty]">
+                <h2 className="h-rule dd-h2">{s.heading}</h2>
+                <div className="dd-body">
                   {s.paragraphs.map((p) => (
                     <p key={p}>
                       <RichText text={p} />
@@ -286,7 +291,7 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
           </div>
           {plans ? (
           <div className="mt-12 grid gap-5 md:grid-cols-2">
-            <div className="lift h-full rounded-3xl border border-hairline bg-white p-7 shadow-[var(--shadow-hair)]">
+            <div className="lift h-full card-hair p-7">
               <h3 className="flex items-center justify-between text-lg font-bold">
                 Free <Badge tone="ok">$0 forever</Badge>
               </h3>
@@ -382,7 +387,7 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
                   <li key={t.href} className="reveal" style={stagger(i % 3)}>
                     <IntentLink
                       href={t.href}
-                      className="group lift flex h-full flex-col rounded-3xl border border-hairline bg-white p-5 shadow-[var(--shadow-hair)]"
+                      className="group lift flex h-full flex-col card-hair p-5"
                     >
                       <span className="font-bold group-hover:text-accent-ink">{t.label}</span>
                       <span className="mt-1 flex-1 text-sm text-text-2">{t.blurb}. Free, no sign-up.</span>

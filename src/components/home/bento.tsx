@@ -3,14 +3,7 @@ import type { ReactNode } from "react";
 import { FeatureIcon } from "@/components/feature-icon";
 import { IconArrowRight } from "@/components/icons";
 import { Kbd } from "@/components/motion/kbd";
-import { DemoAiDraft } from "@/components/motion/demos/ai-draft";
-import { DemoCleanup } from "@/components/motion/demos/cleanup";
-import { DemoFollowQueue } from "@/components/motion/demos/follow-queue";
-import { DemoFollowerDiff } from "@/components/motion/demos/follower-diff";
-import { DemoHeatmap } from "@/components/motion/demos/heatmap";
-import { DemoPalette } from "@/components/motion/demos/palette";
-import { DemoQueueSlots } from "@/components/motion/demos/queue-slots";
-import { DemoReplyTargets } from "@/components/motion/demos/reply-targets";
+import { LazyDemo } from "@/components/motion/demos/lazy-demo";
 import { stagger } from "@/components/motion/stagger";
 import { featureNav } from "@/config/nav";
 import type { PillarSlug } from "@/content/feature-slugs";
@@ -27,13 +20,13 @@ const pillars: Record<PillarSlug, string> = {
 
 /** Grid placement at md/lg (a 4 x 3 bento at lg) and the decorative demo for each pillar. */
 const layout: Record<PillarSlug, { li: string; demo: ReactNode }> = {
-  "twitter-auto-follow": { li: "md:col-span-2 lg:row-span-2", demo: <DemoFollowQueue size="lg" decorative /> },
-  "twitter-post-scheduler": { li: "md:col-span-2", demo: <DemoQueueSlots size="md" decorative /> },
-  "ai-tweet-writer": { li: "", demo: <DemoAiDraft size="sm" decorative /> },
-  "twitter-analytics": { li: "", demo: <DemoHeatmap size="sm" decorative /> },
-  "twitter-unfollower-tracker": { li: "", demo: <DemoFollowerDiff size="sm" decorative /> },
-  "twitter-unfollow-tool": { li: "", demo: <DemoCleanup size="sm" decorative /> },
-  "twitter-reply-targets": { li: "", demo: <DemoReplyTargets size="sm" decorative /> },
+  "twitter-auto-follow": { li: "md:col-span-2 lg:row-span-2", demo: <LazyDemo name="follow-queue" size="lg" decorative /> },
+  "twitter-post-scheduler": { li: "md:col-span-2", demo: <LazyDemo name="queue-slots" size="md" decorative /> },
+  "ai-tweet-writer": { li: "", demo: <LazyDemo name="ai-draft" size="sm" decorative /> },
+  "twitter-analytics": { li: "", demo: <LazyDemo name="heatmap" size="sm" decorative /> },
+  "twitter-unfollower-tracker": { li: "", demo: <LazyDemo name="follower-diff" size="sm" decorative /> },
+  "twitter-unfollow-tool": { li: "", demo: <LazyDemo name="cleanup" size="sm" decorative /> },
+  "twitter-reply-targets": { li: "", demo: <LazyDemo name="reply-targets" size="sm" decorative /> },
 };
 
 const tile = "group lift flex h-full flex-col rounded-3xl border p-6";
@@ -96,7 +89,7 @@ export function Bento() {
             <Kbd tone="ink">Ctrl</Kbd> + <Kbd tone="ink">K</Kbd>
           </p>
           <div className="mt-auto hidden pt-6 sm:block">
-            <DemoPalette size="sm" tone="ink" decorative />
+            <LazyDemo name="palette" size="sm" tone="ink" decorative />
           </div>
           <LearnMore label="All features" tone="ink" />
         </IntentLink>

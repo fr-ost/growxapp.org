@@ -199,5 +199,22 @@ export const softwareLd = {
  * the page does not show (scripts/check-structured-data.ts checks it). Without ids: every plan (home and /pricing).
  */
 export function softwareLdFor(ids?: readonly PricingTier["id"][]) {
-  return ids ? { ...softwareLd, offers: pricingTiers.filter((t) => ids.includes(t.id)).map(offerFor) } : softwareLd;
+  if (!ids) return softwareLd;
+  // A lean node (the full one, with featureList and plan descriptions, is on home and /pricing): what a
+  // SoftwareApplication result needs, the rating and the offers this page shows.
+  const { featureList: _f, inLanguage: _l, releaseNotes: _r, screenshot: _s, ...lean } = softwareLd;
+  void _f;
+  void _l;
+  void _r;
+  void _s;
+  return {
+    ...lean,
+    offers: pricingTiers
+      .filter((t) => ids.includes(t.id))
+      .map((t) => {
+        const { description: _d, ...offer } = offerFor(t);
+        void _d;
+        return offer;
+      }),
+  };
 }

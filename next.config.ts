@@ -68,6 +68,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // The screenshots are 1280px wide, shown at up to ~640px: widths above 1920 only made every srcset longer.
+    deviceSizes: [640, 828, 1080, 1280, 1920],
     // Optimised screenshots are cached for a year (the source files are never replaced in place).
     minimumCacheTTL: 31536000,
   },

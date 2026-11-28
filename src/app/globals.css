@@ -168,6 +168,105 @@ html[data-motion="reduce"] .featured-badge * { transition: none !important; }
 .btn-shine::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.35) 50%, transparent 75%); transform: translateX(-120%); transition: transform 0.7s ease; }
 .btn-shine:hover::after { transform: translateX(120%); }
 
+/* Shared component classes (Task 6, page weight): the same utilities the components used inline, written once here so
+   a page carries a short class name instead of a long list on every button, card and FAQ row. In the components layer,
+   so utilities passed through className still win. */
+@layer components {
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition-[translate,scale] duration-150 ease-glide active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55 aria-disabled:pointer-events-none aria-disabled:opacity-55;
+  }
+  .btn-primary {
+    @apply bg-accent text-accent-contrast shadow-[inset_0_1px_0_rgba(255,255,255,0.22),var(--shadow-red)] hover:-translate-y-0.5 hover:bg-accent-hover;
+  }
+  .btn-secondary {
+    @apply border border-hairline-strong bg-white bg-[linear-gradient(180deg,#fff,rgba(248,245,245,0.7))] text-text shadow-[var(--shadow-hair)] hover:-translate-y-0.5 hover:border-text/30 hover:shadow-[var(--shadow-float)];
+  }
+  .btn-ghost {
+    @apply text-text-2 hover:bg-surface-2 hover:text-text;
+  }
+  .btn-white {
+    @apply bg-white text-accent-ink shadow-lg hover:-translate-y-0.5;
+  }
+  .btn-dark {
+    @apply bg-ink text-white shadow-[0_10px_24px_-12px_rgba(20,16,21,0.6)] hover:-translate-y-0.5 hover:bg-ink-2;
+  }
+  .btn-sm {
+    @apply h-9 px-4 text-sm;
+  }
+  .btn-md {
+    @apply h-11 px-5 text-sm;
+  }
+  .btn-lg {
+    @apply h-13 px-7 text-base;
+  }
+  .ft-link {
+    @apply text-sm text-white/60 hover:text-white;
+  }
+  .fcard {
+    @apply flex h-full items-start gap-3 rounded-3xl border border-hairline bg-white p-5 shadow-[var(--shadow-hair)];
+  }
+  .fcard-arrow {
+    @apply shrink-0 text-accent-ink opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-ok:transition-[opacity,translate] motion-ok:duration-200 motion-ok:ease-glide;
+  }
+  .ftile {
+    @apply relative grid size-10 shrink-0 place-items-center overflow-clip rounded-xl bg-accent-soft text-accent-ink ring-1 ring-accent/10 group-hover:text-white group-focus-visible:text-white;
+  }
+  .ftile-fill {
+    @apply absolute inset-0 bg-accent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-ok:transition-opacity motion-ok:duration-300 motion-ok:ease-glide;
+  }
+  .faq-list {
+    @apply divide-y divide-hairline overflow-clip rounded-3xl border border-hairline bg-white shadow-[var(--shadow-hair)];
+  }
+  .faq-item {
+    @apply relative before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:origin-top before:scale-y-0 before:bg-[linear-gradient(180deg,#e11d2e,#9f1239)] before:content-[''] open:before:scale-y-100 motion-ok:before:transition-[scale] motion-ok:before:duration-200 motion-ok:before:ease-glide;
+  }
+  .faq-q {
+    @apply flex cursor-pointer items-center justify-between gap-4 px-5 py-5 text-left font-semibold hover:bg-tint focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:px-6;
+  }
+  .faq-icon {
+    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-ink;
+  }
+  .card-hair {
+    @apply rounded-3xl border border-hairline bg-white shadow-[var(--shadow-hair)];
+  }
+  .icon-box {
+    @apply flex h-9 w-9 items-center justify-center rounded-xl bg-accent-soft text-accent-ink ring-1 ring-accent/10;
+  }
+  .dd-h2 {
+    @apply text-2xl font-extrabold tracking-tight [text-wrap:balance] sm:text-3xl;
+  }
+  .dd-body {
+    @apply mt-4 space-y-4 text-[1.05rem] leading-8 text-text-2 [text-wrap:pretty];
+  }
+  .pcard {
+    @apply relative flex h-full flex-col overflow-clip rounded-3xl border border-hairline bg-white p-6 shadow-hair;
+  }
+  .pcard-cover {
+    @apply -mx-6 -mt-6 mb-5 aspect-[16/7] border-b border-hairline;
+  }
+  .pcard-title {
+    @apply mt-4 text-balance text-xl font-bold leading-snug tracking-tight;
+  }
+  .pcard-excerpt {
+    @apply mt-3 flex-1 text-pretty text-sm leading-relaxed text-text-2;
+  }
+  .pcard-foot {
+    @apply mt-5 flex items-center justify-between border-t border-hairline pt-4 text-sm;
+  }
+}
+
+/* Icons (src/components/icons.tsx): the stroke style every icon shares, as one class instead of five attributes. In the
+   components layer, so utilities such as fill-current still win. */
+@layer components {
+  .ic {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
 @layer components {
   /* ----------------------------------------------------- static motion bases
      Every base below IS the final, fully visible state. Motion only ever starts

@@ -2,23 +2,19 @@ import type { SVGProps } from "react";
 
 type IconProps = SVGProps<SVGSVGElement> & { size?: number };
 
-function make(paths: React.ReactNode) {
+/** Paths of the icons drawn most often (arrow, check, star, Chrome, clock): drawn once in IconSprite, then referenced. */
+const SPRITE: Record<string, React.ReactNode> = {};
+
+/**
+ * One icon. Stroke, fill and caps come from the `ic` class (globals.css), not five attributes per icon, so every icon
+ * costs a few bytes in the HTML and the RSC payload. Icons with a `sprite` id are a <use> of the shared sprite.
+ */
+function make(paths: React.ReactNode, sprite?: string) {
+  if (sprite) SPRITE[sprite] = paths;
   return function Icon({ size = 20, className = "", ...props }: IconProps) {
     return (
-      <svg
-        aria-hidden="true"
-        width={size}
-        height={size}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.9}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={className}
-        {...props}
-      >
-        {paths}
+      <svg aria-hidden="true" width={size} height={size} {...(sprite ? {} : { viewBox: "0 0 24 24" })} className={className ? `ic ${className}` : "ic"} {...props}>
+        {sprite ? <use href={`#i-${sprite}`} /> : paths}
       </svg>
     );
   };
@@ -67,10 +63,11 @@ export const IconClock = make(
     <circle cx="12" cy="12" r="10" />
     <path d="M12 6v6l4 2" />
   </>,
+  "clock",
 );
-export const IconCheck = make(<path d="M20 6 9 17l-5-5" />);
+export const IconCheck = make(<path d="M20 6 9 17l-5-5" />, "check");
 export const IconX = make(<path d="M18 6 6 18M6 6l12 12" />);
-export const IconArrowRight = make(<path d="M5 12h14m-6-6 6 6-6 6" />);
+export const IconArrowRight = make(<path d="M5 12h14m-6-6 6 6-6 6" />, "arrow");
 export const IconMail = make(
   <>
     <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -85,7 +82,7 @@ export const IconUser = make(
   </>,
 );
 export const IconLogOut = make(<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />);
-export const IconStar = make(<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />);
+export const IconStar = make(<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />, "star");
 export const IconInfinity = make(<path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4z" />);
 export const IconGift = make(
   <>
@@ -123,6 +120,7 @@ export const IconChrome = make(
     <circle cx="12" cy="12" r="4" />
     <path d="M21.17 8H12M3.95 6.06 8.54 14M10.88 21.94 15.46 14" />
   </>,
+  "chrome",
 );
 export const IconHand = make(
   <>
@@ -270,3 +268,16 @@ export const IconHash = make(
   </>,
 );
 export const IconTool = make(<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />);
+
+/** The shared icon sprite, once per page (root layout). Its <symbol>s carry no styles: the `ic` class on each icon does. */
+export function IconSprite() {
+  return (
+    <svg aria-hidden="true" width="0" height="0" className="absolute" focusable="false">
+      {Object.entries(SPRITE).map(([id, paths]) => (
+        <symbol key={id} id={`i-${id}`} viewBox="0 0 24 24">
+          {paths}
+        </symbol>
+      ))}
+    </svg>
+  );
+}

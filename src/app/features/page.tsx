@@ -5,7 +5,8 @@ import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
 import { IconChrome } from "@/components/icons";
 import { JsonLd, abs, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
-import { demoForGroup } from "@/components/motion/demos/demo-map";
+import { GROUP_DEMO } from "@/components/motion/demos/demo-map";
+import { LazyDemo } from "@/components/motion/demos/lazy-demo";
 import { ScrollSpy } from "@/components/motion/scroll-spy";
 import { stagger } from "@/components/motion/stagger";
 import { CwsButton } from "@/components/cws-link";
@@ -19,7 +20,8 @@ import { TRIAL_DAYS } from "@/config/pricing";
 import { pageMetadata } from "@/lib/seo";
 
 /** Illustrative demos for the sticky group column (lg only). */
-const groupDemos = Object.fromEntries(featureGroups.map((g) => [g.id, demoForGroup(g.id, { size: "md" })]));
+/** Loaded in the browser at lg and up only, where the sticky column shows them. */
+const groupDemos = Object.fromEntries(featureGroups.map((g) => [g.id, <LazyDemo key={g.id} name={GROUP_DEMO[g.id]} size="md" minWidth={1024} />]));
 
 export const metadata = pageMetadata({
   title: "GrowX Features: Auto Follow, Scheduler, AI & Analytics",

@@ -23,22 +23,22 @@ export function PostCardView({ post, headingLevel = "h2", reveal = true }: { pos
   return (
     <article
       data-spotlight=""
-      className={`${reveal ? "reveal " : ""}lift group relative flex h-full flex-col overflow-clip rounded-3xl border border-hairline bg-white p-6 shadow-hair`}
+      className={`${reveal ? "reveal " : ""}lift group pcard`}
     >
-      <PostCover slug={post.slug} title={post.title} category={post.category} className="-mx-6 -mt-6 mb-5 aspect-[16/7] border-b border-hairline" />
+      <PostCover slug={post.slug} title={post.title} category={post.category} className="pcard-cover" />
       <div className="flex items-center gap-3">
         <Badge tone="accent">{post.category}</Badge>
         <span className="flex items-center gap-1 text-xs tabular-nums text-muted">
           <IconClock size={13} /> {post.readMinutes} min read
         </span>
       </div>
-      <H className="mt-4 text-balance text-xl font-bold leading-snug tracking-tight">
+      <H className="pcard-title">
         <IntentLink href={`/blog/${post.slug}`} className="after:absolute after:inset-0 group-hover:text-accent-ink">
           {post.title}
         </IntentLink>
       </H>
-      <p className="mt-3 flex-1 text-pretty text-sm leading-relaxed text-text-2">{post.excerpt}</p>
-      <div className="mt-5 flex items-center justify-between border-t border-hairline pt-4 text-sm">
+      <p className="pcard-excerpt">{post.excerpt}</p>
+      <div className="pcard-foot">
         <time dateTime={post.datePublished} className="tabular-nums text-muted">{formatPostDate(post.datePublished)}</time>
         <span className="inline-flex items-center gap-1 font-semibold text-accent-ink">
           Read <IconArrowRight size={15} className="nudge" />

@@ -9,10 +9,10 @@ import type { FeatureIcon as IconName } from "@/content/feature-types";
  */
 export function FeatureTile({ name, size = 19 }: { name: IconName; size?: number }) {
   return (
-    <span className="relative grid size-10 shrink-0 place-items-center overflow-clip rounded-xl bg-accent-soft text-accent-ink ring-1 ring-accent/10 group-hover:text-white group-focus-visible:text-white">
+    <span className="ftile">
       <span
         aria-hidden="true"
-        className="absolute inset-0 bg-accent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-ok:transition-opacity motion-ok:duration-300 motion-ok:ease-glide"
+        className="ftile-fill"
       />
       <FeatureIcon name={name} size={size} className="relative" />
     </span>
@@ -29,7 +29,7 @@ export function FeatureLinkCard({ href, icon, label, blurb, badge }: { href: str
     <IntentLink
       href={href}
       data-spotlight=""
-      className="lift group flex h-full items-start gap-3 rounded-3xl border border-hairline bg-white p-5 shadow-[var(--shadow-hair)]"
+      className="lift group fcard"
     >
       <FeatureTile name={icon} />
       <span className="min-w-0">
@@ -38,7 +38,7 @@ export function FeatureLinkCard({ href, icon, label, blurb, badge }: { href: str
           {badge ? <span className="rounded-full bg-accent px-2 py-px text-[10px] font-bold uppercase tracking-wider text-white">{badge}</span> : null}
           <IconArrowRight
             size={14}
-            className="nudge shrink-0 text-accent-ink opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-ok:transition-[opacity,translate] motion-ok:duration-200 motion-ok:ease-glide"
+            className="nudge fcard-arrow"
           />
         </span>
         <span className="mt-0.5 block text-sm leading-snug text-muted">{blurb}</span>

@@ -8,15 +8,15 @@ import { IconArrowRight, IconChevronDown } from "@/components/icons";
  */
 export function Faq({ items }: { items: readonly { q: string; a: string; more?: { href: string; label: string } }[] }) {
   return (
-    <div className="divide-y divide-hairline overflow-clip rounded-3xl border border-hairline bg-white shadow-[var(--shadow-hair)]">
+    <div className="faq-list">
       {items.map((f) => (
         <details
           key={f.q}
-          className="group relative before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:origin-top before:scale-y-0 before:bg-[linear-gradient(180deg,#e11d2e,#9f1239)] before:content-[''] open:before:scale-y-100 motion-ok:before:transition-[scale] motion-ok:before:duration-200 motion-ok:before:ease-glide"
+          className="group faq-item"
         >
-          <summary className="flex cursor-pointer items-center justify-between gap-4 px-5 py-5 text-left font-semibold hover:bg-tint focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:px-6">
+          <summary className="faq-q">
             <span>{f.q}</span>
-            <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-ink">
+            <span aria-hidden="true" className="faq-icon">
               <IconChevronDown size={18} className="faq-chevron" />
             </span>
           </summary>

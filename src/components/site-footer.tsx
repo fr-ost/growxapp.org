@@ -103,7 +103,7 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2.5">
               {c.links.map((l) => (
                 <li key={l.href}>
-                  <IntentLink href={l.href} className="link-draw text-sm text-white/60 hover:text-white">
+                  <IntentLink href={l.href} className="link-draw ft-link">
                     {l.label}
                   </IntentLink>
                 </li>
