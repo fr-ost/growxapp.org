@@ -72,6 +72,9 @@ for (const [route, files] of Object.entries(pages)) {
 // Entries that live in one shared content file: date by their own lines.
 const slugsIn = (file) => [...readFileSync(`${root}${file}`, "utf8").matchAll(/^ {4}slug: "([^"]+)"/gm)].map((m) => m[1]);
 for (const slug of slugsIn("src/content/feature-pages.ts")) dates[`/features/${slug}`] = entryDate("src/content/feature-pages.ts", slug);
+if (existsSync(`${root}src/content/job-pages.ts`)) {
+  for (const slug of slugsIn("src/content/job-pages.ts")) dates[`/features/${slug}`] = entryDate("src/content/job-pages.ts", slug);
+}
 if (existsSync(`${root}src/content/alternatives.ts`)) {
   for (const slug of slugsIn("src/content/alternatives.ts")) dates[`/alternatives/${slug}`] = entryDate("src/content/alternatives.ts", slug);
 }

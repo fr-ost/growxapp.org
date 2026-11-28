@@ -1,0 +1,1618 @@
+import type { JobGroup, JobPage } from "./feature-types";
+import type { JobSlug, LandingSlug } from "./feature-slugs";
+import { featureMenu } from "@/config/nav";
+
+/**
+ * Job pages (/features/<slug>): one page per job a person searches for, on the feature page template (SEO gap fix,
+ * 28 Nov 2026). Every product claim is from docs/PRODUCT_FACTS.md or copy already on the site; numbers are the
+ * extension's own settings (paces, caps, limits), never results. Where a post already owns a how-to keyword, the job page
+ * takes the tool intent and both link to each other (SEO_CHANGES.md lists the overlaps).
+ */
+export const jobPages: JobPage[] = [
+  {
+    slug: "follow-followers-of-any-account",
+    group: "follow",
+    parent: "twitter-auto-follow",
+    nav: "Followers of any account",
+    blurb: "Add any public account as a source and follow its newest followers first.",
+    icon: "target",
+    primaryKeyword: "followers of any X account",
+    seoTitle: "Follow the Followers of Any X Account",
+    description:
+      "Follow the newest followers of any public X (Twitter) account. Add it to GrowX as a source, set your filters and it follows at a safe pace. Free to start.",
+    keywords: [
+      "follow followers of any account",
+      "follow someone's followers on Twitter",
+      "follow followers of another account on X",
+      "Twitter follower targeting",
+      "auto follow from a profile",
+      "GrowX",
+    ],
+    eyebrow: "Auto follow from a profile",
+    h1: "Follow the followers of any X account, newest first",
+    lead:
+      "To follow the followers of any X account, add that account to GrowX as a source. GrowX reads its newest followers every hour, follows the most recent ones first, ranks the rest with a follow-back score from 1 to 99 and works at a human pace. It is free on the Slow pace, about 100 follows a day.",
+    image: {
+      src: "/screens/grow-251.webp",
+      alt: "GrowX Grow page with Find sources for me, the Slow (free forever), Balanced, Turbo, X Premium and Custom pace presets and safety badges",
+    },
+    xHeading: "Auto follow the audience of an account you choose",
+    highlights: [
+      { title: "Any account as a source", text: "Pick accounts your ideal audience already follows: a creator, a competitor or a community account in your niche." },
+      { title: "Newest followers first", text: "The 50 newest followers of each source are followed first, because they are active on X right now." },
+      { title: "A 1-99 follow-back score", text: "Everyone else is ranked by follow ratio, audience size, bio, recent activity and account age. The default minimum is 55." },
+      { title: "Find sources for me", text: "Not sure where to start? GrowX suggests sources from the accounts you already follow." },
+      { title: "Source leaderboard", text: "See the follow-back rate, retention and cost of each source, then keep the ones that work." },
+      { title: "Auto-replace weak sources", text: "After a fair trial, a weak source is retired and replaced with the best one GrowX found for you.", premium: true },
+    ],
+    steps: [
+      { title: "Add the account as a source", text: "Open **Grow** in GrowX and add the account as a source profile. Add a few, or press **Find sources for me**." },
+      { title: "Check your filters", text: "Core filters start with defaults you can change: no private or photo-less accounts, at least 5 posts, active in the last 45 days, 15 to 8,000 followers." },
+      { title: "Pick a pace and press Start", text: "Slow is free forever: 50 to 120 seconds between follows and a 20-minute break every 10. GrowX works in the background while Chrome runs." },
+    ],
+    sections: [
+      {
+        heading: "Why the newest followers of an account are worth following",
+        paragraphs: [
+          "Someone who followed a niche account a few minutes or hours ago is active on X right now and clearly interested in that topic. That makes them more likely to notice you, look at your profile and follow back than someone who followed the same account years ago and has since gone quiet.",
+          "That is why GrowX does not try to follow an account's whole follower list. It re-reads the newest part of each source's list every hour, follows the most recent people first and drops candidates that wait longer than 72 hours, so the queue keeps about 250 people who are active now.",
+        ],
+      },
+      {
+        heading: "How to pick a good source account",
+        paragraphs: ["A good source is an account your ideal audience already follows. Four things help:"],
+        bullets: [
+          "**Same topic, same language.** The followers of a big general account are a mixed crowd. The followers of a focused account in your niche are not.",
+          "**An active, mid-sized audience.** Accounts whose followers are active and tend to follow back make better sources, which is how Find sources for me ranks its suggestions.",
+          "**Several sources at once.** Three to five sources spread the work and show you quickly which audiences respond to your profile.",
+          "**Judge by results.** After a few days, the source leaderboard shows each source's follow-back rate and retention. Keep the winners and replace the rest.",
+        ],
+      },
+      {
+        heading: "What GrowX checks before every follow",
+        paragraphs: [
+          "The newest followers skip the score, never the safety checks. GrowX skips private accounts, accounts without a profile photo or posts, very large accounts and anyone who matches your exclude keywords (adult terms are excluded from the start).",
+          "Everyone else needs a follow-back score of at least 55 by default. The score looks at the follow ratio, audience size, how many accounts they follow, follow-back words in the bio, recent activity, account age, the photo and the bio. Accounts you already follow, or that already follow you, are skipped.",
+          "On Premium, a **smart score** learns from your own follow-backs once there is enough data, and advanced filters add include keywords, location keywords and verified rules. Read the full [auto follow guide](/features/twitter-auto-follow) for every setting.",
+        ],
+      },
+    ],
+    safety: {
+      question: "Is it safe to follow another account's followers?",
+      points: [
+        "GrowX follows one account at a time, with random delays, breaks and rolling hourly and daily caps. Slow allows up to 14 follows an hour and about 100 a day.",
+        "It slows down by itself after any warning from X and stops when your account needs attention, for example after a sign-out or a challenge.",
+        "If X refuses follows for the day, GrowX holds just under the number X allowed for 24 hours, then returns to your pace by itself.",
+        "A following-cap guard stops at 5,000 following, or about 10% above your follower count, instead of running into X's limit.",
+        "**Alt+Shift+S** stops everything at once.",
+      ],
+    },
+    limits: [
+      { label: "Profile sources", free: "Included", premium: "Included" },
+      { label: "Pace", free: "Slow, about 100 a day", premium: "Balanced (about 280), Turbo (about 390) or X Premium (about 800)" },
+      { label: "Who to follow", free: "1-99 score and core filters", premium: "Smart score and advanced filters" },
+      { label: "Weak sources", free: "Source leaderboard", premium: "Replaced by themselves after a fair trial" },
+    ],
+    faq: [
+      {
+        q: "Can I follow all the followers of an account?",
+        a: "Not all at once, and not the whole list. GrowX reads the newest part of each source's follower list every hour and follows the most recent people first, at your pace. That keeps the queue full of active people instead of old, quiet accounts.",
+      },
+      {
+        q: "Is it free to follow the followers of another account?",
+        a: "Yes. Sources, the follow-back score, core filters and the Slow pace (about 100 follows a day) are free forever. Premium adds faster paces, the smart score, more source types and advanced filters, and every new GrowX account gets a 30-day Premium trial with no card.",
+      },
+      {
+        q: "How many source accounts should I add?",
+        a: "Three to five is a good start. More sources spread the work, and the source leaderboard then shows which ones bring followers who stay. On Premium, weak sources can be replaced by themselves after a fair trial.",
+      },
+      {
+        q: "Does GrowX need my X password?",
+        a: "No. GrowX works inside the x.com session you are already signed in to in Chrome. It never asks for your password and does not use an X app connection.",
+      },
+      {
+        q: "Does it keep running when I close the popup?",
+        a: "Yes, while Chrome is running. GrowX works in the background, keeps the computer awake while the autopilot runs and picks up again after Chrome restarts. It does not run while the computer is off.",
+      },
+    ],
+    tools: ["/tools/twitter-follower-ratio-calculator"],
+    relatedPosts: ["how-to-find-your-niche-on-twitter", "first-1000-followers-on-x"],
+    related: ["follow-from-post-likes-and-replies", "follow-from-hashtags-and-search", "bulk-follow-twitter"],
+  },
+  {
+    slug: "follow-from-post-likes-and-replies",
+    group: "follow",
+    parent: "twitter-auto-follow",
+    nav: "Post likers and repliers",
+    blurb: "Turn one post into a source: follow the people who liked, replied or reposted.",
+    icon: "target",
+    primaryKeyword: "follow people who liked",
+    seoTitle: "Follow People Who Liked or Replied to a Post on X",
+    description:
+      "Follow the people who liked, replied to or reposted a post on X (Twitter). GrowX turns any post into a source and follows them at a safe pace. Premium.",
+    keywords: [
+      "follow people who liked a tweet",
+      "follow people who replied to a tweet",
+      "follow retweeters on X",
+      "follow likers of a post",
+      "Twitter engagement targeting",
+      "GrowX",
+    ],
+    eyebrow: "Post sources (Premium)",
+    h1: "Follow people who liked, replied to or reposted a post on X",
+    lead:
+      "To follow people who liked or replied to a post on X, add the post to GrowX as a source. GrowX collects the people who reposted it, replied to it and liked it, checks each one against your filters and its follow-back score, then follows them one at a time at a human pace. Post sources are part of Premium.",
+    // TODO: a screenshot of Grow, Sources with a post source (demo data); this one shows the Grow page.
+    image: {
+      src: "/screens/grow-251.webp",
+      alt: "GrowX Grow page with Find sources for me, the Slow (free forever), Balanced, Turbo, X Premium and Custom pace presets and safety badges",
+    },
+    xHeading: "Turn one post into a list of people to follow",
+    highlights: [
+      { title: "Reposts, replies and likes", text: "One post gives you three groups of people who just engaged with your topic.", premium: true },
+      { title: "Replies are a strong source", text: "People who replied to a popular post in your niche are engaged with exactly your topic at that moment." },
+      { title: "Scored before every follow", text: "Everyone is ranked by the 1-99 follow-back score and must pass your filters first." },
+      { title: "Next to your other sources", text: "Use post sources beside source profiles; the source leaderboard compares them all." },
+      { title: "Fixed for X's update", text: "X changed its web app; version 2.5.1 made post sources work again, and GrowX now adapts to such changes by itself." },
+    ],
+    steps: [
+      { title: "Find a post your audience cares about", text: "A popular post in your niche, a question many people answered, or a launch thread in your topic." },
+      { title: "Add it as a source", text: "In **Grow**, add the post as a source (Premium). GrowX collects the people who reposted, replied to and liked it." },
+      { title: "Let it work at your pace", text: "Start the autopilot. GrowX follows one account at a time with random delays and caps, and the leaderboard shows how the post did as a source." },
+    ],
+    sections: [
+      {
+        heading: "Why people who engaged with a post are good to follow",
+        paragraphs: [
+          "A like or a reply is a signal that someone is active and cares about a topic right now. If the post is about your niche, the people under it are close to the audience you want, and they have just shown that they read and react to posts like yours.",
+          "The replies are often the best group, because writing a reply takes more effort than tapping like. Likes and reposts give a wider group. You do not have to guess which works better for you: the source leaderboard shows the follow-back rate and retention of every source, post sources included.",
+        ],
+      },
+      {
+        heading: "How to choose posts that make good sources",
+        paragraphs: ["Not every popular post is a good source. Look for posts that match your audience:"],
+        bullets: [
+          "**In your niche and language.** A viral post from outside your topic brings a crowd that will not care about your profile.",
+          "**Recent.** People who engaged in the last day or two are active now.",
+          "**A real conversation.** A post with many genuine replies usually beats one with only likes.",
+          "**From accounts like yours, or a step ahead.** Their audience is the one you are trying to reach.",
+        ],
+      },
+      {
+        heading: "What happens after you add a post",
+        paragraphs: [
+          "GrowX skips people you already follow or who already follow you, private accounts, accounts without a photo or posts, very large accounts and anyone who matches your exclude keywords. The rest are scored from 1 to 99 for follow-back and queued; the default minimum score is 55.",
+          "The queue keeps about 250 candidates and drops anyone who has waited longer than 72 hours, so your follows go to people who were active recently. The same posts are good places to reply early, too: the [AI Reply Assistant](/features/twitter-reply-targets) shows fresh posts from your sources so you can join the conversation while it is still young.",
+        ],
+      },
+    ],
+    safety: {
+      question: "Is it safe to follow people from a post's likes and replies?",
+      points: [
+        "The same safety as every GrowX follow: one account at a time, random delays, breaks and rolling hourly and daily caps.",
+        "Following is all the autopilot does. Replies and likes in GrowX only go out when you press the button, and GrowX never sends direct messages.",
+        "GrowX slows down by itself after any warning from X and stops when your account needs attention.",
+        "If X refuses follows for the day, GrowX holds just under the number X allowed for 24 hours, then returns to your pace.",
+      ],
+    },
+    limits: [
+      { label: "Post sources (reposts, replies, likes)", free: "-", premium: "Included" },
+      { label: "Searches, #hashtags and X Lists as sources", free: "-", premium: "Included" },
+      { label: "Profile sources", free: "Included", premium: "Included" },
+      { label: "Pace", free: "Slow, about 100 a day", premium: "Balanced, Turbo or X Premium" },
+    ],
+    faq: [
+      {
+        q: "Can I follow everyone who liked a tweet?",
+        a: "You can add the post as a source (Premium), and GrowX will work through the people who liked, replied to or reposted it. Each person still has to pass your filters and the follow-back score, and GrowX follows at your pace with hourly and daily caps.",
+      },
+      {
+        q: "Is this a free feature?",
+        a: "Post sources are part of Premium. You can try them in the free 30-day Premium trial, which starts when you create a GrowX account, with no card. On the free plan you can follow the newest followers of any account you add as a source.",
+      },
+      {
+        q: "Which works better, replies or likes?",
+        a: "It depends on the post, and the source leaderboard will tell you. As a rule of thumb, people who replied are the most engaged, because a reply takes more effort than a like.",
+      },
+      {
+        q: "Did this stop working when X changed?",
+        a: "X changed its web app and for a while refused the requests behind post sources. GrowX 2.5.1 fixed it, and GrowX now learns X's changes from X's own page and adapts by itself.",
+      },
+      {
+        q: "Does GrowX like or reply to the post for me?",
+        a: "No. The autopilot only follows. Replies and likes in GrowX go out only when you press the button, and GrowX never sends direct messages.",
+      },
+      {
+        q: "How is this different from following an account's followers?",
+        a: "An account's followers chose to follow it at some point, maybe years ago. A post's reposts, replies and likes are people who reacted to one post, usually recently. Post sources are narrower and fresher; profile sources are steadier. Many people use both and let the source leaderboard decide.",
+      },
+    ],
+    tools: ["/tools/twitter-engagement-rate-calculator"],
+    relatedPosts: ["twitter-reply-strategy", "how-to-get-more-followers-on-twitter"],
+    related: ["follow-followers-of-any-account", "follow-from-hashtags-and-search", "twitter-reply-targets"],
+  },
+  {
+    slug: "follow-from-hashtags-and-search",
+    group: "follow",
+    parent: "twitter-auto-follow",
+    nav: "Hashtag and search",
+    blurb: "Use a #hashtag or a search as a source and follow people active in your topic.",
+    icon: "target",
+    primaryKeyword: "follow Twitter users by hashtag",
+    seoTitle: "Follow Twitter Users by Hashtag or Keyword",
+    description:
+      "Follow Twitter (X) users by hashtag or keyword: GrowX turns a #hashtag or a search into a source and follows active people at a safe pace. Premium.",
+    keywords: [
+      "follow Twitter users by hashtag",
+      "follow by keyword on Twitter",
+      "auto follow by hashtag",
+      "follow people who tweet about a topic",
+      "X search follow tool",
+      "GrowX",
+    ],
+    eyebrow: "Search and hashtag sources (Premium)",
+    h1: "Follow Twitter users by hashtag or keyword search",
+    lead:
+      "To follow Twitter users by hashtag or keyword, add the #hashtag or the search to GrowX as a source. Someone who posts under a niche tag today is active and interested in that topic. GrowX checks each person against your filters and its follow-back score from 1 to 99, then follows them one at a time with breaks and caps. It is part of Premium.",
+    // TODO: a screenshot of Grow, Sources with a search source (demo data); this one shows the Grow page.
+    image: {
+      src: "/screens/grow-251.webp",
+      alt: "GrowX Grow page with Find sources for me, the Slow (free forever), Balanced, Turbo, X Premium and Custom pace presets and safety badges",
+    },
+    xHeading: "Follow the people talking about your topic",
+    highlights: [
+      { title: "#Hashtags as sources", text: "Event tags, community tags and niche tags all point to people active in that topic now.", premium: true },
+      { title: "Searches as sources", text: "A keyword or phrase your audience uses works too, not only hashtags.", premium: true },
+      { title: "Filters still apply", text: "Candidates pass your filters and safety checks: no private, photo-less or zero-post accounts." },
+      { title: "Include and location keywords", text: "Advanced filters narrow the crowd by words in the bio or the location field.", premium: true },
+      { title: "Scored 1-99 for follow-back", text: "Everyone is ranked, and only people above your minimum score (55 by default) are followed." },
+      { title: "Compared with your other sources", text: "The source leaderboard shows whether a hashtag or a profile source brings followers who stay." },
+    ],
+    steps: [
+      { title: "Choose a tag or a search", text: "Pick a #hashtag or a phrase your audience uses in your niche and language." },
+      { title: "Add it as a source", text: "In **Grow**, add the hashtag or search as a source (Premium). Set include or exclude keywords if the topic is broad." },
+      { title: "Start and review", text: "Start the autopilot at your pace. After a few days, check the leaderboard and keep the sources that bring followers who stay." },
+    ],
+    sections: [
+      {
+        heading: "Why hashtags and searches find good people to follow",
+        paragraphs: [
+          "Profile sources reach people who follow a particular account. Hashtags and searches reach people by what they post about, which helps when your niche has no obvious central account, when you want to reach a community around an event, or when your audience uses a phrase more than a tag.",
+          "Someone who posts under a niche tag today is active and interested in that topic, which makes them a good candidate to follow. They still go through the same filters, follow-back score and pacing as every other GrowX follow.",
+        ],
+      },
+      {
+        heading: "How to pick hashtags and searches that work",
+        paragraphs: ["A few habits keep the crowd close to your audience:"],
+        bullets: [
+          "**Specific beats popular.** A huge general tag mixes every kind of account. A focused tag or a precise phrase brings people who care about your topic.",
+          "**Use your audience's words.** Search for the terms people in your niche write in their posts, in your language.",
+          "**Narrow broad topics.** On Premium, include keywords and location keywords filter the candidates; exclude keywords work on every plan.",
+          "**Retire weak sources.** The source leaderboard shows the follow-back rate and retention of each one. On Premium, weak sources can be replaced by themselves after a fair trial.",
+        ],
+      },
+      {
+        heading: "Hashtags, searches, profiles or posts?",
+        paragraphs: [
+          "Each source type finds people a different way. **Profile sources** (free) follow the newest followers of an account in your niche. **Post sources** (Premium) follow the people who liked, replied to or reposted a post. **Searches and hashtags** (Premium) follow the people posting about a topic. **X Lists** (Premium) use a list's members.",
+          "Most accounts do well with a mix: two or three profile sources, plus a hashtag or a search for the topic you want to be known for. For how to use hashtags in your own posts, read our [Twitter hashtags guide](/blog/twitter-hashtags-guide).",
+        ],
+      },
+      {
+        heading: "Examples of hashtag and search sources",
+        paragraphs: [
+          "Good sources are specific to your audience. A few kinds that tend to fit:",
+        ],
+        bullets: [
+          "**An event or conference tag** while the event is on, when everyone posting under it is active and in the same room, so to speak.",
+          "**A community tag your niche uses regularly,** such as a weekly chat or a build-in-public tag.",
+          "**A phrase your customers write,** like the name of a problem your product solves, in your language.",
+          "**A tool or topic name** people in your field post about, rather than a broad word like marketing or crypto.",
+        ],
+      },
+    ],
+    safety: {
+      question: "Is following people from a hashtag safe?",
+      points: [
+        "GrowX follows one account at a time with random delays, breaks and rolling hourly and daily caps, whatever the source.",
+        "Exclude keywords skip anyone whose profile matches them; adult terms are excluded from the start.",
+        "GrowX slows down by itself after any warning from X and stops when your account needs attention.",
+        "A following-cap guard stops at 5,000 following, or about 10% above your follower count.",
+      ],
+    },
+    limits: [
+      { label: "Searches and #hashtags as sources", free: "-", premium: "Included" },
+      { label: "Include and location keywords", free: "-", premium: "Included" },
+      { label: "Exclude keywords", free: "Included", premium: "Included" },
+      { label: "Pace", free: "Slow, about 100 a day", premium: "Balanced, Turbo or X Premium" },
+    ],
+    faq: [
+      {
+        q: "Can I follow people who use a certain hashtag on Twitter?",
+        a: "Yes, on Premium. Add the hashtag as a source, and GrowX follows the people posting under it who pass your filters and the follow-back score, at your pace.",
+      },
+      {
+        q: "Can I follow people by keyword instead of hashtag?",
+        a: "Yes. Searches work as sources too (Premium), so you can use a word or phrase your audience writes in their posts.",
+      },
+      {
+        q: "Is there a free way to find people by topic?",
+        a: "On the free plan, use profile sources: accounts in your topic whose newest followers GrowX follows. Find sources for me suggests some from the accounts you already follow.",
+      },
+      {
+        q: "Will it follow spam accounts that use popular hashtags?",
+        a: "GrowX skips private accounts, accounts without a photo or posts, very large accounts and anything matching your exclude keywords, and everyone else needs a follow-back score above your minimum. Specific hashtags also attract less spam than huge general ones.",
+      },
+      {
+        q: "Does GrowX post with the hashtag for me?",
+        a: "No. A hashtag source only finds people to follow. GrowX posts only what you write and schedule, and never sends direct messages.",
+      },
+      {
+        q: "How many hashtag or search sources should I use?",
+        a: "Start with one or two next to your profile sources. After a few days, the source leaderboard shows which ones bring followers who stay; keep those and replace the rest.",
+      },
+    ],
+    tools: ["/tools/twitter-shadowban-checker"],
+    relatedPosts: ["twitter-hashtags-guide", "how-to-find-your-niche-on-twitter"],
+    related: ["follow-followers-of-any-account", "follow-from-post-likes-and-replies", "twitter-list-follow"],
+  },
+  {
+    slug: "bulk-follow-twitter",
+    group: "follow",
+    parent: "twitter-list-follow",
+    nav: "Bulk follow",
+    blurb: "Paste names or upload a CSV, and follow the whole list at a human pace.",
+    icon: "list",
+    primaryKeyword: "bulk follow on Twitter",
+    seoTitle: "Bulk Follow on Twitter, Safely: A List Tool for X",
+    description:
+      "Bulk follow on Twitter (X) without bursts: paste names or upload a CSV, and GrowX follows the list at a human pace with caps. 50 free, 5,000 on Premium.",
+    keywords: [
+      "bulk follow on Twitter",
+      "bulk follow tool for X",
+      "follow many accounts at once on Twitter",
+      "mass follow from a list",
+      "follow accounts from CSV",
+      "GrowX",
+    ],
+    eyebrow: "List follow",
+    h1: "Bulk follow on Twitter, safely, from your own list",
+    lead:
+      "To bulk follow on Twitter safely, give GrowX your list: paste usernames, @mentions or profile links, or upload a CSV or TXT file. List follow works through it one account at a time, with random delays, breaks and hourly and daily caps, and shows what happened to every name. Lists of 50 are free; Premium takes up to 5,000.",
+    // TODO: a real screenshot of the List follow page (demo data); this one shows the Grow page and its paces.
+    image: {
+      src: "/screens/grow-251.webp",
+      alt: "GrowX Grow page with the Slow (free forever), Balanced, Turbo, X Premium and Custom pace presets that List follow also uses",
+    },
+    xHeading: "Bulk following, the patient way",
+    highlights: [
+      { title: "Paste or upload", text: "Usernames, @mentions, x.com or twitter.com links, or a CSV or TXT file you drop in." },
+      { title: "Cleaned for you", text: "Duplicates and reserved pages are removed, all-digit tokens are ignored, and prose lines give only their @mentions and links." },
+      { title: "A status for every name", text: "Waiting, followed, requested, skipped with the reason, or failed. Retry and export at any time." },
+      { title: "Same pace and safety", text: "List follow uses the autopilot's paces, caps and safety checks." },
+      { title: "50 at a time, free", text: "The free plan follows lists of 50 at a time." },
+      { title: "Big lists", text: "Lists of up to 5,000 accounts.", premium: true },
+    ],
+    steps: [
+      { title: "Bring your list", text: "Open **List follow** and paste names or links, or drop a CSV or TXT file. GrowX shows what it understood." },
+      { title: "Pick a pace", text: "Slow is free (about 100 a day). Balanced, Turbo and X Premium come with Premium." },
+      { title: "Press Start, check back", text: "GrowX works through the list and marks each name. Stop keeps your progress; Retry picks up the failed ones." },
+    ],
+    sections: [
+      {
+        heading: "What bulk following means with GrowX",
+        paragraphs: [
+          "Bulk following does not mean following thousands of accounts in an afternoon. Bursts like that are what X restricts. With GrowX, bulk following means handing over a long list once and letting it be worked through at a human pace, a little every hour, for as long as it takes.",
+          "The paces make the timing easy to plan. At **Slow**, about 100 follows a day, a list of 1,000 takes about ten days. At **Balanced** (Premium), about 280 a day, it takes about four. GrowX also stops at your following cap: 5,000, or about 10% above your follower count, so very long lists may need some [cleanup](/features/twitter-unfollow-tool) along the way.",
+        ],
+      },
+      {
+        heading: "Two ways to bulk follow",
+        paragraphs: [
+          "**List follow** is for an exact list you already have: attendees of an event, members of a community, people you met, or a list you built yourself. GrowX follows exactly those accounts, nothing else.",
+          "**Auto follow** is for an audience you can describe but not list: the newest followers of accounts in your niche, scored for follow-back. Only one of the two runs at a time, so finish or stop one before you start the other. Read [how to build a follow list](/blog/how-to-build-a-twitter-follow-list) for where good lists come from.",
+        ],
+      },
+      {
+        heading: "What happens to each name on your list",
+        paragraphs: ["Every name ends in one of a few states, so you always know where the list stands:"],
+        bullets: [
+          "**Waiting:** still in the queue.",
+          "**Followed:** done.",
+          "**Requested:** a protected account; X sent a follow request.",
+          "**Skipped, with the reason:** not found, suspended, blocked, or followed before.",
+          "**Failed:** something went wrong; press Retry to try again.",
+          "A **never-follow list** keeps chosen accounts out of every list and run.",
+        ],
+      },
+      {
+        heading: "Before you bulk follow: a quick checklist",
+        paragraphs: [
+          "A long list deserves a little preparation, because the people you follow will look at your profile:",
+        ],
+        bullets: [
+          "**Your profile is ready:** a clear photo, a bio that says who you are and a pinned post worth reading. The free [bio generator](/tools/twitter-bio-generator) helps.",
+          "**You have room to follow:** check your ratio and your following cap with the free [follower ratio calculator](/tools/twitter-follower-ratio-calculator).",
+          "**The list is clean:** remove anyone you do not want to follow, and put accounts you never want followed on the never-follow list.",
+          "**The pace fits the account:** Slow is gentle on new accounts, Turbo is meant for aged accounts, and the X Premium pace is only for accounts with X Premium.",
+        ],
+      },
+    ],
+    safety: {
+      question: "Is bulk following safe on X?",
+      points: [
+        "List follow follows one account at a time with random delays, breaks and rolling hourly and daily caps. Slow allows up to 14 an hour and about 100 a day.",
+        "If X refuses follows for the day, GrowX holds just under the number X allowed for 24 hours, then returns to your pace by itself.",
+        "A following-cap guard stops at 5,000 following, or about 10% above your follower count.",
+        "GrowX slows down after any warning from X, stops when your account needs attention, and **Alt+Shift+S** stops everything at once.",
+      ],
+    },
+    limits: [
+      { label: "List size", free: "50 at a time", premium: "Up to 5,000" },
+      { label: "Pace", free: "Slow, about 100 a day", premium: "Balanced, Turbo or X Premium" },
+      { label: "Paste, CSV and TXT import", free: "Included", premium: "Included" },
+      { label: "Retry, export, never-follow list", free: "Included", premium: "Included" },
+    ],
+    faq: [
+      {
+        q: "How do I bulk follow on Twitter?",
+        a: "Paste the usernames or profile links into GrowX's List follow, or upload a CSV or TXT file, pick a pace and press Start. GrowX follows the accounts one at a time at that pace and marks each name as followed, requested, skipped or failed.",
+      },
+      {
+        q: "How many accounts can I bulk follow per day?",
+        a: "It depends on the pace: about 100 a day on Slow (free), about 280 on Balanced, about 390 on Turbo and about 800 on X Premium (the last three with Premium; X Premium only for accounts with X Premium). X can still set a lower limit on any given day.",
+      },
+      {
+        q: "Can I follow a list of Twitter accounts from a CSV?",
+        a: "Yes. Upload or drop a CSV or TXT file, or paste the names. Free lists hold 50 accounts at a time; Premium lists hold up to 5,000.",
+      },
+      {
+        q: "What if I stop in the middle?",
+        a: "Stop keeps your progress. Start again later and GrowX continues with the accounts still waiting.",
+      },
+      {
+        q: "Is bulk following against X's rules?",
+        a: "X restricts aggressive, spam-like following, such as following many accounts quickly in bursts. GrowX is built to follow like a careful person, with caps and breaks, but no tool can promise zero risk on X.",
+      },
+    ],
+    tools: ["/tools/twitter-follower-ratio-calculator"],
+    relatedPosts: ["mass-follow-twitter-limits", "how-to-build-a-twitter-follow-list"],
+    related: ["twitter-auto-follow", "follow-followers-of-any-account", "auto-unfollow-non-followers"],
+  },
+  {
+    slug: "auto-unfollow-non-followers",
+    group: "cleanup",
+    parent: "twitter-unfollow-tool",
+    nav: "Auto unfollow",
+    blurb: "Unfollow GrowX's own follows that didn't follow back after 2, 5 or 7 days.",
+    icon: "userX",
+    primaryKeyword: "auto unfollow",
+    seoTitle: "Auto Unfollow People Who Don't Follow Back on X",
+    description:
+      "Auto unfollow people who don't follow back on X (Twitter): GrowX unfollows its own follows after 2, 5 or 7 days, at a safe pace. Premium, 30-day free trial.",
+    keywords: [
+      "auto unfollow Twitter",
+      "auto unfollow non-followers",
+      "unfollow people who don't follow back",
+      "automatic unfollow X",
+      "Twitter unfollow non followers automatically",
+      "GrowX",
+    ],
+    eyebrow: "Automatic cleanup (Premium)",
+    h1: "Auto unfollow people who don't follow back on X",
+    lead:
+      "GrowX can auto unfollow the people it followed for you who did not follow back after 2, 5 or 7 days. Automatic cleanup runs only during the autopilot's breaks, 40 to 90 seconds apart, within 30 unfollows an hour and 200 a day, and it never touches accounts you followed yourself or imported. It is part of Premium.",
+    // TODO: a real screenshot of Cleanup (demo data); this one shows the follower list with select boxes.
+    image: {
+      src: "/screens/followers-251.webp",
+      alt: "GrowX follower list with a select checkbox per account, an unfollow back button and follower quality (demo data)",
+    },
+    xHeading: "Unfollow non-followers without lifting a finger",
+    highlights: [
+      { title: "Only GrowX's own follows", text: "Automatic cleanup never touches accounts you followed yourself or imported.", premium: true },
+      { title: "You set the wait", text: "Unfollow after 2, 5 or 7 days, so people have time to follow back.", premium: true },
+      { title: "Runs in the breaks", text: "Unfollows happen only during the autopilot's breaks, 40 to 90 seconds apart." },
+      { title: "Safe caps", text: "Up to 30 unfollows an hour and 200 a day, the same caps as the free Safe unfollow pace." },
+      { title: "A free way, too", text: "The Cleanup scan lists everyone who doesn't follow you back; review and unfollow up to 200 per run." },
+      { title: "Bulk unfollow", text: "Select all and unfollow up to 5,000 in one run, at a safe pace.", premium: true },
+    ],
+    steps: [
+      { title: "Run the autopilot", text: "Automatic cleanup works on the people GrowX followed for you, so it runs next to auto follow." },
+      { title: "Turn on automatic cleanup", text: "Choose how long to wait for a follow-back: 2, 5 or 7 days (Premium)." },
+      { title: "Let it tidy up", text: "In the autopilot's breaks, GrowX unfollows the ones who didn't follow back, within the hourly and daily caps." },
+    ],
+    sections: [
+      {
+        heading: "How automatic cleanup decides who to unfollow",
+        paragraphs: [
+          "Automatic cleanup looks only at the accounts GrowX followed for you. When one of them has not followed back after the wait you chose (2, 5 or 7 days), GrowX unfollows it during the next autopilot break, 40 to 90 seconds after the last unfollow, and never more than 30 an hour or 200 a day.",
+          "Accounts you followed yourself, and accounts you imported, are never touched. Friends, brands and people you chose to follow stay followed, whatever they do.",
+        ],
+      },
+      {
+        heading: "For everyone else: the Cleanup scan",
+        paragraphs: [
+          "To clean up accounts you followed by hand, use **Cleanup** (free). It scans the accounts you follow and your followers, and lists everyone who is **not following back** and everyone who is **inactive**. You review, filter and select, then GrowX unfollows at a safe pace and re-checks each account right before it unfollows.",
+          "The free plan unfollows up to 200 per run at the Safe pace (30 an hour, 200 a day). Premium adds **bulk unfollow** of up to 5,000 in one run and the **Balanced unfollow** pace (45 an hour, 320 a day). For the manual method and what to keep, read [how to unfollow non-followers](/blog/unfollow-non-followers-twitter).",
+        ],
+      },
+      {
+        heading: "How long to wait before unfollowing",
+        paragraphs: [
+          "Some people follow back within hours; others only see your follow after a day or two. A wait that is too short throws away follow-backs you would have had, and a wait that is too long fills your following list with people who will never follow back.",
+          "Let your own numbers decide. The **Who followed back** page in Analytics (free) shows the typical wait between your follow and their follow-back, the follow-back rate and the best source. If most follow-backs come within two days, a 5-day wait is generous; if many come later, choose 7.",
+        ],
+      },
+      {
+        heading: "Why unfollowing non-followers matters",
+        paragraphs: [
+          "X caps how many accounts you can follow: 5,000 for everyone, and above that about 10% more than your follower count, by GrowX's estimate. Every non-follower you keep uses room you need for new people. A tidy following list also keeps your follower ratio healthy and your timeline relevant.",
+          "Keep it slow, though. X restricts aggressive follow and unfollow churn, which is why automatic cleanup waits days before unfollowing and stays inside hourly and daily caps.",
+        ],
+      },
+    ],
+    safety: {
+      question: "Is auto unfollow safe on X?",
+      points: [
+        "Automatic cleanup runs only in the autopilot's breaks, 40 to 90 seconds apart, within 30 unfollows an hour and 200 a day.",
+        "It only unfollows GrowX's own follows after the wait you chose, never accounts you followed yourself or imported.",
+        "Manual cleanup re-checks each account right before it unfollows, and accounts with unknown activity are never called inactive.",
+        "Stopping the autopilot stops automatic cleanup too; **Alt+Shift+S** stops everything at once.",
+      ],
+    },
+    limits: [
+      { label: "Automatic cleanup", free: "-", premium: "After 2, 5 or 7 days" },
+      { label: "Cleanup scan (manual)", free: "Up to 200 unfollows per run", premium: "Bulk: up to 5,000 in one run" },
+      { label: "Unfollow pace", free: "Safe: 30 an hour, 200 a day", premium: "Balanced: 45 an hour, 320 a day" },
+      { label: "Who followed back", free: "Included", premium: "Included" },
+    ],
+    faq: [
+      {
+        q: "Can GrowX automatically unfollow people who don't follow me back?",
+        a: "Yes, for the people GrowX followed for you. With automatic cleanup (Premium), GrowX unfollows its own follows that didn't follow back after 2, 5 or 7 days, during the autopilot's breaks and within 30 an hour and 200 a day.",
+      },
+      {
+        q: "Will it unfollow accounts I followed myself?",
+        a: "No. Automatic cleanup never touches accounts you followed yourself or imported. To clean those up, use the Cleanup scan, where you review and select every account first.",
+      },
+      {
+        q: "Is there a free way to unfollow non-followers?",
+        a: "Yes. The free Cleanup scan lists everyone who doesn't follow you back, and GrowX unfollows the ones you select at a safe pace, up to 200 per run.",
+      },
+      {
+        q: "How many accounts can it unfollow per day?",
+        a: "At most 200 a day at the Safe pace and 30 an hour. With Premium, the Balanced unfollow pace allows 45 an hour and 320 a day for manual cleanup.",
+      },
+      {
+        q: "Does auto unfollow work while my computer is off?",
+        a: "No. GrowX runs in your Chrome, so it works while Chrome is running. It keeps the computer awake while the autopilot runs and picks up again after Chrome restarts.",
+      },
+      {
+        q: "What is the difference between auto unfollow and unfollow back?",
+        a: "Auto unfollow removes GrowX's own follows that never followed you back, after the wait you chose. Unfollow back (Premium) is a button in the follower tracker for people who followed you and then left; it only acts when you press it.",
+      },
+    ],
+    tools: ["/tools/twitter-follower-ratio-calculator"],
+    relatedPosts: ["unfollow-non-followers-twitter", "follow-for-follow-twitter"],
+    related: ["unfollow-inactive-twitter-accounts", "twitter-follower-tracker", "twitter-auto-follow"],
+  },
+  {
+    slug: "unfollow-inactive-twitter-accounts",
+    group: "cleanup",
+    parent: "twitter-unfollow-tool",
+    nav: "Unfollow inactive accounts",
+    blurb: "Find accounts you follow with no post in 30 to 365 days, and unfollow safely.",
+    icon: "userX",
+    primaryKeyword: "unfollow inactive Twitter accounts",
+    seoTitle: "Unfollow Inactive Twitter Accounts: Cleanup Tool",
+    description:
+      "Unfollow inactive Twitter (X) accounts with GrowX Cleanup: find accounts with no post in 30 to 365 days, review them and unfollow at a safe pace. Free.",
+    keywords: [
+      "unfollow inactive Twitter accounts",
+      "inactive Twitter accounts tool",
+      "find inactive accounts on X",
+      "Twitter cleanup tool",
+      "unfollow inactive X accounts",
+      "GrowX",
+    ],
+    eyebrow: "Cleanup",
+    h1: "Unfollow inactive Twitter accounts with a cleanup tool",
+    lead:
+      "To unfollow inactive Twitter accounts, run a Cleanup scan in GrowX. It lists the accounts you follow whose latest post is older than 30, 90, 180 or 365 days, lets you review and select them, then unfollows at a safe pace and re-checks each account first. The free plan unfollows up to 200 per run.",
+    // TODO: a real screenshot of Cleanup, Inactive (demo data); this one shows the follower list with select boxes.
+    image: {
+      src: "/screens/followers-251.webp",
+      alt: "GrowX follower list with a select checkbox per account, an unfollow back button and follower quality (demo data)",
+    },
+    xHeading: "Clear out the accounts that went quiet",
+    highlights: [
+      { title: "Pick your cut-off", text: "Inactive means no post for 30, 90, 180 or 365 days; you choose which." },
+      { title: "Unknown is never inactive", text: "If GrowX could not see an account's activity, it does not call it inactive." },
+      { title: "Unverified scans are marked", text: "A partial scan is labelled unverified, and bulk select stays off until a full one." },
+      { title: "Re-checked before unfollow", text: "Each account is checked again right before GrowX unfollows it." },
+      { title: "Safe pace", text: "Up to 30 unfollows an hour and 200 a day; 200 per run on the free plan." },
+      { title: "Bulk unfollow", text: "Select all and unfollow up to 5,000 in one run.", premium: true },
+    ],
+    steps: [
+      { title: "Scan", text: "Open **Cleanup** and scan the accounts you follow and your followers." },
+      { title: "Choose the cut-off and review", text: "Pick 30, 90, 180 or 365 days, then filter and select the accounts you want to unfollow." },
+      { title: "Unfollow at a safe pace", text: "GrowX unfollows the selected accounts one by one, re-checking each first, within the hourly and daily caps." },
+    ],
+    sections: [
+      {
+        heading: "What counts as an inactive account",
+        paragraphs: [
+          "GrowX calls an account inactive when its latest post is older than the cut-off you choose: 30, 90, 180 or 365 days. A short cut-off catches people who took a break; a long one finds accounts that are truly abandoned.",
+          "It never guesses. An account whose activity GrowX could not see is not called inactive, and a scan that did not finish is marked **unverified**, with bulk select turned off, so you never unfollow a whole list on incomplete data.",
+        ],
+      },
+      {
+        heading: "Why unfollow inactive accounts",
+        paragraphs: [
+          "Inactive accounts take up room under X's following cap (5,000 for everyone, then about 10% above your follower count by GrowX's estimate) without adding anything to your timeline or your conversations. Clearing them out leaves room to follow active people in your niche and keeps your follower ratio healthy.",
+          "For the full manual method, and what to keep even when it looks quiet, read our guide on [how to unfollow inactive accounts](/blog/unfollow-inactive-accounts-twitter).",
+        ],
+      },
+      {
+        heading: "Review before you unfollow",
+        paragraphs: ["Inactive does not always mean useless. Before you select everything, check for:"],
+        bullets: [
+          "**Friends and people you know** who simply post rarely.",
+          "**Brands, tools and news accounts** you follow for occasional updates.",
+          "**Accounts you may want to work with later**, even if they are quiet now.",
+          "Then unfollow the rest, and let GrowX re-check each account right before it unfollows.",
+        ],
+      },
+      {
+        heading: "Inactive accounts vs. non-followers",
+        paragraphs: [
+          "Cleanup shows two lists: **Inactive** and **Not following back**. Many people clear the inactive accounts first and the non-followers second. On Premium, [auto unfollow](/features/auto-unfollow-non-followers) can also unfollow GrowX's own follows that didn't follow back after 2, 5 or 7 days.",
+          "Inactive followers are a different question: [Follower quality](/features/twitter-audience-quality) (Premium) shows how many of your newest followers are inactive, likely bots or private.",
+        ],
+      },
+      {
+        heading: "How often to clean up",
+        paragraphs: [
+          "There is no fixed rule, but a few moments are good times to run a scan:",
+          "If the list is long, spread it out. The free plan unfollows up to 200 per run at 30 an hour, so a big cleanup simply takes a few days, which is also the safer way to do it.",
+        ],
+        bullets: [
+          "**Once a month,** as a habit, so the list never gets long.",
+          "**When you get close to your following cap,** to make room for new people.",
+          "**After a big follow push,** once people have had time to follow back.",
+        ],
+      },
+    ],
+    safety: {
+      question: "Is it safe to unfollow many inactive accounts?",
+      points: [
+        "GrowX unfollows one account at a time, up to 30 an hour and 200 a day at the Safe pace (45 an hour and 320 a day on Balanced, Premium).",
+        "Each account is re-checked right before it is unfollowed.",
+        "Accounts with unknown activity are never called inactive, and partial scans keep bulk select off.",
+        "X restricts aggressive unfollowing, so cleanup is built to be slow and capped. No tool can promise zero risk.",
+      ],
+    },
+    limits: [
+      { label: "Cleanup scan (inactive and not following back)", free: "Included", premium: "Included" },
+      { label: "Unfollows per run", free: "Up to 200", premium: "Bulk: up to 5,000" },
+      { label: "Unfollow pace", free: "Safe: 30 an hour, 200 a day", premium: "Balanced: 45 an hour, 320 a day" },
+      { label: "Inactive followers (Follower quality)", free: "-", premium: "Included" },
+    ],
+    faq: [
+      {
+        q: "How do I find inactive accounts I follow on Twitter?",
+        a: "Run a Cleanup scan in GrowX. It lists the accounts you follow whose latest post is older than 30, 90, 180 or 365 days, your choice.",
+      },
+      {
+        q: "What counts as an inactive Twitter account?",
+        a: "In GrowX, an account whose latest post is older than the cut-off you pick. Accounts whose activity GrowX could not see are never called inactive.",
+      },
+      {
+        q: "Can I unfollow inactive accounts for free?",
+        a: "Yes. The scan is free, and the free plan unfollows up to 200 per run at a safe pace. Premium adds bulk unfollow of up to 5,000 in one run.",
+      },
+      {
+        q: "How many inactive accounts can I unfollow per day?",
+        a: "Up to 200 a day and 30 an hour at the Safe pace. With Premium, the Balanced unfollow pace allows 320 a day and 45 an hour.",
+      },
+      {
+        q: "Will GrowX unfollow anyone I did not select?",
+        a: "No. In Cleanup, GrowX only unfollows the accounts you select, and re-checks each one first. The only automatic unfollowing is automatic cleanup (Premium), which touches only GrowX's own follows.",
+      },
+      {
+        q: "Should I use 30, 90, 180 or 365 days?",
+        a: "Start with 365 days to find accounts that are truly gone, then try 180 or 90 if you need more room. Thirty days also catches people on a short break, so review those carefully before you unfollow.",
+      },
+    ],
+    tools: ["/tools/twitter-follower-ratio-calculator"],
+    relatedPosts: ["unfollow-inactive-accounts-twitter", "twitter-follower-ratio"],
+    related: ["auto-unfollow-non-followers", "twitter-audience-quality", "twitter-follower-tracker"],
+  },
+  {
+    slug: "twitter-follower-tracker",
+    group: "cleanup",
+    parent: "twitter-unfollower-tracker",
+    nav: "New follower tracker",
+    blurb: "Once a day: who followed you, who unfollowed you and who followed back.",
+    icon: "users",
+    primaryKeyword: "track new followers on Twitter",
+    seoTitle: "Track New Followers on Twitter (X) Every Day",
+    description:
+      "Track new followers on Twitter (X) every day: GrowX checks once a day who followed and who unfollowed you, and who followed back. Free, 7 days of history.",
+    keywords: [
+      "track new followers on Twitter",
+      "Twitter follower tracker",
+      "see new followers on X",
+      "who followed me on Twitter",
+      "follower history Twitter",
+      "GrowX",
+    ],
+    eyebrow: "Follower tracker",
+    h1: "Track new followers on Twitter (X) every day",
+    lead:
+      "To track new followers on Twitter, let GrowX check your follower list once a day. It shows who followed you and who unfollowed you since the last check, and its Who followed back page lists everyone who followed back after GrowX followed them, with how long it took. The free plan keeps 7 days of history.",
+    image: {
+      src: "/screens/followers-251.webp",
+      alt: "GrowX Analytics, Followers page with new followers, unfollowers, an unfollow back button and a follower quality breakdown (demo data)",
+    },
+    xHeading: "Know who joined, who left and who followed back",
+    highlights: [
+      { title: "A daily check", text: "Once a day, GrowX compares your follower list with the last check." },
+      { title: "New followers and unfollowers", text: "Two simple lists: who followed you and who left since the last check." },
+      { title: "Who followed back", text: "Everyone who followed back after GrowX followed them: when, how long it took and the source. CSV export included." },
+      { title: "Top fans", text: "The people who like and reply to your posts most." },
+      { title: "Full history", text: "Keep your whole follower history instead of the last 7 days.", premium: true },
+      { title: "Follower quality", text: "On request, sorts your newest followers into real and active, inactive, likely bots and private.", premium: true },
+    ],
+    steps: [
+      { title: "Install and open x.com", text: "Add GrowX to Chrome and keep x.com open while signed in. There is no X app to connect." },
+      { title: "Let the first check run", text: "The first check saves your follower list. From the next one on, GrowX shows who followed and who left." },
+      { title: "Open Analytics", text: "See new followers and unfollowers under **Followers**, and follow-backs under **Who followed back**." },
+    ],
+    sections: [
+      {
+        heading: "How the daily follower check works",
+        paragraphs: [
+          "X does not tell you who followed or unfollowed you in one place, and your follower count only shows the net change. GrowX keeps the record for you: once a day it reads your follower list through an x.com tab you already have open, one small step per minute at most, and compares it with the previous check.",
+          "The result is two lists, new followers and unfollowers, kept for 7 days on the free plan, with the full history on Premium. Because the comparison happens in your own browser, nothing needs to be connected and your data stays in Chrome.",
+        ],
+      },
+      {
+        heading: "New followers vs. who followed back",
+        paragraphs: [
+          "**New followers** is everyone who followed you since the last check, for any reason: a good post, a reply, a mention. **Who followed back** (free, in Analytics) is narrower: the people who followed you after GrowX followed them, newest first, with when you followed, when they followed back, how long it took and which source they came from.",
+          "Pick the last 7, 30 or 90 days or all time, filter by source, search, or export the list as CSV. On top, GrowX shows how many followed back, the rate among follows old enough to judge, the typical wait and the best source. It is the quickest way to see whether your auto follow is working.",
+        ],
+      },
+      {
+        heading: "What to do with your new followers",
+        paragraphs: ["A new follower is the start of a relationship, not the end of one. A few habits pay off:"],
+        bullets: [
+          "**Look at who they are.** If a new follower is in your niche, follow back and reply to one of their posts.",
+          "**Use People.** Tag them, add a note, mark VIPs, and see the fans you don't follow back yet.",
+          "**Watch the pattern.** A spike of new followers after a certain post tells you what to write more of; [analytics](/features/twitter-analytics) shows the post's numbers.",
+          "**Reply where they are.** A thoughtful reply under a new follower's post is often the start of a real conversation, and the [top fans](/features/twitter-top-fans) list shows who keeps coming back.",
+        ],
+      },
+      {
+        heading: "What a daily check cannot tell you",
+        paragraphs: [
+          "Because the check runs once a day, someone who follows and unfollows between two checks does not appear, and the time of a change is only known to the day. No check happens on a day your computer stays off. Accounts that were suspended or deleted also leave your follower list, so they can show up among unfollowers. For more on unfollows, see the [unfollower tracker](/features/twitter-unfollower-tracker).",
+        ],
+      },
+    ],
+    safety: {
+      question: "Is a follower tracker safe to use?",
+      points: [
+        "The tracker only reads: it never follows, unfollows or messages anyone by itself.",
+        "It reads through an x.com tab you already have open, one small step per minute at most.",
+        "Your follower history stays in your browser, not on a GrowX server.",
+        "GrowX never asks for your X password and does not use an X app connection.",
+      ],
+    },
+    limits: [
+      { label: "New followers and unfollowers", free: "Last 7 days", premium: "Full history" },
+      { label: "Who followed back (with CSV export)", free: "Included", premium: "Included" },
+      { label: "Unfollow back in one click", free: "-", premium: "Included" },
+      { label: "Follower quality", free: "-", premium: "Included" },
+    ],
+    faq: [
+      {
+        q: "How can I see my new followers on Twitter?",
+        a: "GrowX checks your follower list once a day and lists who followed you and who unfollowed you since the last check, in Analytics, Followers. The free plan keeps 7 days of history.",
+      },
+      {
+        q: "Does it show who followed me back?",
+        a: "Yes. Who followed back lists everyone who followed you back after GrowX followed them, with when, how long it took and the source, plus a CSV export. It is free.",
+      },
+      {
+        q: "Is the follower tracker real time?",
+        a: "No. It checks once a day, so the time of a change is known to the day. That keeps the tracker light on your account and your browser.",
+      },
+      {
+        q: "How long is my follower history kept?",
+        a: "Seven days on the free plan. Premium keeps your full follower history and adds one-click unfollow back.",
+      },
+      {
+        q: "Do I need to connect my X account?",
+        a: "No. GrowX reads your follower list through the x.com tab you are signed in to in Chrome. There is no app to connect and no password to enter.",
+      },
+      {
+        q: "Can I see who followed me before I installed GrowX?",
+        a: "No. GrowX starts tracking with its first check, so it cannot show changes from before then. From that check on, the free plan keeps 7 days of history and Premium keeps the full history.",
+      },
+    ],
+    tools: ["/tools/twitter-follower-ratio-calculator"],
+    relatedPosts: ["who-unfollowed-me-on-twitter", "twitter-analytics-guide"],
+    related: ["twitter-audience-quality", "twitter-top-fans", "auto-unfollow-non-followers"],
+  },
+  {
+    slug: "twitter-thread-scheduler",
+    group: "write",
+    parent: "twitter-post-scheduler",
+    nav: "Thread scheduler",
+    blurb: "Write threads of up to 25 posts with images, then schedule or queue them.",
+    icon: "calendar",
+    primaryKeyword: "schedule Twitter threads",
+    seoTitle: "Schedule Twitter Threads: Thread Scheduler for X",
+    description:
+      "Schedule Twitter threads of up to 25 posts with images in GrowX. Pick a time or add to your queue, and it posts from your Chrome. Free for 10 queued posts.",
+    keywords: [
+      "schedule Twitter threads",
+      "Twitter thread scheduler",
+      "schedule a thread on X",
+      "X thread scheduler",
+      "thread scheduling tool",
+      "GrowX",
+    ],
+    eyebrow: "Thread scheduler",
+    h1: "Schedule Twitter threads of up to 25 posts",
+    lead:
+      "To schedule Twitter threads, write the thread in GrowX's composer, up to 25 posts with up to 4 images each, then pick a time or add it to your queue. GrowX posts the thread from your own Chrome at that time, counting characters the way X does. Up to 10 posts or threads can wait in the free queue.",
+    image: {
+      src: "/screens/studio-251.webp",
+      alt: "GrowX AI Creator Studio with the post composer, AI ideas and queue slots (demo data)",
+    },
+    xHeading: "Threads, written once and posted on time",
+    highlights: [
+      { title: "Up to 25 posts per thread", text: "Long enough for a full tutorial, story or breakdown." },
+      { title: "4 images per post", text: "Add screenshots or charts to any part of the thread." },
+      { title: "X's own character counting", text: "Links count as 23 characters and most emoji as 2, just like on X." },
+      { title: "Thread it", text: "Paste long text and split it into a numbered thread; the plain splitter is free." },
+      { title: "Queue slots and best time", text: "Add a thread to your next free slot, or pick a time from your best-time heat map." },
+      { title: "Unlimited scheduling", text: "Keep as many posts and threads waiting as you like, plus evergreen recycling.", premium: true },
+    ],
+    steps: [
+      { title: "Write or paste the thread", text: "Open **AI Creator Studio**, write the parts, or paste long text and press **Thread it**." },
+      { title: "Check each part", text: "Add images, fix the counts, and make sure the first post works on its own." },
+      { title: "Schedule or queue it", text: "Pick a date and time, or **Add to queue** to take your next free slot (09:00, 13:00 and 18:30 by default)." },
+    ],
+    sections: [
+      {
+        heading: "How to schedule a thread in GrowX",
+        paragraphs: [
+          "Threads are written in the same composer as single posts. Add parts one by one, or paste a long text and let **Thread it** split it into numbered parts that fit X's character rules. Each part can carry up to 4 images, and the counter shows what X will count, so you never find out after posting that a part was too long.",
+          "When the thread is ready, post it now, pick an exact date and time, or add it to your queue. Drafts and a calendar keep track of what is coming, and 52 templates help with formats such as hooks, lists and stories. On X Premium accounts, long posts of up to 25,000 characters are supported too.",
+        ],
+      },
+      {
+        heading: "Before you schedule: a quick thread checklist",
+        paragraphs: ["A scheduled thread goes out while you are doing something else, so check it first:"],
+        bullets: [
+          "**The first post is the hook.** It has to make sense, and earn the click, on its own.",
+          "**One idea per part.** Each post should read well if someone sees only that one.",
+          "**Images where they help,** not on every part.",
+          "**An ending that points somewhere:** a summary, a question or your profile.",
+          "More on structure in [how to write a Twitter thread](/blog/how-to-write-a-twitter-thread).",
+        ],
+      },
+      {
+        heading: "When the thread goes out",
+        paragraphs: [
+          "GrowX posts from your own Chrome, so the computer must be on with Chrome running at the scheduled time. Posting has its own safety rules: a daily cap (20 by default), a minimum gap between posts (5 minutes) and a pause after any warning from X.",
+          "If the computer was off and a thread is more than 6 hours late, GrowX never posts it by itself; it waits as **missed** so you can decide. Every thread goes out only as the X account it was written for.",
+        ],
+      },
+      {
+        heading: "Writing threads with GrowX AI",
+        paragraphs: [
+          "With Premium, **GrowX AI** can turn notes into a thread, suggest hooks and improve a draft in the voice and niche you set. It runs on your computer with the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key. See the [AI tweet writer](/features/ai-tweet-writer) for what it can and cannot do.",
+        ],
+      },
+      {
+        heading: "Threads or one long post?",
+        paragraphs: [
+          "Accounts with X Premium can publish long posts of up to 25,000 characters, and GrowX's composer supports them. A thread still has its place: each part can carry its own images, each can be read and shared on its own, and a strong first post works as a headline for the rest.",
+          "A simple rule: use a thread when the idea has steps, a list or a story with beats, and a long post when it reads best as one piece. Either way, the scheduler and your queue slots work the same.",
+        ],
+      },
+    ],
+    safety: {
+      question: "Is scheduling threads with GrowX safe?",
+      points: [
+        "Posting has a daily cap (20 by default), a 5-minute minimum gap and a pause after any warning from X.",
+        "A thread more than 6 hours late is never posted by itself; it waits as missed.",
+        "Each thread is posted only as the X account it was written for.",
+        "GrowX works in your signed-in x.com session and never asks for your X password.",
+      ],
+    },
+    limits: [
+      { label: "Posts or threads waiting in the queue", free: "Up to 10", premium: "Unlimited" },
+      { label: "Thread length and images", free: "25 posts, 4 images each", premium: "25 posts, 4 images each" },
+      { label: "Thread it splitter", free: "Plain splitter", premium: "Plus GrowX AI" },
+      { label: "Evergreen recycling and auto-plug", free: "-", premium: "Included" },
+    ],
+    faq: [
+      {
+        q: "Can you schedule a thread on Twitter with GrowX?",
+        a: "Yes. Write the thread in GrowX's composer, up to 25 posts with up to 4 images each, then pick a time or add it to your queue. GrowX posts it from your Chrome at that time.",
+      },
+      {
+        q: "How many posts can a scheduled thread have?",
+        a: "Up to 25 posts per thread, each with up to 4 images, counted the way X counts characters.",
+      },
+      {
+        q: "Does my computer need to be on?",
+        a: "Yes. GrowX posts from your own Chrome, so Chrome must be running at the scheduled time. A thread more than 6 hours late waits as missed instead of going out late.",
+      },
+      {
+        q: "Is the thread scheduler free?",
+        a: "Yes, with up to 10 posts or threads waiting at once. Premium makes scheduling unlimited and adds evergreen recycling and auto-plug.",
+      },
+      {
+        q: "Can GrowX write the thread for me?",
+        a: "The plain Thread it splitter is free and splits your text into parts. With Premium, GrowX AI can draft and improve threads on your computer, in your voice.",
+      },
+    ],
+    tools: ["/tools/twitter-thread-maker"],
+    relatedPosts: ["how-to-write-a-twitter-thread", "how-to-schedule-tweets"],
+    related: ["best-time-to-post-on-twitter", "ai-tweet-writer", "manage-multiple-x-accounts"],
+  },
+  {
+    slug: "best-time-to-post-on-twitter",
+    group: "write",
+    parent: "twitter-post-scheduler",
+    nav: "Best time to post",
+    blurb: "A week-by-hour heat map from your own posts and your followers' active hours.",
+    icon: "calendar",
+    primaryKeyword: "best time to post on X",
+    seoTitle: "Find Your Best Time to Post on X: Heat Map Tool",
+    description:
+      "Find your best time to post on X (Twitter) with GrowX: a week-by-hour heat map from your own posts and your followers' active hours. Free in Chrome.",
+    keywords: [
+      "best time to post on X tool",
+      "best time to tweet tool",
+      "Twitter posting heat map",
+      "when to post on Twitter",
+      "best time to post on Twitter",
+      "GrowX",
+    ],
+    eyebrow: "Best time to post",
+    h1: "Find your best time to post on X from your own numbers",
+    lead:
+      "GrowX finds your best time to post on X with a week-by-hour heat map built from your own posts' engagement and the hours your followers are active. It suggests your next best time when you schedule, and your queue slots post at the times you choose. It is free and runs in Chrome, with no app to connect.",
+    image: {
+      src: "/screens/analytics-251.webp",
+      alt: "GrowX Analytics, Posts page with post stats, a best time to post heat map and engagement by format (demo data)",
+    },
+    xHeading: "Your audience's clock, not a generic chart",
+    highlights: [
+      { title: "Week by hour", text: "A heat map of all 7 days and 24 hours, so patterns are easy to see." },
+      { title: "From your own posts", text: "Built from the engagement of your own posts, not an average of other accounts." },
+      { title: "Your followers' active hours", text: "It also weighs when your followers are active on X." },
+      { title: "Straight into your queue", text: "Queue slots default to 09:00, 13:00 and 18:30; move them to your best hours." },
+      { title: "What works", text: "Compare questions, images, text, threads and links by engagement." },
+      { title: "AI Growth Coach", text: "Next steps from your own numbers, including your next best time to post." },
+    ],
+    steps: [
+      { title: "Post as usual for a while", text: "The heat map needs your own posts to learn from; the more you post, the clearer it gets." },
+      { title: "Open the heat map", text: "In **Analytics, Posts**, see which days and hours earn the most engagement." },
+      { title: "Schedule into your best hours", text: "Move your queue slots, or pick times from the map when you schedule." },
+    ],
+    sections: [
+      {
+        heading: "Why your best time is yours alone",
+        paragraphs: [
+          "Every audience keeps its own hours. Followers in another time zone, a niche that reads at night, or a workday crowd all change when a post gets seen. A generic best-time chart is a starting point at most; your own numbers are the answer.",
+          "That is why GrowX builds the heat map only from your account: the engagement of your own recent posts and the hours your followers are active. For general starting points and how to test them, read our guide to the [best time to post on Twitter](/blog/best-time-to-post-on-twitter).",
+        ],
+      },
+      {
+        heading: "How GrowX builds your heat map",
+        paragraphs: [
+          "GrowX reads your recent posts' numbers through an x.com tab you already have open and refreshes them every 3 hours while x.com is open. It maps your posts' engagement and your followers' active hours onto a week of 24-hour days, so your strongest times stand out.",
+          "Free post analytics cover your latest 30 posts. With few posts, the map has little to go on, so post consistently for a few weeks and check again. Nothing leaves your browser: the analysis happens in Chrome.",
+        ],
+      },
+      {
+        heading: "From heat map to schedule",
+        paragraphs: [
+          "Knowing your best time only helps if your posts go out then. GrowX's queue slots post at fixed times every day (09:00, 13:00 and 18:30 by default); move them to your best hours and every post you add to the queue lands there. You can also pick an exact time for any post or [thread](/features/twitter-thread-scheduler).",
+        ],
+        bullets: [
+          "**Test, don't assume.** Try a new slot for two weeks before you judge it.",
+          "**Compare formats too.** What works shows whether questions, images or threads do better at the same hours.",
+          "**Keep a rhythm.** A steady schedule beats a perfect time once a week; see [how often to post](/blog/how-often-to-post-on-twitter).",
+        ],
+      },
+      {
+        heading: "How to read your heat map",
+        paragraphs: [
+          "A few patterns are worth looking for once the map fills in:",
+        ],
+        bullets: [
+          "**Blocks, not single cells.** A run of strong hours is more reliable than one bright cell.",
+          "**Weekdays vs weekends.** Many audiences behave differently on Saturday and Sunday; schedule them separately.",
+          "**Outliers.** One post that took off can light up a cell on its own. If a bright spot rests on a single post, test it again before you trust it.",
+          "**Your followers' time zones.** If your audience lives elsewhere, their evening may be your night; the map already reflects their active hours.",
+        ],
+      },
+    ],
+    safety: {
+      question: "Does GrowX need access to my X account for this?",
+      points: [
+        "No app connection and no password: GrowX reads your numbers through the x.com tab you are signed in to.",
+        "It reads one small step per minute at most and refreshes post numbers every 3 hours while x.com is open.",
+        "Your analytics stay in your browser.",
+        "Scheduled posts follow a daily cap and a minimum gap, and pause after any warning from X.",
+      ],
+    },
+    limits: [
+      { label: "Best time heat map", free: "Included", premium: "Included" },
+      { label: "Post analytics", free: "Latest 30 posts", premium: "Full analytics, which posts brought followers, weekly report" },
+      { label: "Posts waiting in the queue", free: "Up to 10", premium: "Unlimited" },
+      { label: "Ask GrowX AI for this week's plan", free: "-", premium: "Included" },
+    ],
+    faq: [
+      {
+        q: "What is the best time to post on X?",
+        a: "It depends on your audience. GrowX shows yours with a heat map built from your own posts' engagement and your followers' active hours. For general starting points, read our best time to post guide.",
+      },
+      {
+        q: "Is the best time to post tool free?",
+        a: "Yes. The heat map is part of the free plan, along with analytics for your latest 30 posts and up to 10 posts waiting in your queue.",
+      },
+      {
+        q: "Does it work for a new account?",
+        a: "It needs your own posts to learn from. With only a few posts the map is rough; post consistently for a few weeks and it fills in.",
+      },
+      {
+        q: "Can GrowX post at my best time automatically?",
+        a: "Yes. Move your queue slots to your best hours, and every post you add to the queue goes out in the next free slot. Chrome must be running at that time.",
+      },
+      {
+        q: "Is it real-time analytics?",
+        a: "No. GrowX refreshes your post numbers every 3 hours while x.com is open, which is plenty for spotting patterns by day and hour.",
+      },
+      {
+        q: "Should I post at the same time every day?",
+        a: "A steady rhythm helps people know when to expect you, and queue slots make it easy. Keep two or three daily slots in your best hours, then move one at a time to test new hours.",
+      },
+    ],
+    tools: ["/tools/twitter-engagement-rate-calculator"],
+    relatedPosts: ["best-time-to-post-on-twitter", "how-often-to-post-on-twitter"],
+    related: ["twitter-thread-scheduler", "twitter-analytics", "twitter-top-fans"],
+  },
+  {
+    slug: "x-reply-buttons",
+    group: "write",
+    parent: "twitter-reply-targets",
+    nav: "AI reply buttons",
+    blurb: "Tone buttons beside X's reply box; GrowX AI drafts, you edit and press Reply.",
+    icon: "message",
+    primaryKeyword: "one-click AI replies",
+    seoTitle: "One-Click AI Replies in X's Reply Box",
+    description:
+      "One-click AI replies on X (Twitter): GrowX adds tone buttons to X's reply box and writes a draft on your computer. You edit it and press Reply. Premium.",
+    keywords: [
+      "one-click AI replies on X",
+      "AI reply generator for Twitter",
+      "Twitter AI reply extension",
+      "AI reply buttons X",
+      "reply with AI on Twitter",
+      "GrowX",
+    ],
+    eyebrow: "AI reply buttons (Premium)",
+    h1: "One-click AI replies, right in X's reply box",
+    lead:
+      "GrowX adds one-click AI replies to X: buttons beside X's own reply box, under a post and in X's reply dialog. Pick AI Reply or a tone such as Insightful, Friendly or Witty, and GrowX AI writes a draft into the box on your computer. You edit it and press X's Reply yourself. It is part of Premium.",
+    // TODO: a screenshot of the reply buttons beside X's reply box (demo data); this one shows AI Creator Studio.
+    image: {
+      src: "/screens/studio-251.webp",
+      alt: "GrowX AI Creator Studio with the composer, the Write, Improve, Thread it and Hooks buttons and AI ideas written on the computer (demo data)",
+    },
+    xHeading: "Reply faster, still in your own words",
+    highlights: [
+      { title: "Seven buttons", text: "AI Reply in your usual tone, plus Insightful, Friendly, Witty, Supportive, Curious and Professional.", premium: true },
+      { title: "More options", text: "Three replies to pick from, with tone, length and approach.", premium: true },
+      { title: "You press Reply", text: "GrowX writes into X's box and stops. You edit and send; GrowX never presses Reply." },
+      { title: "Written on your computer", text: "GrowX AI uses the model built into Chrome: no API key, nothing sent to GrowX." },
+      { title: "Fits X's look", text: "Follows X's light, Dim and Lights out themes, and never appears in the new-post box." },
+      { title: "Easy to turn off", text: "Switch the buttons off on the AI Reply Assistant page whenever you like." },
+    ],
+    steps: [
+      { title: "Open a post on X", text: "Reply under a post or open X's reply dialog. The GrowX buttons sit beside X's reply box." },
+      { title: "Pick a tone", text: "Press **AI Reply** or a tone, swap for another draft, or open **More options** for three to choose from." },
+      { title: "Edit and press Reply", text: "Change anything you like, then press X's own Reply button yourself." },
+    ],
+    sections: [
+      {
+        heading: "How the reply buttons work",
+        paragraphs: [
+          "The buttons appear beside X's own reply box: under a post and in X's reply dialog, never in the box for a new post. Press **AI Reply** for your usual tone, or Insightful, Friendly, Witty, Supportive, Curious or Professional, and GrowX AI writes a reply into the box. A swap button gives another version, and **More options** offers three replies to pick from, with tone, length and approach.",
+          "Then it stops. You read the draft, change what you want and press X's Reply yourself. GrowX never presses it for you. On the free plan, a click on a button shows the Premium offer instead of a draft.",
+        ],
+      },
+      {
+        heading: "Replies that sound like you",
+        paragraphs: [
+          "GrowX AI writes in the niche and voice you set in Settings, AI writer, and it never invents facts: where it would need one, it leaves a {placeholder} for you to fill. The best replies still add something of yours, so treat a draft as a first version:",
+        ],
+        bullets: [
+          "**Add your own point:** an example, a number you know or a short story.",
+          "**Keep it short** when the post is short.",
+          "**Ask a real question** when you want a conversation, not just a like.",
+          "More ideas in our [Twitter reply strategy](/blog/twitter-reply-strategy) guide.",
+        ],
+      },
+      {
+        heading: "Reply buttons or the AI Reply Assistant?",
+        paragraphs: [
+          "The buttons are for when you are already on X and want to answer a post in front of you. The [AI Reply Assistant](/features/twitter-reply-targets) works the other way round: it finds fresh posts from your sources and VIPs (younger than 120 minutes by default), ranks them so you can reply early, and on Premium drafts a reply under each one for you to approve.",
+          "Approved replies go out one at a time, 45 to 90 seconds apart, up to 10 at once and within 80 a day. Either way, nothing is sent until you say so.",
+        ],
+      },
+      {
+        heading: "What you need",
+        paragraphs: [
+          "The reply buttons are part of Premium, and every new GrowX account gets a free 30-day Premium trial with no card. GrowX AI needs a recent desktop Chrome with enough memory and disk space, and Chrome downloads its AI model once. Read the [AI tweet writer](/features/ai-tweet-writer) page for what GrowX AI can do elsewhere.",
+        ],
+      },
+      {
+        heading: "When a reply button helps, and when to type yourself",
+        paragraphs: [
+          "The buttons are best for fast, in-the-moment replies: when you are stuck for a first line, when you want to try a different tone, or when you reply to several posts in a row.",
+          "Type it yourself when the reply needs something only you know: a fact from your own work, a personal story or a precise answer to a question. A draft can still help you start; just make the last version yours.",
+        ],
+      },
+    ],
+    safety: {
+      question: "Is it safe to use AI reply buttons on X?",
+      points: [
+        "Nothing is sent until you press X's Reply button yourself; GrowX never presses it.",
+        "Drafts are written on your computer by the AI built into Chrome and are not sent to GrowX.",
+        "GrowX never sends direct messages, and it never replies by itself.",
+        "You can turn the buttons off at any time on the AI Reply Assistant page.",
+      ],
+    },
+    limits: [
+      { label: "AI reply buttons on X", free: "Shows the Premium offer", premium: "Included" },
+      { label: "AI Reply Assistant (fresh posts to reply to)", free: "Included, reply by hand", premium: "Plus AI drafts and Send approved" },
+      { label: "GrowX AI writer", free: "-", premium: "Included" },
+      { label: "Tones, length and approach", free: "-", premium: "Included" },
+    ],
+    faq: [
+      {
+        q: "Does GrowX post replies for me?",
+        a: "No. GrowX writes a draft into X's reply box, and you press X's Reply yourself. GrowX never presses it and never replies by itself.",
+      },
+      {
+        q: "Where do the AI reply buttons appear?",
+        a: "Beside X's own reply box: under a post and in X's reply dialog. They never appear in the box for a new post.",
+      },
+      {
+        q: "Which tones are there?",
+        a: "AI Reply in your usual tone, plus Insightful, Friendly, Witty, Supportive, Curious and Professional. More options gives three replies to pick from, with tone, length and approach.",
+      },
+      {
+        q: "Is my text sent to a server?",
+        a: "No. GrowX AI runs on your computer with the AI model built into Chrome, so your drafts are not sent to GrowX and there is no API key.",
+      },
+      {
+        q: "Are the reply buttons free?",
+        a: "They are part of Premium. On the free plan, a click shows the Premium offer. Every new account gets a free 30-day Premium trial with no card.",
+      },
+      {
+        q: "Can I set the tone, length and approach?",
+        a: "Yes. AI Reply uses your usual tone, and More options lets you choose a tone, a length (Short, Medium or Detailed) and an approach, such as adding a point, asking a question or sharing an experience.",
+      },
+    ],
+    tools: ["/tools/tweet-character-counter"],
+    relatedPosts: ["twitter-reply-strategy", "how-to-increase-twitter-engagement"],
+    related: ["ai-tweet-writer", "twitter-top-fans", "follow-from-post-likes-and-replies"],
+  },
+  {
+    slug: "twitter-audience-quality",
+    group: "analytics",
+    parent: "twitter-analytics",
+    nav: "Audience quality",
+    blurb: "Sort your newest followers into real and active, inactive, likely bots and private.",
+    icon: "chart",
+    primaryKeyword: "how real your Twitter audience is",
+    seoTitle: "Check How Real Your Twitter Audience Is",
+    description:
+      "Check how real your Twitter (X) audience is: GrowX sorts your newest followers into real and active, inactive, likely bots and private. Premium, in Chrome.",
+    keywords: [
+      "Twitter audience quality",
+      "fake followers check Twitter",
+      "bot followers on X",
+      "inactive followers Twitter",
+      "follower quality",
+      "GrowX",
+    ],
+    eyebrow: "Follower quality (Premium)",
+    h1: "Check how real your Twitter audience is",
+    lead:
+      "To check how real your Twitter audience is, run Follower quality in GrowX. On request, it sorts your newest followers into real and active accounts, inactive accounts (no activity for 90+ days), likely bots and private accounts, so you can see whether recent growth brought real people. Follower quality is part of Premium.",
+    image: {
+      src: "/screens/followers-251.webp",
+      alt: "GrowX Analytics, Followers page with new followers, unfollowers, an unfollow back button and a follower quality breakdown (demo data)",
+    },
+    xHeading: "Real people, or just a bigger number?",
+    highlights: [
+      { title: "Four clear groups", text: "Real and active, inactive (90+ days), likely bots and private.", premium: true },
+      { title: "Your newest followers", text: "Checks the people who followed you most recently, where growth is happening now." },
+      { title: "On request", text: "It runs when you ask for it, not in the background all day." },
+      { title: "Next to the follower tracker", text: "See who followed and who left, then how real the newcomers are." },
+      { title: "Pairs with your sources", text: "Who followed back shows which source each follow-back came from." },
+      { title: "Stays in your browser", text: "The check runs in Chrome; nothing goes to a GrowX server." },
+    ],
+    steps: [
+      { title: "Open Analytics, Followers", text: "The follower tracker shows who followed and who unfollowed you." },
+      { title: "Run Follower quality", text: "On Premium, ask GrowX to check your newest followers." },
+      { title: "Act on the result", text: "Adjust your sources and filters if too many newcomers are inactive or likely bots." },
+    ],
+    sections: [
+      {
+        heading: "What Follower quality tells you",
+        paragraphs: [
+          "Raw follower counts hide a lot. Follower quality checks your newest followers on request and sorts them into four groups: real and active accounts, inactive accounts (no activity for 90+ days), likely bots and private accounts.",
+          "It helps you judge whether a growth spurt brought real people, and whether a source or a popular post attracted the audience you actually want. A jump in followers that is mostly likely bots is a reason to look at where it came from, not a reason to celebrate.",
+          "Pair it with **Who followed back** in Analytics, which shows the source of every follow-back. If one source keeps bringing likely bots or inactive accounts, retire it; if another brings real, active people, add more like it. Over a few weeks, that loop does more for your audience than any single cleanup.",
+        ],
+      },
+      {
+        heading: "What it cannot tell you",
+        paragraphs: [
+          "Follower quality is an estimate from what an account shows publicly. That is why the label says **likely** bot: a real person who never set up a profile can look like one, and a careful bot can look real. Use the groups to spot patterns, not to judge one account.",
+          "It also looks at your **newest** followers, not your whole audience, which is where recent growth shows up. And it changes nothing on its own: GrowX does not remove, block or unfollow anyone because of it. If you want to remove a follower, do it on X yourself.",
+        ],
+      },
+      {
+        heading: "How to grow a more real audience",
+        paragraphs: ["Quality starts with who you follow and who your posts reach:"],
+        bullets: [
+          "**Better sources.** The source leaderboard shows each source's follow-back rate and retention; keep the sources that bring people who stay.",
+          "**Tighter filters.** GrowX's filters skip private accounts, accounts without a photo or posts and very large accounts; raise the minimum score if needed.",
+          "**No follow-for-follow tricks.** They bring numbers, not readers. Our [follow for follow guide](/blog/follow-for-follow-twitter) explains why.",
+          "**Clean up your own following.** Clear out [inactive accounts you follow](/features/unfollow-inactive-twitter-accounts) to keep room for active people.",
+          "**Write for the people you want.** Posts aimed at your niche attract followers from it; broad giveaways and follow trains attract everyone, bots included.",
+        ],
+      },
+      {
+        heading: "How to read the four groups",
+        paragraphs: [
+          "Each group answers a different question about your newest followers:",
+        ],
+        bullets: [
+          "**Real and active:** people who use X. This is the group you want most of your growth to land in.",
+          "**Inactive (90+ days):** accounts that have not been active for three months or more. They count as followers but are unlikely to see or answer your posts.",
+          "**Likely bots:** accounts that look automated. A sudden rise here usually points to one source, one post or one tactic worth looking at.",
+          "**Private:** protected accounts. Many are real people who keep their posts to approved followers, so their activity is hidden from the check.",
+        ],
+      },
+    ],
+    safety: {
+      question: "Is checking follower quality safe?",
+      points: [
+        "It only reads: it never follows, unfollows, blocks or messages anyone.",
+        "It reads through an x.com tab you already have open, one small step per minute at most, and only when you ask.",
+        "The result stays in your browser.",
+        "GrowX never asks for your X password and does not use an X app connection.",
+      ],
+    },
+    limits: [
+      { label: "Follower quality", free: "-", premium: "Real and active, inactive (90+ days), likely bot, private" },
+      { label: "New followers and unfollowers", free: "Last 7 days", premium: "Full history" },
+      { label: "Who followed back", free: "Included", premium: "Included" },
+      { label: "Source leaderboard", free: "Included", premium: "Included" },
+    ],
+    faq: [
+      {
+        q: "How do I check for fake followers on Twitter?",
+        a: "In GrowX, run Follower quality (Premium). It sorts your newest followers into real and active, inactive (90+ days), likely bots and private, so you can see how real recent growth is.",
+      },
+      {
+        q: "Does it check all my followers?",
+        a: "No. It checks your newest followers, which is where recent growth shows up, and it runs only when you ask.",
+      },
+      {
+        q: "What counts as an inactive follower?",
+        a: "An account with no activity for 90 days or more.",
+      },
+      {
+        q: "Can GrowX remove bot followers?",
+        a: "No. Follower quality only shows the groups. GrowX does not remove, block or unfollow anyone because of it; you can remove a follower on X yourself.",
+      },
+      {
+        q: "Is Follower quality free?",
+        a: "It is part of Premium, and every new GrowX account gets a free 30-day Premium trial with no card. The follower tracker with 7 days of history is free.",
+      },
+      {
+        q: "How often should I check follower quality?",
+        a: "After a growth spurt, after you add new sources, or once a month. It runs only when you ask, so check it when you have a question to answer, such as whether a new source brought real people.",
+      },
+    ],
+    tools: ["/tools/twitter-engagement-rate-calculator"],
+    relatedPosts: ["twitter-analytics-tools", "twitter-engagement-groups"],
+    related: ["twitter-follower-tracker", "unfollow-inactive-twitter-accounts", "twitter-top-fans"],
+  },
+  {
+    slug: "twitter-top-fans",
+    group: "analytics",
+    parent: "twitter-analytics",
+    nav: "Top fans",
+    blurb: "See who likes and replies to your posts most, and keep them close.",
+    icon: "users",
+    primaryKeyword: "top fans on X",
+    seoTitle: "See Your Top Fans on X (Twitter)",
+    description:
+      "See your top fans on X (Twitter): GrowX lists who likes and replies to your posts most, so you can thank them, follow back and reply first. Free in Chrome.",
+    keywords: ["top fans on X", "Twitter top fans", "who interacts with me most on Twitter", "most engaged followers X", "Twitter superfans", "GrowX"],
+    eyebrow: "Top fans",
+    h1: "See your top fans on X and keep them close",
+    lead:
+      "GrowX shows your top fans on X: the people who like and reply to your posts most. Next to them, the People list keeps your tags, notes and VIP flags, and shows the fans you don't follow back yet. It is free, and on Premium you can get a notification when a VIP posts.",
+    image: {
+      src: "/screens/followers-251.webp",
+      alt: "GrowX Analytics, Followers page with new followers, unfollowers, an unfollow back button and a follower quality breakdown (demo data)",
+    },
+    xHeading: "The people who already show up for you",
+    highlights: [
+      { title: "Top fans", text: "Who likes and replies to your posts most, in one list." },
+      { title: "Fans you don't follow back", text: "People shows fans you haven't followed back yet." },
+      { title: "Tags and notes", text: "Remember who someone is and how you know them." },
+      { title: "VIP and watch flags", text: "Mark the people you never want to miss." },
+      { title: "Their fresh posts", text: "The AI Reply Assistant includes posts from your VIPs, so you can reply early." },
+      { title: "VIP alerts", text: "A notification when a VIP posts.", premium: true },
+    ],
+    steps: [
+      { title: "Keep x.com open while you post", text: "GrowX reads your own posts' numbers through an x.com tab you already have open." },
+      { title: "Open your top fans", text: "See who likes and replies to your posts most, and who you don't follow back yet." },
+      { title: "Tag, flag and reply", text: "Add notes and VIP flags in **People**, and reply to their fresh posts from the AI Reply Assistant." },
+    ],
+    sections: [
+      {
+        heading: "Why top fans matter more than follower count",
+        paragraphs: [
+          "A small group of engaged fans often matters more than a large number of silent followers. They are the people who reply first, share your posts and tell others about you.",
+          "Top fans is the list of those people: who likes and replies to your posts most. It turns a vague sense of who your regulars are into names you can act on. A handful of people who reply to almost everything can do more for a new post than many silent followers.",
+        ],
+      },
+      {
+        heading: "What to do with your top fans",
+        paragraphs: ["Treat the list as a short to-do list, not a scoreboard:"],
+        bullets: [
+          "**Follow back** the fans you don't follow yet; People shows them.",
+          "**Reply to their posts,** and early. The [AI Reply Assistant](/features/twitter-reply-targets) shows fresh posts from your VIPs and sources, ranked so you can be among the first replies.",
+          "**Say thanks** in public now and then, when it fits, without making it awkward.",
+          "**Ask them** what they would like you to write about next.",
+          "**Notice who is missing.** If a regular stops showing up, a friendly reply under one of their posts is a better response than worrying about it.",
+        ],
+      },
+      {
+        heading: "Keep track with People",
+        paragraphs: [
+          "**People** is GrowX's light address book for X. Add tags and notes, mark someone as a VIP or watch them, see who is a mutual and find the fans you don't follow back yet. On Premium, **VIP alerts** send you a notification when a VIP posts, so you never miss a chance to reply early.",
+          "Your top fans and People stay in your browser, and GrowX never contacts anyone for you: it never sends direct messages, and replies and likes only go out when you press the button.",
+        ],
+      },
+      {
+        heading: "Top fans and the rest of your analytics",
+        paragraphs: [
+          "Top fans sits next to the follower tracker, which shows who followed and who unfollowed you each day, and next to post analytics, which show which posts earned the replies. Together they answer two questions: who is listening, and what they respond to. The [follower tracker](/features/twitter-follower-tracker) tells you when someone new arrives; top fans tells you who stayed and took part. See [Twitter analytics](/features/twitter-analytics) for the full picture.",
+        ],
+      },
+      {
+        heading: "Turn fans into a community",
+        paragraphs: [
+          "Fans become a community when they feel seen. Small, regular habits work better than big gestures:",
+          "None of this needs automation, and GrowX does not try to automate it: it shows you who your fans are and leaves the conversation to you.",
+        ],
+        bullets: [
+          "**Reply first.** Make a habit of answering your top fans' replies before anyone else's.",
+          "**Use their questions.** A question a fan asked is often the best idea for your next post; say where it came from.",
+          "**Keep a list on X.** An X List of your fans makes it easy to read their posts in one place.",
+          "**Ask before you tag** someone in a post about them, and keep thank-you posts rare so they stay meaningful.",
+        ],
+      },
+    ],
+    safety: {
+      question: "Does GrowX contact my fans for me?",
+      points: [
+        "No. GrowX never sends direct messages.",
+        "Replies and likes from GrowX only go out when you press the button.",
+        "Your top fans list, tags and notes stay in your browser.",
+        "GrowX reads your numbers through an x.com tab you already have open, one small step per minute at most.",
+      ],
+    },
+    limits: [
+      { label: "Top fans and People", free: "Included", premium: "Included" },
+      { label: "VIP alerts", free: "-", premium: "Included" },
+      { label: "AI Reply Assistant (fresh posts)", free: "Included, reply by hand", premium: "Plus AI drafts" },
+      { label: "Follower history", free: "Last 7 days", premium: "Full history" },
+    ],
+    faq: [
+      {
+        q: "How can I see who interacts with me most on Twitter?",
+        a: "GrowX's top fans list shows the people who like and reply to your posts most. It is free and runs in Chrome.",
+      },
+      {
+        q: "How does GrowX decide who my top fans are?",
+        a: "From the likes and replies on your own posts: the people who like and reply to you most often are at the top.",
+      },
+      {
+        q: "Can I follow back fans I missed?",
+        a: "Yes. People shows the fans you don't follow back yet, so you can follow them back yourself.",
+      },
+      {
+        q: "Does GrowX message my fans?",
+        a: "No. GrowX never sends direct messages. Replies and likes only go out when you press the button.",
+      },
+      {
+        q: "What is a VIP in GrowX?",
+        a: "A flag you set in People for someone you never want to miss. Their fresh posts show in the AI Reply Assistant, and on Premium you get a notification when they post.",
+      },
+      {
+        q: "Are top fans the same as my most loyal followers?",
+        a: "Not exactly. Top fans are the people who like and reply most. Some loyal followers read every post quietly and never like or reply, so they will not show up here.",
+      },
+    ],
+    tools: ["/tools/twitter-engagement-rate-calculator"],
+    relatedPosts: ["how-to-increase-twitter-engagement", "personal-branding-on-twitter"],
+    related: ["twitter-follower-tracker", "x-reply-buttons", "twitter-audience-quality"],
+  },
+  {
+    slug: "manage-multiple-x-accounts",
+    group: "analytics",
+    parent: "twitter-post-scheduler",
+    nav: "Multiple X accounts",
+    blurb: "Two X accounts free per GrowX account, more for $0.99 each, a workspace each.",
+    icon: "users",
+    primaryKeyword: "manage multiple X accounts",
+    seoTitle: "Manage Multiple X Accounts in One Extension",
+    description:
+      "Manage multiple X (Twitter) accounts in GrowX: link 2 accounts free, add more for $0.99 each, once, and give each its own workspace on Premium. Try it free.",
+    keywords: [
+      "manage multiple X accounts",
+      "manage multiple Twitter accounts",
+      "multiple Twitter accounts tool",
+      "X account manager Chrome extension",
+      "switch Twitter accounts",
+      "GrowX",
+    ],
+    eyebrow: "X accounts",
+    h1: "Manage multiple X accounts in one extension",
+    lead:
+      "To manage multiple X accounts with GrowX, link them to your GrowX account: every account links 2 X usernames for free, and each extra slot costs $0.99, once. On Premium, each X account gets its own workspace with its own sources, queue and posts, and GrowX posts only as the account a post was written for.",
+    // TODO: a screenshot of the X accounts section of the dashboard (demo data); this one shows the GrowX Home dashboard.
+    image: {
+      src: "/screens/overview-251.webp",
+      alt: "GrowX Home dashboard with daily goals, upcoming posts, this week on X and the popup with pace controls (demo data)",
+    },
+    xHeading: "Several X accounts, kept cleanly apart",
+    highlights: [
+      { title: "2 X accounts, free", text: "Every GrowX account links 2 X usernames on any plan." },
+      { title: "$0.99 per extra slot", text: "One-time, never renews. Add a slot whenever you need one more." },
+      { title: "A workspace per account", text: "Each X account gets its own sources, queue and posts.", premium: true },
+      { title: "Posts never cross over", text: "Every post goes out only as the X account it was written for." },
+      { title: "Replies stay with their account", text: "Approved replies only go out from the account they were approved on." },
+      { title: "One device per slot", text: "Stay signed in on as many devices or Chrome profiles as you have X account slots." },
+    ],
+    steps: [
+      { title: "Link your X usernames", text: "In your GrowX dashboard, link up to 2 X usernames for free; buy a slot for each extra one." },
+      { title: "Sign in on x.com", text: "GrowX works inside the x.com session you are signed in to in Chrome, as that account." },
+      { title: "Work account by account", text: "On Premium, each account keeps its own workspace: sources, queue and posts." },
+    ],
+    sections: [
+      {
+        heading: "How X accounts work in GrowX",
+        paragraphs: [
+          "GrowX never asks for an X password. It works inside the x.com session you are signed in to in Chrome, so it acts as whichever X account is signed in there. Your GrowX account keeps a list of the X usernames you use it with: 2 for free, plus one more for every extra slot ($0.99, one-time).",
+          "Linking is deliberate: you confirm each username, and a linked username is permanent, so it cannot be changed without contacting support. A username can be linked to only one GrowX account. The free 30-day Premium trial is once per GrowX account and once per X account.",
+        ],
+      },
+      {
+        heading: "A workspace for every account on Premium",
+        paragraphs: [
+          "With Premium, every X account you use gets its own workspace: its own sources, its own queue and its own posts. A client's queue never mixes with your personal one, and the sources you picked for one niche do not leak into another.",
+          "On any plan, GrowX keeps accounts apart where it matters most. Every post from the [post scheduler](/features/twitter-post-scheduler) goes out only as the X account it was written for. Approved replies only go out from the account they were approved on, and GrowX stops sending them when another X account is signed in.",
+        ],
+      },
+      {
+        heading: "Devices and slots",
+        paragraphs: [
+          "Your GrowX account stays signed in on as many devices or Chrome profiles as it has X account slots: 2 for everyone, and one more for every extra slot. Signing in on one device too many signs out only the device you used least recently.",
+          "**Your devices**, in Settings, Accounts & sync, lists every device by browser and system, marks the one you are on, shows when each was last used, and lets you sign any other one out.",
+        ],
+      },
+      {
+        heading: "Who this is for",
+        paragraphs: ["Several accounts make sense when each has its own purpose:"],
+        bullets: [
+          "**A personal account and a company or project account.**",
+          "**A creator account and a newsletter or product account.**",
+          "**A few client accounts,** each with its own queue and sources on Premium.",
+          "Use each account for its own audience. Running several accounts to fake reach is against X's rules and is not what GrowX is for.",
+        ],
+      },
+      {
+        heading: "Getting started with a second account",
+        paragraphs: [
+          "Adding an account takes a few minutes:",
+        ],
+        bullets: [
+          "**Link the username** in your GrowX dashboard and confirm it. Remember that linking is permanent.",
+          "**Sign in to that account on x.com** in Chrome whenever you want GrowX to work as it.",
+          "**Set it up on its own:** its sources, its queue and its posts live in its own workspace on Premium.",
+          "**Give it a clear profile.** The free [bio generator](/tools/twitter-bio-generator) helps each account say what it is for.",
+        ],
+      },
+    ],
+    safety: {
+      question: "Is it safe to run several X accounts with GrowX?",
+      points: [
+        "Every post goes out only as the X account it was written for.",
+        "Approved replies only go out from the account they were approved on, and stop when another X account is signed in.",
+        "GrowX never asks for the password of any X account; it works in your signed-in x.com session.",
+        "Each account still follows X's rules. No tool can promise zero risk on X.",
+      ],
+    },
+    limits: [
+      { label: "X accounts per GrowX account", free: "2, plus $0.99 per extra slot", premium: "2, plus $0.99 per extra slot" },
+      { label: "A workspace per X account", free: "-", premium: "Included" },
+      { label: "Devices or Chrome profiles", free: "One per X account slot", premium: "One per X account slot" },
+      { label: "Posts and replies only as their own account", free: "Included", premium: "Included" },
+    ],
+    faq: [
+      {
+        q: "Can I use GrowX with more than one X account?",
+        a: "Yes. Every GrowX account links 2 X usernames for free, and extra slots cost $0.99 each, one time. On Premium, each X account gets its own workspace with its own sources, queue and posts.",
+      },
+      {
+        q: "How much does an extra X account cost?",
+        a: "$0.99 per extra slot, paid once. It never renews.",
+      },
+      {
+        q: "Can I change a linked X username later?",
+        a: "Not by yourself. A linked username is permanent, so it can only be changed by contacting support.",
+      },
+      {
+        q: "Will a post ever go out from the wrong account?",
+        a: "No. Each post is published only as the X account it was written for, and approved replies only from the account they were approved on.",
+      },
+      {
+        q: "Does each X account get its own free trial?",
+        a: "The free 30-day Premium trial is once per GrowX account and once per X account. It ends early if the X account already used a trial with another GrowX account.",
+      },
+      {
+        q: "Can two GrowX accounts share one X account?",
+        a: "No. An X username can be linked to only one GrowX account. To move a username to another GrowX account, contact support.",
+      },
+    ],
+    tools: ["/tools/twitter-bio-generator"],
+    relatedPosts: ["twitter-marketing-strategy", "build-in-public-on-twitter"],
+    related: ["twitter-auto-follow", "twitter-analytics", "twitter-thread-scheduler"],
+  },
+];
+
+/** The four jobs, in menu order, with the landing pages in each (feature pages first). From src/config/nav.ts. */
+export const JOB_GROUPS: readonly { id: JobGroup; label: string; summary: string; pages: readonly LandingSlug[] }[] = featureMenu.map((g) => ({
+  id: g.id,
+  label: g.label,
+  summary: g.summary,
+  pages: g.items.map((i) => i.slug),
+}));
+
+export const getJobPage = (slug: string) => jobPages.find((j) => j.slug === slug);
+export const isJobSlug = (slug: string): slug is JobSlug => jobPages.some((j) => j.slug === slug);

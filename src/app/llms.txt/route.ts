@@ -1,4 +1,5 @@
 import { featurePages } from "@/content/feature-pages";
+import { JOB_GROUPS, getJobPage } from "@/content/job-pages";
 import { CURRENT_VERSION } from "@/content/releases";
 import { getPost } from "@/content/posts";
 import { PLAN_SUMMARY, pricingTiers, TRIAL_DAYS } from "@/config/pricing";
@@ -42,6 +43,14 @@ export function GET() {
     "",
     "## Features",
     ...featurePages.map((f) => `- [${f.nav}](${site.url}/features/${f.slug}): ${f.blurb}`),
+    "",
+    "## Jobs GrowX does",
+    ...JOB_GROUPS.flatMap((g) =>
+      g.pages.flatMap((slug) => {
+        const j = getJobPage(slug);
+        return j ? [`- [${j.seoTitle}](${site.url}/features/${j.slug}) (${g.label}): ${j.blurb}`] : [];
+      }),
+    ),
     "",
     "## Free vs Premium",
     `- ${PLAN_SUMMARY.FREE}`,

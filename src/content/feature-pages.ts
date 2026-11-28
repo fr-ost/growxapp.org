@@ -76,9 +76,9 @@ export const featurePages: FeaturePage[] = [
       {
         heading: "How GrowX auto follow on Twitter finds the right people",
         paragraphs: [
-          "Many auto follow tools follow whoever shows up in a search. GrowX starts from **source profiles**: accounts your ideal audience already follows. That targeting is what makes it smart follow rather than mass follow. It reads each source's newest followers, because someone who followed a niche account minutes or hours ago is active right now and clearly interested in the topic. If you are not sure which sources to use, **Find sources for me** checks the accounts you already follow and ranks them by how active, mid-sized and follow-back-prone their audiences are.",
+          "Many auto follow tools follow whoever shows up in a search. GrowX starts from **source profiles**: accounts your ideal audience already follows, which is how you [follow the followers of any X account](/features/follow-followers-of-any-account). That targeting is what makes it smart follow rather than mass follow. It reads each source's newest followers, because someone who followed a niche account minutes or hours ago is active right now and clearly interested in the topic. If you are not sure which sources to use, **Find sources for me** checks the accounts you already follow and ranks them by how active, mid-sized and follow-back-prone their audiences are.",
           "**Recent followers first**: the newest followers of each source (the top 50 of the list by default) are followed before anyone else. They skip the score but still pass the safety checks: no private accounts, no accounts without a photo or posts, no giant accounts and nothing that matches your exclude keywords. Everyone else goes into a queue of about 250 candidates sorted by score. Sources are re-read every hour and candidates older than 72 hours are dropped, so the queue stays fresh.",
-          "With **Premium** you can add more source types: the people who reposted, replied to or liked a specific post, the results of a search or #hashtag, and the members of an X List. The replies under a popular post in your niche are a strong source, because those people are engaged with exactly your topic at that moment.",
+          "With **Premium** you can add more source types: [the people who reposted, replied to or liked a specific post](/features/follow-from-post-likes-and-replies), [the results of a search or #hashtag](/features/follow-from-hashtags-and-search), and the members of an X List. The replies under a popular post in your niche are a strong source, because those people are engaged with exactly your topic at that moment.",
         ],
       },
       {
@@ -268,14 +268,14 @@ export const featurePages: FeaturePage[] = [
         heading: "Queue slots, calendar and the best time to post",
         paragraphs: [
           "The queue works with time slots. You set the times you want to post (09:00, 13:00 and 18:30 every day by default) and **Add to queue** puts each new post into the next free slot. It is the easiest way to keep a steady rhythm: write several posts in one sitting and let the queue spread them across the week without picking a time for each one.",
-          "The **best time to post** heat map is a week by 24-hour grid built from two things: the engagement your own posts received at each hour and when your followers are active. It is specific to your account, which makes it more useful than generic advice. Use it to move queue slots toward the hours that are consistently warm, and read [the best time to post on Twitter](/blog/best-time-to-post-on-twitter) for a simple testing routine.",
-          "The **calendar** shows scheduled and queued posts by day, so gaps and clusters are easy to spot. **Drafts** keep half-finished ideas, and the **52 templates** (hooks, threads, lists, stories and more) give you a starting structure when you are stuck. You can also save your own templates for formats you use every week, and a quick post box in the popup covers one-off posts.",
+          "The **best time to post** heat map is a week by 24-hour grid built from two things: the engagement your own posts received at each hour and when your followers are active. It is specific to your account, which makes it more useful than generic advice. Use it to move queue slots toward the hours that are consistently warm (see [how to find your best time to post on X](/features/best-time-to-post-on-twitter)), and read [the best time to post on Twitter](/blog/best-time-to-post-on-twitter) for a simple testing routine.",
+          "The **calendar** shows scheduled and queued posts by day, so gaps and clusters are easy to spot. **Drafts** keep half-finished ideas, and the **52 templates** (hooks, threads, lists, stories and more) give you a starting structure when you are stuck. You can also save your own templates for formats you use every week, and a quick post box in the popup covers one-off posts. Running more than one account? Each post goes out only as the account it was written for; see [managing multiple X accounts](/features/manage-multiple-x-accounts).",
         ],
       },
       {
         heading: "Writing threads and long posts",
         paragraphs: [
-          "Threads can have up to 25 parts, and each post can carry up to 4 images. The **Thread it** splitter turns a long draft into numbered parts, and the counter follows X's own rules (links count as 23 characters, most emoji and CJK characters as 2), so a part that looks fine will not be rejected for length. Accounts with X Premium can write long posts of up to 25,000 characters.",
+          "[Threads](/features/twitter-thread-scheduler) can have up to 25 parts, and each post can carry up to 4 images. The **Thread it** splitter turns a long draft into numbered parts, and the counter follows X's own rules (links count as 23 characters, most emoji and CJK characters as 2), so a part that looks fine will not be rejected for length. Accounts with X Premium can write long posts of up to 25,000 characters.",
           "Prefer to plan outside the extension first? The free [Twitter thread maker](/tools/twitter-thread-maker) and [tweet character counter](/tools/tweet-character-counter) on this site help you split a draft and check length before you paste it into GrowX. With GrowX Premium, the on-device AI writer can also suggest hooks, improve a draft or turn rough notes into a thread.",
         ],
       },
@@ -619,7 +619,7 @@ export const featurePages: FeaturePage[] = [
         heading: "What GrowX Twitter analytics measures",
         paragraphs: [
           "Next come **post analytics**: views, likes, reposts, replies, bookmarks and engagement rate for each of your recent posts. The numbers refresh every 3 hours while an x.com tab is open, so you can watch how a post develops over its first day instead of checking it by hand. The free plan covers your latest 30 posts.",
-          "**What works** groups your posts by topic and format (questions, images, plain text, threads and links) and compares their engagement. Over a few weeks this answers practical questions: do your threads do better than single posts, do images help, do links hurt? Answers based on your own account beat general rules, because every niche and audience behaves differently.",
+          "**What works** groups your posts by topic and format (questions, images, plain text, threads and links) and compares their engagement. Over a few weeks this answers practical questions: do your threads do better than single posts, do images help, do links hurt? Answers based on your own account beat general rules, because every niche and audience behaves differently. Two more views sit next to them: [audience quality](/features/twitter-audience-quality), which shows how real your newest followers are (Premium), and [top fans](/features/twitter-top-fans), the people who like and reply to you most.",
           "The **growth chart** and history show your follower count over time. Daily goals for posts, replies and new followers, **streaks**, milestones and a monthly goal planner turn the numbers into a routine you can actually keep, which matters more for growth on X than any single post that happens to go viral.",
         ],
       },
@@ -772,7 +772,7 @@ export const featurePages: FeaturePage[] = [
         heading: "How the GrowX unfollower tracker works",
         paragraphs: [
           "X does not send a notification when someone unfollows you, and your follower count only shows the net change. The only reliable way to know who left is to compare your full follower list over time. GrowX does that for you: once a day it reads your follower list through an x.com tab you already have open and compares it with the previous check.",
-          "The result is two simple lists: who followed you and who unfollowed you since the last check. The free plan keeps **7 days** of this history, which is enough to see what happened after a post or a busy week. **Premium** keeps your full follower history and adds **one-click unfollow back** for people who left.",
+          "The result is two simple lists: [who followed you](/features/twitter-follower-tracker) and who unfollowed you since the last check. The free plan keeps **7 days** of this history, which is enough to see what happened after a post or a busy week. **Premium** keeps your full follower history and adds **one-click unfollow back** for people who left.",
         ],
       },
       {
@@ -786,8 +786,8 @@ export const featurePages: FeaturePage[] = [
       {
         heading: "Follower quality and top fans",
         paragraphs: [
-          "Raw follower counts hide a lot. **Follower quality (Premium)** checks your newest followers on request and sorts them into real and active accounts, inactive accounts (no activity for 90+ days), likely bots and private accounts. It helps you judge whether a growth spurt brought real people, and whether a source or a popular post attracted the audience you actually want.",
-          "**Top fans** works the other way round: it lists the people who like and reply to your posts most. Those are the accounts worth replying to, thanking and keeping close, and you can tag them or mark them as VIPs in People. A small group of engaged fans often matters more than a large number of silent followers.",
+          "Raw follower counts hide a lot. [Follower quality](/features/twitter-audience-quality) (Premium) checks your newest followers on request and sorts them into real and active accounts, inactive accounts (no activity for 90+ days), likely bots and private accounts. It helps you judge whether a growth spurt brought real people, and whether a source or a popular post attracted the audience you actually want.",
+          "[Top fans](/features/twitter-top-fans) works the other way round: it lists the people who like and reply to your posts most. Those are the accounts worth replying to, thanking and keeping close, and you can tag them or mark them as VIPs in People. A small group of engaged fans often matters more than a large number of silent followers.",
         ],
       },
       {
@@ -917,7 +917,7 @@ export const featurePages: FeaturePage[] = [
       {
         heading: "How the cleanup scan finds who to unfollow",
         paragraphs: [
-          "GrowX scans the accounts you follow and your followers, then sorts the result into two groups. **Not following back** is everyone you follow who does not follow you. **Inactive** is everyone whose latest post is older than the window you choose: 30, 90, 180 or 365 days. You can combine filters, search by name and sort the list before selecting anyone.",
+          "GrowX scans the accounts you follow and your followers, then sorts the result into two groups. **Not following back** is everyone you follow who does not follow you. **Inactive** is everyone whose latest post is older than the window you choose: 30, 90, 180 or 365 days (more on how to [unfollow inactive Twitter accounts](/features/unfollow-inactive-twitter-accounts)). You can combine filters, search by name and sort the list before selecting anyone.",
           "The scan is careful about what it does not know. If GrowX cannot see an account's activity, the account is listed as unknown and is **never called inactive**. If a scan is interrupted and only part of your list was read, the results are marked \"unverified\" and select-all is switched off, so you cannot bulk unfollow based on incomplete data.",
         ],
       },
@@ -931,7 +931,7 @@ export const featurePages: FeaturePage[] = [
       {
         heading: "Automatic cleanup for GrowX follows (Premium)",
         paragraphs: [
-          "If you use the [auto follow](/features/twitter-auto-follow) autopilot, your following count grows quickly. **Automatic cleanup** keeps it in balance: it unfollows accounts GrowX followed for you that did not follow back after 2, 5 or 7 days, whichever you choose. It only runs during autopilot breaks, waits 40 to 90 seconds between unfollows and stays within the same caps of 30 an hour and 200 a day.",
+          "If you use the [auto follow](/features/twitter-auto-follow) autopilot, your following count grows quickly. **Automatic cleanup** keeps it in balance: it unfollows accounts GrowX followed for you that did not follow back after 2, 5 or 7 days, whichever you choose. It only runs during autopilot breaks, waits 40 to 90 seconds between unfollows and stays within the same caps of 30 an hour and 200 a day. See [auto unfollow](/features/auto-unfollow-non-followers) for how to pick the wait.",
           "It never touches accounts you followed yourself or accounts you imported, so your hand-picked follows stay put. That separation matters: the people you chose to follow are not part of a numbers game, and cleanup should only reverse what automation did. Read [how to unfollow non-followers](/blog/unfollow-non-followers-twitter) for when to clean up and how often.",
         ],
       },
@@ -1094,7 +1094,7 @@ export const featurePages: FeaturePage[] = [
       {
         heading: "AI reply buttons right in X (Premium)",
         paragraphs: [
-          "Since version 2.5.0, a row of one-click buttons sits right beside **X's own reply box**, under a post and in X's reply dialog: AI Reply (your usual tone), Insightful, Friendly, Witty, Supportive, Curious and Professional, plus a button to swap in another reply and **More options**, which shows three replies to pick from with the tone, length and approach. Only reply boxes get them, never the box for a new post.",
+          "Since version 2.5.0, a row of one-click buttons sits right beside **X's own reply box**, under a post and in X's reply dialog: AI Reply (your usual tone), Insightful, Friendly, Witty, Supportive, Curious and Professional, plus a button to swap in another reply and **More options**, which shows three replies to pick from with the tone, length and approach. Only reply boxes get them, never the box for a new post. More on these [one-click AI replies](/features/x-reply-buttons).",
           "One click and GrowX AI writes a reply to that post into X's box. You can still edit it, and **you press X's Reply button yourself**; GrowX never presses it. The buttons follow X's light, Dim and Lights out themes and your GrowX language, and you can turn them off on the AI Reply Assistant page. For what makes a reply worth reading, see the [Twitter reply strategy guide](/blog/twitter-reply-strategy).",
         ],
       },
@@ -1219,7 +1219,7 @@ export const featurePages: FeaturePage[] = [
         heading: "When to use List follow instead of the autopilot",
         paragraphs: [
           "The [smart auto follow](/features/twitter-auto-follow) autopilot finds people for you: it reads the newest followers of accounts in your niche and ranks them by a follow-back score. **List follow** is for when you already know exactly who you want to follow: speakers from an event, members of a community, people from a spreadsheet you built, or accounts a colleague shared with you.",
-          "The two are separate. List follow has its own page in the dashboard sidebar and its own Start button, and only one of them runs at a time, so your account never follows from two queues at once.",
+          "The two are separate. List follow has its own page in the dashboard sidebar and its own Start button, and only one of them runs at a time, so your account never follows from two queues at once. It is the careful way to [bulk follow on Twitter](/features/bulk-follow-twitter).",
         ],
       },
       {

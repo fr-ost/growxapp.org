@@ -9,7 +9,7 @@ import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import { GET as feed } from "@/app/blog/feed.xml/route";
 import { site } from "@/config/site";
-import { FEATURE_SLUGS } from "@/content/feature-slugs";
+import { FEATURE_SLUGS, LANDING_SLUGS } from "@/content/feature-slugs";
 import { allFaqs, faqGroups } from "@/content/faq";
 import { alternativePages, getAlternative } from "@/content/alternatives";
 import { getUseCase } from "@/content/use-cases";
@@ -25,7 +25,7 @@ const routeExists = (p: string) => {
   const blog = clean.match(/^\/blog\/([^/]+)$/);
   if (blog) return !!getPost(blog[1]);
   const feature = clean.match(/^\/features\/([^/]+)$/);
-  if (feature) return (FEATURE_SLUGS as readonly string[]).includes(feature[1]);
+  if (feature) return (LANDING_SLUGS as readonly string[]).includes(feature[1]);
   const alternative = clean.match(/^\/alternatives\/([^/]+)$/);
   if (alternative) return !!getAlternative(alternative[1]);
   const useCase = clean.match(/^\/use-cases\/([^/]+)$/);

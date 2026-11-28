@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { alternativePages } from "@/content/alternatives";
 import { useCases } from "@/content/use-cases";
-import { FEATURE_SLUGS } from "@/content/feature-slugs";
+import { FEATURE_SLUGS, JOB_SLUGS } from "@/content/feature-slugs";
 import { posts } from "@/content/posts";
 import { site } from "@/config/site";
 import pageDates from "@/content/page-dates.json";
@@ -23,6 +23,7 @@ const pages: { path: string; priority: number; changeFrequency: "weekly" | "mont
   { path: "/how-it-works", priority: 0.9, changeFrequency: "monthly" },
   { path: "/pricing", priority: 0.9, changeFrequency: "monthly" },
   ...FEATURE_SLUGS.map((s) => ({ path: `/features/${s}`, priority: 0.9, changeFrequency: "monthly" as const })),
+  ...JOB_SLUGS.map((s) => ({ path: `/features/${s}`, priority: 0.8, changeFrequency: "monthly" as const })),
   { path: "/tools", priority: 0.7, changeFrequency: "monthly" },
   { path: "/tools/twitter-shadowban-checker", priority: 0.8, changeFrequency: "monthly" },
   { path: "/tools/tweet-character-counter", priority: 0.8, changeFrequency: "monthly" },

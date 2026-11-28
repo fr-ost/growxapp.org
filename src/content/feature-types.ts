@@ -1,4 +1,4 @@
-import type { FeatureSlug } from "./feature-slugs";
+import type { FeatureSlug, JobSlug, LandingSlug } from "./feature-slugs";
 
 export type FeatureIcon = "target" | "calendar" | "wand" | "chart" | "users" | "userX" | "message" | "list";
 
@@ -38,4 +38,54 @@ export interface FeaturePage {
   relatedPosts: string[];
   /** Other feature pages to recommend. */
   related: FeatureSlug[];
+}
+
+/** The four jobs the /features hub and the menus group pages by. */
+export type JobGroup = "follow" | "cleanup" | "write" | "analytics";
+
+/**
+ * A job page at /features/<slug>: one job a person searches for, on the feature page template. Shorter than a feature
+ * page (900 to 1,500 words, tests/job-pages.test.ts) and always linked to its parent feature page. Every product claim
+ * comes from docs/PRODUCT_FACTS.md or the site copy. Inline text supports **bold**, `code` and [label](/path).
+ */
+export interface JobPage {
+  slug: JobSlug;
+  group: JobGroup;
+  /** The feature page this job belongs to: linked from the hero, the breadcrumb and the related cards. */
+  parent: FeatureSlug;
+  /** Short label for menus and cards (at most 26 characters). */
+  nav: string;
+  /** One line for menus and cards. */
+  blurb: string;
+  icon: FeatureIcon;
+  /** The one keyword this page targets: in the title, the H1 and the lead (case-insensitive, tests check it). */
+  primaryKeyword: string;
+  /** <title> without the " | GrowX" suffix. */
+  seoTitle: string;
+  /** Meta description, 140-160 characters. */
+  description: string;
+  keywords: string[];
+  eyebrow: string;
+  h1: string;
+  /** The first paragraph: a 40-70 word direct answer that contains the primary keyword. */
+  lead: string;
+  /** A real screenshot (demo data). A TODO comment marks pages that still borrow a nearby screen. */
+  image: { src: string; alt: string };
+  highlights: { title: string; text: string; premium?: boolean }[];
+  /** Three "how it works" steps. */
+  steps: { title: string; text: string }[];
+  sections: { heading: string; paragraphs: string[]; bullets?: string[] }[];
+  /** "Is it safe?" plus the limits that apply to this job. */
+  safety: { question: string; points: string[] };
+  /** Heading over the highlights. */
+  xHeading: string;
+  /** Free vs Premium at a glance, real limits only ("-" = not included). */
+  limits: { label: string; free: string; premium: string }[];
+  faq: { q: string; a: string }[];
+  /** Free tools (/tools/...): at least one. */
+  tools: string[];
+  /** Blog posts: at least two. */
+  relatedPosts: string[];
+  /** Other landing pages to recommend (the parent is always shown first). */
+  related: LandingSlug[];
 }

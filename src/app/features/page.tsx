@@ -4,7 +4,7 @@ import { FeatureGroups } from "@/components/feature-lists";
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
 import { IconChrome } from "@/components/icons";
-import { JsonLd, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
+import { JsonLd, abs, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
 import { demoForGroup } from "@/components/motion/demos/demo-map";
 import { ScrollSpy } from "@/components/motion/scroll-spy";
 import { stagger } from "@/components/motion/stagger";
@@ -12,7 +12,8 @@ import { CwsButton } from "@/components/cws-link";
 import { LinkButton } from "@/components/ui/button";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { featureGroups } from "@/config/features";
-import { featureNav } from "@/config/nav";
+import { featureMenu } from "@/config/nav";
+import { landingCard } from "@/content/landing";
 import { CURRENT_VERSION } from "@/content/releases";
 import { TRIAL_DAYS } from "@/config/pricing";
 import { pageMetadata } from "@/lib/seo";
@@ -43,7 +44,15 @@ export default function FeaturesPage() {
       <JsonLd
         data={[
           breadcrumbLd([{ name: "Home", path: "/" }, { name: "Features", path: "/features" }]),
-          webPageLd({ path: "/features", type: "CollectionPage", name: "GrowX features", description: "Every GrowX feature for growing on X (Twitter), with what is Free and what is Premium." }),
+          webPageLd({ path: "/features", type: "CollectionPage", name: "GrowX features", description: "Every GrowX feature for growing on X (Twitter), grouped by job, with what is Free and what is Premium." }),
+          {
+            "@type": "ItemList",
+            "@id": `${abs("/features")}#pages`,
+            name: "GrowX features by job",
+            itemListElement: featureMenu
+              .flatMap((g) => g.items)
+              .map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.label, url: abs(`/features/${it.slug}`) })),
+          },
           faqLd(faqs),
         ]}
       />
@@ -62,8 +71,8 @@ export default function FeaturesPage() {
         }
       >
         <p>
-          Smart auto follow, List follow, a post scheduler, the GrowX AI writer, the AI Reply Assistant, analytics, an unfollower tracker and
-          cleanup tools: everything in the GrowX Chrome extension, and what is Free versus Premium.{" "}
+          Auto follow, List follow, a post scheduler, the GrowX AI writer, the AI Reply Assistant, analytics, an unfollower tracker and
+          cleanup tools, grouped by the job you want done: everything in the GrowX Chrome extension, and what is Free versus Premium.{" "}
           <Link href="/whats-new" className="link-draw font-semibold text-accent-ink">
             What&apos;s new in {CURRENT_VERSION}
           </Link>
@@ -71,18 +80,31 @@ export default function FeaturesPage() {
         </p>
       </PageHero>
 
+      {/* THE HUB: every landing page, grouped by the job it does (src/config/nav.ts featureMenu). */}
       <Section className="pb-12 sm:pb-16 lg:pb-16">
         <Container>
-          <ul data-spotlight-group="" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {featureNav.map((f, i) => (
-              <li key={f.slug} className="reveal" style={stagger(i % 4)}>
-                <FeatureLinkCard href={`/features/${f.slug}`} icon={f.icon} label={f.label} blurb={f.blurb} />
-              </li>
+          <div className="space-y-12">
+            {featureMenu.map((g) => (
+              <section key={g.id} aria-labelledby={`job-${g.id}`}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <h2 id={`job-${g.id}`} className="text-2xl font-extrabold tracking-tight">
+                    {g.label}
+                  </h2>
+                  <p className="text-text-2">{g.summary}</p>
+                </div>
+                <ul data-spotlight-group="" className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {g.items.map((it, i) => {
+                    const c = landingCard(it.slug);
+                    return c ? (
+                      <li key={it.slug} className="reveal" style={stagger(i % 3)}>
+                        <FeatureLinkCard href={c.href} icon={c.icon} label={it.label} blurb={c.blurb} />
+                      </li>
+                    ) : null;
+                  })}
+                </ul>
+              </section>
             ))}
-            <li className="reveal" style={stagger(3)}>
-              <FeatureLinkCard href="/features/twitter-list-follow" icon="list" label="List follow" blurb="Follow exactly the accounts on your own list, from a CSV, TXT or pasted names." badge="New" />
-            </li>
-          </ul>
+          </div>
         </Container>
       </Section>
 

@@ -1,5 +1,5 @@
-import type { FeatureIcon } from "@/content/feature-types";
-import type { PillarSlug } from "@/content/feature-slugs";
+import type { FeatureIcon, JobGroup } from "@/content/feature-types";
+import type { LandingSlug, PillarSlug } from "@/content/feature-slugs";
 
 /** The feature menu (header, footer, home). Kept small so the client header stays light. */
 export const featureNav: { slug: PillarSlug; label: string; blurb: string; icon: FeatureIcon }[] = [
@@ -10,6 +10,62 @@ export const featureNav: { slug: PillarSlug; label: string; blurb: string; icon:
   { slug: "twitter-unfollower-tracker", label: "Unfollower tracker", blurb: "See who followed and who unfollowed you", icon: "users" },
   { slug: "twitter-unfollow-tool", label: "Unfollow tool", blurb: "Clean up non-followers and inactive accounts", icon: "userX" },
   { slug: "twitter-reply-targets", label: "AI Reply Assistant", blurb: "Fresh posts in your niche, with AI replies you approve", icon: "message" },
+];
+
+/**
+ * Every page under /features, grouped by job: the /features hub, the header menu, the footer and llms.txt. Labels match
+ * each page's `nav` (tests/job-pages.test.ts). Kept here, apart from the page copy, so the client header stays light.
+ */
+export const featureMenu: readonly { id: JobGroup; label: string; summary: string; items: readonly { slug: LandingSlug; label: string }[] }[] = [
+  {
+    id: "follow",
+    label: "Follow",
+    summary: "Find the right people and follow them at a human pace.",
+    items: [
+      { slug: "twitter-auto-follow", label: "Smart auto follow" },
+      { slug: "twitter-list-follow", label: "List follow" },
+      { slug: "follow-followers-of-any-account", label: "Followers of any account" },
+      { slug: "follow-from-post-likes-and-replies", label: "Post likers and repliers" },
+      { slug: "follow-from-hashtags-and-search", label: "Hashtag and search" },
+      { slug: "bulk-follow-twitter", label: "Bulk follow" },
+    ],
+  },
+  {
+    id: "cleanup",
+    label: "Unfollow and cleanup",
+    summary: "See who left, and clear out non-followers and inactive accounts safely.",
+    items: [
+      { slug: "twitter-unfollow-tool", label: "Unfollow tool" },
+      { slug: "twitter-unfollower-tracker", label: "Unfollower tracker" },
+      { slug: "auto-unfollow-non-followers", label: "Auto unfollow" },
+      { slug: "unfollow-inactive-twitter-accounts", label: "Unfollow inactive accounts" },
+      { slug: "twitter-follower-tracker", label: "New follower tracker" },
+    ],
+  },
+  {
+    id: "write",
+    label: "Write and schedule",
+    summary: "Write posts, threads and replies, and post them at your best times.",
+    items: [
+      { slug: "twitter-post-scheduler", label: "Post scheduler" },
+      { slug: "ai-tweet-writer", label: "GrowX AI writer" },
+      { slug: "twitter-reply-targets", label: "AI Reply Assistant" },
+      { slug: "twitter-thread-scheduler", label: "Thread scheduler" },
+      { slug: "best-time-to-post-on-twitter", label: "Best time to post" },
+      { slug: "x-reply-buttons", label: "AI reply buttons" },
+    ],
+  },
+  {
+    id: "analytics",
+    label: "Analytics",
+    summary: "Know what works, who is real and who your fans are.",
+    items: [
+      { slug: "twitter-analytics", label: "Analytics" },
+      { slug: "twitter-audience-quality", label: "Audience quality" },
+      { slug: "twitter-top-fans", label: "Top fans" },
+      { slug: "manage-multiple-x-accounts", label: "Multiple X accounts" },
+    ],
+  },
 ];
 
 export const toolNav = [

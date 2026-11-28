@@ -12,3 +12,28 @@ export const FEATURE_SLUGS = [
 export type FeatureSlug = (typeof FEATURE_SLUGS)[number];
 /** The seven main pillars (menus, footer, home bento). Other landing pages, such as List follow, are linked where they fit. */
 export type PillarSlug = Exclude<FeatureSlug, "twitter-list-follow">;
+
+/**
+ * Job pages (/features/<slug>): one page per job a person searches for, on the feature page template, each linked to
+ * its parent feature page. Content lives in job-pages.ts. Grouped by job in JOB_GROUPS (the /features hub and menus).
+ */
+export const JOB_SLUGS = [
+  "follow-followers-of-any-account",
+  "follow-from-post-likes-and-replies",
+  "follow-from-hashtags-and-search",
+  "bulk-follow-twitter",
+  "auto-unfollow-non-followers",
+  "unfollow-inactive-twitter-accounts",
+  "twitter-follower-tracker",
+  "twitter-thread-scheduler",
+  "best-time-to-post-on-twitter",
+  "x-reply-buttons",
+  "twitter-audience-quality",
+  "twitter-top-fans",
+  "manage-multiple-x-accounts",
+] as const;
+export type JobSlug = (typeof JOB_SLUGS)[number];
+
+/** Every page under /features/<slug>. */
+export type LandingSlug = FeatureSlug | JobSlug;
+export const LANDING_SLUGS: readonly LandingSlug[] = [...FEATURE_SLUGS, ...JOB_SLUGS];

@@ -23,7 +23,9 @@ import { LinkButton } from "@/components/ui/button";
 import { Badge, Container, Eyebrow, Section, SectionHeading } from "@/components/ui/primitives";
 import { toolNav } from "@/config/nav";
 import { TRIAL_DAYS } from "@/config/pricing";
-import { featurePages, getFeaturePage } from "@/content/feature-pages";
+import { getFeaturePage } from "@/content/feature-pages";
+import { getLanding, landingCard, landingPages } from "@/content/landing";
+import { jobPages } from "@/content/job-pages";
 import { getPost } from "@/content/posts";
 import { MANUAL_COMPARISONS, SAFETY } from "@/content/feature-extras";
 import { useCases } from "@/content/use-cases";
@@ -35,26 +37,37 @@ import { TrustStrip } from "@/components/trust-strip";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return featurePages.map((f) => ({ slug: f.slug }));
+  return landingPages.map((f) => ({ slug: f.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const page = getFeaturePage((await params).slug);
+  const page = getLanding((await params).slug)?.page;
   if (!page) return {};
   return pageMetadata({ title: page.seoTitle, description: page.description, path: `/features/${page.slug}`, defaultImage: false, keywords: page.keywords });
 }
 
 export default async function FeatureLandingPage({ params }: { params: Promise<{ slug: string }> }) {
-  const page = getFeaturePage((await params).slug);
-  if (!page) notFound();
+  const found = getLanding((await params).slug);
+  if (!found) notFound();
+  const page = found.page;
+  // Job pages (src/content/job-pages.ts) share this template: they link their parent feature page, carry their own
+  // safety block and skip the by-hand table and the plan cards.
+  const job = found.kind === "job" ? found.page : null;
+  const parent = job ? getFeaturePage(job.parent) : undefined;
+  const demoSlug = found.kind === "feature" ? found.page.slug : found.page.parent;
   const posts = page.relatedPosts.map((s) => getPost(s)).filter((p): p is NonNullable<typeof p> => !!p).slice(0, 6);
-  const related = page.related.map((s) => getFeaturePage(s)).filter((p): p is NonNullable<typeof p> => !!p);
+  const related = (job ? [job.parent, ...job.related.filter((s) => s !== job.parent)] : found.page.related)
+    .map((s) => landingCard(s))
+    .filter((c): c is NonNullable<typeof c> => !!c);
   const tools = page.tools.map((href) => toolNav.find((t) => t.href === href)).filter((t): t is NonNullable<typeof t> => !!t);
   const path = `/features/${page.slug}`;
   const updated = lastModifiedFor(path);
-  const comparison = MANUAL_COMPARISONS[page.slug].map((r) => ({ label: r.task, them: r.byHand, growx: r.growx }));
-  const safety = SAFETY[page.slug];
-  const cases = useCases.filter((u) => u.features.includes(page.slug));
+  const comparison = found.kind === "feature" ? MANUAL_COMPARISONS[found.page.slug].map((r) => ({ label: r.task, them: r.byHand, growx: r.growx })) : null;
+  const safety = found.kind === "feature" ? SAFETY[found.page.slug] : found.page.safety;
+  const plans = found.kind === "feature" ? found.page.plans : null;
+  const cases = found.kind === "feature" ? useCases.filter((u) => u.features.includes(found.page.slug)) : [];
+  // A feature page links every job page that names it as its parent.
+  const jobs = found.kind === "feature" ? jobPages.filter((j) => j.parent === found.page.slug) : [];
 
   return (
     <>
@@ -63,6 +76,7 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
           breadcrumbLd([
             { name: "Home", path: "/" },
             { name: "Features", path: "/features" },
+            ...(parent ? [{ name: parent.nav, path: `/features/${parent.slug}` }] : []),
             { name: page.nav, path },
           ]),
           webPageLd({
@@ -81,7 +95,13 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
         <Container className="relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <div className="min-w-0">
             <nav aria-label="Breadcrumb" className="hero-settle text-sm text-muted" style={stagger(0)}>
-              <IntentLink href="/features" className="link-draw hover:text-text">Features</IntentLink> <span aria-hidden="true">/</span> {page.nav}
+              <IntentLink href="/features" className="link-draw hover:text-text">Features</IntentLink> <span aria-hidden="true">/</span>{" "}
+              {parent ? (
+                <>
+                  <IntentLink href={`/features/${parent.slug}`} className="link-draw hover:text-text">{parent.nav}</IntentLink> <span aria-hidden="true">/</span>{" "}
+                </>
+              ) : null}
+              {page.nav}
             </nav>
             <div className="hero-settle mt-5 flex items-center gap-3" style={stagger(1)}>
               <span className="bg-brand-deep flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-[var(--shadow-red)]">
@@ -104,9 +124,22 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
               </LinkButton>
             </div>
             <TrustStrip campaign={`feature-${page.slug}`} className="hero-settle mt-5" style={stagger(5)} />
-            {updated ? (
+            {updated || parent ? (
               <p className="hero-settle mt-3 text-sm text-muted" style={stagger(6)}>
-                Updated <time dateTime={updated}>{formatPostDate(updated)}</time>
+                {updated ? (
+                  <>
+                    Updated <time dateTime={updated}>{formatPostDate(updated)}</time>
+                  </>
+                ) : null}
+                {updated && parent ? <span aria-hidden="true"> · </span> : null}
+                {parent ? (
+                  <>
+                    Part of{" "}
+                    <IntentLink href={`/features/${parent.slug}`} className="font-semibold text-accent-ink underline-offset-4 hover:underline">
+                      {parent.nav}
+                    </IntentLink>
+                  </>
+                ) : null}
               </p>
             ) : null}
           </div>
@@ -117,9 +150,9 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
               caption={<span className="block lg:text-right">Screenshot shows demo data.</span>}
             >
               <Screenshot src={page.image.src} alt={page.image.alt} priority sizes="(min-width: 1024px) 600px, 100vw" />
-              <div className="absolute -bottom-8 -left-6 z-10 hidden w-[19rem] lg:block">{demoForFeature(page.slug, { size: "sm" })}</div>
+              <div className="absolute -bottom-8 -left-6 z-10 hidden w-[19rem] lg:block">{demoForFeature(demoSlug, { size: "sm" })}</div>
             </Stage3D>
-            <div className="mx-auto mt-8 max-w-sm lg:hidden">{demoForFeature(page.slug, { size: "sm" })}</div>
+            <div className="mx-auto mt-8 max-w-sm lg:hidden">{demoForFeature(demoSlug, { size: "sm" })}</div>
           </div>
         </Container>
       </section>
@@ -176,7 +209,8 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
         </Container>
       </Section>
 
-      {/* GROWX VS DOING IT BY HAND */}
+      {/* GROWX VS DOING IT BY HAND (feature pages) */}
+      {comparison ? (
       <Section>
         <Container className="max-w-5xl">
           <SectionHeading eyebrow="Compared" title={`${page.nav} or doing it by hand?`} center>
@@ -187,6 +221,7 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
           </div>
         </Container>
       </Section>
+      ) : null}
 
       {/* DEEP DIVE (long-form copy: static) */}
       <Section>
@@ -247,13 +282,14 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
           <div className="reveal mt-10">
             <LimitsTable name={page.nav} rows={page.limits} />
           </div>
+          {plans ? (
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             <div className="lift h-full rounded-3xl border border-hairline bg-white p-7 shadow-[var(--shadow-hair)]">
               <h3 className="flex items-center justify-between text-lg font-bold">
                 Free <Badge tone="ok">$0 forever</Badge>
               </h3>
               <ul className="reveal mt-5 space-y-3 text-sm text-text-2" style={stagger(0)}>
-                {page.plans.free.map((t) => (
+                {plans.free.map((t) => (
                   <li key={t} className="flex gap-2">
                     <IconCheck size={18} className="shrink-0 text-ok" /> <span><RichText text={t} /></span>
                   </li>
@@ -268,7 +304,7 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
                   Premium <Badge tone="solid">from $1.99</Badge>
                 </h3>
                 <ul className="reveal mt-5 space-y-3 text-sm text-text-2" style={stagger(1)}>
-                  {page.plans.premium.map((t) => (
+                  {plans.premium.map((t) => (
                     <li key={t} className="flex gap-2">
                       <IconStar size={18} className="shrink-0 text-accent" /> <span><RichText text={t} /></span>
                     </li>
@@ -277,6 +313,7 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
               </div>
             </div>
           </div>
+          ) : null}
           <div className="mt-10 text-center">
             <LinkButton href="/pricing" variant="secondary">
               See all plans <IconArrowRight size={16} className="nudge" />
@@ -300,13 +337,25 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
       {/* MORE */}
       <Section className="border-t border-hairline bg-surface-2">
         <Container>
+          {jobs.length ? (
+            <>
+              <h2 className="reveal-heading text-2xl font-extrabold tracking-tight">What you can do with {page.nav}</h2>
+              <ul data-spotlight-group="" className="mt-6 grid gap-4 md:grid-cols-3">
+                {jobs.map((j, i) => (
+                  <li key={j.slug} className="reveal" style={stagger(i % 3)}>
+                    <FeatureLinkCard href={`/features/${j.slug}`} icon={j.icon} label={j.nav} blurb={j.blurb} />
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
           {related.length ? (
             <>
-              <h2 className="reveal-heading text-2xl font-extrabold tracking-tight">More from GrowX</h2>
-              <ul data-spotlight-group="" className="mt-6 grid gap-4 md:grid-cols-3">
+              <h2 className={`reveal-heading text-2xl font-extrabold tracking-tight ${jobs.length ? "mt-14" : ""}`}>More from GrowX</h2>
+              <ul data-spotlight-group="" className={`mt-6 grid gap-4 ${related.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
                 {related.map((r, i) => (
-                  <li key={r.slug} className="reveal" style={stagger(i % 3)}>
-                    <FeatureLinkCard href={`/features/${r.slug}`} icon={r.icon} label={r.nav} blurb={r.blurb} />
+                  <li key={r.href} className="reveal" style={stagger(i % 3)}>
+                    <FeatureLinkCard href={r.href} icon={r.icon} label={r.label} blurb={r.blurb} />
                   </li>
                 ))}
               </ul>

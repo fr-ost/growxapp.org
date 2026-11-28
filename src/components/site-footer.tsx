@@ -12,7 +12,8 @@ import { Aurora } from "@/components/motion/aurora";
 import { MotionToggle } from "@/components/motion/motion-toggle";
 import { Wordmark } from "@/components/motion/wordmark";
 import { Container } from "@/components/ui/primitives";
-import { featureNav, toolNav } from "@/config/nav";
+import { featureMenu, featureNav, toolNav } from "@/config/nav";
+import { FEATURE_SLUGS } from "@/content/feature-slugs";
 import { site } from "@/config/site";
 import { CURRENT_VERSION } from "@/content/releases";
 import { FooterStoreLink } from "@/components/footer-store-link";
@@ -34,7 +35,11 @@ const cols = [
     ],
   },
   { title: "Free tools", links: toolNav.map((t) => ({ href: t.href, label: t.label })) },
-  { title: "Features", links: featureNav.map((f) => ({ href: `/features/${f.slug}`, label: f.label })) },
+  { title: "Features", links: [...featureNav.map((f) => ({ href: `/features/${f.slug}`, label: f.label })), { href: "/features/twitter-list-follow", label: "List follow" }] },
+  {
+    title: "By job",
+    links: featureMenu.flatMap((g) => g.items.filter((i) => !(FEATURE_SLUGS as readonly string[]).includes(i.slug)).map((i) => ({ href: `/features/${i.slug}`, label: i.label }))),
+  },
   {
     title: "Guides",
     links: [
@@ -73,7 +78,7 @@ export function SiteFooter() {
         aria-hidden="true"
         data-decor=""
       />
-      <Container className="relative grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(5,1fr)]">
+      <Container className="relative grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(6,1fr)]">
         <div>
           <Logo tone="light" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
