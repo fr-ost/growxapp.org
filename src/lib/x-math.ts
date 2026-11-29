@@ -22,12 +22,12 @@ export function engagementRateByFollowers(i: Interactions, followers: number): n
   return n(followers) ? (totalInteractions(i) / n(followers)) * 100 : null;
 }
 
-/** Everyone can follow 5,000 accounts on X. */
+/** GrowX's working estimate of the following cap for every account (X does not publish an exact number). */
 export const BASE_FOLLOWING_CAP = 5000;
 
 /**
- * Estimated following cap. X lets everyone follow 5,000 accounts and then ties the limit to the follower count; it
- * does not publish the formula. GrowX's cap guard estimates it as about 10% above the follower count.
+ * Estimated following cap, by GrowX's working estimate: 5,000 for everyone, or about 10% above the follower count once
+ * that is higher. X does not publish an exact number; the cap guard in the extension uses the same estimate.
  */
 export const estimatedFollowingCap = (followers: number) => Math.max(BASE_FOLLOWING_CAP, Math.floor(n(followers) * 1.1));
 

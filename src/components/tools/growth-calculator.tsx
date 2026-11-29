@@ -58,7 +58,7 @@ export function GrowthCalculator() {
         <Stat label="Followers to gain" value={ok ? fmtNum(ok.needed) : "-"} sub="Goal minus followers now" />
         {ok && ok.follows > BASE_FOLLOWING_CAP ? (
           <p className="rounded-2xl bg-surface-2 px-5 py-4 text-sm text-text-2 ring-1 ring-hairline sm:col-span-2">
-            That is more than {fmtNum(BASE_FOLLOWING_CAP)} follows. X caps how many accounts you can follow (5,000, then about 10% above your follower count by GrowX&apos;s estimate), so plan to unfollow accounts that don&apos;t follow back along the way.
+            That is more than {fmtNum(BASE_FOLLOWING_CAP)} follows. X limits how many accounts you can follow and does not publish an exact number (GrowX estimates 5,000, then about 10% above your follower count), so plan to unfollow accounts that don&apos;t follow back along the way.
           </p>
         ) : null}
         <p className="text-xs text-muted sm:col-span-2">An estimate, not a promise: it ignores unfollows, followers you gain without following anyone, and any limit X sets on a given day.</p>

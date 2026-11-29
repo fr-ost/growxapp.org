@@ -65,7 +65,7 @@ export default function Page() {
           <strong>Growth without following.</strong> Good posts and replies bring followers on their own, which makes the real number better than the estimate.
         </li>
         <li>
-          <strong>X&apos;s limits.</strong> X caps how many accounts you can follow (5,000, then about 10% above your followers by GrowX&apos;s estimate) and can limit
+          <strong>X&apos;s limits.</strong> X limits how many accounts you can follow and does not publish an exact number (GrowX estimates 5,000, then about 10% above your followers), and it can limit
           follows on any day. Check yours with the <Link href="/tools/twitter-follower-ratio-calculator">follower ratio calculator</Link>.
         </li>
         <li>

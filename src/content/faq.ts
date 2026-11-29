@@ -163,7 +163,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Why did auto follow stop following people?",
-        a: "Common reasons: you reached the daily or hourly cap, you are outside your active hours, the following-cap guard stopped it near X's following limit (5,000, or about 10% above your follower count), X showed a warning, or you were signed out. The popup shows the current state and when it will continue.",
+        a: "Common reasons: you reached the daily or hourly cap, you are outside your active hours, the following-cap guard stopped it near X's following limit (GrowX's estimate: 5,000, or about 10% above your follower count), X showed a warning, or you were signed out. The popup shows the current state and when it will continue.",
         more: { href: "/tools/twitter-follower-ratio-calculator", label: "Check your following limit" },
       },
     ],

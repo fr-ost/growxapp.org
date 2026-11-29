@@ -25,11 +25,11 @@ export function RatioCalculator() {
       <div className="grid content-start gap-4 sm:grid-cols-2" aria-live="polite">
         <Stat tone="accent" label="Followers per following" value={fmtRatio(r.followerRatio)} sub={r.followerRatio === null ? "Enter both numbers" : r.followerRatio >= 1 ? "More people follow you than you follow" : "You follow more people than follow you"} />
         <Stat label="Following per follower" value={fmtRatio(r.followRatio)} sub="The ratio GrowX calls the follow ratio" />
-        <Stat label="Estimated following cap" value={fmtNum(r.cap)} sub={r.cap === BASE_FOLLOWING_CAP ? "Everyone can follow 5,000" : "About 10% above your followers"} />
+        <Stat label="Estimated following cap" value={fmtNum(r.cap)} sub={r.cap === BASE_FOLLOWING_CAP ? "GrowX's estimate: 5,000 for everyone" : "GrowX's estimate: about 10% above your followers"} />
         <Stat label="Room left to follow" value={fmtNum(r.roomLeft)} sub="Before the estimated cap" />
         {parseCount(target) > 0 ? (
           <div className="sm:col-span-2">
-            <Stat label={`Followers needed to follow ${fmtNum(parseCount(target))}`} value={need ? fmtNum(need) : "None"} sub={need ? "By the same estimate. X does not publish the exact formula." : "Up to 5,000 needs no particular follower count."} />
+            <Stat label={`Followers needed to follow ${fmtNum(parseCount(target))}`} value={need ? fmtNum(need) : "None"} sub={need ? "By the same estimate. X does not publish an exact number." : "Up to 5,000 needs no particular follower count, by this estimate."} />
           </div>
         ) : null}
       </div>

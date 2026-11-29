@@ -462,7 +462,7 @@ export const round4Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-28",
+    dateModified: "2026-11-29",
     readMinutes: 7,
     related: ["follow-for-follow-twitter", "twitter-lists-guide", "mass-follow-twitter-limits"],
     sections: [
@@ -516,7 +516,7 @@ export const round4Posts: Post[] = [
           p("Following hundreds of accounts in one sitting is exactly the kind of burst X watches for. Spread it out:"),
           ul(
             "Follow at a human pace with random delays and breaks, not as fast as possible.",
-            "Respect daily limits. X caps how many accounts you can follow per day and in total (5,000 for everyone, more as your followers grow). Check yours with the [follower ratio calculator](/tools/twitter-follower-ratio-calculator).",
+            "Respect daily limits. X caps how many accounts you can follow per day and in total, and X does not publish an exact number. See where you stand with the [follower ratio calculator](/tools/twitter-follower-ratio-calculator).",
             "Stop if X shows any warning, and give it a day.",
             "Engage with the people you follow: reply to a post or two, so the follow means something.",
           ),
