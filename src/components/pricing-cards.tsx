@@ -23,7 +23,7 @@ const perks: Record<string, string[]> = {
  * card reveal, the fine-pointer spotlight, a 2px hover lift and, on the highlighted (yearly) card,
  * one looping border beam (paused off-screen). The ribbon shows the real saving of Yearly against
  * 12 Monthly payments (computed from the prices); there is no sales data behind a "most popular" claim.
- * The Monthly and Yearly cards spell out what a year costs each way, with real numbers only.
+ * The Yearly card spells out the saving, with real numbers only.
  */
 export function PricingCards() {
   const main = pricingTiers;
@@ -69,12 +69,7 @@ export function PricingCards() {
               )}
               {t.id === "PRO_YEARLY" ? (
                 <p className="mt-3 rounded-2xl border border-accent/20 bg-accent-soft px-3.5 py-2.5 text-sm text-accent-ink">
-                  <strong>You keep {formatUsd(save.savedCents)} a year.</strong> 12 Monthly payments cost {formatUsd(save.yearOfMonthlyCents)}.
-                </p>
-              ) : null}
-              {t.id === "PRO_MONTHLY" ? (
-                <p className="mt-3 rounded-2xl bg-surface-2 px-3.5 py-2.5 text-sm text-text-2 ring-1 ring-hairline">
-                  A year of Monthly costs {formatUsd(save.yearOfMonthlyCents)}: <strong className="text-text">{formatUsd(save.savedCents)} more than Yearly.</strong>
+                  You save {formatUsd(save.savedCents)} a year. 12 Monthly payments cost {formatUsd(save.yearOfMonthlyCents)}.
                 </p>
               ) : null}
               <p className="mt-2 text-sm text-text-2">{t.blurb}</p>
