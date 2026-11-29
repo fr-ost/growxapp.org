@@ -16,7 +16,6 @@ const table = (caption: string, head: string[], ...rows: string[][]): Block => (
 const qa = (q: string, a: string) => ({ q, a });
 
 const DATE = "2026-10-25";
-const UPDATED = "2026-10-29";
 const TRY = "GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature free for 30 days, no credit card needed. See the [plans](/pricing) or read [how GrowX works](/how-it-works).";
 
 export const growthPosts: Post[] = [
