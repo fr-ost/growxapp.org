@@ -50,7 +50,7 @@ beforeEach(() => {
 });
 
 describe("POST /api/billing/crypto/checkout (hosted invoice)", () => {
-  const good = { id: "4522625843", invoice_url: "https://nowpayments.io/payment/?iid=4522625843", order_id: ORDER_ID, price_amount: "1.99", price_currency: "usd" };
+  const good = { id: "4522625843", invoice_url: "https://nowpayments.io/payment/?iid=4522625843", order_id: ORDER_ID, price_amount: "2.99", price_currency: "usd" };
   const start = (body: unknown = { product: "PRO_MONTHLY" }, headers?: Record<string, string>) => cryptoCheckout(req("/api/billing/crypto/checkout", body, headers));
 
   it("requires an authenticated same-origin caller and strict input (only a product id)", async () => {
@@ -69,7 +69,7 @@ describe("POST /api/billing/crypto/checkout (hosted invoice)", () => {
     createNowInvoice.mockResolvedValue(good);
     const res = await start();
     expect(res.status).toBe(200);
-    expect(rpc.mock.calls.find((c) => c[0] === "create_checkout_order")![1]).toMatchObject({ p_user_id: USER.id, p_provider: "nowpayments", p_amount_minor: 199, p_asset: null, p_period_days: 30 });
+    expect(rpc.mock.calls.find((c) => c[0] === "create_checkout_order")![1]).toMatchObject({ p_user_id: USER.id, p_provider: "nowpayments", p_amount_minor: 299, p_asset: null, p_period_days: 30 });
     expect(createNowInvoice).toHaveBeenCalledWith({
       orderId: ORDER_ID, productId: "PRO_MONTHLY",
       callbackUrl: "https://www.growxapp.org/api/webhooks/nowpayments",

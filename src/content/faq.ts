@@ -64,7 +64,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "How much does GrowX Premium cost?",
-        a: "Premium costs $1.99 for 30 days, $14.99 for 365 days or $59.99 for lifetime access. The first 100 lifetime buyers pay $29.99. Every plan is prepaid.",
+        a: "Premium costs $2.99 for 30 days, $14.99 for 365 days (58% less than 12 monthly payments) or $59.99 for lifetime access. The first 100 lifetime buyers pay $29.99. Every plan is prepaid.",
         more: { href: "/pricing", label: "Compare plans" },
       },
       {

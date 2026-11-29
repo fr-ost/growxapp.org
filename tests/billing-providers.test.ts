@@ -12,7 +12,7 @@ const ENV = {
 
 describe("product catalog and amounts", () => {
   it("amounts are fixed server-side in exact minor units", () => {
-    expect(PRODUCT_IDS.map((p) => [p, getProduct(p).amountMinor])).toEqual([["PRO_MONTHLY", 199], ["PRO_YEARLY", 1499], ["PRO_LIFETIME", 5999], ["PRO_LIFETIME_EARLY", 2999]]);
+    expect(PRODUCT_IDS.map((p) => [p, getProduct(p).amountMinor])).toEqual([["PRO_MONTHLY", 299], ["PRO_YEARLY", 1499], ["PRO_LIFETIME", 5999], ["PRO_LIFETIME_EARLY", 2999]]);
     expect(getProduct("PRO_LIFETIME_EARLY").plan).toBe("PRO_LIFETIME");
     expect(getProduct("PRO_MONTHLY").cryptoPeriodDays).toBe(30);
     expect(getProduct("PRO_YEARLY").cryptoPeriodDays).toBe(365);

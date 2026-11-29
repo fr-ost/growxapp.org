@@ -57,7 +57,7 @@ The website is the source of truth (`src/config/pricing.ts`). Prices are prepaid
 | Plan | Price | Term |
 | --- | --- | --- |
 | Free | $0 | Forever |
-| Premium monthly | $1.99 | 30 days |
+| Premium monthly | $2.99 | 30 days |
 | Premium yearly | $14.99 | 365 days |
 | Premium lifetime | $59.99 | One-time. **$29.99** for the first 100 successful lifetime purchases while the early-bird offer is on |
 | Extra X account slot | $0.99 | One-time, each. Every GrowX account links **2** X usernames for free |

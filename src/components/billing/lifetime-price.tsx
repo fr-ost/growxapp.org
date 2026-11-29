@@ -1,6 +1,6 @@
 "use client";
 
-import { EARLY_BIRD_LIMIT, getTier } from "@/config/pricing";
+import { EARLY_BIRD_LIMIT, getTier, monthsOfMonthly } from "@/config/pricing";
 import { useBillingOptions } from "./use-billing-options";
 
 /**
@@ -31,6 +31,9 @@ export function LifetimePrice() {
           <span className="font-display text-[2.6rem] font-extrabold leading-none tracking-tight tabular-nums">{tier.priceLabel}</span>
         )}
         <span className="whitespace-nowrap text-sm text-muted">{tier.cadence}</span>
+      </p>
+      <p className="mt-2 text-sm font-semibold text-text">
+        Costs about {monthsOfMonthly((showEarly ? tier.earlyBird?.priceCents : tier.priceCents) ?? 0)} months of Monthly. Every month after is free.
       </p>
 
       {showEarly ? (

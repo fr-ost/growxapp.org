@@ -765,7 +765,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("pricing: paid plans show disabled 'Currently unavailable' while unconfigured", soon >= 3 && (await bp.locator("a:has-text('Pay with crypto')").count()) === 0, String(soon));
   ok("pricing: 'Currently unavailable' buttons are disabled", await bp.locator("button:has-text('Currently unavailable')").evaluateAll((els) => els.every((e) => e.disabled)));
   const priceText = await bp.locator("main").innerText();
-  ok("pricing shows fixed prices", ["$1.99", "$14.99", "$59.99"].every((x) => priceText.includes(x)) && !priceText.includes("$0.99"));
+  ok("pricing shows fixed prices", ["$2.99", "$14.99", "$59.99"].every((x) => priceText.includes(x)) && !priceText.includes("$0.99"));
   ok("pricing never shows a remaining-slots number", !/\b\d+\s*(slots?|spots?|left|remaining)\b/i.test(priceText));
   await bp.close();
 
@@ -797,7 +797,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   await mp.click(SUBMIT);
   await mp.waitForURL("**/checkout?plan=PRO_MONTHLY", { timeout: 15000 });
   const inv = await mp.locator("main").innerText();
-  ok("invoice page shows plan, server price and prepaid term", /monthly/i.test(inv) && inv.includes("$1.99") && /30 days of Premium, prepaid/.test(inv), inv.slice(0, 300));
+  ok("invoice page shows plan, server price and prepaid term", /monthly/i.test(inv) && inv.includes("$2.99") && /30 days of Premium, prepaid/.test(inv), inv.slice(0, 300));
   ok("invoice page explains the customer picks the coin on the next page", /choose the cryptocurrency/i.test(inv) && /do not renew automatically/i.test(inv));
   await mp.click("button:has-text('Continue to payment')");
   await mp.waitForURL("https://nowpayments.io/**", { timeout: 15000 });

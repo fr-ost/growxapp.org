@@ -174,10 +174,10 @@ export const useCases: UseCase[] = [
       },
       {
         q: "Can I pay for GrowX Premium in crypto?",
-        a: "Yes. Premium is prepaid in crypto through NOWPayments: $1.99 for 30 days, $14.99 for 365 days or $59.99 lifetime ($29.99 for the first 100 lifetime buyers). Nothing renews by itself.",
+        a: "Yes. Premium is prepaid in crypto through NOWPayments: $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime ($29.99 for the first 100 lifetime buyers). Nothing renews by itself.",
       },
     ],
-    dateModified: "2026-11-27",
+    dateModified: "2026-11-29",
   },
   {
     slug: "new-x-account",
