@@ -38,7 +38,7 @@ describe("pricing config", () => {
   it("matches the planned prices", () => {
     expect(pricingTiers.map((t) => [t.id, t.priceCents])).toEqual([
       ["FREE", 0],
-      ["PRO_MONTHLY", 199],
+      ["PRO_MONTHLY", 299],
       ["PRO_YEARLY", 1499],
       ["PRO_LIFETIME", 5999],
     ]);

@@ -87,8 +87,8 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
             extra: { primaryImageOfPage: abs(page.image.src), ...(updated ? { dateModified: updated } : {}) },
           }),
           faqLd(page.faq),
-          // The trust strip shows the rating; the plan cards and limits show $0 and "Premium from $1.99".
-          softwareLdFor(["FREE", "PRO_MONTHLY"]),
+          // The trust strip shows the rating; the plan cards show $0 and "$14.99 a year" (job pages list every price).
+          softwareLdFor(["FREE", "PRO_YEARLY"]),
         ]}
       />
 
@@ -308,7 +308,7 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
               <div className="relative h-full rounded-3xl border border-accent/25 bg-white p-7 shadow-[var(--shadow-float)]">
                 <BorderBeam mode="scroll" />
                 <h3 className="flex items-center justify-between text-lg font-bold">
-                  Premium <Badge tone="solid">from $1.99</Badge>
+                  Premium <Badge tone="solid">$14.99 a year</Badge>
                 </h3>
                 <ul className="reveal mt-5 space-y-3 text-sm text-text-2" style={stagger(1)}>
                   {plans.premium.map((t) => (

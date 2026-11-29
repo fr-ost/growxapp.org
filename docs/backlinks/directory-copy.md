@@ -142,7 +142,7 @@ Use the closest match a directory offers. Where only one category is allowed, pi
 | Pricing model | Freemium |
 | Free plan | Free forever |
 | Free trial | 30-day Premium trial: free, no credit card, once per account, started from the website dashboard |
-| Premium, 30 days | $1.99 |
+| Premium, 30 days | $2.99 |
 | Premium, 365 days | $14.99 |
 | Premium, lifetime | $59.99 ($29.99 for the first 100 lifetime buyers; check whether this offer is still open) |
 | Billing | Prepaid, no auto-renew |
@@ -152,7 +152,7 @@ Use the closest match a directory offers. Where only one category is allowed, pi
 **Pricing line for a single field** (94 characters; limit 100)
 
 ```text
-Free plan. Premium from $1.99 per 30 days, prepaid, no auto-renew. 30-day free trial, no card.
+Free plan. Premium from $2.99 per 30 days or $14.99 a year, prepaid, no auto-renew. 30-day free trial, no card.
 ```
 
 **Free plan includes:** smart auto follow from source profiles (Safe and Balanced paces, core filters, never-follow list), posts and
@@ -191,7 +191,7 @@ For directories that allow a FAQ. Answer lengths are given in characters.
 **Q: Is GrowX free?** (14 characters)
 
 ```text
-Yes. GrowX has a free plan with no time limit. Every Premium feature can be tried free for 30 days, with no credit card. Premium is prepaid from $1.99 per 30 days and never renews automatically.
+Yes. GrowX has a free plan with no time limit. Every Premium feature can be tried free for 30 days, with no credit card. Premium is prepaid from $2.99 per 30 days ($14.99 a year) and never renews automatically.
 ```
 (194 characters)
 

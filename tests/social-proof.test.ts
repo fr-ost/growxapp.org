@@ -24,7 +24,7 @@ describe("social proof (real numbers only)", () => {
     expect(softwareLd).toHaveProperty("aggregateRating", ratingLd);
     expect(RATING_TEXT).toContain(`Rated ${ratingLd?.ratingValue} (${ratingLd?.ratingCount} ratings)`);
     for (const ids of [undefined, ["FREE", "PRO_MONTHLY"] as const]) expect(softwareLdFor(ids)).toHaveProperty("aggregateRating", ratingLd);
-    expect(softwareLdFor(["FREE", "PRO_MONTHLY"]).offers.map((o) => o.price)).toEqual(["0", "1.99"]);
+    expect(softwareLdFor(["FREE", "PRO_MONTHLY"]).offers.map((o) => o.price)).toEqual(["0", "2.99"]);
   });
 
   it("feature pages show the trust line with config values", () => {

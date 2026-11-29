@@ -5,8 +5,11 @@ import { BorderBeam } from "@/components/motion/border-beam";
 import { stagger } from "@/components/motion/stagger";
 import { LinkButton } from "@/components/ui/button";
 import { Badge } from "@/components/ui/primitives";
-import { pricingTiers } from "@/config/pricing";
+import { formatUsd, pricingTiers, yearlySavings } from "@/config/pricing";
 import type { ProductId } from "@/lib/billing/catalog";
+
+/** 12 Monthly payments against one Yearly payment, from the configured prices (tests/pricing-savings.test.ts). */
+const save = yearlySavings();
 
 const perks: Record<string, string[]> = {
   FREE: ["Slow auto follow, about 100 a day", "Schedule up to 10 posts at a time", "Who followed back & Growth Score", "Who unfollowed you (7 days)", "Fresh posts to reply to & cleanup scan"],
@@ -18,8 +21,9 @@ const perks: Record<string, string[]> = {
 /**
  * The four plans. Prices, plan terms and the early-bird bar never move: the only motion is the
  * card reveal, the fine-pointer spotlight, a 2px hover lift and, on the highlighted (yearly) card,
- * one looping border beam (paused off-screen). The ribbon reads "Best value" because the yearly plan
- * is the cheapest per day; there is no sales data behind a "most popular" claim.
+ * one looping border beam (paused off-screen). The ribbon shows the real saving of Yearly against
+ * 12 Monthly payments (computed from the prices); there is no sales data behind a "most popular" claim.
+ * The Monthly and Yearly cards spell out what a year costs each way, with real numbers only.
  */
 export function PricingCards() {
   const main = pricingTiers;
@@ -42,7 +46,7 @@ export function PricingCards() {
               {t.highlight ? <BorderBeam mode="loop" onBorder={2} /> : null}
               {t.highlight ? (
                 <span className="bg-brand-deep absolute -top-3.5 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full px-3.5 py-1 text-xs font-bold text-white shadow-red ring-2 ring-white">
-                  Best value
+                  Best value · save {save.pct}%
                 </span>
               ) : null}
               <div className="flex items-center justify-between gap-2">
@@ -63,6 +67,16 @@ export function PricingCards() {
                   <span className="whitespace-nowrap text-sm text-muted">{t.cadence}</span>
                 </p>
               )}
+              {t.id === "PRO_YEARLY" ? (
+                <p className="mt-3 rounded-2xl border border-accent/20 bg-accent-soft px-3.5 py-2.5 text-sm text-accent-ink">
+                  <strong>You keep {formatUsd(save.savedCents)} a year.</strong> 12 Monthly payments cost {formatUsd(save.yearOfMonthlyCents)}.
+                </p>
+              ) : null}
+              {t.id === "PRO_MONTHLY" ? (
+                <p className="mt-3 rounded-2xl bg-surface-2 px-3.5 py-2.5 text-sm text-text-2 ring-1 ring-hairline">
+                  A year of Monthly costs {formatUsd(save.yearOfMonthlyCents)}: <strong className="text-text">{formatUsd(save.savedCents)} more than Yearly.</strong>
+                </p>
+              ) : null}
               <p className="mt-2 text-sm text-text-2">{t.blurb}</p>
               <ul className="mt-6 flex-1 space-y-2.5 border-t border-hairline pt-5 text-sm text-text-2">
                 {(perks[t.id] ?? []).map((p) => (

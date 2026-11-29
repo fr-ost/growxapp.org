@@ -8,14 +8,20 @@ import { PricingCards } from "@/components/pricing-cards";
 import { JsonLd, breadcrumbLd, faqLd, softwareLdFor, webPageLd } from "@/components/json-ld";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { featureGroups } from "@/config/features";
-import { TRIAL_DAYS } from "@/config/pricing";
+import { TRIAL_DAYS, formatUsd, getTier, monthsOfMonthly, yearlySavings } from "@/config/pricing";
 import { pageMetadata } from "@/lib/seo";
 import { TrustStrip } from "@/components/trust-strip";
 import { PlansTable } from "@/components/plans-table";
 
+const monthly = getTier("PRO_MONTHLY");
+const yearly = getTier("PRO_YEARLY");
+const lifetime = getTier("PRO_LIFETIME");
+/** 12 Monthly payments vs one Yearly payment, from the configured prices (tests/pricing-savings.test.ts). */
+const save = yearlySavings();
+
 export const metadata = pageMetadata({
   title: "GrowX Pricing: Free Plan, Premium & 30-Day Trial",
-  description: "GrowX is free forever. Premium from $1.99: 30 days, 365 days or lifetime ($29.99 for the first 100 buyers, then $59.99). Free 30-day trial, no credit card.",
+  description: `GrowX is free forever. Premium Yearly is ${yearly.priceLabel}, ${save.pct}% less than paying monthly. Lifetime is ${lifetime.earlyBird?.priceLabel} for the first 100 buyers. Free 30-day trial, no card.`,
   path: "/pricing", defaultImage: false,
   keywords: ["GrowX pricing", "GrowX Premium", "free Twitter growth tool", "free Twitter scheduler", "Twitter growth tool pricing", "free X auto follow"],
 });
@@ -25,6 +31,10 @@ const faqs = [
   { q: `How does the ${TRIAL_DAYS}-day trial work?`, a: `Create a free account and confirm your email (or continue with Google): your ${TRIAL_DAYS}-day trial starts by itself. It's linked to the first X account you run the autopilot with. It lasts ${TRIAL_DAYS} days, is completely free, needs no credit card or payment details, and each account and X account can use it once.` },
   { q: "Will the free version stay useful?", a: "Yes. The free plan includes auto follow at the Slow pace (about 100 a day, free forever), sources and core filters, scheduling with up to 10 posts waiting, best time to post, 52 templates, fresh posts to reply to (reply and like by hand), analytics for your latest 30 posts, who followed back, your Growth Score, 7 days of follower history, List follow (50 at a time) and the cleanup scan." },
   { q: "What do I get with Premium?", a: "GrowX AI, the AI Reply Assistant and AI reply buttons on X, unlimited scheduling, evergreen recycling and auto-plug, the Balanced, Turbo and X Premium paces, the smart score and more source types, advanced filters and list import, lists of up to 5,000 for List follow, full analytics with the weekly report, full follower history and quality, VIP alerts, bulk unfollow, automatic cleanup and a workspace per X account." },
+  {
+    q: "Why is Yearly so much cheaper than Monthly?",
+    a: `Yearly is ${yearly.priceLabel} for 365 days, about $1.25 a month. Twelve Monthly payments of ${monthly.priceLabel} cost ${formatUsd(save.yearOfMonthlyCents)}, so Yearly keeps ${formatUsd(save.savedCents)} in your pocket (${save.pct}% less). Both are prepaid and never renew by themselves.`,
+  },
   { q: "What is the early-bird lifetime price?", a: "Lifetime Premium is $59.99, but the first 100 people who buy it pay only $29.99. The counter on the Lifetime card shows how many early-bird spots are left; a spot is used only when a payment is fully confirmed. After the 100 spots are taken, the regular $59.99 applies." },
   { q: "What happens when my prepaid period ends?", a: "Premium ends on the date shown in your account and you return to the Free plan. Nothing is charged automatically; pay again whenever you want to continue. Lifetime purchases never expire." },
 ];
@@ -44,6 +54,9 @@ export default function PricingPage() {
       <PageHero eyebrow="Pricing" title={<>Simple pricing. <span className="text-gradient">Free forever.</span></>} aside={<TrialTicket />}>
         Start free, try Premium for {TRIAL_DAYS} days, upgrade when it makes sense.
         <span className="mt-3 block font-semibold text-text">The {TRIAL_DAYS}-day Premium trial is completely free. No credit card needed.</span>
+        <span className="mt-3 block text-text-2">
+          When you upgrade, Yearly costs <strong className="text-accent-ink">{save.pct}% less</strong> than paying month by month.
+        </span>
         <TrustStrip campaign="pricing" className="mt-4" />
       </PageHero>
 
@@ -71,6 +84,50 @@ export default function PricingPage() {
             <h2 className="sr-only">Plans and prices</h2>
             <PricingCards />
           </div>
+
+          {/* What a year of Premium costs each way: real prices only, no countdowns or invented urgency. */}
+          <section aria-labelledby="year-cost" className="reveal mx-auto max-w-3xl rounded-3xl border border-hairline bg-white p-6 shadow-hair sm:p-8">
+            <h2 id="year-cost" className="text-xl font-extrabold tracking-tight sm:text-2xl">
+              What a year of Premium costs
+            </h2>
+            <p className="mt-1 text-sm text-text-2">Same Premium features on every plan. The only difference is how much you pay for them.</p>
+            <ul className="mt-6 space-y-5">
+              <li>
+                <div className="flex items-baseline justify-between gap-3 text-sm">
+                  <span className="font-semibold">Monthly, 12 payments of {monthly.priceLabel}</span>
+                  <span className="font-display text-lg font-extrabold tabular-nums">{formatUsd(save.yearOfMonthlyCents)}</span>
+                </div>
+                <div aria-hidden="true" className="mt-2 h-3 rounded-full bg-text/25" />
+              </li>
+              <li>
+                <div className="flex items-baseline justify-between gap-3 text-sm">
+                  <span className="font-semibold">Yearly, one payment</span>
+                  <span className="font-display text-lg font-extrabold tabular-nums text-accent-ink">{yearly.priceLabel}</span>
+                </div>
+                <div aria-hidden="true" className="mt-2 h-3 overflow-clip rounded-full bg-surface-2 ring-1 ring-hairline">
+                  <div className="bg-brand-deep h-full rounded-full" style={{ width: `${Math.round((100 * (yearly.priceCents ?? 0)) / save.yearOfMonthlyCents)}%` }} />
+                </div>
+                <p className="mt-1.5 text-sm font-semibold text-accent-ink">
+                  You keep {formatUsd(save.savedCents)}, {save.pct}% less than Monthly.
+                </p>
+              </li>
+              <li className="border-t border-hairline pt-5">
+                <div className="flex items-baseline justify-between gap-3 text-sm">
+                  <span className="font-semibold">Lifetime, one payment</span>
+                  <span className="font-display text-lg font-extrabold tabular-nums">
+                    {lifetime.priceLabel}
+                    <span className="ml-1 text-sm font-semibold text-muted">({lifetime.earlyBird?.priceLabel} for the first 100)</span>
+                  </span>
+                </div>
+                <p className="mt-1.5 text-sm text-text-2">
+                  Then <strong className="text-text">$0 every year after</strong>. At the early-bird price it costs about{" "}
+                  {monthsOfMonthly(lifetime.earlyBird?.priceCents ?? 0)} months of Monthly.
+                </p>
+              </li>
+            </ul>
+            <p className="mt-6 text-xs text-muted">Every plan is prepaid in crypto and never renews by itself. Try every Premium feature free for {TRIAL_DAYS} days first.</p>
+          </section>
+
           <PlansTable />
         </Container>
       </Section>

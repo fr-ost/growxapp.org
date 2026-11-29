@@ -131,7 +131,7 @@ const faqs = [
   { q: "How does the post scheduler work?", a: "Write a post or thread, add images, then post now, pick a time or add it to your queue slots. GrowX posts through your signed-in x.com tab in Chrome, so Chrome needs to be running at the scheduled time." },
   { q: "Where does GrowX AI run?", a: "On your own computer, using the AI model built into Chrome. Nothing is sent to GrowX and there is no API key. When the model isn't available, the AI buttons fall back to templates." },
   { q: "Can I see who unfollowed me on Twitter?", a: "Yes. GrowX compares your full follower list once a day and shows who followed and who unfollowed you. The free plan keeps 7 days of history; Premium keeps the full history and adds one-click unfollow back." },
-  { q: "How much is Premium?", a: `$1.99 for 30 days, $14.99 for 365 days or $59.99 lifetime ($29.99 for the first 100 lifetime buyers). Plans are prepaid and never renew automatically. Start with the free ${TRIAL_DAYS}-day trial first.` },
+  { q: "How much is Premium?", a: `$2.99 for 30 days, $14.99 for 365 days (58% less than 12 monthly payments) or $59.99 lifetime ($29.99 for the first 100 lifetime buyers). Plans are prepaid and never renew automatically. Start with the free ${TRIAL_DAYS}-day trial first.` },
 ];
 
 /** A glass fact chip over the hero stage edge (md+, aria-hidden via Stage3D, static once popped in). */
@@ -431,7 +431,7 @@ export default function HomePage() {
                 <p className="mt-3">
                   <span className="font-display text-5xl font-extrabold tabular-nums">{yearly.priceLabel}</span> <span className="text-muted">/ year</span>
                 </p>
-                <p className="mt-1 text-sm text-muted tabular-nums">or $1.99 / 30 days · lifetime $59.99 ($29.99 early bird)</p>
+                <p className="mt-1 text-sm text-muted tabular-nums">save 58% vs $2.99 / 30 days · lifetime $59.99 ($29.99 early bird)</p>
                 <ul className="mt-6 space-y-3 text-sm text-text-2">
                   {["Everything in Free", "Balanced, Turbo & X Premium paces", "GrowX AI writer, AI replies, unlimited scheduling", "Full analytics, weekly report, follower quality", "Bulk unfollow and automatic cleanup"].map((t, i) => (
                     <li key={t} className="reveal flex gap-2" style={stagger(i)}>

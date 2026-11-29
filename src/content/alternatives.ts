@@ -80,7 +80,7 @@ export interface AlternativePage {
   relatedFeatures: FeatureSlug[];
 }
 
-/** "$1.99 for 30 days" style text for a paid plan, straight from the pricing config. */
+/** "$2.99 for 30 days" style text for a paid plan, straight from the pricing config. */
 const tier = (id: PaidPlanId) => {
   const t = getTier(id);
   return id === "PRO_LIFETIME" ? t.priceLabel : `${t.priceLabel} ${t.cadence}`;
@@ -631,7 +631,7 @@ export const alternativePages: AlternativePage[] = [
         bullets: [
           "**Free plan, forever:** auto follow at the Slow pace (about 100 a day), the scheduler with up to 10 posts waiting, analytics for your latest 30 posts, 7 days of unfollower history, fresh posts to reply to and cleanup runs of up to 200 accounts.",
           "**30-day Premium trial:** every Premium feature free for 30 days, no credit card, once per account. It starts by itself when a new account is ready.",
-          "**Premium, 30 days:** $1.99.",
+          "**Premium, 30 days:** $2.99.",
           "**Premium, 365 days:** $14.99, about $1.25 a month.",
           "**Premium, lifetime:** $59.99 once. An early-bird price of $29.99 applies to the first 100 lifetime buyers while it lasts.",
           "**More X accounts:** every GrowX account links 2 X usernames for free. Extra slots are $0.99 each, one time.",
@@ -719,7 +719,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "How much does GrowX cost, and does it renew?",
-        a: "GrowX has a free plan forever. Premium is $1.99 for 30 days, $14.99 for 365 days or $59.99 for lifetime access. Every plan is prepaid and never renews by itself: when it ends you move back to the free plan, and nothing is charged unless you buy again.",
+        a: "GrowX has a free plan forever. Premium is $2.99 for 30 days, $14.99 for 365 days or $59.99 for lifetime access. Every plan is prepaid and never renews by itself: when it ends you move back to the free plan, and nothing is charged unless you buy again.",
       },
       {
         q: "How do I pay for GrowX?",
@@ -850,7 +850,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Price: execution time vs. a growth plan",
         paragraphs: [
           "PhantomBuster's paid plans start at $69 a month (or $56 a month billed yearly) for Start, with Grow at $159 and Scale at $439 a month, each with a set amount of execution time, slots and credits. Its 14-day trial needs no card and moves to a Free plan afterwards. Prices checked on its pricing and help pages on 28 Nov 2026.",
-          "GrowX has a free plan forever and a free 30-day Premium trial, then Premium for $1.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid in crypto. See [pricing](/pricing) for what each plan includes.",
+          "GrowX has a free plan forever and a free 30-day Premium trial, then Premium for $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid in crypto. See [pricing](/pricing) for what each plan includes.",
         ],
       },
     ],
@@ -975,7 +975,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Price",
         paragraphs: [
           "Fedica's free plan schedules up to 10 posts at a time. Publish is $10 a month billed yearly or $15 month to month, Grow (which adds follower tracking) $19 or $29, and Research $79 or $129. Prices checked on its pricing page on 28 Nov 2026.",
-          "GrowX has a free plan forever and a free 30-day Premium trial, then Premium for $1.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid in crypto. See [pricing](/pricing).",
+          "GrowX has a free plan forever and a free 30-day Premium trial, then Premium for $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid in crypto. See [pricing](/pricing).",
         ],
       },
     ],
@@ -1100,7 +1100,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Price",
         paragraphs: [
           "SocialDog's Free plan is free forever. Personal is $9 a month billed yearly or $14 month to month, Professional $49 or $64, Business $149 or $199 and Enterprise $299 or $399, all excluding tax, with a 7-day free trial on paid plans. Prices checked on its English pricing page on 28 Nov 2026.",
-          "GrowX has a free plan forever and a free 30-day Premium trial, then Premium for $1.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid in crypto. See [pricing](/pricing).",
+          "GrowX has a free plan forever and a free 30-day Premium trial, then Premium for $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid in crypto. See [pricing](/pricing).",
         ],
       },
     ],

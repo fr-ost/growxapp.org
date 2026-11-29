@@ -144,7 +144,7 @@ describe("structured data", () => {
     expect(softwareLd["@id"]).toBe(SOFTWARE_ID);
     expect(softwareLd.offers.map((o) => [o.name, o.price, o.priceCurrency])).toEqual([
       ["Free", "0", "USD"],
-      ["Premium Monthly", "1.99", "USD"],
+      ["Premium Monthly", "2.99", "USD"],
       ["Premium Yearly", "14.99", "USD"],
       ["Premium Lifetime", "59.99", "USD"],
     ]);

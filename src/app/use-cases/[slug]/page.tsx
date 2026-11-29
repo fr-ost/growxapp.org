@@ -53,7 +53,7 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
           ]),
           webPageLd({ path, name: u.h1, description: u.description, extra: { dateModified: u.dateModified } }),
           faqLd(u.faq),
-          // The trust strip shows the rating; the line under it shows the free plan and Premium from $1.99.
+          // The trust strip shows the rating; the line under it shows the free plan and Premium from the monthly price.
           softwareLdFor(["FREE", "PRO_MONTHLY"]),
         ]}
       />

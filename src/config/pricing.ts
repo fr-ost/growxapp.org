@@ -39,10 +39,10 @@ export const pricingTiers: readonly PricingTier[] = [
     id: "PRO_MONTHLY",
     entitlementPlan: "PRO_MONTHLY",
     name: "Premium Monthly",
-    priceCents: 199,
+    priceCents: 299,
     currency: "USD",
     interval: "month",
-    priceLabel: "$1.99",
+    priceLabel: "$2.99",
     cadence: "for 30 days",
     blurb: "30 days of Premium, prepaid. No automatic renewal.",
   },
@@ -112,4 +112,24 @@ export function getTier(id: PricingTierId): PricingTier {
   const tier = pricingTiers.find((t) => t.id === id);
   if (!tier) throw new Error(`Unknown pricing tier: ${id}`);
   return tier;
+}
+
+/** "$20.89" from cents. */
+export const formatUsd = (cents: number) => `$${(cents / 100).toFixed(2)}`;
+
+/**
+ * What a year of Monthly costs (12 payments) and what Yearly saves against it, from the prices above. The percentage is
+ * rounded down, so the page never claims more than the real saving.
+ */
+export function yearlySavings() {
+  const monthly = getTier("PRO_MONTHLY").priceCents ?? 0;
+  const yearly = getTier("PRO_YEARLY").priceCents ?? 0;
+  const yearOfMonthlyCents = monthly * 12;
+  const savedCents = yearOfMonthlyCents - yearly;
+  return { yearOfMonthlyCents, savedCents, pct: Math.floor((savedCents / yearOfMonthlyCents) * 100) };
+}
+
+/** How many Monthly payments a one-time price is worth, rounded ("about 20 months of Monthly"). */
+export function monthsOfMonthly(cents: number): number {
+  return Math.round(cents / (getTier("PRO_MONTHLY").priceCents ?? 1));
 }
