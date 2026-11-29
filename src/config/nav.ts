@@ -39,7 +39,7 @@ export const featureMenu: readonly { id: JobGroup; label: string; summary: strin
       { slug: "twitter-unfollower-tracker", label: "Unfollower tracker" },
       { slug: "auto-unfollow-non-followers", label: "Auto unfollow" },
       { slug: "unfollow-inactive-twitter-accounts", label: "Unfollow inactive accounts" },
-      { slug: "twitter-follower-tracker", label: "New follower tracker" },
+      { slug: "twitter-follower-tracker", label: "Follower tracker" },
     ],
   },
   {

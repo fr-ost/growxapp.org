@@ -6,6 +6,7 @@ import { getPost } from "@/content/posts";
 import { featureMenu, featureNav, toolNav } from "@/config/nav";
 import { getLanding } from "@/content/landing";
 import { fullTitle } from "@/lib/seo";
+import { hasKeyword } from "@/lib/keywords";
 import sitemap from "@/app/sitemap";
 
 const strip = (s: string) => s.replace(/\*\*/g, "").replace(/`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
@@ -31,12 +32,14 @@ describe("job pages (SEO gap fix, Task 2)", () => {
   });
 
   it.each(jobPages.map((j) => [j.slug, j] as const))("%s follows the job page rules", (slug, j) => {
-    const kw = j.primaryKeyword.toLowerCase();
+    // Same matching as scripts/check-keywords.ts (src/lib/keywords.ts): case and punctuation do not matter.
+    const kw = j.primaryKeyword;
     const title = fullTitle(j.seoTitle);
     expect(title.length, title).toBeLessThanOrEqual(60);
-    expect(j.seoTitle.toLowerCase(), "keyword in the title").toContain(kw);
-    expect(j.h1.toLowerCase(), "keyword in the H1").toContain(kw);
-    expect(strip(j.lead).toLowerCase(), "keyword in the first paragraph").toContain(kw);
+    expect(hasKeyword(j.seoTitle, kw), `keyword "${kw}" in the title`).toBe(true);
+    expect(hasKeyword(j.h1, kw), `keyword "${kw}" in the H1`).toBe(true);
+    expect(hasKeyword(strip(j.lead), kw), `keyword "${kw}" in the first paragraph`).toBe(true);
+    expect(hasKeyword(j.description, kw), `keyword "${kw}" in the description`).toBe(true);
     expect(j.description.length, j.description).toBeGreaterThanOrEqual(140);
     expect(j.description.length, j.description).toBeLessThanOrEqual(160);
     expect(words(j.lead), "40 to 70 word direct answer").toBeGreaterThanOrEqual(40);

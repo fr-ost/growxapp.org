@@ -138,25 +138,25 @@ export const growthPosts: Post[] = [
   },
   {
     slug: "mass-follow-twitter-limits",
-    seoTitle: "Twitter (X) Follow Limit Per Day: How Many Is Safe?",
-    title: "The Twitter (X) Follow Limit Per Day, Explained: Limits, Risks and Safe Bulk Following",
+    seoTitle: "Twitter Follow Limit Per Day: How Many Is Safe?",
+    title: "The Twitter Follow Limit Per Day on X, Explained: Limits, Risks and Safe Bulk Following",
     description:
-      "What is the Twitter (X) follow limit per day? How the daily and 5,000 following limits work, what gets accounts restricted and how to bulk follow safely.",
+      "What is the Twitter follow limit per day? What X limits, why accounts get restricted, what to do when you hit a limit and how to follow in bulk at a safe pace.",
     excerpt:
-      "The daily follow limit, the 5,000 following cap, the behaviour that gets accounts restricted, and how to follow in bulk at a pace that stays inside the limits.",
+      "The Twitter follow limit per day, the limit on how many accounts you can follow in total, the behaviour that gets accounts restricted, and how to follow in bulk at a pace that stays inside X's limits.",
     category: "Guides",
-    keywords: ["Twitter follow limit per day", "X follow limit per day", "Twitter follow limit", "Twitter follow limit reached", "mass follow Twitter", "bulk follow Twitter", "safe Twitter auto follow", "GrowX"],
+    keywords: ["Twitter follow limit per day", "does Twitter have a follow limit", "Twitter follow limit reached", "Twitter follow limit 7500", "X follow limit per day", "mass follow Twitter", "bulk follow Twitter", "GrowX"],
     datePublished: DATE,
-    dateModified: "2026-11-28",
+    dateModified: "2026-11-29",
     readMinutes: 11,
     related: ["twitter-follower-ratio", "first-1000-followers-on-x", "how-to-build-a-twitter-follow-list"],
     sections: [
       {
         id: "intro",
-        heading: "What is the Twitter (X) follow limit per day?",
+        heading: "What is the Twitter follow limit per day?",
         blocks: [
-          p("The **Twitter (X) follow limit per day** is roughly 400 follows on a normal account. New accounts and fast bursts can be limited sooner, because X also watches short-term pace. Separately, everyone can follow up to 5,000 accounts in total, and past that the cap grows with your follower count. X can change these limits, so check its Help Center."),
-          p("Staying under the number is not the whole story. **Mass follow** means following a very large number of accounts quickly, hoping some follow back. X treats sudden, repetitive following as spam-like behaviour. Possible consequences range from a temporary \"you are unable to follow more accounts\" message to locked or suspended accounts."),
+          p("Yes, Twitter has a follow limit per day, but X does not publish an exact number. It limits how many accounts you can follow each day and in total, short bursts can be limited too, and it can change these limits without notice. That is why the only safe plan is a slow, human pace: GrowX's free Slow pace aims for about 100 follows a day."),
+          p("Staying under X's limits is not the whole story. **Mass follow** means following a very large number of accounts quickly, hoping some follow back. X treats sudden, repetitive following as spam-like behaviour. Possible consequences range from a temporary \"you are unable to follow more accounts\" message to locked or suspended accounts."),
           p("**Bulk following** can be the same goal done carefully: following many relevant accounts without clicking the follow button hundreds of times. That is a fair goal. The risk is how it is done. Following as fast as possible gets accounts rate-limited, locked or suspended, and it fills your list with people who will never follow back."),
           p("This guide explains how the limits work, which behaviours look automated, and how to follow in bulk with GrowX, an X (Twitter) growth tool whose smart auto follow is built around pacing. It cannot make mass following risk-free, and neither can any other tool."),
         ],
@@ -165,10 +165,10 @@ export const growthPosts: Post[] = [
         id: "limits",
         heading: "How X follow limits work",
         blocks: [
-          p("Two kinds of limits matter:"),
+          p("Two kinds of limits matter, and X does not publish an exact number for either of them:"),
           ul(
-            "**The daily follow limit**: roughly 400 follows a day on a normal account, with shorter bursts also watched. Newer and lower-trust accounts tend to be treated more strictly, and accounts with X Premium have higher limits.",
-            "**The following cap**: everyone can follow up to 5,000 accounts; beyond that, how many people you can follow depends on how many follow you. GrowX estimates it at about 10% above your follower count. The [follower ratio guide](/blog/twitter-follower-ratio) and the free [follower ratio calculator](/tools/twitter-follower-ratio-calculator) show where you stand.",
+            "**The daily follow limit**: how many accounts you can follow in a day. Short bursts can be limited too, and newer or lower-trust accounts tend to be treated more strictly.",
+            "**The total following limit**: how many accounts you can follow at all, which depends on how many people follow you. GrowX's following-cap guard works with an estimate: 5,000 following, or about 10% above your follower count. The [follower ratio guide](/blog/twitter-follower-ratio) and the free [follower ratio calculator](/tools/twitter-follower-ratio-calculator) show where you stand.",
           ),
           p("Hitting a limit once is a sign to slow down, not to try again harder. Repeatedly pushing against limits is what leads to restrictions."),
         ],
@@ -204,7 +204,7 @@ export const growthPosts: Post[] = [
         id: "pace",
         heading: "How many follows a day GrowX makes",
         blocks: [
-          p("Each GrowX pace has its own rolling hourly and daily caps. The free pace stays far below X's daily limit, and the faster ones are for accounts that already have a clean history:"),
+          p("Each GrowX pace has its own rolling hourly and daily caps. The free pace is deliberately slow, and the faster ones are for accounts that already have a clean history:"),
           table(
             "GrowX pace presets: delay between follows, rests and caps",
             ["Pace", "Plan", "Between follows", "Rest", "Per hour", "Per day", "Best for"],
@@ -264,7 +264,7 @@ export const growthPosts: Post[] = [
       },
       {
         id: "hit-limit",
-        heading: "What to do if you hit a limit",
+        heading: "Twitter follow limit reached: what to do",
         blocks: [
           p("If X tells you that you cannot follow more accounts right now, the right response is patience. Stop following for the rest of the day, avoid clicking follow buttons by hand as well, and let the restriction clear. Then resume at a lower pace than before."),
           p("GrowX does part of this by itself. When X refuses follows after a certain number in 24 hours, GrowX holds at five fewer than that number for the next 24 hours, then returns to your full pace. Your pace setting does not change, and Start or \"Try again now\" asks X again at once."),
@@ -298,12 +298,13 @@ export const growthPosts: Post[] = [
     ],
     faq: [
       qa("What does \"you are unable to follow more accounts at this time\" mean?", "It means X has temporarily limited your following, usually because of volume or pace. Stop following for a while. GrowX treats such warnings as a signal to throttle and rest."),
-      qa("How many follows per day is safe?", "There is no number that is safe for every account. X's daily limit is roughly 400 follows on a normal account, but new and low-trust accounts need to stay well below it. That is why GrowX starts every new install on the Slow pace (about 100 a day), recommends warm-up for new accounts and slows down by itself after warnings."),
+      qa("Does Twitter have a follow limit?", "Yes. X limits how many accounts you can follow per day and in total, and it can limit short bursts too. X does not publish an exact number, so GrowX keeps its own caps low: about 100 a day on the free Slow pace."),
+      qa("Is the Twitter follow limit 7,500?", "X does not publish an exact number. You will see 7,500 and other figures quoted on other sites, but they are not official, and X can change its limits at any time. GrowX does not rely on a fixed figure: it watches what X actually allows and backs off when X refuses follows."),
+      qa("How many follows per day is safe?", "There is no number that is safe for every account, and X does not publish an exact number. New and low-trust accounts need to stay well below whatever X allows. That is why GrowX starts every new install on the Slow pace (about 100 a day), recommends warm-up for new accounts and slows down by itself after warnings."),
       qa("How many people can I bulk follow per day with GrowX?", "On the free Slow pace GrowX follows up to about 100 a day, with hourly caps as well. The faster presets are part of GrowX Premium: Balanced at about 280, Turbo at about 390 and the X Premium pace at about 800. Turbo is meant for aged accounts and the X Premium pace only for accounts with X Premium. X applies its own limits too."),
       qa("Can I bulk follow a list of usernames I already have?", "Yes. List follow follows exactly the accounts on your own list, pasted or uploaded as a CSV or TXT file, at the same pace and with the same safety as the autopilot. The free plan takes 50 accounts at a time; Premium takes lists of up to 5,000."),
       qa("Will everyone I follow follow back?", "No. Only some will. Recent followers first, the filters and the follow-back score raise the odds by putting likelier accounts first, but no tool can promise a follow-back rate."),
       qa("Is following and then unfollowing risky?", "Rapid follow and unfollow cycles look manipulative. Give follows time to be returned and unfollow gradually. GrowX's Premium automatic cleanup waits 2, 5 or 7 days and only runs during autopilot breaks within the safe unfollow caps."),
-      qa("Does bulk following work while my computer is asleep?", "No. GrowX needs Chrome running and you signed in to X. While the autopilot runs it keeps the computer awake, keeps working when you close the popup or switch tabs, and resumes after Chrome restarts."),
       qa("Can GrowX get my account suspended?", "No tool can promise zero risk on X. GrowX reduces the risk with paced, targeted following and hard stops, but you remain responsible for staying within X's rules."),
     ],
   },

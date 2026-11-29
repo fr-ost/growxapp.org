@@ -13,11 +13,14 @@ export const featurePages: FeaturePage[] = [
     icon: "target",
     seoTitle: "Twitter Auto Follow Extension: Smart, Safe Follows",
     description:
-      "GrowX is a Twitter auto follow Chrome extension: it follows the newest followers of accounts in your niche, scored 1-99 for follow-back, at a human pace.",
+      "GrowX is a Twitter auto follow extension for Chrome: it follows the newest followers of accounts in your niche, scored 1-99 for follow-back, at a human pace.",
     keywords: [
+      "Twitter auto follow extension",
+      "X auto follow extension",
+      "Twitter auto follow Chrome extension",
+      "Twitter auto follow unfollow",
+      "Twitter auto follow bot",
       "Twitter auto follow",
-      "X auto follow tool",
-      "auto follow Chrome extension",
       "auto follow on X",
       "smart follow Twitter",
       "Twitter follow back",
@@ -26,10 +29,10 @@ export const featurePages: FeaturePage[] = [
       "GrowX",
     ],
     eyebrow: "X auto follow",
-    h1: "Twitter auto follow that targets people likely to follow back",
+    h1: "The Twitter auto follow extension that finds people likely to follow back",
     lead:
       "GrowX is a Twitter auto follow extension that follows the newest followers of accounts in your niche, scores every candidate for follow-back likelihood and works through the queue one account at a time, with random delays, breaks and caps. It runs inside your own signed-in x.com session in Chrome.",
-    image: { src: "/screens/grow-251.webp", alt: "GrowX Grow page with Find sources for me, the Slow (free forever), Balanced, Turbo, X Premium and Custom pace presets and safety badges" },
+    image: { src: "/screens/grow-251.webp", alt: "GrowX Twitter auto follow extension, Grow page: Find sources for me, the Slow (free forever), Balanced, Turbo, X Premium and Custom paces and safety badges" },
     highlights: [
       {
         title: "Sources and newest followers",
@@ -125,14 +128,21 @@ export const featurePages: FeaturePage[] = [
         paragraphs: [
           "The hourly and daily caps are **rolling**: the hourly cap counts the last 60 minutes and the daily cap the last 24 hours, not calendar days. Per hour, that means at most 14 follows on Slow, 28 on Balanced, 40 on Turbo and 60 on the X Premium pace. On top of every preset, about 8% of follows get a longer pause.",
           "**Active hours are off by default.** Turn them on if you want a daily rhythm. GrowX then follows only between 08:00 and 23:30 (the default window) on the days you choose, the hours a real person is awake.",
-          "GrowX also respects X's own limits. X lets every account follow up to 5,000 accounts and then ties the limit to your follower count. That is why the following-cap guard pauses at 5,000 or about 10% above your follower count. If X refuses follows for the day, GrowX holds just under the number X allowed for the next 24 hours, then returns to your full pace by itself. Your pace setting never changes, and Start or **Try again now** asks X again at once. When X shows a challenge, GrowX never clicks through it; it stops and leaves it to you.",
+          "GrowX also respects X's own limits. X limits how many accounts you can follow per day and in total, and X does not publish an exact number. So GrowX watches what X actually allows: the following-cap guard pauses at 5,000 following or about 10% above your follower count, whichever is higher. If X refuses follows for the day, GrowX holds just under the number X allowed for the next 24 hours, then returns to your full pace by itself. Your pace setting never changes, and Start or **Try again now** asks X again at once. When X shows a challenge, GrowX never clicks through it; it stops and leaves it to you.",
         ],
       },
       {
         heading: "Auto follow vs. following by hand",
         paragraphs: [
-          "Following by hand works, but it is slow and inconsistent: you scroll a big account's followers, open profiles one by one and guess who might follow back. Most of the time goes into checking profiles rather than deciding. GrowX runs the same checks you would (photo, bio, activity, ratio, audience size) on every candidate, keeps the decisions consistent and spreads the follows across the day instead of doing them in a burst.",
+          "Following by hand works, but it is slow and inconsistent: you scroll a big account's followers, open profiles one by one and guess who might follow back. Most of the time goes into checking profiles rather than deciding. As a Twitter auto follow Chrome extension, GrowX runs the same checks you would (photo, bio, activity, ratio, audience size) on every candidate, keeps the decisions consistent and spreads the follows across the day instead of doing them in a burst.",
           "It also shows which sources are worth keeping. The **source leaderboard** lists the follow-back rate, retention and cost of each source, so you can drop the ones that bring nobody. With Premium, **auto-replace weak sources** retires a source after a fair trial and swaps in the best auto-found one, and you can restore it later. Pair the autopilot with a regular [cleanup of non-followers](/features/twitter-unfollow-tool) to keep your following count healthy.",
+        ],
+      },
+      {
+        heading: "Twitter auto follow, unfollow and cleanup in one place",
+        paragraphs: [
+          "Following is only half of the job. Every follow that never turns into a follow-back stays in your following list until someone removes it, so GrowX handles both sides. The autopilot follows; **automatic cleanup** (Premium) unfollows the accounts GrowX followed for you that did not follow back after 2, 5 or 7 days. It runs only during autopilot breaks, 40 to 90 seconds apart, within 30 unfollows an hour and 200 a day, and it never touches accounts you followed yourself or imported. Read more about [Twitter auto unfollow for non-followers](/features/auto-unfollow-non-followers).",
+          "Everything else goes through the Cleanup scan: it lists who does not follow you back or has gone quiet, you choose who goes, and it unfollows up to 200 per run on the free plan. That is the honest version of what people mean by a \"Twitter auto follow bot\": GrowX is not a bot account or a script on a server. It is a Chrome extension that works in your own signed-in browser, at a pace you choose, and it stops the moment you press Alt+Shift+S.",
         ],
       },
     ],
@@ -166,8 +176,8 @@ export const featurePages: FeaturePage[] = [
         a: "No. GrowX works inside the x.com session you are already signed in to in Chrome. It never asks for your X password and does not use X OAuth.",
       },
       {
-        q: "Does auto follow keep running when I close the popup?",
-        a: "Yes. It runs in the extension's background service worker while Chrome is open, keeps the computer awake while it runs and resumes after Chrome restarts.",
+        q: "Is GrowX a bot?",
+        a: "Not in the usual sense. GrowX is a Chrome extension, not a separate bot account or a server script. It automates following inside your own signed-in x.com session, one account at a time at the pace you pick, with breaks and caps, and it slows down or stops when X shows a warning. It never replies to other people's posts by itself. Automation is still automation, so start on the Slow pace: no tool can promise zero risk on X.",
       },
       {
         q: "Will GrowX unfollow people automatically?",
@@ -178,7 +188,7 @@ export const featurePages: FeaturePage[] = [
         a: "Yes. GrowX's smart auto follow is free forever on the Slow pace (about 100 follows a day), with source profiles, Find sources for me, recent followers first, the follow-back score, core filters, a never-follow list, the source leaderboard and every safety control. Premium adds the Balanced, Turbo and X Premium paces, the smart score, more source types, advanced filters, list import and auto-replace for weak sources, all included in the free 30-day trial.",
       },
     ],
-    xHeading: "Auto follow on X that picks the right people",
+    xHeading: "An X auto follow extension that picks the right people",
     limits: [
       { label: "Pace presets", free: "Slow (~100/day), free forever", premium: "Also Balanced (~280/day), Turbo (~390/day), X Premium (~800/day) and custom paces faster than Slow" },
       { label: "Follow-back score", free: "1-99 score with core filters", premium: "Plus a smart score trained on your own follow-backs" },
@@ -195,24 +205,25 @@ export const featurePages: FeaturePage[] = [
     nav: "Post scheduler",
     blurb: "Schedule posts and threads on X, fill queue slots and find your best time to post.",
     icon: "calendar",
-    seoTitle: "Free Tweet Scheduler Extension: Posts & Threads on X",
+    seoTitle: "Twitter Scheduler Extension: Free Tweets & Threads",
     description:
-      "Schedule tweets and threads free with GrowX, an X post scheduler for Chrome: queue slots, a best-time heat map, calendar, drafts and templates.",
+      "GrowX is a Twitter scheduler extension for Chrome: schedule tweets and threads free, with queue slots, a best-time heat map, a calendar, drafts and templates.",
     keywords: [
-      "Twitter scheduler",
-      "schedule tweets",
-      "schedule posts on X free",
+      "Twitter scheduler extension",
+      "Twitter scheduler free",
       "free Twitter scheduler",
+      "Twitter post scheduler free",
+      "schedule tweets",
       "schedule Twitter threads",
       "X post scheduler",
       "tweet queue",
       "GrowX",
     ],
     eyebrow: "Post scheduler",
-    h1: "A free Twitter scheduler for posts and threads on X",
+    h1: "A free Twitter scheduler extension for posts and threads on X",
     lead:
-      "Write a post or a thread, then post it now, pick a time or drop it into your next queue slot. GrowX publishes from your own x.com session in Chrome, shows when your followers are most active and keeps drafts, templates and a calendar in one place.",
-    image: { src: "/screens/studio-251.webp", alt: "GrowX AI Creator Studio with the post composer, AI ideas and queue slots (demo data)" },
+      "GrowX is a Twitter scheduler extension for Chrome. Write a post or a thread, then post it now, pick a time or drop it into your next queue slot. GrowX publishes from your own x.com session, shows when your followers are most active and keeps drafts, templates and a calendar in one place.",
+    image: { src: "/screens/studio-251.webp", alt: "GrowX Twitter scheduler extension, AI Creator Studio: the post composer, AI ideas and queue slots (demo data)" },
     highlights: [
       {
         title: "Posts and threads",
@@ -257,7 +268,7 @@ export const featurePages: FeaturePage[] = [
     ],
     sections: [
       {
-        heading: "How scheduling posts on X works in GrowX",
+        heading: "Twitter scheduler, free: how scheduling works in GrowX",
         paragraphs: [
           "GrowX is a Chrome extension, so scheduled posts are published by your own browser, inside the x.com session you are already signed in to. There is no separate login and no X password to hand over. When a post is due, GrowX publishes it as the X account it was written for, never from a different account you happen to be signed in to at the time.",
           "That design has one real limit: **Chrome and your computer must be on** at the scheduled time. If the computer was asleep or off and a post is more than 6 hours late, GrowX does not post it by itself. It waits in the queue as \"missed\" so you can decide whether it still makes sense, instead of a stale post going out the next morning.",
@@ -306,7 +317,7 @@ export const featurePages: FeaturePage[] = [
     },
     faq: [
       {
-        q: "Can I schedule tweets on X for free?",
+        q: "Is there a free Twitter scheduler?",
         a: "Yes. GrowX's free plan lets you schedule posts and threads with up to 10 waiting at once. Premium removes the limit.",
       },
       {
@@ -326,7 +337,7 @@ export const featurePages: FeaturePage[] = [
         a: "Each post is published only as the X account it was written for. A separate workspace per X account is a Premium feature, and every GrowX account can link 2 X usernames for free.",
       },
     ],
-    xHeading: "An X post scheduler for posts and threads",
+    xHeading: "Twitter post scheduler, free on X for up to 10 queued posts",
     limits: [
       { label: "Posts waiting in the queue", free: "Up to 10 at once", premium: "Unlimited" },
       { label: "Threads and images", free: "Up to 25 parts, 4 images per post", premium: "Up to 25 parts, 4 images per post" },
@@ -344,12 +355,13 @@ export const featurePages: FeaturePage[] = [
     nav: "AI writer",
     blurb: "Private, on-device AI that writes, improves and threads your X posts. No API key.",
     icon: "wand",
-    seoTitle: "AI Tweet Writer, On-Device: Private, No API Key",
+    seoTitle: "AI Tweet Generator for X: On-Device, No API Key",
     description:
-      "GrowX AI is an AI tweet writer that runs on your computer in Chrome: write, improve, hooks and threads for X posts. Private, no API key, no per-use fees.",
+      "GrowX AI is an AI tweet generator that runs on your computer in Chrome: write, improve, hooks and threads for X posts. Private, no API key, no per-use fees.",
     keywords: [
-      "AI tweet writer",
       "AI tweet generator",
+      "AI tweet writer",
+      "AI Twitter post generator",
       "AI for Twitter posts",
       "AI Twitter thread writer",
       "X post generator",
@@ -358,10 +370,10 @@ export const featurePages: FeaturePage[] = [
       "GrowX",
     ],
     eyebrow: "GrowX AI",
-    h1: "An AI tweet writer that runs privately on your own computer",
+    h1: "An AI tweet generator that runs privately on your own computer",
     lead:
-      "GrowX AI writes, improves and threads your X posts with the AI model built into Chrome. It runs on your computer, uses your niche and voice settings, needs no API key and does not invent facts: anything it cannot know becomes a `{placeholder}`.",
-    image: { src: "/screens/studio-251.webp", alt: "GrowX AI Creator Studio with the composer, the Write, Improve, Thread it and Hooks buttons and AI ideas written on the computer (demo data)" },
+      "GrowX AI is an AI tweet generator that writes, improves and threads your X posts with the AI model built into Chrome. It runs on your computer, uses your niche and voice settings, needs no API key and does not invent facts: anything it cannot know becomes a `{placeholder}`.",
+    image: { src: "/screens/studio-251.webp", alt: "GrowX AI tweet generator in AI Creator Studio: the composer with the Write, Improve, Thread it and Hooks buttons and AI ideas written on the computer (demo data)" },
     highlights: [
       {
         title: "Write and Improve",
@@ -446,7 +458,7 @@ export const featurePages: FeaturePage[] = [
         ],
       },
       {
-        heading: "Why it does not invent facts",
+        heading: "Why this AI Twitter post generator does not invent facts",
         paragraphs: [
           "The biggest problem with AI-written posts is confident nonsense: invented numbers, fake results and quotes nobody said. GrowX AI is designed not to make up facts. When a post needs something only you know, such as a revenue figure, a client name or how long a project took, it leaves a `{placeholder}` instead, so the gap is obvious before anything is posted.",
           "For example, a draft might read: \"I cut our support backlog from {number} to {number} tickets a week by changing one thing: {what you changed}.\" Replace each placeholder with the real detail, or rewrite the sentence if you do not have one. Before you post or schedule, search the draft for curly braces: a placeholder left in a post is easy for everyone to spot.",
@@ -527,7 +539,7 @@ export const featurePages: FeaturePage[] = [
         a: "No. GrowX is a Chrome extension for desktop computers, not a mobile app. GrowX AI runs on the AI model built into desktop Chrome, so it needs a recent version of Chrome on a computer with enough free memory and disk space.",
       },
     ],
-    xHeading: "An AI writer for X posts, hooks and threads",
+    xHeading: "An AI tweet writer for X posts, hooks and threads",
     limits: [
       { label: "GrowX AI: Write, Improve, Hooks, Thread it", free: "-", premium: "Included, on your computer" },
       { label: "AI replies: AI Reply Assistant and buttons on X", free: "-", premium: "Included" },
@@ -544,10 +556,13 @@ export const featurePages: FeaturePage[] = [
     nav: "Analytics",
     blurb: "Who followed you back, a Growth Score, post analytics and your best time to post, in your browser.",
     icon: "chart",
-    seoTitle: "Twitter Analytics Chrome Extension: Free Post Stats",
+    seoTitle: "X Analytics Free: Twitter Analytics Extension",
     description:
-      "GrowX Twitter analytics shows who followed you back, a Growth Score with next steps, engagement for every X post, your best time to post and new followers.",
+      "Get X analytics free with GrowX: who followed you back, a Growth Score with next steps, engagement for your latest 30 posts and your best time to post.",
     keywords: [
+      "X analytics free",
+      "Twitter analytics free",
+      "Twitter analytics extension",
       "Twitter analytics",
       "X analytics tool",
       "best time to post on Twitter",
@@ -560,10 +575,10 @@ export const featurePages: FeaturePage[] = [
       "GrowX",
     ],
     eyebrow: "Analytics · New in 2.5.1",
-    h1: "Twitter analytics that show what grows your X account",
+    h1: "X analytics, free in Chrome, that show what grows your account",
     lead:
-      "GrowX Analytics reads your recent posts and followers through the x.com tab you already have open and turns them into clear numbers: who followed you back and how fast, a Growth Score with your next steps, engagement per post, the hours that work, the topics and formats that land, and how your audience is changing.",
-    image: { src: "/screens/analytics-251.webp", alt: "GrowX Analytics, Posts page with post stats, a best time to post heat map and engagement by format (demo data)" },
+      "GrowX gives you X analytics free in Chrome. It reads your recent posts and followers through the x.com tab you already have open and turns them into clear numbers: who followed you back and how fast, a Growth Score with next steps, engagement for your latest 30 posts, the hours that work and how your audience is changing.",
+    image: { src: "/screens/analytics-251.webp", alt: "GrowX Analytics, Posts page with free X analytics: post stats, a best time to post heat map and engagement by format (demo data)" },
     highlights: [
       {
         title: "Who followed back",
@@ -616,7 +631,7 @@ export const featurePages: FeaturePage[] = [
         ],
       },
       {
-        heading: "What GrowX Twitter analytics measures",
+        heading: "What this Twitter analytics extension measures",
         paragraphs: [
           "Next come **post analytics**: views, likes, reposts, replies, bookmarks and engagement rate for each of your recent posts. The numbers refresh every 3 hours while an x.com tab is open, so you can watch how a post develops over its first day instead of checking it by hand. The free plan covers your latest 30 posts.",
           "**What works** groups your posts by topic and format (questions, images, plain text, threads and links) and compares their engagement. Over a few weeks this answers practical questions: do your threads do better than single posts, do images help, do links hurt? Answers based on your own account beat general rules, because every niche and audience behaves differently. Two more views sit next to them: [audience quality](/features/twitter-audience-quality), which shows how real your newest followers are (Premium), and [top fans](/features/twitter-top-fans), the people who like and reply to you most.",
@@ -664,7 +679,7 @@ export const featurePages: FeaturePage[] = [
     },
     faq: [
       {
-        q: "Is there a free Twitter analytics tool?",
+        q: "Can I get Twitter analytics free?",
         a: "Yes. GrowX's free plan includes who followed back, the Growth Score and AI Growth Coach, post analytics for your latest 30 posts, the best time to post heat map, topics and formats, a growth chart and daily goals.",
       },
       {
@@ -706,13 +721,15 @@ export const featurePages: FeaturePage[] = [
     nav: "Unfollower tracker",
     blurb: "See who followed and who unfollowed you on X each day, with follower quality checks.",
     icon: "users",
-    seoTitle: "Who Unfollowed Me on Twitter (X): Free Daily Tracker",
+    seoTitle: "Who Unfollowed Me on Twitter? Free Unfollow Tracker",
     description:
-      "See who unfollowed you on X with GrowX, a Twitter unfollower tracker for Chrome that compares your follower list daily. Free with 7 days of history.",
+      "Who unfollowed me on Twitter? GrowX checks your X follower list once a day and shows who left and who followed. A free unfollow tracker with 7 days of history.",
     keywords: [
-      "Twitter unfollower tracker",
       "who unfollowed me on Twitter",
-      "see who unfollowed you on X",
+      "who unfollowed me on X",
+      "who unfollowed me on Twitter free",
+      "Twitter unfollow tracker",
+      "Twitter unfollow tracker free",
       "X unfollower tracker",
       "Twitter unfollow notification",
       "track Twitter followers",
@@ -720,10 +737,10 @@ export const featurePages: FeaturePage[] = [
       "GrowX",
     ],
     eyebrow: "Follower tracker",
-    h1: "Find out who unfollowed you on Twitter (X), every day",
+    h1: "Who unfollowed me on Twitter? Find out every day",
     lead:
-      "To see who unfollowed you on Twitter (X), you have to compare your follower list over time, because X never tells you. GrowX, a Chrome extension that is free to start, does it once a day and shows who followed you and who left, plus your top fans. The free plan keeps 7 days of history; Premium adds the full history and follower quality checks.",
-    image: { src: "/screens/followers-251.webp", alt: "GrowX Analytics, Followers page with new followers, unfollowers, an unfollow back button and a follower quality breakdown (demo data)" },
+      "\"Who unfollowed me on Twitter?\" X never answers that, so you have to compare your follower list over time. GrowX, a Chrome extension that is free to start, does it once a day and shows who followed you and who left, plus your top fans. The free plan keeps 7 days of history; Premium adds the full history and follower quality checks.",
+    image: { src: "/screens/followers-251.webp", alt: "GrowX Analytics, Followers page showing who unfollowed you on Twitter, new followers, an unfollow back button and follower quality (demo data)" },
     highlights: [
       {
         title: "Daily follower comparison",
@@ -769,7 +786,7 @@ export const featurePages: FeaturePage[] = [
     ],
     sections: [
       {
-        heading: "How the GrowX unfollower tracker works",
+        heading: "Who unfollowed me on X? How the daily check works",
         paragraphs: [
           "X does not send a notification when someone unfollows you, and your follower count only shows the net change. The only reliable way to know who left is to compare your full follower list over time. GrowX does that for you: once a day it reads your follower list through an x.com tab you already have open and compares it with the previous check.",
           "The result is two simple lists: [who followed you](/features/twitter-follower-tracker) and who unfollowed you since the last check. The free plan keeps **7 days** of this history, which is enough to see what happened after a post or a busy week. **Premium** keeps your full follower history and adds **one-click unfollow back** for people who left.",
@@ -791,10 +808,10 @@ export const featurePages: FeaturePage[] = [
         ],
       },
       {
-        heading: "Tracker vs. checking by hand",
+        heading: "Twitter unfollow tracker vs. checking by hand",
         paragraphs: [
-          "Without a tracker, finding unfollowers means scrolling your follower list and trying to remember who used to be there, which stops working after a few hundred followers. Many web-based unfollower apps ask you to connect your X account through an app login. GrowX keeps the comparison in your own browser, inside your signed-in x.com session, and never asks for your X password.",
-          "If you want to act on the result, the [unfollow tool](/features/twitter-unfollow-tool) scans everyone you follow and finds accounts that do not follow you back or have gone inactive, so you can clean up at a safe pace. For a step-by-step walkthrough, read [who unfollowed me on Twitter](/blog/who-unfollowed-me-on-twitter).",
+          "A Twitter unfollow tracker, free on the GrowX plan for the last 7 days, replaces a chore. Without one, finding unfollowers means scrolling your follower list and trying to remember who used to be there, which stops working after a few hundred followers. Many web-based unfollower apps ask you to connect your X account through an app login. GrowX keeps the comparison in your own browser, inside your signed-in x.com session, and never asks for your X password.",
+          "If you want to act on the result, the [unfollow tool](/features/twitter-unfollow-tool) scans everyone you follow and finds accounts that do not follow you back or have gone inactive, so you can clean up at a safe pace. For every way to check, read [how to see who unfollowed you on X](/blog/who-unfollowed-me-on-twitter).",
         ],
       },
     ],
@@ -819,8 +836,8 @@ export const featurePages: FeaturePage[] = [
         a: "X does not notify you, but a tracker can compare your follower list over time. GrowX does this once a day and lists who unfollowed you since the last check.",
       },
       {
-        q: "Is there a free Twitter unfollower tracker?",
-        a: "Yes. GrowX's free plan shows who followed and unfollowed you with 7 days of history. Premium keeps the full history and adds one-click unfollow back.",
+        q: "Can I see who unfollowed me on Twitter for free?",
+        a: "Yes. GrowX's free plan shows who followed and unfollowed you on X with 7 days of history. Premium keeps the full history and adds one-click unfollow back.",
       },
       {
         q: "Why does someone show as an unfollower when they did not unfollow me?",
@@ -933,13 +950,13 @@ export const featurePages: FeaturePage[] = [
         heading: "Automatic cleanup for GrowX follows (Premium)",
         paragraphs: [
           "If you use the [auto follow](/features/twitter-auto-follow) autopilot, your following count grows quickly. **Automatic cleanup** keeps it in balance: it unfollows accounts GrowX followed for you that did not follow back after 2, 5 or 7 days, whichever you choose. It only runs during autopilot breaks, waits 40 to 90 seconds between unfollows and stays within the same caps of 30 an hour and 200 a day. See [auto unfollow](/features/auto-unfollow-non-followers) for how to pick the wait.",
-          "It never touches accounts you followed yourself or accounts you imported, so your hand-picked follows stay put. That separation matters: the people you chose to follow are not part of a numbers game, and cleanup should only reverse what automation did. The section on how to unfollow non-followers on X safely, below, covers when to clean up and how often.",
+          "It never touches accounts you followed yourself or accounts you imported, so your hand-picked follows stay put. That separation matters: the people you chose to follow are not part of a numbers game, and cleanup should only reverse what automation did. The sections below on unfollowing non-followers safely cover when to clean up and how often.",
         ],
       },
       {
-        heading: "How to unfollow non-followers on X safely",
+        heading: "How to unfollow non-followers on Twitter (X) safely",
         paragraphs: [
-          "Unfollowing non-followers on Twitter is easy to overdo. Start by narrowing the list: accounts that do not follow you back **and** have not posted for 90 days are the easiest decisions, so review that short list first, then widen the filters. Reviewing a few dozen accounts carefully beats skimming thousands.",
+          "Unfollowing non-followers on X is easy to overdo. Start by narrowing the list: accounts that do not follow you back **and** have not posted for 90 days are the easiest decisions, so review that short list first, then widen the filters. Reviewing a few dozen accounts carefully beats skimming thousands.",
           "Keep the accounts you follow for a reason, whether or not they follow back: friends, customers, partners, news sources and the large creators you learn from. A big account that posts every day and never follows back is often worth keeping; a small account that ignored you and went quiet a year ago is not. Each selected account is re-checked with X right before the unfollow, so someone who followed you back in the meantime is not removed by mistake.",
           "Pace matters as much as the list. Unfollows go out one at a time within the hourly and daily caps, and the run stops on a rate limit, a warning, a sign-out or a lock rather than working around it. Avoid following heavily and unfollowing heavily on the same day: alternate, and keep both paced. A few habits to avoid:",
         ],
@@ -1024,23 +1041,24 @@ export const featurePages: FeaturePage[] = [
     nav: "AI Reply Assistant",
     blurb: "Fresh posts in your niche, ranked to reply early, with GrowX AI drafting replies you approve.",
     icon: "message",
-    seoTitle: "AI Reply Assistant for X: Reply Early, Approve All",
+    seoTitle: "AI Twitter Reply Generator: Draft, Review, Post",
     description:
-      "GrowX's AI Reply Assistant finds fresh posts in your niche and drafts replies in your tone with on-device AI. You approve every reply. Free 30-day trial.",
+      "GrowX is an AI Twitter reply generator: it finds fresh posts in your niche and, with Premium, drafts replies in your tone on your computer. You approve each.",
     keywords: [
-      "AI reply assistant",
-      "AI reply generator for Twitter",
-      "AI replies on X",
+      "AI Twitter reply generator",
       "Twitter reply generator",
+      "AI reply generator for X",
+      "AI reply assistant",
+      "AI replies on X",
       "reply to big accounts early",
       "Twitter engagement tool",
       "reply guy tool",
       "GrowX",
     ],
     eyebrow: "AI Creator Studio · AI replies",
-    h1: "An AI Reply Assistant for X that drafts, and lets you decide",
+    h1: "An AI Twitter reply generator that drafts, and lets you decide",
     lead:
-      "Early, thoughtful replies under bigger posts are one of the fastest ways to get seen on X. GrowX finds fresh posts from the accounts you watch, ranks them by how fast they take off, and GrowX AI drafts a reply to each one in your tone, on your computer. You read and approve every reply; GrowX never replies by itself.",
+      "Early, thoughtful replies under bigger posts are one of the fastest ways to get seen on X. GrowX's AI Twitter reply generator finds fresh posts from the accounts you watch, ranks them by how fast they take off and, with Premium, drafts a reply to each one in your tone, on your computer. You read and approve every reply; GrowX never replies by itself.",
     // TODO: a real screenshot of the AI Reply Assistant page (demo data); this one shows the Home dashboard.
     image: { src: "/screens/overview-251.webp", alt: "GrowX Home dashboard with daily goals, upcoming posts, this week on X and the popup with pace controls (demo data)" },
     highlights: [
@@ -1169,7 +1187,7 @@ export const featurePages: FeaturePage[] = [
         a: "Yes, with Premium. Mark the account as a VIP in GrowX and VIP alerts will notify you when they post.",
       },
     ],
-    xHeading: "An AI reply assistant for X that you stay in charge of",
+    xHeading: "An AI reply generator for X that you stay in charge of",
     limits: [
       { label: "Fresh posts from sources, VIPs and accounts you add", free: "Included", premium: "Included" },
       { label: "Reply and like when you press the button", free: "Included", premium: "Included" },

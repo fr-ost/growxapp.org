@@ -29,8 +29,8 @@ export const round5Posts: Post[] = [
     keywords: [
       "how to get more followers on Twitter",
       "get more followers on X",
+      "get more followers on X for free",
       "how to grow on Twitter",
-      "how to grow on X",
       "gain Twitter followers",
       "increase Twitter followers",
       "Twitter follower growth tips",
@@ -38,7 +38,7 @@ export const round5Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-27",
+    dateModified: "2026-11-29",
     readMinutes: 12,
     related: ["first-1000-followers-on-x", "twitter-growth-plan", "twitter-reply-strategy"],
     sections: [
@@ -46,8 +46,8 @@ export const round5Posts: Post[] = [
         id: "levers",
         heading: "Where do new followers actually come from?",
         blocks: [
-          p("To **get more followers on Twitter (X)**, make your profile say clearly what you post and who it is for, post useful things on one topic at a pace you can keep, reply early to bigger accounts in your niche, follow relevant people at a human pace, and keep the followers you win. Measure every week and do more of what works."),
-          p("Every new follower on X makes the same small decision. They see one of your posts or replies, tap through to your profile, and decide in a few seconds whether more of the same is worth a place in their feed. So **getting more followers** comes down to three levers: more of the right people seeing you, more of those visitors deciding to follow, and fewer of them leaving later."),
+          p("To **get more followers on Twitter** for free, make your profile say clearly what you post and who it is for, post useful things on one topic at a pace you can keep, reply early to bigger accounts in your niche, follow relevant people at a human pace, and keep the followers you win. Measure every week and do more of what works."),
+          p("Every new follower on X makes the same small decision. They see one of your posts or replies, tap through to your profile, and decide in a few seconds whether more of the same is worth a place in their feed. So **getting more followers on X** comes down to three levers: more of the right people seeing you, more of those visitors deciding to follow, and fewer of them leaving later."),
           p("The 30 tactics below are grouped by those levers. None of them is a trick, and no honest guide can promise a number, because results depend on your niche, your posts and the time you put in. If a tool or a guide promises a fixed number of followers, treat that as a warning sign. Pick three or four tactics that fit you, do them for a month and measure what changes. Where we already have a full guide on a topic, we link to it instead of repeating it here."),
         ],
       },
@@ -187,6 +187,7 @@ export const round5Posts: Post[] = [
     ],
     faq: [
       { q: "What is the fastest way to get more followers on Twitter?", a: "For most small accounts: a clear profile, regular posts on one topic, and early, thoughtful replies to bigger accounts in the same niche. Results vary, so measure which of these brings followers for you." },
+      { q: "How do I get more followers on X for free?", a: "Everything in this guide is free: a clear profile, useful posts on one topic, early replies and relevant follows. GrowX's free plan helps with the repetitive parts: auto follow at the Slow pace (about 100 a day), up to 10 scheduled posts, analytics for your latest 30 posts and 7 days of follower history." },
       { q: "How many followers can I expect in a month?", a: "No honest number fits every account. It depends on your niche, how often you post and reply, and how well your profile turns visits into follows. Set a target from your own pace after two weeks." },
       { q: "How long does it take to grow on Twitter (X)?", a: "There is no fixed timeline. Accounts that post consistently in one niche, reply to others and follow relevant people usually see steady movement over weeks and months rather than days. Track your own numbers weekly and judge the trend, not a single day." },
       { q: "Is it better to follow people or to post?", a: "Both. Posting gives people a reason to follow you; following relevant people and replying early tell them you exist. GrowX schedules your posts and automates the following part, so your own time goes into writing and conversations." },

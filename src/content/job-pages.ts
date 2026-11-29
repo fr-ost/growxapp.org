@@ -19,7 +19,7 @@ export const jobPages: JobPage[] = [
     primaryKeyword: "followers of any X account",
     seoTitle: "Follow the Followers of Any X Account",
     description:
-      "Follow the newest followers of any public X (Twitter) account. Add it to GrowX as a source, set your filters and it follows at a safe pace. Free to start.",
+      "Follow the newest followers of any X account in your niche: add it to GrowX as a source, set your filters and it follows them at a safe pace. Free to start.",
     keywords: [
       "follow followers of any account",
       "follow someone's followers on Twitter",
@@ -129,7 +129,7 @@ export const jobPages: JobPage[] = [
     primaryKeyword: "follow people who liked",
     seoTitle: "Follow People Who Liked or Replied to a Post on X",
     description:
-      "Follow the people who liked, replied to or reposted a post on X (Twitter). GrowX turns any post into a source and follows them at a safe pace. Premium.",
+      "Follow people who liked, replied to or reposted a post on X: GrowX turns any post into a source and follows them at a safe pace. Premium, with a free trial.",
     keywords: [
       "follow people who liked a tweet",
       "follow people who replied to a tweet",
@@ -241,7 +241,7 @@ export const jobPages: JobPage[] = [
     primaryKeyword: "follow Twitter users by hashtag",
     seoTitle: "Follow Twitter Users by Hashtag or Keyword",
     description:
-      "Follow Twitter (X) users by hashtag or keyword: GrowX turns a #hashtag or a search into a source and follows active people at a safe pace. Premium.",
+      "Follow Twitter users by hashtag or keyword: GrowX turns a #hashtag or a search into a source and follows active people at a safe pace. Premium, with a trial.",
     keywords: [
       "follow Twitter users by hashtag",
       "follow by keyword on Twitter",
@@ -486,11 +486,12 @@ export const jobPages: JobPage[] = [
     nav: "Auto unfollow",
     blurb: "Unfollow GrowX's own follows that didn't follow back after 2, 5 or 7 days.",
     icon: "userX",
-    primaryKeyword: "auto unfollow",
-    seoTitle: "Auto Unfollow People Who Don't Follow Back on X",
+    primaryKeyword: "Twitter auto unfollow non-followers",
+    seoTitle: "Twitter Auto Unfollow Non-Followers: Safe Cleanup",
     description:
-      "Auto unfollow people who don't follow back on X (Twitter): GrowX unfollows its own follows after 2, 5 or 7 days, at a safe pace. Premium, 30-day free trial.",
+      "Twitter auto unfollow for non-followers: GrowX unfollows its own follows that didn't follow back after 2, 5 or 7 days, at a safe pace. Premium, 30-day trial.",
     keywords: [
+      "Twitter auto unfollow non-followers",
       "auto unfollow Twitter",
       "auto unfollow non-followers",
       "unfollow people who don't follow back",
@@ -499,15 +500,15 @@ export const jobPages: JobPage[] = [
       "GrowX",
     ],
     eyebrow: "Automatic cleanup (Premium)",
-    h1: "Auto unfollow people who don't follow back on X",
+    h1: "Twitter auto unfollow for non-followers who never follow back",
     lead:
-      "GrowX can auto unfollow the people it followed for you who did not follow back after 2, 5 or 7 days. Automatic cleanup runs only during the autopilot's breaks, 40 to 90 seconds apart, within 30 unfollows an hour and 200 a day, and it never touches accounts you followed yourself or imported. It is part of Premium.",
+      "GrowX's Twitter auto unfollow for non-followers removes the people it followed for you who did not follow back after 2, 5 or 7 days. Automatic cleanup runs only during the autopilot's breaks, 40 to 90 seconds apart, within 30 unfollows an hour and 200 a day, and never touches accounts you followed yourself or imported. It is part of Premium.",
     // TODO: a real screenshot of Cleanup (demo data); this one shows the follower list with select boxes.
     image: {
       src: "/screens/followers-251.webp",
       alt: "GrowX follower list with a select checkbox per account, an unfollow back button and follower quality (demo data)",
     },
-    xHeading: "Unfollow non-followers without lifting a finger",
+    xHeading: "Auto unfollow on Twitter without lifting a finger",
     highlights: [
       { title: "Only GrowX's own follows", text: "Automatic cleanup never touches accounts you followed yourself or imported.", premium: true },
       { title: "You set the wait", text: "Unfollow after 2, 5 or 7 days, so people have time to follow back.", premium: true },
@@ -546,7 +547,7 @@ export const jobPages: JobPage[] = [
       {
         heading: "Why unfollowing non-followers matters",
         paragraphs: [
-          "X caps how many accounts you can follow: 5,000 for everyone, and above that about 10% more than your follower count, by GrowX's estimate. Every non-follower you keep uses room you need for new people. A tidy following list also keeps your follower ratio healthy and your timeline relevant.",
+          "X limits how many accounts you can follow in total, and X does not publish an exact number. GrowX's following-cap guard works with an estimate: 5,000, or about 10% above your follower count. Every non-follower you keep uses room you need for new people. A tidy following list also keeps your follower ratio healthy and your timeline relevant.",
           "Keep it slow, though. X restricts aggressive follow and unfollow churn, which is why automatic cleanup waits days before unfollowing and stays inside hourly and daily caps.",
         ],
       },
@@ -606,9 +607,11 @@ export const jobPages: JobPage[] = [
     primaryKeyword: "unfollow inactive Twitter accounts",
     seoTitle: "Unfollow Inactive Twitter Accounts: Cleanup Tool",
     description:
-      "Unfollow inactive Twitter (X) accounts with GrowX Cleanup: find accounts with no post in 30 to 365 days, review them and unfollow at a safe pace. Free.",
+      "Unfollow inactive Twitter accounts with GrowX Cleanup: find accounts on X with no post in 30 to 365 days, review them and unfollow at a safe pace. Free.",
     keywords: [
       "unfollow inactive Twitter accounts",
+      "Twitter unfollow inactive accounts",
+      "inactive Twitter followers",
       "inactive Twitter accounts tool",
       "find inactive accounts on X",
       "Twitter cleanup tool",
@@ -649,7 +652,7 @@ export const jobPages: JobPage[] = [
       {
         heading: "Why unfollow inactive accounts",
         paragraphs: [
-          "Inactive accounts take up room under X's following cap (5,000 for everyone, then about 10% above your follower count by GrowX's estimate) without adding anything to your timeline or your conversations. Clearing them out leaves room to follow active people in your niche and keeps your follower ratio healthy.",
+          "Inactive accounts take up room under X's following limit (X does not publish an exact number; GrowX's guard estimates 5,000, or about 10% above your follower count) without adding anything to your timeline or your conversations. Clearing them out leaves room to follow active people in your niche and keeps your follower ratio healthy.",
           "For the full manual method, and what to keep even when it looks quiet, read our guide on [how to unfollow inactive accounts](/blog/unfollow-inactive-accounts-twitter).",
         ],
       },
@@ -671,7 +674,7 @@ export const jobPages: JobPage[] = [
         ],
       },
       {
-        heading: "How often to clean up",
+        heading: "On Twitter, unfollow inactive accounts before they pile up",
         paragraphs: [
           "There is no fixed rule, but a few moments are good times to run a scan:",
           "If the list is long, spread it out. The free plan unfollows up to 200 per run at 30 an hour, so a big cleanup simply takes a few days, which is also the safer way to do it.",
@@ -709,11 +712,11 @@ export const jobPages: JobPage[] = [
       },
       {
         q: "Can I unfollow inactive accounts for free?",
-        a: "Yes. The scan is free, and the free plan unfollows up to 200 per run at a safe pace. Premium adds bulk unfollow of up to 5,000 in one run.",
+        a: "Yes. The scan is free, and the free plan unfollows up to 200 per run at the Safe pace of up to 30 an hour and 200 a day. Premium adds bulk unfollow of up to 5,000 in one run and a Balanced pace of 45 an hour and 320 a day.",
       },
       {
-        q: "How many inactive accounts can I unfollow per day?",
-        a: "Up to 200 a day and 30 an hour at the Safe pace. With Premium, the Balanced unfollow pace allows 320 a day and 45 an hour.",
+        q: "What about inactive Twitter followers?",
+        a: "Cleanup works on the accounts you follow. To see how many of your followers have gone quiet, Follower quality (Premium) sorts your newest followers into real and active, inactive (90+ days), likely bots and private, on request. GrowX does not remove followers.",
       },
       {
         q: "Will GrowX unfollow anyone I did not select?",
@@ -732,28 +735,31 @@ export const jobPages: JobPage[] = [
     slug: "twitter-follower-tracker",
     group: "cleanup",
     parent: "twitter-unfollower-tracker",
-    nav: "New follower tracker",
+    nav: "Follower tracker",
     blurb: "Once a day: who followed you, who unfollowed you and who followed back.",
     icon: "users",
-    primaryKeyword: "track new followers on Twitter",
-    seoTitle: "Track New Followers on Twitter (X) Every Day",
+    primaryKeyword: "Twitter follower tracker",
+    seoTitle: "Twitter Follower Tracker: Daily Growth Over Time",
     description:
-      "Track new followers on Twitter (X) every day: GrowX checks once a day who followed and who unfollowed you, and who followed back. Free, 7 days of history.",
+      "A Twitter follower tracker that checks once a day: GrowX shows who followed you, who unfollowed you and who followed back, plus your growth over time. Free.",
     keywords: [
-      "track new followers on Twitter",
       "Twitter follower tracker",
+      "Twitter follower tracker over time",
+      "Twitter growth tracker",
+      "Twitter follower growth tracker free",
+      "track new followers on Twitter",
       "see new followers on X",
       "who followed me on Twitter",
       "follower history Twitter",
       "GrowX",
     ],
     eyebrow: "Follower tracker",
-    h1: "Track new followers on Twitter (X) every day",
+    h1: "A Twitter follower tracker that checks every day",
     lead:
-      "To track new followers on Twitter, let GrowX check your follower list once a day. It shows who followed you and who unfollowed you since the last check, and its Who followed back page lists everyone who followed back after GrowX followed them, with how long it took. The free plan keeps 7 days of history.",
+      "GrowX is a Twitter follower tracker that checks your follower list once a day. It shows who followed you and who unfollowed you since the last check, and its Who followed back page lists everyone who followed back after GrowX followed them, with how long it took. The free plan keeps 7 days of history.",
     image: {
       src: "/screens/followers-251.webp",
-      alt: "GrowX Analytics, Followers page with new followers, unfollowers, an unfollow back button and a follower quality breakdown (demo data)",
+      alt: "GrowX Twitter follower tracker, Analytics Followers page: new followers, unfollowers, an unfollow back button and follower quality (demo data)",
     },
     xHeading: "Know who joined, who left and who followed back",
     highlights: [
@@ -782,6 +788,13 @@ export const jobPages: JobPage[] = [
         paragraphs: [
           "**New followers** is everyone who followed you since the last check, for any reason: a good post, a reply, a mention. **Who followed back** (free, in Analytics) is narrower: the people who followed you after GrowX followed them, newest first, with when you followed, when they followed back, how long it took and which source they came from.",
           "Pick the last 7, 30 or 90 days or all time, filter by source, search, or export the list as CSV. On top, GrowX shows how many followed back, the rate among follows old enough to judge, the typical wait and the best source. It is the quickest way to see whether your auto follow is working.",
+        ],
+      },
+      {
+        heading: "Twitter follower tracker over time: your growth chart",
+        paragraphs: [
+          "The daily lists answer who. The **Growth** page in Analytics (free) answers how fast: followers gained and follow-backs per week, views and engagement per week, your Growth Score over time, and five tiles for followers, engagement, views, posts and follow-backs, each against the month before. Together they make GrowX a Twitter growth tracker, not only a list of names.",
+          "Add daily goals for posts, replies and new followers, and streaks and milestones keep the habit going. When a week stands out, open that week's posts in [Twitter analytics](/features/twitter-analytics) to see what brought the new followers.",
         ],
       },
       {
@@ -834,8 +847,8 @@ export const jobPages: JobPage[] = [
         a: "Seven days on the free plan. Premium keeps your full follower history and adds one-click unfollow back.",
       },
       {
-        q: "Do I need to connect my X account?",
-        a: "No. GrowX reads your follower list through the x.com tab you are signed in to in Chrome. There is no app to connect and no password to enter.",
+        q: "Can I use the Twitter follower growth tracker free?",
+        a: "Yes. The daily follower check, Who followed back, the growth chart and the weekly growth tiles are free. The lists of new followers and unfollowers keep 7 days of history on the free plan; Premium keeps the full history.",
       },
       {
         q: "Can I see who followed me before I installed GrowX?",
@@ -853,22 +866,23 @@ export const jobPages: JobPage[] = [
     nav: "Thread scheduler",
     blurb: "Write threads of up to 25 posts with images, then schedule or queue them.",
     icon: "calendar",
-    primaryKeyword: "schedule Twitter threads",
-    seoTitle: "Schedule Twitter Threads: Thread Scheduler for X",
+    primaryKeyword: "Twitter thread scheduler",
+    seoTitle: "Twitter Thread Scheduler: Schedule Threads on X",
     description:
-      "Schedule Twitter threads of up to 25 posts with images in GrowX. Pick a time or add to your queue, and it posts from your Chrome. Free for 10 queued posts.",
+      "A Twitter thread scheduler for threads of up to 25 posts with images: pick a time or add to your queue, and GrowX posts from Chrome. Free for 10 queued posts.",
     keywords: [
-      "schedule Twitter threads",
       "Twitter thread scheduler",
+      "schedule Twitter threads",
+      "Twitter thread planner",
       "schedule a thread on X",
       "X thread scheduler",
       "thread scheduling tool",
       "GrowX",
     ],
     eyebrow: "Thread scheduler",
-    h1: "Schedule Twitter threads of up to 25 posts",
+    h1: "A Twitter thread scheduler for threads of up to 25 posts",
     lead:
-      "To schedule Twitter threads, write the thread in GrowX's composer, up to 25 posts with up to 4 images each, then pick a time or add it to your queue. GrowX posts the thread from your own Chrome at that time, counting characters the way X does. Up to 10 posts or threads can wait in the free queue.",
+      "GrowX is a Twitter thread scheduler: write the thread in its composer, up to 25 posts with up to 4 images each, then pick a time or add it to your queue. GrowX posts the thread from your own Chrome at that time, counting characters the way X does. Up to 10 posts or threads can wait in the free queue.",
     image: {
       src: "/screens/studio-251.webp",
       alt: "GrowX AI Creator Studio with the post composer, AI ideas and queue slots (demo data)",
@@ -889,14 +903,14 @@ export const jobPages: JobPage[] = [
     ],
     sections: [
       {
-        heading: "How to schedule a thread in GrowX",
+        heading: "How to schedule Twitter threads in GrowX",
         paragraphs: [
           "Threads are written in the same composer as single posts. Add parts one by one, or paste a long text and let **Thread it** split it into numbered parts that fit X's character rules. Each part can carry up to 4 images, and the counter shows what X will count, so you never find out after posting that a part was too long.",
           "When the thread is ready, post it now, pick an exact date and time, or add it to your queue. Drafts and a calendar keep track of what is coming, and 52 templates help with formats such as hooks, lists and stories. On X Premium accounts, long posts of up to 25,000 characters are supported too.",
         ],
       },
       {
-        heading: "Before you schedule: a quick thread checklist",
+        heading: "Use it as a Twitter thread planner: a quick checklist",
         paragraphs: ["A scheduled thread goes out while you are doing something else, so check it first:"],
         bullets: [
           "**The first post is the hook.** It has to make sense, and earn the click, on its own.",
@@ -975,22 +989,21 @@ export const jobPages: JobPage[] = [
     nav: "Best time to post",
     blurb: "A week-by-hour heat map from your own posts and your followers' active hours.",
     icon: "calendar",
-    primaryKeyword: "best time to post on X",
-    seoTitle: "Find Your Best Time to Post on X: Heat Map Tool",
+    primaryKeyword: "best time to post on X tool",
+    seoTitle: "Best Time to Post on X Tool: Your Own Heat Map",
     description:
-      "Find your best time to post on X (Twitter) with GrowX: a week-by-hour heat map from your own posts and your followers' active hours. Free in Chrome.",
+      "A best time to post on X tool built on your own numbers: GrowX draws a week-by-hour heat map from your posts and your followers' active hours. Free in Chrome.",
     keywords: [
       "best time to post on X tool",
       "best time to tweet tool",
       "Twitter posting heat map",
       "when to post on Twitter",
-      "best time to post on Twitter",
       "GrowX",
     ],
     eyebrow: "Best time to post",
-    h1: "Find your best time to post on X from your own numbers",
+    h1: "A best time to post on X tool that reads your own numbers",
     lead:
-      "GrowX finds your best time to post on X with a week-by-hour heat map built from your own posts' engagement and the hours your followers are active. It suggests your next best time when you schedule, and your queue slots post at the times you choose. It is free and runs in Chrome, with no app to connect.",
+      "GrowX is a best time to post on X tool: it builds a week-by-hour heat map from your own posts' engagement and the hours your followers are active. It suggests your next best time when you schedule, and your queue slots post at the times you choose. It is free and runs in Chrome, with no app to connect.",
     image: {
       src: "/screens/analytics-251.webp",
       alt: "GrowX Analytics, Posts page with post stats, a best time to post heat map and engagement by format (demo data)",
@@ -1100,11 +1113,14 @@ export const jobPages: JobPage[] = [
     nav: "AI reply buttons",
     blurb: "Tone buttons beside X's reply box; GrowX AI drafts, you edit and press Reply.",
     icon: "message",
-    primaryKeyword: "one-click AI replies",
-    seoTitle: "One-Click AI Replies in X's Reply Box",
+    primaryKeyword: "reply guy extension",
+    seoTitle: "Reply Guy Extension for X: One-Click AI Replies",
     description:
-      "One-click AI replies on X (Twitter): GrowX adds tone buttons to X's reply box and writes a draft on your computer. You edit it and press Reply. Premium.",
+      "A reply guy extension for X, done right: GrowX adds one-click AI reply buttons to X's reply box and drafts on your computer. You edit and press Reply. Premium.",
     keywords: [
+      "reply guy extension",
+      "reply guy Twitter",
+      "one click reply X",
       "one-click AI replies on X",
       "AI reply generator for Twitter",
       "Twitter AI reply extension",
@@ -1113,9 +1129,9 @@ export const jobPages: JobPage[] = [
       "GrowX",
     ],
     eyebrow: "AI reply buttons (Premium)",
-    h1: "One-click AI replies, right in X's reply box",
+    h1: "A reply guy extension for X: one-click AI replies in the reply box",
     lead:
-      "GrowX adds one-click AI replies to X: buttons beside X's own reply box, under a post and in X's reply dialog. Pick AI Reply or a tone such as Insightful, Friendly or Witty, and GrowX AI writes a draft into the box on your computer. You edit it and press X's Reply yourself. It is part of Premium.",
+      "GrowX works as a reply guy extension for X, minus the spam: one-click AI reply buttons sit beside X's own reply box, under a post and in X's reply dialog. Pick AI Reply or a tone such as Insightful, Friendly or Witty, and GrowX AI writes a draft into the box on your computer. You edit it and press Reply yourself. It is part of Premium.",
     // TODO: a screenshot of the reply buttons beside X's reply box (demo data); this one shows AI Creator Studio.
     image: {
       src: "/screens/studio-251.webp",
@@ -1137,7 +1153,7 @@ export const jobPages: JobPage[] = [
     ],
     sections: [
       {
-        heading: "How the reply buttons work",
+        heading: "One-click reply on X: how the buttons work",
         paragraphs: [
           "The buttons appear beside X's own reply box: under a post and in X's reply dialog, never in the box for a new post. Press **AI Reply** for your usual tone, or Insightful, Friendly, Witty, Supportive, Curious or Professional, and GrowX AI writes a reply into the box. A swap button gives another version, and **More options** offers three replies to pick from, with tone, length and approach.",
           "Then it stops. You read the draft, change what you want and press X's Reply yourself. GrowX never presses it for you. On the free plan, a click on a button shows the Premium offer instead of a draft.",
@@ -1169,7 +1185,7 @@ export const jobPages: JobPage[] = [
         ],
       },
       {
-        heading: "When a reply button helps, and when to type yourself",
+        heading: "Reply guy on Twitter, the good kind: when a button helps",
         paragraphs: [
           "The buttons are best for fast, in-the-moment replies: when you are stuck for a first line, when you want to try a different tone, or when you reply to several posts in a row.",
           "Type it yourself when the reply needs something only you know: a fact from your own work, a personal story or a precise answer to a question. A draft can still help you start; just make the last version yours.",
@@ -1228,27 +1244,28 @@ export const jobPages: JobPage[] = [
     nav: "Audience quality",
     blurb: "Sort your newest followers into real and active, inactive, likely bots and private.",
     icon: "chart",
-    primaryKeyword: "how real your Twitter audience is",
-    seoTitle: "Check How Real Your Twitter Audience Is",
+    primaryKeyword: "fake follower check for Twitter",
+    seoTitle: "Fake Follower Check for Twitter: Audience Quality",
     description:
-      "Check how real your Twitter (X) audience is: GrowX sorts your newest followers into real and active, inactive, likely bots and private. Premium, in Chrome.",
+      "A fake follower check for Twitter: GrowX sorts your newest followers into real and active, inactive, likely bots and private accounts. Premium, in Chrome.",
     keywords: [
+      "fake follower check Twitter",
+      "fake follower checker Twitter",
       "Twitter audience quality",
-      "fake followers check Twitter",
       "bot followers on X",
       "inactive followers Twitter",
       "follower quality",
       "GrowX",
     ],
     eyebrow: "Follower quality (Premium)",
-    h1: "Check how real your Twitter audience is",
+    h1: "Fake follower check for Twitter: how real is your audience?",
     lead:
-      "To check how real your Twitter audience is, run Follower quality in GrowX. On request, it sorts your newest followers into real and active accounts, inactive accounts (no activity for 90+ days), likely bots and private accounts, so you can see whether recent growth brought real people. Follower quality is part of Premium.",
+      "For a fake follower check for Twitter, run Follower quality in GrowX. On request, it sorts your newest followers into real and active accounts, inactive accounts (no activity for 90+ days), likely bots and private accounts, so you can see whether recent growth brought real people. Follower quality is part of Premium.",
     image: {
       src: "/screens/followers-251.webp",
-      alt: "GrowX Analytics, Followers page with new followers, unfollowers, an unfollow back button and a follower quality breakdown (demo data)",
+      alt: "GrowX Analytics, Followers page with the follower quality breakdown used for a fake follower check, plus new followers and unfollowers (demo data)",
     },
-    xHeading: "Real people, or just a bigger number?",
+    xHeading: "Twitter audience quality: real people, or just a bigger number?",
     highlights: [
       { title: "Four clear groups", text: "Real and active, inactive (90+ days), likely bots and private.", premium: true },
       { title: "Your newest followers", text: "Checks the people who followed you most recently, where growth is happening now." },
@@ -1264,7 +1281,7 @@ export const jobPages: JobPage[] = [
     ],
     sections: [
       {
-        heading: "What Follower quality tells you",
+        heading: "What this fake follower checker for Twitter tells you",
         paragraphs: [
           "Raw follower counts hide a lot. Follower quality checks your newest followers on request and sorts them into four groups: real and active accounts, inactive accounts (no activity for 90+ days), likely bots and private accounts.",
           "It helps you judge whether a growth spurt brought real people, and whether a source or a popular post attracted the audience you actually want. A jump in followers that is mostly likely bots is a reason to look at where it came from, not a reason to celebrate.",
@@ -1482,7 +1499,7 @@ export const jobPages: JobPage[] = [
     primaryKeyword: "manage multiple X accounts",
     seoTitle: "Manage Multiple X Accounts in One Extension",
     description:
-      "Manage multiple X (Twitter) accounts in GrowX: link 2 accounts free, add more for $0.99 each, once, and give each its own workspace on Premium. Try it free.",
+      "Manage multiple X accounts in GrowX: link 2 Twitter accounts free, add more for $0.99 each, once, and give each its own workspace on Premium. Try it free.",
     keywords: [
       "manage multiple X accounts",
       "manage multiple Twitter accounts",

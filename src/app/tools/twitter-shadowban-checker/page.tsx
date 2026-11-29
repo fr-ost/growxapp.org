@@ -7,8 +7,8 @@ import { pageMetadata } from "@/lib/seo";
 const PATH = "/tools/twitter-shadowban-checker";
 
 export const metadata = pageMetadata({
-  title: "Free Twitter Shadowban Checker: Test Your X Account",
-  description: "Free Twitter shadowban checker: test your X account for a search ban, search suggestion ban and hidden replies. No login, no sign-up, nothing to install.",
+  title: "Twitter Shadowban Checker: Free Test for X Accounts",
+  description: "Twitter shadowban checker, free: test your X account for a search ban, a search suggestion ban and hidden replies. No login, no sign-up, nothing to install.",
   path: PATH, defaultImage: false,
   keywords: [
     "Twitter shadowban checker",
@@ -69,7 +69,7 @@ export default function Page() {
         },
       ]}
     >
-      <h2 id="how-it-works" className="h-rule">How this free shadowban test works</h2>
+      <h2 id="how-it-works" className="h-rule">How this free Twitter shadowban test works</h2>
       <p>
         X only shows search results, search suggestions and most replies to people who are signed in. A website can&apos;t see them without signing
         in to X itself, and we don&apos;t think you should hand your login to anyone. So instead of asking for it, this checker builds the five checks

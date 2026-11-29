@@ -7,15 +7,15 @@ import { fullTitle } from "@/lib/seo";
 
 const words = (s: string) => s.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").split(/\s+/).filter(Boolean).length;
 
-/** A5 primary keywords: the title starts with them ("auto follow" is the main search term, SEO_CHANGES.md, seo-gap-fix Task 1). */
+/** Primary keywords from docs/keyword-map.md (29 Nov 2026): the title starts with them, ending in " | GrowX". */
 const PRIMARY: Record<string, string> = {
   "twitter-auto-follow": "Twitter Auto Follow Extension",
-  "twitter-unfollower-tracker": "Who Unfollowed Me on Twitter (X)",
+  "twitter-unfollower-tracker": "Who Unfollowed Me on Twitter",
   "twitter-unfollow-tool": "Twitter Unfollow Tool: Unfollow Non-Followers",
-  "twitter-post-scheduler": "Free Tweet Scheduler Extension",
-  "twitter-analytics": "Twitter Analytics Chrome Extension",
-  "ai-tweet-writer": "AI Tweet Writer, On-Device",
-  "twitter-reply-targets": "AI Reply Assistant for X",
+  "twitter-post-scheduler": "Twitter Scheduler Extension",
+  "twitter-analytics": "X Analytics Free",
+  "ai-tweet-writer": "AI Tweet Generator",
+  "twitter-reply-targets": "AI Twitter Reply Generator",
   // List follow cannot read X Lists, so the title uses the truthful "a list of Twitter accounts" (SEO_CHANGES.md).
   "twitter-list-follow": "Follow a List of Twitter Accounts",
 };
