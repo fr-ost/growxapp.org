@@ -13,7 +13,7 @@ export type PostSummary = Pick<Post, "slug" | "title" | "excerpt" | "category" |
 /**
  * Post teaser used on home, feature pages and the blog. Scroll reveal (`reveal={false}` in long lists such as the blog
  * index, where every card animating in as it scrolls past costs frames) + 2px hover lift,
- * a cursor spotlight (fine pointers) and a seeded category cover whose two layers part on hover.
+ * a cursor spotlight (fine pointers) and the post's own cover illustration, whose two layers part on hover.
  * The whole card is clickable through the title's stretched link.
  * A client component with plain-data props: its markup is server-rendered once, and the page's hydration data
  * carries only the summary instead of a second copy of the markup.

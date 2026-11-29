@@ -1,32 +1,16 @@
-/** Cover artwork for blog posts (server side: the cover files route and tests). The page shows it through PostCover. */
-import type { ReactNode } from "react";
+/**
+ * Cover artwork for blog posts (server side: the cover files route and tests). The page shows it through PostCover.
+ * Each post has its own illustration in cover-motifs.tsx; the category motifs below are the fallback for any post
+ * without one. Shared shapes and the palette live in cover-kit.tsx.
+ */
 import { hash, rand } from "@/components/motion/demos/seed";
 import { svgMarkup } from "@/lib/svg-markup";
 import type { Post } from "@/content/posts";
 import type { CoverLayer } from "@/components/blog/post-cover";
+import { Arrowhead, Bar, Bubble, INK, PINK, WHITE, between, n, type Layers, type Rng } from "@/components/blog/cover-kit";
+import { POST_MOTIFS } from "@/components/blog/cover-motifs";
 
 type Category = Post["category"];
-type Rng = () => number;
-type Layers = { back: ReactNode; front: ReactNode };
-
-/** Round to one decimal so the SVG markup stays short and stable. */
-const n = (v: number) => Math.round(v * 10) / 10;
-const between = (r: Rng, min: number, max: number) => n(min + r() * (max - min));
-
-const WHITE = "#fff";
-const PINK = "#ff5a68";
-const INK = "#160d12";
-
-/** A skeleton text bar (never real text: covers carry no words or numbers). */
-function Bar({ x, y, w, h = 6, fill = INK, o = 0.14 }: { x: number; y: number; w: number; h?: number; fill?: string; o?: number }) {
-  return <rect x={x} y={y} width={w} height={h} rx={h / 2} fill={fill} fillOpacity={o} />;
-}
-
-/** The GrowX arrowhead (from the logo), placed so its tip sits up-right of (x, y). */
-function Arrowhead({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
-  const p = (dx: number, dy: number) => `${n(x + dx * s)} ${n(y + dy * s)}`;
-  return <path d={`M${p(-16, -3.5)} L${p(4.6, -5.8)} L${p(2.3, 15)} Z`} fill={WHITE} stroke={WHITE} strokeWidth={3} strokeLinejoin="round" />;
-}
 
 /** Guides: a rising stepped line that ends in the GrowX arrow. */
 function guides(r: Rng): Layers {
@@ -96,22 +80,6 @@ function create(r: Rng): Layers {
       </>
     ),
   };
-}
-
-/** A speech bubble with a tail on one side, filled with skeleton bars. */
-function Bubble({ x, y, w, h, side, fill, o = 1, bars }: { x: number; y: number; w: number; h: number; side: "l" | "r"; fill: string; o?: number; bars: number[] }) {
-  const tx = side === "l" ? x + 14 : x + w - 14;
-  const tail = side === "l" ? `M${tx} ${y + h - 1} l-10 11 l18 -11 Z` : `M${tx} ${y + h - 1} l10 11 l-18 -11 Z`;
-  const barFill = fill === WHITE ? INK : WHITE;
-  return (
-    <g fillOpacity={o}>
-      <rect x={x} y={y} width={w} height={h} rx={h / 2.4} fill={fill} />
-      <path d={tail} fill={fill} />
-      {bars.map((bw, i) => (
-        <Bar key={i} x={x + 14} y={y + 10 + i * 10} w={bw} fill={barFill} o={barFill === INK ? 0.14 : 0.55} />
-      ))}
-    </g>
-  );
 }
 
 /** Engage: reply bubbles. */
@@ -272,6 +240,7 @@ function roadmap(r: Rng): Layers {
   };
 }
 
+/** Fallback motifs by category. */
 const MOTIFS: Record<Category, (r: Rng) => Layers> = {
   Guides: guides,
   Create: create,
@@ -282,9 +251,10 @@ const MOTIFS: Record<Category, (r: Rng) => Layers> = {
   Roadmap: roadmap,
 };
 
-/** The two artwork layers of a post's cover, varied deterministically by the slug. */
+/** The two artwork layers of a post's cover: its own illustration, else its category's motif (seeded by the slug). */
 export function coverLayers(slug: string, category: Category): Layers {
-  return MOTIFS[category](rand(hash(slug) ^ 0x9e3779b9));
+  const motif = Object.hasOwn(POST_MOTIFS, slug) ? POST_MOTIFS[slug] : MOTIFS[category];
+  return motif(rand(hash(slug) ^ 0x9e3779b9));
 }
 
 /** One cover layer as a standalone SVG file (served from /blog/cover/<slug>-<layer>.svg). */
