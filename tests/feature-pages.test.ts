@@ -4,6 +4,7 @@ import { MANUAL_COMPARISONS, SAFETY } from "@/content/feature-extras";
 import { useCases } from "@/content/use-cases";
 import { lastModifiedFor } from "@/app/sitemap";
 import { fullTitle } from "@/lib/seo";
+import { hasKeyword } from "@/lib/keywords";
 
 const words = (s: string) => s.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").split(/\s+/).filter(Boolean).length;
 
@@ -18,6 +19,18 @@ const PRIMARY: Record<string, string> = {
   "twitter-reply-targets": "AI Twitter Reply Generator",
   // List follow cannot read X Lists, so the title uses the truthful "a list of Twitter accounts" (SEO_CHANGES.md).
   "twitter-list-follow": "Follow a List of Twitter Accounts",
+};
+
+/** The primary keyword each feature page's hub card (its blurb) carries once (docs/keyword-map.md, Task 5). */
+const HUB_KEYWORD: Record<string, string> = {
+  "twitter-auto-follow": "Twitter auto follow extension",
+  "twitter-unfollower-tracker": "who unfollowed me on Twitter",
+  "twitter-unfollow-tool": "Twitter unfollow tool",
+  "twitter-post-scheduler": "Twitter scheduler extension",
+  "twitter-analytics": "X analytics free",
+  "ai-tweet-writer": "AI tweet generator",
+  "twitter-reply-targets": "AI Twitter reply generator",
+  "twitter-list-follow": "follow a list of Twitter accounts",
 };
 
 describe("feature landing pages (A5)", () => {
@@ -40,6 +53,7 @@ describe("feature landing pages (A5)", () => {
     expect(SAFETY[f.slug].question).toMatch(/^Is .+ safe to use\?$/);
     expect(useCases.some((u) => u.features.includes(f.slug)), "linked from at least one use case").toBe(true);
     expect(lastModifiedFor(`/features/${f.slug}`), "a real Updated date").toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(hasKeyword(f.blurb, HUB_KEYWORD[slug]), `hub card keyword "${HUB_KEYWORD[slug]}"`).toBe(true);
   });
 
   it("safety and comparison copy has no dashes and no promises of zero risk", () => {

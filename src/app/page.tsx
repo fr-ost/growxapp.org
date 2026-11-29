@@ -8,6 +8,7 @@ import { CtaBand } from "@/components/home/cta-band";
 import { FactStrip } from "@/components/home/fact-strip";
 import { Faq } from "@/components/home/faq";
 import { PaceConsole } from "@/components/home/pace-console";
+import { PopularTools } from "@/components/home/popular-tools";
 import { PrivacyMap } from "@/components/home/privacy-map";
 import { showcaseSteps } from "@/components/home/showcase-chapter";
 import {
@@ -533,6 +534,7 @@ export default function HomePage() {
 
       <Testimonials />
       <CtaBand campaign="home" />
+      <PopularTools />
     </>
   );
 }

@@ -9,7 +9,7 @@ export const featurePages: FeaturePage[] = [
   {
     slug: "twitter-auto-follow",
     nav: "Smart auto follow",
-    blurb: "Follow the newest followers of accounts in your niche, scored and paced like a person.",
+    blurb: "A Twitter auto follow extension that follows people likely to follow back, at a human pace.",
     icon: "target",
     seoTitle: "Twitter Auto Follow Extension: Smart, Safe Follows",
     description:
@@ -203,7 +203,7 @@ export const featurePages: FeaturePage[] = [
   {
     slug: "twitter-post-scheduler",
     nav: "Post scheduler",
-    blurb: "Schedule posts and threads on X, fill queue slots and find your best time to post.",
+    blurb: "A free Twitter scheduler extension for posts and threads, with queue slots and your best times.",
     icon: "calendar",
     seoTitle: "Twitter Scheduler Extension: Free Tweets & Threads",
     description:
@@ -353,7 +353,7 @@ export const featurePages: FeaturePage[] = [
   {
     slug: "ai-tweet-writer",
     nav: "AI writer",
-    blurb: "Private, on-device AI that writes, improves and threads your X posts. No API key.",
+    blurb: "An AI tweet generator that runs on your computer: ideas, hooks and threads, no API key.",
     icon: "wand",
     seoTitle: "AI Tweet Generator for X: On-Device, No API Key",
     description:
@@ -554,7 +554,7 @@ export const featurePages: FeaturePage[] = [
   {
     slug: "twitter-analytics",
     nav: "Analytics",
-    blurb: "Who followed you back, a Growth Score, post analytics and your best time to post, in your browser.",
+    blurb: "X analytics free in your browser: who followed back, a Growth Score and your latest 30 posts.",
     icon: "chart",
     seoTitle: "X Analytics Free: Twitter Analytics Extension",
     description:
@@ -719,7 +719,7 @@ export const featurePages: FeaturePage[] = [
   {
     slug: "twitter-unfollower-tracker",
     nav: "Unfollower tracker",
-    blurb: "See who followed and who unfollowed you on X each day, with follower quality checks.",
+    blurb: "Answers \"who unfollowed me on Twitter?\" with a daily check, plus follower quality on Premium.",
     icon: "users",
     seoTitle: "Who Unfollowed Me on Twitter? Free Unfollow Tracker",
     description:
@@ -867,7 +867,7 @@ export const featurePages: FeaturePage[] = [
   {
     slug: "twitter-unfollow-tool",
     nav: "Unfollow tool",
-    blurb: "Find non-followers and inactive accounts on X, review them and unfollow at a safe pace.",
+    blurb: "A Twitter unfollow tool for non-followers and inactive accounts, with review first and a safe pace.",
     icon: "userX",
     seoTitle: "Twitter Unfollow Tool: Unfollow Non-Followers Safely",
     description:
@@ -1039,7 +1039,7 @@ export const featurePages: FeaturePage[] = [
   {
     slug: "twitter-reply-targets",
     nav: "AI Reply Assistant",
-    blurb: "Fresh posts in your niche, ranked to reply early, with GrowX AI drafting replies you approve.",
+    blurb: "An AI Twitter reply generator for fresh posts in your niche; you approve every reply.",
     icon: "message",
     seoTitle: "AI Twitter Reply Generator: Draft, Review, Post",
     description:
@@ -1203,7 +1203,7 @@ export const featurePages: FeaturePage[] = [
   {
     slug: "twitter-list-follow",
     nav: "List follow",
-    blurb: "Follow exactly the accounts on your own list, from pasted names or a CSV or TXT file.",
+    blurb: "Follow a list of Twitter accounts exactly as you wrote it, pasted or from a CSV or TXT file.",
     icon: "list",
     seoTitle: "Follow a List of Twitter Accounts: Paste or Upload",
     description:

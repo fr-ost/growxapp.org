@@ -40,6 +40,7 @@ describe("job pages (SEO gap fix, Task 2)", () => {
     expect(hasKeyword(j.h1, kw), `keyword "${kw}" in the H1`).toBe(true);
     expect(hasKeyword(strip(j.lead), kw), `keyword "${kw}" in the first paragraph`).toBe(true);
     expect(hasKeyword(j.description, kw), `keyword "${kw}" in the description`).toBe(true);
+    expect(hasKeyword(j.blurb, kw), `keyword "${kw}" in the hub card text`).toBe(true);
     expect(j.description.length, j.description).toBeGreaterThanOrEqual(140);
     expect(j.description.length, j.description).toBeLessThanOrEqual(160);
     expect(words(j.lead), "40 to 70 word direct answer").toBeGreaterThanOrEqual(40);
