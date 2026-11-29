@@ -396,3 +396,189 @@ changelog (`src/content/releases.ts`). Anything else is skipped and listed as "s
 
 Baseline sizes (local production build of `main` at 48e7b0b): home 430 KB, /features 332 KB, feature pages 192 to
 275 KB (/features/twitter-auto-follow 259 KB). About 55% of each page is the inline RSC payload.
+
+## Status
+
+Done on 28 Nov 2026, on `seo-gap-fix` only (not merged, nothing pushed to `main`). One commit per task. Lint, typecheck,
+812 unit tests, the production build, `scripts/seo-check.mjs` (102 indexable pages, 0 errors),
+`scripts/check-internal-links.ts`, `scripts/check-redirects.ts` and `scripts/check-ai-bots.ts` all pass.
+
+## Pages added
+
+**Job pages** (Task 2). Same route and components as the feature pages; each has the primary keyword in its title, H1
+and first paragraph, a 40 to 70 word answer, three steps, safety and limits, 4 to 6 FAQs (FAQPage), a link to its
+parent feature page, two posts, one or two free tools and the store CTA. Body words exclude menus, cards and footer.
+
+| URL | Primary keyword | Title (plus " \| GrowX") | Parent feature page | Body words |
+|---|---|---|---|---|
+| /features/follow-followers-of-any-account | followers of any X account | Follow the Followers of Any X Account | twitter-auto-follow | 977 |
+| /features/follow-from-post-likes-and-replies | follow people who liked | Follow People Who Liked or Replied to a Post on X | twitter-auto-follow | 930 |
+| /features/follow-from-hashtags-and-search | follow Twitter users by hashtag | Follow Twitter Users by Hashtag or Keyword | twitter-auto-follow | 945 |
+| /features/bulk-follow-twitter | bulk follow on Twitter | Bulk Follow on Twitter, Safely: A List Tool for X | twitter-list-follow | 928 |
+| /features/auto-unfollow-non-followers | auto unfollow | Auto Unfollow People Who Don't Follow Back on X | twitter-unfollow-tool | 929 |
+| /features/unfollow-inactive-twitter-accounts | unfollow inactive Twitter accounts | Unfollow Inactive Twitter Accounts: Cleanup Tool | twitter-unfollow-tool | 904 |
+| /features/twitter-follower-tracker | track new followers on Twitter | Track New Followers on Twitter (X) Every Day | twitter-unfollower-tracker | 913 |
+| /features/twitter-thread-scheduler | schedule Twitter threads | Schedule Twitter Threads: Thread Scheduler for X | twitter-post-scheduler | 927 |
+| /features/best-time-to-post-on-twitter | best time to post on X | Find Your Best Time to Post on X: Heat Map Tool | twitter-post-scheduler | 902 |
+| /features/x-reply-buttons | one-click AI replies | One-Click AI Replies in X's Reply Box | twitter-reply-targets | 939 |
+| /features/twitter-audience-quality | how real your Twitter audience is | Check How Real Your Twitter Audience Is | twitter-analytics | 906 |
+| /features/twitter-top-fans | top fans on X | See Your Top Fans on X (Twitter) | twitter-analytics | 926 |
+| /features/manage-multiple-x-accounts | manage multiple X accounts | Manage Multiple X Accounts in One Extension | twitter-post-scheduler | 921 |
+
+**Free tools** (Task 3), client-side only, on the tool template (WebApplication, FAQPage, CTA):
+
+| URL | Primary keyword | What it does |
+|---|---|---|
+| /tools/twitter-growth-calculator | Twitter growth calculator | Days and follows to a follower goal from followers, goal, daily follows and the user's own follow-back rate; formula on the page; labeled an estimate |
+| /tools/twitter-username-generator | Twitter username generator | Handle ideas from a name and niche words, checked only for 4 to 15 characters and letters, numbers, underscores; says availability is checked on X |
+| /tools/x-profile-checker | X profile checker | Six-question self-check (photo, header, bio, pinned post, link, posting) with a score out of 100 and fixes; nothing is fetched |
+
+**Comparison pages** (Task 4), on the Circleboom template: /alternatives/phantombuster (PhantomBuster alternative),
+/alternatives/fedica (Fedica alternative), /alternatives/socialdog (SocialDog alternative). Listed on /alternatives.
+
+Sitemap: 83 URLs before this branch, 102 after. Every new page has a unique title of 60 characters or fewer, a 140 to 160
+character description, one H1, a canonical, an OG image and a real `lastmod` (src/content/page-dates.json).
+
+## Pages skipped
+
+None was skipped as "not confirmed": all thirteen job pages are backed by docs/PRODUCT_FACTS.md. Three titles differ
+from the brief so they stay true or avoid cannibalization:
+
+- **x-reply-buttons**: "One-Click AI Replies in X's Reply Box" instead of "Under Every X Post". The buttons sit beside X's
+  reply box (under a post and in X's reply dialog), not under every post in the timeline.
+- **best-time-to-post-on-twitter**: the post at /blog/best-time-to-post-on-twitter owns the how-to keyword, so the job
+  page takes the tool intent ("Heat Map Tool").
+- **unfollow-inactive-twitter-accounts**: the post /blog/unfollow-inactive-accounts-twitter owns the how-to, so the job
+  page title ends in "Cleanup Tool".
+
+## Overlaps (job page vs. existing page) and how they are split
+
+| Job page (tool intent) | Existing page (keeps its intent) | Links |
+|---|---|---|
+| /features/best-time-to-post-on-twitter | /blog/best-time-to-post-on-twitter (how-to) | both ways |
+| /features/unfollow-inactive-twitter-accounts | /blog/unfollow-inactive-accounts-twitter (how-to) | both ways |
+| /features/auto-unfollow-non-followers | /blog/unfollow-non-followers-twitter (how-to), /features/twitter-unfollow-tool ("unfollow tool") | both ways |
+| /features/bulk-follow-twitter | /blog/mass-follow-twitter-limits (follow limit per day), /blog/how-to-build-a-twitter-follow-list, /features/twitter-list-follow ("follow a list") | both ways |
+| /features/twitter-thread-scheduler | /blog/how-to-write-a-twitter-thread, /features/twitter-post-scheduler | both ways |
+| /features/twitter-follower-tracker | /features/twitter-unfollower-tracker ("who unfollowed me"), /blog/who-unfollowed-me-on-twitter | both ways |
+| /features/follow-from-hashtags-and-search | /blog/twitter-hashtags-guide (using hashtags in posts) | both ways |
+
+Watch these pairs in Search Console for four to six weeks (manual task 6).
+
+## Title and keyword changes
+
+| Page | Before (live on 28 Nov) | After |
+|---|---|---|
+| / | GrowX: Auto Follow & Growth Chrome Extension for X (temporary "smart follow" version) | GrowX: Auto Follow & Growth Chrome Extension for X (Twitter) |
+| / description | "...smart follow, post scheduler..." | "Auto follow, unfollow tool, tweet scheduler, unfollower tracker and AI replies for X (Twitter). Safe pacing, no password. GrowX is free to start." |
+| /features | GrowX Features: Smart Follow, Scheduler, AI & Analytics | GrowX Features: Auto Follow, Scheduler, AI & Analytics |
+| /features/twitter-auto-follow | Twitter Follow Tool: Smart Follow for X Growth | Twitter Auto Follow Extension: Smart, Safe Follows \| GrowX |
+
+The temporary "smart follow" wording (48e7b0b) was reverted everywhere, so "auto follow" is back in every title, H1, nav
+label and description that had it; "smart follow" stays as a secondary keyword and one sentence on the auto follow page.
+The lead of /features/twitter-auto-follow now starts "GrowX is a Twitter auto follow extension...". Note: if the
+payment provider review is still open, this puts "auto follow" back on the live site once the branch is merged.
+
+## Competitor sources (Task 4)
+
+Read on 28 Nov 2026 on each product's own site. A session environment that allows these hosts was created and approved
+for this ("GrowX research (web)").
+
+- PhantomBuster: phantombuster.com/pricing (14-day trial, no card; cloud runs; billing), support.phantombuster.com
+  "What Each PhantomBuster Plan Includes" (updated 23 Oct 2026: Start $69 or $56 yearly, Grow $159, Scale $439; Free plan
+  after the trial), "How to Make the Most of Your PhantomBuster Free Trial" (18 May 2026) and "How to Use the Twitter/X
+  Auto Follow" (3 Jun 2026: profile URLs in, 50 to 80 actions a day recommended, unfollow if they don't follow you).
+  Not confirmed: unfollower tracking (table says "Check", TODO in src/content/alternatives.ts).
+- Fedica: fedica.com/signup/ (where fedica.com/pricing redirects: Free, Publish $10 or $15, Grow $19 or $29, Research $79
+  or $129), fedica.com/twitter/who-unfollowed (Grow plan or higher), fedica.com/twitter/tweet-scheduler (free on every plan).
+- SocialDog: social-dog.net/en/pricing/ (Free; Personal $9 yearly or $14 monthly; 7-day trial; prices exclude tax),
+  help.social-dog.net Free Plan overview (25 follows and 100 unfollows a day), plan features and security pages.
+
+The comparison tables say "Prices checked on 28 Nov 2026" and link each pricing page. tests/seo.test.ts allows a
+competitor price only in the price rows and only with that checked date; ratings and review language stay banned.
+
+## Brand and trust (Task 5) decisions
+
+- **aggregateRating is on**, as briefed, on the SoftwareApplication node of every page that shows the trust strip (home,
+  /pricing, feature, job and use-case pages). Risk: Google's review snippet guidelines ask sites not to mark up ratings
+  collected elsewhere (these come from the Chrome Web Store), so Google may ignore it or, at worst, take manual action.
+  One switch turns it off everywhere: `socialProof.markUpRating` in src/config/social-proof.ts.
+- So that every marked-up value is visible, the trust strip now shows the count: "Rated 5.0 (12 ratings) on the Chrome
+  Web Store". The feature page line reads "Rated 5.0 (12 ratings) on the Chrome Web Store · No X password · Your data
+  stays in your browser", all from config. scripts/seo-check.mjs fails a page whose rating or offer prices are not shown.
+- `sameAs` and the new "Find GrowX on" block on /press read the same list: the store listing plus every filled slot in
+  `site.profiles`. Product Hunt is filled with the listing behind the /featured badge; X, G2, Capterra, AlternativeTo,
+  Crunchbase, YouTube and F6S are empty TODO slots and stay hidden. `twitter:site` appears once `profiles.x` is filled.
+- The disambiguation line on /about and /press is now word for word: "GrowX (growxapp.org) is the Chrome extension for X
+  made by Shahriar Ahmed. It is not connected to other products or companies named GrowX."
+
+## Page weight (Task 6), before and after
+
+HTML of a local production build, including the inline RSC payload.
+
+| Page | Before (main at 48e7b0b) | After | Target met (under 150 KB) |
+|---|---|---|---|
+| / (home) | 430 KB | 303 KB | no |
+| /features | 332 KB | 246 KB | (not in scope) |
+| /features/twitter-auto-follow | 259 KB | 204 KB | no |
+| /features/twitter-analytics | 275 KB | 182 KB | no |
+| /features/ai-tweet-writer | 245 KB | 184 KB | no |
+| /features/twitter-post-scheduler | 228 KB | 178 KB | no |
+| /features/twitter-reply-targets | 234 KB | 180 KB | no |
+| /features/twitter-unfollow-tool | 227 KB | 170 KB | no |
+| /features/twitter-unfollower-tracker | 217 KB | 166 KB | no |
+| /features/twitter-list-follow | 192 KB | 161 KB | no |
+| 13 job pages | (new; 188 to 223 KB on the first build) | 137 to 144 KB | yes |
+| /pricing | 309 KB (measured after Tasks 1 to 5) | 240 KB | (not in scope) |
+
+What changed: decorative demos render in the browser (`LazyDemo`, next/dynamic with ssr off, fixed placeholder heights,
+no layout shift); the feature hero demo renders once instead of twice; icon styles moved into one `.ic` class and the
+five most repeated icons share a sprite; buttons, FAQ rows, feature and post cards, footer links and section headings
+use short component classes; feature pages show three related guides instead of six; job and use-case pages carry a
+lean SoftwareApplication node; next/image widths trimmed.
+
+Why the home and feature pages are still above 150 KB: App Router pages carry every server-rendered element twice (once
+as HTML, once in the inline RSC payload), so a page weighs about twice its markup. The feature pages have 2,000 to 4,400
+words of real content, and the home page has eleven sections. Getting under 150 KB would mean cutting content or whole
+sections (for example the showcase chapters, the tools grid or the long FAQ on the home page), which this brief said to
+keep. Options for later, each a product decision: fewer home sections, the long feature copy split into job pages, or
+lighter post cards without cover art.
+
+## Freshness (Task 7)
+
+All 28 posts last updated 29 to 31 Oct already opened with a 40 to 70 word answer and matched the 2.5.1 facts (paces,
+plan and area names), so no answer or fact needed changing. Fifteen of them gained a paragraph linking the new job pages
+or tools; four newer posts that own a job page's how-to keyword link back to it. Only those 19 posts (plus the
+Typefully vs Tweet Hunter guide, which now links the three new comparisons) have dateModified 28 Nov 2026; the other 13
+keep their dates.
+
+## Checks (Task 8)
+
+- `node scripts/seo-check.mjs`: 102 indexable pages, 0 errors (titles, descriptions, H1, canonical, OG image, JSON-LD
+  parse, FAQ visibility, offer prices and aggregateRating against the visible text, sitemap vs. pages).
+- `npx tsx scripts/check-internal-links.ts`: 102 sitemap pages linked, 0 orphans, every internal link 200.
+- `npx tsx scripts/check-redirects.ts`: all 11 merged URLs, 308 in one hop.
+- `npx tsx scripts/check-ai-bots.ts`: all 16 AI crawlers get the real pages.
+- `npm run lint`, `npm run typecheck`, `npm test` (812 tests), `npx next build`.
+
+## Manual tasks for Shahriar
+
+1. **Review sites and Product Hunt.** Create listings on G2, Capterra and AlternativeTo, then put the URLs in
+   `site.profiles` (src/config/site.ts). Product Hunt is already filled with the listing behind your /featured badge;
+   check it is the listing you want in `sameAs`.
+2. **GrowX's own X account.** Create it and set `site.profiles.x` (with @). That also turns on `twitter:site`.
+3. **Search Console and Bing.** After merging and deploying: request re-indexing for /, /features and
+   /features/twitter-auto-follow (it ranks #5 and Google still shows the old title), submit
+   https://www.growxapp.org/sitemap.xml, and do the same in Bing Webmaster Tools.
+4. **Store reviews.** Ask happy users for Chrome Web Store reviews, and update src/config/social-proof.ts (rating,
+   count, users, `updatedAt`) whenever the numbers change; the trust strip and the rating markup follow it.
+5. **Content.** Publish 2 to 3 genuinely useful long-tail posts a week from docs/content-plan.md. Do not mass-produce posts.
+6. **Watch the overlaps.** In four to six weeks, check the page pairs in "Overlaps" above in Search Console; merge with a
+   redirect only if two pages compete for the same queries.
+7. **Rating markup.** Decide whether to keep `socialProof.markUpRating` on, given the guideline risk above.
+8. **Competitor facts.** Re-check the three new comparison pages monthly (prices move), fill PhantomBuster's unfollower
+   tracking cell if you can confirm it, and update `theirPricesChecked` and `detailsChecked` when you do.
+9. **Screenshots.** Job pages that borrow a nearby screen carry a TODO in src/content/job-pages.ts (post and search
+   sources, List follow, Cleanup, the reply buttons on X, the X accounts section). Capture them with demo data.
+10. **Payment review.** "Auto follow" is back on the site once this branch is merged; if the payment provider review is
+    still open, merge after it, or tell me and I will hold that commit back.
