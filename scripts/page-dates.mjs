@@ -40,12 +40,31 @@ function entryDate(file, slug) {
   }
 }
 
+/**
+ * The newest commit touching the lines of `file` from the first line containing `from` to the next line that starts
+ * with `end` (plain strings), for a page that shows only part of a shared file (the tool list in src/config/nav.ts).
+ */
+function rangeDate(file, from, end) {
+  const escape = (t) => t.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+  const slice = (text) => {
+    const a = text.indexOf(from);
+    const b = a < 0 ? -1 : text.indexOf(`\n${end}`, a);
+    return a < 0 || b < 0 ? "" : text.slice(a, b + 1 + end.length);
+  };
+  if (dirty(file) && slice(readFileSync(`${root}${file}`, "utf8")) !== slice(git("show", `HEAD:${file}`))) return today;
+  try {
+    return git("log", "-1", "--format=%cs", "-s", "-L", `/${escape(from)}/,/^${escape(end)}/:${file}`);
+  } catch {
+    return fileDate(file);
+  }
+}
+
 const pages = {
   "/": ["src/app/page.tsx", ...filesIn("src/components/home")],
-  "/features": ["src/app/features/page.tsx", "src/components/feature-lists.tsx"],
+  "/features": ["src/app/features/page.tsx", "src/components/feature-lists.tsx", "src/config/features.ts"],
   "/how-it-works": ["src/app/how-it-works/page.tsx"],
   "/pricing": ["src/app/pricing/page.tsx", "src/config/pricing.ts", "src/components/pricing-cards.tsx"],
-  "/tools": ["src/app/tools/page.tsx", "src/config/nav.ts"],
+  "/tools": ["src/app/tools/page.tsx"],
   "/about": ["src/app/about/page.tsx"],
   "/faq": ["src/app/faq/page.tsx", "src/content/faq.ts"],
   "/whats-new": ["src/app/whats-new/page.tsx", "src/content/releases.ts"],
@@ -68,6 +87,10 @@ for (const [route, files] of Object.entries(pages)) {
   if (!existing.length) continue;
   dates[route] = newest(existing.map(fileDate));
 }
+
+// Pages that show only part of src/config/nav.ts: the tool list (/tools) and the feature menu (the /features hub).
+dates["/tools"] = newest([dates["/tools"], rangeDate("src/config/nav.ts", "export const toolNav", "] as const;")]);
+dates["/features"] = newest([dates["/features"], rangeDate("src/config/nav.ts", "export const featureMenu", "];")]);
 
 // Entries that live in one shared content file: date by their own lines.
 const slugsIn = (file) => [...readFileSync(`${root}${file}`, "utf8").matchAll(/^ {4}slug: "([^"]+)"/gm)].map((m) => m[1]);
