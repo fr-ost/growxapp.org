@@ -1,5 +1,6 @@
 import { RichText } from "@/components/rich-text";
-import { CHECK_THEIR_SITE, type ComparisonRow } from "@/content/alternatives";
+import type { ComparisonRow } from "@/content/alternatives";
+import { CHECK_THEIR_SITE } from "@/content/compare-shared";
 
 /**
  * A side-by-side table: the other tool (or doing it by hand) and GrowX. "Check their site" cells are muted, never guessed.

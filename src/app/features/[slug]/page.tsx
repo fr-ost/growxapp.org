@@ -1,27 +1,21 @@
 import type { Metadata } from "next";
 import { IntentLink } from "@/components/ui/intent-link";
+import { formatPostDate } from "@/components/blog";
+import { FeatureBody, type FeatureBodyData } from "@/components/features/feature-body";
 import { notFound } from "next/navigation";
-import { PostCard, formatPostDate } from "@/components/blog";
-import { ComparisonTable } from "@/components/alternatives/comparison-table";
 import { FeatureIcon } from "@/components/feature-icon";
-import { FeatureLinkCard } from "@/components/features/feature-card";
-import { LimitsTable } from "@/components/features/limits-table";
-import { CtaBand } from "@/components/home/cta-band";
-import { Faq } from "@/components/home/faq";
-import { IconArrowRight, IconCheck, IconChrome, IconStar } from "@/components/icons";
+import { IconChrome } from "@/components/icons";
 import { JsonLd, abs, breadcrumbLd, faqLd, softwareLdFor, webPageLd } from "@/components/json-ld";
 import { Screenshot } from "@/components/marketing/screenshot";
 import { Backdrop } from "@/components/motion/backdrop";
-import { BorderBeam } from "@/components/motion/border-beam";
 import { FEATURE_DEMO } from "@/components/motion/demos/demo-map";
 import { LazyDemo } from "@/components/motion/demos/lazy-demo";
 import { Stage3D } from "@/components/motion/stage";
-import { StepRail } from "@/components/motion/step-rail";
 import { stagger } from "@/components/motion/stagger";
 import { RichText } from "@/components/rich-text";
 import { CwsButton } from "@/components/cws-link";
 import { LinkButton } from "@/components/ui/button";
-import { Badge, Container, Eyebrow, Section, SectionHeading } from "@/components/ui/primitives";
+import { Container, Eyebrow } from "@/components/ui/primitives";
 import { toolNav } from "@/config/nav";
 import { TRIAL_DAYS, getTier } from "@/config/pricing";
 import { getFeaturePage } from "@/content/feature-pages";
@@ -30,7 +24,6 @@ import { jobPages } from "@/content/job-pages";
 import { getPost } from "@/content/posts";
 import { MANUAL_COMPARISONS, SAFETY } from "@/content/feature-extras";
 import { useCases } from "@/content/use-cases";
-import { UseCaseLinks } from "@/components/use-case-links";
 import { lastModifiedFor } from "@/app/sitemap";
 import { pageMetadata } from "@/lib/seo";
 import { TrustStrip } from "@/components/trust-strip";
@@ -69,6 +62,28 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
   const cases = found.kind === "feature" ? useCases.filter((u) => u.features.includes(found.page.slug)) : [];
   // A feature page links every job page that names it as its parent.
   const jobs = found.kind === "feature" ? jobPages.filter((j) => j.parent === found.page.slug) : [];
+
+  // Everything below the hero, as plain data for the client view (see FeatureBody for why).
+  const body: FeatureBodyData = {
+    slug: page.slug,
+    nav: page.nav,
+    xHeading: page.xHeading,
+    highlights: page.highlights,
+    steps: page.steps,
+    comparison,
+    sections: page.sections,
+    safety,
+    limits: page.limits,
+    plans,
+    prices: { monthly: getTier("PRO_MONTHLY").priceLabel, yearly: getTier("PRO_YEARLY").priceLabel, lifetime: getTier("PRO_LIFETIME").priceLabel },
+    trialDays: TRIAL_DAYS,
+    faq: page.faq,
+    jobs: jobs.map((j) => ({ href: `/features/${j.slug}`, icon: j.icon, label: j.nav, blurb: j.blurb })),
+    related,
+    cases: cases.map((u) => ({ slug: u.slug, nav: u.nav, blurb: u.blurb })),
+    tools: tools.map((t) => ({ href: t.href, label: t.label, blurb: t.blurb })),
+    posts: posts.map(({ slug, title, excerpt, category, readMinutes, datePublished }) => ({ slug, title, excerpt, category, readMinutes, datePublished })),
+  };
 
   return (
     <>
@@ -164,258 +179,7 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
         </Container>
       </section>
 
-      {/* HIGHLIGHTS */}
-      <Section>
-        <Container>
-          <SectionHeading eyebrow="What you get" title={page.xHeading} center />
-          <ul data-spotlight-group="" className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {page.highlights.map((h, i) => (
-              <li key={h.title} className="reveal" style={stagger(i % 3)}>
-                <div data-spotlight="" className="lift h-full card-hair p-6">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="icon-box">
-                      <IconCheck size={18} />
-                    </span>
-                    {h.premium ? (
-                      <Badge tone="accent">
-                        <IconStar size={12} /> Premium
-                      </Badge>
-                    ) : null}
-                  </div>
-                  <h3 className="mt-4 text-lg font-bold">{h.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-text-2">
-                    <RichText text={h.text} />
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </Section>
-
-      {/* STEPS */}
-      <Section className="border-y border-hairline bg-surface-2">
-        <Container>
-          <SectionHeading eyebrow="How it works" title="Three steps." center />
-          <StepRail
-            orientation="responsive"
-            className="mx-auto mt-14 max-w-5xl"
-            steps={page.steps.map((s, i) => ({
-              key: s.title,
-              marker: i + 1,
-              content: (
-                <div className="reveal md:pr-6">
-                  <h3 className="text-xl font-bold">{s.title}</h3>
-                  <p className="mt-2 leading-relaxed text-text-2 [text-wrap:pretty]">
-                    <RichText text={s.text} />
-                  </p>
-                </div>
-              ),
-            }))}
-          />
-        </Container>
-      </Section>
-
-      {/* GROWX VS DOING IT BY HAND (feature pages) */}
-      {comparison ? (
-      <Section>
-        <Container className="max-w-5xl">
-          <SectionHeading eyebrow="Compared" title={`${page.nav} or doing it by hand?`} center>
-            What changes when GrowX does the repetitive part. You still decide what to keep, post and follow.
-          </SectionHeading>
-          <div className="reveal mt-10">
-            <ComparisonTable name="By hand" firstColumn="Task" stack rows={comparison} caption={`${page.nav}: doing it by hand and with GrowX compared`} />
-          </div>
-        </Container>
-      </Section>
-      ) : null}
-
-      {/* DEEP DIVE (long-form copy: static) */}
-      <Section>
-        <Container className="max-w-[68ch]">
-          <div className="space-y-14">
-            {page.sections.map((s) => (
-              <section key={s.heading}>
-                <h2 className="h-rule dd-h2">{s.heading}</h2>
-                <div className="dd-body">
-                  {s.paragraphs.map((p) => (
-                    <p key={p}>
-                      <RichText text={p} />
-                    </p>
-                  ))}
-                  {s.bullets?.length ? (
-                    <ul className="list-disc space-y-2 pl-6 marker:text-accent">
-                      {s.bullets.map((b) => (
-                        <li key={b}>
-                          <RichText text={b} />
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-              </section>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      {/* SAFETY AND LIMITS */}
-      <Section className="border-t border-hairline">
-        <Container className="max-w-3xl">
-          <SectionHeading eyebrow="Safety and limits" title={safety.question} center />
-          <ul className="reveal mx-auto mt-10 space-y-3 text-[1.05rem] leading-relaxed text-text-2">
-            {safety.points.map((t) => (
-              <li key={t} className="flex gap-3">
-                <IconCheck size={20} className="mt-1 shrink-0 text-ok" /> <span><RichText text={t} /></span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-center text-sm text-muted [text-wrap:pretty]">
-            No tool can promise zero risk on X. GrowX is independent and not affiliated with X Corp. Read{" "}
-            <IntentLink href="/how-it-works" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
-              how GrowX works
-            </IntentLink>{" "}
-            for the full safety model.
-          </p>
-        </Container>
-      </Section>
-
-      {/* PLANS (prices never move: only the bullet lists reveal) */}
-      <Section className="border-y border-hairline bg-surface-2">
-        <Container className="max-w-4xl">
-          <SectionHeading eyebrow="Plans" title="What's free, what's Premium" center>
-            Every Premium feature is included in the free {TRIAL_DAYS}-day trial. No credit card.
-          </SectionHeading>
-          <div className="reveal mt-10">
-            <LimitsTable name={page.nav} rows={page.limits} />
-          </div>
-          {plans ? (
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
-            <div className="lift h-full card-hair p-7">
-              <h3 className="flex items-center justify-between text-lg font-bold">
-                Free <Badge tone="ok">$0 forever</Badge>
-              </h3>
-              <ul className="reveal mt-5 space-y-3 text-sm text-text-2" style={stagger(0)}>
-                {plans.free.map((t) => (
-                  <li key={t} className="flex gap-2">
-                    <IconCheck size={18} className="shrink-0 text-ok" /> <span><RichText text={t} /></span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="relative">
-              <div aria-hidden="true" data-decor="" className="glow-soft -bottom-8 left-[12%] right-[12%] h-20 [--glow:rgba(225,29,46,0.22)]" />
-              <div className="relative h-full rounded-3xl border border-accent/25 bg-white p-7 shadow-[var(--shadow-float)]">
-                <BorderBeam mode="scroll" />
-                <h3 className="flex items-center justify-between text-lg font-bold">
-                  Premium <Badge tone="solid">$14.99 a year</Badge>
-                </h3>
-                <ul className="reveal mt-5 space-y-3 text-sm text-text-2" style={stagger(1)}>
-                  {plans.premium.map((t) => (
-                    <li key={t} className="flex gap-2">
-                      <IconStar size={18} className="shrink-0 text-accent" /> <span><RichText text={t} /></span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-          ) : (
-            <p className="mt-8 text-center text-text-2">
-              Free plan forever. Premium from {getTier("PRO_MONTHLY").priceLabel} for 30 days, {getTier("PRO_YEARLY").priceLabel} for 365 days or{" "}
-              {getTier("PRO_LIFETIME").priceLabel} lifetime, prepaid.
-            </p>
-          )}
-          <div className="mt-10 text-center">
-            <LinkButton href="/pricing" variant="secondary">
-              See all plans <IconArrowRight size={16} className="nudge" />
-            </LinkButton>
-          </div>
-        </Container>
-      </Section>
-
-      {/* FAQ */}
-      <Section>
-        <Container className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHeading eyebrow="FAQ" title={`${page.nav}: your questions`} />
-          </div>
-          <div className="reveal">
-            <Faq items={page.faq} />
-          </div>
-        </Container>
-      </Section>
-
-      {/* MORE */}
-      <Section className="border-t border-hairline bg-surface-2">
-        <Container>
-          {jobs.length ? (
-            <>
-              <h2 className="reveal-heading text-2xl font-extrabold tracking-tight">What you can do with {page.nav}</h2>
-              <ul data-spotlight-group="" className="mt-6 grid gap-4 md:grid-cols-3">
-                {jobs.map((j, i) => (
-                  <li key={j.slug} className="reveal" style={stagger(i % 3)}>
-                    <FeatureLinkCard href={`/features/${j.slug}`} icon={j.icon} label={j.nav} blurb={j.blurb} />
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : null}
-          {related.length ? (
-            <>
-              <h2 className={`reveal-heading text-2xl font-extrabold tracking-tight ${jobs.length ? "mt-14" : ""}`}>More from GrowX</h2>
-              <ul data-spotlight-group="" className={`mt-6 grid gap-4 ${related.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
-                {related.map((r, i) => (
-                  <li key={r.href} className="reveal" style={stagger(i % 3)}>
-                    <FeatureLinkCard href={r.href} icon={r.icon} label={r.label} blurb={r.blurb} />
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : null}
-          {cases.length ? (
-            <>
-              <h2 className="reveal-heading mt-14 text-2xl font-extrabold tracking-tight">Use cases</h2>
-              <UseCaseLinks cases={cases} />
-            </>
-          ) : null}
-          {tools.length ? (
-            <>
-              <h2 className="reveal-heading mt-14 text-2xl font-extrabold tracking-tight">Free tools for this job</h2>
-              <ul className="mt-6 grid gap-4 md:grid-cols-3">
-                {tools.map((t, i) => (
-                  <li key={t.href} className="reveal" style={stagger(i % 3)}>
-                    <IntentLink
-                      href={t.href}
-                      className="group lift flex h-full flex-col card-hair p-5"
-                    >
-                      <span className="font-bold group-hover:text-accent-ink">{t.label}</span>
-                      <span className="mt-1 flex-1 text-sm text-text-2">{t.blurb}. Free, no sign-up.</span>
-                      <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent-ink">
-                        Open tool <IconArrowRight size={15} className="nudge" />
-                      </span>
-                    </IntentLink>
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : null}
-          {posts.length ? (
-            <>
-              <h2 className="reveal-heading mt-14 text-2xl font-extrabold tracking-tight">Related guides</h2>
-              <ul data-spotlight-group="" className="mt-6 grid gap-6 md:grid-cols-3">
-                {posts.map((p, i) => (
-                  <li key={p.slug} className="relative" style={stagger(i % 3)}>
-                    <PostCard post={p} headingLevel="h3" />
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : null}
-        </Container>
-      </Section>
-
-      <CtaBand campaign={`feature-${page.slug}`} />
+      <FeatureBody d={body} />
     </>
   );
 }

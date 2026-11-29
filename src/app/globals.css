@@ -267,6 +267,28 @@ html[data-motion="reduce"] .featured-badge * { transition: none !important; }
   }
 }
 
+/* Short names for the longest class lists repeated in the HTML: the same utilities as before, written once here instead
+   of in every element (each byte of a class list is in the page HTML for every element that uses it). In the components
+   layer, so a utility on the same element still wins. */
+@layer components {
+  .wrap-x { @apply mx-auto w-full px-4 sm:px-6 lg:px-8; }
+  .sec { @apply relative py-16 sm:py-24 lg:py-28; }
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.12em]; }
+  .eyebrow-accent { @apply bg-white/70 text-accent-ink shadow-[var(--shadow-hair)] ring-1 ring-accent/15; }
+  .eyebrow-light { @apply bg-white/10 text-white ring-1 ring-white/20; }
+  .nav-pill { @apply relative isolate rounded-full px-3.5 py-2 text-sm font-semibold before:absolute before:inset-0 before:-z-10 before:rounded-full before:bg-surface-2 before:opacity-0 before:scale-[.94] hover:before:scale-100 hover:before:opacity-100 fx:before:transition-[opacity,scale] fx:before:duration-150 fx:before:ease-glide; }
+  .mq-chip { @apply inline-flex whitespace-nowrap rounded-full border border-hairline bg-white px-3 py-1 text-sm text-text-2 shadow-[var(--shadow-hair)]; }
+  .anno-ring { @apply absolute rounded-xl shadow-[0_0_0_4px_rgba(225,29,46,0.08)] ring-2 ring-accent/80; }
+  .anno-chip { @apply absolute inline-flex max-w-[60%] -translate-y-full items-center gap-1.5 whitespace-nowrap rounded-full border border-hairline bg-white/95 px-2.5 py-1 text-[clamp(10.5px,1.6cqi,13px)] font-semibold text-accent-ink shadow-[var(--shadow-float)]; }
+  .check-dot { @apply mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-ink ring-1 ring-accent/15; }
+  .tglyph { @apply relative grid shrink-0 place-items-center overflow-clip bg-[linear-gradient(180deg,#fff,var(--tint))] font-display font-extrabold text-accent-ink ring-1 ring-hairline-strong shadow-[var(--shadow-hair)]; }
+  .kbd { @apply inline-flex min-w-[1.6em] items-center justify-center rounded-md border px-1.5 py-0.5 font-mono text-[12px] font-semibold leading-none tabular-nums; }
+  .stat-num { @apply w-fit font-display text-[clamp(2.25rem,1.7rem+1.8vw,3.25rem)] font-extrabold leading-none tracking-[-0.04em] tabular-nums; }
+  .safe-item { @apply flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4; }
+  .safe-ic { @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white; }
+  .tool-card { @apply flex h-full flex-col rounded-3xl border border-hairline bg-white p-5 shadow-[var(--shadow-hair)]; }
+}
+
 @layer components {
   /* ----------------------------------------------------- static motion bases
      Every base below IS the final, fully visible state. Motion only ever starts

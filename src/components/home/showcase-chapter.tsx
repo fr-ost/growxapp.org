@@ -120,11 +120,11 @@ function Annotation({ ring, chip }: { ring: Box; chip: string }) {
   return (
     <div aria-hidden="true" data-decor="" className="absolute inset-0 [container-type:inline-size]">
       <span
-        className="absolute rounded-xl shadow-[0_0_0_4px_rgba(225,29,46,0.08)] ring-2 ring-accent/80"
+        className="anno-ring"
         style={{ left: pct(ring.l), top: pct(ring.t), width: pct(ring.w), height: pct(Math.min(ring.h, 100 - ring.t - 0.6)) }}
       />
       <span
-        className="absolute inline-flex max-w-[60%] -translate-y-full items-center gap-1.5 whitespace-nowrap rounded-full border border-hairline bg-white/95 px-2.5 py-1 text-[clamp(10.5px,1.6cqi,13px)] font-semibold text-accent-ink shadow-[var(--shadow-float)]"
+        className="anno-chip"
         style={{ left: pct(ring.l), top: `calc(${pct(ring.t)} - 6px)` }}
       >
         <span className="size-1.5 shrink-0 rounded-full bg-accent" />
@@ -149,7 +149,7 @@ function ChapterCopy({ c }: { c: Chapter }) {
       <ul className="reveal mt-6 space-y-3" style={stagger(3)}>
         {c.bullets.map((b) => (
           <li key={b} className="flex gap-3 text-[0.95rem] text-text-2">
-            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-ink ring-1 ring-accent/15">
+            <span className="check-dot">
               <IconCheck size={13} />
             </span>
             {b}
@@ -174,7 +174,8 @@ export function showcaseSteps(): StoryStep[] {
   return chapters.map((c) => ({
     key: c.key,
     content: <ChapterCopy c={c} />,
-    // The sticky stage repeats each step's screenshot (lazy, hidden from assistive tech), with the same alt text for search.
+    // The sticky stage repeats each step's screenshot for desktop readers; ScrollStory creates it in the browser, so the
+    // HTML carries each screenshot (and its alt text) once, in the inline visual below.
     visual: <Screenshot src={c.image} alt={c.alt} sizes={SIZES} />,
     pops: <Annotation ring={c.ring} chip={c.chip} />,
     inlineVisual: (

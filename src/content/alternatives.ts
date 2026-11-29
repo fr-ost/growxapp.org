@@ -1,5 +1,6 @@
 import { TRIAL_DAYS, getTier, type PaidPlanId } from "@/config/pricing";
 import type { FeatureSlug } from "./feature-slugs";
+import { CHECK_THEIR_SITE } from "./compare-shared";
 
 /**
  * Comparison pages (/alternatives/<slug>) for people searching "[tool] alternative".
@@ -23,7 +24,7 @@ export const CHECKED = "2026-11-07";
 export const GROWX_PRICES_CHECKED = "2026-11-27";
 
 /** Table text for a detail about the other tool that our own copy does not confirm. Shown muted; never a guess. */
-export const CHECK_THEIR_SITE = "Check";
+export { CHECK_THEIR_SITE };
 
 export type AlternativeSlug = "tweet-hunter" | "hypefury" | "typefully" | "circleboom" | "phantombuster" | "fedica" | "socialdog";
 

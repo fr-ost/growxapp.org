@@ -33,7 +33,7 @@ function hasSessionCookie() {
 
 /** Desktop nav link: instant colour, a fine-pointer-only hover pill (opacity + scale), a static dot when active. */
 const navLink = (on: boolean) =>
-  `relative isolate rounded-full px-3.5 py-2 text-sm font-semibold before:absolute before:inset-0 before:-z-10 before:rounded-full before:bg-surface-2 before:opacity-0 before:scale-[.94] hover:before:scale-100 hover:before:opacity-100 fx:before:transition-[opacity,scale] fx:before:duration-150 fx:before:ease-glide ${
+  `nav-pill ${
     on
       ? "text-accent-ink after:absolute after:bottom-0.5 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-accent"
       : "text-text-2 hover:text-text"

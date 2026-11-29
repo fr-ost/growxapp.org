@@ -31,7 +31,7 @@ export function ToolGlyph({ tool, size = "sm" }: { tool: ToolKey; size?: "sm" | 
   return (
     <span
       aria-hidden="true"
-      className={`relative grid shrink-0 place-items-center overflow-clip bg-[linear-gradient(180deg,#fff,var(--tint))] font-display font-extrabold text-accent-ink ring-1 ring-hairline-strong shadow-[var(--shadow-hair)] ${box}`}
+      className={`tglyph ${box}`}
     >
       <Glyph tool={tool} lg={size === "lg"} />
     </span>

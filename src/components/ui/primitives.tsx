@@ -6,11 +6,11 @@ import { stagger } from "@/components/motion/stagger";
 export function Container({ className = "", ...props }: ComponentProps<"div">) {
   // A caller-supplied max-w-* replaces the default width (both classes would otherwise fight on CSS order).
   const width = /(^|\s)max-w-/.test(className) ? "" : "max-w-6xl";
-  return <div className={`mx-auto w-full ${width} px-4 sm:px-6 lg:px-8 ${className}`} {...props} />;
+  return <div className={`wrap-x ${width} ${className}`} {...props} />;
 }
 
 export function Section({ className = "", ...props }: ComponentProps<"section">) {
-  return <section className={`relative py-16 sm:py-24 lg:py-28 ${className}`} {...props} />;
+  return <section className={`sec ${className}`} {...props} />;
 }
 
 export function Card({ className = "", ...props }: ComponentProps<"div">) {
@@ -38,9 +38,7 @@ export function Eyebrow({ children, tone = "accent", index }: { children: ReactN
   const light = tone === "light";
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] ${
-        light ? "bg-white/10 text-white ring-1 ring-white/20" : "bg-white/70 text-accent-ink shadow-[var(--shadow-hair)] ring-1 ring-accent/15"
-      }`}
+      className={`eyebrow ${light ? "eyebrow-light" : "eyebrow-accent"}`}
     >
       {index ? (
         <span className={`font-mono text-[11px] font-semibold tracking-normal tabular-nums ${light ? "text-white/70" : "text-muted"}`}>{index}</span>

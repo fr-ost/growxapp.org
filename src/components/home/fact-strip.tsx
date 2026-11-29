@@ -34,7 +34,7 @@ export function FactStrip() {
                 {f.label}
               </dt>
               <dd
-                className="reveal text-gradient w-fit font-display text-[clamp(2.25rem,1.7rem+1.8vw,3.25rem)] font-extrabold leading-none tracking-[-0.04em] tabular-nums"
+                className="reveal text-gradient stat-num"
                 style={stagger(i)}
               >
                 {f.value}

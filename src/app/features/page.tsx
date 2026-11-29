@@ -1,27 +1,15 @@
 import Link from "next/link";
-import { FeatureLinkCard } from "@/components/features/feature-card";
-import { FeatureGroups } from "@/components/feature-lists";
-import { CtaBand } from "@/components/home/cta-band";
-import { Faq } from "@/components/home/faq";
+import { FeaturesHubView, type HubGroup } from "@/components/features/features-hub-view";
 import { IconChrome } from "@/components/icons";
 import { JsonLd, abs, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
-import { GROUP_DEMO } from "@/components/motion/demos/demo-map";
-import { LazyDemo } from "@/components/motion/demos/lazy-demo";
-import { ScrollSpy } from "@/components/motion/scroll-spy";
-import { stagger } from "@/components/motion/stagger";
 import { CwsButton } from "@/components/cws-link";
 import { LinkButton } from "@/components/ui/button";
-import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
-import { featureGroups } from "@/config/features";
+import { PageHero } from "@/components/ui/primitives";
 import { featureMenu } from "@/config/nav";
 import { landingCard } from "@/content/landing";
 import { CURRENT_VERSION } from "@/content/releases";
 import { TRIAL_DAYS } from "@/config/pricing";
 import { pageMetadata } from "@/lib/seo";
-
-/** Illustrative demos for the sticky group column (lg only). */
-/** Loaded in the browser at lg and up only, where the sticky column shows them. */
-const groupDemos = Object.fromEntries(featureGroups.map((g) => [g.id, <LazyDemo key={g.id} name={GROUP_DEMO[g.id]} size="md" minWidth={1024} />]));
 
 export const metadata = pageMetadata({
   title: "GrowX Features: Auto Follow, Scheduler, AI & Analytics",
@@ -41,6 +29,16 @@ const faqs = [
 ];
 
 export default function FeaturesPage() {
+  // The hub's card data (every landing page by job), resolved here so the client view gets plain data.
+  const groups: HubGroup[] = featureMenu.map((g) => ({
+    id: g.id,
+    label: g.label,
+    summary: g.summary,
+    items: g.items.flatMap((it) => {
+      const c = landingCard(it.slug);
+      return c ? [{ href: c.href, icon: c.icon, label: it.label, blurb: c.blurb }] : [];
+    }),
+  }));
   return (
     <>
       <JsonLd
@@ -82,80 +80,7 @@ export default function FeaturesPage() {
         </p>
       </PageHero>
 
-      {/* THE HUB: every landing page, grouped by the job it does (src/config/nav.ts featureMenu). */}
-      <Section className="pb-12 sm:pb-16 lg:pb-16">
-        <Container>
-          <div className="space-y-12">
-            {featureMenu.map((g) => (
-              <section key={g.id} aria-labelledby={`job-${g.id}`}>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <h2 id={`job-${g.id}`} className="text-2xl font-extrabold tracking-tight">
-                    {g.label}
-                  </h2>
-                  <p className="text-text-2">{g.summary}</p>
-                </div>
-                <ul data-spotlight-group="" className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {g.items.map((it, i) => {
-                    const c = landingCard(it.slug);
-                    return c ? (
-                      <li key={it.slug} className="reveal" style={stagger(i % 3)}>
-                        <FeatureLinkCard href={c.href} icon={c.icon} label={it.label} blurb={c.blurb} />
-                      </li>
-                    ) : null;
-                  })}
-                </ul>
-              </section>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <div className="relative">
-        <nav
-          id="feature-sections"
-          aria-label="Feature sections"
-          className="sticky top-16 z-30 overflow-x-auto overscroll-x-contain border-y border-hairline bg-[rgba(255,252,251,0.94)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_24px_-20px_rgba(22,13,18,0.35)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          <ul className="mx-auto flex w-max gap-2 px-4 py-2.5 sm:px-6 lg:px-8">
-            {featureGroups.map((g) => (
-              <li key={g.id}>
-                <a
-                  href={`#${g.id}`}
-                  className="group relative block whitespace-nowrap rounded-full border border-hairline-strong bg-white px-4 py-1.5 text-sm font-semibold text-text-2 hover:border-text/30 hover:text-text aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-white"
-                >
-                  {g.title.split(":")[0]}
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-4 bottom-[3px] h-0.5 scale-x-0 rounded-full bg-accent-on-ink group-aria-[current=true]:scale-x-100 motion-ok:transition-[scale] motion-ok:duration-200 motion-ok:ease-glide"
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <ScrollSpy navId="feature-sections" />
-
-        <Section className="pt-14 sm:pt-20 lg:pt-24">
-          <Container>
-            <FeatureGroups demos={groupDemos} />
-            <p className="mt-20 text-center text-text-2">
-              New here? See <Link href="/how-it-works" className="link-draw font-semibold text-accent-ink">how it works</Link>, read our{" "}
-              <Link href="/blog" className="link-draw font-semibold text-accent-ink">growth guides</Link>, or compare{" "}
-              <Link href="/pricing" className="link-draw font-semibold text-accent-ink">Free vs Premium</Link>.
-            </p>
-          </Container>
-        </Section>
-      </div>
-
-      <Section className="bg-surface-2">
-        <Container className="max-w-3xl">
-          <SectionHeading eyebrow="FAQ" title="Feature questions" center />
-          <div className="reveal mt-10">
-            <Faq items={faqs} />
-          </div>
-        </Container>
-      </Section>
-      <CtaBand campaign="features" />
+      <FeaturesHubView groups={groups} faqs={faqs} />
     </>
   );
 }

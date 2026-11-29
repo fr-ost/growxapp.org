@@ -40,7 +40,7 @@ export function FeatureRow({
         <ul className="reveal mt-6 space-y-3" style={stagger(3)}>
           {bullets.map((b) => (
             <li key={b} className="flex gap-3 text-[0.95rem] text-text-2">
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-ink ring-1 ring-accent/15">
+              <span className="check-dot">
                 <IconCheck size={13} />
               </span>
               {b}

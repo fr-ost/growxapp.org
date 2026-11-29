@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { AfterMount } from "./after-mount";
 
 export type StoryStep = { key: string; content: ReactNode; visual: ReactNode; inlineVisual: ReactNode; pops?: ReactNode };
 
@@ -14,6 +15,8 @@ const tl = (i: number): string => `--story-${i}`;
  * Put reveals on each step's children, never on the step itself. No headings in visuals/pops.
  * `caption` shows under the sticky stage in enhanced mode and after the steps in rows mode
  * (pass rowsCaption={false} when each inlineVisual already carries its own caption).
+ * The sticky stage's visuals repeat the inline ones for sighted desktop readers only, so they are created in the browser
+ * after hydration (AfterMount): the HTML carries each screenshot once. The stage below the fold has its size from CSS.
  */
 export function ScrollStory({
   steps,
@@ -54,12 +57,14 @@ export function ScrollStory({
         <div className="relative w-full" style={{ aspectRatio: aspect }}>
           {steps.map((s, i) => (
             <div key={s.key} className="story__slot" style={{ animationTimeline: tl(i) } as TimelineStyle}>
-              {s.visual}
-              {s.pops ? (
-                <div aria-hidden="true" className="story__pop pointer-events-none absolute inset-0" style={{ animationTimeline: tl(i) } as TimelineStyle}>
-                  {s.pops}
-                </div>
-              ) : null}
+              <AfterMount>
+                {s.visual}
+                {s.pops ? (
+                  <div aria-hidden="true" className="story__pop pointer-events-none absolute inset-0" style={{ animationTimeline: tl(i) } as TimelineStyle}>
+                    {s.pops}
+                  </div>
+                ) : null}
+              </AfterMount>
             </div>
           ))}
         </div>

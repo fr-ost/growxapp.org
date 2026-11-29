@@ -4,7 +4,7 @@ import { stagger } from "@/components/motion/stagger";
 import type { UseCase } from "@/content/use-cases";
 
 /** Cards that link to use-case pages (/use-cases/<slug>). Used on feature pages and on the blog posts a use case cites. */
-export function UseCaseLinks({ cases }: { cases: readonly UseCase[] }) {
+export function UseCaseLinks({ cases }: { cases: readonly Pick<UseCase, "slug" | "nav" | "blurb">[] }) {
   return (
     <ul className="mt-6 grid gap-4 md:grid-cols-3">
       {cases.map((u, i) => (
