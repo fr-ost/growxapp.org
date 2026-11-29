@@ -31,7 +31,7 @@ export const growthPosts: Post[] = [
     category: "Guides",
     keywords: ["first 1000 followers on Twitter", "first 1,000 followers on X", "get 1000 followers on X", "grow a new Twitter account", "new X account followers", "Twitter follow back", "GrowX"],
     datePublished: DATE,
-    dateModified: "2026-11-27",
+    dateModified: "2026-11-29",
     readMinutes: 8,
     related: ["how-to-get-more-followers-on-twitter", "twitter-growth-plan", "mass-follow-twitter-limits"],
     sections: [
@@ -42,7 +42,7 @@ export const growthPosts: Post[] = [
           p("To get your first 1,000 followers on X (Twitter), finish your profile before anything else, post about one topic every day, reply early to bigger accounts in your niche and follow people who recently followed similar accounts. Start slowly, because a new account needs a gentler pace than an old one. Each week, check which posts and sources brought followers and do more of that."),
           p("**Is 1,000 followers in 30 days realistic?** It depends on your niche, your content and how much time you give it, so no honest guide can promise it. What a plan can do is remove wasted effort. This one is a 30-day routine for a **new or small X account**. Treat the number as a target to work towards, not a promise, and adjust the plan using your own results."),
           p("The routine combines manual work (profile, posts, replies) with **GrowX**, an X (Twitter) growth tool for Chrome, for the repetitive parts: finding people likely to follow back and following them at a safe pace, keeping a queue of scheduled posts, surfacing fresh posts to reply to and tracking what works. Everything in the plan works on the free plan; Premium extras are pointed out where they help."),
-          p("This guide is for accounts starting from zero or close to it. For every tactic in one place, read [how to get more followers on Twitter](/blog/how-to-get-more-followers-on-twitter). If your account already has an audience and growth has stalled, the [week-by-week Twitter growth plan](/blog/twitter-growth-plan) fits better."),
+          p("This guide is for accounts starting from zero or close to it. For every tactic in one place, read [how to get more followers on Twitter](/blog/how-to-get-more-followers-on-twitter). If your account already has an audience and growth has stalled, the [week-by-week Twitter growth plan](/blog/twitter-growth-plan) fits better, and [how to grow on X](/blog/how-to-grow-on-x) covers the basics behind both."),
         ],
       },
       {

@@ -10,6 +10,7 @@ export const dynamic = "force-static";
 
 /** The guides worth reading first (any that no longer exist are skipped). */
 const TOP_GUIDES = [
+  "how-to-grow-on-x",
   "how-to-get-more-followers-on-twitter",
   "first-1000-followers-on-x",
   "twitter-growth-plan",

@@ -40,7 +40,7 @@ export const round5Posts: Post[] = [
     datePublished: DATE,
     dateModified: "2026-11-29",
     readMinutes: 12,
-    related: ["first-1000-followers-on-x", "twitter-growth-plan", "twitter-reply-strategy"],
+    related: ["how-to-grow-on-x", "first-1000-followers-on-x", "twitter-growth-plan"],
     sections: [
       {
         id: "levers",
@@ -48,7 +48,7 @@ export const round5Posts: Post[] = [
         blocks: [
           p("To **get more followers on Twitter** for free, make your profile say clearly what you post and who it is for, post useful things on one topic at a pace you can keep, reply early to bigger accounts in your niche, follow relevant people at a human pace, and keep the followers you win. Measure every week and do more of what works."),
           p("Every new follower on X makes the same small decision. They see one of your posts or replies, tap through to your profile, and decide in a few seconds whether more of the same is worth a place in their feed. So **getting more followers on X** comes down to three levers: more of the right people seeing you, more of those visitors deciding to follow, and fewer of them leaving later."),
-          p("The 30 tactics below are grouped by those levers. None of them is a trick, and no honest guide can promise a number, because results depend on your niche, your posts and the time you put in. If a tool or a guide promises a fixed number of followers, treat that as a warning sign. Pick three or four tactics that fit you, do them for a month and measure what changes. Where we already have a full guide on a topic, we link to it instead of repeating it here."),
+          p("The 30 tactics below are grouped by those levers. None of them is a trick, and no honest guide can promise a number, because results depend on your niche, your posts and the time you put in. If a tool or a guide promises a fixed number of followers, treat that as a warning sign. Pick three or four tactics that fit you, do them for a month and measure what changes. Where we already have a full guide on a topic, we link to it instead of repeating it here. If you want the basics in order first, start with [how to grow on X](/blog/how-to-grow-on-x)."),
         ],
       },
       {
@@ -724,7 +724,7 @@ export const round5Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-27",
+    dateModified: "2026-11-29",
     readMinutes: 10,
     related: ["how-to-get-more-followers-on-twitter", "first-1000-followers-on-x", "twitter-content-calendar"],
     sections: [
@@ -740,7 +740,7 @@ export const round5Posts: Post[] = [
         id: "who",
         heading: "Who this plan is for",
         blocks: [
-          p("This plan is for accounts that already exist and want to grow on purpose: you post now and then, you have some followers, and the numbers have stopped moving. It turns a vague goal into one month of specific actions, with a check-in at the end of every week. If you are starting from zero, our guide to [your first 1,000 followers](/blog/first-1000-followers-on-x) is written for new accounts."),
+          p("This plan is for accounts that already exist and want to grow on purpose: you post now and then, you have some followers, and the numbers have stopped moving. It turns a vague goal into one month of specific actions, with a check-in at the end of every week. If you are starting from zero, our guide to [your first 1,000 followers](/blog/first-1000-followers-on-x) is written for new accounts, and [how to grow on X](/blog/how-to-grow-on-x) explains each step this plan schedules."),
           p("Budget **30 to 45 minutes a day** and one longer session each weekend. No plan can promise a follower count, because results depend on your niche, your posts and your consistency. What a plan does is make sure the month's effort goes into things you can measure and repeat."),
         ],
       },
