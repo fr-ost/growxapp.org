@@ -632,3 +632,168 @@ Baseline: local production build of `main` at eca5745 (102 indexable URLs; home 
 X's own limits: the brief allows only what X's Help Center says. help.x.com could not be read from this environment
 (a bot check page, and the fetch tool cannot reach it), so copy about X's daily follow limit and following cap says "X
 does not publish an exact number" instead of quoting figures; GrowX's own caps and estimates stay, labelled as GrowX's.
+
+## Status (29 Nov 2026)
+
+All eight tasks are done, plus the cover request. `node scripts/check-keywords.ts` passes all 25 rows on the 104 sitemap
+pages. Commits, in order: plan, Task 1, Task 2, Task 3 (+ page dates), the X limits wording, Task 5, blog covers,
+Task 4, Task 6, Task 7.
+
+## Final keyword map (old title, new title)
+
+The table with secondary keywords and a rank log is docs/keyword-map.md. Titles as rendered (60 characters or fewer).
+
+| # | Primary keyword | Owner page | Old title | New title |
+|---|---|---|---|---|
+| 1 | who unfollowed me on twitter | /features/twitter-unfollower-tracker | Who Unfollowed Me on Twitter (X): Free Daily Tracker \| GrowX | Who Unfollowed Me on Twitter? Free Unfollow Tracker \| GrowX |
+| 2 | twitter unfollow tracker | same page | (title variant and H2) | "Unfollow Tracker" in the title; H2 "Twitter unfollow tracker vs. checking by hand" |
+| 3 | how to see who unfollowed you on x | /blog/who-unfollowed-me-on-twitter | Who Unfollowed Me on Twitter? How to See It on X \| GrowX | How to See Who Unfollowed You on X (Twitter): 4 Ways \| GrowX |
+| 4 | twitter unfollow tool | /features/twitter-unfollow-tool | Twitter Unfollow Tool: Unfollow Non-Followers Safely \| GrowX | kept; new H1 "A Twitter unfollow tool for non-followers and inactive accounts" |
+| 5 | unfollow non followers twitter | same page | (merge) | H2 "How to unfollow non-followers on Twitter (X) safely" |
+| 6 | mass unfollow twitter | /features/mass-unfollow-twitter | (new) | Mass Unfollow on Twitter (X): Bulk and Safe \| GrowX |
+| 7 | unfollow everyone on twitter at once | same page | (new) | H2 and FAQ "Can I unfollow everyone on Twitter at once?" |
+| 8 | twitter auto unfollow non followers | /features/auto-unfollow-non-followers | Auto Unfollow People Who Don't Follow Back on X \| GrowX | Twitter Auto Unfollow Non-Followers: Safe Cleanup \| GrowX |
+| 9 | twitter follow back checker | /features/twitter-follow-back-checker | (new) | Twitter Follow Back Checker: Find Non-Followers \| GrowX |
+| 10 | unfollow inactive twitter accounts | /features/unfollow-inactive-twitter-accounts | Unfollow Inactive Twitter Accounts: Cleanup Tool \| GrowX | kept (description, H2 and FAQ changes) |
+| 11 | inactive twitter accounts i follow | /blog/unfollow-inactive-accounts-twitter | How to Unfollow Inactive Accounts on Twitter (X) \| GrowX | Inactive Twitter Accounts I Follow: How to Find Them \| GrowX |
+| 12 | twitter auto follow extension | /features/twitter-auto-follow | Twitter Auto Follow Extension: Smart, Safe Follows \| GrowX | kept; new H1 "The Twitter auto follow extension that finds people likely to follow back" |
+| 13 | twitter auto follow unfollow | same page | (new section) | H2 "Twitter auto follow, unfollow and cleanup in one place", FAQ "Is GrowX a bot?" |
+| 14 | twitter follower tracker | /features/twitter-follower-tracker | Track New Followers on Twitter (X) Every Day \| GrowX | Twitter Follower Tracker: Daily Growth Over Time \| GrowX |
+| 15 | fake follower check twitter | /features/twitter-audience-quality | Check How Real Your Twitter Audience Is \| GrowX | Fake Follower Check for Twitter: Audience Quality \| GrowX |
+| 16 | ai twitter reply generator | /features/twitter-reply-targets | AI Reply Assistant for X: Reply Early, Approve All \| GrowX | AI Twitter Reply Generator: Draft, Review, Post \| GrowX |
+| 17 | reply guy extension | /features/x-reply-buttons | One-Click AI Replies in X's Reply Box \| GrowX | Reply Guy Extension for X: One-Click AI Replies \| GrowX |
+| 18 | ai tweet generator | /features/ai-tweet-writer | AI Tweet Writer, On-Device: Private, No API Key \| GrowX | AI Tweet Generator for X: On-Device, No API Key \| GrowX |
+| 19 | twitter scheduler extension | /features/twitter-post-scheduler | Free Tweet Scheduler Extension: Posts & Threads on X \| GrowX | Twitter Scheduler Extension: Free Tweets & Threads \| GrowX |
+| 20 | twitter thread scheduler | /features/twitter-thread-scheduler | Schedule Twitter Threads: Thread Scheduler for X \| GrowX | Twitter Thread Scheduler: Schedule Threads on X \| GrowX |
+| 21 | x analytics free | /features/twitter-analytics | Twitter Analytics Chrome Extension: Free Post Stats \| GrowX | X Analytics Free: Twitter Analytics Extension \| GrowX |
+| 22 | twitter shadowban checker | /tools/twitter-shadowban-checker | Free Twitter Shadowban Checker: Test Your X Account \| GrowX | Twitter Shadowban Checker: Free Test for X Accounts \| GrowX |
+| 23 | twitter follow limit per day | /blog/mass-follow-twitter-limits | Twitter (X) Follow Limit Per Day: How Many Is Safe? \| GrowX | Twitter Follow Limit Per Day: How Many Is Safe? \| GrowX |
+| 24 | how to grow on x | /blog/how-to-grow-on-x | (new) | How to Grow on X in 2026: A Simple, Safe Plan \| GrowX |
+| 25 | reply guy strategy | /blog/twitter-reply-strategy | Twitter Reply Strategy: Get Followers by Replying \| GrowX | Reply Guy Strategy on X: Get Followers by Replying \| GrowX |
+
+Also changed: /features/best-time-to-post-on-twitter now owns "best time to post on x tool" (title "Best Time to Post on X
+Tool: Your Own Heat Map | GrowX", H1 "A best time to post on X tool that reads your own numbers"); the followers pillar gained
+"on X" and "for free" variants in its intro and a new FAQ ("How do I get more followers on X for free?").
+
+Other title or H1 conflicts removed (found while exploring, confirmed by the checker): /how-it-works H1 "How to grow on X
+with GrowX, step by step." became "Grow on X with GrowX, step by step."; /blog/grow-on-twitter-in-your-language "How to
+Grow on X (Twitter) in Your Own Language" became "Growing on X (Twitter) in Your Own Language". No other page uses a
+mapped primary keyword in its title or H1.
+
+How rows are checked: a page that owns two rows carries the first row's keyword in the title, H1, first paragraph and
+description, and the second row's keyword in an H2 (plus the title variant for row 2 and the FAQ for rows 7 and 13).
+Matching ignores case and punctuation and allows "on", "for" or "in" between keyword words, so natural phrasing such as
+"Mass unfollow on Twitter" or "Fake follower check for Twitter" counts (src/lib/keywords.ts, used by the script and the
+tests). Every touched page keeps a 40 to 70 word first paragraph and a 140 to 160 character description.
+
+## Merges and redirects
+
+| Old URL | Now | Status |
+|---|---|---|
+| /blog/unfollow-non-followers-twitter | /features/twitter-unfollow-tool | 308, one hop, out of the sitemap, RSS and llms.txt |
+
+What moved: the review advice (narrow the list, who to keep), the pace rules (one at a time, the run stops on a rate limit,
+warning, sign-out or lock), the "what not to do" list, the routine and how often to clean up, and why the ratio matters.
+Every internal link to the old URL points at the feature page now (7 posts and pages, plus related-guide lists).
+scripts/check-redirects.ts: all 12 merged URLs redirect in one permanent hop from both hosts.
+
+## New pages
+
+- /features/mass-unfollow-twitter (job page, 5 FAQs): rows 6 and 7. One honest limit is spelled out: Cleanup lists accounts
+  that do not follow you back and accounts that went quiet, so "unfollow everyone" means clearing those lists in safe
+  batches by running it more than once; mutual, active follows are not on either list.
+- /features/twitter-follow-back-checker (job page, 5 FAQs): row 9, built from the Cleanup "not following back" list and the
+  Analytics "Who followed back" page.
+- /blog/how-to-grow-on-x (2,568 words, 6 FAQs): row 24. Linked from the growth plan, the followers pillar and the first
+  1,000 followers guide.
+
+Both feature pages are in the hub's Unfollow and cleanup group, the header menu, the footer and the sitemap, and each is
+linked from three posts. Nothing was skipped as unconfirmed: both features are in docs/PRODUCT_FACTS.md.
+
+## Links (Task 5)
+
+- Home page: "Popular tools" above the footer, the owners of rows 1, 4, 6, 9, 12, 14, 16 and 19 with keyword anchors.
+- Posts: src/content/keyword-links.ts links the first natural mention of a mapped keyword (or a close variant the copy
+  uses, such as "bulk unfollow" or "unfollower tracker") to its owner when the post renders. One link per target per post,
+  never to itself, never in a heading, bold text, code or an existing link, only to live pages, and not when the post
+  already links that page. It adds 34 links today; tests/keyword-links.test.ts holds the rules.
+- /features hub: each card's text carries its page's primary keyword once (tests check feature and job pages).
+- scripts/check-internal-links.ts: 104 sitemap pages linked, 0 broken links, 0 links to redirects, 0 orphans.
+
+## Blog covers (owner request, 29 Nov 2026)
+
+Covers used one motif per category, so the 23 Guides posts showed the same stepped arrow. Every post now has its own
+text-free illustration of its topic (src/components/blog/cover-motifs.tsx, shared shapes in cover-kit.tsx), and every
+cover image has a unique, descriptive alt text: "Cover illustration for "<title>": <what it shows>" on the front layer
+(cover-alts.ts), with the decorative back layer still hidden from screen readers. Each layer file stays under 3 KB.
+tests/post-cover.test.ts checks one motif and one alt per post, unique fronts and alts, no text in the art and no dashes.
+All other images already had descriptive alt text (866 images checked).
+
+## X's own limits (brief rule 5)
+
+help.x.com could not be read from this environment: the network proxy blocked it at first (help.x.com was then added to
+the environment), the site answered with a bot check, and the fetch tool could not reach it either. So no X figure is
+quoted anywhere touched: the follow limit post, the auto follow page, the inactive and unfollow pages, the ratio and
+growth calculators, the follower ratio, follow for follow, follow list and lists guides and the FAQ say "X does not
+publish an exact number". GrowX's own guard (5,000 following, or about 10% above your follower count) stays, labelled as
+GrowX's estimate. Manual task 5 below asks you to check the Help Center and send me its wording.
+
+## Page weight (Task 6), before and after
+
+HTML of a local production build, including the inline RSC payload. Before: `main` at eca5745.
+
+| Page | Before | After | Under 150 KB |
+|---|---|---|---|
+| / (home) | 303.5 KB | 138.7 KB | yes |
+| /features (hub) | 246.3 KB | 138.2 KB | yes |
+| /features/twitter-auto-follow | 203.9 KB | 138.1 KB | yes |
+| /features/ai-tweet-writer | 184.1 KB | 121.3 KB | yes |
+| /features/twitter-analytics | 182.3 KB | 120.7 KB | yes |
+| /features/twitter-reply-targets | 180.0 KB | 118.8 KB | yes |
+| /features/twitter-post-scheduler | 177.6 KB | 117.5 KB | yes |
+| /features/twitter-unfollow-tool | 170.0 KB | 122.7 KB | yes |
+| /features/twitter-unfollower-tracker | 166.0 KB | 111.4 KB | yes |
+| /features/twitter-list-follow | 161.2 KB | 109.0 KB | yes |
+| 15 job pages (13 old + 2 new) | 135 to 140 KB | 95.7 to 104.2 KB | yes |
+
+Where the weight was: App Router pages carry every server-rendered element twice, once as HTML and once in the inline RSC
+payload, so a page weighed about twice its markup (home: 130 KB of markup plus a 165 KB payload). The page bodies now render
+through client components with plain-data props, as PostCardView already did: FeatureBody (feature and job pages below
+the hero), HomeView (home) and FeaturesHubView (/features). The HTML is the same; the payload carries the copy once, as
+data (home payload 165 KB to 21 KB). Decorative repeats are created in the browser after hydration (the marquee's hidden
+second list and the sticky showcase stage's copy of each screenshot; readers and crawlers still get every item once), and
+the longest repeated class lists became short component classes in globals.css (same utilities). Blog posts were not in
+scope and still weigh 130 to 205 KB; the same change would roughly halve their payload if you want it later.
+
+## Checks (Task 7 and finish)
+
+- `node scripts/check-keywords.ts`: all 25 rows pass on 104 pages.
+- `node scripts/seo-check.mjs`: 104 indexable pages, 0 errors (titles, descriptions, one H1, canonical, OG, JSON-LD
+  parses, FAQPage questions match the visible FAQs, offers and rating against visible text).
+- `node scripts/check-internal-links.ts`, `node scripts/check-redirects.ts`, `node scripts/check-ai-bots.ts`: all pass.
+- `node scripts/page-dates.mjs --check`: lastmod moved only for pages whose own content changed (card text edits no
+  longer count; the /tools and /features dates follow their own part of src/config/nav.ts).
+- IndexNow: not sent from here (it needs the production key and the network). A dry run lists the 54 URLs changed on
+  29 Nov 2026; see manual task 6.
+- `npm run lint`, `npm run typecheck`, `npm test` (57 files, 867 tests), `next build`.
+
+## Manual tasks for Shahriar (keyword map)
+
+1. **Search volumes.** Check all 25 keywords in Google Ads Keyword Planner and reorder priorities in docs/keyword-map.md if
+   the numbers say so.
+2. **Indexing.** In Google Search Console, request indexing for the 10 most important owner pages
+   (/features/twitter-unfollower-tracker, /features/twitter-unfollow-tool, /features/twitter-auto-follow,
+   /features/twitter-follower-tracker, /features/twitter-reply-targets, /features/twitter-post-scheduler,
+   /features/ai-tweet-writer, /features/twitter-analytics, /blog/who-unfollowed-me-on-twitter,
+   /blog/mass-follow-twitter-limits) and the 3 new pages (/features/mass-unfollow-twitter,
+   /features/twitter-follow-back-checker, /blog/how-to-grow-on-x), then submit https://www.growxapp.org/sitemap.xml. Do the
+   same in Bing Webmaster Tools.
+3. **Rankings.** Every two weeks, check the 25 keywords in Search Console (Performance > Queries) and note the average
+   position in the rank log in docs/keyword-map.md.
+4. **X account.** Create GrowX's own X account and set `site.profiles.x` in src/config/site.ts (with @); that turns on
+   `twitter:site`.
+5. **X Help Center.** Open https://help.x.com/en/rules-and-policies/x-limits. If it states a daily follow limit or the
+   5,000 following rule, send me the wording and the date, and I will quote it with a link in place of "X does not
+   publish an exact number".
+6. **IndexNow.** After the deploy, run `INDEXNOW_KEY=<key> node scripts/indexnow.ts --since 2026-11-29` (the same key as
+   in Vercel) to send the changed URLs to Bing and the other IndexNow engines.
