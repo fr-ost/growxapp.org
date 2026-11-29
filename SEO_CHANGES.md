@@ -582,3 +582,53 @@ keep their dates.
    sources, List follow, Cleanup, the reply buttons on X, the X accounts section). Capture them with demo data.
 10. **Payment review.** "Auto follow" is back on the site once this branch is merged; if the payment provider review is
     still open, merge after it, or tell me and I will hold that commit back.
+
+# Keyword map implementation (branch `seo-keywords`)
+
+Brief of 29 Nov 2026: give each of 25 keywords one owner page, remove the remaining conflicts, add two feature pages
+and one pillar post, link with keyword anchors, cut page weight, and check it all with a script. The map is
+docs/keyword-map.md. Mid-way the owner also asked for a different cover image on every blog post, with alt text on all
+images; that is part of this branch too.
+
+## Plan (29 Nov 2026, written before any edit)
+
+Baseline: local production build of `main` at eca5745 (102 indexable URLs; home 304 KB, feature pages 135 to 204 KB).
+
+1. **Conflicts (Task 1).** Retitle /blog/who-unfollowed-me-on-twitter (keyword 3, "4 ways"), /blog/unfollow-inactive-
+   accounts-twitter (keyword 11) and /blog/twitter-reply-strategy (keyword 25, plus a helpful reply guy section and
+   links to /features/twitter-reply-targets and /features/x-reply-buttons). Merge /blog/unfollow-non-followers-twitter
+   into /features/twitter-unfollow-tool ("How to unfollow non-followers on X safely"), 308 in one hop, out of the
+   sitemap, RSS and llms.txt, every internal link moved. Other title or H1 conflicts found while exploring: /how-it-works
+   (H1 "How to grow on X with GrowX") and /blog/grow-on-twitter-in-your-language ("How to Grow on X (Twitter) in Your
+   Own Language") both contain keyword 24; both get new wording. The checker in Task 7 confirms nothing else is left.
+2. **Owner pages (Task 2).** Every Optimize or Retitle row: title of 60 characters or fewer starting with the keyword
+   and ending "| GrowX", a 140 to 160 character description, the keyword in the H1 and in a 40 to 70 word first
+   paragraph, one H2 per secondary keyword where it reads naturally, one FAQ per question-style secondary keyword
+   (FAQPage JSON-LD comes from the same list), screenshot alt text with the keyword once. Feature and job pages keep
+   their 4 to 6 FAQs (tests), so new questions replace weaker ones rather than pile up. /blog/how-to-get-more-followers-
+   on-twitter gains "on X" and "for free" variants; /features/best-time-to-post-on-twitter moves to "best time to post on
+   x tool".
+3. **New pages (Task 3).** /features/mass-unfollow-twitter and /features/twitter-follow-back-checker as job pages on the
+   feature template (parent: the unfollow tool), 1,000 to 1,500 words, 5 FAQs. Both features are confirmed by
+   docs/PRODUCT_FACTS.md (Cleanup: not following back, 200 per run free, bulk select all up to 5,000 per run on
+   Premium, Safe 30 an hour and 200 a day, Balanced 45 and 320; Analytics: Who followed back, free). Hub (Unfollow and
+   cleanup group), menus, footer, sitemap, and links from at least three posts.
+4. **Pillar post (Task 4).** /blog/how-to-grow-on-x, 2,000 to 2,800 words, linked from the growth plan and the
+   followers pillar, linking them, the follow limit post and four feature pages. It does not target "how to get more
+   followers".
+5. **Links (Task 5).** A "Popular tools" block above the footer on the home page (owners of keywords 1, 4, 6, 9, 12, 14,
+   16, 19, keyword anchors); first natural mention of a mapped keyword in each post linked to its owner (one link per
+   target per post, never to itself); hub cards carry their page's primary keyword once.
+6. **Page weight (Task 6).** The home page is 304 KB: 165 KB inline RSC payload, 130 KB markup of which 66 KB is class
+   names. The plan: render the long static parts of the home page and the feature template through client components
+   that receive plain data, so the payload carries the copy once instead of the whole rendered tree; shorter class
+   lists; decorative repeats rendered in the browser. Target: home and every /features/<slug> page under 150 KB.
+7. **Checks (Task 7).** scripts/check-keywords.ts (title, H1, first paragraph, description, no other owner), JSON-LD and
+   FAQ checks (scripts/seo-check.mjs), lastmod only for pages that changed, IndexNow if it can run here, redirect
+   checker.
+8. **Blog covers (owner request).** One illustration per post instead of one per category, and a unique, descriptive
+   alt text for every cover image.
+
+X's own limits: the brief allows only what X's Help Center says. help.x.com could not be read from this environment
+(a bot check page, and the fetch tool cannot reach it), so copy about X's daily follow limit and following cap says "X
+does not publish an exact number" instead of quoting figures; GrowX's own caps and estimates stay, labelled as GrowX's.
