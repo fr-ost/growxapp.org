@@ -132,7 +132,7 @@ export function ToolPage({
         title={cta?.title ?? "Write it here. Schedule it with GrowX."}
         body={
           cta?.body ??
-          "GrowX's composer counts characters exactly like this tool, splits threads, adds images and posts at your best times. Free to start, with a 30-day Premium trial and no credit card."
+          "GrowX's composer counts characters exactly like this tool, splits threads, adds images and posts at your best times. Free to start, with a 14-day Premium trial and no credit card."
         }
       />
     </>

@@ -57,7 +57,7 @@ All-in-one X (Twitter) growth tool
 **Primary short description (same as docs/BACKLINKS.md)** (146 characters; limit 160)
 
 ```text
-Smart auto follow, a post scheduler, an on-device AI writer, analytics and an unfollower tracker for X (Twitter). Free plan, 30-day Premium trial.
+Smart auto follow, a post scheduler, an on-device AI writer, analytics and an unfollower tracker for X (Twitter). Free plan, 14-day Premium trial.
 ```
 
 **Alternative short description** (146 characters; limit 160)
@@ -71,7 +71,7 @@ A Chrome extension to grow on X (Twitter): schedule posts, see what works, track
 **Medium description** (288 characters; limit 300)
 
 ```text
-GrowX is a Chrome extension for growing on X (Twitter). It follows relevant people at a human pace, schedules posts and threads, shows your best time to post, tracks who unfollowed you and drafts posts with on-device AI. It never asks for your X password. Free plan; 30-day Premium trial.
+GrowX is a Chrome extension for growing on X (Twitter). It follows relevant people at a human pace, schedules posts and threads, shows your best time to post, tracks who unfollowed you and drafts posts with on-device AI. It never asks for your X password. Free plan; 14-day Premium trial.
 ```
 
 ## Long description
@@ -87,7 +87,7 @@ GrowX is an all-in-one Chrome extension for growing on X (Twitter). It works ins
 - Insights: views, engagement rate, what topics and formats work, and who followed or unfollowed you.
 - Engage and Cleanup: reply targets for fresh posts, and a safe-paced cleanup of accounts that don't follow back.
 
-Free forever, with a 30-day Premium trial and no card needed. No tool can promise zero risk on X. GrowX is independent and not affiliated with X Corp.
+Free forever, with a 14-day Premium trial and no card needed. No tool can promise zero risk on X. GrowX is independent and not affiliated with X Corp.
 ```
 
 The long description has 8 line breaks. Forms that count a line break as two characters (CRLF) will see 998 characters, still within 1,000. If a form strips line breaks, each line still reads as a complete sentence or list item.
@@ -141,7 +141,7 @@ Use the closest match a directory offers. Where only one category is allowed, pi
 |---|---|
 | Pricing model | Freemium |
 | Free plan | Free forever |
-| Free trial | 30-day Premium trial: free, no credit card, once per account, started from the website dashboard |
+| Free trial | 14-day Premium trial: free, no credit card, once per account, started from the website dashboard |
 | Premium, 30 days | $2.99 |
 | Premium, 365 days | $14.99 |
 | Premium, lifetime | $59.99 ($29.99 for the first 100 lifetime buyers; check whether this offer is still open) |
@@ -191,7 +191,7 @@ For directories that allow a FAQ. Answer lengths are given in characters.
 **Q: Is GrowX free?** (14 characters)
 
 ```text
-Yes. GrowX has a free plan with no time limit. Every Premium feature can be tried free for 30 days, with no credit card. Premium is prepaid from $2.99 per 30 days ($14.99 a year) and never renews automatically.
+Yes. GrowX has a free plan with no time limit. Every Premium feature can be tried free for 14 days, with no credit card. Premium is prepaid from $2.99 per 30 days ($14.99 a year) and never renews automatically.
 ```
 (194 characters)
 

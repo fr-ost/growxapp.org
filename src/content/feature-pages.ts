@@ -111,7 +111,7 @@ export const featurePages: FeaturePage[] = [
       {
         heading: "Pace presets and safety controls",
         paragraphs: [
-          "GrowX follows one account at a time from the extension's background, so it keeps working when the popup is closed and resumes after Chrome restarts. The pace preset sets the delay between follows, how often it rests and the rolling caps. **Slow** (about 100 a day, 50 to 120 seconds apart) is free forever and gentle on new accounts. **Balanced** (about 280 a day) is recommended for most accounts, **Turbo** (about 390) is for aged accounts and the **X Premium** pace (about 800) is only for accounts with X Premium; these three come with GrowX Premium and the 30-day trial.",
+          "GrowX follows one account at a time from the extension's background, so it keeps working when the popup is closed and resumes after Chrome restarts. The pace preset sets the delay between follows, how often it rests and the rolling caps. **Slow** (about 100 a day, 50 to 120 seconds apart) is free forever and gentle on new accounts. **Balanced** (about 280 a day) is recommended for most accounts, **Turbo** (about 390) is for aged accounts and the **X Premium** pace (about 800) is only for accounts with X Premium; these three come with GrowX Premium and the 14-day trial.",
           "These controls lower risk; they cannot remove it. **No tool can promise zero risk on X**, and X can change its limits at any time. Start on Slow with warm-up turned on for a new or quiet account, watch for warnings, and move up only after a few days without any. See [how GrowX auto follow works](/how-it-works) for the full pacing logic.",
         ],
         bullets: [
@@ -159,7 +159,7 @@ export const featurePages: FeaturePage[] = [
         "More source types: a post's reposts, replies and likes, searches, #hashtags and X Lists",
         "Balanced (~280/day), Turbo (~390/day), X Premium (~800/day) and custom paces faster than Slow",
         "Auto-replace weak sources, advanced filters and list import",
-        "All included in the free 30-day Premium trial, no credit card",
+        "All included in the free 14-day Premium trial, no credit card",
       ],
     },
     faq: [
@@ -185,7 +185,7 @@ export const featurePages: FeaturePage[] = [
       },
       {
         q: "Is there a free Twitter auto follow tool?",
-        a: "Yes. GrowX's smart auto follow is free forever on the Slow pace (about 100 follows a day), with source profiles, Find sources for me, recent followers first, the follow-back score, core filters, a never-follow list, the source leaderboard and every safety control. Premium adds the Balanced, Turbo and X Premium paces, the smart score, more source types, advanced filters, list import and auto-replace for weak sources, all included in the free 30-day trial.",
+        a: "Yes. GrowX's smart auto follow is free forever on the Slow pace (about 100 follows a day), with source profiles, Find sources for me, recent followers first, the follow-back score, core filters, a never-follow list, the source leaderboard and every safety control. Premium adds the Balanced, Turbo and X Premium paces, the smart score, more source types, advanced filters, list import and auto-replace for weak sources, all included in the free 14-day trial.",
       },
     ],
     xHeading: "An X auto follow extension that picks the right people",
@@ -312,7 +312,7 @@ export const featurePages: FeaturePage[] = [
         "Evergreen recycling of your best posts",
         "Auto-plug: a call-to-action reply on your own post when it takes off",
         "GrowX AI: Write, Improve, Hooks and Thread it on your computer",
-        "All included in the free 30-day Premium trial, no credit card",
+        "All included in the free 14-day Premium trial, no credit card",
       ],
     },
     faq: [
@@ -494,7 +494,7 @@ export const featurePages: FeaturePage[] = [
         heading: "Requirements, fallback and the free plan",
         paragraphs: [
           "GrowX AI needs a recent desktop version of Chrome on a computer with enough free memory and disk space for Chrome's built-in model. If the model is not available on your machine, the AI buttons do not break: they fall back to the matching templates and the plain thread splitter, so you can still write and structure posts.",
-          "On the free plan you get the same composer with **52 templates** (hooks, threads, lists, stories and more), your own templates and the **Thread it** splitter without AI. Premium adds the AI actions above, and the [30-day Premium trial](/pricing) lets you test them on your own computer before you decide. AI suggestions are drafts; you stay responsible for what you post.",
+          "On the free plan you get the same composer with **52 templates** (hooks, threads, lists, stories and more), your own templates and the **Thread it** splitter without AI. Premium adds the AI actions above, and the [14-day Premium trial](/pricing) lets you test them on your own computer before you decide. AI suggestions are drafts; you stay responsible for what you post.",
         ],
       },
     ],
@@ -510,13 +510,13 @@ export const featurePages: FeaturePage[] = [
         "AI Reply Assistant and AI reply buttons on X",
         "Weekly AI summary",
         "Runs on your computer: no API key, no per-use fees",
-        "All included in the free 30-day Premium trial, no credit card",
+        "All included in the free 14-day Premium trial, no credit card",
       ],
     },
     faq: [
       {
         q: "Is there an AI tweet writer that needs no API key?",
-        a: "GrowX AI needs no API key and has no per-use fees, because it runs on the AI model built into Chrome. It is part of GrowX Premium, which you can try free for 30 days without a credit card.",
+        a: "GrowX AI needs no API key and has no per-use fees, because it runs on the AI model built into Chrome. It is part of GrowX Premium, which you can try free for 14 days without a credit card.",
       },
       {
         q: "Does GrowX AI send my drafts to a server?",
@@ -674,7 +674,7 @@ export const featurePages: FeaturePage[] = [
         "Weekly report with a Monday notification",
         "Full follower history and follower quality",
         "This week's plan and a weekly summary from GrowX AI",
-        "All included in the free 30-day Premium trial, no credit card",
+        "All included in the free 14-day Premium trial, no credit card",
       ],
     },
     faq: [
@@ -827,7 +827,7 @@ export const featurePages: FeaturePage[] = [
         "One-click unfollow back",
         "Follower quality: real and active, inactive, likely bot, private",
         "Weekly report with new followers and unfollowers",
-        "All included in the free 30-day Premium trial, no credit card",
+        "All included in the free 14-day Premium trial, no credit card",
       ],
     },
     faq: [
@@ -995,7 +995,7 @@ export const featurePages: FeaturePage[] = [
         "Bulk unfollow: select all, up to 5,000 per run",
         "Balanced unfollow pace: 45 an hour and 320 a day",
         "Automatic cleanup of GrowX follows after 2, 5 or 7 days",
-        "All included in the free 30-day Premium trial, no credit card",
+        "All included in the free 14-day Premium trial, no credit card",
       ],
     },
     faq: [
@@ -1158,7 +1158,7 @@ export const featurePages: FeaturePage[] = [
         "Approve several and send them one at a time (up to 10 at once, 80 a day)",
         "AI reply buttons beside X's own reply box",
         "VIP alerts when a VIP posts",
-        "All included in the free 30-day Premium trial, no credit card",
+        "All included in the free 14-day Premium trial, no credit card",
       ],
     },
     faq: [

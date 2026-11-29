@@ -54,7 +54,7 @@ export default function Page() {
       faqs={faqs}
       cta={{
         title: "Grow without tripping X's limits.",
-        body: "GrowX's auto follow runs at a human pace with random delays, breaks and hourly and daily caps, and backs off by itself after any warning from X. Free to start, with a 30-day Premium trial and no credit card.",
+        body: "GrowX's auto follow runs at a human pace with random delays, breaks and hourly and daily caps, and backs off by itself after any warning from X. Free to start, with a 14-day Premium trial and no credit card.",
       }}
       extraLd={[
         {

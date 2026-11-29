@@ -227,7 +227,7 @@ export const useCases: UseCase[] = [
         heading: "How many people should a new account follow per day?",
         paragraphs: [
           "Fewer than you think. GrowX installs on **Slow**, the free pace built to be gentle on new accounts: 50 to 120 seconds between follows, a 20-minute rest every 10 follows, up to 14 an hour and about 100 a day. Turn on **warm-up** too, so the daily cap starts at 60 and rises by 20 a day, and consider **active hours** (off by default, 08:00 to 23:30 when on) so the autopilot does not run all night.",
-          "The free 30-day Premium trial unlocks faster paces, but do not rush. Stay on Slow for the first week or two, and move to **Balanced** (about 280 a day) only after several clean days with no warnings. Turbo is meant for aged accounts. If X refuses follows for the day, GrowX holds just under the number X allowed for 24 hours. **No tool can promise zero risk on X**, so read [X follow limits and risks](/blog/mass-follow-twitter-limits) first.",
+          "The free 14-day Premium trial unlocks faster paces, but do not rush. Stay on Slow for the first week or two, and move to **Balanced** (about 280 a day) only after several clean days with no warnings. Turbo is meant for aged accounts. If X refuses follows for the day, GrowX holds just under the number X allowed for 24 hours. **No tool can promise zero risk on X**, so read [X follow limits and risks](/blog/mass-follow-twitter-limits) first.",
         ],
       },
       {
@@ -310,7 +310,7 @@ export const useCases: UseCase[] = [
         a: "Yes, it can, and new accounts tend to be treated more strictly. Following relevant people slowly, with breaks and daily caps, and pausing after any warning lowers the risk, but no tool can promise zero risk on X.",
       },
       {
-        q: "Should I start the 30-day Premium trial on a new account?",
+        q: "Should I start the 14-day Premium trial on a new account?",
         a: "You can. It is free, needs no credit card and starts by itself once your GrowX account is ready. It is linked to the first X account you run the autopilot with, so use the account you want to grow, and still start on Slow.",
       },
     ],

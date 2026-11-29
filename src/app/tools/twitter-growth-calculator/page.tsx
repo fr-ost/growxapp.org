@@ -36,7 +36,7 @@ export default function Page() {
       faqs={faqs}
       cta={{
         title: "See your real follow-back rate with GrowX.",
-        body: "GrowX's Who followed back page shows everyone who followed you back, how long it took and which source worked best, so your next estimate starts from real numbers. Free to start, with a 30-day Premium trial and no card.",
+        body: "GrowX's Who followed back page shows everyone who followed you back, how long it took and which source worked best, so your next estimate starts from real numbers. Free to start, with a 14-day Premium trial and no card.",
       }}
     >
       <h2 className="h-rule">The formula</h2>

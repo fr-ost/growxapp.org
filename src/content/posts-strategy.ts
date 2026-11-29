@@ -151,7 +151,7 @@ export const strategyPosts: Post[] = [
         id: "try",
         heading: "Put it into practice",
         blocks: [
-          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature free for 30 days, no credit card needed."),
+          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature free for 14 days, no credit card needed."),
         ],
       },
     ],
@@ -313,7 +313,7 @@ export const strategyPosts: Post[] = [
         id: "try",
         heading: "Give your next post a better chance",
         blocks: [
-          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature, including evergreen recycling and auto-plug, free for 30 days, no credit card needed."),
+          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature, including evergreen recycling and auto-plug, free for 14 days, no credit card needed."),
         ],
       },
     ],
@@ -476,7 +476,7 @@ export const strategyPosts: Post[] = [
         id: "try",
         heading: "Set up your posting rhythm",
         blocks: [
-          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature, including unlimited scheduling, free for 30 days, no credit card needed."),
+          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature, including unlimited scheduling, free for 14 days, no credit card needed."),
           { type: "p", text: "Once you know how often, decide when: GrowX's heat map shows your [best time to post on X](/features/best-time-to-post-on-twitter) from your own posts." },
         ],
       },
@@ -709,7 +709,7 @@ export const strategyPosts: Post[] = [
         id: "try",
         heading: "Start writing your next post",
         blocks: [
-          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature, including GrowX AI, free for 30 days, no credit card needed."),
+          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature, including GrowX AI, free for 14 days, no credit card needed."),
         ],
       },
     ],
@@ -872,7 +872,7 @@ export const strategyPosts: Post[] = [
         id: "try",
         heading: "Find your audience with GrowX",
         blocks: [
-          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature, including hashtag sources, free for 30 days, no credit card needed."),
+          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature, including hashtag sources, free for 14 days, no credit card needed."),
           { type: "p", text: "If you want to meet the people posting under a tag, GrowX can use the tag as a source: [follow Twitter users by hashtag or keyword](/features/follow-from-hashtags-and-search) (Premium), with your filters and a human pace." },
         ],
       },

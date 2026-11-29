@@ -18,7 +18,7 @@ describe("startTrial", () => {
     const { client, rpc } = fakeAdmin({ data: { started_at: "2026-10-09T00:00:00Z", expires_at: "2026-10-23T00:00:00Z" } });
     const r = await startTrial(client, { id: "u1", emailConfirmed: true });
     expect(r).toEqual({ ok: true, startedAt: "2026-10-09T00:00:00Z", expiresAt: "2026-10-23T00:00:00Z" });
-    expect(rpc).toHaveBeenCalledWith("start_trial", { p_user_id: "u1", p_days: 30 });
+    expect(rpc).toHaveBeenCalledWith("start_trial", { p_user_id: "u1", p_days: 14 });
   });
 
   it("maps repeat calls (unique violation on user) to already_used", async () => {

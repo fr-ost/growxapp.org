@@ -83,7 +83,7 @@ export const releases: Release[] = [
         title: "Paces",
         items: [
           "Safe is now Slow: about 100 follows a day, 50 to 120 seconds apart with a 20-minute break every 10 follows. Free forever",
-          "Balanced, Turbo and X Premium come with Premium and the 30-day trial. On Free a faster choice is kept, and used again once Premium is active. [How the paces work](/how-it-works)",
+          "Balanced, Turbo and X Premium come with Premium and the 14-day trial. On Free a faster choice is kept, and used again once Premium is active. [How the paces work](/how-it-works)",
         ],
       },
       {

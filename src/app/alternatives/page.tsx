@@ -51,7 +51,7 @@ const differences: { title: string; text: string }[] = [
   },
   {
     title: "Prepaid, no subscription",
-    text: "A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself, and every Premium feature can be tried free for 30 days first.",
+    text: "A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself, and every Premium feature can be tried free for 14 days first.",
   },
 ];
 

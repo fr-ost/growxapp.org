@@ -35,7 +35,7 @@ update this file first.
   - Turbo (Premium): 18-45 s, a 10-minute rest every 25, up to 40/hour, ~390/day (aged accounts)
   - X Premium (Premium): 12-32 s, an 8-minute rest every 35, up to 60/hour, ~800/day (accounts with X Premium only)
   - Custom: numbers faster than Slow are Premium
-  - Balanced, Turbo and X Premium are included in the 30-day Premium trial. On Free a faster saved choice is kept: GrowX runs at Slow, says so, and uses the saved choice again once Premium is active.
+  - Balanced, Turbo and X Premium are included in the 14-day Premium trial. On Free a faster saved choice is kept: GrowX runs at Slow, says so, and uses the saved choice again once Premium is active.
   - Up to 2.5.0 the first pace was **Safe** (45-110 s, ~150/day) and Balanced was free and the default. A saved Safe became Slow in 2.5.1. Never describe Safe or a free Balanced as current.
   - Cleanup's **unfollow** paces are separate and keep their names: Safe unfollow (free, 30/hour, 200/day) and Balanced unfollow (Premium, 45/hour, 320/day).
 - **X update fix (2.5.1)**: X changed its web app and refused the requests behind post sources (reposts, likes), replies and reading your posts; they work again, and GrowX now learns X's request ids, flags and newly required variables from X's own page and adapts by itself (each once, then remembered).
@@ -113,7 +113,7 @@ update this file first.
 - Data: settings, queue, history, posts and analytics stay in the browser (`chrome.storage`). Optional anonymous usage counts (random install id, version, coarse counts; no X data) can be switched off.
 
 ## Plans (website is the source of truth for prices)
-- Free forever. 30-day Premium trial: free, no credit card, once per account and once per X account. Since 27 Nov 2026 it **starts automatically** when a new account is ready (email confirmed, or Google sign-in); older accounts that never used it start it from the dashboard. No X account is needed to start it: it is bound to the first X account the account links (in practice the first autopilot run), and ends early if that X account already used a trial with another account (`supabase/migrations/20261127185031_auto_trial.sql`).
+- Free forever. 14-day Premium trial (30 days until 29 Nov 2026; trials started before then keep their 30 days, because each trial stores its own end date): free, no credit card, once per account and once per X account. Since 27 Nov 2026 it **starts automatically** when a new account is ready (email confirmed, or Google sign-in); older accounts that never used it start it from the dashboard. No X account is needed to start it: it is bound to the first X account the account links (in practice the first autopilot run), and ends early if that X account already used a trial with another account (`supabase/migrations/20261127185031_auto_trial.sql`).
 - Premium: $2.99 / 30 days (was $1.99 until 29 Nov 2026), $14.99 / 365 days, $59.99 lifetime ($29.99 for the first 100 lifetime buyers). Prepaid, no auto-renew. Paid in crypto via NOWPayments.
 
 ## Copy rules

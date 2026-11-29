@@ -100,7 +100,12 @@ export const PLAN_LENGTH: Record<PricingTierId, string> = {
 /** Early-bird lifetime price: the first EARLY_BIRD_LIMIT successful lifetime purchases pay this instead of the regular price. */
 export const EARLY_BIRD_LIMIT = 100;
 
-export const TRIAL_DAYS = 30;
+/**
+ * Length of the free Premium trial for NEW accounts (14 days since 29 Nov 2026; it was 30). Every trial stores its own
+ * expires_at when it starts (public.start_account_trial / start_trial receive p_days = TRIAL_DAYS), so trials that
+ * started before the change keep their 30 days.
+ */
+export const TRIAL_DAYS = 14;
 
 /** X accounts every GrowX account can link for free (mirrors public.x_account_base_slots() in the database). */
 export const BASE_X_ACCOUNT_SLOTS = 2;

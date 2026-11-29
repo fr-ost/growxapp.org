@@ -192,7 +192,7 @@ export const alternativePages: AlternativePage[] = [
           "Recreate your posting times as queue slots in **AI Creator Studio**, then move your next week of drafts across.",
           "Add three to five source accounts in your niche, or press **Find sources for me**, and start on the free Slow pace.",
           "After two weeks, read [Analytics](/features/twitter-analytics): who followed back, which topics and formats worked, and your best time to post.",
-          "Try every Premium feature free for 30 days, no credit card, before deciding whether you need it.",
+          "Try every Premium feature free for 14 days, no credit card, before deciding whether you need it.",
         ],
       },
       {
@@ -209,7 +209,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "Is there a free alternative to Tweet Hunter?",
-        a: "GrowX has a free plan forever with auto follow at the Slow pace, the scheduler with up to 10 posts waiting, analytics for your latest 30 posts, who followed back and 52 templates. Every Premium feature can be tried free for 30 days, no credit card.",
+        a: "GrowX has a free plan forever with auto follow at the Slow pace, the scheduler with up to 10 posts waiting, analytics for your latest 30 posts, who followed back and 52 templates. Every Premium feature can be tried free for 14 days, no credit card.",
       },
       {
         q: "Does GrowX need my X password?",
@@ -338,7 +338,7 @@ export const alternativePages: AlternativePage[] = [
           "Install GrowX, open x.com in the same Chrome profile and finish the setup wizard.",
           "Set your queue slots in **AI Creator Studio** to the times you used in Hypefury.",
           "Copy your best evergreen posts across. After a few weeks, use [analytics](/features/twitter-analytics) to pick which ones deserve evergreen slots.",
-          "Turn on evergreen recycling and auto-plug in the free 30-day Premium trial, and set the like threshold that suits your account.",
+          "Turn on evergreen recycling and auto-plug in the free 14-day Premium trial, and set the like threshold that suits your account.",
           "Queue a week of posts, then add growth: a few source accounts in your niche on the free Slow pace.",
         ],
       },
@@ -358,7 +358,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "Is there a free Hypefury alternative for X?",
-        a: "GrowX has a free plan forever with the scheduler (up to 10 posts waiting), best time to post, 52 templates and analytics for your latest 30 posts. Evergreen recycling and auto-plug are Premium, which you can try free for 30 days.",
+        a: "GrowX has a free plan forever with the scheduler (up to 10 posts waiting), best time to post, 52 templates and analytics for your latest 30 posts. Evergreen recycling and auto-plug are Premium, which you can try free for 14 days.",
       },
       {
         q: "Does GrowX post when my computer is off?",
@@ -631,7 +631,7 @@ export const alternativePages: AlternativePage[] = [
         ],
         bullets: [
           "**Free plan, forever:** auto follow at the Slow pace (about 100 a day), the scheduler with up to 10 posts waiting, analytics for your latest 30 posts, 7 days of unfollower history, fresh posts to reply to and cleanup runs of up to 200 accounts.",
-          "**30-day Premium trial:** every Premium feature free for 30 days, no credit card, once per account. It starts by itself when a new account is ready.",
+          "**14-day Premium trial:** every Premium feature free for 14 days, no credit card, once per account. It starts by itself when a new account is ready.",
           "**Premium, 30 days:** $2.99.",
           "**Premium, 365 days:** $14.99, about $1.25 a month.",
           "**Premium, lifetime:** $59.99 once. An early-bird price of $29.99 applies to the first 100 lifetime buyers while it lasts.",
@@ -653,7 +653,7 @@ export const alternativePages: AlternativePage[] = [
       {
         heading: "Three common cases",
         paragraphs: [
-          "**The new creator.** You post a few times a week and want your first 1,000 followers. The free plan covers auto follow at the Slow pace, up to 10 queued posts and basic analytics, so the cost can be $0. Add the 30-day trial when you want to try the AI writer and full analytics. See [how to get your first 1,000 followers](/blog/first-1000-followers-on-x).",
+          "**The new creator.** You post a few times a week and want your first 1,000 followers. The free plan covers auto follow at the Slow pace, up to 10 queued posts and basic analytics, so the cost can be $0. Add the 14-day trial when you want to try the AI writer and full analytics. See [how to get your first 1,000 followers](/blog/first-1000-followers-on-x).",
           "**The consistent poster.** You post daily and want unlimited scheduling, evergreen posts and the weekly report. Yearly Premium at $14.99 covers all of it, about $1.25 a month.",
           "**The long-term user.** You plan to use X seriously for years. Lifetime Premium is $59.99 once, about the same as four years of the yearly plan, with no renewals after that. The early-bird price of $29.99, while it lasts, equals two years.",
         ],
@@ -693,7 +693,7 @@ export const alternativePages: AlternativePage[] = [
           "**Day 2:** add three to five source accounts in your niche, or press **Find sources for me**, and start auto follow on the free **Slow** pace (or Balanced with Premium for an established account).",
           "**Day 3:** run a **Cleanup** scan and unfollow non-followers in small batches at the safe pace.",
           "**Day 4:** move your scheduled X posts into GrowX's queue and set your queue slots in **AI Creator Studio**.",
-          "**Day 5 to 7:** check Analytics (who followed back) and the source leaderboard, and drop weak sources. Use the free 30-day Premium trial, which starts with your account, to try the AI writer, smart score and full analytics.",
+          "**Day 5 to 7:** check Analytics (who followed back) and the source leaderboard, and drop weak sources. Use the free 14-day Premium trial, which starts with your account, to try the AI writer, smart score and full analytics.",
         ],
       },
     ],
@@ -704,7 +704,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "Is there a free Circleboom alternative?",
-        a: "Yes. GrowX has a free plan forever with auto follow at the Slow pace, up to 10 posts waiting in the queue, analytics for your latest 30 posts, 7 days of unfollower history and cleanup runs of up to 200 accounts. Every Premium feature can also be tried free for 30 days without a card.",
+        a: "Yes. GrowX has a free plan forever with auto follow at the Slow pace, up to 10 posts waiting in the queue, analytics for your latest 30 posts, 7 days of unfollower history and cleanup runs of up to 200 accounts. Every Premium feature can also be tried free for 14 days without a card.",
       },
       {
         q: "What is the main difference between Circleboom and GrowX?",
@@ -724,7 +724,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "How do I pay for GrowX?",
-        a: "Premium is paid in crypto through NOWPayments. The free plan and the 30-day trial need no payment at all.",
+        a: "Premium is paid in crypto through NOWPayments. The free plan and the 14-day trial need no payment at all.",
       },
       {
         q: "Does GrowX need my X password?",
@@ -851,7 +851,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Price: execution time vs. a growth plan",
         paragraphs: [
           "PhantomBuster's paid plans start at $69 a month (or $56 a month billed yearly) for Start, with Grow at $159 and Scale at $439 a month, each with a set amount of execution time, slots and credits. Its 14-day trial needs no card and moves to a Free plan afterwards. Prices checked on its pricing and help pages on 28 Nov 2026.",
-          "GrowX has a free plan forever and a free 30-day Premium trial, then Premium for $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid in crypto. See [pricing](/pricing) for what each plan includes.",
+          "GrowX has a free plan forever and a free 14-day Premium trial, then Premium for $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid in crypto. See [pricing](/pricing) for what each plan includes.",
         ],
       },
     ],
@@ -976,7 +976,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Price",
         paragraphs: [
           "Fedica's free plan schedules up to 10 posts at a time. Publish is $10 a month billed yearly or $15 month to month, Grow (which adds follower tracking) $19 or $29, and Research $79 or $129. Prices checked on its pricing page on 28 Nov 2026.",
-          "GrowX has a free plan forever and a free 30-day Premium trial, then Premium for $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid in crypto. See [pricing](/pricing).",
+          "GrowX has a free plan forever and a free 14-day Premium trial, then Premium for $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid in crypto. See [pricing](/pricing).",
         ],
       },
     ],
@@ -1101,7 +1101,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Price",
         paragraphs: [
           "SocialDog's Free plan is free forever. Personal is $9 a month billed yearly or $14 month to month, Professional $49 or $64, Business $149 or $199 and Enterprise $299 or $399, all excluding tax, with a 7-day free trial on paid plans. Prices checked on its English pricing page on 28 Nov 2026.",
-          "GrowX has a free plan forever and a free 30-day Premium trial, then Premium for $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid in crypto. See [pricing](/pricing).",
+          "GrowX has a free plan forever and a free 14-day Premium trial, then Premium for $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid in crypto. See [pricing](/pricing).",
         ],
       },
     ],

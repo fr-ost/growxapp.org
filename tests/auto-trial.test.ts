@@ -54,10 +54,10 @@ describe("which accounts get the trial automatically", () => {
 describe("startAccountTrial", () => {
   const admin = () => ({ rpc: (...a: unknown[]) => rpc(...a) }) as never;
 
-  it("calls start_account_trial with the verified user and the 30-day length", async () => {
+  it("calls start_account_trial with the verified user and the trial length (14 days for new trials)", async () => {
     rpc.mockResolvedValue({ data: { status: "started", started_at: "s", expires_at: "e" }, error: null });
     expect(await startAccountTrial(admin(), "u1")).toEqual({ status: "started", startedAt: "s", expiresAt: "e" });
-    expect(rpc).toHaveBeenCalledWith("start_account_trial", { p_user: "u1", p_days: 30 });
+    expect(rpc).toHaveBeenCalledWith("start_account_trial", { p_user: "u1", p_days: 14 });
   });
 
   it("passes through the database's answers and never invents one", async () => {

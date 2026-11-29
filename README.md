@@ -5,7 +5,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=22&amp;duration=3600&amp;pause=700&amp;color=FFB703&amp;center=true&amp;vCenter=true&amp;width=780&amp;height=48&amp;lines=Marketing+site+for+the+GrowX+Chrome+extension;Accounts%2C+30-day+trial+and+entitlement+API;Crypto+checkout+with+NOWPayments;Next.js+16+%C2%B7+Supabase+%C2%B7+Tailwind+CSS+4;Live+at+www.growxapp.org" />
   <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=22&amp;duration=3600&amp;pause=700&amp;color=6C2BD9&amp;center=true&amp;vCenter=true&amp;width=780&amp;height=48&amp;lines=Marketing+site+for+the+GrowX+Chrome+extension;Accounts%2C+30-day+trial+and+entitlement+API;Crypto+checkout+with+NOWPayments;Next.js+16+%C2%B7+Supabase+%C2%B7+Tailwind+CSS+4;Live+at+www.growxapp.org" />
-  <img width="780" alt="Marketing site for the GrowX Chrome extension. Accounts, a 30-day trial and an entitlement API. Crypto checkout with NOWPayments. Next.js 16, Supabase and Tailwind CSS 4. Live at www.growxapp.org." src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=22&amp;duration=3600&amp;pause=700&amp;color=6C2BD9&amp;center=true&amp;vCenter=true&amp;width=780&amp;height=48&amp;lines=Marketing+site+for+the+GrowX+Chrome+extension;Accounts%2C+30-day+trial+and+entitlement+API;Crypto+checkout+with+NOWPayments;Next.js+16+%C2%B7+Supabase+%C2%B7+Tailwind+CSS+4;Live+at+www.growxapp.org" />
+  <img width="780" alt="Marketing site for the GrowX Chrome extension. Accounts, a 14-day trial and an entitlement API. Crypto checkout with NOWPayments. Next.js 16, Supabase and Tailwind CSS 4. Live at www.growxapp.org." src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=22&amp;duration=3600&amp;pause=700&amp;color=6C2BD9&amp;center=true&amp;vCenter=true&amp;width=780&amp;height=48&amp;lines=Marketing+site+for+the+GrowX+Chrome+extension;Accounts%2C+30-day+trial+and+entitlement+API;Crypto+checkout+with+NOWPayments;Next.js+16+%C2%B7+Supabase+%C2%B7+Tailwind+CSS+4;Live+at+www.growxapp.org" />
 </picture>
 
 **The website, accounts and Premium backend for GrowX, the Chrome extension for growing on X (Twitter).**
@@ -33,7 +33,7 @@ This repository is the **GrowX website**: public marketing pages, user accounts,
 
 The extension (not this repo) is a desktop Chrome app, Chrome 116+, for growing on X (Twitter): smart auto-follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker and cleanup. It runs inside the person’s own signed-in x.com session, never asks for the X password, and does not use X OAuth. Claims about the extension belong in [`docs/PRODUCT_FACTS.md`](docs/PRODUCT_FACTS.md). GrowX is independent and is not affiliated with X Corp.
 
-**Status: live** at [www.growxapp.org](https://www.growxapp.org). Public pages, email and optional Google auth, one protected dashboard (plan, trial, X accounts, payments, account), the database schema with row-level security, a 30-day trial and an entitlement API are implemented. **Payments are live**: NOWPayments (crypto) hosted invoices with a verified IPN ([`docs/BILLING.md`](docs/BILLING.md)). The extension signs in with a GrowX account and checks `/api/entitlement`.
+**Status: live** at [www.growxapp.org](https://www.growxapp.org). Public pages, email and optional Google auth, one protected dashboard (plan, trial, X accounts, payments, account), the database schema with row-level security, a 14-day trial and an entitlement API are implemented. **Payments are live**: NOWPayments (crypto) hosted invoices with a verified IPN ([`docs/BILLING.md`](docs/BILLING.md)). The extension signs in with a GrowX account and checks `/api/entitlement`.
 
 Owner-approved product decisions live in [`docs/PRODUCT_REQUIREMENTS.md`](docs/PRODUCT_REQUIREMENTS.md).
 
@@ -43,7 +43,7 @@ Owner-approved product decisions live in [`docs/PRODUCT_REQUIREMENTS.md`](docs/P
 | --- | --- |
 | 🌐 **Marketing site** | Home, features, how it works, pricing, blog, FAQ, about, alternatives, press, what’s new, contact, and legal pages. |
 | 🔐 **Accounts** | Email sign-up with confirmation, Continue with Google (same account as the email), forgot-password and reset. Sessions are Supabase Auth cookies via `@supabase/ssr`. |
-| 🎛️ **Dashboard** | One protected page for plan, the 30-day trial, linked X accounts, payments and the account. `/account` redirects here. |
+| 🎛️ **Dashboard** | One protected page for plan, the 14-day trial, linked X accounts, payments and the account. `/account` redirects here. |
 | 🎟️ **Entitlement** | `GET /api/entitlement` for the website session or an extension bearer token. Fails closed. Contract in [`docs/API.md`](docs/API.md). |
 | ₿ **Crypto billing** | NOWPayments hosted invoices. The customer picks the coin. Premium is granted only after a verified IPN. |
 | 🧮 **Free tools** | Eight in-browser tools (shadowban checker, character counter, thread maker, engagement and follower-ratio calculators, bold text, templates, bio generator). No sign-up. Nothing typed is sent to GrowX. |
@@ -62,7 +62,7 @@ The website is the source of truth (`src/config/pricing.ts`). Prices are prepaid
 | Premium lifetime | $59.99 | One-time. **$29.99** for the first 100 successful lifetime purchases while the early-bird offer is on |
 | Extra X account slot | $0.99 | One-time, each. Every GrowX account links **2** X usernames for free |
 
-The 30-day Premium trial is free, needs no card, can be started once per account from the dashboard, and is tied to that account and its first permanently linked X username.
+The 14-day Premium trial is free, needs no card, can be started once per account from the dashboard, and is tied to that account and its first permanently linked X username.
 
 `EARLY_ADOPTER_ENABLED=false` forces the regular lifetime price. Any other value, including unset, leaves the early-bird price on (the admin console can still pause it). `.env.example` sets the kill switch locally. See [`docs/BILLING.md`](docs/BILLING.md).
 

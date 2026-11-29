@@ -184,7 +184,7 @@ export const pillarPosts: Post[] = [
             "**Replies:** the [AI Twitter reply generator](/features/twitter-reply-targets) lists fresh posts from your sources, your VIPs and anyone you add, ranked so you can reply early. Replying and liking by hand are free. AI reply drafts are Premium, and GrowX never replies by itself: you read and approve every reply.",
             "**Cleanup:** the [Twitter unfollow tool](/features/twitter-unfollow-tool) finds accounts that never followed you back or have gone quiet. On the free plan you can unfollow up to 200 per run at a safe pace.",
           ),
-          p("AI writing and automatic cleanup are Premium too, and you can try every Premium feature free for 30 days, with no credit card needed."),
+          p("AI writing and automatic cleanup are Premium too, and you can try every Premium feature free for 14 days, with no credit card needed."),
         ],
       },
     ],
@@ -194,7 +194,7 @@ export const pillarPosts: Post[] = [
       { q: "How fast can I follow people on X?", a: "X does not publish an exact number for its follow limits, and they can change without notice. Newer accounts tend to be treated more strictly. Spread follows across the day, stay slow on a new account, and stop for the day if X says you can't follow more. GrowX's free Slow pace aims for about 100 follows a day." },
       { q: "Can I grow on X without posting every day?", a: "Yes. Consistency matters more than volume, so three good posts a week that you keep up for months are worth more than a daily streak that stops after ten days. Write a few posts when you have time, schedule them for the hours your followers are online, and keep replying on the days you don't post." },
       { q: "Is it safe to use a growth tool on X?", a: "No tool can promise zero risk on X. Pick one that works in your own browser session, never asks for your X password, keeps a slow, human pace and stops when X shows a warning. Read X's rules yourself, because they can change, and remember that you stay responsible for how you use any tool." },
-      { q: "What does GrowX do for free?", a: "The free plan includes auto follow at the Slow pace (about 100 a day), up to 10 scheduled posts waiting, analytics for your latest 30 posts, who followed you back, the Growth Score and AI Growth Coach, 7 days of follower history, fresh posts to reply to by hand, the cleanup scan with up to 200 unfollows per run and List follow for 50 accounts at a time. AI writing, AI reply drafts and automatic cleanup are Premium, with a free 30-day trial and no credit card needed." },
+      { q: "What does GrowX do for free?", a: "The free plan includes auto follow at the Slow pace (about 100 a day), up to 10 scheduled posts waiting, analytics for your latest 30 posts, who followed you back, the Growth Score and AI Growth Coach, 7 days of follower history, fresh posts to reply to by hand, the cleanup scan with up to 200 unfollows per run and List follow for 50 accounts at a time. AI writing, AI reply drafts and automatic cleanup are Premium, with a free 14-day trial and no credit card needed." },
     ],
   },
 ];

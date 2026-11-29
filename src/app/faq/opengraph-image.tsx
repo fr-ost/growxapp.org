@@ -9,6 +9,6 @@ export default function Image() {
     kicker: "GrowX · FAQ",
     title: "Questions about GrowX, answered.",
     subtitle: "Plans and payments, the free trial, auto follow safety, the scheduler, GrowX AI, analytics and privacy.",
-    chips: ["Free plan forever", "30-day trial", "No X password"],
+    chips: ["Free plan forever", "14-day trial", "No X password"],
   });
 }

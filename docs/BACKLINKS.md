@@ -68,7 +68,7 @@ Submit once, with the same name and short description everywhere (consistent det
 
 **Name:** GrowX
 **Tagline (60 chars):** The all-in-one X (Twitter) growth tool for Chrome
-**Short description (160 chars):** Smart auto follow, a post scheduler, an on-device AI writer, analytics and an unfollower tracker for X (Twitter). Free plan, 30-day Premium trial.
+**Short description (160 chars):** Smart auto follow, a post scheduler, an on-device AI writer, analytics and an unfollower tracker for X (Twitter). Free plan, 14-day Premium trial.
 **Categories:** Social media, Twitter tools, Marketing, Chrome extensions, Productivity, AI writing
 
 **Long description:** use the "Long" text on https://www.growxapp.org/press (copy button).
@@ -84,7 +84,7 @@ Submit once, with the same name and short description everywhere (consistent det
 > - GrowX AI writer that runs on your own computer (no API key, drafts never leave your machine)
 > - Analytics, who unfollowed you, and reply targets to reply early
 >
-> It never asks for your X password. Free plan forever, and every Premium feature is free for 30 days with no card.
+> It never asks for your X password. Free plan forever, and every Premium feature is free for 14 days with no card.
 >
 > I'd love your feedback, especially on what to build next.
 

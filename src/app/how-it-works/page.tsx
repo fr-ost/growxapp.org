@@ -161,7 +161,7 @@ export default function HowItWorksPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-center text-xs text-muted">Slow is free forever; Balanced, Turbo and X Premium are part of Premium and the 30-day trial. No tool can promise zero risk on X; you remain responsible for following X&apos;s rules.</p>
+          <p className="mt-4 text-center text-xs text-muted">Slow is free forever; Balanced, Turbo and X Premium are part of Premium and the 14-day trial. No tool can promise zero risk on X; you remain responsible for following X&apos;s rules.</p>
         </Container>
       </Section>
 

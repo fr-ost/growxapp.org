@@ -46,7 +46,7 @@ export default function Page() {
       faqs={faqs}
       cta={{
         title: "Profile ready? Bring the right people to it.",
-        body: "GrowX follows people likely to follow you back, at a human pace, and helps you post steadily with a scheduler and your best time to post. Free to start, with a 30-day Premium trial and no card.",
+        body: "GrowX follows people likely to follow you back, at a human pace, and helps you post steadily with a scheduler and your best time to post. Free to start, with a 14-day Premium trial and no card.",
       }}
     >
       <h2 className="h-rule">How the score works</h2>

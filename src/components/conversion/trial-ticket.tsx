@@ -6,7 +6,7 @@ import s from "./trial-ticket.module.css";
 /**
  * The pricing hero's aside: a perforated "admission" ticket for the free Premium trial.
  * Decorative (aria-hidden): the same facts are stated in the hero copy. Solid white text on
- * bg-brand-deep only. The day count is a real product fact (TRIAL_DAYS = 30) and counts up once;
+ * bg-brand-deep only. The day count is a real product fact (TRIAL_DAYS, 14) and counts up once;
  * the sheen sweeps once; tilt follows a fine pointer (max 3deg). Everything else is static.
  */
 export function TrialTicket() {

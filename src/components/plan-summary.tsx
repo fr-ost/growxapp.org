@@ -50,9 +50,16 @@ function Ring({ value, max, label }: { value: number; max: number; label: string
   );
 }
 
+/** A trial's own length: trials started before 29 Nov 2026 run 30 days, newer ones TRIAL_DAYS. */
+function trialLength(e: Entitlement): number {
+  const { startedAt, expiresAt } = e.trial;
+  if (!startedAt || !expiresAt) return TRIAL_DAYS;
+  return Math.max(1, Math.round((Date.parse(expiresAt) - Date.parse(startedAt)) / 86_400_000));
+}
+
 export function PlanSummary({ e }: { e: Entitlement }) {
   const left = daysLeft(e);
-  const ringMax = e.plan === "TRIAL" ? TRIAL_DAYS : e.plan === "PRO_YEARLY" ? 365 : e.plan === "PRO_MONTHLY" ? 31 : 14;
+  const ringMax = e.plan === "TRIAL" ? trialLength(e) : e.plan === "PRO_YEARLY" ? 365 : e.plan === "PRO_MONTHLY" ? 31 : 14;
   return (
     <div className="space-y-5">
       {e.paymentWarning ? (

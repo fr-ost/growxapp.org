@@ -14,7 +14,7 @@ import { Container } from "@/components/ui/primitives";
 export function CtaBand({
   campaign,
   title = "Start growing on X today.",
-  body = "Install GrowX for free and create your account in under a minute. Try every Premium feature for 30 days: no credit card, no commitment.",
+  body = "Install GrowX for free and create your account in under a minute. Try every Premium feature for 14 days: no credit card, no commitment.",
 }: {
   /** The page, for the store link's UTM tag (see src/lib/cws.ts campaignFor). */
   campaign: string;

@@ -3,7 +3,7 @@ import { TierBadge } from "@/components/feature-lists";
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
 import { TrialTicket } from "@/components/conversion/trial-ticket";
-import { IconCheck, IconInfo } from "@/components/icons";
+import { IconCheck, IconInfo, IconSend } from "@/components/icons";
 import { PricingCards } from "@/components/pricing-cards";
 import { JsonLd, breadcrumbLd, faqLd, softwareLdFor, webPageLd } from "@/components/json-ld";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
@@ -21,8 +21,8 @@ const lifetime = getTier("PRO_LIFETIME");
 const save = yearlySavings();
 
 export const metadata = pageMetadata({
-  title: "GrowX Pricing: Free Plan, Premium & 30-Day Trial",
-  description: `GrowX is free forever. Premium Yearly is ${yearly.priceLabel}, ${save.pct}% less than paying monthly. Lifetime is ${lifetime.earlyBird?.priceLabel} for the first 100 buyers. Free 30-day trial, no card.`,
+  title: "GrowX Pricing: Free Plan, Premium & 14-Day Trial",
+  description: `GrowX is free forever. Premium Yearly is ${yearly.priceLabel}, ${save.pct}% less than paying monthly. Lifetime is ${lifetime.earlyBird?.priceLabel} for the first 100 buyers. Free 14-day trial, no card.`,
   path: "/pricing", defaultImage: false,
   keywords: ["GrowX pricing", "GrowX Premium", "free Twitter growth tool", "free Twitter scheduler", "Twitter growth tool pricing", "free X auto follow"],
 });
@@ -46,7 +46,7 @@ export default function PricingPage() {
       <JsonLd
         data={[
           breadcrumbLd([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }]),
-          webPageLd({ path: "/pricing", name: "GrowX pricing", description: "The GrowX Free plan and Premium for 30 days, 365 days or lifetime, paid in crypto, with a free 30-day trial." }),
+          webPageLd({ path: "/pricing", name: "GrowX pricing", description: "The GrowX Free plan and Premium for 30 days, 365 days or lifetime, paid in crypto, with a free 14-day trial." }),
           faqLd(faqs),
           // Every plan and the trust strip's rating are on this page.
           softwareLdFor(),
@@ -71,11 +71,15 @@ export default function PricingPage() {
               <p>
                 <strong className="text-text">Pay with crypto (ETH and BNB Smart Chain / BEP20).</strong> You choose the coin on the payment page. Monthly and yearly plans are prepaid and don&apos;t renew automatically. Premium activates once your payment is confirmed.
               </p>
-              <p className="mt-2">
-                <strong className="text-text">No crypto?</strong> Don&apos;t worry:{" "}
-                <a href={site.telegram[0].href} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
-                  message us on Telegram
-                </a> and we&apos;ll help you pay another way.
+              <p className="mt-3 flex items-start gap-2.5 rounded-xl bg-accent-soft px-3.5 py-2.5 font-bold text-accent-ink ring-1 ring-accent/25">
+                <IconSend size={17} className="mt-0.5 shrink-0" />
+                <span>
+                  No crypto? Don&apos;t worry:{" "}
+                  <a href={site.telegram[0].href} target="_blank" rel="noopener noreferrer" className="underline decoration-2 underline-offset-4 hover:text-accent">
+                    message us on Telegram
+                  </a>{" "}
+                  and we&apos;ll help you pay another way.
+                </span>
               </p>
               <p aria-hidden="true" className="mt-2.5 flex flex-wrap gap-2">
                 {["ETH", "BNB Smart Chain · BEP20"].map((c) => (

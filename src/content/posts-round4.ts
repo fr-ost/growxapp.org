@@ -15,7 +15,7 @@ const note = (text: string): Block => ({ type: "note", text });
 
 const DATE = "2026-11-07";
 const TRY =
-  "GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature free for 30 days, no credit card needed.";
+  "GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature free for 14 days, no credit card needed.";
 
 export const round4Posts: Post[] = [
   {
@@ -117,7 +117,7 @@ export const round4Posts: Post[] = [
     faq: [
       { q: "Is Typefully or Tweet Hunter better?", a: "They suit different people. Typefully is focused on writing and scheduling across several networks; Tweet Hunter is an X content suite with an inspiration library and automation. Try both with your own drafts." },
       { q: "What is a good Typefully alternative for growth?", a: "If you want to grow your audience, not only publish, GrowX adds smart auto follow, List follow, an AI Reply Assistant, an unfollower tracker and cleanup on top of a scheduler and an on-device AI writer." },
-      { q: "Is there a free alternative to Tweet Hunter?", a: "GrowX has a free plan forever with auto follow at the Slow pace, the scheduler with up to 10 posts waiting, analytics for your latest 30 posts and 52 templates. Every Premium feature can be tried free for 30 days." },
+      { q: "Is there a free alternative to Tweet Hunter?", a: "GrowX has a free plan forever with auto follow at the Slow pace, the scheduler with up to 10 posts waiting, analytics for your latest 30 posts and 52 templates. Every Premium feature can be tried free for 14 days." },
       { q: "Can I use GrowX together with Typefully?", a: "Yes. Just let only one tool post a given post, so nothing goes out twice." },
     ],
   },

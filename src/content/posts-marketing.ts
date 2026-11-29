@@ -180,7 +180,7 @@ export const marketingPosts: Post[] = [
         id: "try",
         heading: "Put your plan into action",
         blocks: [
-          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature free for 30 days, no credit card needed."),
+          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature free for 14 days, no credit card needed."),
         ],
       },
     ],
@@ -354,7 +354,7 @@ export const marketingPosts: Post[] = [
         id: "try",
         heading: "Earn your next likes",
         blocks: [
-          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature free for 30 days, no credit card needed."),
+          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature free for 14 days, no credit card needed."),
         ],
       },
     ],
@@ -532,7 +532,7 @@ export const marketingPosts: Post[] = [
         id: "try",
         heading: "Start tracking your reach",
         blocks: [
-          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature, including Full analytics, free for 30 days, no credit card needed."),
+          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature, including Full analytics, free for 14 days, no credit card needed."),
         ],
       },
     ],
@@ -712,7 +712,7 @@ export const marketingPosts: Post[] = [
         id: "try",
         heading: "Write your next shareable post",
         blocks: [
-          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature, including evergreen recycling, free for 30 days, no credit card needed."),
+          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature, including evergreen recycling, free for 14 days, no credit card needed."),
         ],
       },
     ],
@@ -874,7 +874,7 @@ export const marketingPosts: Post[] = [
         id: "try",
         heading: "Keep the conversations going",
         blocks: [
-          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature, including VIP alerts, free for 30 days, no credit card needed."),
+          p("GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature, including VIP alerts, free for 14 days, no credit card needed."),
         ],
       },
     ],

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { AppShell, Panel } from "@/components/app-shell";
 import { StartCryptoCheckout } from "@/components/billing/start-checkout";
-import { IconLock } from "@/components/icons";
+import { IconLock, IconSend } from "@/components/icons";
 import { LinkButton } from "@/components/ui/button";
 import { Notice } from "@/components/ui/primitives";
 import { getProduct, isPurchasableProduct, minorToDecimal, type ProductId } from "@/lib/billing/catalog";
@@ -65,12 +65,17 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
           ) : null}
           <Notice tone="info" title="Pay with the coin you prefer">
             On the next page you choose the cryptocurrency (Ethereum and BNB Smart Chain / BEP20 coins). The exact coin amount for {price} is calculated there.
-            {p.cryptoPeriodDays ? " Crypto plans do not renew automatically and nothing is ever debited from your wallet." : ""}{" "}
-            No crypto?{" "}
-            <a href={site.telegram[0].href} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
-              Message us on Telegram
-            </a>{" "}
-            and we&apos;ll help you pay another way.
+            {p.cryptoPeriodDays ? " Crypto plans do not renew automatically and nothing is ever debited from your wallet." : ""}
+            <strong className="mt-2.5 flex items-start gap-2 font-bold">
+              <IconSend size={16} className="mt-0.5 shrink-0" />
+              <span>
+                No crypto?{" "}
+                <a href={site.telegram[0].href} target="_blank" rel="noopener noreferrer" className="underline decoration-2 underline-offset-4">
+                  Message us on Telegram
+                </a>{" "}
+                and we&apos;ll help you pay another way.
+              </span>
+            </strong>
           </Notice>
           {user.email_confirmed_at ? (
             <StartCryptoCheckout product={requested} />

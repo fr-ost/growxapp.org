@@ -100,7 +100,7 @@ export const jobPages: JobPage[] = [
       },
       {
         q: "Is it free to follow the followers of another account?",
-        a: "Yes. Sources, the follow-back score, core filters and the Slow pace (about 100 follows a day) are free forever. Premium adds faster paces, the smart score, more source types and advanced filters, and every new GrowX account gets a 30-day Premium trial with no card.",
+        a: "Yes. Sources, the follow-back score, core filters and the Slow pace (about 100 follows a day) are free forever. Premium adds faster paces, the smart score, more source types and advanced filters, and every new GrowX account gets a 14-day Premium trial with no card.",
       },
       {
         q: "How many source accounts should I add?",
@@ -208,7 +208,7 @@ export const jobPages: JobPage[] = [
       },
       {
         q: "Is this a free feature?",
-        a: "Post sources are part of Premium. You can try them in the free 30-day Premium trial, which starts when you create a GrowX account, with no card. On the free plan you can follow the newest followers of any account you add as a source.",
+        a: "Post sources are part of Premium. You can try them in the free 14-day Premium trial, which starts when you create a GrowX account, with no card. On the free plan you can follow the newest followers of any account you add as a source.",
       },
       {
         q: "Which works better, replies or likes?",
@@ -489,7 +489,7 @@ export const jobPages: JobPage[] = [
     primaryKeyword: "Twitter auto unfollow non-followers",
     seoTitle: "Twitter Auto Unfollow Non-Followers: Safe Cleanup",
     description:
-      "Twitter auto unfollow for non-followers: GrowX unfollows its own follows that didn't follow back after 2, 5 or 7 days, at a safe pace. Premium, 30-day trial.",
+      "Twitter auto unfollow for non-followers: GrowX unfollows its own follows that didn't follow back after 2, 5 or 7 days, at a safe pace. Premium, 14-day trial.",
     keywords: [
       "Twitter auto unfollow non-followers",
       "auto unfollow Twitter",
@@ -787,7 +787,7 @@ export const jobPages: JobPage[] = [
       {
         heading: "Free vs Premium: how many accounts per run",
         paragraphs: [
-          "On the **free plan**, a run handles up to **200** selected accounts at the **Safe** pace, which stops at 30 unfollows an hour and 200 a day. With **Premium**, **bulk unfollow** adds select all, up to **5,000** accounts in one run, and the **Balanced** pace of up to 45 an hour and 320 a day. Premium is included in the free 30-day trial.",
+          "On the **free plan**, a run handles up to **200** selected accounts at the **Safe** pace, which stops at 30 unfollows an hour and 200 a day. With **Premium**, **bulk unfollow** adds select all, up to **5,000** accounts in one run, and the **Balanced** pace of up to 45 an hour and 320 a day. Premium is included in the free 14-day trial.",
           "The caps make the timing easy to work out. A list of 1,000 accounts takes at least five days at the Safe pace and a little over three at Balanced. On the free plan that is five runs of 200; on Premium it can be one run that spreads itself over those days.",
         ],
       },
@@ -848,7 +848,7 @@ export const jobPages: JobPage[] = [
       },
       {
         q: "Can I mass unfollow on Twitter for free?",
-        a: "Yes, up to 200 accounts per run at the Safe pace. Premium adds select all, up to 5,000 accounts per run, and the Balanced pace, all included in the free 30-day trial.",
+        a: "Yes, up to 200 accounts per run at the Safe pace. Premium adds select all, up to 5,000 accounts per run, and the Balanced pace, all included in the free 14-day trial.",
       },
       {
         q: "Can mass unfollowing get my account restricted?",
@@ -1427,7 +1427,7 @@ export const jobPages: JobPage[] = [
       {
         heading: "What you need",
         paragraphs: [
-          "The reply buttons are part of Premium, and every new GrowX account gets a free 30-day Premium trial with no card. GrowX AI needs a recent desktop Chrome with enough memory and disk space, and Chrome downloads its AI model once. Read the [AI tweet writer](/features/ai-tweet-writer) page for what GrowX AI can do elsewhere.",
+          "The reply buttons are part of Premium, and every new GrowX account gets a free 14-day Premium trial with no card. GrowX AI needs a recent desktop Chrome with enough memory and disk space, and Chrome downloads its AI model once. Read the [AI tweet writer](/features/ai-tweet-writer) page for what GrowX AI can do elsewhere.",
         ],
       },
       {
@@ -1472,7 +1472,7 @@ export const jobPages: JobPage[] = [
       },
       {
         q: "Are the reply buttons free?",
-        a: "They are part of Premium. On the free plan, a click shows the Premium offer. Every new account gets a free 30-day Premium trial with no card.",
+        a: "They are part of Premium. On the free plan, a click shows the Premium offer. Every new account gets a free 14-day Premium trial with no card.",
       },
       {
         q: "Can I set the tone, length and approach?",
@@ -1599,7 +1599,7 @@ export const jobPages: JobPage[] = [
       },
       {
         q: "Is Follower quality free?",
-        a: "It is part of Premium, and every new GrowX account gets a free 30-day Premium trial with no card. The follower tracker with 7 days of history is free.",
+        a: "It is part of Premium, and every new GrowX account gets a free 14-day Premium trial with no card. The follower tracker with 7 days of history is free.",
       },
       {
         q: "How often should I check follower quality?",
@@ -1782,7 +1782,7 @@ export const jobPages: JobPage[] = [
         heading: "How X accounts work in GrowX",
         paragraphs: [
           "GrowX never asks for an X password. It works inside the x.com session you are signed in to in Chrome, so it acts as whichever X account is signed in there. Your GrowX account keeps a list of the X usernames you use it with: 2 for free, plus one more for every extra slot ($0.99, one-time).",
-          "Linking is deliberate: you confirm each username, and a linked username is permanent, so it cannot be changed without contacting support. A username can be linked to only one GrowX account. The free 30-day Premium trial is once per GrowX account and once per X account.",
+          "Linking is deliberate: you confirm each username, and a linked username is permanent, so it cannot be changed without contacting support. A username can be linked to only one GrowX account. The free 14-day Premium trial is once per GrowX account and once per X account.",
         ],
       },
       {
@@ -1856,7 +1856,7 @@ export const jobPages: JobPage[] = [
       },
       {
         q: "Does each X account get its own free trial?",
-        a: "The free 30-day Premium trial is once per GrowX account and once per X account. It ends early if the X account already used a trial with another GrowX account.",
+        a: "The free 14-day Premium trial is once per GrowX account and once per X account. It ends early if the X account already used a trial with another GrowX account.",
       },
       {
         q: "Can two GrowX accounts share one X account?",

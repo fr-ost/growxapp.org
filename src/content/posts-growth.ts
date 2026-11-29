@@ -17,7 +17,7 @@ const table = (caption: string, head: string[], ...rows: string[][]): Block => (
 const qa = (q: string, a: string) => ({ q, a });
 
 const DATE = "2026-10-25";
-const TRY = "GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature free for 30 days, no credit card needed. See the [plans](/pricing) or read [how GrowX works](/how-it-works).";
+const TRY = "GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature free for 14 days, no credit card needed. See the [plans](/pricing) or read [how GrowX works](/how-it-works).";
 
 export const growthPosts: Post[] = [
   {
@@ -132,7 +132,7 @@ export const growthPosts: Post[] = [
       qa("Can I really get 1,000 followers in 30 days?", "Some accounts do and many do not. It depends on niche, content quality, consistency and how targeted your following is. Use the plan as a structure and measure your own progress instead of expecting a fixed result."),
       qa("Which GrowX pace should a new account use?", "Start with Slow, the free pace, and turn on warm-up. Consider turning on active hours as well, since they are off by default. With Premium, move to Balanced after several clean days with no warnings from X."),
       qa("How many source profiles do I need?", "Three to five close matches are enough to start, or let Find sources for me suggest some. Add more only when the source leaderboard shows the existing ones are running dry or performing poorly."),
-      qa("Do I need Premium for this plan?", "No. The plan works on the free plan: the Slow pace (about 100 follows a day), core filters, up to 10 queued posts, analytics for your latest 30 posts and 7 days of follower history. The 30-day Premium trial adds the faster paces, the smart score, unlimited scheduling, GrowX AI and full analytics if you want to try them."),
+      qa("Do I need Premium for this plan?", "No. The plan works on the free plan: the Slow pace (about 100 follows a day), core filters, up to 10 queued posts, analytics for your latest 30 posts and 7 days of follower history. The 14-day Premium trial adds the faster paces, the smart score, unlimited scheduling, GrowX AI and full analytics if you want to try them."),
       qa("What if people follow but do not engage?", "Followers who never see anything they like will not stay. Keep posting for one clear audience, reply to the people who do engage, and check What works in Analytics to see which topics and formats get a response."),
     ],
   },
@@ -213,7 +213,7 @@ export const growthPosts: Post[] = [
             ["**Turbo**", "Premium", "18 to 45 seconds", "10 minutes every 25 follows", "Up to 40", "About 390", "Aged accounts with a clean record"],
             ["**X Premium pace**", "Premium", "12 to 32 seconds", "8 minutes every 35 follows", "Up to 60", "About 800", "Only accounts with X's own Premium subscription, which have higher limits on X"],
           ),
-          p("These are the extension's own caps; X also enforces limits that it can change at any time. Balanced, Turbo and the X Premium pace are included in the free 30-day Premium trial."),
+          p("These are the extension's own caps; X also enforces limits that it can change at any time. Balanced, Turbo and the X Premium pace are included in the free 14-day Premium trial."),
         ],
       },
       {
@@ -391,7 +391,7 @@ export const growthPosts: Post[] = [
         id: "price",
         heading: "7. Can you try it without paying?",
         blocks: [
-          p("GrowX has a free plan for daily use: the Slow pace (about 100 follows a day), core filters, the scheduler with up to 10 queued posts, analytics for your latest 30 posts, 7 days of follower history and cleanup of up to 200 accounts per run. Every new account gets a 30-day Premium trial with no credit card. It starts by itself once you confirm your email or continue with Google."),
+          p("GrowX has a free plan for daily use: the Slow pace (about 100 follows a day), core filters, the scheduler with up to 10 queued posts, analytics for your latest 30 posts, 7 days of follower history and cleanup of up to 200 accounts per run. Every new account gets a 14-day Premium trial with no credit card. It starts by itself once you confirm your email or continue with Google."),
           p("Premium adds the Balanced, Turbo and X Premium paces, advanced filters, list import, the smart score, more source types, auto-replace for weak sources, unlimited scheduling, evergreen recycling, auto-plug, GrowX AI, full analytics and follower history, VIP alerts, a workspace per X account, bulk unfollow of up to 5,000, a Balanced unfollow pace and automatic cleanup. Plans are prepaid with no automatic renewal. See [pricing](/pricing)."),
         ],
       },
@@ -439,7 +439,7 @@ export const growthPosts: Post[] = [
             "**AI Creator Studio**: posts and threads, a scheduler with queue slots, a best-time heat map, 52 templates, the AI Reply Assistant and a People list with tags, notes and VIPs; GrowX AI on Premium.",
             "**Analytics**: who followed back, Growth Score 2.0 and an AI Growth Coach, post analytics, a follower and unfollower tracker, top fans, goals, streaks and milestones.",
             "**Cleanup**: a scan for inactive and not-following-back accounts, with paced unfollowing.",
-            "A free plan, a 30-day Premium trial without a credit card and prepaid Premium plans.",
+            "A free plan, a 14-day Premium trial without a credit card and prepaid Premium plans.",
           ),
           p("If that matches what you need, the quickest way to know is to try it on the free plan. If it does not, the checklist above will help you evaluate the next tool the same way."),
         ],
@@ -451,7 +451,7 @@ export const growthPosts: Post[] = [
       },
     ],
     faq: [
-      qa("Is GrowX free?", "Yes. The free plan includes the Slow pace (about 100 follows a day), core filters, the scheduler with up to 10 queued posts, analytics for your latest 30 posts, 7 days of follower history and cleanup of up to 200 per run. You can try every Premium feature free for 30 days without a credit card."),
+      qa("Is GrowX free?", "Yes. The free plan includes the Slow pace (about 100 follows a day), core filters, the scheduler with up to 10 queued posts, analytics for your latest 30 posts, 7 days of follower history and cleanup of up to 200 per run. You can try every Premium feature free for 14 days without a credit card."),
       qa("Does GrowX need my X password?", "No. It works in your own signed-in x.com session and does not use X OAuth or store your X login."),
       qa("Does GrowX work on mobile?", "No. It is an extension for desktop Chrome (version 116 or later) on Windows, macOS, Linux and ChromeOS."),
       qa("How is GrowX different from a simple auto follow script?", "A simple script usually only follows. GrowX is a full X growth tool: its smart auto follow chooses who to follow with sources, filters and a follow-back score and follows at a human pace with caps and stops, and it also includes a post scheduler, an on-device AI writer (Premium), post analytics, an unfollower tracker, an AI Reply Assistant and cleanup tools."),

@@ -36,7 +36,7 @@ export default function Page() {
       faqs={faqs}
       cta={{
         title: "A good name deserves a growing account.",
-        body: "GrowX brings the right people to your new profile with auto follow, and helps you post steadily with a scheduler and an on-device AI writer. Free to start, with a 30-day Premium trial and no card.",
+        body: "GrowX brings the right people to your new profile with auto follow, and helps you post steadily with a scheduler and an on-device AI writer. Free to start, with a 14-day Premium trial and no card.",
       }}
     >
       <h2 className="h-rule">What makes a good X username</h2>

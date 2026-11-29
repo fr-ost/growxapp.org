@@ -91,5 +91,5 @@ async function legacyStartTrial(userId: string): Promise<FormState> {
   if (!result.ok) return { message: TRIAL_MESSAGES[result.reason] + (result.detail ? ` (reference: start_trial/${result.detail})` : "") };
 
   revalidatePath("/dashboard");
-  return { ok: true, message: "Your 30-day Premium trial has started." };
+  return { ok: true, message: `Your ${TRIAL_DAYS}-day Premium trial has started.` };
 }

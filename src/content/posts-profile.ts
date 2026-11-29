@@ -12,7 +12,7 @@ const note = (text: string): Block => ({ type: "note", text });
 
 const DATE = "2026-10-30";
 const TRY =
-  "GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature free for 30 days, no credit card needed.";
+  "GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature free for 14 days, no credit card needed.";
 
 export const profilePosts: Post[] = [
   {

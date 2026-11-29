@@ -86,7 +86,7 @@ export function PricingCards() {
                     <LinkButton href="/signup" variant="secondary" className="w-full">
                       Start free
                     </LinkButton>
-                    <p className="text-xs font-semibold text-text-2">Then try Premium free for 30 days. No credit card.</p>
+                    <p className="text-xs font-semibold text-text-2">Then try Premium free for 14 days. No credit card.</p>
                   </div>
                 ) : (
                   <BuyButtons product={t.id as ProductId} primary={!!t.highlight} />
