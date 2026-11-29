@@ -99,7 +99,7 @@ export const insightPosts: Post[] = [
         heading: "Way 4: Read the not following back list in a cleanup scan",
         blocks: [
           p("A tracker shows who left. A cleanup scan shows the other side: everyone **you** follow who does not follow you. GrowX's Cleanup scan, which is free, compares who you follow with who follows you and lists the accounts that do not follow back. Anyone who unfollowed you but whom you still follow lands on that list, even if they left before you installed GrowX."),
-          p("It is the right view when the question behind \"who unfollowed me\" is really \"who should I stop following\". You choose who to unfollow from that list; nothing happens until you select accounts and start a run."),
+          p("It is the right view when the question behind \"who unfollowed me\" is really \"who should I stop following\". The [Twitter follow back checker](/features/twitter-follow-back-checker) explains the list, and you choose who to unfollow; nothing happens until you select accounts and start a run."),
         ],
       },
       {

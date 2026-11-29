@@ -961,7 +961,7 @@ export const featurePages: FeaturePage[] = [
           "Pace matters as much as the list. Unfollows go out one at a time within the hourly and daily caps, and the run stops on a rate limit, a warning, a sign-out or a lock rather than working around it. Avoid following heavily and unfollowing heavily on the same day: alternate, and keep both paced. A few habits to avoid:",
         ],
         bullets: [
-          "Unfollowing everyone in one sitting. Spread a big list across days with the paced runner.",
+          "Unfollowing everyone in one sitting. Spread a big list across days with the paced runner, or see [mass unfollow on Twitter](/features/mass-unfollow-twitter) for how batches work.",
           "Unfollowing people within hours of following them. Give them a week or two to notice and decide.",
           "Bulk unfollowing from a scan marked unverified. Review those accounts one by one or run the scan again.",
           "Unfollowing accounts you rely on, such as customers, partners and sources of news, just because they do not follow back.",

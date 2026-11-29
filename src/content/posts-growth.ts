@@ -276,7 +276,7 @@ export const growthPosts: Post[] = [
         id: "unfollow",
         heading: "Mass following needs careful tidying",
         blocks: [
-          p("Give new follows a week or two, then review who did not follow back. Do it gradually rather than in one burst: GrowX's cleanup unfollows one account at a time at a safe pace of up to 30 an hour and 200 a day, and re-checks each account right before unfollowing it. On Premium, **automatic cleanup** can unfollow GrowX's own follows that did not follow back after 2, 5 or 7 days, only during autopilot breaks and within the same caps; it never touches accounts you followed yourself or imported. The [Twitter unfollow tool](/features/twitter-unfollow-tool) page shows how to unfollow non-followers safely."),
+          p("Give new follows a week or two, then review who did not follow back. Do it gradually rather than in one burst: GrowX's cleanup unfollows one account at a time at a safe pace of up to 30 an hour and 200 a day, and re-checks each account right before unfollowing it. On Premium, **automatic cleanup** can unfollow GrowX's own follows that did not follow back after 2, 5 or 7 days, only during autopilot breaks and within the same caps; it never touches accounts you followed yourself or imported. The [Twitter unfollow tool](/features/twitter-unfollow-tool) page shows how to unfollow non-followers safely, and [mass unfollow on X](/features/mass-unfollow-twitter) covers big batches."),
           p("It also helps to watch the other direction. The [unfollower tracker](/features/twitter-unfollower-tracker) records once a day who followed and who unfollowed you, so you can see whether a following campaign brings people who stay or people who leave after a few days."),
         ],
       },

@@ -24,6 +24,8 @@ export const JOB_SLUGS = [
   "bulk-follow-twitter",
   "auto-unfollow-non-followers",
   "unfollow-inactive-twitter-accounts",
+  "mass-unfollow-twitter",
+  "twitter-follow-back-checker",
   "twitter-follower-tracker",
   "twitter-thread-scheduler",
   "best-time-to-post-on-twitter",

@@ -446,7 +446,7 @@ export const round5Posts: Post[] = [
             "**A following list that no longer reflects you.** Who you follow is public. A list full of abandoned accounts says less about your interests than a current one.",
             "**Accounts that can change hands.** An abandoned account can later be taken over or renamed and start posting things you'd rather not have in your following list.",
           ),
-          p("This guide is about accounts that **stopped posting**. Removing people who never followed you back is a separate job: check who doesn't follow you back with a cleanup scan, then unfollow them at a safe pace."),
+          p("This guide is about accounts that **stopped posting**. Removing people who never followed you back is a separate job: check who doesn't follow you back with the [Twitter follow back checker](/features/twitter-follow-back-checker), then unfollow them at a safe pace."),
         ],
       },
       {
@@ -527,7 +527,7 @@ export const round5Posts: Post[] = [
             "**Free plan**: the scan, the Inactive and Not following back views, review and up to **200 unfollows per run** at the Safe pace of up to 30 an hour and 200 a day.",
             "**Premium**: select-all **bulk unfollow** of up to 5,000 accounts in one run, and a **Balanced unfollow pace** of up to 45 an hour and 320 a day.",
           ),
-          p("A bigger run doesn't go faster than its pace. At the Safe pace, 600 inactive accounts take at least three days to clear; at Balanced, about two. That is deliberate: unfollowing hundreds of accounts in one sitting is the kind of burst X watches for. The runner also stops on a rate limit, a warning, a sign-out or a lock instead of pushing through. The [Twitter unfollow tool](/features/twitter-unfollow-tool) page has the details."),
+          p("A bigger run doesn't go faster than its pace. At the Safe pace, 600 inactive accounts take at least three days to clear; at Balanced, about two. That is deliberate: unfollowing hundreds of accounts in one sitting is the kind of burst X watches for. The runner also stops on a rate limit, a warning, a sign-out or a lock instead of pushing through. The [Twitter unfollow tool](/features/twitter-unfollow-tool) page has the details, and [mass unfollow on Twitter](/features/mass-unfollow-twitter) shows how a big run is split into batches."),
           note("Avoid heavy following and heavy unfollowing on the same day, and spread big cleanups over several days. No tool can promise zero risk on X."),
         ],
       },
