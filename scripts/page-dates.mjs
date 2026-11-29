@@ -29,12 +29,27 @@ const fileDate = (path) => (dirty(path) ? today : git("log", "-1", "--format=%cs
 const newest = (dates) => dates.filter(Boolean).sort().at(-1);
 const filesIn = (dir) => (existsSync(`${root}${dir}`) ? readdirSync(`${root}${dir}`).map((f) => `${dir}/${f}`) : []);
 
-/** The newest commit touching one entry of a content file, found by the lines of that entry (`git log -L`). */
+/**
+ * Lines of an entry that are not shown on the entry's own page: the card text (`blurb`) appears on hubs, menus and
+ * other pages' cards, so editing it does not change the page itself and must not move its lastmod.
+ */
+const OFF_PAGE = /^[+-]\s*blurb: /;
+
+/**
+ * The newest commit that changed the page content of one entry of a content file, found by the lines of that entry
+ * (`git log -L`), skipping commits that only touched off-page lines (OFF_PAGE).
+ */
 function entryDate(file, slug) {
   const range = `/slug: "${slug}"/,/^  },$/:${file}`;
   try {
-    const committed = git("log", "-1", "--format=%cs", "-s", "-L", range);
-    return dirty(file) && git("diff", "HEAD", "--", file).includes(slug) ? today : committed;
+    const log = git("log", "--format=@@commit %cs", "-L", range);
+    for (const chunk of log.split("@@commit ").slice(1)) {
+      const changed = chunk.split("\n").filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---) /.test(l));
+      if (changed.length && changed.every((l) => OFF_PAGE.test(l))) continue;
+      const committed = chunk.slice(0, 10);
+      return dirty(file) && git("diff", "HEAD", "--", file).includes(slug) ? today : committed;
+    }
+    return fileDate(file);
   } catch {
     return fileDate(file);
   }
