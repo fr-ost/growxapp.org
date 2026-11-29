@@ -73,7 +73,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "How do I pay?",
-        a: "With cryptocurrency through a secure NOWPayments invoice page, where you choose the coin: Ethereum (ETH) and BNB Smart Chain (BEP20) coins. Premium turns on automatically once your payment is confirmed on the network.",
+        a: "With cryptocurrency through a secure NOWPayments invoice page, where you choose the coin: Ethereum (ETH) and BNB Smart Chain (BEP20) coins. Premium turns on automatically once your payment is confirmed on the network. No crypto? Message us on Telegram (@igfrostt, t.me/igfrostt) and we'll help you pay another way.",
       },
       {
         q: "Does Premium renew automatically?",

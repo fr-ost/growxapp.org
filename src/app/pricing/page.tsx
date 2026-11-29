@@ -10,6 +10,7 @@ import { Container, PageHero, Section, SectionHeading } from "@/components/ui/pr
 import { featureGroups } from "@/config/features";
 import { TRIAL_DAYS, formatUsd, getTier, monthsOfMonthly, yearlySavings } from "@/config/pricing";
 import { pageMetadata } from "@/lib/seo";
+import { site } from "@/config/site";
 import { TrustStrip } from "@/components/trust-strip";
 import { PlansTable } from "@/components/plans-table";
 
@@ -27,7 +28,7 @@ export const metadata = pageMetadata({
 });
 
 const faqs = [
-  { q: "How do I pay?", a: "With cryptocurrency through a secure NOWPayments invoice page, where you choose the coin: Ethereum (ETH) and BNB Smart Chain (BEP20) coins. Monthly and yearly plans are prepaid for 30 or 365 days and do not renew automatically; lifetime is a single payment. Premium turns on automatically once your payment is confirmed on the network." },
+  { q: "How do I pay?", a: "With cryptocurrency through a secure NOWPayments invoice page, where you choose the coin: Ethereum (ETH) and BNB Smart Chain (BEP20) coins. Monthly and yearly plans are prepaid for 30 or 365 days and do not renew automatically; lifetime is a single payment. Premium turns on automatically once your payment is confirmed on the network. No crypto? Message us on Telegram (@igfrostt, t.me/igfrostt) and we'll help you pay another way." },
   { q: `How does the ${TRIAL_DAYS}-day trial work?`, a: `Create a free account and confirm your email (or continue with Google): your ${TRIAL_DAYS}-day trial starts by itself. It's linked to the first X account you run the autopilot with. It lasts ${TRIAL_DAYS} days, is completely free, needs no credit card or payment details, and each account and X account can use it once.` },
   { q: "Will the free version stay useful?", a: "Yes. The free plan includes smart follow at the Slow pace (about 100 a day, free forever), sources and core filters, scheduling with up to 10 posts waiting, best time to post, 52 templates, fresh posts to reply to (reply and like by hand), analytics for your latest 30 posts, who followed back, your Growth Score, 7 days of follower history, List follow (50 at a time) and the cleanup scan." },
   { q: "What do I get with Premium?", a: "GrowX AI, the AI Reply Assistant and AI reply buttons on X, unlimited scheduling, evergreen recycling and auto-plug, the Balanced, Turbo and X Premium paces, the smart score and more source types, advanced filters and list import, lists of up to 5,000 for List follow, full analytics with the weekly report, full follower history and quality, VIP alerts, bulk unfollow, automatic cleanup and a workspace per X account." },
@@ -67,6 +68,12 @@ export default function PricingPage() {
             <div className="min-w-0 flex-1">
               <p>
                 <strong className="text-text">Pay with crypto (ETH and BNB Smart Chain / BEP20).</strong> You choose the coin on the payment page. Monthly and yearly plans are prepaid and don&apos;t renew automatically. Premium activates once your payment is confirmed.
+              </p>
+              <p className="mt-2">
+                <strong className="text-text">No crypto?</strong> Don&apos;t worry:{" "}
+                <a href={site.telegram[0].href} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
+                  message us on Telegram
+                </a> and we&apos;ll help you pay another way.
               </p>
               <p aria-hidden="true" className="mt-2.5 flex flex-wrap gap-2">
                 {["ETH", "BNB Smart Chain · BEP20"].map((c) => (

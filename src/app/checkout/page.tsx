@@ -9,6 +9,7 @@ import { getEarlyBird } from "@/lib/billing/early-bird";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseServiceKey } from "@/lib/env";
 import { pageMetadata } from "@/lib/seo";
+import { site } from "@/config/site";
 import { requireUser } from "@/lib/supabase/require-user";
 
 export const metadata = pageMetadata({ title: "Checkout", description: "Review your GrowX Premium order.", path: "/checkout", noindex: true });
@@ -64,7 +65,12 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
           ) : null}
           <Notice tone="info" title="Pay with the coin you prefer">
             On the next page you choose the cryptocurrency (Ethereum and BNB Smart Chain / BEP20 coins). The exact coin amount for {price} is calculated there.
-            {p.cryptoPeriodDays ? " Crypto plans do not renew automatically and nothing is ever debited from your wallet." : ""}
+            {p.cryptoPeriodDays ? " Crypto plans do not renew automatically and nothing is ever debited from your wallet." : ""}{" "}
+            No crypto?{" "}
+            <a href={site.telegram[0].href} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
+              Message us on Telegram
+            </a>{" "}
+            and we&apos;ll help you pay another way.
           </Notice>
           {user.email_confirmed_at ? (
             <StartCryptoCheckout product={requested} />
