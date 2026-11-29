@@ -844,7 +844,7 @@ export const featurePages: FeaturePage[] = [
       { label: "Top fans and People", free: "Included", premium: "Included" },
     ],
     tools: ["/tools/twitter-follower-ratio-calculator", "/tools/twitter-shadowban-checker"],
-    relatedPosts: ["who-unfollowed-me-on-twitter", "twitter-follower-ratio", "unfollow-non-followers-twitter", "twitter-shadowban", "twitter-analytics-guide", "follow-for-follow-twitter"],
+    relatedPosts: ["who-unfollowed-me-on-twitter", "twitter-follower-ratio", "twitter-shadowban", "twitter-analytics-guide", "follow-for-follow-twitter"],
     related: ["twitter-unfollow-tool", "twitter-analytics", "twitter-auto-follow"],
   },
   {
@@ -854,11 +854,12 @@ export const featurePages: FeaturePage[] = [
     icon: "userX",
     seoTitle: "Twitter Unfollow Tool: Unfollow Non-Followers Safely",
     description:
-      "GrowX is a Twitter unfollow tool for Chrome: find who doesn't follow you back or went inactive on X, review the list and mass unfollow at a safe pace.",
+      "GrowX is a Twitter unfollow tool for Chrome: find who doesn't follow you back or went inactive on X, review the list and unfollow them at a safe pace.",
     keywords: [
       "Twitter unfollow tool",
-      "mass unfollow Twitter",
-      "unfollow non-followers",
+      "unfollow non-followers on Twitter",
+      "unfollow non-followers on X",
+      "X unfollower Chrome extension",
       "unfollow inactive accounts",
       "X unfollow tool",
       "bulk unfollow Twitter",
@@ -866,9 +867,9 @@ export const featurePages: FeaturePage[] = [
       "GrowX",
     ],
     eyebrow: "Cleanup",
-    h1: "Unfollow non-followers and inactive accounts on X, safely",
+    h1: "A Twitter unfollow tool for non-followers and inactive accounts",
     lead:
-      "GrowX Cleanup scans everyone you follow, finds accounts that do not follow you back or have stopped posting, and lets you review and select before it unfollows anyone. Each account is re-checked right before the unfollow, at a pace built to look human.",
+      "GrowX is a Twitter unfollow tool for Chrome. Its Cleanup scan finds everyone you follow who does not follow you back or has stopped posting, and you review and select before anyone is unfollowed. Each account is re-checked right before the unfollow, one at a time, at a pace built to look human.",
     // TODO: a real screenshot of the Cleanup page (demo data); this one shows the Followers page.
     image: { src: "/screens/followers-251.webp", alt: "GrowX follower list with a select checkbox per account, an unfollow back button and follower quality (demo data)" },
     highlights: [
@@ -932,14 +933,36 @@ export const featurePages: FeaturePage[] = [
         heading: "Automatic cleanup for GrowX follows (Premium)",
         paragraphs: [
           "If you use the [auto follow](/features/twitter-auto-follow) autopilot, your following count grows quickly. **Automatic cleanup** keeps it in balance: it unfollows accounts GrowX followed for you that did not follow back after 2, 5 or 7 days, whichever you choose. It only runs during autopilot breaks, waits 40 to 90 seconds between unfollows and stays within the same caps of 30 an hour and 200 a day. See [auto unfollow](/features/auto-unfollow-non-followers) for how to pick the wait.",
-          "It never touches accounts you followed yourself or accounts you imported, so your hand-picked follows stay put. That separation matters: the people you chose to follow are not part of a numbers game, and cleanup should only reverse what automation did. Read [how to unfollow non-followers](/blog/unfollow-non-followers-twitter) for when to clean up and how often.",
+          "It never touches accounts you followed yourself or accounts you imported, so your hand-picked follows stay put. That separation matters: the people you chose to follow are not part of a numbers game, and cleanup should only reverse what automation did. The section on how to unfollow non-followers on X safely, below, covers when to clean up and how often.",
         ],
       },
       {
-        heading: "Unfollow tool vs. unfollowing by hand",
+        heading: "How to unfollow non-followers on X safely",
+        paragraphs: [
+          "Unfollowing non-followers on Twitter is easy to overdo. Start by narrowing the list: accounts that do not follow you back **and** have not posted for 90 days are the easiest decisions, so review that short list first, then widen the filters. Reviewing a few dozen accounts carefully beats skimming thousands.",
+          "Keep the accounts you follow for a reason, whether or not they follow back: friends, customers, partners, news sources and the large creators you learn from. A big account that posts every day and never follows back is often worth keeping; a small account that ignored you and went quiet a year ago is not. Each selected account is re-checked with X right before the unfollow, so someone who followed you back in the meantime is not removed by mistake.",
+          "Pace matters as much as the list. Unfollows go out one at a time within the hourly and daily caps, and the run stops on a rate limit, a warning, a sign-out or a lock rather than working around it. Avoid following heavily and unfollowing heavily on the same day: alternate, and keep both paced. A few habits to avoid:",
+        ],
+        bullets: [
+          "Unfollowing everyone in one sitting. Spread a big list across days with the paced runner.",
+          "Unfollowing people within hours of following them. Give them a week or two to notice and decide.",
+          "Bulk unfollowing from a scan marked unverified. Review those accounts one by one or run the scan again.",
+          "Unfollowing accounts you rely on, such as customers, partners and sources of news, just because they do not follow back.",
+        ],
+      },
+      {
+        heading: "When to clean up and how often",
+        paragraphs: [
+          "A simple routine works for most accounts: give new follows a week or two to follow back, run a cleanup scan, review the not following back list and deselect anyone you want to keep, then unfollow the rest in a Safe-paced run. Afterwards, check the [unfollower tracker](/features/twitter-unfollower-tracker) and your growth chart to see the effect on your ratio.",
+          "Every two to four weeks is enough for most people. If the autopilot follows a lot for you, scan weekly, or let Premium automatic cleanup handle GrowX's own follows so the manual scan only covers accounts you followed yourself. Seven days is the gentlest wait: longer waits give people more time to follow back, shorter ones keep your ratio tighter.",
+          "Why bother at all? A profile that follows ten times more people than follow it can look like a follow-spammer to visitors, and every non-follower takes up room under X's following limit. Bringing the ratio closer to even makes the account look more credible. Treat the scan as a review tool, not a rule: unfollow the small accounts that ignored you and the ones that went silent, and keep the rest.",
+        ],
+      },
+      {
+        heading: "An X unfollower Chrome extension vs. unfollowing by hand",
         paragraphs: [
           "Unfollowing by hand means opening your following list, checking each profile and trying to remember who followed you back. It is slow, and it is easy to unfollow someone you meant to keep. A scan shows the whole picture at once, and the review step means GrowX only unfollows the accounts you selected, nothing more.",
-          "GrowX also keeps the work in your own browser. It uses the x.com session you are already signed in to, never asks for your X password and does not post, like or send DMs while cleaning up. To see who unfollowed you rather than who you follow, use the [unfollower tracker](/features/twitter-unfollower-tracker).",
+          "As an X unfollower Chrome extension, GrowX keeps the work in your own browser. It uses the x.com session you are already signed in to, never asks for your X password and does not post, like or send DMs while cleaning up. To see who unfollowed you rather than who you follow, use the [unfollower tracker](/features/twitter-unfollower-tracker).",
         ],
       },
     ],
@@ -960,16 +983,16 @@ export const featurePages: FeaturePage[] = [
     },
     faq: [
       {
-        q: "How do I unfollow everyone who doesn't follow me back on Twitter?",
-        a: "Run a cleanup scan in GrowX, filter by not following back, review the list and start the run. GrowX unfollows the selected accounts one at a time at a safe pace.",
+        q: "How do I unfollow non-followers on Twitter?",
+        a: "Run a cleanup scan in GrowX, filter by not following back, review the list and deselect anyone you want to keep, then start the run. GrowX unfollows the selected accounts one at a time at a safe pace.",
       },
       {
         q: "How many accounts can I unfollow per day on X?",
         a: "X does not publish a fixed number and its limits can change. GrowX's Safe pace stops at 30 an hour and 200 a day, and the Premium Balanced pace at 45 an hour and 320 a day.",
       },
       {
-        q: "Can I mass unfollow on Twitter for free?",
-        a: "Yes, up to 200 accounts per run at the Safe pace. Premium adds select-all bulk unfollow of up to 5,000 accounts per run.",
+        q: "Can I unfollow non-followers on Twitter for free?",
+        a: "Yes. The free plan scans your following, lists everyone who doesn't follow you back and unfollows up to 200 per run at the Safe pace. Premium adds select-all bulk unfollow of up to 5,000 accounts per run.",
       },
       {
         q: "How do I find inactive accounts I follow on X?",
@@ -984,7 +1007,7 @@ export const featurePages: FeaturePage[] = [
         a: "Give new follows a week or two to follow back, then run a scan and unfollow the accounts that did not. Do it on a different day from heavy following, and start on the free Safe pace.",
       },
     ],
-    xHeading: "An X unfollow tool for non-followers and inactive accounts",
+    xHeading: "An X unfollow tool that lets you review before it unfollows",
     limits: [
       { label: "Scan: not following back and inactive", free: "Included", premium: "Included" },
       { label: "Unfollows per run", free: "Up to 200", premium: "Bulk: select all, up to 5,000" },
@@ -993,7 +1016,7 @@ export const featurePages: FeaturePage[] = [
       { label: "Re-check before each unfollow", free: "Included", premium: "Included" },
     ],
     tools: ["/tools/twitter-follower-ratio-calculator", "/tools/twitter-shadowban-checker"],
-    relatedPosts: ["unfollow-non-followers-twitter", "twitter-follower-ratio", "follow-for-follow-twitter", "unfollow-inactive-accounts-twitter", "mass-follow-twitter-limits", "twitter-shadowban"],
+    relatedPosts: ["unfollow-inactive-accounts-twitter", "twitter-follower-ratio", "follow-for-follow-twitter", "mass-follow-twitter-limits", "twitter-shadowban"],
     related: ["twitter-unfollower-tracker", "twitter-auto-follow"],
   },
   {

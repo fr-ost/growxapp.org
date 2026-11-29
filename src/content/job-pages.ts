@@ -533,7 +533,7 @@ export const jobPages: JobPage[] = [
         heading: "For everyone else: the Cleanup scan",
         paragraphs: [
           "To clean up accounts you followed by hand, use **Cleanup** (free). It scans the accounts you follow and your followers, and lists everyone who is **not following back** and everyone who is **inactive**. You review, filter and select, then GrowX unfollows at a safe pace and re-checks each account right before it unfollows.",
-          "The free plan unfollows up to 200 per run at the Safe pace (30 an hour, 200 a day). Premium adds **bulk unfollow** of up to 5,000 in one run and the **Balanced unfollow** pace (45 an hour, 320 a day). For the manual method and what to keep, read [how to unfollow non-followers](/blog/unfollow-non-followers-twitter).",
+          "The free plan unfollows up to 200 per run at the Safe pace (30 an hour, 200 a day). Premium adds **bulk unfollow** of up to 5,000 in one run and the **Balanced unfollow** pace (45 an hour, 320 a day). For the manual method and what to keep, read [how to unfollow non-followers on X safely](/features/twitter-unfollow-tool).",
         ],
       },
       {
@@ -593,7 +593,7 @@ export const jobPages: JobPage[] = [
       },
     ],
     tools: ["/tools/twitter-follower-ratio-calculator"],
-    relatedPosts: ["unfollow-non-followers-twitter", "follow-for-follow-twitter"],
+    relatedPosts: ["unfollow-inactive-accounts-twitter", "follow-for-follow-twitter"],
     related: ["unfollow-inactive-twitter-accounts", "twitter-follower-tracker", "twitter-auto-follow"],
   },
   {

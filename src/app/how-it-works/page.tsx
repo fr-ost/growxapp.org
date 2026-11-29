@@ -68,7 +68,7 @@ export default function HowItWorksPage() {
           {
             "@context": "https://schema.org",
             "@type": "HowTo",
-            name: "How to grow on X (Twitter) with GrowX",
+            name: "Grow on X (Twitter) with GrowX, step by step",
             description: "Set up the GrowX Chrome extension, auto follow likely follow-backs at a safe pace, schedule posts for your best times, reply early and measure what works.",
             totalTime: "PT10M",
             tool: [{ "@type": "HowToTool", name: "GrowX Chrome extension" }],
@@ -77,7 +77,7 @@ export default function HowItWorksPage() {
           faqLd(faqs),
         ]}
       />
-      <PageHero eyebrow="How it works" title={<>How to grow on X with GrowX, <span className="text-gradient">step by step.</span></>}>
+      <PageHero eyebrow="How it works" title={<>Grow on X with GrowX, <span className="text-gradient">step by step.</span></>}>
         <p>From install to your weekly check-in: what the GrowX Chrome extension does for you, and the few minutes a day it leaves to you.</p>
       </PageHero>
 

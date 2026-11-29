@@ -594,7 +594,7 @@ export const alternativePages: AlternativePage[] = [
         paragraphs: [
           "Both tools help you find accounts that don't follow you back and inactive accounts, and unfollow them. This is Circleboom's best-known feature, with filters for accounts that look fake, inactive or spammy.",
           "GrowX's **Cleanup** scans your following and followers for **Not following back** and **Inactive** (latest post older than 30, 90, 180 or 365 days). Accounts with unknown activity are never called inactive. You review, filter and select, and GrowX unfollows at a safe pace, up to 30 an hour and 200 a day, re-checking each account right before it unfollows.",
-          "The free plan allows up to 200 per run. Premium adds bulk unfollow of up to 5,000 in one run and **automatic cleanup** of GrowX's own follows that didn't follow back after 2, 5 or 7 days. More in our guide to [unfollowing non-followers](/blog/unfollow-non-followers-twitter).",
+          "The free plan allows up to 200 per run. Premium adds bulk unfollow of up to 5,000 in one run and **automatic cleanup** of GrowX's own follows that didn't follow back after 2, 5 or 7 days. More on how to [unfollow non-followers safely](/features/twitter-unfollow-tool).",
         ],
       },
       {
@@ -738,7 +738,7 @@ export const alternativePages: AlternativePage[] = [
         a: "Yes. They do not depend on each other, and switching itself does nothing to your account. Just run only one tool that follows or unfollows at a time, so your daily activity stays at a careful level, and start GrowX on the free Slow pace.",
       },
     ],
-    relatedPosts: ["unfollow-non-followers-twitter", "unfollow-inactive-accounts-twitter", "best-twitter-growth-tools"],
+    relatedPosts: ["unfollow-inactive-accounts-twitter", "who-unfollowed-me-on-twitter", "best-twitter-growth-tools"],
     relatedFeatures: ["twitter-auto-follow", "twitter-unfollow-tool", "twitter-post-scheduler"],
   },
   // PhantomBuster: every detail read on its own pages on 28 Nov 2026 (SEO_CHANGES.md lists the URLs):
@@ -1126,7 +1126,7 @@ export const alternativePages: AlternativePage[] = [
         a: "Yes. Just run only one tool that follows or unfollows at a time, so your daily activity stays at a careful level.",
       },
     ],
-    relatedPosts: ["unfollow-non-followers-twitter", "best-twitter-growth-tools", "who-unfollowed-me-on-twitter"],
+    relatedPosts: ["unfollow-inactive-accounts-twitter", "best-twitter-growth-tools", "who-unfollowed-me-on-twitter"],
     relatedFeatures: ["twitter-auto-follow", "twitter-unfollower-tracker", "twitter-unfollow-tool"],
   },
 ];

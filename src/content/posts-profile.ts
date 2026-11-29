@@ -380,7 +380,7 @@ export const profilePosts: Post[] = [
     datePublished: DATE,
     dateModified: "2026-11-28",
     readMinutes: 5,
-    related: ["mass-follow-twitter-limits", "unfollow-non-followers-twitter", "twitter-follower-ratio"],
+    related: ["mass-follow-twitter-limits", "unfollow-inactive-accounts-twitter", "twitter-follower-ratio"],
     sections: [
       {
         id: "what-is-f4f",
@@ -520,7 +520,7 @@ export const profilePosts: Post[] = [
     datePublished: DATE,
     dateModified: "2026-11-28",
     readMinutes: 5,
-    related: ["unfollow-non-followers-twitter", "mass-follow-twitter-limits", "follow-for-follow-twitter"],
+    related: ["unfollow-inactive-accounts-twitter", "mass-follow-twitter-limits", "follow-for-follow-twitter"],
     sections: [
       {
         id: "what-is",

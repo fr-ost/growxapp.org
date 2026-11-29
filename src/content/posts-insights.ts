@@ -17,38 +17,54 @@ const TRY =
 export const insightPosts: Post[] = [
   {
     slug: "who-unfollowed-me-on-twitter",
-    seoTitle: "Who Unfollowed Me on Twitter? How to See It on X",
-    title: "Who Unfollowed Me on Twitter? How to See Who Unfollowed You on X and What to Do About It",
+    seoTitle: "How to See Who Unfollowed You on X (Twitter): 4 Ways",
+    title: "How to See Who Unfollowed You on X (Twitter): 4 Ways",
     description:
-      "Who unfollowed me on Twitter? X won't tell you. See how an unfollower tracker like GrowX shows who unfollowed you on X, and what to do with that list.",
+      "How to see who unfollowed you on X (Twitter): 4 ways, from the Follows you label to a free daily tracker, where each can mislead you and what to do next.",
     excerpt:
-      "X doesn't tell you who unfollowed you, but a daily comparison of your follower list can. Here is how unfollower trackers work, where they can mislead you, and what to do with the names you see.",
+      "X never tells you when someone leaves. Here is how to see who unfollowed you on X in four ways, where each one can mislead you, and what to do with the names you find.",
     category: "Insights",
     keywords: [
+      "how to see who unfollowed you on X",
+      "can I see who unfollowed me on X",
+      "how to know who unfollowed me on X",
       "who unfollowed me on Twitter",
-      "see who unfollowed you on X",
       "Twitter unfollower tracker",
       "X unfollower tracker",
-      "Twitter unfollowers",
-      "follower tracker",
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-28",
-    readMinutes: 6,
-    related: ["twitter-analytics-guide", "unfollow-non-followers-twitter", "how-to-get-more-followers-on-twitter"],
+    dateModified: "2026-11-29",
+    readMinutes: 7,
+    related: ["twitter-analytics-guide", "unfollow-inactive-accounts-twitter", "how-to-get-more-followers-on-twitter"],
     sections: [
       {
         id: "no-notification",
         heading: "Does X tell you who unfollowed you?",
         blocks: [
-          p("Short answer: no. X sends a notification when someone new follows you, but nothing when someone leaves. The only built-in sign is your follower count going down, and that number does not say who left or when. If you have ever searched **who unfollowed me on Twitter**, you probably noticed the count drop after a post and wondered whether it was something you said."),
-          p("You could check by hand: save a copy of your follower list today and compare it with tomorrow's. That works for an account with fifty followers. Past a few hundred it turns into an afternoon of scrolling, because X only loads the list a page at a time. Doing that comparison for you, every day, is the whole job of a **Twitter unfollower tracker**."),
+          p("No. X notifies you about new followers but never about unfollows. To see who unfollowed you on X, use one of four ways: check a profile for the Follows you label, compare your follower list by hand, run a daily unfollower tracker such as GrowX, or read the not following back list in a cleanup scan."),
+          p("The only built-in sign is your follower count going down, and that number does not say who left or when. If you have ever searched **who unfollowed me on Twitter**, you probably noticed the count drop after a post and wondered whether it was something you said. The four ways below answer that question with names, from the quickest check to the most complete."),
+        ],
+      },
+      {
+        id: "follows-you",
+        heading: "Way 1: Check one profile for the Follows you label",
+        blocks: [
+          p("If you only wonder about one person, open their profile. When an account follows you, X shows a small **Follows you** label next to its name. If the label is gone and you are sure it was there before, that person no longer follows you."),
+          p("It is free and instant, but it answers one name at a time and only for people you already suspect. It cannot tell you who else left, or when."),
+        ],
+      },
+      {
+        id: "by-hand",
+        heading: "Way 2: Compare your follower list by hand",
+        blocks: [
+          p("Save a copy of your follower list today, as names or screenshots, and compare it with a new copy a few days later. Anyone on the old copy but missing from the new one has gone."),
+          p("That works for an account with fifty followers. Past a few hundred it turns into an afternoon of scrolling, because X only loads the list a page at a time, and a missed page makes people look like unfollowers when they are not. Doing that comparison for you, every day, is the whole job of a **Twitter unfollower tracker**."),
         ],
       },
       {
         id: "how-trackers-work",
-        heading: "How a Twitter unfollower tracker works",
+        heading: "Way 3: Use a daily Twitter unfollower tracker",
         blocks: [
           p("Every unfollower tracker, GrowX included, works the same basic way, because X offers no list of unfollows to read. It takes a snapshot of your full follower list, waits, takes another snapshot and compares the two."),
           ul(
@@ -75,7 +91,15 @@ export const insightPosts: Post[] = [
             "**Premium**: the full follower history, plus **one-click unfollow back** when you decide someone who left should not stay in your following list either.",
             "**Your data stays in your browser.** The history is stored locally in Chrome, not uploaded to GrowX.",
           ),
-          p("The [unfollower tracker feature page](/features/twitter-unfollower-tracker) has the details."),
+          p("The free [who unfollowed me on Twitter tracker](/features/twitter-unfollower-tracker) page has the details and the plan limits."),
+        ],
+      },
+      {
+        id: "cleanup-list",
+        heading: "Way 4: Read the not following back list in a cleanup scan",
+        blocks: [
+          p("A tracker shows who left. A cleanup scan shows the other side: everyone **you** follow who does not follow you. GrowX's Cleanup scan, which is free, compares who you follow with who follows you and lists the accounts that do not follow back. Anyone who unfollowed you but whom you still follow lands on that list, even if they left before you installed GrowX."),
+          p("It is the right view when the question behind \"who unfollowed me\" is really \"who should I stop following\". You choose who to unfollow from that list; nothing happens until you select accounts and start a run."),
         ],
       },
       {
@@ -121,7 +145,7 @@ export const insightPosts: Post[] = [
         heading: "Should you unfollow back?",
         blocks: [
           p("Sometimes. If someone followed you, you followed back as a courtesy and they left soon after, there is little reason to keep following them. Unfollowing back also keeps your following-to-followers ratio healthy and leaves room under X's following limits."),
-          p("Do not make it automatic, though. Keep the people you follow for their content: customers, friends and creators you learn from, whether or not they follow you. With GrowX Premium you can unfollow back in one click from the tracker, and only when you click. For a wider tidy-up of everyone who never followed back, use the cleanup scan described in [how to unfollow non-followers safely](/blog/unfollow-non-followers-twitter)."),
+          p("Do not make it automatic, though. Keep the people you follow for their content: customers, friends and creators you learn from, whether or not they follow you. With GrowX Premium you can unfollow back in one click from the tracker, and only when you click. For a wider tidy-up of everyone who never followed back, use the cleanup scan described on the [Twitter unfollow tool](/features/twitter-unfollow-tool) page."),
         ],
       },
       {
@@ -138,7 +162,7 @@ export const insightPosts: Post[] = [
         heading: "Track your unfollowers with GrowX",
         blocks: [
           p(`${TRY} The free plan already shows who unfollowed you over the last 7 days; compare plans on the [pricing page](/pricing).`),
-          { type: "p", text: "The same daily check also shows who followed you and who followed back after GrowX followed them: see [track new followers on Twitter](/features/twitter-follower-tracker)." },
+          { type: "p", text: "The same daily check also shows who followed you and who followed back after GrowX followed them: see the [Twitter follower tracker](/features/twitter-follower-tracker)." },
         ],
       },
     ],
@@ -148,8 +172,12 @@ export const insightPosts: Post[] = [
         a: "No. X notifies you about new followers but not about unfollows. The only built-in sign is a lower follower count, which does not say who left.",
       },
       {
-        q: "Can I see who unfollowed me on X without a tool?",
-        a: "Only by saving your follower list and comparing it with a later copy by hand, which is practical for small accounts only. An unfollower tracker automates exactly that comparison.",
+        q: "Can I see who unfollowed me on X?",
+        a: "Yes, but not from X itself. Check a profile for the Follows you label, compare your follower list by hand, or let a tracker such as GrowX compare it once a day. The free plan shows who unfollowed you over the last 7 days.",
+      },
+      {
+        q: "How do I know who unfollowed me on X without a tool?",
+        a: "Open the profile of the person you wonder about: the Follows you label disappears when they unfollow you. For more than a few names, save your follower list and compare it with a later copy by hand, which is practical for small accounts only.",
       },
       {
         q: "Why does someone show up as an unfollower when they did not unfollow me?",
@@ -317,24 +345,25 @@ export const insightPosts: Post[] = [
   },
   {
     slug: "twitter-reply-strategy",
-    seoTitle: "Twitter Reply Strategy: Get Followers by Replying",
-    title: "Twitter Reply Strategy: How to Get More Followers by Replying on X Without Becoming a Reply Guy",
+    seoTitle: "Reply Guy Strategy on X: Get Followers by Replying",
+    title: "Reply Guy Strategy on X: How to Get More Followers by Replying, the Helpful Way",
     description:
-      "A Twitter reply strategy that grows your account: reply early to the right posts on X, write replies people notice, and find fresh posts with GrowX.",
+      "A reply guy strategy for X that grows your account: reply early to the right posts, write replies people notice and be the helpful reply guy, not a spammy one.",
     excerpt:
-      "Replying early and well to the right posts is a reliable way for a small account to get seen on X. Here is how to do it without becoming a reply guy.",
+      "A good reply guy strategy is a reliable way for a small account to get seen on X: reply early and well to the right posts. Here is how to do it so people follow you instead of muting you.",
     category: "Engage",
     keywords: [
-      "Twitter reply strategy",
       "reply guy strategy",
-      "how to get more followers by replying",
+      "reply guy Twitter",
+      "how to get followers by replying",
+      "Twitter reply strategy",
       "engagement on X",
       "Twitter replies",
       "X reply targets",
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-28",
+    dateModified: "2026-11-29",
     readMinutes: 6,
     related: ["how-to-increase-twitter-engagement", "first-1000-followers-on-x", "how-to-get-more-followers-on-twitter"],
     sections: [
@@ -343,7 +372,7 @@ export const insightPosts: Post[] = [
         heading: "Why replying is the fastest way to get seen on X",
         blocks: [
           p("A new or small account has a reach problem: when you post, few people see it, because few people follow you. Replies get around that. When you reply to a post from a bigger account in your niche, your reply appears in front of that account's readers, people who already care about your topic. If the reply is good, some of them tap your name, read your profile and follow."),
-          p("That is the whole **Twitter reply strategy** in one paragraph. The rest is execution: replying to the right posts, at the right time, with replies worth reading. Done badly, it turns you into the person everyone mutes. Done well, it is a dependable way to get more followers by replying on X, and it costs nothing but time."),
+          p("That is the whole **reply guy strategy** in one paragraph. The rest is execution: replying to the right posts, at the right time, with replies worth reading. Done badly, it turns you into the person everyone mutes. Done well, it is a dependable way to get more followers by replying on X, and it costs nothing but time."),
         ],
       },
       {
@@ -398,10 +427,24 @@ export const insightPosts: Post[] = [
       },
       {
         id: "reply-guy",
-        heading: "Reply guy or valuable replier?",
+        heading: "Spammy reply guy or valuable replier?",
         blocks: [
           p("The difference is not how often you reply but whether each reply adds something. A reply guy answers everything a big account posts, within seconds, with flattery or a joke that would fit any post. A valuable replier picks posts where they have something to say, and says it well. A handful of good replies a day does more for you than dozens of forgettable ones, and it will not get you muted."),
           p("Two habits help. Skip a post when you have nothing to add, and do not reply to the same account several times a day. Then answer the people who respond to your replies, because that is how strangers become mutuals."),
+        ],
+      },
+      {
+        id: "helpful-reply-guy",
+        heading: "How to be a helpful reply guy",
+        blocks: [
+          p("\"Reply guy\" started as an insult for people who reply to everything with nothing. A helpful reply guy is the opposite: the person whose name readers are glad to see under a post, because the reply always adds something. That reputation is what turns replies into follows."),
+          ul(
+            "**Reply where you know the topic.** Your job, your projects and your mistakes are your best material.",
+            "**Give, then stop.** Add one useful point or question and leave it there. No link to your own post unless someone asks.",
+            "**Make the author look good.** Build on their idea instead of correcting them in public for small things.",
+            "**Spread out.** A few accounts a day, not every post from one account.",
+            "**Read the room.** Skip jokes on serious posts and skip replies when the thread already says what you would say.",
+          ),
         ],
       },
       {
@@ -415,7 +458,7 @@ export const insightPosts: Post[] = [
             "You can **reply and like from GrowX**, but only when you press the button. GrowX never replies by itself: you approve every reply, and GrowX does not send DMs.",
             "**AI reply drafts (Premium)** come from GrowX AI in the tone, length and approach you pick, using the AI model built into Chrome on your own computer. Treat them as a starting point and make the final reply your own.",
           ),
-          p("Read more on the [AI Reply Assistant page](/features/twitter-reply-targets) and the [AI tweet writer page](/features/ai-tweet-writer)."),
+          p("Read more about the [AI Twitter reply generator](/features/twitter-reply-targets) and the [AI tweet generator](/features/ai-tweet-writer)."),
         ],
       },
       {
@@ -428,7 +471,7 @@ export const insightPosts: Post[] = [
       },
       {
         id: "routine",
-        heading: "A 20-minute daily reply routine",
+        heading: "How to get followers by replying: a 20-minute daily routine",
         blocks: [
           ol(
             "Open the AI Reply Assistant and pick 5 to 10 posts where you have something real to add.",
@@ -444,7 +487,7 @@ export const insightPosts: Post[] = [
         id: "try",
         heading: "Find posts to reply to with GrowX",
         blocks: [p(`${TRY} The list of fresh posts to reply to and the People list are part of the free plan; AI reply drafts are Premium.`),
-          { type: "p", text: "When you reply from X itself, GrowX's [one-click AI replies](/features/x-reply-buttons) (Premium) draft a reply in X's reply box for you to edit and send. The people who replied to a popular post in your niche are also a strong source to [follow people who liked or replied to a post](/features/follow-from-post-likes-and-replies)." },
+          { type: "p", text: "When you reply from X itself, GrowX's one-click AI reply buttons, a [reply guy extension](/features/x-reply-buttons) that lives in X's reply box (Premium), draft a reply for you to edit and send. The people who replied to a popular post in your niche are also a strong source to [follow people who liked or replied to a post](/features/follow-from-post-likes-and-replies)." },
         ],
       },
     ],

@@ -568,10 +568,10 @@ export const round4Posts: Post[] = [
   },
   {
     slug: "grow-on-twitter-in-your-language",
-    seoTitle: "How to Grow on X (Twitter) in Your Own Language",
-    title: "How to Grow on X (Twitter) in Your Own Language: A Guide for Non-English Creators",
+    seoTitle: "Growing on X (Twitter) in Your Own Language",
+    title: "Growing on X (Twitter) in Your Own Language: A Guide for Non-English Creators",
     description:
-      "How to grow on X (Twitter) when you post in Spanish, Portuguese, Hindi, Arabic or another language: audience, timing, hashtags, replies and tools.",
+      "Growing on X (Twitter) when you post in Spanish, Portuguese, Hindi, Arabic or another language: your audience, timing, hashtags, replies and tools.",
     excerpt:
       "Posting in your own language is an advantage, not a handicap. Here is how to grow on X in Spanish, Portuguese, Hindi, Japanese or any other language.",
     category: "Guides",
@@ -585,7 +585,7 @@ export const round4Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-11-29",
     readMinutes: 7,
     related: ["how-to-get-more-followers-on-twitter", "best-time-to-post-on-twitter", "how-to-find-your-niche-on-twitter"],
     sections: [

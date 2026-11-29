@@ -15,7 +15,6 @@ const TOP_GUIDES = [
   "twitter-growth-plan",
   "mass-follow-twitter-limits",
   "who-unfollowed-me-on-twitter",
-  "unfollow-non-followers-twitter",
   "how-to-schedule-tweets",
   "best-time-to-post-on-twitter",
   "twitter-algorithm-explained",

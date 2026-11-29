@@ -1,5 +1,5 @@
 /**
- * Old URLs that were merged into another page (keyword cannibalization fixes, 27 Nov 2026). Each one redirects
+ * Old URLs that were merged into another page (keyword cannibalization fixes, 27 and 29 Nov 2026). Each one redirects
  * permanently, in one hop, to the page that now holds its content; the old page is gone from the sitemap, the RSS feed,
  * llms.txt and every internal link. Used by next.config.ts (redirects), scripts/check-redirects.ts and tests.
  *
@@ -24,6 +24,7 @@ export const MERGED_URLS: readonly MergedUrl[] = [
   { from: "/blog/ai-tweet-writer-growx-ai", to: "/features/ai-tweet-writer", why: "Product documentation; the feature page owns the topic." },
   { from: "/blog/growx-features-guide-scoring-filters-cleanup", to: "/features", why: "A features guide; its details moved to the feature pages." },
   { from: "/blog/growx-potential-best-practices-roadmap", to: "/how-it-works", why: "Best practices moved to How it works; roadmap promises were dropped." },
+  { from: "/blog/unfollow-non-followers-twitter", to: "/features/twitter-unfollow-tool", why: "Keyword map (29 Nov 2026): the unfollow tool page owns \"unfollow non followers twitter\"; the guide's review, pace and routine advice moved there." },
 ];
 
 /** Old blog slugs that no longer exist (for link checks). */

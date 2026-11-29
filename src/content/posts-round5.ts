@@ -134,7 +134,7 @@ export const round5Posts: Post[] = [
             "**27. Stay on the topic people followed you for.** Occasional personal posts are fine; a sudden switch to a different subject is a common reason people leave.",
             "**28. Watch who unfollows and when.** A cluster of unfollows after a certain kind of post tells you something. See [who unfollowed me on Twitter](/blog/who-unfollowed-me-on-twitter).",
             "**29. Measure which posts bring followers, not only likes.** A post can collect likes from your existing audience and bring in nobody new. The [analytics guide](/blog/twitter-analytics-guide) shows how to spot the posts that grow you.",
-            "**30. Keep your following tidy.** A profile that follows far more people than follow it can look like a follow-spammer to visitors. Check your [follower ratio](/blog/twitter-follower-ratio) and [unfollow non-followers](/blog/unfollow-non-followers-twitter) at a safe pace when it gets out of balance.",
+            "**30. Keep your following tidy.** A profile that follows far more people than follow it can look like a follow-spammer to visitors. Check your [follower ratio](/blog/twitter-follower-ratio) and [unfollow non-followers on Twitter](/features/twitter-unfollow-tool) at a safe pace when it gets out of balance.",
           ),
         ],
       },
@@ -413,26 +413,26 @@ export const round5Posts: Post[] = [
   },
   {
     slug: "unfollow-inactive-accounts-twitter",
-    seoTitle: "How to Unfollow Inactive Accounts on Twitter (X)",
-    title: "How to Unfollow Inactive Accounts on Twitter (X) Without Losing the Ones That Matter",
+    seoTitle: "Inactive Twitter Accounts I Follow: How to Find Them",
+    title: "Inactive Twitter Accounts I Follow: How to Find Them and Unfollow the Rest Safely",
     description:
-      "How to find and unfollow inactive accounts on Twitter (X): what counts as inactive, which threshold to pick, who to keep and how to unfollow safely.",
+      "Inactive Twitter accounts I follow: how to find them on X, which cut-off to pick, who to keep and how to unfollow the rest safely, by hand or with GrowX.",
     excerpt:
-      "Accounts that stopped posting months ago still take up room in your following. Here is how to find them, decide who to keep and unfollow the rest safely.",
+      "\"Which inactive Twitter accounts I follow should go?\" Accounts that stopped posting months ago still take up room in your following. Here is how to find them, decide who to keep and unfollow the rest safely.",
     category: "Guides",
     keywords: [
-      "unfollow inactive accounts Twitter",
+      "inactive Twitter accounts I follow",
+      "how to find inactive accounts on X",
       "inactive Twitter accounts",
-      "unfollow inactive X accounts",
-      "find inactive accounts I follow",
+      "unfollow inactive accounts Twitter",
       "Twitter cleanup",
       "Twitter unfollow tool",
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-28",
+    dateModified: "2026-11-29",
     readMinutes: 8,
-    related: ["unfollow-non-followers-twitter", "twitter-follower-ratio", "who-unfollowed-me-on-twitter"],
+    related: ["twitter-follower-ratio", "who-unfollowed-me-on-twitter", "mass-follow-twitter-limits"],
     sections: [
       {
         id: "why",
@@ -440,12 +440,12 @@ export const round5Posts: Post[] = [
         blocks: [
           p("Over the years almost every following list fills up with accounts that went quiet: people who left X, side projects that ended, brands that stopped posting, accounts made for a single event. They don't clutter your feed, because they don't post. They still cost you something:"),
           ul(
-            "**Room under X's following limit.** X caps how many accounts you can follow, and past 5,000 the limit depends on your own follower count. Check X's Help Center for the current rules, and see where you stand with the free [follower ratio calculator](/tools/twitter-follower-ratio-calculator).",
+            "**Room under X's following limit.** X limits how many accounts you can follow in total, and X does not publish an exact number for every account. GrowX's own guard pauses at 5,000 following, or about 10% above your follower count; see where you stand with the free [follower ratio calculator](/tools/twitter-follower-ratio-calculator).",
             "**A ratio that looks worse than it is.** Visitors see your following count next to your followers. Hundreds of dead follows widen the gap for no benefit. More in [Twitter follower ratio explained](/blog/twitter-follower-ratio).",
             "**A following list that no longer reflects you.** Who you follow is public. A list full of abandoned accounts says less about your interests than a current one.",
             "**Accounts that can change hands.** An abandoned account can later be taken over or renamed and start posting things you'd rather not have in your following list.",
           ),
-          p("This guide is about accounts that **stopped posting**. Removing people who never followed you back is a separate job with its own guide: [how to unfollow non-followers](/blog/unfollow-non-followers-twitter)."),
+          p("This guide is about accounts that **stopped posting**. Removing people who never followed you back is a separate job: check who doesn't follow you back with a cleanup scan, then unfollow them at a safe pace."),
         ],
       },
       {
@@ -491,7 +491,7 @@ export const round5Posts: Post[] = [
       },
       {
         id: "manual",
-        heading: "How to find inactive accounts by hand",
+        heading: "How to find inactive accounts on X by hand",
         blocks: [
           p("For a small following, you can do it in X itself:"),
           ol(
@@ -554,7 +554,7 @@ export const round5Posts: Post[] = [
       },
     ],
     faq: [
-      { q: "How do I find inactive accounts I follow on Twitter?", a: "On X you have to open each profile and check the date of the latest post below any pinned post. GrowX Cleanup scans your following and lists accounts whose latest post is older than 30, 90, 180 or 365 days." },
+      { q: "How do I find inactive accounts on X?", a: "On X you have to open each profile in your Following list and check the date of the latest post below any pinned post. GrowX Cleanup scans your following and lists accounts whose latest post is older than 30, 90, 180 or 365 days." },
       { q: "What counts as an inactive Twitter account?", a: "Usually an account that hasn't posted for several months. GrowX lets you choose 30, 90, 180 or 365 days, and never calls an account inactive when its activity is unknown." },
       { q: "How many inactive accounts can I unfollow at once?", a: "Up to 200 per run on GrowX's free plan at the Safe pace (30 an hour, 200 a day). Premium adds select-all bulk unfollow of up to 5,000 in one run and a Balanced pace of 45 an hour and 320 a day." },
       { q: "Is it safe to unfollow a lot of inactive accounts?", a: "Spread it over several days at a slow pace and stop if X shows a warning. That keeps the risk low, but no tool can promise zero risk on X." },
@@ -804,7 +804,7 @@ export const round5Posts: Post[] = [
         blocks: [
           ul(
             "**Batch-write next week.** Spend one session writing a full week of posts and queue them, so month two starts with momentum. A simple [content calendar](/blog/twitter-content-calendar) keeps the pillars balanced.",
-            "**Tidy your following.** If the month added many follows, review accounts that didn't follow back or have gone quiet and unfollow them at a slow pace. See [unfollowing non-followers](/blog/unfollow-non-followers-twitter) and [unfollowing inactive accounts](/blog/unfollow-inactive-accounts-twitter).",
+            "**Tidy your following.** If the month added many follows, review accounts that didn't follow back or have gone quiet and unfollow them at a slow pace. See how to [unfollow non-followers on Twitter](/features/twitter-unfollow-tool) and [unfollowing inactive accounts](/blog/unfollow-inactive-accounts-twitter).",
             "**Choose evergreen posts.** Mark the two or three posts from this month that will still be useful in a few months, and plan to bring them back.",
             "**Day 30 review.** Compare every baseline number with today. Write down the three actions that moved them most and the one that didn't.",
             "**Set month two's goal** from the pace you actually achieved, not the pace you hoped for.",
