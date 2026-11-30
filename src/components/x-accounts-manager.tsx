@@ -6,6 +6,7 @@ import { Spinner } from "@/components/auth-form";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/form";
 import { Badge, Notice } from "@/components/ui/primitives";
+import { MAX_PURCHASED_X_ACCOUNT_SLOTS } from "@/config/x-account-slots";
 import type { XAccountSummary } from "@/lib/x-accounts";
 import { normalizeXUsername } from "@/lib/x-accounts/username";
 
@@ -37,6 +38,8 @@ export function XAccountsManager({
   const [message, setMessage] = useState<{ tone: "success" | "error"; text: string } | null>(null);
 
   const full = summary.availableAccountSlots <= 0;
+  // Gifted slots do not count toward the purchase limit; the checkout route enforces it (open payments included).
+  const atBuyLimit = summary.purchasedExtraSlots >= MAX_PURCHASED_X_ACCOUNT_SLOTS;
 
   const review = (e: React.FormEvent) => {
     e.preventDefault();
@@ -126,7 +129,7 @@ export function XAccountsManager({
 
       <p className="text-sm text-text-2">
         Each X username you link is <strong>permanent</strong>: it cannot be changed or removed from this page, and it cannot be linked to any other GrowX account.
-        For a correction, contact support. Your account includes {summary.baseAccountSlots} X account slots; extra slots cost {priceLabel} each, one-time.
+        For a correction, contact support. Your account includes {summary.baseAccountSlots} X account slots; extra slots cost {priceLabel} each, one-time, up to {MAX_PURCHASED_X_ACCOUNT_SLOTS} per account.
         Linking lists the usernames GrowX may be used with; it does not sign in to X or verify ownership.
       </p>
 
@@ -156,16 +159,25 @@ export function XAccountsManager({
       ) : full ? (
         <div className="space-y-3 rounded-xl border border-dashed border-border-strong p-5">
           <p className="font-semibold">All your X account slots are in use.</p>
-          <p className="text-sm text-text-2">
-            Buy one extra slot for {priceLabel} (one-time, paid in crypto). The slot is added after the payment is confirmed on the network, never before.
-          </p>
-          {checkoutAvailable ? (
-            <Button onClick={buySlot} disabled={busy !== null}>
-              {busy === "buy" ? <Spinner /> : null}
-              {busy === "buy" ? "Opening secure payment page..." : `Buy 1 extra slot (${priceLabel})`}
-            </Button>
+          {atBuyLimit ? (
+            <p className="text-sm text-text-2" data-testid="x-slot-limit">
+              This account has bought the maximum of <strong>{MAX_PURCHASED_X_ACCOUNT_SLOTS} extra slots</strong>, so no more slots can be bought.
+            </p>
           ) : (
-            <Notice tone="info">Slot purchases are temporarily unavailable. Please try again later.</Notice>
+            <>
+              <p className="text-sm text-text-2">
+                Buy one extra slot for {priceLabel} (one-time, paid in crypto). The slot is added after the payment is confirmed on the network, never before.
+                Each account can buy up to {MAX_PURCHASED_X_ACCOUNT_SLOTS} extra slots.
+              </p>
+              {checkoutAvailable ? (
+                <Button onClick={buySlot} disabled={busy !== null}>
+                  {busy === "buy" ? <Spinner /> : null}
+                  {busy === "buy" ? "Opening secure payment page..." : `Buy 1 extra slot (${priceLabel})`}
+                </Button>
+              ) : (
+                <Notice tone="info">Slot purchases are temporarily unavailable. Please try again later.</Notice>
+              )}
+            </>
           )}
         </div>
       ) : (

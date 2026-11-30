@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { X_ACCOUNT_SLOT_PRICE_CENTS, X_ACCOUNT_SLOT_PRICE_LABEL } from "@/config/pricing";
+import { MAX_PURCHASED_X_ACCOUNT_SLOTS } from "@/config/x-account-slots";
 import { requireCaller } from "@/lib/api/caller";
 import { apiError, corsHeaders, json } from "@/lib/api/http";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -19,6 +20,8 @@ export function OPTIONS(request: NextRequest) {
 const view = (s: XAccountSummary) => ({
   ...s,
   extraSlotPrice: { amountMinor: X_ACCOUNT_SLOT_PRICE_CENTS, currency: "USD", label: X_ACCOUNT_SLOT_PRICE_LABEL },
+  /** Most extra slots one account can buy; gifted slots do not count (POST /api/x-accounts/slots/checkout enforces it). */
+  maxPurchasedExtraSlots: MAX_PURCHASED_X_ACCOUNT_SLOTS,
 });
 
 /**
@@ -60,8 +63,21 @@ export async function POST(request: NextRequest) {
       return apiError(400, "invalid_username", "Enter a valid X username: 1 to 15 letters, numbers or underscores.", c.origin);
     case "taken":
       return apiError(409, "x_username_taken", X_USERNAME_TAKEN_MESSAGE, c.origin);
-    case "no_slot":
-      return apiError(409, "no_slot_available", `All your X account slots are in use. Buy an extra slot (${X_ACCOUNT_SLOT_PRICE_LABEL}, one-time) to link another X username.`, c.origin);
+    case "no_slot": {
+      // Do not offer a purchase the checkout would refuse (best effort: a failed read falls back to the offer).
+      const atBuyLimit = await loadXAccounts(c.supabase, c.user.id).then(
+        (s) => s.purchasedExtraSlots >= MAX_PURCHASED_X_ACCOUNT_SLOTS,
+        () => false,
+      );
+      return apiError(
+        409,
+        "no_slot_available",
+        atBuyLimit
+          ? `All your X account slots are in use, and this account has bought the maximum of ${MAX_PURCHASED_X_ACCOUNT_SLOTS} extra slots.`
+          : `All your X account slots are in use. Buy an extra slot (${X_ACCOUNT_SLOT_PRICE_LABEL}, one-time) to link another X username.`,
+        c.origin,
+      );
+    }
     case "no_account":
     case "error":
       return apiError(503, "unavailable", "Could not link the X username. Try again.", c.origin);

@@ -635,7 +635,7 @@ export const alternativePages: AlternativePage[] = [
           "**Premium, 30 days:** $2.99.",
           "**Premium, 365 days:** $14.99, about $1.25 a month.",
           "**Premium, lifetime:** $59.99 once. An early-bird price of $29.99 applies to the first 100 lifetime buyers while it lasts.",
-          "**More X accounts:** every GrowX account links 2 X usernames for free. Extra slots are $0.99 each, one time.",
+          "**More X accounts:** every GrowX account links 2 X usernames for free. Extra slots are $0.99 each, one time, up to 10 per account.",
         ],
       },
       {
@@ -1054,7 +1054,7 @@ export const alternativePages: AlternativePage[] = [
         them: "Lists accounts that don't follow back or are inactive, and you unfollow from the list",
         growx: "Cleanup: not following back, or no post for 30, 90, 180 or 365 days. Up to 30 an hour and 200 a day, each account re-checked first. 200 per run free, up to 5,000 at once on Premium",
       },
-      { label: "X accounts", them: "Up to 1 X account on the Free, Personal and Professional plans; Business and Enterprise allow 5 and 10 accounts in total", growx: "2 X accounts free per GrowX account, $0.99 per extra slot, a workspace per account on Premium" },
+      { label: "X accounts", them: "Up to 1 X account on the Free, Personal and Professional plans; Business and Enterprise allow 5 and 10 accounts in total", growx: "2 X accounts free per GrowX account, up to 10 extra slots at $0.99 each, a workspace per account on Premium" },
       { label: "Posts while your computer is off", them: "Yes: SocialDog publishes your scheduled posts", growx: GROWX.offline },
       { label: "Billing", them: "Monthly or yearly plans, prices exclude tax", growx: GROWX.billing },
     ],
@@ -1120,7 +1120,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "Can I manage more than one X account?",
-        a: "SocialDog's Free, Personal and Professional plans include up to 1 X account. GrowX links 2 X accounts free per GrowX account, with extra slots at $0.99 each, one time, and a workspace per account on Premium.",
+        a: "SocialDog's Free, Personal and Professional plans include up to 1 X account. GrowX links 2 X accounts free per GrowX account, with up to 10 extra slots at $0.99 each, one time, and a workspace per account on Premium.",
       },
       {
         q: "Can I use GrowX and SocialDog together?",

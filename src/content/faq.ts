@@ -108,7 +108,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Can I use GrowX with more than one X account?",
-        a: "Yes. Every GrowX account links 2 X usernames for free, and extra slots cost $0.99 each, one time. On Premium, each X account gets its own workspace with its own settings, queue and history.",
+        a: "Yes. Every GrowX account links 2 X usernames for free, and extra slots cost $0.99 each, one time, up to 10 per account. On Premium, each X account gets its own workspace with its own settings, queue and history.",
       },
       {
         q: "On how many devices can I use GrowX?",

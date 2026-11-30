@@ -6,6 +6,7 @@ It also relies on `20261014000100_active_sessions.sql` (single active login), ap
 
 ## Rules
 * Every GrowX account can link **2** X usernames for free. Each extra username needs one extra slot: **$0.99, one-time** (`X_ACCOUNT_SLOT`).
+* An account can **buy at most 10** extra slots (`MAX_PURCHASED_X_ACCOUNT_SLOTS`, `src/config/x-account-slots.ts`). Active paid slots count, and so do unpaid slot orders that are still open, so several checkouts in a row cannot pass the limit. Refunded or charged-back slots and slots an administrator gifted do not count. At the limit the dashboard shows no buy button and the checkout answers `409 slot_limit_reached`.
 * `allowed slots = 2 + purchased slots that are paid and not refunded or charged back`. Only the database computes it (`public.x_account_allowed_slots`). No client value (body, local storage, return URL, frontend payment state) can change it.
 * A username is linked only after the user **explicitly confirms** (dashboard: review step + "I understand" checkbox; API: `confirm: true` is mandatory).
 * Linked usernames are **permanent**. Users cannot change or remove them (the API answers `405` to PUT/PATCH/DELETE; the database refuses edits). Corrections go through support (below).
@@ -30,7 +31,7 @@ It also relies on `20261014000100_active_sessions.sql` (single active login), ap
 | Free trial | starts without an X account (automatically for new accounts, `src/lib/trial/auto.ts`); the database binds it to the first linked X account (trigger `x_account_bindings_bind_trial`, migration `20261127185031_auto_trial.sql`, applied to production on 2026-11-27 as version `20261127185031`) and ends it if that X account already used a trial elsewhere |
 
 ## Slot purchases (NOWPayments)
-1. `POST /api/x-accounts/slots/checkout {}` (logged in, verified email, same origin). The body must be empty.
+1. `POST /api/x-accounts/slots/checkout {}` (logged in, verified email, same origin). The body must be empty. The route first checks the purchase limit (`src/lib/x-accounts/purchase-limit.ts`, service role): 10 active paid slots, or active paid slots plus open slot orders reaching 10, -> `409 slot_limit_reached` and no order. A failed read -> `500`, no order. The check runs in the app, before `create_checkout_order`: requests fired at the same instant could each pass it, so in that edge case an account could end with up to 12 paid slots (the database still allows at most 3 open slot orders). Closing that gap needs the same check inside `create_checkout_order` (a database migration, not applied).
 2. `create_checkout_order` creates an order `product = 'X_ACCOUNT_SLOT'`, `plan = null`, $0.99, for the **session user** (max 3 unpaid slot orders open at once).
 3. A NOWPayments hosted invoice is created for the server's price; the browser goes to the invoice page.
 4. The IPN (`/api/webhooks/nowpayments`) is verified exactly like Premium payments: HMAC-SHA512 signature, re-fetch from the NOWPayments API, order binding, then `billing_apply` checks amount (99 cents), currency (USD), coin, payment reference and product against the order.

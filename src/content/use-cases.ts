@@ -427,7 +427,7 @@ export const useCases: UseCase[] = [
       },
       {
         q: "Can I manage my personal and company X accounts in GrowX?",
-        a: "Yes. Every GrowX account links 2 X usernames for free, and extra slots cost $0.99 each, one-time. A separate workspace per X account is a Premium feature, and each post is published only as the X account it was written for.",
+        a: "Yes. Every GrowX account links 2 X usernames for free, and extra slots cost $0.99 each, one-time, up to 10 per account. A separate workspace per X account is a Premium feature, and each post is published only as the X account it was written for.",
       },
       {
         q: "Does GrowX AI send my drafts anywhere?",

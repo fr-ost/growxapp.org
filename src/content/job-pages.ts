@@ -1766,7 +1766,7 @@ export const jobPages: JobPage[] = [
     xHeading: "Several X accounts, kept cleanly apart",
     highlights: [
       { title: "2 X accounts, free", text: "Every GrowX account links 2 X usernames on any plan." },
-      { title: "$0.99 per extra slot", text: "One-time, never renews. Add a slot whenever you need one more." },
+      { title: "$0.99 per extra slot", text: "One-time, never renews. Add one when you need it, up to 10 per account." },
       { title: "A workspace per account", text: "Each X account gets its own sources, queue and posts.", premium: true },
       { title: "Posts never cross over", text: "Every post goes out only as the X account it was written for." },
       { title: "Replies stay with their account", text: "Approved replies only go out from the account they were approved on." },
@@ -1781,7 +1781,7 @@ export const jobPages: JobPage[] = [
       {
         heading: "How X accounts work in GrowX",
         paragraphs: [
-          "GrowX never asks for an X password. It works inside the x.com session you are signed in to in Chrome, so it acts as whichever X account is signed in there. Your GrowX account keeps a list of the X usernames you use it with: 2 for free, plus one more for every extra slot ($0.99, one-time).",
+          "GrowX never asks for an X password. It works inside the x.com session you are signed in to in Chrome, so it acts as whichever X account is signed in there. Your GrowX account keeps a list of the X usernames you use it with: 2 for free, plus one more for every extra slot ($0.99, one-time, up to 10 extra slots).",
           "Linking is deliberate: you confirm each username, and a linked username is permanent, so it cannot be changed without contacting support. A username can be linked to only one GrowX account. The free 14-day Premium trial is once per GrowX account and once per X account.",
         ],
       },
@@ -1832,7 +1832,7 @@ export const jobPages: JobPage[] = [
       ],
     },
     limits: [
-      { label: "X accounts per GrowX account", free: "2, plus $0.99 per extra slot", premium: "2, plus $0.99 per extra slot" },
+      { label: "X accounts per GrowX account", free: "2, plus up to 10 extra slots at $0.99 each", premium: "2, plus up to 10 extra slots at $0.99 each" },
       { label: "A workspace per X account", free: "-", premium: "Included" },
       { label: "Devices or Chrome profiles", free: "One per X account slot", premium: "One per X account slot" },
       { label: "Posts and replies only as their own account", free: "Included", premium: "Included" },
@@ -1840,11 +1840,11 @@ export const jobPages: JobPage[] = [
     faq: [
       {
         q: "Can I use GrowX with more than one X account?",
-        a: "Yes. Every GrowX account links 2 X usernames for free, and extra slots cost $0.99 each, one time. On Premium, each X account gets its own workspace with its own sources, queue and posts.",
+        a: "Yes. Every GrowX account links 2 X usernames for free, and extra slots cost $0.99 each, one time, up to 10 per account. On Premium, each X account gets its own workspace with its own sources, queue and posts.",
       },
       {
         q: "How much does an extra X account cost?",
-        a: "$0.99 per extra slot, paid once. It never renews.",
+        a: "$0.99 per extra slot, paid once. It never renews. Each GrowX account can buy up to 10 extra slots.",
       },
       {
         q: "Can I change a linked X username later?",

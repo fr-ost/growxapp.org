@@ -4,6 +4,8 @@ import { nowPaymentsStatus } from "@/lib/billing/config";
 import { startInvoiceCheckout } from "@/lib/billing/invoice";
 import { errorResponse, requireApiUser } from "@/lib/api/guards";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { MAX_PURCHASED_X_ACCOUNT_SLOTS } from "@/config/x-account-slots";
+import { checkSlotPurchase } from "@/lib/x-accounts/purchase-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -12,11 +14,24 @@ export const dynamic = "force-dynamic";
  * Buys ONE extra X account slot ($0.99, one-time) through a NOWPayments hosted invoice. The order is created
  * by the server for the session user with the server's price; the body must be empty (no quantity, amount or
  * slot count is accepted). The slot is granted only when a verified IPN reports the payment finished.
+ * An account can buy at most MAX_PURCHASED_X_ACCOUNT_SLOTS (10) slots, counting open slot payments (409 slot_limit_reached).
  */
 export async function POST(request: NextRequest) {
   const auth = await requireApiUser(request, { mutating: true, verifiedEmail: true });
   if (!auth.ok) return auth.response;
   if (!slotCheckoutBodySchema.safeParse(await request.json().catch(() => null)).success) return errorResponse(400, "invalid_request");
   if (!nowPaymentsStatus().available) return errorResponse(503, "checkout_unavailable", "Crypto checkout is not available right now.");
-  return startInvoiceCheckout(createAdminClient(), auth.user.id, "X_ACCOUNT_SLOT");
+  const admin = createAdminClient();
+  const limit = await checkSlotPurchase(admin, auth.user.id);
+  if (!limit.ok) {
+    if (limit.reason === "error") return errorResponse(500, "checkout_failed", "Could not start the slot payment. Please try again.");
+    return errorResponse(
+      409,
+      "slot_limit_reached",
+      limit.reason === "limit_reached"
+        ? `You have bought the maximum of ${MAX_PURCHASED_X_ACCOUNT_SLOTS} extra X account slots for this account.`
+        : `You can buy up to ${MAX_PURCHASED_X_ACCOUNT_SLOTS} extra X account slots, and your open slot payments already reach that. Finish one, or wait up to an hour for it to expire.`,
+    );
+  }
+  return startInvoiceCheckout(admin, auth.user.id, "X_ACCOUNT_SLOT");
 }

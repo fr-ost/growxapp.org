@@ -103,7 +103,7 @@ update this file first.
 - **Automatic cleanup (Premium)**: unfollows GrowX's own follows that didn't follow back after 2, 5 or 7 days, only during autopilot breaks, 40-90 s apart, same 30/h and 200/day caps; never touches accounts you followed yourself or imported.
 
 ## Everything else
-- **Multiple X accounts: a workspace per X account (Premium)**. Every GrowX account links 2 X usernames free; extra slots $0.99 each (one-time).
+- **Multiple X accounts: a workspace per X account (Premium)**. Every GrowX account links 2 X usernames free; extra slots $0.99 each (one-time), at most 10 bought per account (gifted slots do not count).
 - **Devices (2.4.8, 2.4.9)**: a GrowX account stays signed in on as many devices or Chrome profiles as it has X account slots (2 for everyone, +1 per extra slot); signing in on one too many signs out only the least recently used device. The website's own sign-ins follow the same limit, counted separately. **Your devices** (Settings - Accounts & sync) lists every device by browser and system, with this device marked and when each was last used, and signs any other one out; "Recently signed out" says which device went and why; signing in when every place is taken asks which device to sign out.
 - Optional **Chrome sync** of settings, sources, never-follow list, people and templates (through Chrome's own sync storage, no GrowX server).
 - Setup wizard, What's new window, **8 colour themes**, dark mode, density/font options, **command palette (Ctrl+K)**, phone and tablet layouts.

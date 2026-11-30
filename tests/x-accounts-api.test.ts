@@ -10,6 +10,7 @@ const load = vi.fn();
 const apiUser = vi.fn();
 const startInvoice = vi.fn();
 const npStatus = vi.fn();
+const slotCheck = vi.fn();
 
 vi.mock("@supabase/supabase-js", () => ({ createClient: vi.fn(() => ({ auth: { getUser: getUserBearer } })) }));
 vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn(async () => ({ auth: { getUser: getUserCookie } })) }));
@@ -22,6 +23,7 @@ vi.mock("@/lib/x-accounts", async (orig) => ({ ...(await orig<typeof import("@/l
 vi.mock("@/lib/api/guards", async (orig) => ({ ...(await orig<typeof import("@/lib/api/guards")>()), requireApiUser: (...a: unknown[]) => apiUser(...a) }));
 vi.mock("@/lib/billing/invoice", () => ({ startInvoiceCheckout: (...a: unknown[]) => startInvoice(...a) }));
 vi.mock("@/lib/billing/config", async (orig) => ({ ...(await orig<typeof import("@/lib/billing/config")>()), nowPaymentsStatus: () => npStatus() }));
+vi.mock("@/lib/x-accounts/purchase-limit", () => ({ checkSlotPurchase: (...a: unknown[]) => slotCheck(...a) }));
 
 const route = await import("@/app/api/x-accounts/route");
 const slots = await import("@/app/api/x-accounts/slots/checkout/route");
@@ -46,13 +48,14 @@ beforeEach(() => {
   load.mockResolvedValue(SUMMARY);
   rpc.mockResolvedValue({ data: { status: "linked", normalized_username: "newname" }, error: null });
   npStatus.mockReturnValue({ available: true });
+  slotCheck.mockResolvedValue({ ok: true, owned: 0, open: 0 });
 });
 
 describe("GET /api/x-accounts", () => {
   it("returns the verified caller's accounts and allowance (extension bearer, CORS for the allowlisted origin)", async () => {
     const res = await route.GET(req("GET", bearer));
     expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({ ...SUMMARY, extraSlotPrice: { amountMinor: 99, currency: "USD", label: "$0.99" } });
+    expect(await res.json()).toMatchObject({ ...SUMMARY, extraSlotPrice: { amountMinor: 99, currency: "USD", label: "$0.99" }, maxPurchasedExtraSlots: 10 });
     expect(load).toHaveBeenCalledWith(expect.anything(), "u-1");
     expect(check).toHaveBeenCalledWith("u-1", SID, "extension");
     expect(res.headers.get("access-control-allow-origin")).toBe(EXT);
@@ -97,7 +100,9 @@ describe("POST /api/x-accounts (register)", () => {
   it("409 no_slot_available when every slot is used; 400 invalid_username; 200 for an already linked name", async () => {
     rpc.mockResolvedValue({ data: { status: "no_slot", used: 2, allowed: 2 }, error: null });
     let r = await route.POST(req("POST", bearer, { username: "third", confirm: true }));
-    expect([r.status, (await r.json()).error.code]).toEqual([409, "no_slot_available"]);
+    const err = (await r.json()).error;
+    expect([r.status, err.code]).toEqual([409, "no_slot_available"]);
+    expect(err.message).toMatch(/Buy an extra slot \(\$0\.99, one-time\)/);
     rpc.mockResolvedValue({ data: { status: "invalid_username" }, error: null });
     r = await route.POST(req("POST", bearer, { username: "bad name", confirm: true }));
     expect([r.status, (await r.json()).error.code]).toEqual([400, "invalid_username"]);
@@ -106,6 +111,19 @@ describe("POST /api/x-accounts (register)", () => {
     expect([r.status, (await r.json()).status]).toEqual([200, "already_linked"]);
     rpc.mockResolvedValue({ data: null, error: { code: "57014" } });
     expect((await route.POST(req("POST", bearer, { username: "x", confirm: true }))).status).toBe(503);
+  });
+  it("no_slot_available at the purchase limit does not offer another slot (and falls back to the offer if the read fails)", async () => {
+    rpc.mockResolvedValue({ data: { status: "no_slot", used: 12, allowed: 12 }, error: null });
+    load.mockResolvedValue({ ...SUMMARY, purchasedExtraSlots: 10, allowedAccountSlots: 12, usedAccountSlots: 12, availableAccountSlots: 0 });
+    let r = await route.POST(req("POST", bearer, { username: "thirteenth", confirm: true }));
+    let err = (await r.json()).error;
+    expect([r.status, err.code]).toEqual([409, "no_slot_available"]);
+    expect(err.message).toBe("All your X account slots are in use, and this account has bought the maximum of 10 extra slots.");
+    load.mockRejectedValue(new Error("db"));
+    r = await route.POST(req("POST", bearer, { username: "thirteenth", confirm: true }));
+    err = (await r.json()).error;
+    expect([r.status, err.code]).toEqual([409, "no_slot_available"]);
+    expect(err.message).toMatch(/^All your X account slots are in use\. Buy an extra slot/);
   });
   it("cookie callers must be same-origin; revoked sessions cannot register", async () => {
     const cross = await route.POST(req("POST", { origin: "https://evil.example", host: "www.growxapp.org", "content-type": "application/json" }, { username: "a", confirm: true }));
@@ -136,6 +154,26 @@ describe("POST /api/x-accounts/slots/checkout", () => {
     expect(r.status).toBe(200);
     expect(apiUser).toHaveBeenCalledWith(expect.anything(), { mutating: true, verifiedEmail: true });
     expect(startInvoice).toHaveBeenCalledWith(expect.anything(), "u-1", "X_ACCOUNT_SLOT");
+    expect(slotCheck).toHaveBeenCalledWith(expect.anything(), "u-1");
+  });
+  it("refuses an 11th paid slot: 409 slot_limit_reached, and no order is created", async () => {
+    slotCheck.mockResolvedValue({ ok: false, reason: "limit_reached", owned: 10, open: 0 });
+    let r = await slots.POST(sreq({}));
+    let body = await r.json();
+    expect([r.status, body.error.code]).toEqual([409, "slot_limit_reached"]);
+    expect(body.error.message).toBe("You have bought the maximum of 10 extra X account slots for this account.");
+    slotCheck.mockResolvedValue({ ok: false, reason: "limit_with_open_orders", owned: 9, open: 1 });
+    r = await slots.POST(sreq({}));
+    body = await r.json();
+    expect([r.status, body.error.code]).toEqual([409, "slot_limit_reached"]);
+    expect(body.error.message).toMatch(/open slot payments already reach that/);
+    expect(startInvoice).not.toHaveBeenCalled();
+  });
+  it("500 and no order when the limit cannot be checked", async () => {
+    slotCheck.mockResolvedValue({ ok: false, reason: "error" });
+    const r = await slots.POST(sreq({}));
+    expect([r.status, (await r.json()).error.code]).toEqual([500, "checkout_failed"]);
+    expect(startInvoice).not.toHaveBeenCalled();
   });
   it("accepts no client quantity, amount or user id", async () => {
     for (const b of [{ quantity: 5 }, { amount: 1 }, { userId: "victim" }, { product: "X_ACCOUNT_SLOT" }, null]) expect((await slots.POST(sreq(b))).status).toBe(400);

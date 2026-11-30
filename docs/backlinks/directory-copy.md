@@ -147,7 +147,7 @@ Use the closest match a directory offers. Where only one category is allowed, pi
 | Premium, lifetime | $59.99 ($29.99 for the first 100 lifetime buyers; check whether this offer is still open) |
 | Billing | Prepaid, no auto-renew |
 | Payment | Crypto, via NOWPayments |
-| Extra X accounts | Every GrowX account links 2 X usernames free; extra slots $0.99 each, one-time. A separate workspace per X account is Premium. |
+| Extra X accounts | Every GrowX account links 2 X usernames free; extra slots $0.99 each, one-time, up to 10 per account. A separate workspace per X account is Premium. |
 
 **Pricing line for a single field** (94 characters; limit 100)
 
