@@ -4,6 +4,7 @@ import { decimalToMinor, getBillable, type BillableId } from "./catalog";
 import { createNowInvoice, isNowPaymentsUrl } from "./nowpayments";
 import { createOrder } from "./service";
 import { errorResponse, jsonResponse } from "@/lib/api/guards";
+import { MAX_PURCHASED_X_ACCOUNT_SLOTS } from "@/config/x-account-slots";
 import { requestOrigin } from "@/lib/origin";
 
 /** How long an unpaid invoice order (and an early-adopter reservation) stays open. */
@@ -17,6 +18,8 @@ export const ORDER_ERRORS: Record<string, [number, string]> = {
   early_already_held: [409, "You already have an early-bird payment in progress. Finish it, or wait up to an hour for it to expire, then try again."],
   early_disabled: [409, "The early-bird offer just ended. Reload the pricing page to see the current price."],
   too_many_open_orders: [409, "You already have unpaid slot payments open. Finish one, or wait up to an hour for them to expire, then try again."],
+  // The database limit (migration *_slot_purchase_limit.sql); the slot checkout route checks the same limit first.
+  slot_limit_reached: [409, `You have reached the limit of ${MAX_PURCHASED_X_ACCOUNT_SLOTS} extra X account slots for this account (open slot payments count too).`],
 };
 
 /**

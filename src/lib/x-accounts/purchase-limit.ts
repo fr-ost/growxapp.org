@@ -12,6 +12,8 @@ export type SlotPurchaseCheck =
  * MAX_PURCHASED_X_ACCOUNT_SLOTS slots, counting its active paid slots (refunded or charged-back ones are revoked and do
  * not count) plus slot payments still open (unpaid and not expired), so several open payments cannot add up past the
  * limit. Slots an administrator gifted are not purchases and never count. Reads only, through the service client.
+ * This check gives the clear message; create_checkout_order applies the same limit in the database, under a lock, so
+ * simultaneous requests cannot pass it (supabase/migrations/20261130160017_slot_purchase_limit.sql).
  */
 export async function checkSlotPurchase(admin: SupabaseClient, userId: string, now = new Date()): Promise<SlotPurchaseCheck> {
   const [grants, orders] = await Promise.all([

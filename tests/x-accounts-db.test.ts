@@ -1,5 +1,6 @@
 import type { PGlite } from "@electric-sql/pglite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { MAX_PURCHASED_X_ACCOUNT_SLOTS as MAX } from "@/config/x-account-slots";
 import { addUser, asRole, freshDb } from "./helpers/pg";
 
 /**
@@ -365,5 +366,83 @@ describe("unrelated records are untouched", () => {
     const u = await addUser(db);
     await db.query("insert into public.x_profiles (user_id, x_username) values ($1, 'NotAutoLinked')", [u]);
     expect(await rows("select 1 from public.x_account_bindings where normalized_username = 'notautolinked'")).toHaveLength(0);
+  });
+});
+
+describe("purchase limit: at most 10 paid slots per account (migration *_slot_purchase_limit.sql)", () => {
+  const LIMIT = { status: "error", code: "slot_limit_reached" };
+  const openOrders = async (u: string) => (await rows<{ n: number }>("select count(*)::int as n from public.checkout_orders where user_id = $1 and product = 'X_ACCOUNT_SLOT' and status in ('created', 'pending')", [u]))[0].n;
+  const buyMany = async (u: string, n: number) => {
+    const out: { orderId: string; ref: string }[] = [];
+    for (let i = 0; i < n; i++) out.push(await buySlot(u));
+    return out;
+  };
+
+  it("the 10th slot can be bought; an 11th order is refused and nothing is created (the SQL limit equals MAX_PURCHASED_X_ACCOUNT_SLOTS)", async () => {
+    expect(MAX).toBe(10);
+    const u = await addUser(db);
+    await buyMany(u, MAX - 1);
+    expect((await slotOrder(u)).status).toBe("ok"); // the 10th, still unpaid
+    expect(await slotOrder(u)).toEqual(LIMIT); // 9 paid + 1 open
+    expect(await openOrders(u)).toBe(1);
+    const [{ id }] = await rows<{ id: string }>("select id from public.checkout_orders where user_id = $1 and status = 'pending'", [u]);
+    expect(await apply(pay(id, `np_${id}`, "succeeded", true))).toBe("applied");
+    expect(await allowed(u)).toBe(2 + MAX);
+    expect(await slotOrder(u)).toEqual(LIMIT); // 10 paid
+    expect(await openOrders(u)).toBe(0);
+  });
+
+  it("open slot payments count until their reservation expires or the order closes", async () => {
+    const u = await addUser(db);
+    await buyMany(u, 8);
+    const a = await slotOrder(u);
+    const b = await slotOrder(u);
+    expect([a.status, b.status]).toEqual(["ok", "ok"]);
+    expect(await slotOrder(u)).toEqual(LIMIT); // 8 paid + 2 open
+    await db.query("select public.close_checkout_order($1, 'expired')", [a.order_id]);
+    expect((await slotOrder(u)).status).toBe("ok"); // a closed order frees its place
+    expect(await slotOrder(u)).toEqual(LIMIT);
+    // an order whose 1 hour reservation has passed no longer counts (here: created already expired)
+    const v = await addUser(db);
+    await buyMany(v, 9);
+    const stale = (await db.query<{ r: R }>("select public.create_checkout_order($1,'nowpayments','X_ACCOUNT_SLOT',null,99,'USD',null,null,-60) as r", [v])).rows[0].r;
+    expect(stale.status).toBe("ok");
+    expect((await slotOrder(v)).status).toBe("ok");
+  });
+
+  it("refunded or charged-back slots do not count; gifted slots do not count", async () => {
+    const u = await addUser(db);
+    const bought = await buyMany(u, 10);
+    expect(await slotOrder(u)).toEqual(LIMIT);
+    const adj = (ref: string, action: string) => ({ kind: "adjustment", provider_payment_id: ref, adjustment_id: `${action}:${ref}`, action, adj_type: "full", status: "approved", amount_minor: 99 });
+    expect(await apply(adj(bought[0].ref, "refund"))).toBe("applied");
+    expect((await slotOrder(u)).status).toBe("ok"); // 9 active paid + this one
+    expect(await slotOrder(u)).toEqual(LIMIT);
+
+    const g = await addUser(db);
+    await db.query("insert into public.account_slot_gifts (user_id, granted_by, slots, reason) values ($1, $1, 20, 'test')", [g]);
+    await buyMany(g, 9);
+    expect((await slotOrder(g)).status).toBe("ok");
+    expect(await allowed(g)).toBe(2 + 9 + 20);
+  });
+
+  it("below the limit the 3 open orders cap still applies, and other products are never affected", async () => {
+    const u = await addUser(db);
+    for (let i = 0; i < 3; i++) expect((await slotOrder(u)).status).toBe("ok");
+    expect(await slotOrder(u)).toEqual({ status: "error", code: "too_many_open_orders" });
+    const full = await addUser(db);
+    await buyMany(full, 10);
+    expect(await slotOrder(full)).toEqual(LIMIT);
+    const prem = (await db.query<{ r: R }>("select public.create_checkout_order($1,'nowpayments','PRO_MONTHLY','PRO_MONTHLY',199,'USD',null,30,3600) as r", [full])).rows[0].r;
+    expect(prem.status).toBe("ok");
+  });
+
+  it("only the service role can execute create_checkout_order", async () => {
+    const u = await addUser(db);
+    for (const role of ["anon", "authenticated"] as const) {
+      await expect(asRole(db, role, u, () => db.query("select public.create_checkout_order($1,'nowpayments','X_ACCOUNT_SLOT',null,99,'USD',null,null,3600)", [u]))).rejects.toThrow(/permission denied/);
+    }
+    const r = await asRole(db, "service_role", null, () => db.query<{ r: R }>("select public.create_checkout_order($1,'nowpayments','X_ACCOUNT_SLOT',null,99,'USD',null,null,3600) as r", [u]));
+    expect(r.rows[0].r.status).toBe("ok");
   });
 });

@@ -145,7 +145,7 @@ async function productForOrder(admin: SupabaseClient, orderId: string): Promise<
 }
 
 // ------------------------------------------------------------------ orders
-export type CreateOrderError = "already_owned" | "already_subscribed" | "early_unavailable" | "early_sold_out" | "early_already_held" | "too_many_open_orders";
+export type CreateOrderError = "already_owned" | "already_subscribed" | "early_unavailable" | "early_sold_out" | "early_already_held" | "too_many_open_orders" | "slot_limit_reached";
 
 export async function createOrder(
   admin: SupabaseClient,

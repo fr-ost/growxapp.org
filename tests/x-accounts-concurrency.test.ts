@@ -64,6 +64,27 @@ describe.skipIf(!available)("X account bindings under real concurrency (PostgreS
     expect((await q("select public.x_account_allowed_slots($1) as n", [u])).rows[0].n).toBe(3);
   });
 
+  it("the 10 paid slot limit holds under simultaneous checkouts (9 paid: exactly 1 order; 8 paid: exactly 2)", async () => {
+    type O = { status: string; order_id?: string; code?: string };
+    const slotOrder = async (u: string) => (await q("select public.create_checkout_order($1,'nowpayments','X_ACCOUNT_SLOT',null,99,'USD',null,null,3600) as r", [u])).rows[0].r as O;
+    const paidSlot = async (u: string) => {
+      const o = await slotOrder(u);
+      expect(o.status).toBe("ok");
+      await q("select public.attach_order_ref($1, $2, null)", [o.order_id, `np_${o.order_id}`]);
+      const effect = JSON.stringify({ kind: "payment", provider_payment_id: `np_${o.order_id}`, order_id: o.order_id, status: "succeeded", fulfill: true, product: "X_ACCOUNT_SLOT", amount_minor: 99, currency: "USD", asset: null, provider_status: "finished" });
+      expect(((await q("select public.billing_apply('nowpayments',$1,'t',now(),$2::jsonb) as r", [`limit_evt_${o.order_id}`, effect])).rows[0].r as { result: string }).result).toBe("applied");
+    };
+    for (const [paid, expectedOk] of [[9, 1], [8, 2]] as const) {
+      const [u] = await users(1);
+      for (let i = 0; i < paid; i++) await paidSlot(u);
+      const rs = await Promise.all(Array.from({ length: 12 }, () => slotOrder(u)));
+      expect(rs.filter((r) => r.status === "ok")).toHaveLength(expectedOk);
+      expect(rs.filter((r) => r.code === "slot_limit_reached")).toHaveLength(12 - expectedOk);
+      const open = (await q("select count(*)::int as c from public.checkout_orders where user_id = $1 and product = 'X_ACCOUNT_SLOT' and status in ('created', 'pending')", [u])).rows[0].c;
+      expect(paid + open).toBe(10);
+    }
+  });
+
   it("concurrent duplicate support releases change the binding once; the name is then free for exactly one new account", async () => {
     const [owner, ...others] = await users(11);
     await register(owner, "SupportRace");
