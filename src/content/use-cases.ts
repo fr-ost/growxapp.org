@@ -438,7 +438,7 @@ export const useCases: UseCase[] = [
         a: "A weekly update on a fixed day is a good backbone, with smaller progress posts in between when you have something to show. Regularity matters more than volume, so pick a rhythm you can keep for months.",
       },
     ],
-    dateModified: "2026-11-27",
+    dateModified: "2026-11-30",
   },
 ];
 
