@@ -70,8 +70,8 @@ byte-for-byte; tests in `tests/freemius-db.test.ts` and `tests/billing-concurren
 | `FREEMIUS_SANDBOX` | `true` while testing; `false` at go-live |
 | `BILLING_LIVE_APPROVED` | must be `true` for live card payments (same flag as crypto) |
 
-Never put the secret key or API token in the repository or in a `NEXT_PUBLIC_` variable. The keys pasted into the
-build chat on 2026-12-02 must be **regenerated** in the Freemius dashboard before go-live.
+Never put the secret key or API token in the repository or in a `NEXT_PUBLIC_` variable. If a key is ever exposed and
+you decide to rotate it, regenerate it in the Freemius dashboard (Settings, API & Keys) and update Vercel.
 
 ## Freemius dashboard setup
 
@@ -98,7 +98,7 @@ build chat on 2026-12-02 must be **regenerated** in the Freemius dashboard befor
 ## Go-live checklist
 
 1. Plans: monthly, yearly, lifetime and early bird are in `src/config/freemius.ts`; delete or hide the slot plan (83175).
-2. Regenerate the secret key and API token; set all `FREEMIUS_*` variables in Vercel (Production).
+2. Set all `FREEMIUS_*` variables in Vercel (Production), with the keys from Settings, API & Keys.
 3. Set the webhook and checkout-redirect URLs (above). Deploy with `FREEMIUS_SANDBOX=true`.
 4. As an administrator, buy each product in sandbox with Freemius's test cards: monthly, yearly, lifetime, early bird.
    Check the order page turns to "Payment confirmed", the dashboard shows Premium, Card billing shows the
