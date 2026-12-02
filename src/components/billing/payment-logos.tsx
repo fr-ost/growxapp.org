@@ -32,7 +32,7 @@ export function CardBrandLogos({ className = "" }: { className?: string }) {
       {CARD_BRANDS.map((b) => (
         <li key={b.file} className={`${chip} w-[4.5rem] justify-center`} title={b.name}>
           {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SVG; next/image adds nothing here */}
-          <img src={`/payment-logos/${b.file}.svg`} alt={b.name} width={b.w} height={b.h} loading="lazy" decoding="async" />
+          <img src={`/payment-logos/${b.file}.svg`} alt={`${b.name} logo`} width={b.w} height={b.h} loading="lazy" decoding="async" />
         </li>
       ))}
     </ul>

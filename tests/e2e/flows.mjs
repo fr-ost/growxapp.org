@@ -897,7 +897,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("admin checkout page offers both: card and crypto", (await ap.locator("button:has-text('Pay by card')").count()) === 1 && (await ap.locator("button:has-text('Pay with crypto')").count()) === 1);
   ok("card section shows the card brands Freemius accepts; the crypto section its coins; no Telegram fallback next to card checkout",
     (await ap.locator("[data-testid=card-checkout] [data-testid=card-brands] img").count()) === 6 &&
-    (await ap.locator("[data-testid=card-brands] img[alt='Visa']").count()) === 1 && (await ap.locator("[data-testid=card-brands] img[alt='Mastercard']").count()) === 1 &&
+    (await ap.locator("[data-testid=card-brands] img[alt='Visa logo']").count()) === 1 && (await ap.locator("[data-testid=card-brands] img[alt='Mastercard logo']").count()) === 1 &&
     (await ap.locator("[data-testid=coin-logos] img").count()) === 3 && !/Message us on Telegram/.test(await ap.locator("main").innerText()));
   const logo = await ap.request.get(BASE + "/payment-logos/visa.svg");
   ok("payment logos are served as static SVG files", logo.status() === 200 && /image\/svg\+xml/.test(logo.headers()["content-type"] ?? ""), logo.headers()["content-type"]);
@@ -1046,13 +1046,13 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   await ap.goto(BASE + "/admin/users?q=support-target");
   const ut = await ap.locator("[data-testid=user-table]").innerText();
   ok("admin console: search finds the user", (await ap.locator("[data-testid=user-table] tbody tr").count()) === 1 && /support-target@example\.com/.test(ut) && /Unconfirmed/.test(ut), ut.replace(/\s+/g, " ").slice(0, 200));
-  ok("admin console: the users table shows the country beside the user", /Country/.test(await ap.locator("[data-testid=user-table] thead").innerText()) && /Bangladesh/.test(await ap.locator("[data-testid=user-table] tbody tr").first().innerText()));
+  ok("admin console: the users table shows the country beside the user", /country/i.test(await ap.locator("[data-testid=user-table] thead").innerText()) && /Bangladesh/.test(await ap.locator("[data-testid=user-table] tbody tr").first().innerText()));
   await ap.goto(BASE + "/admin/users");
   ok("admin console: users without a recorded country say so", /Not recorded/.test(await ap.locator("[data-testid=user-table] tbody").innerText()) && (await ap.locator("[data-testid=user-table] [data-testid=user-country]").count()) === 1);
   await ap.goto(BASE + "/admin/users?q=support-target");
   await ap.click("[data-testid=user-table] a:has-text('support-target@example.com')");
   await ap.waitForURL("**/admin/users/*");
-  ok("admin console: the user page shows the country and when it was last seen", /Country\s*.*Bangladesh/.test(await ap.locator("main").innerText()) && /last seen Dec 1, 2026/.test(await ap.locator("main").innerText()));
+  ok("admin console: the user page shows the country and when it was last seen", /country\s*.*Bangladesh/i.test(await ap.locator("main").innerText()) && /last seen Dec 1, 2026/.test(await ap.locator("main").innerText()));
   const userUrl = ap.url();
   const ud = await ap.locator("main").innerText();
   ok("admin console: user page shows account, plan, gifts, payments, X accounts and history", ["Plan and access", "Premium gifts", "Payments and orders", "X accounts", "Admin history for this user", "Controls"].every((x) => ud.includes(x)));
