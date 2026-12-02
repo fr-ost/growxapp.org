@@ -1,17 +1,45 @@
 {
-  "version": 1,
   "skills": {
+    "freemius-checkout": {
+      "commit": "6dd4e92dacda7e41a7e2b1bebfc69283a9334a50",
+      "computedHash": "50313a4074db8174f938d4a2a0ccfd5d0494f2c37082221db86c0c156445a8df",
+      "skillPath": "skills/freemius-checkout/SKILL.md",
+      "source": "freemius/freemius-ai",
+      "sourceType": "github"
+    },
+    "freemius-core": {
+      "commit": "6dd4e92dacda7e41a7e2b1bebfc69283a9334a50",
+      "computedHash": "d62ad4a32fcad9363e7f48ac05f810250211abe1e3bf35b6b93ae7c37b25d1d2",
+      "skillPath": "skills/freemius-core/SKILL.md",
+      "source": "freemius/freemius-ai",
+      "sourceType": "github"
+    },
+    "freemius-customer-portal": {
+      "commit": "6dd4e92dacda7e41a7e2b1bebfc69283a9334a50",
+      "computedHash": "bb56d54cb2547c46255226a327e777500625b1e001ee51a097840884b9a7ab91",
+      "skillPath": "skills/freemius-customer-portal/SKILL.md",
+      "source": "freemius/freemius-ai",
+      "sourceType": "github"
+    },
+    "freemius-troubleshooting": {
+      "commit": "6dd4e92dacda7e41a7e2b1bebfc69283a9334a50",
+      "computedHash": "8dc3dfde1fc4e05a3fc29aa8adfc9797b4b41c9edd7dea4b321674653507ed23",
+      "skillPath": "skills/freemius-troubleshooting/SKILL.md",
+      "source": "freemius/freemius-ai",
+      "sourceType": "github"
+    },
     "supabase": {
-      "source": "supabase/agent-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/supabase/SKILL.md",
-      "computedHash": "211141fd078b4b3645803868528d54221bc7755d24d5c8af45a366785c151dba"
+      "source": "supabase/agent-skills",
+      "sourceType": "github"
     },
     "supabase-postgres-best-practices": {
-      "source": "supabase/agent-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/supabase-postgres-best-practices/SKILL.md",
-      "computedHash": "e14e276241805c97dbcfe40dcbea1a3035269cc7293cac4b1832dda41a835e60"
+      "source": "supabase/agent-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
