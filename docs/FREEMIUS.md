@@ -75,13 +75,16 @@ you decide to rotate it, regenerate it in the Freemius dashboard (Settings, API 
 
 ## Freemius dashboard setup
 
-1. **Webhooks** (Settings, Webhooks): add `https://www.growxapp.org/api/webhooks/freemius` and subscribe to the
+1. **Webhooks** (Webhooks, Listeners, Add Webhook): add `https://www.growxapp.org/api/webhooks/freemius` and subscribe to the
    license events (`license.created`, `license.updated`, `license.extended`, `license.shortened`, `license.cancelled`,
    `license.expired`, `license.plan.changed`, `license.quota.changed`, `license.deleted`), the subscription events
    (`subscription.created`, `subscription.cancelled`, `subscription.renewal.failed`, `subscription.renewal.failed.last`)
    and the payment events (`payment.created`, `payment.refund` and the dispute events). Events sent before the URL is
    active are not re-sent: use the dashboard's resend.
-2. **Checkout redirect** (Settings, Checkout & Redirection): `https://www.growxapp.org/api/billing/card/redirect`.
+2. **Checkout redirect** (Plans, Customization tab): turn on "Redirect Checkout to a custom URL" and enter exactly
+   `https://www.growxapp.org/api/billing/card/redirect` (with `www`, no trailing slash). Freemius signs this URL, so a
+   URL the server redirects (for example `growxapp.org` to `www`) fails the signature check. It covers the hosted
+   Freemius page; the on-page overlay confirms purchases through its own callback.
 3. **Plans**: delete or hide the unused "Extra X Account Slot" plan (83175) so nobody can buy it at Freemius. When the
    early bird sells out or is turned off, hide the early-bird plan (83174) as well: a purchase of it after the spots are
    gone is flagged `refund_required` and must be refunded.

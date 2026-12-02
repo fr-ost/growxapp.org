@@ -13,9 +13,9 @@ const to = (path: string) => NextResponse.redirect(new URL(path, site.url), 303)
 
 /**
  * GET /api/billing/card/redirect : where Freemius sends the buyer after the hosted checkout (set this URL in the
- * Freemius dashboard: Settings, Checkout & Redirection). The query is signed by Freemius (HMAC with the secret key,
- * checked against the public site URL); only a valid signature leads to a sync, and the browser then lands on the
- * order status page, which shows the server's state.
+ * Freemius dashboard: Plans, Customization, "Redirect Checkout to a custom URL"). The query is signed by Freemius
+ * (HMAC with the secret key, checked against the public site URL); only a valid signature leads to a sync, and the
+ * browser then lands on the order status page, which shows the server's state.
  */
 export async function GET(request: NextRequest) {
   if (!freemiusStatus().available) return to("/dashboard");
