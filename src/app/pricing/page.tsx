@@ -13,7 +13,8 @@ import { pageMetadata } from "@/lib/seo";
 import { site } from "@/config/site";
 import { TrustStrip } from "@/components/trust-strip";
 import { PlansTable } from "@/components/plans-table";
-import { byCard } from "@/config/payment-copy";
+import { CARD_PAYMENTS_LIVE, byCard } from "@/config/payment-copy";
+import { CardBrandLogos, CoinLogos } from "@/components/billing/payment-logos";
 
 const monthly = getTier("PRO_MONTHLY");
 const yearly = getTier("PRO_YEARLY");
@@ -29,16 +30,22 @@ export const metadata = pageMetadata({
 });
 
 const faqs = [
-  { q: "How do I pay?", a: byCard("With cryptocurrency through a secure NOWPayments invoice page, where you choose the coin: Ethereum (ETH) and BNB Smart Chain (BEP20) coins. Monthly and yearly plans are prepaid for 30 or 365 days and do not renew automatically; lifetime is a single payment. Premium turns on automatically once your payment is confirmed on the network. No crypto? Message us on Telegram (@igfrostt, t.me/igfrostt) and we'll help you pay another way.", "By card through Freemius, our reseller and merchant of record, or with cryptocurrency through a secure NOWPayments invoice page (Ethereum and BNB Smart Chain / BEP20 coins). By card, monthly and yearly plans renew automatically until you cancel, which you can do any time from your dashboard; with crypto, they are prepaid for 30 or 365 days and never renew by themselves. Lifetime is a single payment either way. Premium turns on automatically once your payment is confirmed. Can't pay by card or crypto? Message us on Telegram (@igfrostt, t.me/igfrostt) and we'll help you pay another way.") },
+  { q: "How do I pay?", a: byCard("With cryptocurrency through a secure NOWPayments invoice page, where you choose the coin: Ethereum (ETH) and BNB Smart Chain (BEP20) coins. Monthly and yearly plans are prepaid for 30 or 365 days and do not renew automatically; lifetime is a single payment. Premium turns on automatically once your payment is confirmed on the network. No crypto? Message us on Telegram (@igfrostt, t.me/igfrostt) and we'll help you pay another way.", "By card through Freemius, our reseller and merchant of record, or with cryptocurrency through a secure NOWPayments invoice page (Ethereum and BNB Smart Chain / BEP20 coins). By card, monthly and yearly plans renew automatically until you cancel, which you can do any time from your dashboard; with crypto, they are prepaid for 30 or 365 days and never renew by themselves. Lifetime is a single payment either way. Premium turns on automatically once your payment is confirmed.") },
   { q: `How does the ${TRIAL_DAYS}-day trial work?`, a: `Create a free account and confirm your email (or continue with Google): your ${TRIAL_DAYS}-day trial starts by itself. It's linked to the first X account you run the autopilot with. It lasts ${TRIAL_DAYS} days, is completely free, needs no credit card or payment details, and each account and X account can use it once.` },
   { q: "Will the free version stay useful?", a: "Yes. The free plan includes auto follow at the Slow pace (about 100 a day, free forever), sources and core filters, scheduling with up to 10 posts waiting, best time to post, 52 templates, fresh posts to reply to (reply and like by hand), analytics for your latest 30 posts, who followed back, your Growth Score, 7 days of follower history, List follow (50 at a time) and the cleanup scan." },
   { q: "What do I get with Premium?", a: "GrowX AI, the AI Reply Assistant and AI reply buttons on X, unlimited scheduling, evergreen recycling and auto-plug, the Balanced, Turbo and X Premium paces, the smart score and more source types, advanced filters and list import, lists of up to 5,000 for List follow, full analytics with the weekly report, full follower history and quality, VIP alerts, bulk unfollow, automatic cleanup and a workspace per X account." },
   {
     q: "Why is Yearly so much cheaper than Monthly?",
-    a: `Yearly is ${yearly.priceLabel} for 365 days, about $1.25 a month. Twelve Monthly payments of ${monthly.priceLabel} cost ${formatUsd(save.yearOfMonthlyCents)}, so Yearly keeps ${formatUsd(save.savedCents)} in your pocket (${save.pct}% less). Both are prepaid and never renew by themselves.`,
+    a: `Yearly is ${yearly.priceLabel} for 365 days, about $1.25 a month. Twelve Monthly payments of ${monthly.priceLabel} cost ${formatUsd(save.yearOfMonthlyCents)}, so Yearly keeps ${formatUsd(save.savedCents)} in your pocket (${save.pct}% less). ${byCard("Both are prepaid and never renew by themselves.", "By card, both renew until you cancel; in crypto, both are prepaid and never renew by themselves.")}`,
   },
   { q: "What is the early-bird lifetime price?", a: "Lifetime Premium is $59.99, but the first 100 people who buy it pay only $29.99. The counter on the Lifetime card shows how many early-bird spots are left; a spot is used only when a payment is fully confirmed. After the 100 spots are taken, the regular $59.99 applies." },
-  { q: "What happens when my prepaid period ends?", a: "Premium ends on the date shown in your account and you return to the Free plan. Nothing is charged automatically; pay again whenever you want to continue. Lifetime purchases never expire." },
+  {
+    q: byCard("What happens when my prepaid period ends?", "What happens when my Premium period ends?"),
+    a: byCard(
+      "Premium ends on the date shown in your account and you return to the Free plan. Nothing is charged automatically; pay again whenever you want to continue. Lifetime purchases never expire.",
+      "With crypto, Premium ends on the date shown in your account and you return to the Free plan: nothing is charged automatically, so pay again whenever you want to continue. A card subscription renews automatically until you cancel it under Card billing on your dashboard; Premium then stays active until the end of the period you paid for. Lifetime purchases never expire.",
+    ),
+  },
 ];
 
 export default function PricingPage() {
@@ -79,23 +86,22 @@ export default function PricingPage() {
                   </>,
                 )}
               </p>
-              <p className="mt-3 flex items-start gap-2.5 rounded-xl bg-accent-soft px-3.5 py-2.5 font-bold text-accent-ink ring-1 ring-accent/25">
-                <IconSend size={17} className="mt-0.5 shrink-0" />
-                <span>
-                  {byCard("No crypto? Don't worry:", "Can't pay by card or crypto?")}{" "}
-                  <a href={site.telegram[0].href} target="_blank" rel="noopener noreferrer" className="underline decoration-2 underline-offset-4 hover:text-accent">
-                    message us on Telegram
-                  </a>{" "}
-                  and we&apos;ll help you pay another way.
-                </span>
-              </p>
-              <p aria-hidden="true" className="mt-2.5 flex flex-wrap gap-2">
-                {["ETH", "BNB Smart Chain · BEP20"].map((c) => (
-                  <span key={c} className="rounded-md bg-surface-2 px-2 py-0.5 font-mono text-[11px] font-semibold text-text-2 ring-1 ring-hairline-strong">
-                    {c}
+              {CARD_PAYMENTS_LIVE ? null : (
+                <p className="mt-3 flex items-start gap-2.5 rounded-xl bg-accent-soft px-3.5 py-2.5 font-bold text-accent-ink ring-1 ring-accent/25">
+                  <IconSend size={17} className="mt-0.5 shrink-0" />
+                  <span>
+                    No crypto? Don&apos;t worry:{" "}
+                    <a href={site.telegram[0].href} target="_blank" rel="noopener noreferrer" className="underline decoration-2 underline-offset-4 hover:text-accent">
+                      message us on Telegram
+                    </a>{" "}
+                    and we&apos;ll help you pay another way.
                   </span>
-                ))}
-              </p>
+                </p>
+              )}
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                {CARD_PAYMENTS_LIVE ? <CardBrandLogos /> : null}
+                <CoinLogos />
+              </div>
             </div>
           </div>
           <div className="pt-8">

@@ -65,7 +65,10 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "How much does GrowX Premium cost?",
-        a: "Premium costs $2.99 for 30 days, $14.99 for 365 days (58% less than 12 monthly payments) or $59.99 for lifetime access. The first 100 lifetime buyers pay $29.99. Every plan is prepaid.",
+        a: byCard(
+          "Premium costs $2.99 for 30 days, $14.99 for 365 days (58% less than 12 monthly payments) or $59.99 for lifetime access. The first 100 lifetime buyers pay $29.99. Every plan is prepaid.",
+          "Premium costs $2.99 a month, $14.99 a year (58% less than 12 monthly payments) or $59.99 for lifetime access. The first 100 lifetime buyers pay $29.99. Pay by card (monthly and yearly renew until you cancel) or prepay in crypto (30 or 365 days, never renews).",
+        ),
         more: { href: "/pricing", label: "Compare plans" },
       },
       {
@@ -74,11 +77,14 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "How do I pay?",
-        a: byCard("With cryptocurrency through a secure NOWPayments invoice page, where you choose the coin: Ethereum (ETH) and BNB Smart Chain (BEP20) coins. Premium turns on automatically once your payment is confirmed on the network. No crypto? Message us on Telegram (@igfrostt, t.me/igfrostt) and we'll help you pay another way.", "By card through Freemius, our reseller and merchant of record, or with cryptocurrency through a secure NOWPayments invoice page (Ethereum and BNB Smart Chain / BEP20 coins). By card, monthly and yearly plans renew automatically until you cancel, which you can do any time from your dashboard; with crypto, they are prepaid for 30 or 365 days and never renew by themselves. Lifetime is a single payment either way. Premium turns on automatically once your payment is confirmed. Can't pay by card or crypto? Message us on Telegram (@igfrostt, t.me/igfrostt) and we'll help you pay another way."),
+        a: byCard("With cryptocurrency through a secure NOWPayments invoice page, where you choose the coin: Ethereum (ETH) and BNB Smart Chain (BEP20) coins. Premium turns on automatically once your payment is confirmed on the network. No crypto? Message us on Telegram (@igfrostt, t.me/igfrostt) and we'll help you pay another way.", "By card through Freemius, our reseller and merchant of record, or with cryptocurrency through a secure NOWPayments invoice page (Ethereum and BNB Smart Chain / BEP20 coins). By card, monthly and yearly plans renew automatically until you cancel, which you can do any time from your dashboard; with crypto, they are prepaid for 30 or 365 days and never renew by themselves. Lifetime is a single payment either way. Premium turns on automatically once your payment is confirmed."),
       },
       {
         q: "Does Premium renew automatically?",
-        a: "No. Monthly and yearly plans are prepaid for 30 or 365 days and never renew by themselves, so there is nothing to cancel. When the period ends you go back to the free plan. Lifetime is a single payment and does not expire.",
+        a: byCard(
+          "No. Monthly and yearly plans are prepaid for 30 or 365 days and never renew by themselves, so there is nothing to cancel. When the period ends you go back to the free plan. Lifetime is a single payment and does not expire.",
+          "Only card subscriptions do. Monthly and yearly plans paid by card renew automatically until you cancel, which you can do any time under Card billing on your dashboard; Premium then stays active until the end of the period you paid for. Plans paid in crypto are prepaid for 30 or 365 days and never renew by themselves. Lifetime is a single payment and does not expire.",
+        ),
       },
       {
         q: "Can I get a refund?",

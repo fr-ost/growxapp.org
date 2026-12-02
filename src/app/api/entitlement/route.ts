@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { apiError, bearerToken, corsHeaders, json } from "@/lib/api/http";
 import { EntitlementLoadError, loadEntitlement } from "@/lib/entitlement/load";
 import { getSupabasePublicConfig } from "@/lib/env";
+import { rememberCountry } from "@/lib/geo/record-country";
 import { checkActiveSession, verifiedSessionId } from "@/lib/session/active";
 import { loadXAccounts, type XAccountSummary } from "@/lib/x-accounts";
 import { ensureAutoTrial, qualifiesForAutoTrial } from "@/lib/trial/auto";
@@ -65,6 +66,8 @@ export async function GET(request: NextRequest) {
     const session = await checkActiveSession(data.user.id, sessionId, token ? "extension" : "web");
     if (session === "revoked") return apiError(401, "session_revoked", "This session was ended because the account signed in elsewhere.", origin);
     if (session === "error") return apiError(503, "session_check_unavailable", "Could not verify the session. Try again.", origin);
+    // Admin console only: the country code of this check-in (never the IP), recorded after the response.
+    rememberCountry(data.user.id, request.headers);
 
     const [loaded, xAccounts] = await Promise.all([
       loadEntitlement(supabase, data.user.id),

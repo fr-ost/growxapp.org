@@ -1,15 +1,19 @@
-# Admin console: users, payments, audit log, Premium gifts, Early Bird
+# Admin console: users, gifts, payments, X accounts, Early Bird, audit log
 
 ## Console (users, account controls, payments, audit log)
 
 Migration: `supabase/migrations/20261121052111_admin_console.sql`. **Applied to production on 2026-11-21** (version `20261121052111`). It is additive: one append-only table (`admin_actions`) and four functions (`admin_list_users`, `admin_stats`, `admin_revoke_sessions`, `admin_log_action`), executable by the website server (service_role) only. No existing table, row or function changed. On a database without it (a fresh project or a new branch), the new pages show "could not be loaded", the account controls refuse with `console_not_installed` (nothing is changed), and `/api/health` lists `admin_actions` as missing.
 
-Pages (admins only; everyone else gets a 404):
-* `/admin`: overview (users, new sign-ups, paid Premium, lifetime, gifts, trials, net and 30-day revenue, refunds to make, unconfirmed emails, suspended accounts, linked X accounts, active sessions, 14-day sign-up chart), newest users, recent admin actions, then the gift, invoice, X-account and early-bird panels.
-* `/admin/users`: search by email (contains), exact user id or linked X username; filters (premium, trial, free, has paid, gift, unconfirmed, suspended, admins); newest first, 25 per page.
-* `/admin/users/:id`: everything about one account: sign-in details, effective plan (same entitlement logic as the extension), trial, subscriptions, payments (with invoice links), checkout orders, slot grants, gifts (grant, extend, revoke), linked X accounts (change, unlink, history), active sessions, and that user's admin history.
-* `/admin/payments`: all payments with a status filter, orders that need a manual refund (`refund_required`), open checkouts. Read-only.
-* `/admin/audit`: one timeline of every admin change: account controls, gifts, X-account corrections and early-bird edits.
+Pages (admins only; everyone else gets a 404). Every page has the same section tabs: Overview, Users, Gifts, Payments, X accounts, Early bird, Audit log.
+* `/admin`: overview (users, new sign-ups, paid Premium, lifetime, gifts, trials, net and 30-day revenue, refunds to make, unconfirmed emails, suspended accounts, linked X accounts, active sessions, 14-day sign-up chart), newest users (with their country) and recent admin actions.
+* `/admin/users`: search by email (contains), exact user id or linked X username; filters (premium, trial, free, has paid, gift, unconfirmed, suspended, admins); newest first, 25 per page. A Country column shows each user's country (see "Country" below).
+* `/admin/users/:id`: everything about one account: sign-in details, country (and when it was last seen), effective plan (same entitlement logic as the extension), trial, subscriptions, payments (with invoice links), checkout orders, slot grants, gifts (grant, extend, revoke), linked X accounts (change, unlink, history), active sessions, and that user's admin history.
+* `/admin/gifts`: give Premium or extra X account slots, side by side, plus a summary (Premium gifts running, slot gifts active, revoked, logged changes) whose cards open the gift history.
+* `/admin/gifts/history`: one tab per kind, each with a count: **Premium gifts** (running and expired; extend or revoke), **Slot gifts** (active; revoke), **Revoked** (Premium and slot gifts, newest first, with who revoked and why) and **Activity log** (every grant, extend and revoke). Filter by recipient email. Links: `?tab=premium|slots|revoked|activity` and `&q=<email part>`.
+* `/admin/payments`: all payments with a status filter, orders that need a manual refund (`refund_required`), open checkouts, and the invoices GrowX issues for crypto payments (Freemius invoices card payments itself, as merchant of record). Read-only.
+* `/admin/x-accounts`: find a user by email and correct (change) or unlink their linked X usernames, with that user's binding history. Audited.
+* `/admin/early-bird`: the Lifetime Early Bird offer (on/off, remaining, campaign allocation), its inventory history and recent early-bird purchases.
+* `/admin/audit`: one timeline of every admin change: account controls, Premium gifts, slot gifts, X-account corrections and early-bird edits.
 
 Account controls (`POST /api/admin/users/:id/actions`; reason required, explicit confirmation, logged in `admin_actions` with the admin, time, reason and details):
 * **Sign out everywhere**: deletes the user's Supabase Auth sessions (and so their refresh tokens) and active-session slots; the website and the extension are signed out. The user can sign in again. If the database refuses to touch `auth.sessions`, the action reports `auth_sessions_denied`.
@@ -22,7 +26,7 @@ Deliberately not available: deleting accounts (payments and orders block it, and
 
 ## Premium gifts and Early Bird (applied 2026-10-16)
 
-Page: `/admin` (signed-in administrators only; everyone else gets a 404). Migration: `supabase/migrations/20261016165539_admin_gifts_early_bird.sql`. **Applied to production on 2026-10-16** and verified (RLS on all new tables, admin functions service-role only, early bird unchanged: enabled, 100 remaining, 0 sold). The owner account was added to `public.admins`.
+Pages: `/admin/gifts` (give a gift), `/admin/gifts/history` (extend, revoke, history) and `/admin/early-bird` (signed-in administrators only; everyone else gets a 404). Migration: `supabase/migrations/20261016165539_admin_gifts_early_bird.sql`. **Applied to production on 2026-10-16** and verified (RLS on all new tables, admin functions service-role only, early bird unchanged: enabled, 100 remaining, 0 sold). The owner account was added to `public.admins`.
 
 ## Who is an administrator
 * A user is an admin only if their auth user id is in `public.admins`. No API role can write that table: add or remove admins in the **Supabase SQL Editor**:
@@ -42,8 +46,9 @@ Page: `/admin` (signed-in administrators only; everyone else gets a 404). Migrat
 * Recipients can read their own gift's dates and status (RLS), never the internal reason or the admin.
 
 ## Gifted X account slots (applied 2026-11-28)
-* Page: `/admin`, in the Premium Gifts panel ("Gift extra X account slots"). Find a user by email, pick 1 to 20 slots
-  (quick picks 1, 2, 3, 5, 10), add an optional internal reason, confirm. Revoke from the list. API:
+* Page: `/admin/gifts` ("Gift extra X account slots"). Find a user by email, pick 1 to 20 slots
+  (quick picks 1, 2, 3, 5, 10), add an optional internal reason, confirm. Revoke from the Slot gifts tab of
+  `/admin/gifts/history`. API:
   `POST /api/admin/slot-gifts` and `POST /api/admin/slot-gifts/:id` (`{action: "revoke"}`), admin only, audited.
 * Migration: `supabase/migrations/20261128191234_admin_slot_gifts.sql`. **Applied to production on 2026-11-28** (recorded as
   version 20261128191234) and verified: RLS on both tables, no browser-role access, admin functions service-role only,
@@ -70,3 +75,23 @@ Page: `/admin` (signed-in administrators only; everyone else gets a 404). Migrat
 * Reservations and payments: an **unexpired** reservation keeps its $29.99 price and spot even if an admin then lowers the count or disables the offer. A **late** payment (reservation expired) is honoured only while the offer is enabled and spots remain; otherwise the order becomes `refund_required` (refund it manually). Pending, confirming, partially paid, failed and expired payments never use a spot; failed/expired orders release their reservation. Duplicate callbacks are ignored (idempotent events, one slot per payment). A refunded Early Bird sale revokes that buyer's access but still counts as a sale (spots are not recycled automatically; raise "remaining" if you want to offer it again).
 * All inventory decisions (reservations, payment fulfilment, admin edits) run under one database lock, so concurrent checkouts cannot oversell (tested with simultaneous connections).
 * The public pricing page shows the database's numbers only: "N of T spots left" where N = remaining (set by an admin) and T = the campaign allocation (100). When disabled or at 0 it shows the regular price.
+
+## Country (applied 2026-12-02)
+* Shown next to every user: the Users table, the overview's newest users, and the user page (with when it was last
+  seen). A flag and the English country name, or "Not recorded" until the user's next signed-in visit or extension
+  check-in. Nothing was backfilled: accounts fill in as people come back.
+* Source: Vercel's `x-vercel-ip-country` request header (the country of the connection, which Vercel looks up from the
+  IP address). Trusted only on Vercel (`VERCEL=1`), which sets the header itself; unknown values (`XX`, and `T1` for
+  Tor) are ignored.
+* Recorded for signed-in users from protected pages and server actions (`requireUser`) and from `/api/entitlement`
+  (the extension's check-in), after the response (`after()`), so it never slows down or fails a request. An unchanged
+  country is written at most once every 6 hours per user (in memory per server instance, and again in the database);
+  a new country is written right away.
+* Stored: the two-letter code with first and last seen times, one row per user in `public.user_countries`, deleted with
+  the account. Never the IP address, region or city. No browser role can read or write it: the server writes through
+  `record_user_country()` (service role only) and the admin pages read it with the service role.
+* Migration: `supabase/migrations/20261202214641_user_countries.sql`. **Applied to production on 2026-12-02** (version
+  20261202214641) and verified: RLS on, only the service role can read the table or run the function, a call without a
+  user is ignored and an unknown user gets `no_account`. `/api/health` checks the table and the function. If it were
+  missing, every user would read "Not recorded" and `/api/health` would report it; nothing else breaks.
+* The privacy policy lists it under "What the website collects".

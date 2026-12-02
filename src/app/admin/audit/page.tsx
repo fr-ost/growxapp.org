@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AdminNav, fmtDate } from "@/components/admin/admin-nav";
+import { AdminHeader, fmtDate } from "@/components/admin/admin-nav";
 import { AppShell, Panel } from "@/components/app-shell";
 import { IconShield } from "@/components/icons";
 import { Notice } from "@/components/ui/primitives";
 import { isAdmin } from "@/lib/admin/auth";
 import { loadAdminActions, loadSupportXEvents } from "@/lib/admin/console";
-import { loadEarlyBirdAdmin, loadGifts } from "@/lib/admin/data";
-import { durationLabel } from "@/lib/admin/durations";
+import { loadEarlyBirdAdmin, loadGifts, loadSlotGifts } from "@/lib/admin/data";
+import { durationLabel, slotsLabel } from "@/lib/admin/durations";
 import { pageMetadata } from "@/lib/seo";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/lib/supabase/require-user";
@@ -18,7 +18,7 @@ export const dynamic = "force-dynamic";
 interface Entry {
   key: string;
   at: string;
-  kind: "Account" | "Gift" | "X account" | "Early bird";
+  kind: "Account" | "Gift" | "Slot gift" | "X account" | "Early bird";
   admin: string;
   what: string;
   userId: string | null;
@@ -26,22 +26,24 @@ interface Entry {
   reason: string | null;
 }
 
-/** One timeline of every administrator change: account controls, gifts, X-account corrections and early-bird edits. */
+/** One timeline of every administrator change: account controls, gifts, slot gifts, X-account corrections and early-bird edits. */
 export default async function AdminAuditPage() {
   const user = await requireUser("/admin/audit");
   if (!(await isAdmin(user.id))) notFound();
   const admin = createAdminClient();
-  const [actions, gifts, xev, eb] = await Promise.all([
+  const [actions, gifts, slotGifts, xev, eb] = await Promise.all([
     loadAdminActions(admin, { limit: 200 }).catch(() => null),
     loadGifts(admin).catch(() => null),
+    loadSlotGifts(admin).catch(() => null),
     loadSupportXEvents(admin).catch(() => null),
     loadEarlyBirdAdmin(admin).catch(() => null),
   ]);
-  const failed = [actions, gifts, xev, eb].some((x) => x === null);
+  const failed = [actions, gifts, slotGifts, xev, eb].some((x) => x === null);
 
   const entries: Entry[] = [
     ...(actions ?? []).map<Entry>((a) => ({ key: `a${a.id}`, at: a.createdAt, kind: "Account", admin: a.admin, what: a.label + (a.action === "change_email" && a.details.to ? ` to ${String(a.details.to)}` : ""), userId: a.targetUserId, user: a.target, reason: a.reason })),
     ...(gifts?.audit ?? []).map<Entry>((g) => ({ key: `g${g.id}`, at: g.createdAt, kind: "Gift", admin: g.admin ?? "?", what: `${g.action} ${g.duration ? durationLabel(g.duration) : ""}`.trim(), userId: null, user: g.recipient, reason: g.reason })),
+    ...(slotGifts?.audit ?? []).map<Entry>((g) => ({ key: `s${g.id}`, at: g.createdAt, kind: "Slot gift", admin: g.admin ?? "?", what: `${g.action} ${slotsLabel(g.slots)}`, userId: null, user: g.recipient, reason: g.reason })),
     ...(xev ?? []).map<Entry>((x) => ({ key: `x${x.id}`, at: x.createdAt, kind: "X account", admin: x.admin, what: `${x.action} @${x.username}`, userId: x.userId, user: x.user, reason: x.reason })),
     ...(eb?.events ?? []).map<Entry>((e) => ({
       key: `e${e.id}`,
@@ -57,11 +59,9 @@ export default async function AdminAuditPage() {
 
   return (
     <AppShell email={user.email} admin active="/admin">
-      <div className="animate-fade-up space-y-4">
-        <h1 className="text-3xl font-extrabold tracking-tight">Audit log</h1>
-        <p className="text-text-2">Every change an administrator made, newest first. These records cannot be edited or deleted.</p>
-        <AdminNav current="/admin/audit" />
-      </div>
+      <AdminHeader title="Audit log" current="/admin/audit">
+        Every change an administrator made, newest first. These records cannot be edited or deleted.
+      </AdminHeader>
       <Panel title="All admin changes" icon={<IconShield size={17} />}>
         {failed ? <div className="mb-4"><Notice tone="warn">Part of the log could not be loaded, so some entries may be missing.</Notice></div> : null}
         {entries.length ? (

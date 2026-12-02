@@ -788,6 +788,16 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("no card payment option exists; Paddle routes are gone", (await mp.locator("text=Pay by card").count()) === 0 && (await fetch(BASE + "/api/webhooks/paddle", { method: "POST" })).status === 404 && !(await mp.locator("body").innerText()).includes("Paddle"));
   ok("mocked: yearly (not offered) stays 'Currently unavailable'", (await mp.locator("button:has-text('Currently unavailable')").count()) >= 1);
   ok("pricing names the accepted coins, not USDT TRC20", /ETH/.test(await mp.locator("main").innerText()) && !/TRC20/i.test(await mp.locator("main").innerText()));
+  ok("pricing shows the coin logos, and no card brands while card payments are not live",
+    (await mp.locator("[data-testid=coin-logos] img").count()) === 3 && (await mp.locator("[data-testid=card-brands]").count()) === 0);
+  await mctx.unroute("**/api/billing/options");
+  await mctx.route("**/api/billing/options", (r) => r.fulfill({ json: { ...options, card: { available: true, products: ["PRO_MONTHLY", "PRO_YEARLY", "PRO_LIFETIME"] } } }));
+  await mp.goto(BASE + "/pricing", { waitUntil: "networkidle" });
+  ok("live card + crypto: the plan button says 'Pay with Card/Crypto'; card only: 'Pay with card'",
+    (await mp.locator("a:text-is('Pay with Card/Crypto')").count()) >= 2 && (await mp.locator("a:text-is('Pay with card')").count()) >= 1 && (await mp.locator("button:has-text('Currently unavailable')").count()) === 0);
+  await mctx.unroute("**/api/billing/options");
+  await mctx.route("**/api/billing/options", (r) => r.fulfill({ json: options }));
+  await mp.goto(BASE + "/pricing", { waitUntil: "networkidle" });
 
   // signed out -> login -> back to the invoice page
   await mp.locator("a:has-text('Pay with crypto')").first().click();
@@ -800,6 +810,8 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("invoice page shows plan, server price and prepaid term", /monthly/i.test(inv) && inv.includes("$2.99") && /30 days of Premium, prepaid/.test(inv), inv.slice(0, 300));
   ok("invoice page explains the customer picks the coin on the next page", /choose the cryptocurrency/i.test(inv) && /do not renew automatically/i.test(inv));
   ok("Freemius in sandbox: no card checkout for a non-admin (crypto only, unchanged)", (await mp.locator("[data-testid=card-checkout]").count()) === 0 && !/Pay by card|Freemius/.test(inv));
+  ok("checkout shows the accepted coins (ETH, USDT BEP20, BNB Smart Chain) with their logos, and keeps the Telegram help while crypto is the only option",
+    (await mp.locator("[data-testid=coin-logos] img").count()) === 3 && (await mp.locator("[data-testid=card-brands]").count()) === 0 && /USDT · BEP20/.test(inv) && /Message us on Telegram/.test(inv));
   await mp.click("button:has-text('Continue to payment')");
   await mp.waitForURL("https://nowpayments.io/**", { timeout: 15000 });
   ok("continue -> browser goes to the NOWPayments hosted invoice", mp.url().startsWith("https://nowpayments.io/payment/?iid="), mp.url());
@@ -883,16 +895,32 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("Freemius in sandbox: an admin sees card checkout, marked test mode, renewing until canceled",
     /Pay by card/.test(cardText) && /Test mode/.test(cardText) && /Renews automatically every month until you cancel/.test(cardText) && /merchant of record/.test(cardText), cardText.slice(0, 300));
   ok("admin checkout page offers both: card and crypto", (await ap.locator("button:has-text('Pay by card')").count()) === 1 && (await ap.locator("button:has-text('Pay with crypto')").count()) === 1);
+  ok("card section shows the card brands Freemius accepts; the crypto section its coins; no Telegram fallback next to card checkout",
+    (await ap.locator("[data-testid=card-checkout] [data-testid=card-brands] img").count()) === 6 &&
+    (await ap.locator("[data-testid=card-brands] img[alt='Visa']").count()) === 1 && (await ap.locator("[data-testid=card-brands] img[alt='Mastercard']").count()) === 1 &&
+    (await ap.locator("[data-testid=coin-logos] img").count()) === 3 && !/Message us on Telegram/.test(await ap.locator("main").innerText()));
+  const logo = await ap.request.get(BASE + "/payment-logos/visa.svg");
+  ok("payment logos are served as static SVG files", logo.status() === 200 && /image\/svg\+xml/.test(logo.headers()["content-type"] ?? ""), logo.headers()["content-type"]);
   const csp = (await ap.request.get(BASE + "/")).headers()["content-security-policy"] ?? "";
   ok("CSP allows the Freemius checkout overlay frame and nothing else new", /frame-src [^;]*https:\/\/checkout\.freemius\.com/.test(csp) && !/script-src [^;]*freemius/.test(csp), csp.slice(0, 200));
   const pricing = await (await ap.request.get(BASE + "/pricing")).text();
   ok("public wording stays crypto-only while Freemius is in sandbox", !/Freemius|Pay by card/.test(pricing) && /Premium paid in crypto via NOWPayments/.test(pricing));
   await ap.goto(BASE + "/admin");
   const at = await ap.locator("main").innerText();
-  ok("admin page: both sections", at.includes("Premium Gifts") && at.includes("Lifetime Early Bird"));
+  ok("admin overview: numbers, newest users and actions; gifts, invoices, X accounts and the early bird moved to their own pages",
+    /Newest users/.test(at) && !/Gift extra X account slots|Inventory history|Find a user's X accounts|GX-20261018/.test(at) && (await ap.locator("nav[aria-label='Admin sections'] a").count()) === 7, at.replace(/\s+/g, " ").slice(0, 200));
+  for (const [path, title] of [["/admin/gifts", "Gifts"], ["/admin/x-accounts", "X accounts"], ["/admin/early-bird", "Early bird"], ["/admin/payments", "Payments"]]) {
+    await ap.goto(BASE + "/admin");
+    await ap.locator(`nav[aria-label='Admin sections'] a:has-text('${title}')`).click();
+    await ap.waitForURL(`**${path}`);
+    ok(`admin tab '${title}' opens ${path} and is marked current`, (await ap.locator("nav[aria-label='Admin sections'] a[aria-current=page]").innerText()) === title);
+  }
+  await ap.goto(BASE + "/admin/early-bird");
   const stats = await ap.locator("[data-testid=early-bird-stats]").innerText();
   ok("early bird stats: $59.99 / $29.99 / allocation 100 / 37 sold / 63 remaining / enabled", ["$59.99", "$29.99"].every((x) => stats.includes(x)) && /allocation\s*100/i.test(stats) && /purchases\s*37/i.test(stats) && /remaining\s*63/i.test(stats) && /enabled/i.test(stats), stats.replace(/\s+/g, " "));
 
+  await ap.goto(BASE + "/admin/gifts");
+  ok("gifts page: both grant forms, a summary and the history button", (await ap.locator("[data-testid=gift-history-link]").count()) === 1 && (await ap.locator("[data-testid=gift-summary] li").count()) === 4 && (await ap.locator("#slot-gifts").innerText()).includes("Gift extra X account slots") && (await ap.locator("[data-testid=gift-row]").count()) === 0);
   await ap.fill("#gift_email", "demo@example.com");
   await ap.click("button:has-text('Find user')");
   await ap.locator("text=Recipient: demo@example.com").waitFor({ timeout: 10000 });
@@ -901,20 +929,29 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   await ap.click("button:has-text('Grant Premium')");
   await ap.click("button:has-text('Confirm grant')");
   await ap.locator("text=Premium gifted to demo@example.com").waitFor({ timeout: 10000 });
+  await ap.click("a:has-text('View in gift history')");
+  await ap.waitForURL("**/admin/gifts/history?tab=premium");
   await ap.locator("[data-testid=gift-row]", { hasText: "demo@example.com" }).waitFor({ timeout: 10000 });
   const row = await ap.locator("[data-testid=gift-row]").first().innerText();
   ok("gift granted: recipient, lifetime, admin, reason, active", /demo@example\.com/.test(row) && /Lifetime/.test(row) && /admin@example\.com/.test(row) && /Beta tester/.test(row) && /Active/.test(row), row.replace(/\s+/g, " "));
-  ok("gift audit log records the grant", /grant\s+Lifetime for demo@example\.com by admin@example\.com/.test(await ap.locator("[aria-label='Gift audit log']").innerText()));
+  ok("gift history: the running gift links to the recipient's admin page", (await ap.locator("[data-testid=gift-row] a[href^='/admin/users/']", { hasText: "demo@example.com" }).count()) === 1);
+  await ap.goto(BASE + "/admin/gifts/history?tab=activity");
+  ok("gift activity log records the grant", /Premium\s*grant\s+Lifetime for demo@example\.com by admin@example\.com/.test(await ap.locator("[aria-label='Gift activity log']").innerText()));
   const entGift = await up.evaluate(async () => (await fetch("/api/entitlement")).json());
   ok("recipient's entitlement API recognises the gift", entGift.plan === "PRO_LIFETIME" && entGift.source === "subscription" && entGift.isPremium === true && entGift.gift?.lifetime === true && entGift.gift?.effective === true, JSON.stringify(entGift).slice(0, 160));
 
+  await ap.goto(BASE + "/admin/gifts/history?tab=premium");
   await ap.locator("[data-testid=gift-row]").first().locator("button:has-text('Revoke')").click();
   await ap.click("button:has-text('Confirm revoke')");
-  await ap.locator("[data-testid=gift-row]", { hasText: "Revoked" }).waitFor({ timeout: 10000 });
+  await ap.locator("[data-testid=gift-row]", { hasText: "demo@example.com" }).waitFor({ state: "detached", timeout: 10000 });
+  await ap.goto(BASE + "/admin/gifts/history?tab=revoked");
+  const rv = await ap.locator("[aria-label='Revoked gifts']").innerText();
+  ok("revoked Premium gift moves to the Revoked tab, with who revoked it", /Premium/.test(rv) && /demo@example\.com/.test(rv) && /Lifetime/.test(rv) && /Revoked .* by admin@example\.com/.test(rv), rv.replace(/\s+/g, " ").slice(0, 200));
   const entAfter = await up.evaluate(async () => (await fetch("/api/entitlement")).json());
   ok("revoking the gift returns the user to their own plan (trial kept)", entAfter.plan === "TRIAL" && entAfter.gift === null, entAfter.plan);
 
-  // Gift extra X account slots (same panel)
+  // Gift extra X account slots (gifts page; the list and the log are on the history page)
+  await ap.goto(BASE + "/admin/gifts");
   ok("admin page: slot gift section", (await ap.locator("#slot-gifts").innerText()).includes("Gift extra X account slots"));
   const slotsBefore = await up.evaluate(async () => (await fetch("/api/entitlement")).json());
   await ap.fill("#slot_gift_email", "demo@example.com");
@@ -925,20 +962,27 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   await ap.click("button:has-text('Gift slots')");
   await ap.click("button:has-text('Confirm gift')");
   await ap.locator("text=Gifted 3 extra X account slots to demo@example.com").waitFor({ timeout: 10000 });
+  await ap.goto(BASE + "/admin/gifts/history?tab=slots");
   await ap.locator("[data-testid=slot-gift-row]", { hasText: "demo@example.com" }).waitFor({ timeout: 10000 });
   const srow = await ap.locator("[data-testid=slot-gift-row]").first().innerText();
   ok("slot gift granted: recipient, 3 slots, admin, reason, active", /demo@example\.com/.test(srow) && /3 extra X account slots/.test(srow) && /admin@example\.com/.test(srow) && /Agency pilot/.test(srow) && /Active/.test(srow), srow.replace(/\s+/g, " "));
-  ok("slot gift log records the grant", /grant\s+3 extra X account slots for demo@example\.com by admin@example\.com/.test(await ap.locator("[aria-label='Slot gift audit log']").innerText()));
-  await ap.screenshot({ path: process.env.SLOT_GIFT_SHOT || "/dev/null", fullPage: false, clip: await ap.locator("#slot-gifts").boundingBox() }).catch(() => {});
+  await ap.goto(BASE + "/admin/gifts/history?tab=activity");
+  ok("slot gift log records the grant", /Slots\s*grant\s+3 extra X account slots for demo@example\.com by admin@example\.com/.test(await ap.locator("[aria-label='Gift activity log']").innerText()));
   const slotsAfter = await up.evaluate(async () => (await fetch("/api/entitlement")).json());
   ok("recipient's entitlement counts the gifted slots", slotsAfter.giftedExtraSlots === 3 && slotsAfter.allowedAccountSlots === slotsBefore.allowedAccountSlots + 3, JSON.stringify({ before: slotsBefore.allowedAccountSlots, after: slotsAfter.allowedAccountSlots, gifted: slotsAfter.giftedExtraSlots }));
+  await ap.goto(BASE + "/admin/gifts/history?tab=slots");
   await ap.locator("[data-testid=slot-gift-row]").first().locator("button:has-text('Revoke')").click();
-  await ap.click("#slot-gifts button:has-text('Confirm revoke')");
-  await ap.locator("[data-testid=slot-gift-row]", { hasText: "Revoked" }).waitFor({ timeout: 10000 });
+  await ap.click("[data-testid=slot-gift-row] button:has-text('Confirm revoke')");
+  await ap.locator("[data-testid=slot-gift-row]", { hasText: "demo@example.com" }).waitFor({ state: "detached", timeout: 10000 });
   const slotsRevoked = await up.evaluate(async () => (await fetch("/api/entitlement")).json());
+  await ap.goto(BASE + "/admin/gifts/history?tab=revoked&q=DEMO@");
+  ok("gift history: the Revoked tab lists both kinds and filters by recipient email", (await ap.locator("[data-testid=revoked-row]").count()) === 2 && (await ap.locator("[data-testid=revoked-row]", { hasText: "3 extra X account slots" }).count()) === 1);
+  await ap.goto(BASE + "/admin/gifts/history?tab=revoked&q=nobody-matches");
+  ok("gift history: a filter with no match says so", (await ap.locator("[data-testid=revoked-row]").count()) === 0 && /No revoked gifts match/.test(await ap.locator("main").innerText()));
   ok("revoking the slot gift lowers the limit back, linked accounts untouched", slotsRevoked.giftedExtraSlots === 0 && slotsRevoked.allowedAccountSlots === slotsBefore.allowedAccountSlots && slotsRevoked.usedAccountSlots === slotsBefore.usedAccountSlots, JSON.stringify(slotsRevoked).slice(0, 200));
 
   // X Accounts: change a user's linked username
+  await ap.goto(BASE + "/admin/x-accounts");
   await ap.fill("#xadmin_email", "demo@example.com");
   await ap.click("form:has(#xadmin_email) button:has-text('Find user')");
   await ap.locator("[data-testid=admin-binding]", { hasText: "@Demo_User" }).waitFor({ timeout: 10000 });
@@ -959,6 +1003,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   await ap.locator("text=This X username is already linked to another GrowX account.").waitFor({ timeout: 10000 });
   ok("x accounts admin: a name already linked is refused", true);
 
+  await ap.goto(BASE + "/admin/early-bird");
   await ap.fill("#eb_remaining", "-1");
   ok("early bird: invalid remaining cannot be submitted", await ap.locator("button:has-text('Review change')").isDisabled());
   await ap.fill("#eb_remaining", "10");
@@ -971,7 +1016,8 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("early bird: saved, audited with admin, previous/new value and reason", /admin@example\.com/.test(hist) && /remaining 63 → 10/.test(hist) && /Slow down the promo/.test(hist), hist.slice(0, 200));
   ok("early bird: stats show the new remaining count", /remaining\s*10/i.test(await ap.locator("[data-testid=early-bird-stats]").innerText()));
   // invoices: listed for the admin, linked from the buyer's dashboard, printable, private to the buyer (and admins)
-  ok("admin: invoice history lists confirmed payments", /GX-20261018-EEEEEEEE/.test(await ap.locator("[aria-label='Invoices']").innerText()));
+  await ap.goto(BASE + "/admin/payments");
+  ok("admin: invoice history lists confirmed payments (on the payments page)", /GX-20261018-EEEEEEEE/.test(await ap.locator("[aria-label='Invoices']").innerText()));
   await ap.goto(BASE + "/dashboard");
   await ap.locator("[data-testid=invoice-link]").first().waitFor({ timeout: 10000 });
   ok("dashboard: paid payment links its invoice", /Invoice GX-20261018-EEEEEEEE/.test(await ap.locator("[data-testid=invoice-link]").first().innerText()));
@@ -992,16 +1038,21 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("invoice: another (non-admin) user gets 404", other404.status() === 404, String(other404.status()));
   // ---- admin console: overview, users directory, user page, account controls, payments, audit log
   await ap.goto(BASE + "/admin");
-  ok("admin console: overview statistics and section tabs", /users/i.test(await ap.locator("[data-testid=admin-stats]").innerText()) && (await ap.locator("nav[aria-label='Admin sections'] a").count()) === 4);
+  ok("admin console: overview statistics and section tabs", /users/i.test(await ap.locator("[data-testid=admin-stats]").innerText()) && (await ap.locator("nav[aria-label='Admin sections'] a").count()) === 7);
   const consoleNo = [];
-  for (const path of ["/admin/users", "/admin/payments", "/admin/audit", "/admin/users/00000000-0000-4000-8000-000000000001"]) consoleNo.push((await up.goto(BASE + path)).status());
+  for (const path of ["/admin/users", "/admin/payments", "/admin/audit", "/admin/gifts", "/admin/gifts/history", "/admin/x-accounts", "/admin/early-bird", "/admin/users/00000000-0000-4000-8000-000000000001"]) consoleNo.push((await up.goto(BASE + path)).status());
   consoleNo.push(await up.evaluate(async () => (await fetch("/api/admin/users/00000000-0000-4000-8000-000000000001/actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "suspend", reason: "not an admin" }) })).status));
   ok("non-admin: console pages and the account action API answer 404", consoleNo.every((x) => x === 404), JSON.stringify(consoleNo));
   await ap.goto(BASE + "/admin/users?q=support-target");
   const ut = await ap.locator("[data-testid=user-table]").innerText();
   ok("admin console: search finds the user", (await ap.locator("[data-testid=user-table] tbody tr").count()) === 1 && /support-target@example\.com/.test(ut) && /Unconfirmed/.test(ut), ut.replace(/\s+/g, " ").slice(0, 200));
+  ok("admin console: the users table shows the country beside the user", /Country/.test(await ap.locator("[data-testid=user-table] thead").innerText()) && /Bangladesh/.test(await ap.locator("[data-testid=user-table] tbody tr").first().innerText()));
+  await ap.goto(BASE + "/admin/users");
+  ok("admin console: users without a recorded country say so", /Not recorded/.test(await ap.locator("[data-testid=user-table] tbody").innerText()) && (await ap.locator("[data-testid=user-table] [data-testid=user-country]").count()) === 1);
+  await ap.goto(BASE + "/admin/users?q=support-target");
   await ap.click("[data-testid=user-table] a:has-text('support-target@example.com')");
   await ap.waitForURL("**/admin/users/*");
+  ok("admin console: the user page shows the country and when it was last seen", /Country\s*.*Bangladesh/.test(await ap.locator("main").innerText()) && /last seen Dec 1, 2026/.test(await ap.locator("main").innerText()));
   const userUrl = ap.url();
   const ud = await ap.locator("main").innerText();
   ok("admin console: user page shows account, plan, gifts, payments, X accounts and history", ["Plan and access", "Premium gifts", "Payments and orders", "X accounts", "Admin history for this user", "Controls"].every((x) => ud.includes(x)));
@@ -1038,7 +1089,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("admin console: the user's history lists every action with the admin and reason", ["Confirmed email", "Suspended", "Unsuspended", "Signed out everywhere"].every((x) => uhist.includes(x)) && /admin@example\.com/.test(uhist) && /Spam reports in a test/.test(uhist), uhist.replace(/\s+/g, " ").slice(0, 300));
   await ap.goto(BASE + "/admin/audit");
   const audit = await ap.locator("[aria-label='Audit log']").innerText();
-  ok("admin console: audit log merges account, gift, X-account and early-bird changes", /Suspended/.test(audit) && /support-target@example\.com/.test(audit) && /Gift/.test(audit) && /X account/.test(audit) && /Early bird/.test(audit), audit.replace(/\s+/g, " ").slice(0, 300));
+  ok("admin console: audit log merges account, gift, slot gift, X-account and early-bird changes", /Suspended/.test(audit) && /support-target@example\.com/.test(audit) && /Gift/.test(audit) && /Slot gift/.test(audit) && /3 extra X account slots/.test(audit) && /X account/.test(audit) && /Early bird/.test(audit), audit.replace(/\s+/g, " ").slice(0, 300));
   await ap.goto(BASE + "/admin/payments");
   ok("admin console: payments page lists payments with buyers", /admin@example\.com/.test(await ap.locator("[data-testid=payments-table]").innerText()));
   ok("admin pages: no runtime errors", aerrs.length === 0, aerrs.join(" | "));

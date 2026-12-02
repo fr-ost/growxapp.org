@@ -51,6 +51,26 @@ export interface ListedUser {
   trialUsed: boolean;
   paidActive: boolean;
   giftActive: boolean;
+  /** Two-letter country code of the user's latest visit or extension check-in; null until one is recorded. */
+  country: string | null;
+}
+
+/** Country codes for these users (public.user_countries). A missing table or row simply means "not recorded". */
+export async function loadCountries(admin: SupabaseClient, ids: string[]): Promise<Map<string, string>> {
+  if (!ids.length) return new Map();
+  const { data, error } = await admin.from("user_countries").select("user_id, country").in("user_id", ids);
+  if (error) return new Map();
+  return new Map(((data ?? []) as { user_id: string; country: string }[]).map((r) => [r.user_id, r.country]));
+}
+
+/** One user's country row; null when none is recorded or it cannot be read (the page then says "not recorded"). */
+async function loadCountryRow(admin: SupabaseClient, userId: string): Promise<{ country: string; first_seen_at: string; last_seen_at: string } | null> {
+  try {
+    const { data, error } = await admin.from("user_countries").select("country, first_seen_at, last_seen_at").eq("user_id", userId).maybeSingle();
+    return error ? null : (data as { country: string; first_seen_at: string; last_seen_at: string } | null);
+  } catch {
+    return null;
+  }
 }
 
 export const isSuspended = (bannedUntil: string | null, now = Date.now()) => !!bannedUntil && new Date(bannedUntil).getTime() > now;
@@ -78,6 +98,7 @@ export async function listUsers(admin: SupabaseClient, adminId: string, opts: { 
     providers: string[] | null; x_accounts: string[] | null; payments: number; is_admin: boolean; trial_active: boolean; trial_used: boolean; paid_active: boolean; gift_active: boolean;
   };
   const r = data as { total: number; rows: Row[] };
+  const countries = await loadCountries(admin, r.rows.map((x) => x.id)).catch(() => new Map<string, string>());
   return {
     total: r.total,
     page,
@@ -97,6 +118,7 @@ export async function listUsers(admin: SupabaseClient, adminId: string, opts: { 
       trialUsed: x.trial_used,
       paidActive: x.paid_active,
       giftActive: x.gift_active,
+      country: countries.get(x.id) ?? null,
     })),
   };
 }
@@ -168,6 +190,7 @@ export interface UserDetail {
   bannedUntil: string | null;
   providers: string[];
   isAdmin: boolean;
+  country: { code: string; firstSeenAt: string; lastSeenAt: string } | null;
   entitlement: Entitlement | null;
   trials: { startedAt: string; expiresAt: string; status: string; xUsername: string | null }[];
   subscriptions: { plan: string; status: string; provider: string; currentPeriodEnd: string | null; accessRevokedAt: string | null; createdAt: string }[];
@@ -192,7 +215,7 @@ export async function loadUserDetail(admin: SupabaseClient, userId: string, now 
   if (auErr || !au?.user) return null;
   const user = au.user as typeof au.user & { banned_until?: string | null };
   const by = (t: string, cols: string) => admin.from(t).select(cols).eq("user_id", userId);
-  const [trials, subs, pays, orders, gifts, binds, xev, slots, slotGifts, sess, adminRow, entitlement, actions] = await Promise.all([
+  const [trials, subs, pays, orders, gifts, binds, xev, slots, slotGifts, sess, adminRow, entitlement, actions, countryRow] = await Promise.all([
     by("trials", "started_at, expires_at, status, x_username_normalized").order("started_at", { ascending: false }),
     by("subscriptions", "plan, status, provider, current_period_end, access_revoked_at, created_at").order("created_at", { ascending: false }),
     by("payments", "id, product, amount_minor, currency, status, refunded_minor, created_at").order("created_at", { ascending: false }).limit(100),
@@ -206,6 +229,7 @@ export async function loadUserDetail(admin: SupabaseClient, userId: string, now 
     admin.from("admins").select("user_id").eq("user_id", userId).maybeSingle(),
     loadEntitlement(admin, userId).catch(() => null),
     loadAdminActions(admin, { userId, limit: 50 }).catch(() => []),
+    loadCountryRow(admin, userId),
   ]);
   const rows = <T,>(r: { data: unknown }) => ((r.data ?? []) as T[]);
   type G = { id: string; duration: string; status: string; starts_at: string; expires_at: string | null; reason: string | null; granted_by: string; revoked_at: string | null };
@@ -221,6 +245,7 @@ export async function loadUserDetail(admin: SupabaseClient, userId: string, now 
     bannedUntil: user.banned_until ?? null,
     providers: appMeta.providers ?? (appMeta.provider ? [appMeta.provider] : []),
     isAdmin: !!adminRow.data,
+    country: countryRow ? { code: countryRow.country, firstSeenAt: countryRow.first_seen_at, lastSeenAt: countryRow.last_seen_at } : null,
     entitlement,
     trials: rows<{ started_at: string; expires_at: string; status: string; x_username_normalized: string | null }>(trials).map((t) => ({ startedAt: t.started_at, expiresAt: t.expires_at, status: t.status, xUsername: t.x_username_normalized })),
     subscriptions: rows<{ plan: string; status: string; provider: string; current_period_end: string | null; access_revoked_at: string | null; created_at: string }>(subs).map((s) => ({

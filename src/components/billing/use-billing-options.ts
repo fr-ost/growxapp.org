@@ -5,6 +5,8 @@ import type { ProductId } from "@/lib/billing/catalog";
 
 export interface BillingOptions {
   crypto: { available: boolean; environment: "sandbox" | "production"; products: ProductId[]; prepaid: boolean };
+  /** Card checkout open to every visitor (live mode only; in sandbox only administrators see it, on the checkout page). */
+  card?: { available: boolean; products: ProductId[] };
   earlyBird: { state: "available" | "temporarily_unavailable" | "sold_out" | "off"; total: number; remaining: number | null };
 }
 

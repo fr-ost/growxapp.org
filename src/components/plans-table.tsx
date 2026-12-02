@@ -51,7 +51,7 @@ export function PlansTable() {
                     {t.priceLabel} <span className="text-muted">{t.cadence}</span>
                   </td>
                   <td>{PLAN_LENGTH[t.id]}</td>
-                  <td>{t.interval === "once" ? "No, one payment" : "No, prepaid"}</td>
+                  <td>{t.interval === "once" ? "No, one payment" : byCard("No, prepaid", "By card, until you cancel. Crypto: no, prepaid")}</td>
                   <td className="text-text-2">{PLAN_SUMMARY[t.id]}</td>
                 </tr>
               ))}

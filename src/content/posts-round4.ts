@@ -1,4 +1,5 @@
 import type { Block, Post } from "./posts";
+import { byCard } from "@/config/payment-copy";
 
 /**
  * Round 4 guides: a feature comparison with Typefully and Tweet Hunter, verification, engagement groups, finding a
@@ -108,7 +109,7 @@ export const round4Posts: Post[] = [
             "**Typefully and Tweet Hunter** are web apps that connect to your X account and post from their servers, so posts go out while your computer is off.",
             "**GrowX** works inside the x.com tab you are already signed in to, never asks for your X password and keeps your data in your browser. Scheduled posts need Chrome running at the time.",
           ),
-          p("GrowX has a free plan forever, and Premium costs $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid with no automatic renewal. Typefully and Tweet Hunter sell subscription plans; check their pricing pages for current prices."),
+          p("GrowX has a free plan forever, and Premium costs $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, " + byCard("prepaid with no automatic renewal", "by card (renewing until you cancel) or prepaid in crypto") + ". Typefully and Tweet Hunter sell subscription plans; check their pricing pages for current prices."),
           p("Coming from another tool? We also compare GrowX with [Hypefury](/alternatives/hypefury), which no longer supports X, with [Circleboom](/alternatives/circleboom), an X account manager, with [PhantomBuster](/alternatives/phantombuster), a cloud automation platform, and with [Fedica](/alternatives/fedica) and [SocialDog](/alternatives/socialdog), two social media management suites. Every side-by-side table is on the [comparisons page](/alternatives)."),
           p("Many creators combine tools: a writing app for drafting and GrowX for growth and daily X work. " + TRY),
         ],

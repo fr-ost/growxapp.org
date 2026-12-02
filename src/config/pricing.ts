@@ -45,7 +45,7 @@ export const pricingTiers: readonly PricingTier[] = [
     interval: "month",
     priceLabel: "$2.99",
     cadence: "for 30 days",
-    blurb: "30 days of Premium, prepaid. No automatic renewal.",
+    blurb: byCard("30 days of Premium, prepaid. No automatic renewal.", "Monthly Premium: renews by card until you cancel, or 30 days prepaid in crypto."),
   },
   {
     id: "PRO_YEARLY",
@@ -56,7 +56,7 @@ export const pricingTiers: readonly PricingTier[] = [
     interval: "year",
     priceLabel: "$14.99",
     cadence: "for 365 days",
-    blurb: "365 days of Premium for about $1.25 a month, prepaid. No automatic renewal.",
+    blurb: byCard("365 days of Premium for about $1.25 a month, prepaid. No automatic renewal.", "Yearly Premium for about $1.25 a month: renews by card until you cancel, or 365 days prepaid in crypto."),
     highlight: true,
   },
   {

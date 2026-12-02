@@ -1,4 +1,5 @@
 import type { Block, Post } from "./posts";
+import { byCard } from "@/config/payment-copy";
 
 /**
  * Round 5 guides: getting more followers, tweet hooks, unfollowing inactive accounts, Chrome extensions for X,
@@ -606,7 +607,7 @@ export const round5Posts: Post[] = [
             "**Analytics**: who followed back, a Growth Score, post analytics, what works, top fans and a daily [unfollower tracker](/features/twitter-unfollower-tracker).",
             "**Cleanup**: find accounts that don't follow back or are inactive and unfollow them at a safe pace.",
           ),
-          p("GrowX has a free plan forever. Premium costs $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid with no automatic renewal, and every Premium feature can be tried free for 14 days without a card. See [pricing](/pricing)."),
+          p("GrowX has a free plan forever. Premium costs $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, " + byCard("prepaid with no automatic renewal", "by card (renewing until you cancel) or prepaid in crypto") + ", and every Premium feature can be tried free for 14 days without a card. See [pricing](/pricing)."),
           note("Honest limits: because GrowX works in your browser, scheduled posts and auto follow need the computer on with Chrome open. GrowX is built only for X, so it won't post to other networks. And no tool can promise zero risk on X; GrowX slows down by itself after any warning and stops if your account needs attention."),
         ],
       },

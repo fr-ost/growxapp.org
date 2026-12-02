@@ -29,7 +29,8 @@ const ENV = {
   NEXT_PUBLIC_SUPABASE_URL: "https://x.supabase.co", NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "pk", SUPABASE_SERVICE_ROLE_KEY: "service-role-secret",
   NOWPAYMENTS_ENV: "sandbox", NOWPAYMENTS_API_KEY: "np-key", NOWPAYMENTS_IPN_SECRET: "np-ipn",
 };
-const KEYS = [...Object.keys(ENV), "EARLY_ADOPTER_ENABLED", "BILLING_LIVE_APPROVED"];
+const FS_KEYS = { FREEMIUS_PRODUCT_ID: "46819", FREEMIUS_API_KEY: "fs-api", FREEMIUS_SECRET_KEY: "fs-secret", FREEMIUS_PUBLIC_KEY: "pk_fs" };
+const KEYS = [...Object.keys(ENV), ...Object.keys(FS_KEYS), "FREEMIUS_SANDBOX", "EARLY_ADOPTER_ENABLED", "BILLING_LIVE_APPROVED"];
 
 const req = (url: string, body?: unknown, headers: Record<string, string> = { origin: "https://www.growxapp.org", host: "www.growxapp.org" }) =>
   new NextRequest(`https://www.growxapp.org${url}`, { method: body === undefined ? "GET" : "POST", headers: { "content-type": "application/json", ...headers }, body: body === undefined ? undefined : JSON.stringify(body) });
@@ -168,12 +169,33 @@ describe("GET /api/billing/options", () => {
   it("exposes availability and the early-bird counter only (no keys, price ids or user data)", async () => {
     rpc.mockImplementation(async (fn: string) => (fn === "early_bird_status" ? { data: eb("available", 37), error: null } : { data: null, error: null }));
     const body = await (await options()).json();
-    expect(body.card).toBeUndefined();
+    expect(body.card).toEqual({ available: false, products: [] });
     expect(body.crypto).toMatchObject({ available: true, prepaid: true });
     expect(body.crypto.payCurrencies).toBeUndefined();
     expect(body.earlyBird).toEqual({ state: "available", total: 100, remaining: 63 });
     const text = JSON.stringify(body);
     for (const secret of ["service-role-secret", "np-ipn", "np-key"]) expect(text).not.toContain(secret);
+  });
+
+  it("card counts only once it is live (sandbox card checkout stays on the admin's checkout page), never for slots", async () => {
+    Object.assign(process.env, FS_KEYS, { FREEMIUS_SANDBOX: "true" });
+    expect((await (await options()).json()).card).toEqual({ available: false, products: [] });
+    Object.assign(process.env, { FREEMIUS_SANDBOX: "false" });
+    // live card payments also need the live approval
+    expect((await (await options()).json()).card).toEqual({ available: false, products: [] });
+    Object.assign(process.env, { BILLING_LIVE_APPROVED: "true" });
+    const live = await (await options()).json();
+    expect(live.card.available).toBe(true);
+    expect([...live.card.products].sort()).toEqual(["PRO_LIFETIME", "PRO_MONTHLY", "PRO_YEARLY"]);
+    const text = JSON.stringify(live);
+    for (const secret of ["fs-api", "fs-secret", "pk_fs", "service-role-secret", "np-ipn", "np-key"]) expect(text).not.toContain(secret);
+    // card alone (crypto unconfigured) still reads the early-bird counter for the lifetime card
+    for (const k of Object.keys(ENV)) if (/^NOWPAY/.test(k)) delete process.env[k];
+    rpc.mockClear();
+    const cardOnly = await (await options()).json();
+    expect(cardOnly.crypto.available).toBe(false);
+    expect(cardOnly.card.available).toBe(true);
+    expect(cardOnly.earlyBird.state).toBe("available");
   });
 
   it("nothing is available while unconfigured, and no early-bird data is read", async () => {

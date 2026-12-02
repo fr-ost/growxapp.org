@@ -87,11 +87,13 @@ mkUser("other@example.com", true);
 mkUser("brokendb@example.com", true); // simulates a project without migrations
 mkUser("nopay@example.com", true); // only the payments table is missing
 const ADMIN_USER = mkUser("admin@example.com", true); // listed in public.admins
-mkUser("support-target@example.com", false); // admin console: confirm email, suspend / unsuspend, sign out everywhere
+const SUPPORT_TARGET = mkUser("support-target@example.com", false); // admin console: confirm email, suspend / unsuspend, sign out everywhere
 // Continue with Google: an existing password account (with an X account linked earlier) and an unconfirmed one.
 const PW_FIRST = mkUser("pw-first@example.com", true);
 mkUser("unconfirmed-google@example.com", false);
 const adminActions = []; // public.admin_actions (append-only)
+// public.user_countries: the admin console's country column. Only the server writes it (on Vercel); seeded for one account.
+const userCountries = new Map([[SUPPORT_TARGET.id, { country: "BD", first_seen_at: "2026-11-30T08:00:00Z", last_seen_at: "2026-12-01T09:30:00Z" }]]);
 const userById = (id) => [...users.values()].find((u) => u.id === id) ?? null;
 const banned = (u) => !!u.banned_until && new Date(u.banned_until).getTime() > Date.now();
 // ---- admin state (public.admins, premium_gifts + events, early_bird_settings + events)
@@ -367,6 +369,7 @@ http.createServer(async (req, res) => {
     return send(res, 200, rpcName === "register_active_session" ? rpcSessions.register(body) : rpcName === "check_active_session" ? rpcSessions.check(body) : rpcSessions.release(body));
   }
   if (rpcName === "x_account_base_slots") return isService ? send(res, 200, 2) : send(res, 401, { code: "42501", message: "permission denied" });
+  if (rpcName === "record_user_country") return isService ? send(res, 200, "ignored") : send(res, 401, { code: "42501", message: "permission denied for function record_user_country" });
   if (rpcName === "start_account_trial") return isService ? send(res, 200, startAccountTrial(body)) : send(res, 401, { code: "42501", message: "permission denied for function start_account_trial" });
   if (rpcName === "register_x_account") return isService ? send(res, 200, registerX(body)) : send(res, 401, { code: "42501", message: "permission denied for function register_x_account" });
   if (p === "/rest/v1/rpc/start_trial") {
@@ -386,6 +389,7 @@ http.createServer(async (req, res) => {
   if (isService && req.method === "GET") {
     const eqId = (url.searchParams.get("user_id") || "").replace("eq.", "");
     if (table === "admins") return send(res, 200, adminIds.has(eqId) ? [{ user_id: eqId }] : []);
+    if (table === "user_countries") { const ids = (url.searchParams.get("user_id") || "").replace(/^eq\./, "").replace(/^in\.\(|\)$/g, "").split(",").filter(Boolean); return send(res, 200, ids.filter((id) => userCountries.has(id)).map((id) => ({ user_id: id, ...userCountries.get(id) }))); }
     if (table === "premium_gifts") return send(res, 200, eqId ? gifts.filter((g) => g.user_id === eqId) : gifts);
     if (table === "premium_gift_events") return send(res, 200, giftEvents);
     if (table === "account_slot_gifts") return send(res, 200, eqId ? slotGifts.filter((g) => g.user_id === eqId) : slotGifts);

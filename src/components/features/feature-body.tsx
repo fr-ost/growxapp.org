@@ -1,6 +1,7 @@
 "use client";
 
 import { IntentLink } from "@/components/ui/intent-link";
+import { byCard } from "@/config/payment-copy";
 import { PostCardView, type PostSummary } from "@/components/blog/post-card";
 import { ComparisonTable } from "@/components/alternatives/comparison-table";
 import { FeatureLinkCard } from "@/components/features/feature-card";
@@ -217,7 +218,10 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
             </div>
           ) : (
             <p className="mt-8 text-center text-text-2">
-              Free plan forever. Premium from {d.prices.monthly} for 30 days, {d.prices.yearly} for 365 days or {d.prices.lifetime} lifetime, prepaid.
+              {byCard(
+                <>Free plan forever. Premium from {d.prices.monthly} for 30 days, {d.prices.yearly} for 365 days or {d.prices.lifetime} lifetime, prepaid.</>,
+                <>Free plan forever. Premium from {d.prices.monthly} a month, {d.prices.yearly} a year or {d.prices.lifetime} lifetime, by card or crypto.</>,
+              )}
             </p>
           )}
           <div className="mt-10 text-center">

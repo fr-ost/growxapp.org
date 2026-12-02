@@ -51,7 +51,7 @@ const differences: { title: string; text: string }[] = [
     text: "GrowX follows the newest followers of accounts in your niche, ranks everyone else by a follow-back score from 1 to 99 and works at a human pace with random delays, breaks and hourly and daily caps.",
   },
   {
-    title: "Prepaid, no subscription",
+    title: byCard("Prepaid, no subscription", "Card or crypto, your choice"),
     text: byCard("A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself, and every Premium feature can be tried free for 14 days first.", "A free plan forever, then Premium monthly, yearly or lifetime, by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews). Every Premium feature can be tried free for 14 days first."),
   },
 ];
@@ -183,7 +183,7 @@ export default function AlternativesPage() {
               </li>
               <li>
                 <RichText
-                  text={`**What does a year cost?** Compare a full year, not one month. GrowX has a free plan forever and yearly Premium is ${yearly.priceLabel}, prepaid with no automatic renewal. For other tools, check their current pricing pages.`}
+                  text={`**What does a year cost?** Compare a full year, not one month. GrowX has a free plan forever and yearly Premium is ${yearly.priceLabel}, ${byCard("prepaid with no automatic renewal", "by card (renews until you cancel) or prepaid in crypto with no automatic renewal")}. For other tools, check their current pricing pages.`}
                 />
               </li>
             </ol>

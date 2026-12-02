@@ -31,6 +31,7 @@ const TABLE_PROBES: Record<string, string> = {
   early_bird_events: "id",
   admin_actions: "id",
   account_slot_gift_events: "id",
+  user_countries: "user_id",
 };
 
 /**
@@ -87,6 +88,9 @@ export async function GET(request: NextRequest) {
       // The automatic trial (20261127185031_auto_trial.sql). A random, unknown user only gets {status: "no_account"}.
       const at = await admin.rpc("start_account_trial", { p_user: crypto.randomUUID(), p_days: TRIAL_DAYS });
       functions.start_account_trial = at.error ? classifyDbError(at.error) : (at.data as { status?: string } | null)?.status === "no_account" ? "ok" : "unknown";
+      // The admin country column (20261202214641_user_countries.sql). Without a user the call is ignored: nothing is written.
+      const rc = await admin.rpc("record_user_country", { p_user: null, p_country: null });
+      functions.record_user_country = rc.error ? classifyDbError(rc.error) : "ok";
       const allOk = [...Object.values(tables), ...Object.values(functions)].every((s) => s === "ok");
       database = allOk ? "ok" : "failed";
       if (Object.values(tables).includes("table_missing") || Object.values(functions).includes("function_missing")) {

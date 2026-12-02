@@ -38,9 +38,9 @@ export function AppShell({ email, children, admin = false, active = "/dashboard"
   );
 }
 
-export function Panel({ title, icon, children, className = "", action }: { title: string; icon?: ReactNode; children: ReactNode; className?: string; action?: ReactNode }) {
+export function Panel({ title, icon, children, className = "", action, id }: { title: string; icon?: ReactNode; children: ReactNode; className?: string; action?: ReactNode; id?: string }) {
   return (
-    <section className={`animate-fade-up rounded-2xl border border-hairline bg-white p-5 shadow-hair sm:p-6 ${className}`}>
+    <section id={id} className={`animate-fade-up rounded-2xl border border-hairline bg-white p-5 shadow-hair sm:p-6 ${className}`}>
       <div className="mb-5 flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight">
           {icon ? <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-soft text-accent-ink ring-1 ring-inset ring-accent/10">{icon}</span> : null}

@@ -14,3 +14,5 @@ export const durationLabel = (id: string) => GIFT_DURATIONS.find((d) => d.id ===
 export const MAX_SLOT_GIFT = 20;
 /** Quick picks in the admin form. */
 export const SLOT_GIFT_CHOICES = [1, 2, 3, 5, 10] as const;
+/** "1 extra X account slot", "3 extra X account slots". */
+export const slotsLabel = (n: number) => `${n} extra X account slot${n === 1 ? "" : "s"}`;

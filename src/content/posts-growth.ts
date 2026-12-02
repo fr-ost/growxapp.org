@@ -1,4 +1,5 @@
 import type { Block, Post } from "./posts";
+import { byCard } from "@/config/payment-copy";
 
 /**
  * Search-intent guides: the first 1,000 followers, the X follow limit per day (bulk/mass follow) and tool choice. The
@@ -392,7 +393,7 @@ export const growthPosts: Post[] = [
         heading: "7. Can you try it without paying?",
         blocks: [
           p("GrowX has a free plan for daily use: the Slow pace (about 100 follows a day), core filters, the scheduler with up to 10 queued posts, analytics for your latest 30 posts, 7 days of follower history and cleanup of up to 200 accounts per run. Every new account gets a 14-day Premium trial with no credit card. It starts by itself once you confirm your email or continue with Google."),
-          p("Premium adds the Balanced, Turbo and X Premium paces, advanced filters, list import, the smart score, more source types, auto-replace for weak sources, unlimited scheduling, evergreen recycling, auto-plug, GrowX AI, full analytics and follower history, VIP alerts, a workspace per X account, bulk unfollow of up to 5,000, a Balanced unfollow pace and automatic cleanup. Plans are prepaid with no automatic renewal. See [pricing](/pricing)."),
+          p("Premium adds the Balanced, Turbo and X Premium paces, advanced filters, list import, the smart score, more source types, auto-replace for weak sources, unlimited scheduling, evergreen recycling, auto-plug, GrowX AI, full analytics and follower history, VIP alerts, a workspace per X account, bulk unfollow of up to 5,000, a Balanced unfollow pace and automatic cleanup. " + byCard("Plans are prepaid with no automatic renewal.", "Pay by card (monthly and yearly renew until you cancel) or prepay in crypto (never renews).") + " See [pricing](/pricing)."),
         ],
       },
       {

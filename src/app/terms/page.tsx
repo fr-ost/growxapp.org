@@ -5,7 +5,10 @@ import { byCard } from "@/config/payment-copy";
 
 export const metadata = pageMetadata({
   title: "Terms of Service",
-  description: "Terms of service for GrowX: accounts, the free plan and trial, prepaid Premium plans and payments, acceptable use, liability and how to reach us.",
+  description: byCard(
+    "Terms of service for GrowX: accounts, the free plan and trial, prepaid Premium plans and payments, acceptable use, liability and how to reach us.",
+    "Terms of service for GrowX: accounts, the free plan and trial, Premium plans and payments by card or crypto, acceptable use, liability and how to reach us.",
+  ),
   path: "/terms",
   defaultImage: false,
 });

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AdminNav, fmtDate } from "@/components/admin/admin-nav";
+import { AdminHeader, fmtDate } from "@/components/admin/admin-nav";
+import { Country } from "@/components/admin/country";
 import { AppShell, Panel } from "@/components/app-shell";
 import { IconUsers } from "@/components/icons";
 import { Badge, Notice } from "@/components/ui/primitives";
@@ -37,10 +38,9 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: S
 
   return (
     <AppShell email={user.email} admin active="/admin">
-      <div className="animate-fade-up space-y-4">
-        <h1 className="text-3xl font-extrabold tracking-tight">Users</h1>
-        <AdminNav current="/admin/users" />
-      </div>
+      <AdminHeader title="Users" current="/admin/users">
+        Search by email, user id or X username. Open a user for their plan, payments, gifts, X accounts and controls.
+      </AdminHeader>
 
       <Panel title="Find users" icon={<IconUsers size={17} />}>
         <form method="get" action="/admin/users" className="flex flex-col gap-2 sm:flex-row" role="search">
@@ -80,10 +80,11 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: S
             </p>
             {result.rows.length ? (
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[720px] text-left text-sm" data-testid="user-table">
+                <table className="w-full min-w-[860px] text-left text-sm" data-testid="user-table">
                   <thead className="text-xs uppercase tracking-wider text-muted">
                     <tr className="border-b border-border">
                       <th className="py-2 pr-3 font-semibold">User</th>
+                      <th className="py-2 pr-3 font-semibold">Country</th>
                       <th className="py-2 pr-3 font-semibold">Plan</th>
                       <th className="py-2 pr-3 font-semibold">X accounts</th>
                       <th className="py-2 pr-3 font-semibold">Joined</th>
@@ -102,6 +103,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: S
                             {u.providers.includes("google") ? <Badge tone="neutral">Google</Badge> : null}
                           </span>
                         </td>
+                        <td className="py-2.5 pr-3 text-text-2"><Country code={u.country} /></td>
                         <td className="py-2.5 pr-3">
                           <Badge tone={u.paidActive || u.giftActive ? "ok" : u.trialActive ? "accent" : "neutral"}>{planLabel(u)}</Badge>
                           {u.payments ? <span className="ml-1 text-xs text-muted">{u.payments} payment{u.payments === 1 ? "" : "s"}</span> : null}

@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AdminNav, fmtDate, fmtMoney } from "@/components/admin/admin-nav";
+import { AdminHeader, fmtDate, fmtMoney } from "@/components/admin/admin-nav";
 import { AppShell, Panel } from "@/components/app-shell";
-import { IconAlert, IconMail } from "@/components/icons";
+import { IconAlert, IconList, IconMail } from "@/components/icons";
 import { Badge, Notice } from "@/components/ui/primitives";
 import { isAdmin } from "@/lib/admin/auth";
 import { PAYMENT_STATUSES, loadPaymentsAdmin, type PaymentStatusFilter } from "@/lib/admin/console";
+import { loadInvoices } from "@/lib/admin/data";
 import { pageMetadata } from "@/lib/seo";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/lib/supabase/require-user";
@@ -21,14 +22,14 @@ export default async function AdminPaymentsPage({ searchParams }: { searchParams
   if (!(await isAdmin(user.id))) notFound();
   const sp = await searchParams;
   const status = isStatus(sp.status) ? sp.status : "all";
-  const data = await loadPaymentsAdmin(createAdminClient(), status).catch(() => null);
+  const admin = createAdminClient();
+  const [data, invoices] = await Promise.all([loadPaymentsAdmin(admin, status).catch(() => null), loadInvoices(admin).catch(() => null)]);
 
   return (
     <AppShell email={user.email} admin active="/admin">
-      <div className="animate-fade-up space-y-4">
-        <h1 className="text-3xl font-extrabold tracking-tight">Payments</h1>
-        <AdminNav current="/admin/payments" />
-      </div>
+      <AdminHeader title="Payments" current="/admin/payments">
+        Payments, refunds to make, open checkouts and invoices. Read-only: payments come only from verified provider events.
+      </AdminHeader>
 
       {!data ? (
         <Notice tone="error">Payments could not be loaded.</Notice>
@@ -96,6 +97,31 @@ export default async function AdminPaymentsPage({ searchParams }: { searchParams
               <p className="text-sm text-muted">No payments{status !== "all" ? ` with status "${status}"` : ""}.</p>
             )}
             <p className="mt-4 text-xs text-muted">Payments come only from verified provider events (NOWPayments for crypto, Freemius for card). They cannot be created or marked as paid here; use a gift to give Premium manually.</p>
+          </Panel>
+
+          <Panel title="Invoices" icon={<IconList size={17} />}>
+            <p className="mb-3 text-sm text-text-2">Invoices GrowX issues for crypto payments. Card payments are invoiced by Freemius, the merchant of record.</p>
+            {invoices ? (
+              invoices.length ? (
+                <ul className="divide-y divide-border text-sm" aria-label="Invoices">
+                  {invoices.map((i) => (
+                    <li key={i.paymentId} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5">
+                      <span>
+                        <a href={`/invoices/${i.paymentId}`} className="font-mono font-semibold text-accent hover:underline">{i.number}</a>{" "}
+                        <span className="text-text-2">· {i.customer ?? "?"} · {i.product}</span>
+                      </span>
+                      <span className="text-text-2">
+                        {fmtMoney(i.amountMinor, i.currency)}{i.refundedMinor > 0 ? ` (refunded ${fmtMoney(i.refundedMinor, i.currency)})` : ""} · {i.status === "succeeded" ? "Paid" : i.status} · {fmtDate(i.createdAt)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-sm text-muted">No invoices yet.</p>
+              )
+            ) : (
+              <Notice tone="error">Invoices could not be loaded.</Notice>
+            )}
           </Panel>
 
           <Panel title="Open checkouts" icon={<IconMail size={17} />}>

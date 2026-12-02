@@ -1,17 +1,20 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Spinner } from "@/components/auth-form";
 import { Button } from "@/components/ui/button";
 import { Badge, Notice } from "@/components/ui/primitives";
-import { GIFT_DURATIONS, MAX_SLOT_GIFT, SLOT_GIFT_CHOICES, durationLabel, type GiftDuration } from "@/lib/admin/durations";
+import { GIFT_DURATIONS, MAX_SLOT_GIFT, SLOT_GIFT_CHOICES, durationLabel, slotsLabel, type GiftDuration } from "@/lib/admin/durations";
 
 const fmt = (iso: string | null) => (iso ? new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(new Date(iso)) + " UTC" : "Never (lifetime)");
 const input = "h-10 w-full rounded-lg border border-border-strong bg-white px-3 text-sm focus:border-accent focus:outline-none";
 
 export interface GiftView {
   id: string;
+  /** Links the recipient to their admin page when present. */
+  userId?: string;
   recipient: string | null;
   duration: string;
   status: "active" | "expired" | "revoked";
@@ -23,16 +26,11 @@ export interface GiftView {
   revokedBy: string | null;
   revokeReason: string | null;
 }
-export interface GiftAuditView {
-  id: number;
-  action: string;
-  admin: string | null;
-  recipient: string | null;
-  duration: string | null;
-  prevExpiresAt: string | null;
-  newExpiresAt: string | null;
-  reason: string | null;
-  createdAt: string;
+
+/** The recipient's email, linked to their admin page when the id is known. */
+function Recipient({ email, userId }: { email: string | null; userId?: string }) {
+  const text = email ?? "(deleted account)";
+  return userId ? <Link href={`/admin/users/${userId}`} className="text-accent-ink hover:underline">{text}</Link> : <>{text}</>;
 }
 
 async function call(url: string, method: string, body?: unknown): Promise<{ ok: boolean; json: { error?: { message?: string }; [k: string]: unknown } }> {
@@ -102,7 +100,7 @@ export function GrantGift() {
         <input id="gift_email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="user@example.com" className={input} />
         <Button type="submit" variant="secondary" disabled={busy}>Find user</Button>
       </form>
-      {msg ? <Notice tone={msg.tone}>{msg.text}</Notice> : null}
+      {msg ? <Notice tone={msg.tone}>{msg.text}{msg.tone === "success" ? <> <Link href="/admin/gifts/history?tab=premium" className="font-semibold underline">View in gift history</Link></> : null}</Notice> : null}
       {user ? (
         <div className="space-y-3 rounded-xl border border-border p-4" data-testid="gift-grant">
           <p className="text-sm">Recipient: <strong>{user.email}</strong></p>
@@ -167,15 +165,15 @@ function GiftActions({ gift }: { gift: GiftView }) {
   );
 }
 
-export function GiftList({ gifts }: { gifts: GiftView[] }) {
-  if (!gifts.length) return <p className="text-sm text-muted">No gifts yet.</p>;
+export function GiftList({ gifts, label = "Gifts", empty = "No gifts yet." }: { gifts: GiftView[]; label?: string; empty?: string }) {
+  if (!gifts.length) return <p className="text-sm text-muted">{empty}</p>;
   return (
-    <ul className="divide-y divide-border" aria-label="Gifts">
+    <ul className="divide-y divide-border" aria-label={label}>
       {gifts.map((g) => (
         <li key={g.id} className="flex flex-wrap items-start justify-between gap-3 py-3 text-sm" data-testid="gift-row">
           <div className="min-w-0 space-y-0.5">
             <p className="font-semibold">
-              {g.recipient ?? "(deleted account)"} · {durationLabel(g.duration)}{" "}
+              <Recipient email={g.recipient} userId={g.userId} /> · {durationLabel(g.duration)}{" "}
               <Badge tone={g.status === "active" ? "ok" : g.status === "revoked" ? "warn" : "neutral"}>{g.status === "active" ? "Active" : g.status === "revoked" ? "Revoked" : "Expired"}</Badge>
             </p>
             <p className="text-text-2">Granted {fmt(g.startsAt)} by {g.grantedBy} · Expires: {fmt(g.expiresAt)}</p>
@@ -189,25 +187,11 @@ export function GiftList({ gifts }: { gifts: GiftView[] }) {
   );
 }
 
-export function GiftAudit({ rows }: { rows: GiftAuditView[] }) {
-  if (!rows.length) return <p className="text-sm text-muted">No gift activity yet.</p>;
-  return (
-    <ul className="space-y-1 text-xs text-text-2" aria-label="Gift audit log">
-      {rows.map((r) => (
-        <li key={r.id}>
-          {fmt(r.createdAt)} · <strong>{r.action}</strong> {r.duration ? durationLabel(r.duration) : ""} for {r.recipient} by {r.admin}
-          {r.action !== "grant" ? ` · expiry ${r.prevExpiresAt ? fmt(r.prevExpiresAt) : "lifetime"} → ${r.newExpiresAt ? fmt(r.newExpiresAt) : "lifetime"}` : ""}
-          {r.reason ? ` · "${r.reason}"` : ""}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 // ===================================================================== extra X account slots
 
 export interface SlotGiftView {
   id: string;
+  userId?: string;
   recipient: string | null;
   slots: number;
   status: "active" | "revoked";
@@ -218,17 +202,7 @@ export interface SlotGiftView {
   revokedBy: string | null;
   revokeReason: string | null;
 }
-export interface SlotGiftAuditView {
-  id: number;
-  action: string;
-  admin: string | null;
-  recipient: string | null;
-  slots: number;
-  reason: string | null;
-  createdAt: string;
-}
 
-const slotsLabel = (n: number) => `${n} extra X account slot${n === 1 ? "" : "s"}`;
 
 /** Picks how many slots to gift: quick choices, or any number from 1 to MAX_SLOT_GIFT. */
 function SlotPicker({ value, onChange }: { value: number; onChange: (n: number) => void }) {
@@ -312,7 +286,7 @@ export function GrantSlotGift() {
         <input id="slot_gift_email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="user@example.com" className={input} />
         <Button type="submit" variant="secondary" disabled={busy}>Find user</Button>
       </form>
-      {msg ? <Notice tone={msg.tone}>{msg.text}</Notice> : null}
+      {msg ? <Notice tone={msg.tone}>{msg.text}{msg.tone === "success" ? <> <Link href="/admin/gifts/history?tab=slots" className="font-semibold underline">View in gift history</Link></> : null}</Notice> : null}
       {user ? (
         <div className="space-y-3 rounded-xl border border-border p-4" data-testid="slot-gift-grant">
           <p className="text-sm">Recipient: <strong>{user.email}</strong></p>
@@ -368,15 +342,15 @@ function SlotGiftRevoke({ gift }: { gift: SlotGiftView }) {
   );
 }
 
-export function SlotGiftList({ gifts }: { gifts: SlotGiftView[] }) {
-  if (!gifts.length) return <p className="text-sm text-muted">No slot gifts yet.</p>;
+export function SlotGiftList({ gifts, label = "Slot gifts", empty = "No slot gifts yet." }: { gifts: SlotGiftView[]; label?: string; empty?: string }) {
+  if (!gifts.length) return <p className="text-sm text-muted">{empty}</p>;
   return (
-    <ul className="divide-y divide-border" aria-label="Slot gifts">
+    <ul className="divide-y divide-border" aria-label={label}>
       {gifts.map((g) => (
         <li key={g.id} className="flex flex-wrap items-start justify-between gap-3 py-3 text-sm" data-testid="slot-gift-row">
           <div className="min-w-0 space-y-0.5">
             <p className="font-semibold">
-              {g.recipient ?? "(deleted account)"} · {slotsLabel(g.slots)}{" "}
+              <Recipient email={g.recipient} userId={g.userId} /> · {slotsLabel(g.slots)}{" "}
               <Badge tone={g.status === "active" ? "ok" : "warn"}>{g.status === "active" ? "Active" : "Revoked"}</Badge>
             </p>
             <p className="text-text-2">Granted {fmt(g.createdAt)} by {g.grantedBy}</p>
@@ -384,20 +358,6 @@ export function SlotGiftList({ gifts }: { gifts: SlotGiftView[] }) {
             {g.revokedAt ? <p className="text-muted">Revoked {fmt(g.revokedAt)} by {g.revokedBy}{g.revokeReason ? ` (${g.revokeReason})` : ""}</p> : null}
           </div>
           <SlotGiftRevoke gift={g} />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-export function SlotGiftAudit({ rows }: { rows: SlotGiftAuditView[] }) {
-  if (!rows.length) return <p className="text-sm text-muted">No slot gift activity yet.</p>;
-  return (
-    <ul className="space-y-1 text-xs text-text-2" aria-label="Slot gift audit log">
-      {rows.map((r) => (
-        <li key={r.id}>
-          {fmt(r.createdAt)} · <strong>{r.action}</strong> {slotsLabel(r.slots)} for {r.recipient} by {r.admin}
-          {r.reason ? ` · "${r.reason}"` : ""}
         </li>
       ))}
     </ul>

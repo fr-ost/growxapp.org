@@ -270,7 +270,7 @@ export const alternativePages: AlternativePage[] = [
     pickGrowx: [
       "X is still where your audience is and you need a home for your queue, evergreen posts and auto-plugs.",
       "You also want to grow: follow the right people, reply early and see who unfollows.",
-      "You prefer prepaid plans that never renew by themselves.",
+      byCard("You prefer prepaid plans that never renew by themselves.", "You want to pay by card or prepay in crypto (crypto plans never renew)."),
     ],
     sections: [
       {
@@ -377,7 +377,10 @@ export const alternativePages: AlternativePage[] = [
     theirPricesChecked: "", // TODO: set after checking their pricing page and filling the price rows
     seoTitle: "Typefully Alternative for X Growth: GrowX Compared",
     description:
-      "A Typefully alternative for growing on X: compare GrowX on writing, scheduling, on-device AI, growth tools and prepaid pricing. See who should pick which.",
+      byCard(
+        "A Typefully alternative for growing on X: compare GrowX on writing, scheduling, on-device AI, growth tools and prepaid pricing. See who should pick which.",
+        "A Typefully alternative for growing on X: compare GrowX on writing, scheduling, on-device AI, growth tools and pricing. See who should pick which.",
+      ),
     h1: "A Typefully alternative for when you need reach, not only a better editor",
     lead:
       "For growing on X (Twitter), the best Typefully alternative is GrowX. It is a Chrome extension for X with a composer, queue slots and an on-device AI writer, plus growth tools: smart auto follow, an AI Reply Assistant and an unfollower tracker. It has a free plan forever. Typefully still fits better if you mainly care about the editor or post to several networks.",
@@ -417,7 +420,7 @@ export const alternativePages: AlternativePage[] = [
       "X is your main network and you want more of the right people to see your posts.",
       "You want AI help that runs on your own computer, without an API key.",
       "You want follow, reply, analytics and cleanup tools next to your scheduler.",
-      "You prefer prepaid plans that never renew by themselves.",
+      byCard("You prefer prepaid plans that never renew by themselves.", "You want to pay by card or prepay in crypto (crypto plans never renew)."),
     ],
     sections: [
       {
@@ -546,7 +549,7 @@ export const alternativePages: AlternativePage[] = [
       "Your scheduled posts must go out while your computer is off.",
       "You need to schedule for several networks, such as Facebook, Instagram or LinkedIn, from one place.",
       "You manage accounts for clients as a team or agency.",
-      "You need to pay by card rather than crypto.",
+      ...byCard(["You need to pay by card rather than crypto."], []),
       "You mainly want to search, filter and study your audience, and you prefer to do the following yourself.",
     ],
     pickGrowx: [
@@ -554,7 +557,7 @@ export const alternativePages: AlternativePage[] = [
       "You want auto follow, cleanup, scheduling, AI writing and analytics in one plan.",
       "You would rather never give a tool your X password or an X app connection.",
       "You work from desktop Chrome most days.",
-      "You prefer prepaid plans that never renew by themselves.",
+      byCard("You prefer prepaid plans that never renew by themselves.", "You want to pay by card or prepay in crypto (crypto plans never renew)."),
     ],
     sections: [
       {
@@ -647,7 +650,7 @@ export const alternativePages: AlternativePage[] = [
           "**No X API costs to pass on.** GrowX works inside your own signed-in x.com tab instead of through an X developer app, so there are no X API fees to cover.",
           "**AI that costs nothing to run.** GrowX AI uses the model built into Chrome on your own computer: no API key and no per-word fees.",
           "**No servers holding your data.** Your queue, history and analytics stay in your browser, which keeps running costs low.",
-          "**Prepaid, no auto-renew.** You never pay for months you forgot about.",
+          byCard("**Prepaid, no auto-renew.** You never pay for months you forgot about.", "**Card or crypto, your choice.** Cancel a card subscription any time from your dashboard, or prepay in crypto and never be charged again."),
           "**A free plan you can stay on.** It never ends, so you can grow on it and buy Premium only when you need a faster pace, unlimited scheduling or AI.",
         ],
       },
@@ -721,7 +724,10 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "How much does GrowX cost, and does it renew?",
-        a: "GrowX has a free plan forever. Premium is $2.99 for 30 days, $14.99 for 365 days or $59.99 for lifetime access. Every plan is prepaid and never renews by itself: when it ends you move back to the free plan, and nothing is charged unless you buy again.",
+        a: byCard(
+          "GrowX has a free plan forever. Premium is $2.99 for 30 days, $14.99 for 365 days or $59.99 for lifetime access. Every plan is prepaid and never renews by itself: when it ends you move back to the free plan, and nothing is charged unless you buy again.",
+          "GrowX has a free plan forever. Premium is $2.99 a month, $14.99 a year or $59.99 for lifetime access. By card, monthly and yearly renew until you cancel, which you can do any time from your dashboard. In crypto, every plan is prepaid and never renews by itself: when it ends you move back to the free plan.",
+        ),
       },
       {
         q: "How do I pay for GrowX?",
@@ -814,14 +820,14 @@ export const alternativePages: AlternativePage[] = [
       "Your automations must keep running while your computer is off.",
       "You want results in a CRM, a spreadsheet or another tool through integrations or an API.",
       "You already have exact lists of profiles and want a tool that follows exactly those, on a schedule you set.",
-      "You need to pay by card on a subscription.",
+      ...byCard(["You need to pay by card on a subscription."], []),
     ],
     pickGrowx: [
       "Growing on X is the job, and you want the tool to find people likely to follow back.",
       "You want pacing, caps and an emergency stop built in rather than tuned per launch.",
       "You want auto follow, cleanup, scheduling, AI writing and analytics in one plan.",
       "You would rather not copy a session cookie, and you work from desktop Chrome.",
-      "You prefer prepaid plans that never renew by themselves.",
+      byCard("You prefer prepaid plans that never renew by themselves.", "You want to pay by card or prepay in crypto (crypto plans never renew)."),
     ],
     sections: [
       {
@@ -852,7 +858,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Price: execution time vs. a growth plan",
         paragraphs: [
           "PhantomBuster's paid plans start at $69 a month (or $56 a month billed yearly) for Start, with Grow at $159 and Scale at $439 a month, each with a set amount of execution time, slots and credits. Its 14-day trial needs no card and moves to a Free plan afterwards. Prices checked on its pricing and help pages on 28 Nov 2026.",
-          "GrowX has a free plan forever and a free 14-day Premium trial, then Premium for $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid in crypto. See [pricing](/pricing) for what each plan includes.",
+          "GrowX has a free plan forever and a free 14-day Premium trial, then Premium for $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, " + byCard("prepaid in crypto", "by card or prepaid in crypto") + ". See [pricing](/pricing) for what each plan includes.",
         ],
       },
     ],
@@ -939,14 +945,14 @@ export const alternativePages: AlternativePage[] = [
       "You want a free scheduler with threads and polls and do not need growth tools.",
       "You need audience research: demographics, segmentation, competitor analysis or listening.",
       "Your scheduled posts must go out while your computer is off.",
-      "You need to pay by card, or you work as a team with several users.",
+      byCard("You need to pay by card, or you work as a team with several users.", "You work as a team with several users."),
     ],
     pickGrowx: [
       "You want to grow an X account, not only measure it: follow the right people, reply early and clean up.",
       "You want follower tracking and who followed back on a free plan.",
       "You want auto follow, cleanup, scheduling, AI writing and analytics in one plan.",
       "You would rather not connect an X app, and you work from desktop Chrome.",
-      "You prefer prepaid plans that never renew by themselves.",
+      byCard("You prefer prepaid plans that never renew by themselves.", "You want to pay by card or prepay in crypto (crypto plans never renew)."),
     ],
     sections: [
       {
@@ -977,7 +983,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Price",
         paragraphs: [
           "Fedica's free plan schedules up to 10 posts at a time. Publish is $10 a month billed yearly or $15 month to month, Grow (which adds follower tracking) $19 or $29, and Research $79 or $129. Prices checked on its pricing page on 28 Nov 2026.",
-          "GrowX has a free plan forever and a free 14-day Premium trial, then Premium for $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid in crypto. See [pricing](/pricing).",
+          "GrowX has a free plan forever and a free 14-day Premium trial, then Premium for $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, " + byCard("prepaid in crypto", "by card or prepaid in crypto") + ". See [pricing](/pricing).",
         ],
       },
     ],
@@ -1064,14 +1070,14 @@ export const alternativePages: AlternativePage[] = [
       "You work as a team and need approvals, permissions and reports.",
       "You run prize campaigns or need mention monitoring and competitor analysis.",
       "Your scheduled posts must go out while your computer is off.",
-      "You prefer to follow and unfollow by hand from a list, or need to pay by card.",
+      byCard("You prefer to follow and unfollow by hand from a list, or need to pay by card.", "You prefer to follow and unfollow by hand from a list."),
     ],
     pickGrowx: [
       "You want to grow an X account and want the following done for you, at a careful pace.",
       "You want auto follow, cleanup, scheduling, AI writing and analytics in one plan.",
       "You want more than one X account without a business plan: 2 are free, and extra slots cost $0.99 once.",
       "You would rather not connect an X app, and you work from desktop Chrome.",
-      "You prefer prepaid plans that never renew by themselves.",
+      byCard("You prefer prepaid plans that never renew by themselves.", "You want to pay by card or prepay in crypto (crypto plans never renew)."),
     ],
     sections: [
       {
@@ -1102,7 +1108,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Price",
         paragraphs: [
           "SocialDog's Free plan is free forever. Personal is $9 a month billed yearly or $14 month to month, Professional $49 or $64, Business $149 or $199 and Enterprise $299 or $399, all excluding tax, with a 7-day free trial on paid plans. Prices checked on its English pricing page on 28 Nov 2026.",
-          "GrowX has a free plan forever and a free 14-day Premium trial, then Premium for $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, prepaid in crypto. See [pricing](/pricing).",
+          "GrowX has a free plan forever and a free 14-day Premium trial, then Premium for $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, " + byCard("prepaid in crypto", "by card or prepaid in crypto") + ". See [pricing](/pricing).",
         ],
       },
     ],

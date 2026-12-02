@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" path="/privacy" description={metadata.description as string} updated="November 2026">
+    <LegalPage title="Privacy Policy" path="/privacy" description={metadata.description as string} updated="December 2026">
       <p>
         This policy describes how the GrowX website handles personal data. The GrowX Chrome extension has its own
         privacy policy inside the extension; this page covers the website, the optional account system and the
@@ -33,6 +33,12 @@ export default function PrivacyPage() {
         <li>Trial records: when a trial started and when it ends.</li>
         <li>Subscription and payment records (plan, status, amount, currency, provider reference IDs). Wallet details and private keys are never requested or stored by GrowX; blockchain transactions are public by nature.</li>
         <li>Technical data such as IP address and request logs processed by the hosting provider.</li>
+        <li>
+          Your country: when you use the website or the extension while signed in, our hosting provider tells us which country
+          the connection comes from, looked up from the IP address. We keep only the two-letter country code with your account
+          (not the IP address, region or city). Only GrowX administrators see it, to understand where users are and to help
+          with support and abuse prevention. It is deleted with your account.
+        </li>
       </ul>
       <h2>What the website does not collect</h2>
       <ul>

@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { AppShell, Panel } from "@/components/app-shell";
+import { CardBrandLogos, CoinLogos } from "@/components/billing/payment-logos";
 import { StartCardCheckout } from "@/components/billing/start-card-checkout";
 import { StartCryptoCheckout } from "@/components/billing/start-checkout";
 import { FREEMIUS_PLANS } from "@/config/freemius";
@@ -79,6 +80,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
           {showCard && user.email_confirmed_at ? (
             <section className="space-y-3 rounded-xl border border-border p-4" aria-labelledby="pay-card" data-testid="card-checkout">
               <h2 id="pay-card" className="text-base font-bold">Pay by card</h2>
+              <CardBrandLogos />
               <p className="text-sm text-text-2">
                 {p.cryptoPeriodDays ? `Renews automatically every ${cadence} until you cancel. Cancel any time under Card billing on your dashboard.` : "One-time payment."}{" "}
                 Processed by Freemius, our reseller and merchant of record. Tax may be added at checkout, depending on your country.
@@ -91,16 +93,19 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
           <Notice tone="info" title="Pay with the coin you prefer">
             On the next page you choose the cryptocurrency (Ethereum and BNB Smart Chain / BEP20 coins). The exact coin amount for {price} is calculated there.
             {p.cryptoPeriodDays ? " Crypto plans do not renew automatically and nothing is ever debited from your wallet." : ""}
+            <CoinLogos className="mt-2.5" />
+            {showCard ? null : (
             <strong className="mt-2.5 flex items-start gap-2 font-bold">
               <IconSend size={16} className="mt-0.5 shrink-0" />
               <span>
-                {showCard ? "Can't pay by card or crypto?" : "No crypto?"}{" "}
+                No crypto?{" "}
                 <a href={site.telegram[0].href} target="_blank" rel="noopener noreferrer" className="underline decoration-2 underline-offset-4">
                   Message us on Telegram
                 </a>{" "}
                 and we&apos;ll help you pay another way.
               </span>
             </strong>
+            )}
           </Notice>
           {user.email_confirmed_at ? (
             <StartCryptoCheckout product={requested} label={showCard ? "Pay with crypto" : undefined} variant={showCard ? "secondary" : "primary"} />

@@ -1,4 +1,5 @@
 import { TRIAL_DAYS } from "@/config/pricing";
+import { byCard } from "@/config/payment-copy";
 
 /** The home page FAQ: shown by HomeView and marked up as FAQPage JSON-LD by the page (src/app/page.tsx). */
 export const faqs = [
@@ -9,5 +10,5 @@ export const faqs = [
   { q: "How does the post scheduler work?", a: "Write a post or thread, add images, then post now, pick a time or add it to your queue slots. GrowX posts through your signed-in x.com tab in Chrome, so Chrome needs to be running at the scheduled time." },
   { q: "Where does GrowX AI run?", a: "On your own computer, using the AI model built into Chrome. Nothing is sent to GrowX and there is no API key. When the model isn't available, the AI buttons fall back to templates." },
   { q: "Can I see who unfollowed me on Twitter?", a: "Yes. GrowX compares your full follower list once a day and shows who followed and who unfollowed you. The free plan keeps 7 days of history; Premium keeps the full history and adds one-click unfollow back." },
-  { q: "How much is Premium?", a: `$2.99 for 30 days, $14.99 for 365 days (58% less than 12 monthly payments) or $59.99 lifetime ($29.99 for the first 100 lifetime buyers). Plans are prepaid and never renew automatically. Start with the free ${TRIAL_DAYS}-day trial first.` },
+  { q: "How much is Premium?", a: `$2.99 for 30 days, $14.99 for 365 days (58% less than 12 monthly payments) or $59.99 lifetime ($29.99 for the first 100 lifetime buyers). ${byCard("Plans are prepaid and never renew automatically.", "Pay by card (monthly and yearly renew until you cancel) or prepay in crypto (never renews).")} Start with the free ${TRIAL_DAYS}-day trial first.` },
 ];

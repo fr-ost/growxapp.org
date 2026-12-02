@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { AdminNav, fmtDate, fmtMoney } from "@/components/admin/admin-nav";
+import { Country } from "@/components/admin/country";
 import { GiftList, type GiftView } from "@/components/admin/gifts-admin";
 import { GrantGiftTo, UserActions } from "@/components/admin/user-controls";
 import { XAccountsAdmin } from "@/components/admin/x-accounts-admin";
@@ -79,6 +80,13 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
           rows={[
             ["User id", <span key="id" className="font-mono text-xs">{u.id}</span>],
             ["Email", u.email ?? "-"],
+            [
+              "Country",
+              <span key="country">
+                <Country code={u.country?.code} />
+                {u.country ? <span className="ml-1 text-xs text-text-2">(last seen {fmtDate(u.country.lastSeenAt)})</span> : null}
+              </span>,
+            ],
             ["Signed up", fmtDate(u.createdAt)],
             ["Last sign-in", fmtDate(u.lastSignInAt)],
             ["Email confirmed", u.emailConfirmedAt ? fmtDate(u.emailConfirmedAt) : "No"],
