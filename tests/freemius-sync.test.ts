@@ -38,8 +38,10 @@ beforeEach(() => {
 });
 
 describe("plan map", () => {
-  it("maps the three live plans and nothing else", () => {
-    expect([productForFreemiusPlan("83159"), productForFreemiusPlan(83154), productForFreemiusPlan("83158")]).toEqual(["PRO_MONTHLY", "PRO_YEARLY", "PRO_LIFETIME"]);
+  it("maps the four card plans; the Freemius slot plan (83175, $2.99) is deliberately not sold by card", () => {
+    expect([productForFreemiusPlan("83159"), productForFreemiusPlan(83154), productForFreemiusPlan("83158"), productForFreemiusPlan("83174")]).toEqual(["PRO_MONTHLY", "PRO_YEARLY", "PRO_LIFETIME", "PRO_LIFETIME_EARLY"]);
+    expect(productForFreemiusPlan("83175")).toBeNull();
+    expect(FREEMIUS_PLANS.X_ACCOUNT_SLOT).toBeNull();
     expect(productForFreemiusPlan("1")).toBeNull();
     expect(productForFreemiusPlan(undefined)).toBeNull();
     for (const p of Object.values(FREEMIUS_PLANS)) if (p) expect(p.planId).toMatch(/^\d+$/);
@@ -58,6 +60,15 @@ describe("syncFreemiusLicense", () => {
         p_effect: expect.objectContaining({ kind: "payment", order_id: "ord-1", provider_payment_id: "900", product: "PRO_LIFETIME", price_product: "PRO_LIFETIME", amount_minor: 5999, currency: "USD", status: "succeeded", fulfill: true, customer_ref: "fs-7", provider_status: "freemius:live", subscription_ref: undefined }),
       }),
     ]);
+  });
+
+  it("early bird: binds and pays as PRO_LIFETIME_EARLY at the server's $29.99 (the database claims the shared spot)", async () => {
+    sdk.purchase.retrievePurchase.mockResolvedValue(purchase({ planId: "83174", pricingId: "125980", initialAmount: 29.99 }));
+    const { admin, calls, effects } = fakeAdmin();
+    expect((await syncFreemiusLicense(admin, "900")).status).toBe("ok");
+    expect(calls[0][1]).toMatchObject({ p_product: "PRO_LIFETIME_EARLY", p_amount_minor: 2999 });
+    expect(effects()).toHaveLength(1);
+    expect(effects()[0].p_effect).toMatchObject({ product: "PRO_LIFETIME_EARLY", price_product: "PRO_LIFETIME_EARLY", amount_minor: 2999, fulfill: true });
   });
 
   it("monthly: the payment carries the subscription reference, then the license state is synced (active until expiration)", async () => {

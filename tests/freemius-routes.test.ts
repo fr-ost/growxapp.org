@@ -54,7 +54,7 @@ describe("configuration", () => {
     expect(freemiusStatus({ ...KEYS, FREEMIUS_PRODUCT_ID: "1" }).available).toBe(false);
     expect(freemiusStatus({ ...KEYS, FREEMIUS_SANDBOX: "false" }).problems).toContain("BILLING_LIVE_APPROVED (live card payments not approved)");
     expect(freemiusStatus({ ...KEYS, FREEMIUS_SANDBOX: "false", BILLING_LIVE_APPROVED: "true" })).toMatchObject({ available: true, sandbox: false });
-    expect(freemiusStatus({ ...KEYS }).billables).toEqual(["PRO_MONTHLY", "PRO_YEARLY", "PRO_LIFETIME"]);
+    expect(freemiusStatus({ ...KEYS }).billables).toEqual(["PRO_MONTHLY", "PRO_YEARLY", "PRO_LIFETIME", "PRO_LIFETIME_EARLY"]);
     expect(cardPaymentsLive({ ...KEYS })).toBe(false); // sandbox is never public
     expect(cardPaymentsLive({ ...KEYS, FREEMIUS_SANDBOX: "false", BILLING_LIVE_APPROVED: "true" })).toBe(true);
   });
@@ -97,14 +97,16 @@ describe("POST /api/billing/card/checkout", () => {
     expect(rpc).not.toHaveBeenCalled();
   });
 
-  it("while the early bird runs, lifetime by card needs the early-bird plan: never sells $59.99 by card meanwhile", async () => {
+  it("while the early bird runs, lifetime by card is the $29.99 early-bird plan (the server decides, sharing the count with crypto)", async () => {
     earlyBird.mockResolvedValue({ state: "available", total: 100, remaining: 40 });
     const r = await checkout.POST(post("/api/billing/card/checkout", { product: "PRO_LIFETIME" }));
-    expect([r.status, (await r.json()).error.code]).toEqual([503, "card_unavailable"]); // early-bird plan not created in Freemius yet
-    expect(rpc).not.toHaveBeenCalled();
+    expect(r.status).toBe(200);
+    expect(rpc).toHaveBeenCalledWith("create_checkout_order", expect.objectContaining({ p_provider: "freemius", p_product: "PRO_LIFETIME_EARLY", p_plan: "PRO_LIFETIME", p_amount_minor: 2999 }));
+    expect(sdk.checkout.create).toHaveBeenCalledWith(expect.objectContaining({ planId: "83174" }));
+    expect(builder.setPricing).toHaveBeenCalledWith("125980");
   });
 
-  it("slots: the purchase limit answers first; until the slot plan exists in Freemius, card slots are unavailable", async () => {
+  it("slots are crypto only (Freemius minimum order $2.99): the limit still answers first, then card checkout is unavailable", async () => {
     slotCheck.mockResolvedValue({ ok: false, reason: "limit_reached", owned: 10, open: 0 });
     let r = await checkout.POST(post("/api/billing/card/checkout", { product: "X_ACCOUNT_SLOT" }));
     expect([r.status, (await r.json()).error.code]).toEqual([409, "slot_limit_reached"]);

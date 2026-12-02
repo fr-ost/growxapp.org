@@ -19,8 +19,9 @@ export const FREEMIUS_PLANS: Record<BillableId, FreemiusPlan | null> = {
   PRO_MONTHLY: { planId: "83159", pricingId: "125961", name: "Premium Monthly" },
   PRO_YEARLY: { planId: "83154", pricingId: "125956", name: "Premium Yearly" },
   PRO_LIFETIME: { planId: "83158", pricingId: "125960", name: "Premium Lifetime" },
-  // Not created in Freemius yet: "Premium Lifetime Early Bird" ($29.99 one-time) and "Extra X Account Slot" ($0.99 one-time).
-  PRO_LIFETIME_EARLY: null,
+  PRO_LIFETIME_EARLY: { planId: "83174", pricingId: "125980", name: "Premium Lifetime Early Bird" },
+  // Crypto only: Freemius's minimum order is $2.99, above the $0.99 slot price. The Freemius plan "Extra X Account Slot"
+  // (83175, $2.99) is deliberately not used; a purchase of it is logged as freemius_unmapped_plan and grants nothing.
   X_ACCOUNT_SLOT: null,
 };
 

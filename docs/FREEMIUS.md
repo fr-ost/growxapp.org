@@ -9,7 +9,7 @@ console work the same whatever the payment method.
 |---|---|---|
 | Monthly $2.99 / Yearly $14.99 | Renews automatically until canceled | Prepaid 30 / 365 days, never renews |
 | Lifetime $59.99 (early bird $29.99, first 100) | One-time | One-time |
-| Extra X account slot $0.99 (max 10 per account) | One-time | One-time |
+| Extra X account slot $0.99 (max 10 per account) | Not sold by card (Freemius's minimum order is $2.99) | One-time |
 | Invoice | Issued by Freemius (Card billing on the dashboard) | Issued by GrowX (`/invoices/...`) |
 | Early-bird count | One shared count of 100 across card and crypto | (same) |
 
@@ -23,12 +23,14 @@ Product **GrowX, id 46819** (SaaS). Plan ids are public identifiers, the same in
 | `PRO_MONTHLY` | Premium Monthly | 83159 | 125961 | $2.99 / month |
 | `PRO_YEARLY` | Premium Yearly | 83154 | 125956 | $14.99 / year |
 | `PRO_LIFETIME` | Premium Lifetime | 83158 | 125960 | $59.99 once |
-| `PRO_LIFETIME_EARLY` | Premium Lifetime Early Bird | *to create* | | $29.99 once |
-| `X_ACCOUNT_SLOT` | Extra X Account Slot | *to create* | | $0.99 once (single unit) |
+| `PRO_LIFETIME_EARLY` | Premium Lifetime Early Bird | 83174 | 125980 | $29.99 once |
+| `X_ACCOUNT_SLOT` | (not sold by card) | | | crypto only: Freemius's minimum order is $2.99 |
 
 A product without a plan id cannot be bought by card (crypto still works). While the early bird runs, Lifetime by card
-needs the early-bird plan: the site never sells Lifetime at $59.99 by card while crypto buyers get $29.99. After
-creating a plan in Freemius, add its plan and pricing id to `FREEMIUS_PLANS` (no database change).
+is the early-bird plan, so card and crypto buyers pay the same $29.99 and share one count of 100. The Freemius plan
+"Extra X Account Slot" (83175, $2.99) exists but is deliberately not used: a purchase of it would be logged as
+`freemius_unmapped_plan` and grant nothing, so delete or hide it in Freemius. To add a plan later, put its plan and
+pricing id in `FREEMIUS_PLANS` (no database change).
 
 ## How a card purchase works
 
@@ -46,7 +48,7 @@ creating a plan in Freemius, add its plan and pricing id to `FREEMIUS_PLANS` (no
    - `freemius_bind_order()` ties the license to the buyer's order: an order already carrying it, else the buyer's
      oldest open card order for that product, else a new order (so a paid purchase is never lost). The buyer is found
      by the license's payment, else by the email the checkout was locked to.
-   - `billing_apply('payment')` once per license: fulfils lifetime, the early bird (claims a spot) and slots.
+   - `billing_apply('payment')` once per license: fulfils lifetime and the early bird (claims a spot).
    - `billing_apply('subscription_sync')` for monthly/yearly: active until the license expiration,
      `cancel_at_period_end` from the cancel flag, canceled once expired, monthly/yearly plan changes follow.
    - one `billing_apply('adjustment')` per refund or chargeback Freemius recorded on the license: a full refund or a
@@ -80,7 +82,9 @@ build chat on 2026-12-02 must be **regenerated** in the Freemius dashboard befor
    and the payment events (`payment.created`, `payment.refund` and the dispute events). Events sent before the URL is
    active are not re-sent: use the dashboard's resend.
 2. **Checkout redirect** (Settings, Checkout & Redirection): `https://www.growxapp.org/api/billing/card/redirect`.
-3. **Plans**: create the two missing plans above (one-time price only, no monthly/annual price).
+3. **Plans**: delete or hide the unused "Extra X Account Slot" plan (83175) so nobody can buy it at Freemius. When the
+   early bird sells out or is turned off, hide the early-bird plan (83174) as well: a purchase of it after the spots are
+   gone is flagged `refund_required` and must be refunded.
 
 ## Who sees card checkout
 
@@ -93,11 +97,11 @@ build chat on 2026-12-02 must be **regenerated** in the Freemius dashboard befor
 
 ## Go-live checklist
 
-1. Create the two plans; add their ids to `src/config/freemius.ts`.
+1. Plans: monthly, yearly, lifetime and early bird are in `src/config/freemius.ts`; delete or hide the slot plan (83175).
 2. Regenerate the secret key and API token; set all `FREEMIUS_*` variables in Vercel (Production).
 3. Set the webhook and checkout-redirect URLs (above). Deploy with `FREEMIUS_SANDBOX=true`.
-4. As an administrator, buy each product in sandbox with Freemius's test cards: monthly, yearly, lifetime, early bird,
-   a slot. Check the order page turns to "Payment confirmed", the dashboard shows Premium, Card billing shows the
+4. As an administrator, buy each product in sandbox with Freemius's test cards: monthly, yearly, lifetime, early bird.
+   Check the order page turns to "Payment confirmed", the dashboard shows Premium, Card billing shows the
    subscription and invoices, cancel renewal works, and a refund in the Freemius dashboard removes access.
 5. Set `FREEMIUS_SANDBOX=false` (with `BILLING_LIVE_APPROVED=true`) and redeploy.
 
