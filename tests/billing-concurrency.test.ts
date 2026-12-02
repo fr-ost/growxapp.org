@@ -109,4 +109,21 @@ describe.skipIf(!available)("billing under real concurrency (PostgreSQL)", () =>
     const days = await scalar("select round(extract(epoch from (current_period_end - now())) / 86400)::int from public.subscriptions");
     expect(days).toBe(30);
   }, 60_000);
+
+  it("Freemius: the redirect and a webhook binding the same license at once create one binding, and the payment fulfils once", async () => {
+    const [u] = await users(1);
+    const email = `${u}@c.com`;
+    const o = (await q("select public.create_checkout_order($1,'freemius','PRO_LIFETIME','PRO_LIFETIME',5999,'USD',null,null,3600) as r", [u])).rows[0].r as { order_id: string };
+    const binds = await Promise.all(Array.from({ length: 12 }, () =>
+      q("select public.freemius_bind_order('lic_race_1', $1, 'PRO_LIFETIME', 5999, 'USD') as r", [email]).then((r) => r.rows[0].r as { status: string; order_id: string }),
+    ));
+    expect(new Set(binds.map((b) => b.order_id))).toEqual(new Set([o.order_id]));
+    expect((await q("select count(*)::int as c from public.checkout_orders where provider_ref = 'lic_race_1'")).rows[0].c).toBe(1);
+    const effect = JSON.stringify({ kind: "payment", order_id: o.order_id, provider_payment_id: "lic_race_1", product: "PRO_LIFETIME", price_product: "PRO_LIFETIME", amount_minor: 5999, currency: "USD", status: "succeeded", fulfill: true, provider_status: "freemius" });
+    const results = await Promise.all(Array.from({ length: 10 }, (_, i) =>
+      q("select public.billing_apply('freemius', $1, 't', now(), $2::jsonb) as r", [`fs_race_${i}`, effect]).then((r) => (r.rows[0].r as { result: string }).result),
+    ));
+    expect(results.filter((x) => x === "applied")).toHaveLength(1);
+    expect((await q("select count(*)::int as c from public.subscriptions where user_id = $1 and plan = 'PRO_LIFETIME'", [u])).rows[0].c).toBe(1);
+  }, 60_000);
 });
