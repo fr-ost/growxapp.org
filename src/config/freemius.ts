@@ -6,7 +6,7 @@ import type { BillableId } from "@/lib/billing/catalog";
  * is not set here cannot be bought by card (crypto still works). Keys live only in server env vars
  * (FREEMIUS_PRODUCT_ID, FREEMIUS_PUBLIC_KEY, FREEMIUS_SECRET_KEY, FREEMIUS_API_KEY, FREEMIUS_SANDBOX).
  */
-export const FREEMIUS_PRODUCT = "46819";
+export { FREEMIUS_PRODUCT } from "./card-live";
 
 export interface FreemiusPlan {
   planId: string;

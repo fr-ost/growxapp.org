@@ -1,3 +1,4 @@
+import { byCard } from "@/config/payment-copy";
 /**
  * Single source of truth for pricing (display + the trusted server catalog in
  * src/lib/billing/catalog.ts). Whether checkout is actually available is a
@@ -78,9 +79,9 @@ export const pricingTiers: readonly PricingTier[] = [
  */
 export const PLAN_SUMMARY: Record<PricingTierId, string> = {
   FREE: "Free forever: auto follow at the Slow pace (about 100 a day), up to 10 scheduled posts, analytics for your latest 30 posts, who followed back and 7 days of follower history.",
-  PRO_MONTHLY: "Premium for 30 days, prepaid in crypto. Does not renew automatically.",
-  PRO_YEARLY: "Premium for 365 days, prepaid in crypto. Does not renew automatically.",
-  PRO_LIFETIME: "Premium for life, one payment in crypto.",
+  PRO_MONTHLY: byCard("Premium for 30 days, prepaid in crypto. Does not renew automatically.", "Premium monthly: renews by card until you cancel, or 30 days prepaid in crypto that never renew."),
+  PRO_YEARLY: byCard("Premium for 365 days, prepaid in crypto. Does not renew automatically.", "Premium yearly: renews by card until you cancel, or 365 days prepaid in crypto that never renew."),
+  PRO_LIFETIME: byCard("Premium for life, one payment in crypto.", "Premium for life, one payment by card or crypto."),
 };
 
 /** A tier's summary, with the early-bird price where it applies. */

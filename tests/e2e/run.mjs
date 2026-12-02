@@ -12,6 +12,13 @@ const env = {
   NEXT_PUBLIC_SITE_URL: "https://www.growxapp.org",
   // A sign-up conversion label, so the Google first-sign-in conversion can be checked (no Google tag runs here).
   NEXT_PUBLIC_GOOGLE_ADS_SIGNUP: "AW-TEST/signup",
+  // Freemius card payments configured in SANDBOX mode with dummy keys (never real ones; nothing here calls Freemius):
+  // card checkout must show for administrators only, and the public wording must stay crypto-only.
+  FREEMIUS_PRODUCT_ID: "46819",
+  FREEMIUS_PUBLIC_KEY: "pk_e2e_dummy",
+  FREEMIUS_SECRET_KEY: "sk_e2e_dummy",
+  FREEMIUS_API_KEY: "e2e-dummy-token",
+  FREEMIUS_SANDBOX: "true",
 };
 
 const build = spawnSync("node", ["node_modules/next/dist/bin/next", "build"], { cwd: root, env, stdio: "inherit" });

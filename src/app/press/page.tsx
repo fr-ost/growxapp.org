@@ -15,6 +15,7 @@ import { CwsLink } from "@/components/cws-link";
 import { CWS_ID } from "@/lib/cws";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { byCard } from "@/config/payment-copy";
 
 export const metadata = pageMetadata({
   title: "GrowX at a Glance: Fact Sheet and Press Kit",
@@ -78,7 +79,7 @@ export default function PressPage() {
       label: "Premium",
       value: (
         <>
-          {premium.join("; ")}. Prepaid in crypto, never renews by itself. A {TRIAL_DAYS}-day Premium trial, no credit card. <Link href="/pricing" className={linkCls}>Pricing</Link>
+          {premium.join("; ")}. {byCard("Prepaid in crypto, never renews by itself.", "Paid by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews by itself).")} A {TRIAL_DAYS}-day Premium trial, no credit card. <Link href="/pricing" className={linkCls}>Pricing</Link>
         </>
       ),
     },

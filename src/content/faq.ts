@@ -1,5 +1,6 @@
 import { TRIAL_DAYS } from "@/config/pricing";
 import { CURRENT_VERSION } from "@/content/releases";
+import { byCard } from "@/config/payment-copy";
 
 /**
  * The /faq page: every common question in one place, grouped by topic. Answers are plain text (they are also
@@ -73,7 +74,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "How do I pay?",
-        a: "With cryptocurrency through a secure NOWPayments invoice page, where you choose the coin: Ethereum (ETH) and BNB Smart Chain (BEP20) coins. Premium turns on automatically once your payment is confirmed on the network. No crypto? Message us on Telegram (@igfrostt, t.me/igfrostt) and we'll help you pay another way.",
+        a: byCard("With cryptocurrency through a secure NOWPayments invoice page, where you choose the coin: Ethereum (ETH) and BNB Smart Chain (BEP20) coins. Premium turns on automatically once your payment is confirmed on the network. No crypto? Message us on Telegram (@igfrostt, t.me/igfrostt) and we'll help you pay another way.", "By card through Freemius, our reseller and merchant of record, or with cryptocurrency through a secure NOWPayments invoice page (Ethereum and BNB Smart Chain / BEP20 coins). By card, monthly and yearly plans renew automatically until you cancel, which you can do any time from your dashboard; with crypto, they are prepaid for 30 or 365 days and never renew by themselves. Lifetime is a single payment either way. Premium turns on automatically once your payment is confirmed. Can't pay by card or crypto? Message us on Telegram (@igfrostt, t.me/igfrostt) and we'll help you pay another way."),
       },
       {
         q: "Does Premium renew automatically?",

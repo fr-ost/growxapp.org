@@ -36,7 +36,7 @@ export default async function AdminPaymentsPage({ searchParams }: { searchParams
         <>
           <Panel title="Refunds to make" icon={<IconAlert size={17} />}>
             <p className="mb-3 text-sm text-text-2">
-              Orders paid after the price or spot was no longer available. Refund them manually in NOWPayments (see the refund policy), then reply to the buyer.
+              Orders paid after the price or spot was no longer available. Refund them manually in NOWPayments for crypto or in the Freemius dashboard for card payments (see the refund policy), then reply to the buyer.
             </p>
             {data.refundRequired.length ? (
               <ul className="divide-y divide-border text-sm" aria-label="Refunds to make">
@@ -95,7 +95,7 @@ export default async function AdminPaymentsPage({ searchParams }: { searchParams
             ) : (
               <p className="text-sm text-muted">No payments{status !== "all" ? ` with status "${status}"` : ""}.</p>
             )}
-            <p className="mt-4 text-xs text-muted">Payments come only from verified NOWPayments callbacks. They cannot be created or marked as paid here; use a gift to give Premium manually.</p>
+            <p className="mt-4 text-xs text-muted">Payments come only from verified provider events (NOWPayments for crypto, Freemius for card). They cannot be created or marked as paid here; use a gift to give Premium manually.</p>
           </Panel>
 
           <Panel title="Open checkouts" icon={<IconMail size={17} />}>

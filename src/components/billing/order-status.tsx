@@ -8,6 +8,7 @@ import { getBillable, isBillableId, isProductId } from "@/lib/billing/catalog";
 import { trackConversion } from "@/lib/google-conversions";
 
 interface OrderView {
+  provider?: string;
   product: string;
   status: "created" | "pending" | "fulfilled" | "expired" | "failed" | "canceled" | "refund_required";
   providerStatus: string | null;
@@ -65,6 +66,7 @@ export function OrderStatus({ orderId, canceled }: { orderId: string; canceled: 
   const slot = order.product === "X_ACCOUNT_SLOT";
   const retry = <LinkButton href={slot ? "/dashboard#x-accounts" : isProductId(order.product) ? `/checkout?plan=${order.product}` : "/pricing"} variant="secondary">Start a new payment</LinkButton>;
   const s = order.providerStatus;
+  const byCard = order.provider === "freemius";
 
   return (
     <section className="animate-fade-up space-y-5 rounded-2xl border border-border bg-white p-6 shadow-[var(--shadow-soft)]">
@@ -84,7 +86,7 @@ export function OrderStatus({ orderId, canceled }: { orderId: string; canceled: 
       ) : order.status === "expired" || order.status === "failed" || order.status === "canceled" ? (
         <div className="space-y-4">
           <Notice tone="error" title={order.status === "expired" ? "Payment window expired" : "Payment not completed"}>
-            Nothing was activated. If you already sent funds, contact support with your transaction ID.
+            Nothing was activated. {byCard ? "If you were charged, contact support and we will sort it out." : "If you already sent funds, contact support with your transaction ID."}
           </Notice>
           {retry}
         </div>
@@ -96,11 +98,13 @@ export function OrderStatus({ orderId, canceled }: { orderId: string; canceled: 
         <Notice tone="info" title="Payment detected">Waiting for network confirmations. This can take several minutes; {slot ? "the slot is added" : "Premium activates"} automatically after final confirmation. You can close this page.</Notice>
       ) : canceled ? (
         <div className="space-y-4">
-          <Notice tone="info" title="Payment not finished">You left the payment page. Nothing was charged by GrowX. If you already sent funds, keep this page open: it updates when the payment is detected.</Notice>
+          <Notice tone="info" title="Payment not finished">
+            {byCard ? "You left the card checkout. Nothing was charged." : "You left the payment page. Nothing was charged by GrowX. If you already sent funds, keep this page open: it updates when the payment is detected."}
+          </Notice>
           {retry}
         </div>
       ) : (
-        <p className="flex items-center gap-2 text-text-2" role="status"><Spinner /> <span>Waiting for your payment. This page updates automatically once the network sees it.</span></p>
+        <p className="flex items-center gap-2 text-text-2" role="status"><Spinner /> <span>{byCard ? "Waiting for Freemius to confirm your card payment. This page updates automatically." : "Waiting for your payment. This page updates automatically once the network sees it."}</span></p>
       )}
     </section>
   );

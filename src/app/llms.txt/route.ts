@@ -5,6 +5,7 @@ import { getPost } from "@/content/posts";
 import { PLAN_SUMMARY, pricingTiers, TRIAL_DAYS } from "@/config/pricing";
 import { site } from "@/config/site";
 import { CWS_URL } from "@/lib/cws";
+import { byCard } from "@/config/payment-copy";
 
 export const dynamic = "force-static";
 
@@ -54,7 +55,7 @@ export function GET() {
     "",
     "## Free vs Premium",
     `- ${PLAN_SUMMARY.FREE}`,
-    `- Premium: ${premium.join("; ")}. Prepaid in crypto, never renews by itself.`,
+    `- Premium: ${premium.join("; ")}. ${byCard("Prepaid in crypto, never renews by itself.", "Paid by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews by itself).")}`,
     `- A ${TRIAL_DAYS}-day Premium trial, no credit card. Details: ${site.url}/pricing`,
     "",
     "## Safety and privacy",

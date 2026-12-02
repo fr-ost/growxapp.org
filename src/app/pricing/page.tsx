@@ -13,6 +13,7 @@ import { pageMetadata } from "@/lib/seo";
 import { site } from "@/config/site";
 import { TrustStrip } from "@/components/trust-strip";
 import { PlansTable } from "@/components/plans-table";
+import { byCard } from "@/config/payment-copy";
 
 const monthly = getTier("PRO_MONTHLY");
 const yearly = getTier("PRO_YEARLY");
@@ -28,7 +29,7 @@ export const metadata = pageMetadata({
 });
 
 const faqs = [
-  { q: "How do I pay?", a: "With cryptocurrency through a secure NOWPayments invoice page, where you choose the coin: Ethereum (ETH) and BNB Smart Chain (BEP20) coins. Monthly and yearly plans are prepaid for 30 or 365 days and do not renew automatically; lifetime is a single payment. Premium turns on automatically once your payment is confirmed on the network. No crypto? Message us on Telegram (@igfrostt, t.me/igfrostt) and we'll help you pay another way." },
+  { q: "How do I pay?", a: byCard("With cryptocurrency through a secure NOWPayments invoice page, where you choose the coin: Ethereum (ETH) and BNB Smart Chain (BEP20) coins. Monthly and yearly plans are prepaid for 30 or 365 days and do not renew automatically; lifetime is a single payment. Premium turns on automatically once your payment is confirmed on the network. No crypto? Message us on Telegram (@igfrostt, t.me/igfrostt) and we'll help you pay another way.", "By card through Freemius, our reseller and merchant of record, or with cryptocurrency through a secure NOWPayments invoice page (Ethereum and BNB Smart Chain / BEP20 coins). By card, monthly and yearly plans renew automatically until you cancel, which you can do any time from your dashboard; with crypto, they are prepaid for 30 or 365 days and never renew by themselves. Lifetime is a single payment either way. Premium turns on automatically once your payment is confirmed. Can't pay by card or crypto? Message us on Telegram (@igfrostt, t.me/igfrostt) and we'll help you pay another way.") },
   { q: `How does the ${TRIAL_DAYS}-day trial work?`, a: `Create a free account and confirm your email (or continue with Google): your ${TRIAL_DAYS}-day trial starts by itself. It's linked to the first X account you run the autopilot with. It lasts ${TRIAL_DAYS} days, is completely free, needs no credit card or payment details, and each account and X account can use it once.` },
   { q: "Will the free version stay useful?", a: "Yes. The free plan includes auto follow at the Slow pace (about 100 a day, free forever), sources and core filters, scheduling with up to 10 posts waiting, best time to post, 52 templates, fresh posts to reply to (reply and like by hand), analytics for your latest 30 posts, who followed back, your Growth Score, 7 days of follower history, List follow (50 at a time) and the cleanup scan." },
   { q: "What do I get with Premium?", a: "GrowX AI, the AI Reply Assistant and AI reply buttons on X, unlimited scheduling, evergreen recycling and auto-plug, the Balanced, Turbo and X Premium paces, the smart score and more source types, advanced filters and list import, lists of up to 5,000 for List follow, full analytics with the weekly report, full follower history and quality, VIP alerts, bulk unfollow, automatic cleanup and a workspace per X account." },
@@ -46,7 +47,7 @@ export default function PricingPage() {
       <JsonLd
         data={[
           breadcrumbLd([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }]),
-          webPageLd({ path: "/pricing", name: "GrowX pricing", description: "The GrowX Free plan and Premium for 30 days, 365 days or lifetime, paid in crypto, with a free 14-day trial." }),
+          webPageLd({ path: "/pricing", name: "GrowX pricing", description: byCard("The GrowX Free plan and Premium for 30 days, 365 days or lifetime, paid in crypto, with a free 14-day trial.", "The GrowX Free plan and Premium monthly, yearly or lifetime, paid by card or in crypto, with a free 14-day trial.") }),
           faqLd(faqs),
           // Every plan and the trust strip's rating are on this page.
           softwareLdFor(),
@@ -69,12 +70,19 @@ export default function PricingPage() {
             </span>
             <div className="min-w-0 flex-1">
               <p>
-                <strong className="text-text">Pay with crypto (ETH and BNB Smart Chain / BEP20).</strong> You choose the coin on the payment page. Monthly and yearly plans are prepaid and don&apos;t renew automatically. Premium activates once your payment is confirmed.
+                {byCard(
+                  <>
+                    <strong className="text-text">Pay with crypto (ETH and BNB Smart Chain / BEP20).</strong> You choose the coin on the payment page. Monthly and yearly plans are prepaid and don&apos;t renew automatically. Premium activates once your payment is confirmed.
+                  </>,
+                  <>
+                    <strong className="text-text">Pay by card or with crypto (ETH and BNB Smart Chain / BEP20).</strong> By card, monthly and yearly plans renew automatically until you cancel; with crypto they are prepaid and don&apos;t renew. Premium activates once your payment is confirmed.
+                  </>,
+                )}
               </p>
               <p className="mt-3 flex items-start gap-2.5 rounded-xl bg-accent-soft px-3.5 py-2.5 font-bold text-accent-ink ring-1 ring-accent/25">
                 <IconSend size={17} className="mt-0.5 shrink-0" />
                 <span>
-                  No crypto? Don&apos;t worry:{" "}
+                  {byCard("No crypto? Don't worry:", "Can't pay by card or crypto?")}{" "}
                   <a href={site.telegram[0].href} target="_blank" rel="noopener noreferrer" className="underline decoration-2 underline-offset-4 hover:text-accent">
                     message us on Telegram
                   </a>{" "}
@@ -136,7 +144,7 @@ export default function PricingPage() {
                 </p>
               </li>
             </ul>
-            <p className="mt-6 text-xs text-muted">Every plan is prepaid in crypto and never renews by itself. Try every Premium feature free for {TRIAL_DAYS} days first.</p>
+            <p className="mt-6 text-xs text-muted">{byCard("Every plan is prepaid in crypto and never renews by itself.", "Card plans renew until you cancel; crypto plans are prepaid and never renew by themselves.")} Try every Premium feature free for {TRIAL_DAYS} days first.</p>
           </section>
 
           <PlansTable />

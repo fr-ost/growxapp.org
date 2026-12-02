@@ -1,4 +1,5 @@
 import type { FeatureSlug } from "./feature-slugs";
+import { byCard } from "@/config/payment-copy";
 
 /**
  * Use-case pages (/use-cases/<slug>): how one kind of account grows on X with GrowX. Real and specific, 900 to 1,400
@@ -174,7 +175,7 @@ export const useCases: UseCase[] = [
       },
       {
         q: "Can I pay for GrowX Premium in crypto?",
-        a: "Yes. Premium is prepaid in crypto through NOWPayments: $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime ($29.99 for the first 100 lifetime buyers). Nothing renews by itself.",
+        a: byCard("Yes. Premium is prepaid in crypto through NOWPayments: $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime ($29.99 for the first 100 lifetime buyers). Nothing renews by itself.", "Yes. Premium can be prepaid in crypto through NOWPayments: $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime ($29.99 for the first 100 lifetime buyers), and nothing renews by itself. It can also be paid by card through Freemius, where monthly and yearly renew until you cancel."),
       },
     ],
     dateModified: "2026-11-29",

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Spinner } from "@/components/auth-form";
+import { StartCardCheckout } from "@/components/billing/start-card-checkout";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/form";
 import { Badge, Notice } from "@/components/ui/primitives";
@@ -20,11 +21,14 @@ export function XAccountsManager({
   summary,
   priceLabel,
   checkoutAvailable,
+  cardAvailable = false,
   suggestion,
 }: {
   summary: XAccountSummary;
   priceLabel: string;
   checkoutAvailable: boolean;
+  /** Card payment (Freemius) for a slot: configured, the slot plan exists, and open to this user. */
+  cardAvailable?: boolean;
   /** The trial X username from the dashboard, offered as a starting value only (never linked without confirmation). */
   suggestion: string | null;
 }) {
@@ -166,17 +170,19 @@ export function XAccountsManager({
           ) : (
             <>
               <p className="text-sm text-text-2">
-                Buy one extra slot for {priceLabel} (one-time, paid in crypto). The slot is added after the payment is confirmed on the network, never before.
+                Buy one extra slot for {priceLabel} (one-time, {cardAvailable ? "by card or crypto" : "paid in crypto"}). The slot is added only after the payment is confirmed, never before.
                 Each account can buy up to {MAX_PURCHASED_X_ACCOUNT_SLOTS} extra slots.
               </p>
-              {checkoutAvailable ? (
-                <Button onClick={buySlot} disabled={busy !== null}>
-                  {busy === "buy" ? <Spinner /> : null}
-                  {busy === "buy" ? "Opening secure payment page..." : `Buy 1 extra slot (${priceLabel})`}
-                </Button>
-              ) : (
-                <Notice tone="info">Slot purchases are temporarily unavailable. Please try again later.</Notice>
-              )}
+              <div className="flex flex-wrap items-start gap-3">
+                {cardAvailable ? <StartCardCheckout product="X_ACCOUNT_SLOT" returnTo="/dashboard#x-accounts" label={`Pay by card (${priceLabel})`} size="md" className="" /> : null}
+                {checkoutAvailable ? (
+                  <Button onClick={buySlot} disabled={busy !== null} variant={cardAvailable ? "secondary" : "primary"}>
+                    {busy === "buy" ? <Spinner /> : null}
+                    {busy === "buy" ? "Opening secure payment page..." : cardAvailable ? `Pay with crypto (${priceLabel})` : `Buy 1 extra slot (${priceLabel})`}
+                  </Button>
+                ) : null}
+              </div>
+              {!checkoutAvailable && !cardAvailable ? <Notice tone="info">Slot purchases are temporarily unavailable. Please try again later.</Notice> : null}
             </>
           )}
         </div>

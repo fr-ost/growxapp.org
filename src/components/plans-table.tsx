@@ -1,4 +1,5 @@
 import { PLAN_LENGTH, PLAN_SUMMARY, TRIAL_DAYS, getTier, pricingTiers } from "@/config/pricing";
+import { byCard } from "@/config/payment-copy";
 
 /**
  * Every plan and price as plain HTML (the same tiers and text as the JSON-LD offers: src/config/pricing.ts), so people
@@ -12,7 +13,7 @@ export function PlansTable() {
         Every plan at a glance
       </h2>
       <p className="mx-auto mt-3 max-w-2xl text-center text-text-2">
-        Premium plans are prepaid in crypto and never renew by themselves. The {TRIAL_DAYS}-day Premium trial is free, with no credit card.
+        {byCard("Premium plans are prepaid in crypto and never renew by themselves.", "Pay by card (monthly and yearly renew until you cancel) or prepay in crypto (never renews by itself).")} The {TRIAL_DAYS}-day Premium trial is free, with no credit card.
       </p>
       <div className="mt-8 overflow-x-auto rounded-3xl border border-hairline bg-white shadow-hair">
         <table className="w-full min-w-[40rem] border-separate border-spacing-0 text-left text-sm">
@@ -71,7 +72,7 @@ export function PlansTable() {
         </table>
       </div>
       <p className="mt-4 text-center text-sm text-text-2">
-        Payment: crypto (ETH or BNB Smart Chain, BEP20) through NOWPayments. Premium starts once the payment is confirmed.
+        {byCard("Payment: crypto (ETH or BNB Smart Chain, BEP20) through NOWPayments.", "Payment: card through Freemius, our reseller, or crypto (ETH or BNB Smart Chain, BEP20) through NOWPayments.")} Premium starts once the payment is confirmed.
       </p>
     </section>
   );

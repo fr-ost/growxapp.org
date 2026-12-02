@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { liveBadges } from "./src/data/badges";
 import { MERGED_URLS } from "./src/content/redirects";
 import { PRODUCTION_URL } from "./src/config/site";
+import { cardPaymentsLiveFrom } from "./src/config/card-live";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -36,7 +37,8 @@ const csp = [
   `img-src 'self' data: blob: ${google.img} ${google.previewImg} ${badgeHosts}`,
   `font-src 'self' data: ${google.previewFont}`,
   `connect-src 'self' ${google.connect}`,
-  `frame-src ${google.frame}`,
+  // Freemius card checkout overlay (an iframe; @freemius/checkout loads no remote script).
+  `frame-src ${google.frame} https://checkout.freemius.com`,
   "object-src 'none'",
   "base-uri 'self'",
   "frame-ancestors 'none'",
@@ -49,6 +51,8 @@ const REVALIDATE = "public, max-age=604800, stale-while-revalidate=2592000";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Build-time flag for the public payment wording (card payments named only once live). Never a key: a boolean only.
+  env: { NEXT_PUBLIC_CARD_PAYMENTS: cardPaymentsLiveFrom(process.env) ? "1" : "0" },
   async redirects() {
     // Post social cards moved to /opengraph-image/card (per-post alt text); keep links that X and others cached working.
     return [

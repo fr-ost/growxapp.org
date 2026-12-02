@@ -1,5 +1,5 @@
 import "server-only";
-import { site } from "@/config/site";
+import { requestOrigin } from "@/lib/origin";
 import { freemiusSandbox, getFreemius } from "./client";
 
 /** The one customer-portal endpoint (must match the public URL the browser calls: the signed action URLs point to it). */
@@ -13,7 +13,7 @@ export const PORTAL_PATH = "/api/billing/card/portal";
 export async function processPortalRequest(request: Request, email: string): Promise<Response> {
   const fs = getFreemius();
   const processor = fs.customerPortal.request.createProcessor({
-    portalEndpoint: `${site.url}${PORTAL_PATH}`,
+    portalEndpoint: `${await requestOrigin()}${PORTAL_PATH}`,
     isSandbox: freemiusSandbox(),
     getUser: async () => {
       const fsUser = await fs.api.user.retrieveByEmail(email);

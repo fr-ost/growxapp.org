@@ -1,6 +1,7 @@
 import { site } from "@/config/site";
 import { LegalPage } from "@/components/legal";
 import { pageMetadata } from "@/lib/seo";
+import { byCard } from "@/config/payment-copy";
 
 export const metadata = pageMetadata({
   title: "Terms of Service",
@@ -33,9 +34,14 @@ export default function TermsPage() {
       <h2>5. Free plan and trial</h2>
       <p>GrowX uses a freemium model: a Free plan plus paid Premium plans. A 14-day Premium trial (all Premium features, no credit card, no commitment) starts automatically when a new account is ready (accounts created earlier can start it from the dashboard). It is given once per account and once per X account: it is linked to the first X account you link to GrowX, normally the one you first run the autopilot with, and ends early if that X account has already used a trial with another account. We may change, limit or end trials and may refuse trials where abuse is suspected.</p>
       <h2>6. Premium and payments</h2>
-      <p>
+      {byCard(
+        <p>
         Premium plans (monthly, yearly, and lifetime, with a discounted early-bird lifetime price for the first 100 purchases) are paid in advance in cryptocurrency (Ethereum and BNB Smart Chain / BEP20 coins, as offered on the payment page), processed by NOWPayments. Monthly and yearly plans are prepaid for 30 or 365 days and do not renew automatically; you pay again to continue. Network fees and any taxes are your responsibility. Premium is activated only after the payment provider confirms payment to us. Prices may change for future purchases. See the <a href="/refund-policy">Refund Policy</a> for refunds and the meaning of &quot;lifetime&quot;.
-      </p>
+        </p>,
+        <p>
+          Premium plans (monthly, yearly, and lifetime, with a discounted early-bird lifetime price for the first 100 purchases) can be paid by card through Freemius, our reseller and merchant of record, or in advance in cryptocurrency (Ethereum and BNB Smart Chain / BEP20 coins, as offered on the payment page), processed by NOWPayments. Card subscriptions (monthly and yearly) renew automatically at the end of each period until you cancel; you can cancel any time from your dashboard, and Premium stays active until the end of the period already paid. Crypto plans are prepaid for 30 or 365 days and do not renew automatically; you pay again to continue. For card payments Freemius is the seller of record, its terms also apply to the purchase, and taxes may be added at checkout. For crypto payments, network fees and any taxes are your responsibility. Premium is activated only after the payment provider confirms payment to us. Prices may change for future purchases. See the <a href="/refund-policy">Refund Policy</a> for refunds and the meaning of &quot;lifetime&quot;.
+        </p>,
+      )}
       <h2>7. Acceptable use</h2>
       <p>Do not abuse the service, attempt to bypass plan limits, interfere with the API, or use GrowX for spam or unlawful activity.</p>
       <h2>8. Disclaimer and liability</h2>

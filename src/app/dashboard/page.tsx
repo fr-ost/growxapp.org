@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { AppShell, Panel } from "@/components/app-shell";
+import { CardBilling } from "@/components/billing/card-billing";
 import { StartTrialForm } from "@/components/dashboard-forms";
 import { DataIssue } from "@/components/data-issue";
 import { IconAt, IconCheck, IconChrome, IconMail, IconStar, IconUser } from "@/components/icons";
@@ -11,7 +12,8 @@ import { XAccountsManager } from "@/components/x-accounts-manager";
 import { TRIAL_DAYS, X_ACCOUNT_SLOT_PRICE_LABEL } from "@/config/pricing";
 import { site } from "@/config/site";
 import { getBillable, isBillableId } from "@/lib/billing/catalog";
-import { nowPaymentsStatus } from "@/lib/billing/config";
+import { freemiusStatus, nowPaymentsStatus } from "@/lib/billing/config";
+import { FREEMIUS_PLANS } from "@/config/freemius";
 import { logDbIssue, toDbIssue, type DbIssue } from "@/lib/db/errors";
 import { COLUMNS } from "@/lib/db/queries";
 import { tryLoadEntitlement } from "@/lib/entitlement/load";
@@ -22,7 +24,7 @@ import { loadXAccounts } from "@/lib/x-accounts";
 import { isAdmin } from "@/lib/admin/auth";
 import { signInMethods } from "@/lib/auth/flow";
 import { ensureAutoTrial, qualifiesForAutoTrial } from "@/lib/trial/auto";
-import { INVOICE_STATUSES, invoiceNumber } from "@/lib/invoices";
+import { INVOICE_STATUSES, invoiceNumber, issuesOwnInvoice } from "@/lib/invoices";
 
 export const metadata = pageMetadata({ title: "Dashboard", description: "Your GrowX account, plan, X accounts and payments.", path: "/dashboard", noindex: true });
 export const dynamic = "force-dynamic";
@@ -103,6 +105,10 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const now = serverNow();
   const openOrders = (orders.data ?? []).filter((o) => o.status === "refund_required" || !o.reservation_expires_at || Date.parse(o.reservation_expires_at) > now);
   const name = user.email?.split("@")[0] ?? "there";
+  // Card payments (Freemius): open to everyone once live; in sandbox mode (test cards) to administrators only.
+  const card = freemiusStatus();
+  const cardOpen = card.available && (!card.sandbox || admin);
+  const hasCardBilling = card.available && ((payments.data ?? []).some((p) => p.provider === "freemius") || (subs.data ?? []).some((s) => s.provider === "freemius"));
 
   return (
     <AppShell email={user.email} admin={admin}>
@@ -170,15 +176,18 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
               const ended = s.current_period_end && Date.parse(s.current_period_end) <= now;
               const live = !revoked && s.status === "active" && !ended;
               const label = revoked ? (s.revoked_reason === "chargeback" ? "Removed (chargeback)" : "Removed (refund)") : s.status === "canceled" ? "Canceled" : ended ? "Expired" : "Active";
+              const byCard = s.provider === "freemius";
+              const when = lifetime ? "never expires" : !s.current_period_end ? "" : byCard && live ? `${s.cancel_at_period_end ? "ends" : "renews"} ${formatDate(s.current_period_end)} (card)` : `paid through ${formatDate(s.current_period_end)}`;
               return (
                 <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
                   <span className="font-semibold">
                     {PRODUCT_NAME(s.plan)}
-                    <span className="font-normal text-muted"> · {lifetime ? "never expires" : s.current_period_end ? `paid through ${formatDate(s.current_period_end)}` : ""}</span>
+                    <span className="font-normal text-muted"> · {when}</span>
                   </span>
                   <span className="flex items-center gap-3">
                     <Badge tone={live ? "ok" : "neutral"}>{label}</Badge>
                     {s.provider === "nowpayments" && !lifetime && !revoked ? <LinkButton href="/pricing" variant="ghost" size="sm">{live ? "Add time" : "Renew"}</LinkButton> : null}
+                    {byCard && !lifetime && live && hasCardBilling ? <LinkButton href="#card-billing" variant="ghost" size="sm">Manage</LinkButton> : null}
                   </span>
                 </li>
               );
@@ -190,7 +199,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       <Panel title="X accounts" icon={<IconAt size={17} />}>
         {xAccounts ? (
           <>
-            <XAccountsManager summary={xAccounts} priceLabel={X_ACCOUNT_SLOT_PRICE_LABEL} checkoutAvailable={nowPaymentsStatus().available} suggestion={oldTrialName} />
+            <XAccountsManager summary={xAccounts} priceLabel={X_ACCOUNT_SLOT_PRICE_LABEL} checkoutAvailable={nowPaymentsStatus().available} cardAvailable={cardOpen && FREEMIUS_PLANS.X_ACCOUNT_SLOT !== null} suggestion={oldTrialName} />
             {slotHistory.data && slotHistory.data.length > 0 ? (
               <ul className="mt-5 space-y-1 border-t border-border pt-4 text-sm text-text-2">
                 {slotHistory.data.map((g) => (
@@ -238,9 +247,13 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                     <Badge tone={st.tone}>{st.text}</Badge>
                     <span className="text-muted">{formatDate(p.created_at)}</span>
                     {(INVOICE_STATUSES as readonly string[]).includes(p.status) ? (
-                      <a href={`/invoices/${p.id}`} className="font-semibold text-accent underline-offset-2 hover:underline" data-testid="invoice-link">
-                        Invoice {invoiceNumber(p.id, p.created_at)}
-                      </a>
+                      issuesOwnInvoice(p.provider) ? (
+                        <a href={`/invoices/${p.id}`} className="font-semibold text-accent underline-offset-2 hover:underline" data-testid="invoice-link">
+                          Invoice {invoiceNumber(p.id, p.created_at)}
+                        </a>
+                      ) : hasCardBilling ? (
+                        <a href="#card-billing" className="font-semibold text-accent underline-offset-2 hover:underline">Invoice from Freemius</a>
+                      ) : null
                     ) : null}
                   </span>
                 </li>
@@ -251,6 +264,14 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           <p className="text-sm text-muted">No payments yet.</p>
         )}
       </Panel>
+
+      {hasCardBilling ? (
+        <div id="card-billing" className="scroll-mt-24">
+          <Panel title="Card billing" icon={<IconMail size={17} />}>
+            <CardBilling />
+          </Panel>
+        </div>
+      ) : null}
 
       <Panel title="Account" icon={<IconUser size={17} />}>
         <dl className="grid gap-5 sm:grid-cols-3">

@@ -17,6 +17,7 @@ import { FEATURE_SLUGS } from "@/content/feature-slugs";
 import { site } from "@/config/site";
 import { CURRENT_VERSION } from "@/content/releases";
 import { FooterStoreLink } from "@/components/footer-store-link";
+import { byCard } from "@/config/payment-copy";
 
 const cols = [
   {
@@ -115,7 +116,7 @@ export function SiteFooter() {
       <div className="relative border-t border-white/10">
         <Container className="flex flex-col items-center justify-between gap-3 py-6 text-center text-xs text-white/60 lg:flex-row lg:text-left">
           <p suppressHydrationWarning>&copy; {new Date().getFullYear()} GrowX · {site.author}</p>
-          <p>Free plan forever · 14-day Premium trial, no credit card · Premium paid in crypto via NOWPayments</p>
+          <p>Free plan forever · 14-day Premium trial, no credit card · {byCard("Premium paid in crypto via NOWPayments", "Premium paid by card or crypto")}</p>
           <div className="flex items-center gap-2">
             <span className="rounded-full border border-white/15 px-2.5 py-1 font-mono text-[11px] text-white/70">v{CURRENT_VERSION} · Chrome 116+</span>
             <MotionToggle />

@@ -1,6 +1,7 @@
 import { TRIAL_DAYS, getTier, type PaidPlanId } from "@/config/pricing";
 import type { FeatureSlug } from "./feature-slugs";
 import { CHECK_THEIR_SITE } from "./compare-shared";
+import { byCard } from "@/config/payment-copy";
 
 /**
  * Comparison pages (/alternatives/<slug>) for people searching "[tool] alternative".
@@ -99,14 +100,14 @@ const GROWX = {
   unfollowers: "Daily follower tracker: 7 days free, full history and one-click unfollow back on Premium",
   connect: "Works in the x.com tab you are already signed in to. Never asks for your X password; no X OAuth",
   offline: "No. Chrome must be running at the scheduled time; a post more than 6 hours late waits as missed",
-  billing: "Prepaid in crypto. Nothing renews by itself; when Premium ends you are back on the free plan",
+  billing: byCard("Prepaid in crypto. Nothing renews by itself; when Premium ends you are back on the free plan", "By card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews). When Premium ends you are back on the free plan"),
 };
 
 const sharedDiffers = [
   "**No X password, no X OAuth.** GrowX works inside the x.com tab you are already signed in to, and your queue, history and analytics stay in your browser.",
   "**AI on your computer.** GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key or per-use fee.",
   "**Growth, not only publishing.** [Smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, scored 1-99 for follow-back, at a human pace with breaks and caps. The AI Reply Assistant, an unfollower tracker and cleanup sit next to the scheduler.",
-  "**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.",
+  byCard("**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.", "**Simple pricing.** A free plan forever, then Premium monthly, yearly or lifetime: by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews)."),
 ];
 
 export const alternativePages: AlternativePage[] = [
@@ -512,7 +513,7 @@ export const alternativePages: AlternativePage[] = [
       "**One plan for all of X.** Auto follow, cleanup, the scheduler, GrowX AI, analytics, the unfollower tracker and the AI Reply Assistant are in the same plan. There is no separate scheduling product to add.",
       "**No X password, no X app connection.** GrowX works inside the x.com tab you are already signed in to, and your queue, history and analytics stay in your browser.",
       "**AI on your computer.** GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key or per-use fee.",
-      "**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.",
+      byCard("**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.", "**Simple pricing.** A free plan forever, then Premium monthly, yearly or lifetime: by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews)."),
     ],
     table: [
       { label: "Free plan", them: CHECK_THEIR_SITE, growx: GROWX.free }, // TODO: verify on Circleboom's pricing page (exact path not confirmed, see pricingUrl)
@@ -626,7 +627,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "What GrowX costs, in plain numbers",
         paragraphs: [
           "We don't quote Circleboom's prices here, because they change and differ between plans and products. Circleboom sells subscription plans, and its X tool and Publish are priced separately, so take current prices from its own site.",
-          "Every GrowX Premium plan is **prepaid and does not renew by itself**. When your days run out, you go back to the free plan, and nothing is charged unless you buy again. Payment is in crypto through NOWPayments. Full details are on the [pricing page](/pricing).",
+          byCard("Every GrowX Premium plan is **prepaid and does not renew by itself**. When your days run out, you go back to the free plan, and nothing is charged unless you buy again. Payment is in crypto through NOWPayments. Full details are on the [pricing page](/pricing).", "With crypto, every GrowX Premium plan is **prepaid and does not renew by itself**: when your days run out, you go back to the free plan. By card (through Freemius, our reseller), monthly and yearly renew until you cancel, which you can do any time from your dashboard. Full details are on the [pricing page](/pricing)."),
           "Premium includes everything: the Balanced, Turbo and X Premium paces, the smart score, unlimited scheduling, evergreen recycling, GrowX AI, full analytics with the weekly report, follower quality, bulk unfollow and automatic cleanup.",
         ],
         bullets: [
@@ -724,7 +725,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "How do I pay for GrowX?",
-        a: "Premium is paid in crypto through NOWPayments. The free plan and the 14-day trial need no payment at all.",
+        a: byCard("Premium is paid in crypto through NOWPayments. The free plan and the 14-day trial need no payment at all.", "Premium is paid by card through Freemius, our reseller, or in crypto through NOWPayments. The free plan and the 14-day trial need no payment at all."),
       },
       {
         q: "Does GrowX need my X password?",
@@ -784,7 +785,7 @@ export const alternativePages: AlternativePage[] = [
       "**Pacing is built in.** Random delays, breaks, hourly and daily caps, a slow-down after any X warning and an emergency stop are always on, not settings to work out per launch.",
       "**Growth around the follows.** A post scheduler, GrowX AI, analytics with who followed back, an unfollower tracker and cleanup sit in the same dashboard and plan.",
       "**No session cookie to copy.** GrowX works inside the x.com tab you are already signed in to in Chrome, and your queue, history and analytics stay in your browser.",
-      "**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.",
+      byCard("**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.", "**Simple pricing.** A free plan forever, then Premium monthly, yearly or lifetime: by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews)."),
     ],
     table: [
       { label: "Free plan", them: "A 14-day free trial with no card, then a Free plan: 30 minutes of execution time a month, 1 slot, result files capped at 10 rows", growx: GROWX.free },
@@ -913,7 +914,7 @@ export const alternativePages: AlternativePage[] = [
       "**Follower tracking on the free plan.** GrowX's daily follower tracker and who followed back are free (7 days of history); Fedica's unfollow tracking needs its Grow plan or higher.",
       "**No X app connection.** GrowX works inside the x.com tab you are already signed in to, and your queue, history and analytics stay in your browser.",
       "**AI on your computer.** GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key.",
-      "**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.",
+      byCard("**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.", "**Simple pricing.** A free plan forever, then Premium monthly, yearly or lifetime: by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews)."),
     ],
     table: [
       { label: "Free plan", them: "Yes: 12 accounts (1 per network), up to 10 scheduled posts at a time, threads, polls and reposts, unlimited drafts", growx: GROWX.free },
@@ -1038,7 +1039,7 @@ export const alternativePages: AlternativePage[] = [
       "**Built for X growth.** Sources, a follow-back score, a source leaderboard, who followed back and cleanup are all aimed at one job.",
       "**No X app connection.** GrowX works inside the x.com tab you are already signed in to, and your queue, history and analytics stay in your browser.",
       "**AI on your computer.** GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key.",
-      "**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.",
+      byCard("**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.", "**Simple pricing.** A free plan forever, then Premium monthly, yearly or lifetime: by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews)."),
     ],
     table: [
       { label: "Free plan", them: "Yes, forever: 2 accounts (1 X account), 10 scheduled posts, 2 weeks of analysis, Writing Assist AI, basic follower management; 25 follows and 100 unfollows a day", growx: GROWX.free },

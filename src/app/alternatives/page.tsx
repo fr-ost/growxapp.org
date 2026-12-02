@@ -16,6 +16,7 @@ import { CHECKED, alternativePages } from "@/content/alternatives";
 const checkedDates = alternativePages.map((a) => a.detailsChecked || CHECKED).sort();
 import { getPost } from "@/content/posts";
 import { pageMetadata } from "@/lib/seo";
+import { byCard } from "@/config/payment-copy";
 
 const description =
   "Compare GrowX with Tweet Hunter, Hypefury, Typefully and Circleboom: what each does well, where GrowX differs and who should pick which. Free to start.";
@@ -51,7 +52,7 @@ const differences: { title: string; text: string }[] = [
   },
   {
     title: "Prepaid, no subscription",
-    text: "A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself, and every Premium feature can be tried free for 14 days first.",
+    text: byCard("A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself, and every Premium feature can be tried free for 14 days first.", "A free plan forever, then Premium monthly, yearly or lifetime, by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews). Every Premium feature can be tried free for 14 days first."),
   },
 ];
 

@@ -799,6 +799,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   const inv = await mp.locator("main").innerText();
   ok("invoice page shows plan, server price and prepaid term", /monthly/i.test(inv) && inv.includes("$2.99") && /30 days of Premium, prepaid/.test(inv), inv.slice(0, 300));
   ok("invoice page explains the customer picks the coin on the next page", /choose the cryptocurrency/i.test(inv) && /do not renew automatically/i.test(inv));
+  ok("Freemius in sandbox: no card checkout for a non-admin (crypto only, unchanged)", (await mp.locator("[data-testid=card-checkout]").count()) === 0 && !/Pay by card|Freemius/.test(inv));
   await mp.click("button:has-text('Continue to payment')");
   await mp.waitForURL("https://nowpayments.io/**", { timeout: 15000 });
   ok("continue -> browser goes to the NOWPayments hosted invoice", mp.url().startsWith("https://nowpayments.io/payment/?iid="), mp.url());
@@ -876,6 +877,16 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   const ap = await signIn(actx, "admin@example.com");
   const aerrs = []; ap.on("pageerror", (e) => aerrs.push(String(e)));
   ok("admin: Admin link on the dashboard", await ap.locator('a[href="/admin"]').first().waitFor({ timeout: 10000 }).then(() => true, () => false), (await ap.locator("nav").first().innerText()).replace(/\s+/g, " "));
+  await ap.goto(BASE + "/checkout?plan=PRO_MONTHLY", { waitUntil: "networkidle" });
+  const cardBox = ap.locator("[data-testid=card-checkout]");
+  const cardText = (await cardBox.count()) ? await cardBox.innerText() : "";
+  ok("Freemius in sandbox: an admin sees card checkout, marked test mode, renewing until canceled",
+    /Pay by card/.test(cardText) && /Test mode/.test(cardText) && /Renews automatically every month until you cancel/.test(cardText) && /merchant of record/.test(cardText), cardText.slice(0, 300));
+  ok("admin checkout page offers both: card and crypto", (await ap.locator("button:has-text('Pay by card')").count()) === 1 && (await ap.locator("button:has-text('Pay with crypto')").count()) === 1);
+  const csp = (await ap.request.get(BASE + "/")).headers()["content-security-policy"] ?? "";
+  ok("CSP allows the Freemius checkout overlay frame and nothing else new", /frame-src [^;]*https:\/\/checkout\.freemius\.com/.test(csp) && !/script-src [^;]*freemius/.test(csp), csp.slice(0, 200));
+  const pricing = await (await ap.request.get(BASE + "/pricing")).text();
+  ok("public wording stays crypto-only while Freemius is in sandbox", !/Freemius|Pay by card/.test(pricing) && /Premium paid in crypto via NOWPayments/.test(pricing));
   await ap.goto(BASE + "/admin");
   const at = await ap.locator("main").innerText();
   ok("admin page: both sections", at.includes("Premium Gifts") && at.includes("Lifetime Early Bird"));

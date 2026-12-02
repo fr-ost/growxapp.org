@@ -33,7 +33,7 @@ This repository is the **GrowX website**: public marketing pages, user accounts,
 
 The extension (not this repo) is a desktop Chrome app, Chrome 116+, for growing on X (Twitter): smart auto-follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker and cleanup. It runs inside the person’s own signed-in x.com session, never asks for the X password, and does not use X OAuth. Claims about the extension belong in [`docs/PRODUCT_FACTS.md`](docs/PRODUCT_FACTS.md). GrowX is independent and is not affiliated with X Corp.
 
-**Status: live** at [www.growxapp.org](https://www.growxapp.org). Public pages, email and optional Google auth, one protected dashboard (plan, trial, X accounts, payments, account), the database schema with row-level security, a 14-day trial and an entitlement API are implemented. **Payments are live**: NOWPayments (crypto) hosted invoices with a verified IPN ([`docs/BILLING.md`](docs/BILLING.md)). The extension signs in with a GrowX account and checks `/api/entitlement`.
+**Status: live** at [www.growxapp.org](https://www.growxapp.org). Public pages, email and optional Google auth, one protected dashboard (plan, trial, X accounts, payments, account), the database schema with row-level security, a 14-day trial and an entitlement API are implemented. **Payments are live**: NOWPayments (crypto) hosted invoices with a verified IPN ([`docs/BILLING.md`](docs/BILLING.md)). Card payments through Freemius are built and in sandbox testing (administrators only) until go-live ([`docs/FREEMIUS.md`](docs/FREEMIUS.md)). The extension signs in with a GrowX account and checks `/api/entitlement`.
 
 Owner-approved product decisions live in [`docs/PRODUCT_REQUIREMENTS.md`](docs/PRODUCT_REQUIREMENTS.md).
 
@@ -218,6 +218,7 @@ extension-reference/  notes for wiring the extension (reference only; not applie
 | [`docs/X_ACCOUNTS.md`](docs/X_ACCOUNTS.md) | Linked X usernames and extra slots |
 | [`docs/SINGLE_SESSION.md`](docs/SINGLE_SESSION.md) | One active website session and one active extension session |
 | [`docs/BILLING.md`](docs/BILLING.md) | NOWPayments integration, setup and runbook |
+| [`docs/FREEMIUS.md`](docs/FREEMIUS.md) | Card payments through Freemius: setup, sandbox, go-live |
 | [`docs/BILLING_TESTING.md`](docs/BILLING_TESTING.md) | What was tested and what was not |
 | [`docs/PAYMENTS.md`](docs/PAYMENTS.md) | Original payment design and principles |
 | [`docs/ADMIN.md`](docs/ADMIN.md) | Admin console |

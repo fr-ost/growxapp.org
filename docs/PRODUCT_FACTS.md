@@ -114,7 +114,7 @@ update this file first.
 
 ## Plans (website is the source of truth for prices)
 - Free forever. 14-day Premium trial (30 days until 29 Nov 2026; trials started before then keep their 30 days, because each trial stores its own end date): free, no credit card, once per account and once per X account. Since 27 Nov 2026 it **starts automatically** when a new account is ready (email confirmed, or Google sign-in); older accounts that never used it start it from the dashboard. No X account is needed to start it: it is bound to the first X account the account links (in practice the first autopilot run), and ends early if that X account already used a trial with another account (`supabase/migrations/20261127185031_auto_trial.sql`).
-- Premium: $2.99 / 30 days (was $1.99 until 29 Nov 2026), $14.99 / 365 days, $59.99 lifetime ($29.99 for the first 100 lifetime buyers). Prepaid, no auto-renew. Paid in crypto via NOWPayments.
+- Premium: $2.99 / 30 days (was $1.99 until 29 Nov 2026), $14.99 / 365 days, $59.99 lifetime ($29.99 for the first 100 lifetime buyers). Prepaid, no auto-renew. Paid in crypto via NOWPayments. Card payments through Freemius (merchant of record; monthly and yearly renew until canceled) are built and in sandbox testing: do not claim card payments publicly until they are live (docs/FREEMIUS.md).
 
 ## Copy rules
 - No invented user counts, ratings, testimonials or guaranteed results. Screenshots use demo data; never quote their numbers as results.

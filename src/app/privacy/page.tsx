@@ -1,6 +1,7 @@
 import { site } from "@/config/site";
 import { LegalPage } from "@/components/legal";
 import { pageMetadata } from "@/lib/seo";
+import { byCard } from "@/config/payment-copy";
 
 export const metadata = pageMetadata({
   title: "Privacy Policy",
@@ -78,7 +79,12 @@ export default function PrivacyPage() {
       <h2>Service providers</h2>
       <p>
         Supabase (database and authentication), Vercel (hosting) and Cloudflare (the extension&apos;s telemetry server) process data on our behalf. Google receives the extension&apos;s feature-usage events only if you opted in, through Google Analytics. Google processes
-        sign-in data if you use Google sign-in, and advertising measurement data through the Google tag (see Cookies). NOWPayments processes crypto payments; it receives the data needed to take payment and send us only payment status and reference IDs. These providers may process data outside your country.
+        sign-in data if you use Google sign-in, and advertising measurement data through the Google tag (see Cookies). NOWPayments processes crypto payments; it receives the data needed to take payment and send us only payment status and reference IDs.
+        {byCard(
+          "",
+          " Freemius, our reseller and merchant of record, processes card payments: it receives your email address and the card and billing details you enter on its checkout (we never see card details), and sends us the purchase, subscription and payment status.",
+        )}{" "}
+        These providers may process data outside your country.
       </p>
       <h2>Retention and your rights</h2>
       <p>

@@ -1,27 +1,40 @@
 import { site } from "@/config/site";
 import { LegalPage } from "@/components/legal";
 import { pageMetadata } from "@/lib/seo";
+import { byCard } from "@/config/payment-copy";
 
 export const metadata = pageMetadata({
   title: "Refund Policy",
-  description: "How refunds, cancellations and chargebacks work for GrowX Premium plans, which are prepaid in crypto and never renew by themselves. Updated October 2026.",
+  description: byCard(
+    "How refunds, cancellations and chargebacks work for GrowX Premium plans, which are prepaid in crypto and never renew by themselves. Updated October 2026.",
+    "How refunds, cancellations and chargebacks work for GrowX Premium, paid by card through Freemius or prepaid in crypto. Updated December 2026.",
+  ),
   path: "/refund-policy",
   defaultImage: false,
 });
 
 export default function RefundPolicyPage() {
   return (
-    <LegalPage title="Refund Policy" path="/refund-policy" description={metadata.description as string} updated="October 2026">
+    <LegalPage title="Refund Policy" path="/refund-policy" description={metadata.description as string} updated={byCard("October 2026", "December 2026")}>
       <p>This policy explains how refunds and cancellations work for GrowX Premium.</p>
       <h2>1. Plans covered</h2>
       <p>Monthly ($2.99), yearly ($14.99), lifetime ($59.99, or $29.99 for the first 100 buyers). The free plan and the 14-day trial cost nothing and need no refund.</p>
       <h2>2. Cancelling</h2>
-      <p>Monthly and yearly plans are prepaid and never renew automatically, so there is nothing to cancel: Premium simply ends when the period you paid for ends.</p>
+      {byCard(
+        <p>Monthly and yearly plans are prepaid and never renew automatically, so there is nothing to cancel: Premium simply ends when the period you paid for ends.</p>,
+        <p>
+          Card subscriptions (monthly and yearly) renew automatically until you cancel. Cancel any time under Card billing on your dashboard: nothing more is charged, and Premium stays active until the end of the period already paid. Crypto plans are prepaid and never renew automatically, so there is nothing to cancel: Premium simply ends when the period you paid for ends.
+        </p>,
+      )}
       <h2>3. Refund requests</h2>
       <p>
         You can ask for a refund within 14 days of a purchase (a monthly, yearly or lifetime purchase), if you have not used Premium extensively in that time. After the window, refunds are at our discretion unless the law where you live says otherwise. To request a refund, email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> from your account email with your order details.
       </p>
-      <h2>4. Crypto payments</h2>
+      <h2>{byCard("4. Crypto payments", "4. Card and crypto payments")}</h2>
+      {byCard(
+        null,
+        <p>Card payments are sold and processed by Freemius, our reseller and merchant of record. Approved refunds of card payments go back to the original payment method through Freemius.</p>,
+      )}
       <p>
         Crypto plans are prepaid for a fixed period (30 days monthly, 365 days yearly) and do not renew automatically. Blockchain
         transactions cannot be reversed, so crypto refunds, where granted, are made manually in the same asset, minus network fees, to an address you provide. If you underpay, overpay, pay after the payment window or send the wrong asset or network, contact support with your transaction ID.

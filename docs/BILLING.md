@@ -1,5 +1,7 @@
 # Billing: NOWPayments (crypto)
 
+> Card payments (Freemius, merchant of record) run next to crypto on the same billing core: see [`FREEMIUS.md`](FREEMIUS.md).
+
 Paddle was removed (it rejected the product). Payments are **cryptocurrency only, through NOWPayments hosted invoices**, in live mode by default. Payments are live (owner confirmed). Live NOWPayments IPNs have been received and verified in production (see [`BILLING_TESTING.md`](BILLING_TESTING.md)).
 
 ## Prices (fixed in `src/config/pricing.ts`, never taken from the browser)
