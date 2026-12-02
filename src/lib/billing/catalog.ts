@@ -97,6 +97,8 @@ export const isPurchasableProduct = (v: unknown): v is PurchasableProductId => t
 
 /** Request bodies accept ONLY a product id. Any extra field (amount, priceId, ...) is rejected. */
 export const checkoutBodySchema = z.object({ product: z.enum(PURCHASABLE_PRODUCT_IDS) }).strict();
+/** Card checkout (Freemius): a plan or one extra X account slot. Nothing else: the price and plan are the server's. */
+export const cardCheckoutBodySchema = z.object({ product: z.enum([...PURCHASABLE_PRODUCT_IDS, "X_ACCOUNT_SLOT"]) }).strict();
 /** Crypto checkout: only the product. The customer chooses the coin on the NOWPayments invoice page. */
 export const cryptoCheckoutBodySchema = z.object({ product: z.enum(PURCHASABLE_PRODUCT_IDS) }).strict();
 

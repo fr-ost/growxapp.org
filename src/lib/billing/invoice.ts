@@ -12,6 +12,7 @@ export const ORDER_TTL_SECONDS = 60 * 60;
 
 export const ORDER_ERRORS: Record<string, [number, string]> = {
   already_owned: [409, "You already have lifetime Premium."],
+  already_subscribed: [409, "You already have a card subscription. Change or cancel it under Card billing on your dashboard."],
   // The early-bird price changed between viewing the page and clicking: never silently charge a different price.
   early_sold_out: [409, "The early-bird spots just sold out. Reload the pricing page to see the current price."],
   early_unavailable: [409, "The remaining early-bird spots are reserved by other buyers right now. Reload the pricing page and try again shortly."],

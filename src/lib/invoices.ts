@@ -65,14 +65,19 @@ export interface Invoice {
 
 export const PAYMENT_COLUMNS = "id, user_id, provider, provider_payment_id, product, amount_minor, currency, status, refunded_minor, asset, order_id, created_at, updated_at";
 
-const PROVIDER_NAME: Record<string, string> = { nowpayments: "NOWPayments", paddle: "Paddle", stripe: "Stripe" };
+const PROVIDER_NAME: Record<string, string> = { nowpayments: "NOWPayments", paddle: "Paddle", stripe: "Stripe", freemius: "Freemius" };
+/**
+ * Card payments go through Freemius as the merchant of record: Freemius is the seller and issues their invoices (customer
+ * portal on the dashboard). GrowX issues its own invoices only for the payments it sells directly (crypto).
+ */
+export const issuesOwnInvoice = (provider: string) => provider !== "freemius";
 /** Payment processor and invoice currency only, e.g. "NOWPayments · USD". */
 const methodLabel = (provider: string, currency: string) => `${PROVIDER_NAME[provider] ?? provider} · ${currency.toUpperCase()}`;
 
 /** Builds the invoice for one payment. `client` is user-scoped (RLS: own rows only) or the admin client. */
 export async function loadInvoice(client: SupabaseClient, paymentId: string, customerEmail: string | null): Promise<Invoice | null> {
   if (!/^[0-9a-f-]{36}$/i.test(paymentId)) return null;
-  const { data: p } = await client.from("payments").select(PAYMENT_COLUMNS).eq("id", paymentId).in("status", [...INVOICE_STATUSES]).maybeSingle();
+  const { data: p } = await client.from("payments").select(PAYMENT_COLUMNS).eq("id", paymentId).in("status", [...INVOICE_STATUSES]).neq("provider", "freemius").maybeSingle();
   if (!p) return null;
   const pay = p as PaymentRow;
   const [order, sub] = await Promise.all([

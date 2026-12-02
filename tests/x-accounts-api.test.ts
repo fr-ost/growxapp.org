@@ -23,7 +23,7 @@ vi.mock("@/lib/x-accounts", async (orig) => ({ ...(await orig<typeof import("@/l
 vi.mock("@/lib/api/guards", async (orig) => ({ ...(await orig<typeof import("@/lib/api/guards")>()), requireApiUser: (...a: unknown[]) => apiUser(...a) }));
 vi.mock("@/lib/billing/invoice", () => ({ startInvoiceCheckout: (...a: unknown[]) => startInvoice(...a) }));
 vi.mock("@/lib/billing/config", async (orig) => ({ ...(await orig<typeof import("@/lib/billing/config")>()), nowPaymentsStatus: () => npStatus() }));
-vi.mock("@/lib/x-accounts/purchase-limit", () => ({ checkSlotPurchase: (...a: unknown[]) => slotCheck(...a) }));
+vi.mock("@/lib/x-accounts/purchase-limit", async (orig) => ({ ...(await orig<typeof import("@/lib/x-accounts/purchase-limit")>()), checkSlotPurchase: (...a: unknown[]) => slotCheck(...a) }));
 
 const route = await import("@/app/api/x-accounts/route");
 const slots = await import("@/app/api/x-accounts/slots/checkout/route");

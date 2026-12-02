@@ -222,7 +222,7 @@ export interface InvoiceListRow {
 
 /** All confirmed payments (newest first) as invoices, for the admin invoice history. */
 export async function loadInvoices(admin: SupabaseClient, limit = 100): Promise<InvoiceListRow[]> {
-  const { data, error } = await admin.from("payments").select("id, user_id, product, amount_minor, refunded_minor, currency, status, created_at").in("status", [...INVOICE_STATUSES]).order("created_at", { ascending: false }).limit(limit);
+  const { data, error } = await admin.from("payments").select("id, user_id, product, amount_minor, refunded_minor, currency, status, created_at").in("status", [...INVOICE_STATUSES]).neq("provider", "freemius").order("created_at", { ascending: false }).limit(limit);
   if (error) throw new Error(`invoice read failed: ${error.code ?? "unknown"}`);
   const rows = (data ?? []) as { id: string; user_id: string; product: string; amount_minor: number; refunded_minor: number; currency: string; status: string; created_at: string }[];
   const emails = await emailsFor(admin, rows.map((r) => r.user_id));

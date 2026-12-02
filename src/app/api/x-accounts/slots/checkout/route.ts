@@ -4,8 +4,7 @@ import { nowPaymentsStatus } from "@/lib/billing/config";
 import { startInvoiceCheckout } from "@/lib/billing/invoice";
 import { errorResponse, requireApiUser } from "@/lib/api/guards";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { MAX_PURCHASED_X_ACCOUNT_SLOTS } from "@/config/x-account-slots";
-import { checkSlotPurchase } from "@/lib/x-accounts/purchase-limit";
+import { checkSlotPurchase, slotLimitResponse } from "@/lib/x-accounts/purchase-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -22,16 +21,7 @@ export async function POST(request: NextRequest) {
   if (!slotCheckoutBodySchema.safeParse(await request.json().catch(() => null)).success) return errorResponse(400, "invalid_request");
   if (!nowPaymentsStatus().available) return errorResponse(503, "checkout_unavailable", "Crypto checkout is not available right now.");
   const admin = createAdminClient();
-  const limit = await checkSlotPurchase(admin, auth.user.id);
-  if (!limit.ok) {
-    if (limit.reason === "error") return errorResponse(500, "checkout_failed", "Could not start the slot payment. Please try again.");
-    return errorResponse(
-      409,
-      "slot_limit_reached",
-      limit.reason === "limit_reached"
-        ? `You have bought the maximum of ${MAX_PURCHASED_X_ACCOUNT_SLOTS} extra X account slots for this account.`
-        : `You can buy up to ${MAX_PURCHASED_X_ACCOUNT_SLOTS} extra X account slots, and your open slot payments already reach that. Finish one, or wait up to an hour for it to expire.`,
-    );
-  }
+  const refused = slotLimitResponse(await checkSlotPurchase(admin, auth.user.id));
+  if (refused) return refused;
   return startInvoiceCheckout(admin, auth.user.id, "X_ACCOUNT_SLOT");
 }

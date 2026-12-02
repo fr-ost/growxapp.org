@@ -17,7 +17,7 @@ const log = (event: string, fields: Record<string, unknown>) =>
 /** Applies one normalised event atomically + idempotently in Postgres. Throws on DB error (-> HTTP 500 -> provider retries). */
 export async function applyBillingEffect(
   admin: SupabaseClient,
-  provider: "paddle" | "nowpayments",
+  provider: "paddle" | "nowpayments" | "freemius",
   eventId: string,
   eventType: string,
   occurredAt: string | null,
@@ -149,7 +149,7 @@ export type CreateOrderError = "already_owned" | "already_subscribed" | "early_u
 
 export async function createOrder(
   admin: SupabaseClient,
-  input: { userId: string; provider: "paddle" | "nowpayments"; product: BillableId; asset?: string; ttlSeconds: number },
+  input: { userId: string; provider: "paddle" | "nowpayments" | "freemius"; product: BillableId; asset?: string; ttlSeconds: number },
 ): Promise<{ ok: true; orderId: string } | { ok: false; code: CreateOrderError | "error" }> {
   const p = getBillable(input.product);
   const { data, error } = await admin.rpc("create_checkout_order", {

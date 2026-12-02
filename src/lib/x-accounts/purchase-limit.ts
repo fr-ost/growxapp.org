@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { MAX_PURCHASED_X_ACCOUNT_SLOTS } from "@/config/x-account-slots";
+import { errorResponse } from "@/lib/api/guards";
 
 export type SlotPurchaseCheck =
   | { ok: true; owned: number; open: number }
@@ -32,4 +33,17 @@ export async function checkSlotPurchase(admin: SupabaseClient, userId: string, n
   if (owned >= MAX_PURCHASED_X_ACCOUNT_SLOTS) return { ok: false, reason: "limit_reached", owned, open };
   if (owned + open >= MAX_PURCHASED_X_ACCOUNT_SLOTS) return { ok: false, reason: "limit_with_open_orders", owned, open };
   return { ok: true, owned, open };
+}
+
+/** The API answer for a refused slot purchase (crypto and card checkouts say the same thing), or null when allowed. */
+export function slotLimitResponse(limit: SlotPurchaseCheck): Response | null {
+  if (limit.ok) return null;
+  if (limit.reason === "error") return errorResponse(500, "checkout_failed", "Could not start the slot payment. Please try again.");
+  return errorResponse(
+    409,
+    "slot_limit_reached",
+    limit.reason === "limit_reached"
+      ? `You have bought the maximum of ${MAX_PURCHASED_X_ACCOUNT_SLOTS} extra X account slots for this account.`
+      : `You can buy up to ${MAX_PURCHASED_X_ACCOUNT_SLOTS} extra X account slots, and your open slot payments already reach that. Finish one, or wait up to an hour for it to expire.`,
+  );
 }

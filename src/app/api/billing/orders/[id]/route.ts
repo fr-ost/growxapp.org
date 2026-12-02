@@ -1,5 +1,7 @@
 import type { NextRequest } from "next/server";
 import { getNowPayment } from "@/lib/billing/nowpayments";
+import { freemiusStatus } from "@/lib/billing/config";
+import { reconcileFreemiusOrder } from "@/lib/billing/freemius/sync";
 import { reconcileCryptoOrder } from "@/lib/billing/service";
 import { errorResponse, jsonResponse, requireApiUser } from "@/lib/api/guards";
 import { createClient } from "@/lib/supabase/server";
@@ -36,6 +38,19 @@ export async function GET(request: NextRequest, ctx: { params: Promise<{ id: str
         order = (await read()) ?? order;
       } catch {
         /* provider temporarily unreachable: report the stored state */
+      }
+    }
+  }
+
+  if (order.provider === "freemius" && ["created", "pending"].includes(order.status) && auth.user.email && freemiusStatus().available) {
+    const now = Date.now();
+    if (now - (lastCheck.get(order.id) ?? 0) > 15_000) {
+      lastCheck.set(order.id, now);
+      try {
+        await reconcileFreemiusOrder(createAdminClient(), order, auth.user.email);
+        order = (await read()) ?? order;
+      } catch {
+        /* Freemius temporarily unreachable: report the stored state */
       }
     }
   }
