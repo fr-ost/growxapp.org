@@ -39,6 +39,21 @@ const shots = [
   { src: "/screens/promo-260.webp", name: "Promo banner (1400 x 560)" },
 ];
 
+/** Logo pack v1.1 files (public/brand, copied by scripts/make-icons.mjs), each shown on the background it is made for. */
+const BRAND_FILES = [
+  { name: "Logo for light backgrounds", src: "/brand/growx-logo-horizontal-onlight.svg", w: 121, h: 32, bg: "check", files: [{ href: "/brand/growx-logo-horizontal-onlight.svg", label: "SVG" }, { href: "/brand/growx-logo-horizontal-onlight.png", label: "PNG" }] },
+  { name: "Logo for dark backgrounds", src: "/brand/growx-logo-horizontal-ondark.svg", w: 121, h: 32, bg: "ink", files: [{ href: "/brand/growx-logo-horizontal-ondark.svg", label: "SVG" }, { href: "/brand/growx-logo-horizontal-ondark.png", label: "PNG" }] },
+  { name: "White logo for photos and brand colors", src: "/brand/growx-logo-horizontal-white.svg", w: 121, h: 32, bg: "ember", files: [{ href: "/brand/growx-logo-horizontal-white.svg", label: "SVG" }, { href: "/brand/growx-logo-horizontal-white.png", label: "PNG" }] },
+  { name: "Stacked logo", src: "/brand/growx-logo-stacked-onlight.svg", w: 78, h: 64, bg: "check", files: [{ href: "/brand/growx-logo-stacked-onlight.svg", label: "SVG" }, { href: "/brand/growx-logo-stacked-onlight.png", label: "PNG" }] },
+  { name: "Icon", src: "/brand/growx-icon.svg", w: 64, h: 64, bg: "check", files: [{ href: "/brand/growx-icon.svg", label: "SVG" }, { href: "/brand/growx-icon-1024.png", label: "PNG, 1024 px" }] },
+  { name: "Badge", src: "/badges/growx-badge.svg", w: 140, h: 36, bg: "check", files: [{ href: "/badges/growx-badge.svg", label: "SVG" }] },
+] as const;
+const PREVIEW_BG = {
+  check: "[background:repeating-conic-gradient(#f1ecee_0_25%,#fff_0_50%)_0_0/16px_16px]",
+  ink: "bg-ink",
+  ember: "[background:linear-gradient(135deg,#FF5C8A_0%,#F43F5E_55%,#FF7A3D_100%)]",
+} as const;
+
 /** Used only if the page has no date in src/content/page-dates.json yet. */
 const FALLBACK_UPDATED = "2026-11-27";
 
@@ -189,31 +204,23 @@ export default function PressPage() {
       <Section className="bg-surface-2" id="brand-assets">
         <Container>
           <SectionHeading eyebrow="Brand assets" title="Logo, badge and screenshots">
-            Use the logo files as they are: no stretching, rotating, recoloring, outlines or shadows, and never retype the wordmark. Use the light-background version on light colors, the dark-background version on dark ones, and the icon on its own at small sizes. The main brand color is Ember Red, #F43F5E.
+            Use the logo files as they are: no stretching, rotating, recoloring, outlines, shadows or glows. Use the light-background logo on light colors, the dark-background logo on dark ones, and the white logo on photos or brand colors. Keep clear space of half the icon&apos;s height around the logo, show the horizontal logo at least 100 px wide, use the icon on its own at small sizes, and never place the logo right next to X&apos;s own logo. The main brand color is Ember Red, #F43F5E.
           </SectionHeading>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              { src: "/brand/growx-logo-horizontal-onlight.svg", name: "Logo for light backgrounds (SVG)", w: 125, h: 32 },
-              { src: "/brand/growx-logo-horizontal-ondark.svg", name: "Logo for dark backgrounds (SVG)", w: 125, h: 32, dark: true },
-              { src: "/brand/growx-logo-horizontal-onlight.png", name: "Logo (PNG, 1173 x 300)", w: 125, h: 32 },
-              { src: "/brand/growx-icon.svg", name: "Icon (SVG)", w: 64, h: 64 },
-              { src: "/brand/growx-icon-1024.png", name: "Icon (PNG, 1024 x 1024)", w: 64, h: 64 },
-              { src: "/badges/growx-badge.svg", name: "Badge (SVG)", w: 140, h: 36 },
-            ].map((a, i) => (
+            {BRAND_FILES.map((a, i) => (
               <li key={a.src} className="reveal lift flex items-center gap-5 rounded-3xl border border-hairline bg-white p-5 shadow-hair" style={stagger(i % 3)}>
-                <div
-                  data-tilt="3"
-                  className={`grid h-24 w-40 shrink-0 place-items-center rounded-2xl ring-1 ring-hairline-strong ${
-                    a.dark ? "bg-ink" : "[background:repeating-conic-gradient(#f1ecee_0_25%,#fff_0_50%)_0_0/16px_16px]"
-                  }`}
-                >
+                <div data-tilt="3" className={`grid h-24 w-40 shrink-0 place-items-center rounded-2xl ring-1 ring-hairline-strong ${PREVIEW_BG[a.bg]}`}>
                   <Image src={a.src} alt={`GrowX ${a.name}`} width={a.w} height={a.h} />
                 </div>
                 <div className="min-w-0">
                   <p className="font-bold">{a.name}</p>
-                  <a href={a.src} download className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink">
-                    <IconDownload size={15} /> <span className="link-draw">Download</span>
-                  </a>
+                  <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                    {a.files.map((f) => (
+                      <a key={f.href} href={f.href} download className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink">
+                        <IconDownload size={15} /> <span className="link-draw">{f.label}</span>
+                      </a>
+                    ))}
+                  </p>
                 </div>
               </li>
             ))}

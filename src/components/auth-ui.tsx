@@ -54,9 +54,9 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
         </div>
         <InkStage as="aside" aurora grain className="hidden rounded-[2rem] p-10 shadow-stage lg:block">
           <GrowthLine variant="rise" mode="once" className="pointer-events-none absolute -right-4 -top-6 size-44 text-white/10" strokeWidth={5} />
-          {/* The logo pack's dark-background lockup (488.5 x 125), shown 28px tall. */}
-          <Image src="/brand/growx-logo-horizontal-ondark.svg" alt="GrowX" width={109} height={28} className="relative h-7 w-auto" />
-          <h2 className="mt-3 max-w-[22ch] font-display text-3xl font-extrabold leading-tight text-white">
+          {/* The logo pack's dark-background lockup (473 x 125), shown 28px tall, with half the icon's height (14px) of clear space below. */}
+          <Image src="/brand/growx-logo-horizontal-ondark.svg" alt="GrowX" width={106} height={28} className="relative h-7 w-auto" />
+          <h2 className="mt-4 max-w-[22ch] font-display text-3xl font-extrabold leading-tight text-white">
             Everything you need to grow on X, in one Chrome extension.
           </h2>
           <ul className="mt-8 space-y-4">

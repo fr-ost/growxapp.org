@@ -349,12 +349,12 @@ html[data-motion="reduce"] .featured-badge * { transition: none !important; }
   .stage-sweep { position: absolute; inset-block: 0; left: 0; width: 35%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent); translate: -120% 0; }
   .marquee-track { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
   .marquee-dup { display: none; }
-  /* The logo pack's white wordmark file (334.5 x 76.9), faded into the ink; its bottom edge runs off the footer. */
+  /* The logo pack's white wordmark file (319 x 76.9), faded into the ink; its bottom edge runs off the footer. */
   .wordmark { --wm-w: clamp(18.5rem, 65vw, 52rem); line-height: 0; user-select: none; }
   .wordmark__art {
     display: inline-block;
     width: var(--wm-w);
-    aspect-ratio: 334.5 / 76.9;
+    aspect-ratio: 319 / 76.9;
     margin-bottom: calc(var(--wm-w) * -0.035);
     background: url("/brand/growx-wordmark-white.svg") center / contain no-repeat;
     opacity: 0.12;

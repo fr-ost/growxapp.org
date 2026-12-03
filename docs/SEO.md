@@ -47,7 +47,7 @@ Both "X" and "Twitter" are used on purpose: many users still search "Twitter". K
 - After changing a page's content: `node scripts/page-dates.mjs`, then commit `src/content/page-dates.json` (`--check` tells you if it is stale). It needs the full git history (`git fetch --unshallow` in a shallow clone).
 - After a new extension version: update `docs/PRODUCT_FACTS.md`, then `CURRENT_VERSION` and the notes in `src/content/releases.ts`.
 - After replacing a screenshot: give it a new file name (screenshots are cached as immutable for a year). The badge and logo files can be replaced in place.
-- After changing the logo: unzip the new logo pack and run `node scripts/make-icons.mjs path/to/GrowX-logo`, then update `src/lib/brand-svg.ts` and `public/badges/growx-badge.svg` if the white lockup changed (`tests/brand.test.ts` checks).
+- After changing the logo (the site uses logo pack v1.1): unzip the new logo pack and run `node scripts/make-icons.mjs path/to/GrowX-logo`. It copies the icons and logo files and rebuilds `src/lib/brand-svg.ts` and `public/badges/growx-badge.svg` from the white lockup (`tests/brand.test.ts` checks both). If the lockup's proportions changed, also update the hard-coded image sizes (Logo, auth panel, invoice, press kit, `.wordmark__art`) and re-render the promo banner under a new file name once the old one has been live (`/screens` is cached as immutable).
 
 ## Do this yourself (cannot be done from code)
 1. **Google Search Console**: add `https://www.growxapp.org` (URL-prefix, or a Domain property via DNS). For the HTML-tag method set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in Vercel, redeploy, then Verify. Submit `https://www.growxapp.org/sitemap.xml`.
