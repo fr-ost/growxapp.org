@@ -72,7 +72,7 @@ export function PlansTable() {
         </table>
       </div>
       <p className="mt-4 text-center text-sm text-text-2">
-        {byCard("Payment: crypto (ETH or BNB Smart Chain, BEP20) through NOWPayments.", "Payment: card through Freemius, our reseller, or crypto (ETH or BNB Smart Chain, BEP20) through NOWPayments.")} Premium starts once the payment is confirmed.
+        {byCard("Payment: crypto (ETH, BNB Smart Chain / BEP20 or USDC on Base) through NOWPayments.", "Payment: card through Freemius, our reseller, or crypto (ETH, BNB Smart Chain / BEP20 or USDC on Base) through NOWPayments.")} Premium starts once the payment is confirmed.
       </p>
     </section>
   );

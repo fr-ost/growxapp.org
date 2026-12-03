@@ -28,7 +28,7 @@ server: verify x-nowpayments-sig (HMAC-SHA512 of key-sorted JSON) → re-fetch t
         → billing_apply() (one SQL transaction, strict amount/coin/reference checks) → payments / subscriptions
 /checkout/{order}: only polls GET /api/billing/orders/{id}; it NEVER grants Premium.
 ```
-* **Which coins are offered is controlled in the NOWPayments dashboard** (not in this code). To accept only Ethereum and BNB Smart Chain / BEP20 coins, enable only those coins there and disable the rest (including USDT TRC20).
+* **Which coins are offered is controlled in the NOWPayments dashboard** (not in this code). To accept only Ethereum, BNB Smart Chain / BEP20 coins and USDC on Base, enable only those coins there and disable the rest (including USDT TRC20). The site names these networks in its payment copy and shows their logos (`src/components/billing/payment-logos.tsx`), so change both together.
 * Coin minimums: NOWPayments enforces a minimum per coin. If a plan's price is below a coin's minimum, that coin cannot be used for that plan on the invoice page.
 * A second payment against the same invoice (e.g. a customer pays twice) is never granted twice: it is recorded as `rejected:order_reference_mismatch` in `webhook_events`; refund it manually.
 * Only a `finished` payment with `actually_paid >= pay_amount`, matching the order's amount, asset and product, grants access. `waiting`, `confirming`, `confirmed`, `sending`, `partially_paid`, `failed`, `expired` never do. `refunded` revokes.
@@ -50,7 +50,7 @@ server: verify x-nowpayments-sig (HMAC-SHA512 of key-sorted JSON) → re-fetch t
 Checkout stays "Coming soon" until the key, IPN secret and `BILLING_LIVE_APPROVED=true` are all set. `GET /api/health` lists the *names* of anything missing under `billing.crypto.problems`.
 
 ## NOWPayments dashboard setup
-1. Create/verify your account at nowpayments.io and set your payout wallet and the coins you accept (enable only Ethereum and BNB Smart Chain / BEP20 coins; disable USDT TRC20 and everything else).
+1. Create/verify your account at nowpayments.io and set your payout wallet and the coins you accept (enable only Ethereum, BNB Smart Chain / BEP20 coins and USDC on Base; disable USDT TRC20 and everything else).
 2. **Store settings → API keys**: create an API key.
 3. **Store settings → Instant payment notifications (IPN)**: generate the IPN secret key. No global callback URL is required; the site sends `https://www.growxapp.org/api/webhooks/nowpayments` with every payment.
 4. Put the three values in Vercel as above, set `BILLING_LIVE_APPROVED=true`, and **redeploy**.

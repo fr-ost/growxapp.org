@@ -3,9 +3,9 @@
  * the Iconify "logos" set and cryptocurrency-icons), so no third-party request and nothing for the CSP to allow.
  *
  * Cards: the brands the Freemius checkout itself shows on its card form (Visa, Mastercard, American Express, Discover,
- * JCB, Diners Club). Coins: the networks the site states (Ethereum and BNB Smart Chain / BEP20), with USDT on BEP20 as
- * the common stablecoin there. The exact coin list on the payment page comes from the NOWPayments dashboard, so keep
- * this list in step with it.
+ * JCB, Diners Club). Coins: the networks the site states (Ethereum, BNB Smart Chain / BEP20 with USDT as the common
+ * stablecoin there, and USDC on Base). The exact coin list on the payment page comes from the NOWPayments dashboard, so
+ * keep this list in step with it.
  */
 
 const CARD_BRANDS = [
@@ -21,6 +21,7 @@ const COINS = [
   { file: "eth", name: "Ethereum (ETH)", label: "ETH" },
   { file: "usdt", name: "Tether (USDT) on BNB Smart Chain", label: "USDT · BEP20" },
   { file: "bnb", name: "BNB Smart Chain (BEP20)", label: "BNB Smart Chain · BEP20" },
+  { file: "usdc", name: "USD Coin (USDC) on Base", label: "USDC · Base" },
 ] as const;
 
 const chip = "inline-flex h-8 items-center rounded-md border border-hairline-strong bg-white px-2";

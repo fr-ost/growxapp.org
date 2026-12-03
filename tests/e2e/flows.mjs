@@ -787,9 +787,9 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("mocked: crypto config shows 'Pay with crypto' and test-mode notice", (await mp.locator("a:has-text('Pay with crypto')").count()) >= 1 && (await mp.locator("text=Test mode: no real charges").count()) >= 1);
   ok("no card payment option exists; Paddle routes are gone", (await mp.locator("text=Pay by card").count()) === 0 && (await fetch(BASE + "/api/webhooks/paddle", { method: "POST" })).status === 404 && !(await mp.locator("body").innerText()).includes("Paddle"));
   ok("mocked: yearly (not offered) stays 'Currently unavailable'", (await mp.locator("button:has-text('Currently unavailable')").count()) >= 1);
-  ok("pricing names the accepted coins, not USDT TRC20", /ETH/.test(await mp.locator("main").innerText()) && !/TRC20/i.test(await mp.locator("main").innerText()));
+  ok("pricing names the accepted coins (ETH, BNB Smart Chain, USDC on Base), not USDT TRC20", /ETH/.test(await mp.locator("main").innerText()) && /USDC on Base/.test(await mp.locator("main").innerText()) && !/TRC20/i.test(await mp.locator("main").innerText()));
   ok("pricing shows the coin logos, and no card brands while card payments are not live",
-    (await mp.locator("[data-testid=coin-logos] img").count()) === 3 && (await mp.locator("[data-testid=card-brands]").count()) === 0);
+    (await mp.locator("[data-testid=coin-logos] img").count()) === 4 && (await mp.locator("[data-testid=card-brands]").count()) === 0);
   await mctx.unroute("**/api/billing/options");
   await mctx.route("**/api/billing/options", (r) => r.fulfill({ json: { ...options, card: { available: true, products: ["PRO_MONTHLY", "PRO_YEARLY", "PRO_LIFETIME"] } } }));
   await mp.goto(BASE + "/pricing", { waitUntil: "networkidle" });
@@ -810,8 +810,9 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("invoice page shows plan, server price and prepaid term", /monthly/i.test(inv) && inv.includes("$2.99") && /30 days of Premium, prepaid/.test(inv), inv.slice(0, 300));
   ok("invoice page explains the customer picks the coin on the next page", /choose the cryptocurrency/i.test(inv) && /do not renew automatically/i.test(inv));
   ok("Freemius in sandbox: no card checkout for a non-admin (crypto only, unchanged)", (await mp.locator("[data-testid=card-checkout]").count()) === 0 && !/Pay by card|Freemius/.test(inv));
-  ok("checkout shows the accepted coins (ETH, USDT BEP20, BNB Smart Chain) with their logos, and keeps the Telegram help while crypto is the only option",
-    (await mp.locator("[data-testid=coin-logos] img").count()) === 3 && (await mp.locator("[data-testid=card-brands]").count()) === 0 && /USDT · BEP20/.test(inv) && /Message us on Telegram/.test(inv));
+  ok("checkout shows the accepted coins (ETH, USDT BEP20, BNB Smart Chain, USDC Base) with their logos, and keeps the Telegram help while crypto is the only option",
+    (await mp.locator("[data-testid=coin-logos] img").count()) === 4 && (await mp.locator("[data-testid=card-brands]").count()) === 0 && /USDT · BEP20/.test(inv) && /USDC · Base/.test(inv) && /USDC on Base/.test(inv) &&
+      (await mp.locator("[data-testid=coin-logos] img[alt='USD Coin (USDC) on Base']").count()) === 1 && /Message us on Telegram/.test(inv));
   await mp.click("button:has-text('Continue to payment')");
   await mp.waitForURL("https://nowpayments.io/**", { timeout: 15000 });
   ok("continue -> browser goes to the NOWPayments hosted invoice", mp.url().startsWith("https://nowpayments.io/payment/?iid="), mp.url());
@@ -898,7 +899,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("card section shows the card brands Freemius accepts; the crypto section its coins; no Telegram fallback next to card checkout",
     (await ap.locator("[data-testid=card-checkout] [data-testid=card-brands] img").count()) === 6 &&
     (await ap.locator("[data-testid=card-brands] img[alt='Visa logo']").count()) === 1 && (await ap.locator("[data-testid=card-brands] img[alt='Mastercard logo']").count()) === 1 &&
-    (await ap.locator("[data-testid=coin-logos] img").count()) === 3 && !/Message us on Telegram/.test(await ap.locator("main").innerText()));
+    (await ap.locator("[data-testid=coin-logos] img").count()) === 4 && !/Message us on Telegram/.test(await ap.locator("main").innerText()));
   const logo = await ap.request.get(BASE + "/payment-logos/visa.svg");
   ok("payment logos are served as static SVG files", logo.status() === 200 && /image\/svg\+xml/.test(logo.headers()["content-type"] ?? ""), logo.headers()["content-type"]);
   const csp = (await ap.request.get(BASE + "/")).headers()["content-security-policy"] ?? "";

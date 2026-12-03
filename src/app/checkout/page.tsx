@@ -91,7 +91,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
           ) : null}
           {showCard ? <h2 className="pt-1 text-base font-bold">Pay with crypto</h2> : null}
           <Notice tone="info" title="Pay with the coin you prefer">
-            On the next page you choose the cryptocurrency (Ethereum and BNB Smart Chain / BEP20 coins). The exact coin amount for {price} is calculated there.
+            On the next page you choose the cryptocurrency (Ethereum, BNB Smart Chain / BEP20 coins or USDC on Base). The exact coin amount for {price} is calculated there.
             {p.cryptoPeriodDays ? " Crypto plans do not renew automatically and nothing is ever debited from your wallet." : ""}
             <CoinLogos className="mt-2.5" />
             {showCard ? null : (
