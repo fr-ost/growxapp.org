@@ -1,6 +1,21 @@
 import type { FeatureSlug, JobSlug, LandingSlug } from "./feature-slugs";
 
-export type FeatureIcon = "target" | "calendar" | "wand" | "chart" | "users" | "userX" | "message" | "list";
+export type FeatureIcon =
+  | "target"
+  | "calendar"
+  | "wand"
+  | "chart"
+  | "users"
+  | "userX"
+  | "message"
+  | "list"
+  | "layers"
+  | "eye"
+  | "at"
+  | "broom"
+  | "download"
+  | "gift"
+  | "bookmark";
 
 /** A feature landing page at /features/<slug>. Inline text supports **bold**, `code` and [label](/path). */
 export interface FeaturePage {
@@ -40,8 +55,8 @@ export interface FeaturePage {
   related: FeatureSlug[];
 }
 
-/** The four jobs the /features hub and the menus group pages by. */
-export type JobGroup = "follow" | "cleanup" | "write" | "analytics";
+/** The jobs the /features hub and the menus group pages by ("tools" is All Tools, new in 2.6.0). */
+export type JobGroup = "follow" | "cleanup" | "write" | "analytics" | "tools";
 
 /**
  * A job page at /features/<slug>: one job a person searches for, on the feature page template. Shorter than a feature

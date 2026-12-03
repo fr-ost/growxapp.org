@@ -2,7 +2,7 @@ import type { FeaturePage } from "./feature-types";
 
 /**
  * Feature landing pages (/features/<slug>), one per main search intent, in FEATURE_SLUGS order.
- * Every claim must match docs/PRODUCT_FACTS.md (extension v2.5.1). No invented statistics, user counts,
+ * Every claim must match docs/PRODUCT_FACTS.md (extension v2.6.0). No invented statistics, user counts,
  * ratings, testimonials or result promises; screenshots use demo data and their numbers are never quoted.
  */
 export const featurePages: FeaturePage[] = [
@@ -117,7 +117,7 @@ export const featurePages: FeaturePage[] = [
         bullets: [
           "Random delays, a break every few follows and occasional longer pauses",
           "Optional active hours and days, and a warm-up that starts the daily cap at 60 and raises it by 20 a day",
-          "A following-cap guard (5,000, or about 10% above your follower count)",
+          "No stop at 5,000 following: X decides, and when X refuses a follow, GrowX rests and tries again a few hours later",
           "Adaptive slow-down after any X warning, and a full stop on sign-out, an account lock, a challenge or repeated automation warnings",
           "Follow verification that checks follows actually stuck, to spot shadow limits",
           "Emergency stop with **Alt+Shift+S**",
@@ -128,7 +128,7 @@ export const featurePages: FeaturePage[] = [
         paragraphs: [
           "The hourly and daily caps are **rolling**: the hourly cap counts the last 60 minutes and the daily cap the last 24 hours, not calendar days. Per hour, that means at most 14 follows on Slow, 28 on Balanced, 40 on Turbo and 60 on the X Premium pace. On top of every preset, about 8% of follows get a longer pause.",
           "**Active hours are off by default.** Turn them on if you want a daily rhythm. GrowX then follows only between 08:00 and 23:30 (the default window) on the days you choose, the hours a real person is awake.",
-          "GrowX also respects X's own limits. X limits how many accounts you can follow per day and in total, and X does not publish an exact number. So GrowX watches what X actually allows: the following-cap guard pauses at 5,000 following or about 10% above your follower count, whichever is higher. If X refuses follows for the day, GrowX holds just under the number X allowed for the next 24 hours, then returns to your full pace by itself. Your pace setting never changes, and Start or **Try again now** asks X again at once. When X shows a challenge, GrowX never clicks through it; it stops and leaves it to you.",
+          "GrowX also respects X's own limits. X limits how many accounts you can follow per day and in total, and X does not publish an exact number. So GrowX watches what X actually allows instead of guessing: since version 2.5.2 it no longer stops at 5,000 following by itself, and keeps following as long as X accepts the follows. If X refuses follows for the day, GrowX holds just under the number X allowed for the next 24 hours, then returns to your full pace by itself. Your pace setting never changes, and Start or **Try again now** asks X again at once. When X shows a challenge, GrowX never clicks through it; it stops and leaves it to you.",
         ],
       },
       {
@@ -574,7 +574,7 @@ export const featurePages: FeaturePage[] = [
       "Twitter growth score",
       "GrowX",
     ],
-    eyebrow: "Analytics · New in 2.5.1",
+    eyebrow: "Analytics · Audience new in 2.6.0",
     h1: "X analytics, free in Chrome, that show what grows your account",
     lead:
       "GrowX gives you X analytics free in Chrome. It reads your recent posts and followers through the x.com tab you already have open and turns them into clear numbers: who followed you back and how fast, a Growth Score with next steps, engagement for your latest 30 posts, the hours that work and how your audience is changing.",
@@ -627,7 +627,7 @@ export const featurePages: FeaturePage[] = [
         paragraphs: [
           "Analytics opens on **Who followed back**: everyone who followed you back after GrowX followed them, newest first, with when you followed, when they followed back, how long it took and the [source](/features/twitter-auto-follow) they came from. Pick the last 7, 30 or 90 days or all time, filter by source, search, or export a CSV. On top you see how many followed back, the rate among follows old enough to judge, the typical wait and your best source.",
           "**Growth Score 2.0** turns six parts of your own numbers into one score from 0 to 100: follower growth (25%), engagement (25%), post reach (15%), consistency (15%), follow-backs (10%) and retention (10%). Each part shows its score, the numbers behind it, how it is scored and how to raise it, and a part without enough data says what it needs. The score is kept once a day with the change since last week, next to a **growth dashboard** of weekly followers, follow-backs, views and engagement.",
-          "The **AI Growth Coach** lists the most useful next steps from those numbers, weakest parts first: the autopilot, your queue, your next best time to post, and the formats and topics that do best. With Premium, **Ask GrowX AI for this week's plan** writes a short plan on your computer. Home also shows your account's **TwitterScore** from twitterscore.io next to your Growth Score, if you allow it.",
+          "The **AI Growth Coach** lists the most useful next steps from those numbers, weakest parts first: the autopilot, your queue, your next best time to post, and the formats and topics that do best. With Premium, **Ask GrowX AI for this week's plan** writes a short plan on your computer.",
         ],
       },
       {
@@ -635,6 +635,7 @@ export const featurePages: FeaturePage[] = [
         paragraphs: [
           "Next come **post analytics**: views, likes, reposts, replies, bookmarks and engagement rate for each of your recent posts. The numbers refresh every 3 hours while an x.com tab is open, so you can watch how a post develops over its first day instead of checking it by hand. The free plan covers your latest 30 posts.",
           "**What works** groups your posts by topic and format (questions, images, plain text, threads and links) and compares their engagement. Over a few weeks this answers practical questions: do your threads do better than single posts, do images help, do links hurt? Answers based on your own account beat general rules, because every niche and audience behaves differently. Two more views sit next to them: [audience quality](/features/twitter-audience-quality), which shows how real your newest followers are (Premium), and [top fans](/features/twitter-top-fans), the people who like and reply to you most.",
+          "**Audience** (new in 2.6.0, free) shows who follows you, or who you follow, from public profiles, worked out on your computer: countries (a guess from the profile location), writing scripts, account age, follower sizes, quality and bio words. It never guesses gender, age, religion or anything sensitive. It reads up to 10,000 followers on Free and 50,000 on Premium; save a segment to export it as a CSV, and on Premium act on it in bulk, for example by adding it to an [X List](/features/twitter-list-manager).",
           "The **growth chart** and history show your follower count over time. Daily goals for posts, replies and new followers, **streaks**, milestones and a monthly goal planner turn the numbers into a routine you can actually keep, which matters more for growth on X than any single post that happens to go viral.",
         ],
       },
@@ -655,7 +656,7 @@ export const featurePages: FeaturePage[] = [
       {
         heading: "Privacy and how the data is collected",
         paragraphs: [
-          "GrowX reads everything through an x.com tab that is already open, one small step per minute at most, so there is no separate login and no X password. Your settings, history, posts and analytics stay in Chrome's storage on your computer rather than on a GrowX server. Optional anonymous usage counts, which contain no X data, can be switched off. TwitterScore on Home is optional too: if you allow it, GrowX sends only your @username to twitterscore.io once a day, and Settings, General turns it off.",
+          "GrowX reads everything through an x.com tab that is already open, one small step per minute at most, so there is no separate login and no X password. Your settings, history, posts and analytics stay in Chrome's storage on your computer rather than on a GrowX server. Optional anonymous usage counts, which contain no X data, can be switched off.",
           "The trade-off is coverage. GrowX only knows what it has seen while Chrome was running with x.com open, so a fresh install starts with your recent posts and builds history from there. X's own analytics remain the official record for your account; GrowX adds the comparisons, timing and follower links in one place next to your scheduler and goals.",
         ],
       },
@@ -1221,8 +1222,10 @@ export const featurePages: FeaturePage[] = [
     h1: "Follow a list of Twitter accounts, exactly as you wrote it",
     lead:
       "List follow follows exactly the accounts on your own list: paste usernames, @mentions or profile links, or bring a CSV or TXT file. GrowX works through it at your pace, with the same safety as the autopilot, and shows what happened to every account.",
-    // TODO: a real screenshot of the List follow page (demo data); this one shows the Grow page.
-    image: { src: "/screens/grow-251.webp", alt: "GrowX Grow page with the Slow (free forever), Balanced, Turbo, X Premium and Custom pace presets that List follow also uses" },
+    image: {
+      src: "/screens/listfollow-260.webp",
+      alt: "GrowX List follow page in All Tools: Your list with Start List follow, the Slow pace line, the autopilot takes over switch and Add accounts",
+    },
     highlights: [
       {
         title: "Paste, upload or drop",
@@ -1241,8 +1244,8 @@ export const featurePages: FeaturePage[] = [
         text: "Random delays, breaks, hourly and daily caps and a stop on any warning from X. Only one of List follow and the autopilot runs at a time.",
       },
       {
-        title: "Stop keeps your progress",
-        text: "Press Stop whenever you like; the list remembers who was followed and carries on from there when you press Start.",
+        title: "Then the autopilot takes over",
+        text: "New in 2.6.0: when the list is done, the autopilot can carry on by itself, within 2 hours of the list finishing. Turn the switch off to stop there.",
       },
       {
         title: "Lists of up to 5,000",
@@ -1251,7 +1254,7 @@ export const featurePages: FeaturePage[] = [
       },
     ],
     steps: [
-      { title: "Bring your list", text: "Open **List follow** in the GrowX dashboard and paste usernames or links, or upload a CSV or TXT file." },
+      { title: "Bring your list", text: "Open **List follow** (the first tile in All Tools) and paste usernames or links, or upload a CSV or TXT file." },
       { title: "Check it", text: "GrowX shows the accounts it found and ignores anything that isn't a username, such as plain words or IDs." },
       { title: "Press Start", text: "GrowX follows the list at your pace and marks each account as followed, requested or skipped with the reason." },
     ],
@@ -1260,7 +1263,7 @@ export const featurePages: FeaturePage[] = [
         heading: "When to use List follow instead of the autopilot",
         paragraphs: [
           "The [smart auto follow](/features/twitter-auto-follow) autopilot finds people for you: it reads the newest followers of accounts in your niche and ranks them by a follow-back score. **List follow** is for when you already know exactly who you want to follow: speakers from an event, members of a community, people from a spreadsheet you built, or accounts a colleague shared with you.",
-          "The two are separate. List follow has its own page in the dashboard sidebar and its own Start button, and only one of them runs at a time, so your account never follows from two queues at once. It is the careful way to [bulk follow on Twitter](/features/bulk-follow-twitter).",
+          "The two are separate. List follow has its own page (the first tile in [All Tools](/features/twitter-toolkit) since version 2.6.0) and its own Start button, and only one of them runs at a time, so your account never follows from two queues at once. When your list is done, the autopilot can take over: a switch on the List follow page, on by default. It is the careful way to [bulk follow on Twitter](/features/bulk-follow-twitter).",
         ],
       },
       {
@@ -1308,6 +1311,175 @@ export const featurePages: FeaturePage[] = [
     tools: ["/tools/twitter-follower-ratio-calculator", "/tools/twitter-shadowban-checker"],
     relatedPosts: ["how-to-build-a-twitter-follow-list", "mass-follow-twitter-limits", "twitter-follower-ratio"],
     related: ["twitter-auto-follow", "twitter-unfollow-tool", "twitter-unfollower-tracker"],
+  },
+  {
+    // All Tools (2.6.0): the extension's page of eleven tools (docs/PRODUCT_FACTS.md, "All Tools" and "Background jobs").
+    slug: "twitter-toolkit",
+    nav: "All Tools",
+    blurb: "Eleven Twitter tools in one place: watch accounts, track mentions, remove bot followers, delete old posts, export lists and pick giveaway winners.",
+    icon: "layers",
+    seoTitle: "Twitter Tools Extension: 11 X Tools in One Place",
+    description:
+      "GrowX All Tools: a Twitter tools extension with eleven X tools. Watch accounts, track mentions, remove bot followers, delete old tweets and export lists.",
+    keywords: [
+      "Twitter tools extension",
+      "X tools Chrome extension",
+      "Twitter toolkit",
+      "all Twitter tools in one place",
+      "Twitter account watcher",
+      "delete old tweets",
+      "export Twitter followers",
+      "GrowX",
+    ],
+    eyebrow: "New in version 2.6.0",
+    h1: "One Twitter tools extension for eleven everyday X jobs",
+    lead:
+      "All Tools is the page in the GrowX Twitter tools extension that holds eleven tools: List follow, Audience exporter, Giveaway picker, My X Circle, Export center, Followers cleanup, Delete and clean history, Account watcher, Mention and keyword monitor, X List manager and Bookmarks manager. Ten are free with limits, and every change they make on X goes through one safety engine.",
+    image: {
+      src: "/screens/tools-260.webp",
+      alt: "The GrowX All Tools page: List follow, Audience exporter, Giveaway picker and My X Circle tiles with their plan badges",
+    },
+    highlights: [
+      {
+        title: "Eleven tools, one page",
+        text: "List follow, Audience exporter, Giveaway picker, My X Circle, Export center, Followers cleanup, Delete and clean history, Account watcher, Mention and keyword monitor, X List manager and Bookmarks manager.",
+      },
+      {
+        title: "Free with limits",
+        text: "Ten tiles carry a Free with limits badge: you can use each of them on the free plan, at a smaller size. The Audience exporter is Premium.",
+      },
+      {
+        title: "One safety engine",
+        text: "Remove, block, mute, delete, unlike, list changes and unbookmarks each have their own delays, breaks and hourly and daily caps, and stop on any warning from X.",
+      },
+      {
+        title: "Background jobs you can see",
+        text: "The account watcher, the mention monitor, My X Circle and Auto-delete run while Chrome is open. Settings shows what runs next, with one switch to pause it all.",
+      },
+      {
+        title: "Your data stays in Chrome",
+        text: "What the tools find is kept in your browser on your computer. Exports are CSV or JSON files you download, and nothing needs your X password.",
+      },
+      {
+        title: "Bigger runs on Premium",
+        text: "1,000 followers per cleanup run, 5,000 deletes, 50 watched accounts, 25 monitors, every export row, Auto-delete and the Audience exporter.",
+        premium: true,
+      },
+    ],
+    steps: [
+      { title: "Open All Tools", text: "Update GrowX to version 2.6.0 or later and open **All Tools** in the dashboard sidebar. Each tile shows its plan badge." },
+      {
+        title: "Pick a tool and preview",
+        text: "Choose who or what to act on. Tools that change something on X show you the list first, and deletes start with a backup step.",
+      },
+      {
+        title: "Confirm and let it run",
+        text: "GrowX works through the list at a careful pace while you do something else. Follow it on the tool's page, or stop everything with **Alt+Shift+S**.",
+      },
+    ],
+    sections: [
+      {
+        heading: "What each Twitter tool in All Tools does",
+        paragraphs: [
+          "The tools sit on one page in the order the extension shows them. Each one has its own landing page here with the details, the limits and the safety notes.",
+        ],
+        bullets: [
+          "**List follow**: follow the accounts on your own list, pasted or from a CSV or TXT file. See [List follow](/features/twitter-list-follow).",
+          "**Audience exporter** (Premium): the followers or following of any public account as a CSV of up to 50,000 rows, or straight into List follow.",
+          "**Giveaway picker**: random winners from a post's replies, reposts, quotes and likes, with your rules and a draw receipt. See the [Twitter giveaway picker](/features/twitter-giveaway-picker).",
+          "**My X Circle**: a shareable image of the people you interact with most. See the [Twitter circle generator](/features/twitter-circle-generator).",
+          "**Export center**: any people list as a CSV file for Excel, Google Sheets or Numbers. See how to [export Twitter followers](/features/export-twitter-followers).",
+          "**Followers cleanup**: remove, block or mute bot and inactive followers. See how to [remove followers on Twitter](/features/remove-twitter-followers).",
+          "**Delete and clean history**: delete posts and replies, undo reposts and remove likes, from your profile or your X archive. See how to [delete old tweets](/features/delete-old-tweets).",
+          "**Account watcher**: who any X account follows next, with alerts. See the [Twitter following tracker](/features/twitter-following-tracker).",
+          "**Mention and keyword monitor**: mentions, keywords, hashtags and $cashtags in one feed. See the [Twitter mention tracker](/features/twitter-mention-tracker).",
+          "**X List manager**: create X Lists and add or remove members in bulk. See the [Twitter list manager](/features/twitter-list-manager).",
+          "**Bookmarks manager**: search, export and clean up your bookmarks. See the [Twitter bookmarks manager](/features/twitter-bookmarks-manager).",
+        ],
+      },
+      {
+        heading: "One safety engine for every change on X",
+        paragraphs: [
+          "Every tool that changes something on your account uses the same safety engine. Each action has its own pace: removing a follower waits 45 to 100 seconds between accounts, takes a 12-minute break every 12 and stops at 25 an hour and 150 a day, while deleting a post waits 25 to 60 seconds, with at most 60 an hour and 500 a day.",
+          "A rate limit, an automation warning, a challenge, a sign-out, a locked account or an account switch stops the run, and nothing is retried around it. Resume waits for X: 15 minutes after a rate limit, 6 hours after an automation warning. A run starts only from a list you previewed and confirmed, never at the same time as the autopilot, List follow or an unfollow run, and it carries on after a Chrome restart. No tool can promise zero risk on X, so start small.",
+        ],
+      },
+      {
+        heading: "Background jobs: what runs while Chrome is open",
+        paragraphs: [
+          "Five jobs can run in the background: the daily follower check, the account watcher, the mention and keyword monitor, Auto-delete and My X Circle. They run only after you set them up, only while Chrome is open and you are signed in to x.com, and one at a time through a single queue at X's pace, never during a follow or a delete. Any warning from X pauses every job.",
+          "**Settings > Background jobs** shows what runs and when each job runs next, with Run now, a switch per job, one switch to pause everything, quiet hours for alerts and the storage each tool uses. The daily follower check is the one behind the [unfollower tracker](/features/twitter-unfollower-tracker).",
+        ],
+      },
+      {
+        heading: "Free with limits, or Premium",
+        paragraphs: [
+          "Ten of the eleven tiles say **Free with limits**: the tool works on the free plan, at a smaller size, such as 50 followers per cleanup run or the first 500 rows of an export. The Audience exporter says **Premium**, and Auto-delete inside Delete and clean history is Premium too.",
+          "[Premium](/pricing) raises every limit at once, and every new GrowX account gets a 14-day Premium trial with no card. The table below lists each tool's free and Premium size.",
+        ],
+      },
+    ],
+    plans: {
+      free: [
+        "Ten of the eleven tools, free with limits",
+        "Followers cleanup: 50 per run; deletes from your profile: 100 per run",
+        "Account watcher: 3 accounts every 24 hours; 2 mention monitors checked hourly",
+        "Export center: the first 500 rows of any list",
+        "The same safety engine and the Background jobs page",
+      ],
+      premium: [
+        "The Audience exporter: any public account's followers or following, up to 50,000 rows",
+        "Auto-delete for posts older than an age you choose",
+        "Bigger runs: 1,000 per cleanup run, 5,000 deletes, 10,000 with your X archive",
+        "50 watched accounts every 6 hours with Smart follows; 25 monitors every 15 minutes",
+        "Every export row, any number of X Lists and bookmark folders",
+      ],
+    },
+    faq: [
+      {
+        q: "What is GrowX All Tools?",
+        a: "A page in the GrowX Chrome extension, new in version 2.6.0, that holds eleven tools: List follow, Audience exporter, Giveaway picker, My X Circle, Export center, Followers cleanup, Delete and clean history, Account watcher, Mention and keyword monitor, X List manager and Bookmarks manager.",
+      },
+      {
+        q: "Are the tools free?",
+        a: "Ten of the eleven are free with limits: they work on the free plan at a smaller size, for example 50 followers per cleanup run, 100 deletes per run, 3 watched accounts or the first 500 rows of an export. The Audience exporter and Auto-delete are Premium. Every new GrowX account gets a 14-day Premium trial with no card.",
+      },
+      {
+        q: "Do the tools run when Chrome is closed?",
+        a: "No. Background jobs such as the account watcher, the mention monitor, My X Circle and Auto-delete run only while Chrome is open and you are signed in to x.com. Nothing runs while Chrome is closed or your computer is off.",
+      },
+      {
+        q: "Is it safe to remove followers or delete posts with GrowX?",
+        a: "Every change goes through the safety engine: its own delays, breaks and hourly and daily caps, and a stop on any warning from X. Runs start only from a list you previewed and confirmed, deletes start with a backup step, and Alt+Shift+S stops everything. No tool can promise zero risk on X.",
+      },
+      {
+        q: "Where is my data kept?",
+        a: "In your browser, in Chrome's own storage on your computer. Exports are files you download, and GrowX never asks for your X password. The only new outside calls in 2.6.0 go to X itself: its poll card service and its image hosts for profile photos.",
+      },
+      {
+        q: "Where did List follow go?",
+        a: "List follow moved from the sidebar into All Tools in version 2.6.0, as the first tile, and old links still open it. When your list is done, the autopilot can take over: it is a switch on the List follow page, on by default.",
+      },
+    ],
+    xHeading: "X tools in one place: watch, clean up, export and more",
+    limits: [
+      { label: "Followers cleanup", free: "50 per run", premium: "1,000 per run" },
+      { label: "Delete from your profile", free: "100 per run", premium: "5,000 per run" },
+      { label: "Delete with your X archive", free: "200 per run", premium: "10,000 per run" },
+      { label: "Auto-delete", free: "-", premium: "Included" },
+      { label: "Account watcher", free: "3 accounts every 24 hours", premium: "50 accounts every 6 hours, plus Smart follows" },
+      { label: "Mention and keyword monitor", free: "2 monitors, hourly, 7 days kept", premium: "25 monitors, every 15 minutes, 90 days kept" },
+      { label: "Export center", free: "First 500 rows", premium: "All rows" },
+      { label: "Audience exporter", free: "-", premium: "Up to 50,000 rows" },
+      { label: "Giveaway picker", free: "2,000 entries", premium: "20,000 entries" },
+      { label: "X List manager", free: "2 lists, 100 adds per run", premium: "Any number, 1,000 adds per run" },
+      { label: "Bookmarks manager", free: "Reads 200", premium: "Reads 20,000, bulk remove and folders" },
+      { label: "My X Circle", free: "Small growxapp.org mark", premium: "Can hide the mark" },
+      { label: "List follow", free: "50 at a time", premium: "Up to 5,000" },
+    ],
+    tools: ["/tools/x-profile-checker", "/tools/twitter-follower-ratio-calculator"],
+    relatedPosts: ["best-chrome-extensions-for-twitter", "best-twitter-growth-tools", "twitter-lists-guide"],
+    related: ["twitter-list-follow", "twitter-unfollow-tool", "twitter-analytics"],
   },
 ];
 

@@ -349,19 +349,16 @@ html[data-motion="reduce"] .featured-badge * { transition: none !important; }
   .stage-sweep { position: absolute; inset-block: 0; left: 0; width: 35%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent); translate: -120% 0; }
   .marquee-track { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
   .marquee-dup { display: none; }
-  .wordmark {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(6rem, 21vw, 17rem);
-    line-height: 0.8;
-    letter-spacing: -0.06em;
-    white-space: nowrap;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.07);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 78%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    user-select: none;
+  /* The logo pack's white wordmark file (334.5 x 76.9), faded into the ink; its bottom edge runs off the footer. */
+  .wordmark { --wm-w: clamp(18.5rem, 65vw, 52rem); line-height: 0; user-select: none; }
+  .wordmark > img {
+    display: inline-block;
+    width: var(--wm-w);
+    height: auto;
+    margin-bottom: calc(var(--wm-w) * -0.035);
+    opacity: 0.12;
+    -webkit-mask-image: linear-gradient(180deg, #000 10%, transparent 85%);
+    mask-image: linear-gradient(180deg, #000 10%, transparent 85%);
   }
   .rail-fill-x,
   .rail-fill-y { transform-origin: 0 0; }

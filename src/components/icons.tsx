@@ -223,6 +223,7 @@ export const IconBell = make(
     <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
   </>,
 );
+export const IconBookmark = make(<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z" />);
 export const IconLayers = make(
   <>
     <path d="m12 2 10 5-10 5L2 7Z" />

@@ -528,7 +528,7 @@ export const profilePosts: Post[] = [
         blocks: [
           p("Your **Twitter follower ratio** compares two numbers on your profile: how many people follow you and how many accounts you follow. Divide followers by following and you get the follower ratio. Divide following by followers and you get the **following to followers ratio**. Both describe the same relationship from opposite sides, so pick one and stick with it."),
           p("A made-up example: an account with 2,000 followers that follows 1,000 accounts has a follower ratio of 2.0, or a following to followers ratio of 0.5. An account with 300 followers that follows 1,500 has a follower ratio of 0.2: it follows five times as many accounts as follow it."),
-          note("Work out yours in seconds with the free [Twitter follower ratio calculator](/tools/twitter-follower-ratio-calculator). Enter your followers and following, and it shows your ratio and, by GrowX's estimate, how many more followers you would need to follow more accounts."),
+          note("Work out yours in seconds with the free [Twitter follower ratio calculator](/tools/twitter-follower-ratio-calculator). Enter your followers and following, and it shows your ratio and, by a common estimate, how many more followers you would need to follow more accounts."),
         ],
       },
       {
@@ -549,14 +549,14 @@ export const profilePosts: Post[] = [
         heading: "The Twitter following limit and your ratio",
         blocks: [
           p("The ratio also has a practical side. **X limits how many accounts you can follow in total**, and how many more you can follow depends on how many people follow you. X does not publish an exact number, and the limit can differ from account to account."),
-          p("GrowX's following-cap guard uses a working estimate: the larger of 5,000 and about **10% above your follower count**. With that estimate and made-up numbers:"),
+          p("A common working estimate is the larger of 5,000 and about **10% above your follower count**. With that estimate and made-up numbers:"),
           ul(
             "**1,200 followers**: the cap stays at 5,000.",
             "**4,500 followers**: 10% above is 4,950, so the 5,000 floor still applies.",
             "**8,000 followers**: you could follow about 8,800 accounts.",
             "**To follow 6,000 accounts**, you would need about 5,455 followers.",
           ),
-          p("Treat these as estimates, not X's rules. When you reach the cap, X simply stops letting you follow more, and hammering the follow button at that point looks like spam. GrowX's cap guard pauses following before you get there. The cap is separate from X's daily and hourly rate limits, which the guide to [X follow limits](/blog/mass-follow-twitter-limits) covers."),
+          p("Treat these as estimates, not X's rules: X does not publish the formula, and some accounts can follow more than the estimate allows. When you reach the cap, X simply stops letting you follow more, and hammering the follow button at that point looks like spam. GrowX lets X decide: it does not stop at 5,000 by itself, and when X refuses a follow, it rests and tries again a few hours later. The cap is separate from X's daily and hourly rate limits, which the guide to [X follow limits](/blog/mass-follow-twitter-limits) covers."),
         ],
       },
       {
@@ -624,11 +624,11 @@ export const profilePosts: Post[] = [
       },
       {
         q: "How many accounts can you follow on X?",
-        a: "X limits how many accounts you can follow and does not publish an exact number. The limit depends on your follower count; GrowX's guard estimates it at 5,000 following, or about 10% above your follower count, whichever is higher.",
+        a: "X limits how many accounts you can follow and does not publish an exact number. The limit depends on your follower count; a common estimate is 5,000 following, or about 10% above your follower count, whichever is higher.",
       },
       {
         q: "How do I calculate my Twitter follower ratio?",
-        a: "Divide your followers by the number of accounts you follow. The free GrowX follower ratio calculator does it for you and shows, by GrowX's estimate, how many followers you would need to follow more accounts.",
+        a: "Divide your followers by the number of accounts you follow. The free GrowX follower ratio calculator does it for you and shows, by a common estimate, how many followers you would need to follow more accounts.",
       },
       {
         q: "Does unfollowing people improve my ratio?",
@@ -636,7 +636,7 @@ export const profilePosts: Post[] = [
       },
       {
         q: "Why can't I follow more people on Twitter?",
-        a: "Either you have reached X's following limit (GrowX estimates it at 5,000 following, or about 10% above your follower count) or you have hit a daily or hourly rate limit. For the cap, grow your followers or unfollow inactive accounts; for a rate limit, stop following for the day.",
+        a: "Either you have reached X's following limit (a common estimate is 5,000 following, or about 10% above your follower count) or you have hit a daily or hourly rate limit. For the cap, grow your followers or unfollow inactive accounts; for a rate limit, stop following for the day.",
       },
     ],
   },

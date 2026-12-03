@@ -19,6 +19,13 @@ import { CURRENT_VERSION } from "@/content/releases";
 import { FooterStoreLink } from "@/components/footer-store-link";
 import { byCard } from "@/config/payment-copy";
 
+/** Footer links for the pages in some menu groups: job pages only, or (withFeatures) feature pages too. */
+function jobLinks(groups: typeof featureMenu, withFeatures: boolean) {
+  return groups.flatMap((g) =>
+    g.items.filter((i) => withFeatures || !(FEATURE_SLUGS as readonly string[]).includes(i.slug)).map((i) => ({ href: `/features/${i.slug}`, label: i.label })),
+  );
+}
+
 const cols = [
   {
     title: "Product",
@@ -36,11 +43,16 @@ const cols = [
     ],
   },
   { title: "Free tools", links: toolNav.map((t) => ({ href: t.href, label: t.label })) },
-  { title: "Features", links: [...featureNav.map((f) => ({ href: `/features/${f.slug}`, label: f.label })), { href: "/features/twitter-list-follow", label: "List follow" }] },
   {
-    title: "By job",
-    links: featureMenu.flatMap((g) => g.items.filter((i) => !(FEATURE_SLUGS as readonly string[]).includes(i.slug)).map((i) => ({ href: `/features/${i.slug}`, label: i.label }))),
+    title: "Features",
+    links: [
+      ...featureNav.map((f) => ({ href: `/features/${f.slug}`, label: f.label })),
+      { href: "/features/twitter-list-follow", label: "List follow" },
+      // All Tools (2.6.0) and its tool pages sit here, so the "By job" column stays about as long as the others.
+      ...jobLinks(featureMenu.filter((g) => g.id === "tools"), true),
+    ],
   },
+  { title: "By job", links: jobLinks(featureMenu.filter((g) => g.id !== "tools"), false) },
   {
     title: "Guides",
     links: [
@@ -123,7 +135,7 @@ export function SiteFooter() {
           </div>
         </Container>
       </div>
-      <Wordmark className="pointer-events-none relative -mb-[0.14em] px-4 text-center" />
+      <Wordmark className="pointer-events-none relative px-4 text-center" />
     </footer>
   );
 }

@@ -169,7 +169,7 @@ export const growthPosts: Post[] = [
           p("Two kinds of limits matter, and X does not publish an exact number for either of them:"),
           ul(
             "**The daily follow limit**: how many accounts you can follow in a day. Short bursts can be limited too, and newer or lower-trust accounts tend to be treated more strictly.",
-            "**The total following limit**: how many accounts you can follow at all, which depends on how many people follow you. GrowX's following-cap guard works with an estimate: 5,000 following, or about 10% above your follower count. The [follower ratio guide](/blog/twitter-follower-ratio) and the free [follower ratio calculator](/tools/twitter-follower-ratio-calculator) show where you stand.",
+            "**The total following limit**: how many accounts you can follow at all, which depends on how many people follow you. X does not publish the exact number; a common estimate is 5,000 following, or about 10% above your follower count. The [follower ratio guide](/blog/twitter-follower-ratio) and the free [follower ratio calculator](/tools/twitter-follower-ratio-calculator) show where you stand.",
           ),
           p("Hitting a limit once is a sign to slow down, not to try again harder. Repeatedly pushing against limits is what leads to restrictions."),
         ],
@@ -227,7 +227,7 @@ export const growthPosts: Post[] = [
             "**Optional active hours and warm-up**: active hours are off by default, but turning them on (08:00 to 23:30, on days you choose) stops the autopilot running around the clock, and warm-up starts a new account at a daily cap of 60 and raises it by 20 a day.",
             "**Rolling hourly and daily caps** on every pace, as listed above.",
             "**Adaptive slow-down and hard stops** after any warning, rate limit, challenge, lock or sign-out. GrowX never clicks through a challenge, and Alt + Shift + S stops everything at once.",
-            "**Follow verification** to detect silent limits, and a **following-cap guard** (5,000, or about 10% above your follower count) that pauses instead of hammering X's cap.",
+            "**Follow verification** to detect silent limits, and a **rest of a few hours** whenever X refuses a follow, instead of hammering the button. Since version 2.5.2 GrowX no longer stops at 5,000 following by itself: X decides.",
           ),
           p("The [Twitter auto follow](/features/twitter-auto-follow) page summarises every setting."),
           note("These measures reduce risk; they cannot remove it. No tool can promise zero risk on X. Start on the free Slow pace, and only move up once your account has a clean history."),

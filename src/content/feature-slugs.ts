@@ -8,10 +8,14 @@ export const FEATURE_SLUGS = [
   "twitter-unfollow-tool",
   "twitter-reply-targets",
   "twitter-list-follow",
+  "twitter-toolkit",
 ] as const;
 export type FeatureSlug = (typeof FEATURE_SLUGS)[number];
-/** The seven main pillars (menus, footer, home bento). Other landing pages, such as List follow, are linked where they fit. */
-export type PillarSlug = Exclude<FeatureSlug, "twitter-list-follow">;
+/**
+ * The seven main pillars (menus, footer, home bento). Other landing pages, such as List follow and All Tools (2.6.0),
+ * are linked where they fit.
+ */
+export type PillarSlug = Exclude<FeatureSlug, "twitter-list-follow" | "twitter-toolkit">;
 
 /**
  * Job pages (/features/<slug>): one page per job a person searches for, on the feature page template, each linked to
@@ -33,6 +37,17 @@ export const JOB_SLUGS = [
   "twitter-audience-quality",
   "twitter-top-fans",
   "manage-multiple-x-accounts",
+  // All Tools (2.6.0): content in job-pages-tools.ts.
+  "twitter-following-tracker",
+  "twitter-mention-tracker",
+  "remove-twitter-followers",
+  "delete-old-tweets",
+  "bulk-schedule-tweets",
+  "export-twitter-followers",
+  "twitter-list-manager",
+  "twitter-bookmarks-manager",
+  "twitter-giveaway-picker",
+  "twitter-circle-generator",
 ] as const;
 export type JobSlug = (typeof JOB_SLUGS)[number];
 

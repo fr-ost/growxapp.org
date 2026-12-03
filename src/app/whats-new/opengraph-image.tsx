@@ -10,7 +10,7 @@ export const contentType = OG_TYPE;
 
 export default function Image() {
   return ogImage({
-    kicker: "GrowX · What's new",
+    kicker: "What's new",
     title: `GrowX ${latest.version}: ${latest.title}`,
     subtitle: `${formatPostDate(latest.date)}. Every version of the Chrome extension, newest first, with its date.`,
     chips: [`Version ${latest.version}`, "Release notes", "Free update"],

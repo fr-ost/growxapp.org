@@ -191,6 +191,13 @@ export const softwareLd = {
     "AI Reply Assistant: fresh posts in your niche, ranked to reply early, with AI-drafted replies you approve",
     "AI reply buttons beside X's reply box",
     "Cleanup of non-followers and inactive accounts",
+    "Audience analytics: where followers are and how real they look, worked out on your computer",
+    "CSV bulk scheduling and polls",
+    "All Tools: eleven tools in one place, ten of them free with limits",
+    "Account watcher and mention and keyword monitor, checked in the background while Chrome is open",
+    "Followers cleanup: remove, block or mute bot and inactive followers at a careful pace",
+    "Delete old posts, replies, reposts and likes with a backup first, or from your X archive",
+    "Export center, giveaway picker, My X Circle, X List manager and bookmarks manager",
   ],
 };
 

@@ -6,7 +6,7 @@ export const contentType = OG_TYPE;
 
 export default function Image() {
   return ogImage({
-    kicker: "GrowX · FAQ",
+    kicker: "FAQ",
     title: "Questions about GrowX, answered.",
     subtitle: "Plans and payments, the free trial, auto follow safety, the scheduler, GrowX AI, analytics and privacy.",
     chips: ["Free plan forever", "14-day trial", "No X password"],

@@ -3,7 +3,7 @@ import { byCard } from "@/config/payment-copy";
 
 /**
  * Use-case pages (/use-cases/<slug>): how one kind of account grows on X with GrowX. Real and specific, 900 to 1,400
- * words each. Every product claim must already be in the site copy or docs/PRODUCT_FACTS.md (extension 2.5.1); no
+ * words each. Every product claim must already be in the site copy or docs/PRODUCT_FACTS.md (extension 2.6.0); no
  * invented statistics, results, testimonials or promises. Inline text supports **bold** and [label](/path).
  */
 export type UseCaseSlug = "crypto-twitter" | "new-x-account" | "creators-and-founders";
@@ -86,6 +86,7 @@ export const useCases: UseCase[] = [
           "It is the most direct way to reach people who care about crypto right now. Add those accounts as **source profiles**, and the [auto follow](/features/twitter-auto-follow) autopilot follows their **newest followers** first, because they are active today. Everyone else is scored from 1 to 99 for follow-back and followed only above your minimum, 55 by default.",
           "The biggest accounts also attract bots and people who never follow back, so mix one or two of them with mid-sized accounts in your exact lane, or press **Find sources for me**. The **source leaderboard** shows each source's follow-back rate, retention and cost, so you keep the ones that work.",
           "Safety checks skip private accounts, accounts without a photo or posts, giant accounts and bios that match your exclude keywords. Scored candidates must also be at least 30 days old and active in the last 45 days, by default. With **Premium**, a post's replies, reposts and likes, searches, #hashtags and X Lists can be sources too.",
+          "To see who those big accounts follow next, add them to the [account watcher](/features/twitter-following-tracker) in [All Tools](/features/twitter-toolkit). It alerts you to their new follows: 3 accounts every 24 hours on the free plan, 50 every 6 hours on Premium.",
         ],
       },
       {
@@ -122,7 +123,7 @@ export const useCases: UseCase[] = [
         id: "kols-projects-communities",
         heading: "How should KOLs, project accounts and communities use it?",
         paragraphs: [
-          "**KOLs** grow on analysis and replies, so the AI Reply Assistant and a strong pinned thread matter most. **Project accounts** grow on clear updates and trust, so a steady posting queue and a lean following count for more than follow volume. **Community accounts** can follow their own members with List follow.",
+          "**KOLs** grow on analysis and replies, so the AI Reply Assistant and a strong pinned thread matter most. **Project accounts** grow on clear updates and trust, so a steady posting queue and a lean following count for more than follow volume, and the [mention monitor](/features/twitter-mention-tracker) can watch your $cashtag every hour. **Community accounts** can follow their own members with List follow.",
           "Running a project account next to a founder's? Every GrowX account links 2 X usernames for free, and a workspace per X account is Premium. Scheduled posts go out only as the account they were written for, and approved replies only from the account they were approved on.",
         ],
       },
@@ -149,7 +150,7 @@ export const useCases: UseCase[] = [
         text: "Check **Who followed back** and the source leaderboard, replace sources that bring nobody and clean up non-followers at a safe pace.",
       },
     ],
-    features: ["twitter-auto-follow", "twitter-list-follow", "twitter-reply-targets", "twitter-analytics", "twitter-unfollow-tool"],
+    features: ["twitter-auto-follow", "twitter-list-follow", "twitter-reply-targets", "twitter-analytics", "twitter-toolkit"],
     tools: ["/tools/twitter-shadowban-checker", "/tools/twitter-follower-ratio-calculator", "/tools/twitter-bio-generator"],
     posts: ["twitter-reply-strategy", "mass-follow-twitter-limits", "how-to-build-a-twitter-follow-list", "twitter-lists-guide", "twitter-engagement-groups"],
     faq: [
@@ -178,7 +179,7 @@ export const useCases: UseCase[] = [
         a: byCard("Yes. Premium is prepaid in crypto through NOWPayments: $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime ($29.99 for the first 100 lifetime buyers). Nothing renews by itself.", "Yes. Premium can be prepaid in crypto through NOWPayments: $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime ($29.99 for the first 100 lifetime buyers), and nothing renews by itself. It can also be paid by card through Freemius, where monthly and yearly renew until you cancel."),
       },
     ],
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-03",
   },
   {
     slug: "new-x-account",

@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 const SIZES: Record<string, [number, number]> = {
   "/screens/overview-251.webp": [1280, 614],
-  "/screens/marquee.webp": [1400, 560],
+  "/screens/promo-260.webp": [1400, 560],
 };
 
 /** Shots whose right-hand callout column (incl. "Always safe") is cropped away. */

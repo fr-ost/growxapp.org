@@ -6,7 +6,7 @@ export const contentType = OG_TYPE;
 
 export default function Image() {
   return ogImage({
-    kicker: "GrowX · Press kit",
+    kicker: "Press kit",
     title: "GrowX at a glance.",
     subtitle: "Facts, logos, screenshots and descriptions for writing about GrowX, the X (Twitter) growth extension.",
     chips: ["Fact sheet", "Logos", "Screenshots"],

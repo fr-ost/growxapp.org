@@ -1030,7 +1030,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
     /GX-20261018-EEEEEEEE/.test(inv) && /PAID/.test(inv) && /Shahriar Ahmed Tushar/.test(inv) && /Founder, GrowX/i.test(inv) && /Unique Labs/.test(inv) && !/Co-founder/i.test(inv) && /GrowX, a Product of Unique Labs\./.test(inv) && /Rajshahi, Bangladesh 6205/i.test(inv) &&
     /admin@example\.com/.test(inv) && /Premium Lifetime \(Early Bird\)/.test(inv) && /29\.99 USD/.test(inv) && /Paid in full/.test(inv) && /Never \(lifetime\)/.test(inv) &&
     /NOWPayments · USD/.test(inv) && !/crypto/i.test(inv) && /support@growxapp\.org/.test(inv) && /Refunds can be requested within 14 days/.test(inv) && /Terms and conditions/i.test(inv) &&
-    (await ap.locator("[data-testid=invoice] img[alt='GrowX logo']").count()) === 1, inv.slice(0, 300).replace(/\s+/g, " "));
+    (await ap.locator("[data-testid=invoice] img[alt='GrowX']").count()) === 1, inv.slice(0, 300).replace(/\s+/g, " "));
   const pdf = await ap.pdf({ format: "A4", printBackground: true, preferCSSPageSize: true });
   writeFileSync(OUT + "invoice.pdf", pdf);
   const pdfPages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;

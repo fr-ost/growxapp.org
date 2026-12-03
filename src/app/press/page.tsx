@@ -36,7 +36,7 @@ const shots = [
   { src: "/screens/studio-251.webp", name: "AI Creator Studio: composer and GrowX AI" },
   { src: "/screens/analytics-251.webp", name: "Analytics: posts and best time" },
   { src: "/screens/followers-251.webp", name: "Analytics: new followers and unfollowers" },
-  { src: "/screens/marquee.webp", name: "Promo banner (1400 x 560)" },
+  { src: "/screens/promo-260.webp", name: "Promo banner (1400 x 560)" },
 ];
 
 /** Used only if the page has no date in src/content/page-dates.json yet. */
@@ -73,7 +73,7 @@ export default function PressPage() {
     { label: "Launched", value: site.launchDate ? formatPostDate(site.launchDate) : "", show: !!site.launchDate },
     { label: "Platforms", value: "Desktop Chrome 116 or newer, on Windows, macOS, Linux and ChromeOS. Chrome must be running for scheduled posts and the autopilot." },
     { label: "Languages", value: `${LANGUAGES.length} languages in the extension: ${LANGUAGES.map((l) => l.english).join(", ")}. It picks the browser's language.` },
-    { label: "Main features", value: "Smart auto follow, List follow, a post and thread scheduler, the GrowX AI writer, the AI Reply Assistant, analytics with a Growth Score, an unfollower tracker and cleanup." },
+    { label: "Main features", value: "Smart auto follow, List follow, a post and thread scheduler, the GrowX AI writer, the AI Reply Assistant, analytics with a Growth Score and Audience, an unfollower tracker and cleanup, plus All Tools: eleven tools for watching accounts, mentions, exports, follower cleanup, deleting old posts, X Lists, bookmarks and giveaways." },
     { label: "Free plan", value: PLAN_SUMMARY.FREE },
     {
       label: "Premium",
@@ -188,19 +188,26 @@ export default function PressPage() {
 
       <Section className="bg-surface-2" id="brand-assets">
         <Container>
-          <SectionHeading eyebrow="Brand assets" title="Logo, badge and screenshots" />
+          <SectionHeading eyebrow="Brand assets" title="Logo, badge and screenshots">
+            Use the logo files as they are: no stretching, rotating, recoloring, outlines or shadows, and never retype the wordmark. Use the light-background version on light colors, the dark-background version on dark ones, and the icon on its own at small sizes. The main brand color is Ember Red, #F43F5E.
+          </SectionHeading>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { src: "/logo.svg", name: "Logo (SVG)", w: 72, h: 72 },
-              { src: "/icon.png", name: "Icon (PNG, 128 x 128)", w: 72, h: 72 },
+              { src: "/brand/growx-logo-horizontal-onlight.svg", name: "Logo for light backgrounds (SVG)", w: 125, h: 32 },
+              { src: "/brand/growx-logo-horizontal-ondark.svg", name: "Logo for dark backgrounds (SVG)", w: 125, h: 32, dark: true },
+              { src: "/brand/growx-logo-horizontal-onlight.png", name: "Logo (PNG, 1173 x 300)", w: 125, h: 32 },
+              { src: "/brand/growx-icon.svg", name: "Icon (SVG)", w: 64, h: 64 },
+              { src: "/brand/growx-icon-1024.png", name: "Icon (PNG, 1024 x 1024)", w: 64, h: 64 },
               { src: "/badges/growx-badge.svg", name: "Badge (SVG)", w: 140, h: 36 },
             ].map((a, i) => (
               <li key={a.src} className="reveal lift flex items-center gap-5 rounded-3xl border border-hairline bg-white p-5 shadow-hair" style={stagger(i % 3)}>
                 <div
                   data-tilt="3"
-                  className="grid h-24 w-40 shrink-0 place-items-center rounded-2xl ring-1 ring-hairline-strong [background:repeating-conic-gradient(#f1ecee_0_25%,#fff_0_50%)_0_0/16px_16px]"
+                  className={`grid h-24 w-40 shrink-0 place-items-center rounded-2xl ring-1 ring-hairline-strong ${
+                    a.dark ? "bg-ink" : "[background:repeating-conic-gradient(#f1ecee_0_25%,#fff_0_50%)_0_0/16px_16px]"
+                  }`}
                 >
-                  <Image src={a.src} alt={`GrowX ${a.name}`} width={a.w} height={a.h} className="rounded-2xl" />
+                  <Image src={a.src} alt={`GrowX ${a.name}`} width={a.w} height={a.h} />
                 </div>
                 <div className="min-w-0">
                   <p className="font-bold">{a.name}</p>

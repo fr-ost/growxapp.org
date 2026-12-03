@@ -7,7 +7,7 @@ export const contentType = OG_TYPE;
 
 export default function Image() {
   return ogImage({
-    kicker: "GrowX · Refunds",
+    kicker: "Refunds",
     title: "Refund policy",
     subtitle: byCard("How refunds work for GrowX Premium, paid in crypto and prepaid, with no automatic renewal.", "How refunds and cancellations work for GrowX Premium, paid by card or in crypto."),
     chips: byCard(["Prepaid", "No auto-renew", "Paid in crypto"], ["Cancel any time", "Card or crypto", "14-day refund window"]),

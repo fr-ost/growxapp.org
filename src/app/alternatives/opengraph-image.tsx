@@ -7,7 +7,7 @@ export const contentType = OG_TYPE;
 
 export default function Image() {
   return ogImage({
-    kicker: "GrowX · Alternatives",
+    kicker: "Alternatives",
     title: "Looking for an alternative? Compare GrowX.",
     subtitle: "What each X tool does well, where GrowX differs and who should pick which.",
     chips: alternativePages.map((a) => `${a.name} alternative`),

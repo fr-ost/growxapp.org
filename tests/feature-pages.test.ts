@@ -19,6 +19,8 @@ const PRIMARY: Record<string, string> = {
   "twitter-reply-targets": "AI Twitter Reply Generator",
   // List follow cannot read X Lists, so the title uses the truthful "a list of Twitter accounts" (SEO_CHANGES.md).
   "twitter-list-follow": "Follow a List of Twitter Accounts",
+  // All Tools (2.6.0): row 26 of docs/keyword-map.md.
+  "twitter-toolkit": "Twitter Tools Extension",
 };
 
 /** The primary keyword each feature page's hub card (its blurb) carries once (docs/keyword-map.md, Task 5). */
@@ -31,6 +33,7 @@ const HUB_KEYWORD: Record<string, string> = {
   "ai-tweet-writer": "AI tweet generator",
   "twitter-reply-targets": "AI Twitter reply generator",
   "twitter-list-follow": "follow a list of Twitter accounts",
+  "twitter-toolkit": "Twitter tools",
 };
 
 describe("feature landing pages (A5)", () => {

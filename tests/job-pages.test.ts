@@ -89,8 +89,12 @@ describe("job pages (SEO gap fix, Task 2)", () => {
       for (const i of g.items) expect([getLanding(i.slug)?.page.nav, featureNav.find((f) => f.slug === i.slug)?.label], i.slug).toContain(i.label);
   });
 
-  it("every job page is in the sitemap", () => {
-    const urls = sitemap().map((e) => e.url);
-    for (const s of JOB_SLUGS) expect(urls.some((u) => u.endsWith(`/features/${s}`)), s).toBe(true);
+  it("every job page is in the sitemap, with a real Updated date (scripts/page-dates.mjs)", () => {
+    const entries = sitemap();
+    for (const s of JOB_SLUGS) {
+      const entry = entries.find((e) => e.url.endsWith(`/features/${s}`));
+      expect(entry, s).toBeDefined();
+      expect(String(entry?.lastModified ?? ""), `${s} lastModified`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
   });
 });

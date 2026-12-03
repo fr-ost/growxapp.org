@@ -1,51 +1,43 @@
 #!/usr/bin/env node
 /**
- * Builds the site icons from public/logo.svg (run after changing the logo, then commit the results):
- *   public/favicon.ico            16, 32 and 48 px (PNG entries)
- *   public/apple-touch-icon.png   180 px, full-bleed square (iOS rounds the corners itself)
- *   public/icon-192.png, icon-512.png           the logo as drawn (rounded corners)
- *   public/icon-maskable-512.png  full-bleed, logo scaled into the 80% safe zone
+ * Copies the site icons and logo files from the GrowX logo pack (unzipped), then commit the results:
+ *   node scripts/make-icons.mjs path/to/GrowX-logo
+ *
+ *   public/favicon.ico, icon.svg, apple-touch-icon.png       png/favicon (the pack's own website mapping)
+ *   public/icon-192.png, icon-512.png, icon-maskable-512.png png/favicon android-chrome-192/512, maskable-icon-512
+ *   public/logo.svg, public/icon.png (128 px)                 svg/icon/growx-icon.svg
+ *   public/brand/                                             lockups, wordmarks, icons and the press kit PNGs
+ *
+ * The badge (public/badges/growx-badge.svg) nests the white lockup: redraw it by hand if the lockup changes.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
 import sharp from "sharp";
 
-const pub = new URL("../public/", import.meta.url);
-const logo = readFileSync(new URL("logo.svg", pub), "utf8");
-const square = logo.replaceAll('rx="33.28"', 'rx="0"');
-const inner = logo.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
-const maskable = logo.replace(
-  inner,
-  `<rect width="128" height="128" fill="#E11D2E"/><rect width="128" height="128" fill="url(#gx128bg)"/><g transform="translate(12.8 12.8) scale(0.8)">${inner.replace(/<defs>[\s\S]*?<\/defs>/, "")}</g>`,
-).replace("<svg ", "<svg ").replace(/(<svg[^>]*>)/, `$1${inner.match(/<defs>[\s\S]*?<\/defs>/)[0]}`);
-
-const png = (svg, size) => sharp(Buffer.from(svg), { density: 72 * Math.ceil(size / 128) * 2 }).resize(size, size).png().toBuffer();
-
-function ico(images) {
-  const header = Buffer.alloc(6);
-  header.writeUInt16LE(0, 0);
-  header.writeUInt16LE(1, 2);
-  header.writeUInt16LE(images.length, 4);
-  let offset = 6 + 16 * images.length;
-  const entries = images.map(({ size, data }) => {
-    const e = Buffer.alloc(16);
-    e.writeUInt8(size >= 256 ? 0 : size, 0);
-    e.writeUInt8(size >= 256 ? 0 : size, 1);
-    e.writeUInt8(0, 2);
-    e.writeUInt8(0, 3);
-    e.writeUInt16LE(1, 4);
-    e.writeUInt16LE(32, 6);
-    e.writeUInt32LE(data.length, 8);
-    e.writeUInt32LE(offset, 12);
-    offset += data.length;
-    return e;
-  });
-  return Buffer.concat([header, ...entries, ...images.map((i) => i.data)]);
+const pack = process.argv[2];
+if (!pack || !existsSync(join(pack, "svg/icon/growx-icon.svg"))) {
+  console.error("Usage: node scripts/make-icons.mjs path/to/GrowX-logo (the unzipped logo pack, with svg/ and png/ folders)");
+  process.exit(1);
 }
+const pub = new URL("../public/", import.meta.url).pathname;
+const copy = (from, to) => copyFileSync(join(pack, from), join(pub, to));
 
-const sizes = [16, 32, 48];
-writeFileSync(new URL("favicon.ico", pub), ico(await Promise.all(sizes.map(async (size) => ({ size, data: await png(logo, size) })))));
-writeFileSync(new URL("apple-touch-icon.png", pub), await png(square, 180));
-writeFileSync(new URL("icon-192.png", pub), await png(logo, 192));
-writeFileSync(new URL("icon-512.png", pub), await png(logo, 512));
-writeFileSync(new URL("icon-maskable-512.png", pub), await png(maskable, 512));
-console.log("Icons written to public/.");
+copy("png/favicon/favicon.ico", "favicon.ico");
+copy("png/favicon/favicon.svg", "icon.svg");
+copy("png/favicon/apple-touch-icon.png", "apple-touch-icon.png");
+copy("png/favicon/android-chrome-192.png", "icon-192.png");
+copy("png/favicon/android-chrome-512.png", "icon-512.png");
+copy("png/favicon/maskable-icon-512.png", "icon-maskable-512.png");
+copy("svg/icon/growx-icon.svg", "logo.svg");
+
+mkdirSync(join(pub, "brand"), { recursive: true });
+for (const f of ["growx-icon.svg", "growx-icon-small.svg"]) copy(`svg/icon/${f}`, `brand/${f}`);
+for (const v of ["onlight", "ondark", "white"]) copy(`svg/lockup/growx-logo-horizontal-${v}.svg`, `brand/growx-logo-horizontal-${v}.svg`);
+for (const v of ["onlight", "ondark"]) copy(`svg/lockup/growx-logo-stacked-${v}.svg`, `brand/growx-logo-stacked-${v}.svg`);
+for (const v of ["onlight", "ondark", "white"]) copy(`svg/wordmark/growx-wordmark-${v}.svg`, `brand/growx-wordmark-${v}.svg`);
+copy("svg/mark/growx-mark-onlight.svg", "brand/growx-mark-onlight.svg");
+copy("png/chrome-web-store/icon-1024.png", "brand/growx-icon-1024.png");
+for (const v of ["onlight", "ondark"]) copy(`png/logo/growx-logo-horizontal-${v}.png`, `brand/growx-logo-horizontal-${v}.png`);
+
+await sharp(join(pub, "brand/growx-icon.svg"), { density: 288 }).resize(128, 128).png({ compressionLevel: 9 }).toFile(join(pub, "icon.png"));
+console.log("Icons and brand files copied to public/. If the white lockup changed, update src/lib/brand-svg.ts and the badge (tests/brand.test.ts checks the lockup).");

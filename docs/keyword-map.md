@@ -9,7 +9,7 @@ followers", "Twitter?" matches "twitter"), and the small words "on", "for" and "
 in the title, the H1, the first paragraph and the meta description; its second row's keyword sits in an H2 (and, where
 the action says so, in the title as a variant or in an FAQ).
 
-Created 29 Nov 2026 (branch `seo-keywords`). Current title = the live title before this change.
+Created 29 Nov 2026 (branch `seo-keywords`). Current title = the live title before this change. Rows 26 to 36: the All Tools pages added for extension 2.6.0 (3 Dec 2026).
 
 | # | Primary keyword | Secondary keywords | Owner page | Action | Current title | New title |
 |---|---|---|---|---|---|---|
@@ -38,6 +38,17 @@ Created 29 Nov 2026 (branch `seo-keywords`). Current title = the live title befo
 | 23 | twitter follow limit per day | does twitter have a follow limit, twitter follow limit reached, twitter follow limit 7500 | /blog/mass-follow-twitter-limits | Optimize with official facts | Twitter (X) Follow Limit Per Day: How Many Is Safe? \| GrowX | Twitter Follow Limit Per Day: How Many Is Safe? \| GrowX |
 | 24 | how to grow on x | how to grow on x 2026, how to grow on x fast, how to grow x account | /blog/how-to-grow-on-x | New post | (new) | How to Grow on X in 2026: A Simple, Safe Plan \| GrowX |
 | 25 | reply guy strategy | reply guy twitter, how to get followers by replying | /blog/twitter-reply-strategy | Retitle | Twitter Reply Strategy: Get Followers by Replying \| GrowX | Reply Guy Strategy on X: Get Followers by Replying \| GrowX |
+| 26 | twitter tools extension | x tools extension, twitter tools chrome extension, twitter toolkit | /features/twitter-toolkit | New page (2.6.0) | (new) | Twitter Tools Extension: 11 X Tools in One Place \| GrowX |
+| 27 | twitter following tracker | see who someone follows on twitter, twitter follow tracker | /features/twitter-following-tracker | New page (2.6.0) | (new) | Twitter Following Tracker: See Who They Follow \| GrowX |
+| 28 | twitter mention tracker | x mention tracker, twitter keyword alerts | /features/twitter-mention-tracker | New page (2.6.0) | (new) | Twitter Mention Tracker and Keyword Alerts \| GrowX |
+| 29 | remove followers on twitter | remove bot followers twitter, remove followers on x | /features/remove-twitter-followers | New page (2.6.0) | (new) | Remove Followers on Twitter Without Blocking \| GrowX |
+| 30 | delete old tweets | bulk delete tweets, auto delete tweets | /features/delete-old-tweets | New page (2.6.0) | (new) | Delete Old Tweets in Bulk, With a Backup First \| GrowX |
+| 31 | bulk schedule tweets | schedule tweets from csv, twitter csv scheduler | /features/bulk-schedule-tweets | New page (2.6.0) | (new) | Bulk Schedule Tweets From a CSV File \| GrowX |
+| 32 | export twitter followers | export twitter followers to excel, export x followers to csv | /features/export-twitter-followers | New page (2.6.0) | (new) | Export Twitter Followers to CSV or Excel \| GrowX |
+| 33 | twitter list manager | x list manager, add members to twitter list | /features/twitter-list-manager | New page (2.6.0) | (new) | Twitter List Manager: Bulk Add to X Lists \| GrowX |
+| 34 | twitter bookmarks manager | export twitter bookmarks, search x bookmarks | /features/twitter-bookmarks-manager | New page (2.6.0) | (new) | Twitter Bookmarks Manager: Search and Export \| GrowX |
+| 35 | twitter giveaway picker | twitter giveaway winner picker, random winner picker for x | /features/twitter-giveaway-picker | New page (2.6.0) | (new) | Twitter Giveaway Picker: Random Winners, Your Rules \| GrowX |
+| 36 | twitter circle generator | x circle generator, twitter interaction circle | /features/twitter-circle-generator | New page (2.6.0) | (new) | Twitter Circle Generator: Your Top Interactions \| GrowX |
 
 ## Other owners kept on purpose
 
@@ -78,3 +89,14 @@ position here. "-" means not in the data yet.
 | 23 | twitter follow limit per day | - | - | - | - |
 | 24 | how to grow on x | - | - | - | - |
 | 25 | reply guy strategy | - | - | - | - |
+| 26 | twitter tools extension | - | - | - | - |
+| 27 | twitter following tracker | - | - | - | - |
+| 28 | twitter mention tracker | - | - | - | - |
+| 29 | remove followers on twitter | - | - | - | - |
+| 30 | delete old tweets | - | - | - | - |
+| 31 | bulk schedule tweets | - | - | - | - |
+| 32 | export twitter followers | - | - | - | - |
+| 33 | twitter list manager | - | - | - | - |
+| 34 | twitter bookmarks manager | - | - | - | - |
+| 35 | twitter giveaway picker | - | - | - | - |
+| 36 | twitter circle generator | - | - | - | - |

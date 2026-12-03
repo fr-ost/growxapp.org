@@ -7,14 +7,27 @@ import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
 import { GROUP_DEMO } from "@/components/motion/demos/demo-map";
 import { LazyDemo } from "@/components/motion/demos/lazy-demo";
+import { Screenshot } from "@/components/marketing/screenshot";
 import { ScrollSpy } from "@/components/motion/scroll-spy";
 import { stagger } from "@/components/motion/stagger";
 import { Container, Section, SectionHeading } from "@/components/ui/primitives";
 import { featureGroups } from "@/config/features";
 import type { FeatureIcon } from "@/content/feature-types";
 
-/** Illustrative demos for the sticky group column: loaded in the browser at lg and up only, where the column shows them. */
-const groupDemos = Object.fromEntries(featureGroups.map((g) => [g.id, <LazyDemo key={g.id} name={GROUP_DEMO[g.id]} size="md" minWidth={1024} />]));
+/**
+ * Illustrative demos for the sticky group column: loaded in the browser at lg and up only, where the column shows them.
+ * All Tools (2.6.0) has no animated demo: it shows the real All Tools page (a lazy image in a column hidden below lg).
+ */
+const groupDemos = Object.fromEntries(
+  featureGroups.map((g) => [
+    g.id,
+    g.id === "tools" ? (
+      <Screenshot key={g.id} src="/screens/tools-260.webp" alt="The GrowX All Tools page: List follow, Audience exporter, Giveaway picker and My X Circle tiles with their plan badges" sizes="(min-width: 1024px) 480px, 1px" />
+    ) : (
+      <LazyDemo key={g.id} name={GROUP_DEMO[g.id]} size="md" minWidth={1024} />
+    ),
+  ]),
+);
 
 export type HubGroup = { id: string; label: string; summary: string; items: { href: string; icon: FeatureIcon; label: string; blurb: string }[] };
 

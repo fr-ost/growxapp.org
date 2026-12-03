@@ -33,7 +33,7 @@ export const featureMenu: readonly { id: JobGroup; label: string; summary: strin
   {
     id: "cleanup",
     label: "Unfollow and cleanup",
-    summary: "See who left, and clear out non-followers and inactive accounts safely.",
+    summary: "See who left, clear out non-followers and bot followers, and delete old posts safely.",
     items: [
       { slug: "twitter-unfollow-tool", label: "Unfollow tool" },
       { slug: "twitter-unfollower-tracker", label: "Unfollower tracker" },
@@ -42,6 +42,8 @@ export const featureMenu: readonly { id: JobGroup; label: string; summary: strin
       { slug: "mass-unfollow-twitter", label: "Mass unfollow" },
       { slug: "twitter-follow-back-checker", label: "Follow back checker" },
       { slug: "twitter-follower-tracker", label: "Follower tracker" },
+      { slug: "remove-twitter-followers", label: "Remove followers" },
+      { slug: "delete-old-tweets", label: "Delete old tweets" },
     ],
   },
   {
@@ -55,6 +57,7 @@ export const featureMenu: readonly { id: JobGroup; label: string; summary: strin
       { slug: "twitter-thread-scheduler", label: "Thread scheduler" },
       { slug: "best-time-to-post-on-twitter", label: "Best time to post" },
       { slug: "x-reply-buttons", label: "AI reply buttons" },
+      { slug: "bulk-schedule-tweets", label: "Bulk schedule (CSV)" },
     ],
   },
   {
@@ -66,6 +69,21 @@ export const featureMenu: readonly { id: JobGroup; label: string; summary: strin
       { slug: "twitter-audience-quality", label: "Audience quality" },
       { slug: "twitter-top-fans", label: "Top fans" },
       { slug: "manage-multiple-x-accounts", label: "Multiple X accounts" },
+    ],
+  },
+  {
+    id: "tools",
+    label: "All Tools",
+    summary: "Watch accounts and mentions, export lists, manage X Lists and run giveaways.",
+    items: [
+      { slug: "twitter-toolkit", label: "All Tools" },
+      { slug: "twitter-following-tracker", label: "Account watcher" },
+      { slug: "twitter-mention-tracker", label: "Mention tracker" },
+      { slug: "export-twitter-followers", label: "Export followers" },
+      { slug: "twitter-list-manager", label: "X List manager" },
+      { slug: "twitter-bookmarks-manager", label: "Bookmarks manager" },
+      { slug: "twitter-giveaway-picker", label: "Giveaway picker" },
+      { slug: "twitter-circle-generator", label: "My X Circle" },
     ],
   },
 ];

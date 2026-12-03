@@ -113,6 +113,10 @@ for (const slug of slugsIn("src/content/feature-pages.ts")) dates[`/features/${s
 if (existsSync(`${root}src/content/job-pages.ts`)) {
   for (const slug of slugsIn("src/content/job-pages.ts")) dates[`/features/${slug}`] = entryDate("src/content/job-pages.ts", slug);
 }
+// One file per page (the All Tools pages added for extension 2.6.0): the file's own date. The file name is the slug.
+for (const f of filesIn("src/content/tool-pages").filter((f) => f.endsWith(".ts"))) {
+  dates[`/features/${f.split("/").pop().replace(/\.ts$/, "")}`] = fileDate(f);
+}
 if (existsSync(`${root}src/content/alternatives.ts`)) {
   for (const slug of slugsIn("src/content/alternatives.ts")) dates[`/alternatives/${slug}`] = entryDate("src/content/alternatives.ts", slug);
 }

@@ -152,7 +152,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Is GrowX safe for my X account?",
-        a: "No tool can promise zero risk; X makes its own decisions. GrowX is built to behave like a careful person: random delays, breaks, hourly and daily caps, optional active hours and warm-up, a following-cap guard, an automatic slow-down after any X warning, and an emergency stop with Alt+Shift+S. Start new accounts on the free Slow pace.",
+        a: "No tool can promise zero risk; X makes its own decisions. GrowX is built to behave like a careful person: random delays, breaks, hourly and daily caps, optional active hours and warm-up, an automatic slow-down after any X warning, a rest of a few hours whenever X refuses a follow, and an emergency stop with Alt+Shift+S. Start new accounts on the free Slow pace.",
         more: { href: "/blog/mass-follow-twitter-limits", label: "How to follow safely" },
       },
       {
@@ -170,7 +170,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Why did auto follow stop following people?",
-        a: "Common reasons: you reached the daily or hourly cap, you are outside your active hours, the following-cap guard stopped it near X's following limit (GrowX's estimate: 5,000, or about 10% above your follower count), X showed a warning, or you were signed out. The popup shows the current state and when it will continue.",
+        a: "Common reasons: you reached the daily or hourly cap, you are outside your active hours, X refused a follow (GrowX then rests and tries again a few hours later), X showed a warning, or you were signed out. The popup shows the current state and when it will continue.",
         more: { href: "/tools/twitter-follower-ratio-calculator", label: "Check your following limit" },
       },
     ],
@@ -223,7 +223,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "What analytics does GrowX show?",
-        a: "Views, likes, reposts, replies, bookmarks and engagement rate for your recent posts, which topics and formats work best, your best time to post and your top fans. Premium adds which posts brought followers, follower quality and a weekly report.",
+        a: "Views, likes, reposts, replies, bookmarks and engagement rate for your recent posts, which topics and formats work best, your best time to post, your top fans and, since version 2.6.0, Audience: where your followers are and how real they look, worked out on your computer. Premium adds which posts brought followers, follower quality and a weekly report.",
         more: { href: "/features/twitter-analytics", label: "Analytics" },
       },
       {
@@ -249,6 +249,47 @@ export const faqGroups: FaqGroup[] = [
         q: "Will automatic cleanup unfollow people I followed myself?",
         a: "No. Automatic cleanup only unfollows accounts GrowX followed for you that did not follow back after 2, 5 or 7 days. It never touches accounts you followed yourself or imported.",
       },
+      {
+        q: "Can GrowX remove followers or bot followers?",
+        a: "Yes, since version 2.6.0. Followers cleanup in All Tools removes, blocks or mutes the followers you pick, such as likely bots or inactive accounts, after a preview. Remove uses X's own Remove follower: they stop following you and are not blocked. The free plan handles 50 accounts per run, Premium 1,000, at a careful pace of at most 150 removals a day.",
+        more: { href: "/features/remove-twitter-followers", label: "Remove followers" },
+      },
+      {
+        q: "Can GrowX delete my old tweets?",
+        a: "Yes, since version 2.6.0. Delete and clean history deletes posts and replies, undoes reposts and removes likes from your profile after a backup step, and can read your X archive on your computer to reach older posts. Deleting on X is permanent. Free: 100 items per run from your profile and 200 posts per run from your archive. Premium: 5,000 and 10,000, plus Auto-delete, which you turn on yourself.",
+        more: { href: "/features/delete-old-tweets", label: "Delete old tweets" },
+      },
+    ],
+  },
+  {
+    id: "all-tools",
+    title: "All Tools",
+    items: [
+      {
+        q: "What is All Tools in GrowX?",
+        a: "A page in the GrowX extension, new in version 2.6.0, with eleven tools: List follow, Audience exporter, Giveaway picker, My X Circle, Export center, Followers cleanup, Delete and clean history, Account watcher, Mention and keyword monitor, X List manager and Bookmarks manager. The Audience exporter is Premium; the other ten are free with limits. Every change they make on X goes through one safety engine with its own pace for each action.",
+        more: { href: "/features/twitter-toolkit", label: "All Tools" },
+      },
+      {
+        q: "Can GrowX track who another account follows?",
+        a: "Yes. The Account watcher checks the accounts you choose and alerts you when they follow or unfollow someone: 3 accounts every 24 hours on the free plan, 50 every 6 hours on Premium. It runs in the background only while Chrome is open and you are signed in to x.com, so it is not real time.",
+        more: { href: "/features/twitter-following-tracker", label: "Account watcher" },
+      },
+      {
+        q: "Can GrowX alert me when someone mentions me on X?",
+        a: "Yes. The Mention and keyword monitor checks X's Latest search for your mentions, keywords, phrases, hashtags or $cashtags and sends grouped alerts: 2 monitors checked every hour on the free plan, 25 every 15 minutes on Premium. It only reads; it never replies for you.",
+        more: { href: "/features/twitter-mention-tracker", label: "Mention tracker" },
+      },
+      {
+        q: "Can I export my X followers to a CSV file?",
+        a: "Yes. The Export center exports followers, following, unfollowers and other people lists as a CSV that opens in Excel, Google Sheets or Numbers. Free exports the first 500 rows of a list; Premium exports all rows and adds the Audience exporter for the followers of any public account.",
+        more: { href: "/features/export-twitter-followers", label: "Export followers" },
+      },
+      {
+        q: "Can GrowX pick a random giveaway winner on X?",
+        a: "Yes. The Giveaway picker reads a post's replies, reposts, quotes and likes (likes only on your own posts), applies your rules with one entry per person and draws 1 to 100 winners plus backups with the browser's cryptographic random numbers. GrowX never contacts winners: you announce them.",
+        more: { href: "/features/twitter-giveaway-picker", label: "Giveaway picker" },
+      },
     ],
   },
   {
@@ -261,7 +302,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Where is my data stored?",
-        a: "Your settings, sources, queue, posts, history and analytics are stored in your browser. GrowX does not upload your X data; the one optional exception is TwitterScore on Home, which sends only your @username to twitterscore.io once a day and can be turned off in Settings. Optional Chrome sync uses Chrome's own sync storage, and you can export a backup file at any time.",
+        a: "Your settings, sources, queue, posts, history and analytics are stored in your browser. GrowX does not upload your X data, and the tools in All Tools (watch lists, the mention inbox, exports) keep what they find in your browser too. Optional Chrome sync uses Chrome's own sync storage, and you can export a backup file at any time.",
         more: { href: "/privacy", label: "Privacy policy" },
       },
       {

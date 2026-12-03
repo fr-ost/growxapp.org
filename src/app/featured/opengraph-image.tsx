@@ -6,7 +6,7 @@ export const contentType = OG_TYPE;
 
 export default function Image() {
   return ogImage({
-    kicker: "GrowX · Featured on",
+    kicker: "Featured on",
     title: "GrowX on Product Hunt.",
     subtitle: "GrowX, the Chrome extension for X (Twitter) growth, is featured on Product Hunt.",
     chips: ["Product Hunt"],

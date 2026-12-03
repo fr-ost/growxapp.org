@@ -4,7 +4,7 @@ import type { Block, Post } from "./posts";
  * The "how to grow on X" pillar guide (docs/keyword-map.md, row 24): one answer-first post that owns "how to grow on
  * X" and sends readers to the followers pillar (how-to-get-more-followers-on-twitter), the 30-day plan and the follow
  * limit guide instead of repeating them. It does not target "how to get more followers".
- * Rules as in posts.ts: GrowX claims match docs/PRODUCT_FACTS.md (extension v2.5.1) and src/config/features.ts. X's
+ * Rules as in posts.ts: GrowX claims match docs/PRODUCT_FACTS.md (extension v2.6.0) and src/config/features.ts. X's
  * own limits are described without numbers, because X does not publish them. No invented statistics, testimonials or
  * result promises; made-up examples are labelled as made up. Questions live in the post's `faq` field (rendered once
  * by the page, with FAQPage structured data).

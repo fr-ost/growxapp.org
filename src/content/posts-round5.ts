@@ -432,7 +432,7 @@ export const round5Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-03",
     readMinutes: 8,
     related: ["twitter-follower-ratio", "who-unfollowed-me-on-twitter", "mass-follow-twitter-limits"],
     sections: [
@@ -442,7 +442,7 @@ export const round5Posts: Post[] = [
         blocks: [
           p("Over the years almost every following list fills up with accounts that went quiet: people who left X, side projects that ended, brands that stopped posting, accounts made for a single event. They don't clutter your feed, because they don't post. They still cost you something:"),
           ul(
-            "**Room under X's following limit.** X limits how many accounts you can follow in total, and X does not publish an exact number for every account. GrowX's own guard pauses at 5,000 following, or about 10% above your follower count; see where you stand with the free [follower ratio calculator](/tools/twitter-follower-ratio-calculator).",
+            "**Room under X's following limit.** X limits how many accounts you can follow in total, and X does not publish an exact number for every account. A common estimate is 5,000 following, or about 10% above your follower count; see where you stand with the free [follower ratio calculator](/tools/twitter-follower-ratio-calculator).",
             "**A ratio that looks worse than it is.** Visitors see your following count next to your followers. Hundreds of dead follows widen the gap for no benefit. More in [Twitter follower ratio explained](/blog/twitter-follower-ratio).",
             "**A following list that no longer reflects you.** Who you follow is public. A list full of abandoned accounts says less about your interests than a current one.",
             "**Accounts that can change hands.** An abandoned account can later be taken over or renamed and start posting things you'd rather not have in your following list.",
@@ -537,7 +537,7 @@ export const round5Posts: Post[] = [
         heading: "What about inactive followers?",
         blocks: [
           p("Cleanup works on the accounts **you** follow. Inactive accounts that follow **you** are a different question, and usually a smaller one: they simply never see your posts, so the main cost is a follower count that overstates your real audience a little."),
-          p("If you want to know how many there are, **Follower quality** (Premium) in GrowX Analytics sorts your newest followers, on request, into real and active, inactive (90+ days), likely bots and private accounts. GrowX doesn't remove followers for you. X has its own option to remove a follower; check X's Help Center for how it works today. For most accounts, writing for the active followers is a better use of time than removing the quiet ones."),
+          p("If you want to know how many there are, **Follower quality** (Premium) in GrowX Analytics sorts your newest followers, on request, into real and active, inactive (90+ days), likely bots and private accounts. Since version 2.6.0, [Followers cleanup](/features/remove-twitter-followers) in GrowX's All Tools can also remove the followers you pick, after a preview, with X's own Remove follower: they stop following you and are not blocked. For most accounts, writing for the active followers is a better use of time than removing the quiet ones."),
         ],
       },
       {

@@ -44,7 +44,7 @@ const csp = [
   "frame-ancestors 'none'",
 ].join("; ");
 
-/** Screenshots and badges never change in place: a new image gets a new file name, so a year-long immutable cache is safe. */
+/** Screenshots never change in place: a new image gets a new file name, so a year-long immutable cache is safe. Logo files and the badge revalidate. */
 const IMMUTABLE = "public, max-age=31536000, immutable";
 /** Icons, the logo and social cards can change under the same URL: cache for a week, then revalidate in the background. */
 const REVALIDATE = "public, max-age=604800, stale-while-revalidate=2592000";
@@ -83,9 +83,11 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers },
       cache("/screens/:file*", IMMUTABLE),
-      cache("/badges/:file*", IMMUTABLE),
+      // The badge is embedded on other sites and was redrawn in place for the new logo: revalidate, never immutable.
+      cache("/badges/:file*", REVALIDATE),
+      cache("/brand/:file*", REVALIDATE),
       cache("/fonts/:file*", IMMUTABLE),
-      ...["/icon.png", "/logo.svg", "/favicon.ico", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"].map((p) =>
+      ...["/icon.png", "/icon.svg", "/logo.svg", "/favicon.ico", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"].map((p) =>
         cache(p, REVALIDATE),
       ),
     ];

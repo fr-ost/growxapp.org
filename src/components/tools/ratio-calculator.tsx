@@ -25,7 +25,7 @@ export function RatioCalculator() {
       <div className="grid content-start gap-4 sm:grid-cols-2" aria-live="polite">
         <Stat tone="accent" label="Followers per following" value={fmtRatio(r.followerRatio)} sub={r.followerRatio === null ? "Enter both numbers" : r.followerRatio >= 1 ? "More people follow you than you follow" : "You follow more people than follow you"} />
         <Stat label="Following per follower" value={fmtRatio(r.followRatio)} sub="The ratio GrowX calls the follow ratio" />
-        <Stat label="Estimated following cap" value={fmtNum(r.cap)} sub={r.cap === BASE_FOLLOWING_CAP ? "GrowX's estimate: 5,000 for everyone" : "GrowX's estimate: about 10% above your followers"} />
+        <Stat label="Estimated following cap" value={fmtNum(r.cap)} sub={r.cap === BASE_FOLLOWING_CAP ? "Common estimate: 5,000 for everyone" : "Common estimate: about 10% above your followers"} />
         <Stat label="Room left to follow" value={fmtNum(r.roomLeft)} sub="Before the estimated cap" />
         {parseCount(target) > 0 ? (
           <div className="sm:col-span-2">

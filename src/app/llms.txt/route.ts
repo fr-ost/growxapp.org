@@ -1,6 +1,6 @@
 import { featurePages } from "@/content/feature-pages";
 import { JOB_GROUPS, getJobPage } from "@/content/job-pages";
-import { CURRENT_VERSION } from "@/content/releases";
+import { CURRENT_VERSION, releases } from "@/content/releases";
 import { getPost } from "@/content/posts";
 import { PLAN_SUMMARY, pricingTiers, TRIAL_DAYS } from "@/config/pricing";
 import { site } from "@/config/site";
@@ -42,6 +42,10 @@ export function GET() {
     site.disambiguation,
     `Chrome Web Store name: "${site.name}: ${site.tagline}". Current version ${CURRENT_VERSION}. Desktop Chrome 116 or newer.`,
     "",
+    "## What's new",
+    ...releases.slice(0, 3).map((r) => `- ${r.version} (${r.date}): ${r.title}. ${r.intro}`),
+    `- Every release: ${site.url}/whats-new`,
+    "",
     "## Features",
     ...featurePages.map((f) => `- [${f.nav}](${site.url}/features/${f.slug}): ${f.blurb}`),
     "",
@@ -62,6 +66,7 @@ export function GET() {
     "- Works inside the x.com tab you are already signed in to. Never asks for your X password.",
     "- Your queue, history and analytics stay in your browser. GrowX AI runs on your computer with the AI model built into Chrome: no API key, drafts are not sent to GrowX.",
     "- Human pace: random delays, breaks, hourly and daily caps, a slow-down after any X warning and an emergency stop. Safety is never paywalled.",
+    "- Background jobs (follower check, account watcher, mention monitor, Auto-delete, My X Circle) run only while Chrome is open and you are signed in to x.com, at X's pace; any warning from X pauses them all.",
     "- GrowX is independent and not affiliated with or endorsed by X Corp. No tool can promise zero risk.",
     "",
     "## Key pages",

@@ -77,6 +77,18 @@ const privacy: { id: "session" | "storage" | "ai"; micro: string; icon: Icon; t:
 ];
 
 const moreInGrowX = [
+  "Account watcher",
+  "Mention and keyword monitor",
+  "Followers cleanup",
+  "Delete old posts",
+  "Auto-delete (Premium)",
+  "Export center · CSV",
+  "X List manager",
+  "Bookmarks manager",
+  "Giveaway picker",
+  "My X Circle",
+  "Polls and CSV scheduling",
+  "Audience analytics",
   "Command palette · Ctrl+K",
   "8 colour themes",
   "Dark mode",
@@ -215,7 +227,7 @@ export function HomeView({ posts, release, definition }: { posts: PostSummary[];
       <Section className="cv-auto">
         <Container>
           <SectionHeading eyebrow="Everything in one extension" title="Seven growth tools. One simple dashboard." center>
-            Stop juggling a follow tool, a scheduler and an analytics app. GrowX does the daily work of growing on X in one place.
+            Stop juggling a follow tool, a scheduler, an analytics app and a tweet deleter. GrowX does the daily work of growing on X in one place.
           </SectionHeading>
           <Bento />
           <Marquee

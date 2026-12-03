@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { AuthBusyProvider } from "@/components/auth/busy";
 import { TrialTicks } from "@/components/auth/trial-ticks";
@@ -53,7 +54,8 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
         </div>
         <InkStage as="aside" aurora grain className="hidden rounded-[2rem] p-10 shadow-stage lg:block">
           <GrowthLine variant="rise" mode="once" className="pointer-events-none absolute -right-4 -top-6 size-44 text-white/10" strokeWidth={5} />
-          <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-white/70">GrowX</p>
+          {/* The logo pack's dark-background lockup (488.5 x 125), shown 28px tall. */}
+          <Image src="/brand/growx-logo-horizontal-ondark.svg" alt="GrowX" width={109} height={28} className="relative h-7 w-auto" />
           <h2 className="mt-3 max-w-[22ch] font-display text-3xl font-extrabold leading-tight text-white">
             Everything you need to grow on X, in one Chrome extension.
           </h2>

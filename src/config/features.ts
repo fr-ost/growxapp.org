@@ -1,6 +1,6 @@
 /**
- * Features of GrowX extension v2.5.1 and the Free / Premium split (from the extension's shared/plan.js and
- * docs/PRODUCT_FACTS.md). Used by /features and the pricing comparison.
+ * Features of GrowX extension v2.6.0 and the Free / Premium split (from the extension's shared/plan.js,
+ * shared/toolkit-limits.js and docs/PRODUCT_FACTS.md). Used by /features and the pricing comparison.
  */
 import type { FeatureSlug } from "@/content/feature-slugs";
 
@@ -15,7 +15,7 @@ export interface Feature {
 }
 
 export interface FeatureGroup {
-  id: "grow" | "create" | "ai" | "engage" | "insights" | "cleanup" | "more";
+  id: "grow" | "create" | "ai" | "engage" | "insights" | "cleanup" | "tools" | "more";
   title: string;
   summary: string;
   /** Longer, factual explanation shown on the features page. */
@@ -33,16 +33,16 @@ export const featureGroups: readonly FeatureGroup[] = [
     detail: [
       "Add source profiles, or press Find sources for me. GrowX reads each source's newest followers every hour and follows the most recent ones first. Everyone else is ranked by a follow-back score from 1 to 99 and must pass your filters.",
       "It runs in the background with random delays, breaks and rolling hourly and daily caps, slows down by itself after any warning from X, and stops when your account needs attention. If X limits follows for the day, GrowX waits just under the number X allowed, then returns to your full pace by itself.",
-      "New in 2.4.6: List follow follows exactly the accounts on your own list, pasted or from a CSV or TXT file, with the same pace and safety.",
+      "List follow (in All Tools since 2.6.0) follows exactly the accounts on your own list, pasted or from a CSV or TXT file, with the same pace and safety, and the autopilot can take over when the list is done. GrowX no longer stops at 5,000 following by itself: X decides.",
     ],
     page: "twitter-auto-follow",
     features: [
       { id: "pace-free", title: "Slow pace, free forever", description: "About 100 follows a day, 50 to 120 seconds apart, with a break every 10 follows and an hourly cap built in.", tier: "free" },
       { id: "sources", title: "Sources, Find sources for me, recent followers first", description: "Follow the newest followers of accounts in your niche; GrowX can suggest sources for you.", tier: "free" },
       { id: "score", title: "Follow-back score and core filters", description: "A 1-99 score plus audience size, ratio, photo, activity, age and exclude-keyword filters.", tier: "free" },
-      { id: "safety", title: "Safety controls", description: "Active hours, warm-up, adaptive slow-down, follow verification, following-cap guard and Alt+Shift+S stop.", tier: "free" },
+      { id: "safety", title: "Safety controls", description: "Active hours, warm-up, adaptive slow-down, follow verification, a rest whenever X refuses a follow and Alt+Shift+S stop.", tier: "free" },
       { id: "leaderboard", title: "Source leaderboard", description: "Follow-back rate, retention and cost of every source.", tier: "free" },
-      { id: "list-follow", title: "List follow", description: "Follow exactly the accounts on your own list: paste names or links, or bring a CSV or TXT file. Up to 50 at a time.", tier: "free" },
+      { id: "list-follow", title: "List follow", description: "Follow exactly the accounts on your own list: paste names or links, or bring a CSV or TXT file. Up to 50 at a time, then the autopilot can take over.", tier: "free" },
       { id: "fast-pace", title: "Balanced, Turbo and X Premium paces", description: "About 280 a day (Balanced), 390 (Turbo) or 800 on accounts with X Premium; custom limits faster than Slow.", tier: "premium" },
       { id: "smart-score", title: "Smart score", description: "The follow-back score learns from your own results.", tier: "premium" },
       { id: "more-sources", title: "More source types", description: "A post's reposts, replies and likes, searches and #hashtags, and X Lists.", tier: "premium" },
@@ -57,6 +57,7 @@ export const featureGroups: readonly FeatureGroup[] = [
     summary: "Write posts and threads with images, then post now, schedule or fill your queue slots.",
     detail: [
       "The composer counts characters the way X does, splits long text into threads and keeps drafts. Add to queue takes the next free slot; GrowX suggests your best time to post from your own posts and when your followers are active.",
+      "New in 2.6.0: polls, bulk scheduling from a CSV file (rows without a date fill your next free slots) and hashtag ideas from your own best posts.",
       "Posting has its own safety rules: a daily cap, a minimum gap between posts and a pause on any warning from X. A post that is more than six hours late is never posted by itself.",
     ],
     page: "twitter-post-scheduler",
@@ -65,7 +66,10 @@ export const featureGroups: readonly FeatureGroup[] = [
       { id: "schedule", title: "Schedule and queue slots", description: "Post now, pick a time or add to your queue. Up to 10 posts waiting at once.", tier: "free" },
       { id: "best-time", title: "Best time to post, calendar and drafts", description: "A weekly heat map from your own numbers, plus a calendar and drafts.", tier: "free" },
       { id: "templates", title: "52 templates", description: "Hooks, threads, lists and stories to fill in, and your own templates.", tier: "free" },
-      { id: "unlimited", title: "Unlimited scheduling", description: "Keep as many posts and threads in your queue as you like.", tier: "premium" },
+      { id: "polls", title: "Polls and hashtag ideas", description: "Schedule polls (2 to 4 choices, open up to 7 days) and get up to 3 hashtags from your own best posts.", tier: "free" },
+      { id: "csv-import", title: "CSV bulk scheduling", description: "Import posts, threads, images and polls from one CSV file, 10 rows at a time.", tier: "free" },
+      { id: "unlimited", title: "Unlimited scheduling", description: "Keep as many posts, threads and polls in your queue as you like.", tier: "premium" },
+      { id: "csv-big", title: "Big CSV imports and AI hashtags", description: "Import up to 1,000 rows at once, and GrowX AI adds hashtag ideas to yours.", tier: "premium" },
       { id: "evergreen", title: "Evergreen recycling", description: "Your best posts go out again every few weeks, with rotating variants.", tier: "premium" },
       { id: "auto-plug", title: "Auto-plug", description: "When a post takes off, GrowX replies to it with your call to action.", tier: "premium" },
     ],
@@ -108,12 +112,13 @@ export const featureGroups: readonly FeatureGroup[] = [
     detail: [
       "New in 2.5.1: Analytics opens on who followed you back after GrowX followed them, with how long it took and the source. Growth Score 2.0 turns six parts of your own numbers into one score from 0 to 100, and the AI Growth Coach lists the most useful next steps.",
       "GrowX reads your recent posts' views, likes, reposts, replies and bookmarks through an x.com tab that is already open, every three hours. Once a day it compares your full follower list to show who followed and who unfollowed you.",
+      "New in 2.6.0: Audience shows where your followers are, what they write about and how real they look, from public profiles, on your computer. It never guesses gender, age, religion or anything sensitive.",
     ],
     page: "twitter-analytics",
     features: [
       { id: "followed-back", title: "Who followed back", description: "Everyone who followed you back after GrowX followed them: when, how fast and from which source, with CSV export.", tier: "free" },
       { id: "growth-score", title: "Growth Score, dashboard and coach", description: "A 0-100 score from six parts of your own numbers, weekly trends and the most useful next steps.", tier: "free" },
-      { id: "twitterscore", title: "Your TwitterScore on Home", description: "Your account's TwitterScore next to your Growth Score, once a day; only your @username is sent, and you can turn it off.", tier: "free" },
+      { id: "audience", title: "Audience", description: "Your followers' countries, writing scripts, account age, follower sizes, quality and bio words, worked out on your computer; save a segment and export it.", tier: "free" },
       { id: "post-analytics", title: "Post analytics", description: "Views, likes, reposts, replies, bookmarks and engagement rate for your latest 30 posts.", tier: "free" },
       { id: "what-works", title: "Topics and formats that work", description: "Questions, images, text, threads and links compared by engagement.", tier: "free" },
       { id: "tracker", title: "Unfollower tracker", description: "Who followed and who unfollowed you, with 7 days of history.", tier: "free" },
@@ -121,6 +126,7 @@ export const featureGroups: readonly FeatureGroup[] = [
       { id: "full-analytics", title: "Full analytics and weekly report", description: "Every post's numbers over time, which posts brought followers and a weekly report.", tier: "premium" },
       { id: "full-tracker", title: "Full follower history and quality", description: "Unlimited history, one-click unfollow back, and real / inactive / likely bot analysis.", tier: "premium" },
       { id: "ai-plan", title: "This week's plan from GrowX AI", description: "The AI Growth Coach asks GrowX AI for a short plan from your numbers, on your computer.", tier: "premium" },
+      { id: "segments", title: "Segments you can act on", description: "Save any number of audience segments and act on one: follow back, add to an X List, tag or clean up.", tier: "premium" },
     ],
   },
   {
@@ -140,6 +146,30 @@ export const featureGroups: readonly FeatureGroup[] = [
     ],
   },
   {
+    id: "tools",
+    title: "All Tools: eleven tools in one place",
+    summary: "Watch accounts, monitor mentions, clean up followers, delete old posts, export lists and pick giveaway winners, each with a Free with limits or Premium badge.",
+    detail: [
+      "New in 2.6.0: one page for every tool. The Account watcher shows who any X account follows next, and the Mention and keyword monitor tracks mentions, keywords, hashtags and $cashtags in the background while Chrome is open.",
+      "Every write (remove, block, mute, delete, unlike, add to a list) goes through the same safety engine: its own pace, breaks, hourly and daily caps, and a full stop on any warning from X. Deletes always offer a backup first.",
+    ],
+    page: "twitter-toolkit",
+    features: [
+      { id: "watcher", title: "Account watcher", description: "See who any X account follows next, with alerts: 3 accounts, checked every 24 hours.", tier: "free" },
+      { id: "monitor", title: "Mention and keyword monitor", description: "Mentions, keywords, hashtags and $cashtags, with an inbox and grouped alerts: 2 monitors, checked every hour.", tier: "free" },
+      { id: "fcleanup", title: "Followers cleanup", description: "Remove, block or mute bot and inactive followers, 50 per run; unblock or unmute anytime.", tier: "free" },
+      { id: "delete", title: "Delete and clean history", description: "Delete posts and replies, undo reposts and remove likes, with a backup first: 100 per run, or 200 from your X archive.", tier: "free" },
+      { id: "exports", title: "Export center", description: "Download any people list as a CSV file: followers, unfollowers, non-followers and more. The first 500 rows.", tier: "free" },
+      { id: "giveaway", title: "Giveaway picker and My X Circle", description: "Fair winners from up to 2,000 entries with a draw receipt, and a shareable image of your circle.", tier: "free" },
+      { id: "lists-bookmarks", title: "X List manager and Bookmarks manager", description: "Manage 2 X Lists (100 adds per run), and read, search and export up to 200 bookmarks.", tier: "free" },
+      { id: "jobs", title: "Background jobs", description: "See what runs and when, pause everything with one switch, and set quiet hours for alerts.", tier: "free" },
+      { id: "exporter", title: "Audience exporter", description: "The followers or following of any public account as a CSV, up to 50,000 rows, or straight into List follow.", tier: "premium" },
+      { id: "autodelete", title: "Auto-delete", description: "Deletes posts older than you choose once a day, asking first unless you turn on fully automatic.", tier: "premium" },
+      { id: "tools-plus", title: "Bigger tool limits", description: "Watch 50 accounts every 6 hours with Smart follows, 25 monitors every 15 minutes, 1,000 per cleanup run and 5,000 deletes per run.", tier: "premium" },
+      { id: "tools-more", title: "All rows, folders and no mark", description: "Every export row, 20,000 giveaway entries and bookmarks, bulk bookmark removal and folders, any number of X Lists, no mark on your X Circle.", tier: "premium" },
+    ],
+  },
+  {
     id: "more",
     title: "Everything else",
     summary: "The little things that make GrowX pleasant to use every day.",
@@ -150,7 +180,7 @@ export const featureGroups: readonly FeatureGroup[] = [
     features: [
       { id: "languages", title: "21 languages", description: "English, Español, Português, Français, Deutsch, 日本語, 한국어, 中文, हिन्दी, العربية, Türkçe and more; Arabic reads right to left.", tier: "free" },
       { id: "ux", title: "Themes, dark mode and Ctrl+K", description: "8 colour themes, dark mode, density and font options and a command palette.", tier: "free" },
-      { id: "sync", title: "Backup, restore and Chrome sync", description: "Export a backup file, or sync settings, sources and templates through Chrome.", tier: "free" },
+      { id: "sync", title: "Backup, restore and Chrome sync", description: "Export a backup file, now with your tools' settings, or sync settings, sources and templates through Chrome.", tier: "free" },
       { id: "devices", title: "Your devices", description: "Signed in on one device per X account slot (2 for everyone); see them all and sign any of them out.", tier: "free" },
       { id: "workspaces", title: "Multiple X accounts", description: "A separate workspace (sources, queue and posts) for every X account you use.", tier: "premium" },
     ],

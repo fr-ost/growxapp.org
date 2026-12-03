@@ -6,7 +6,7 @@ export const contentType = OG_TYPE;
 
 export default function Image() {
   return ogImage({
-    kicker: "GrowX · About",
+    kicker: "About",
     title: "Growth tools built for careful people.",
     subtitle: "An independent Chrome extension for X (Twitter), designed and developed by Shahriar Ahmed.",
     chips: ["Independent", "Private by design", "Safety first"],

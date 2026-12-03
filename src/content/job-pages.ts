@@ -1,6 +1,7 @@
 import type { JobGroup, JobPage } from "./feature-types";
 import type { JobSlug, LandingSlug } from "./feature-slugs";
 import { featureMenu } from "@/config/nav";
+import { toolPages } from "./job-pages-tools";
 
 /**
  * Job pages (/features/<slug>): one page per job a person searches for, on the feature page template (SEO gap fix,
@@ -8,7 +9,7 @@ import { featureMenu } from "@/config/nav";
  * extension's own settings (paces, caps, limits), never results. Where a post already owns a how-to keyword, the job page
  * takes the tool intent and both link to each other (SEO_CHANGES.md lists the overlaps).
  */
-export const jobPages: JobPage[] = [
+const corePages: JobPage[] = [
   {
     slug: "follow-followers-of-any-account",
     group: "follow",
@@ -83,7 +84,7 @@ export const jobPages: JobPage[] = [
         "GrowX follows one account at a time, with random delays, breaks and rolling hourly and daily caps. Slow allows up to 14 follows an hour and about 100 a day.",
         "It slows down by itself after any warning from X and stops when your account needs attention, for example after a sign-out or a challenge.",
         "If X refuses follows for the day, GrowX holds just under the number X allowed for 24 hours, then returns to your pace by itself.",
-        "A following-cap guard stops at 5,000 following, or about 10% above your follower count, instead of running into X's limit.",
+        "There is no stop at 5,000 following: X decides. When X refuses a follow, GrowX rests and tries again a few hours later instead of hammering the button.",
         "**Alt+Shift+S** stops everything at once.",
       ],
     },
@@ -317,7 +318,7 @@ export const jobPages: JobPage[] = [
         "GrowX follows one account at a time with random delays, breaks and rolling hourly and daily caps, whatever the source.",
         "Exclude keywords skip anyone whose profile matches them; adult terms are excluded from the start.",
         "GrowX slows down by itself after any warning from X and stops when your account needs attention.",
-        "A following-cap guard stops at 5,000 following, or about 10% above your follower count.",
+        "GrowX keeps following as long as X accepts the follows; when X refuses one, it rests and tries again a few hours later.",
       ],
     },
     limits: [
@@ -379,10 +380,9 @@ export const jobPages: JobPage[] = [
     h1: "Bulk follow on Twitter, safely, from your own list",
     lead:
       "To bulk follow on Twitter safely, give GrowX your list: paste usernames, @mentions or profile links, or upload a CSV or TXT file. List follow works through it one account at a time, with random delays, breaks and hourly and daily caps, and shows what happened to every name. Lists of 50 are free; Premium takes up to 5,000.",
-    // TODO: a real screenshot of the List follow page (demo data); this one shows the Grow page and its paces.
     image: {
-      src: "/screens/grow-251.webp",
-      alt: "GrowX Grow page with the Slow (free forever), Balanced, Turbo, X Premium and Custom pace presets that List follow also uses",
+      src: "/screens/listfollow-260.webp",
+      alt: "GrowX List follow: Start List follow, the Slow pace of up to 14 an hour and 100 a day, and a box to paste usernames, links or a CSV or TXT file",
     },
     xHeading: "Bulk following, the patient way",
     highlights: [
@@ -403,7 +403,7 @@ export const jobPages: JobPage[] = [
         heading: "What bulk following means with GrowX",
         paragraphs: [
           "Bulk following does not mean following thousands of accounts in an afternoon. Bursts like that are what X restricts. With GrowX, bulk following means handing over a long list once and letting it be worked through at a human pace, a little every hour, for as long as it takes.",
-          "The paces make the timing easy to plan. At **Slow**, about 100 follows a day, a list of 1,000 takes about ten days. At **Balanced** (Premium), about 280 a day, it takes about four. GrowX also stops at your following cap: 5,000, or about 10% above your follower count, so very long lists may need some [cleanup](/features/twitter-unfollow-tool) along the way.",
+          "The paces make the timing easy to plan. At **Slow**, about 100 follows a day, a list of 1,000 takes about ten days. At **Balanced** (Premium), about 280 a day, it takes about four. X also limits how many accounts you can follow in total, so very long lists may need some [cleanup](/features/twitter-unfollow-tool) along the way.",
         ],
       },
       {
@@ -443,7 +443,7 @@ export const jobPages: JobPage[] = [
       points: [
         "List follow follows one account at a time with random delays, breaks and rolling hourly and daily caps. Slow allows up to 14 an hour and about 100 a day.",
         "If X refuses follows for the day, GrowX holds just under the number X allowed for 24 hours, then returns to your pace by itself.",
-        "A following-cap guard stops at 5,000 following, or about 10% above your follower count.",
+        "GrowX keeps following as long as X accepts the follows; when X refuses one, it rests and tries again a few hours later.",
         "GrowX slows down after any warning from X, stops when your account needs attention, and **Alt+Shift+S** stops everything at once.",
       ],
     },
@@ -547,7 +547,7 @@ export const jobPages: JobPage[] = [
       {
         heading: "Why unfollowing non-followers matters",
         paragraphs: [
-          "X limits how many accounts you can follow in total, and X does not publish an exact number. GrowX's following-cap guard works with an estimate: 5,000, or about 10% above your follower count. Every non-follower you keep uses room you need for new people. A tidy following list also keeps your follower ratio healthy and your timeline relevant.",
+          "X limits how many accounts you can follow in total, and X does not publish an exact number (a common estimate is 5,000, or about 10% above your follower count). Every non-follower you keep uses room you need for new people. A tidy following list also keeps your follower ratio healthy and your timeline relevant.",
           "Keep it slow, though. X restricts aggressive follow and unfollow churn, which is why automatic cleanup waits days before unfollowing and stays inside hourly and daily caps.",
         ],
       },
@@ -652,7 +652,7 @@ export const jobPages: JobPage[] = [
       {
         heading: "Why unfollow inactive accounts",
         paragraphs: [
-          "Inactive accounts take up room under X's following limit (X does not publish an exact number; GrowX's guard estimates 5,000, or about 10% above your follower count) without adding anything to your timeline or your conversations. Clearing them out leaves room to follow active people in your niche and keeps your follower ratio healthy.",
+          "Inactive accounts take up room under X's following limit (X does not publish an exact number; a common estimate is 5,000, or about 10% above your follower count) without adding anything to your timeline or your conversations. Clearing them out leaves room to follow active people in your niche and keeps your follower ratio healthy.",
           "For the full manual method, and what to keep even when it looks quiet, read our guide on [how to unfollow inactive accounts](/blog/unfollow-inactive-accounts-twitter).",
         ],
       },
@@ -716,7 +716,7 @@ export const jobPages: JobPage[] = [
       },
       {
         q: "What about inactive Twitter followers?",
-        a: "Cleanup works on the accounts you follow. To see how many of your followers have gone quiet, Follower quality (Premium) sorts your newest followers into real and active, inactive (90+ days), likely bots and private, on request. GrowX does not remove followers.",
+        a: "Cleanup works on the accounts you follow. To see how many of your followers have gone quiet, Follower quality (Premium) sorts your newest followers into real and active, inactive (90+ days), likely bots and private, on request. To remove followers you don't want, use [Followers cleanup](/features/remove-twitter-followers) in All Tools (new in 2.6.0).",
       },
       {
         q: "Will GrowX unfollow anyone I did not select?",
@@ -1493,7 +1493,7 @@ export const jobPages: JobPage[] = [
     primaryKeyword: "fake follower check for Twitter",
     seoTitle: "Fake Follower Check for Twitter: Audience Quality",
     description:
-      "A fake follower check for Twitter: GrowX sorts your newest followers into real and active, inactive, likely bots and private accounts. Premium, in Chrome.",
+      "A fake follower check for Twitter: GrowX sorts your followers into real, likely bot, inactive and private accounts, free in Analytics > Audience, in Chrome.",
     keywords: [
       "fake follower check Twitter",
       "fake follower checker Twitter",
@@ -1503,33 +1503,34 @@ export const jobPages: JobPage[] = [
       "follower quality",
       "GrowX",
     ],
-    eyebrow: "Follower quality (Premium)",
+    eyebrow: "Audience · New in 2.6.0",
     h1: "Fake follower check for Twitter: how real is your audience?",
     lead:
-      "For a fake follower check for Twitter, run Follower quality in GrowX. On request, it sorts your newest followers into real and active accounts, inactive accounts (no activity for 90+ days), likely bots and private accounts, so you can see whether recent growth brought real people. Follower quality is part of Premium.",
+      "For a fake follower check for Twitter, open Analytics > Audience in GrowX, free since version 2.6.0. It reads your followers' public profiles on your computer and sorts them into real, likely bot, inactive and private accounts: up to 10,000 followers on Free and 50,000 on Premium. On Premium, Follower quality also checks your newest followers on request.",
     image: {
-      src: "/screens/followers-251.webp",
-      alt: "GrowX Analytics, Followers page with the follower quality breakdown used for a fake follower check, plus new followers and unfollowers (demo data)",
+      src: "/screens/audience-260.webp",
+      alt: "GrowX Analytics, Audience page: who follows you, where they are, how old their accounts are and how real they look, with Read my followers",
     },
     xHeading: "Twitter audience quality: real people, or just a bigger number?",
     highlights: [
-      { title: "Four clear groups", text: "Real and active, inactive (90+ days), likely bots and private.", premium: true },
-      { title: "Your newest followers", text: "Checks the people who followed you most recently, where growth is happening now." },
-      { title: "On request", text: "It runs when you ask for it, not in the background all day." },
-      { title: "Next to the follower tracker", text: "See who followed and who left, then how real the newcomers are." },
-      { title: "Pairs with your sources", text: "Who followed back shows which source each follow-back came from." },
-      { title: "Stays in your browser", text: "The check runs in Chrome; nothing goes to a GrowX server." },
+      { title: "Four clear groups", text: "Real, likely bot, inactive and private, worked out from public profiles on your computer." },
+      { title: "Up to 10,000 followers free", text: "Audience reads up to 10,000 of your followers on Free and 50,000 on Premium, or the accounts you follow." },
+      { title: "More than quality", text: "Countries (a guess from the profile location), writing scripts, account age, follower sizes and bio words." },
+      { title: "Nothing sensitive", text: "GrowX never guesses gender, age, religion, ethnicity or any other sensitive trait." },
+      { title: "Newest followers, on request", text: "Follower quality checks the people who followed you most recently, when you ask.", premium: true },
+      { title: "Segments with bulk actions", text: "Save any number of segments and add them to an X List, tag them, send them to Followers cleanup or unfollow.", premium: true },
     ],
     steps: [
-      { title: "Open Analytics, Followers", text: "The follower tracker shows who followed and who unfollowed you." },
-      { title: "Run Follower quality", text: "On Premium, ask GrowX to check your newest followers." },
-      { title: "Act on the result", text: "Adjust your sources and filters if too many newcomers are inactive or likely bots." },
+      { title: "Open Analytics, Audience", text: "In the GrowX dashboard, open **Analytics** > **Audience** and pick Followers (or Following)." },
+      { title: "Read your followers", text: "Press **Read my followers**. GrowX reads public profiles at X's pace and sorts them into the four groups." },
+      { title: "Act on the result", text: "Adjust your sources if too many newcomers are likely bots, or remove the ones you pick with Followers cleanup." },
     ],
     sections: [
       {
         heading: "What this fake follower checker for Twitter tells you",
         paragraphs: [
-          "Raw follower counts hide a lot. Follower quality checks your newest followers on request and sorts them into four groups: real and active accounts, inactive accounts (no activity for 90+ days), likely bots and private accounts.",
+          "Raw follower counts hide a lot. The **Audience** page in Analytics (free, new in 2.6.0) reads your followers' public profiles and sorts them into four groups: real accounts, likely bots, inactive accounts and private accounts. It reads up to 10,000 followers on Free and 50,000 on Premium, and works everything out on your computer.",
+          "Audience also shows where your followers are (a guess from the free-text profile location; anything it can't place is Unknown), the scripts they write in, how old their accounts are, how many followers they have and the words in their bios. It never guesses gender, age, religion, ethnicity or any other sensitive trait. On Premium, **Follower quality** adds a quick check of your newest followers, on request.",
           "It helps you judge whether a growth spurt brought real people, and whether a source or a popular post attracted the audience you actually want. A jump in followers that is mostly likely bots is a reason to look at where it came from, not a reason to celebrate.",
           "Pair it with **Who followed back** in Analytics, which shows the source of every follow-back. If one source keeps bringing likely bots or inactive accounts, retire it; if another brings real, active people, add more like it. Over a few weeks, that loop does more for your audience than any single cleanup.",
         ],
@@ -1537,8 +1538,8 @@ export const jobPages: JobPage[] = [
       {
         heading: "What it cannot tell you",
         paragraphs: [
-          "Follower quality is an estimate from what an account shows publicly. That is why the label says **likely** bot: a real person who never set up a profile can look like one, and a careful bot can look real. Use the groups to spot patterns, not to judge one account.",
-          "It also looks at your **newest** followers, not your whole audience, which is where recent growth shows up. And it changes nothing on its own: GrowX does not remove, block or unfollow anyone because of it. If you want to remove a follower, do it on X yourself.",
+          "Both checks are estimates from what an account shows publicly. That is why the label says **likely** bot: a real person who never set up a profile can look like one, and a careful bot can look real. Use the groups to spot patterns, not to judge one account.",
+          "Follower quality looks only at your **newest** followers, which is where recent growth shows up; Audience covers up to 10,000 followers on Free and 50,000 on Premium. Neither changes anything on its own: they never remove, block or unfollow anyone. To act on a group, [Followers cleanup](/features/remove-twitter-followers) in All Tools (new in 2.6.0) can remove, block or mute the followers you pick, after a preview.",
         ],
       },
       {
@@ -1555,7 +1556,7 @@ export const jobPages: JobPage[] = [
       {
         heading: "How to read the four groups",
         paragraphs: [
-          "Each group answers a different question about your newest followers:",
+          "Each group answers a different question about your followers:",
         ],
         bullets: [
           "**Real and active:** people who use X. This is the group you want most of your growth to land in.",
@@ -1569,25 +1570,26 @@ export const jobPages: JobPage[] = [
       question: "Is checking follower quality safe?",
       points: [
         "It only reads: it never follows, unfollows, blocks or messages anyone.",
-        "It reads through an x.com tab you already have open, one small step per minute at most, and only when you ask.",
-        "The result stays in your browser.",
+        "It reads at X's pace through an x.com tab you already have open, and only when you ask.",
+        "The result is worked out and kept in your browser; nothing goes to a GrowX server.",
         "GrowX never asks for your X password and does not use an X app connection.",
       ],
     },
     limits: [
-      { label: "Follower quality", free: "-", premium: "Real and active, inactive (90+ days), likely bot, private" },
+      { label: "Audience quality groups", free: "Up to 10,000 followers", premium: "Up to 50,000 followers" },
+      { label: "Follower quality (newest followers, on request)", free: "-", premium: "Included" },
+      { label: "Saved segments", free: "1, with CSV export", premium: "Any number, with bulk actions" },
       { label: "New followers and unfollowers", free: "Last 7 days", premium: "Full history" },
       { label: "Who followed back", free: "Included", premium: "Included" },
-      { label: "Source leaderboard", free: "Included", premium: "Included" },
     ],
     faq: [
       {
         q: "How do I check for fake followers on Twitter?",
-        a: "In GrowX, run Follower quality (Premium). It sorts your newest followers into real and active, inactive (90+ days), likely bots and private, so you can see how real recent growth is.",
+        a: "Open **Analytics** > **Audience** in GrowX and press **Read my followers**. It sorts your followers into real, likely bot, inactive and private accounts, free for up to 10,000 followers. On Premium, Follower quality also checks your newest followers on request.",
       },
       {
         q: "Does it check all my followers?",
-        a: "No. It checks your newest followers, which is where recent growth shows up, and it runs only when you ask.",
+        a: "Audience reads up to 10,000 followers on Free and 50,000 on Premium. Follower quality (Premium) checks only your newest followers, which is where recent growth shows up. Both run only when you ask.",
       },
       {
         q: "What counts as an inactive follower?",
@@ -1595,11 +1597,11 @@ export const jobPages: JobPage[] = [
       },
       {
         q: "Can GrowX remove bot followers?",
-        a: "No. Follower quality only shows the groups. GrowX does not remove, block or unfollow anyone because of it; you can remove a follower on X yourself.",
+        a: "Yes, since version 2.6.0, with Followers cleanup in All Tools. Audience and Follower quality only show the groups. Followers cleanup removes the likely bots you pick, after a preview, with X's own Remove follower: they stop following you and are not blocked. The free plan handles 50 per run, Premium 1,000.",
       },
       {
-        q: "Is Follower quality free?",
-        a: "It is part of Premium, and every new GrowX account gets a free 14-day Premium trial with no card. The follower tracker with 7 days of history is free.",
+        q: "Is the fake follower check free?",
+        a: "Yes. Audience's quality groups are free for up to 10,000 followers. Follower quality on your newest followers is part of Premium, and every new GrowX account gets a free 14-day Premium trial with no card.",
       },
       {
         q: "How often should I check follower quality?",
@@ -1869,7 +1871,10 @@ export const jobPages: JobPage[] = [
   },
 ];
 
-/** The four jobs, in menu order, with the landing pages in each (feature pages first). From src/config/nav.ts. */
+/** Every job page, in JOB_SLUGS order: the core jobs, then the All Tools pages (2.6.0, job-pages-tools.ts). */
+export const jobPages: JobPage[] = [...corePages, ...toolPages];
+
+/** The jobs, in menu order, with the landing pages in each (feature pages first). From src/config/nav.ts. */
 export const JOB_GROUPS: readonly { id: JobGroup; label: string; summary: string; pages: readonly LandingSlug[] }[] = featureMenu.map((g) => ({
   id: g.id,
   label: g.label,

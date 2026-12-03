@@ -6,7 +6,7 @@ export const contentType = OG_TYPE;
 
 export default function Image() {
   return ogImage({
-    kicker: "GrowX · Privacy",
+    kicker: "Privacy",
     title: "Privacy policy",
     subtitle: "What GrowX stores, where it is kept and why. GrowX never asks for your X password.",
     chips: ["Data in your browser", "No X password"],

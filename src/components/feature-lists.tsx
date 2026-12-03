@@ -1,7 +1,7 @@
 import { IntentLink } from "@/components/ui/intent-link";
 import type { ComponentType, ReactNode } from "react";
 import f from "@/components/features/feature-groups.module.css";
-import { IconArrowRight, IconBroom, IconChart, IconCheck, IconMessage, IconPen, IconSparkles, IconStar, IconTarget, IconWand } from "@/components/icons";
+import { IconArrowRight, IconBroom, IconChart, IconCheck, IconLayers, IconMessage, IconPen, IconSparkles, IconStar, IconTarget, IconWand } from "@/components/icons";
 import { stagger } from "@/components/motion/stagger";
 import { Badge, IconBubble } from "@/components/ui/primitives";
 import { featureGroups, type Feature, type FeatureGroup } from "@/config/features";
@@ -13,6 +13,7 @@ const groupIcons: Record<FeatureGroup["id"], ComponentType<{ size?: number }>> =
   engage: IconMessage,
   insights: IconChart,
   cleanup: IconBroom,
+  tools: IconLayers,
   more: IconSparkles,
 };
 

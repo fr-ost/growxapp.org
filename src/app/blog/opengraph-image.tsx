@@ -6,7 +6,7 @@ export const contentType = OG_TYPE;
 
 export default function Image() {
   return ogImage({
-    kicker: "GrowX · Blog",
+    kicker: "Blog",
     title: "Learn to grow on X, one guide at a time",
     subtitle: "Practical guides on auto follow, scheduling, analytics, replies and cleanup.",
   });

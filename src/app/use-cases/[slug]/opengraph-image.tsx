@@ -13,7 +13,7 @@ export async function generateImageMetadata({ params }: { params: Promise<{ slug
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const u = getUseCase((await params).slug);
   return ogImage({
-    kicker: "GrowX · Use case",
+    kicker: "Use case",
     title: u?.h1 ?? "Grow on X with GrowX",
     subtitle: u?.blurb ?? "",
     chips: ["Free to start", "Chrome extension", "No X password"],

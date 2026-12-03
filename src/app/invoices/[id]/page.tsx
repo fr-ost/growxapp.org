@@ -47,12 +47,10 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
 
       <article className="invoice-doc mx-auto max-w-3xl rounded-2xl border border-border bg-white p-6 shadow-[var(--shadow-soft)] sm:p-10 print:max-w-none print:rounded-none print:border-0 print:p-0 print:shadow-none" data-testid="invoice">
         <header className="flex flex-wrap items-start justify-between gap-6 border-b border-border pb-6">
-          <div className="flex items-center gap-3">
-            <Image src="/logo.svg" alt="GrowX logo" width={48} height={48} className="rounded-xl" />
-            <div>
-              <p className="font-display text-2xl font-extrabold tracking-tight">Grow<span className="text-accent">X</span></p>
-              <p className="text-xs text-muted">{SELLER.website}</p>
-            </div>
+          <div>
+            {/* The logo pack's horizontal lockup (488.5 x 125), shown 40px tall. */}
+            <Image src="/brand/growx-logo-horizontal-onlight.svg" alt="GrowX" width={156} height={40} className="h-10 w-auto" />
+            <p className="mt-2 text-xs text-muted">{SELLER.website}</p>
           </div>
           <div className="text-right">
             <h1 className="text-3xl font-extrabold tracking-tight">INVOICE</h1>

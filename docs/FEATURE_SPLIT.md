@@ -11,7 +11,7 @@
 4. Manual, user-driven actions stay free at a reasonable volume; Premium gates volume and automation, not access to your own data.
 5. Never delete or silently discard a user's saved settings when they lose Premium; preserve them and clamp at runtime.
 
-## Inventory (from extension v2.3.0 source) and placement
+## Inventory (from extension v2.3.0 source, updated for 2.6.0) and placement
 
 | Area | Feature | Source | Tier |
 |---|---|---|---|
@@ -24,13 +24,30 @@
 | Targeting | Include/exclude/location keywords, verified filters, account age, last-active window | `rejectReason` | Premium |
 | Targeting | Bulk "Import a list to follow" | dashboard modal | Premium |
 | List follow | Follow exactly the accounts on your own list (paste, CSV, TXT) | List follow page | Free: 50 at a time; Premium: up to 5,000 |
-| Analytics | Who followed back, Growth Score 2.0, growth dashboard, AI Growth Coach (list), TwitterScore on Home (2.5.1) | Analytics pages, `shared/growth.js`, `shared/twitterscore.js` | Free |
+| Analytics | Who followed back, Growth Score 2.0, growth dashboard, AI Growth Coach (list) | Analytics pages, `shared/growth.js` | Free |
+| Analytics | Audience (2.6.0): countries, scripts, account age, follower sizes, quality, bio words; 1 saved segment and CSV export | `shared/segments.js`, `shared/geo.js` | Free (reads 10,000 followers; Premium 50,000) |
+| Analytics | Unlimited saved segments and bulk actions on a segment | `GX.limits` segments | Premium |
 | Analytics | "Ask GrowX AI for this week's plan" (AI Growth Coach) | `data-premium="aiStudio"` | Premium |
 | Insight | History, growth chart, source stats, monthly goal planner, backup/restore | analytics, history, settings pages | Free |
 | Cleanup | Account scan and review (inactive / not following back) with filters, search, sort | `startScan`, `shared/cleanup.js` | Free |
 | Cleanup | Manual selection and unfollow at a safe pace, up to a reasonable daily amount | `unfStart` | Free (limit TBD) |
 | Cleanup | Select-all bulk unfollow, Balanced pace (320/day), large batches (up to 5,000 selected) | `UNF_PACES.balanced`, `UNF_MAX_ITEMS` | Premium |
-| Future | New advanced automation/analytics tools | not built | Premium |
+| AI Creator Studio | Polls (2.6.0) | `shared/studio.js` | Free (counts toward the 10 waiting posts); Premium uncounted |
+| AI Creator Studio | CSV bulk scheduling (2.6.0) | Queue & calendar, `shared/studio.js` | Free: 10 rows per import; Premium: 1,000 |
+| AI Creator Studio | Hashtag ideas from your best posts; GrowX AI ideas | `shared/studio.js` | Free; AI ideas Premium |
+| All Tools (2.6.0) | Audience exporter (any public account's followers or following, CSV up to 50,000 rows) | `shared/audience.js` | Premium |
+| All Tools (2.6.0) | Giveaway picker (all rules free) | `shared/giveaway.js` | Free: 2,000 entries; Premium: 20,000 |
+| All Tools (2.6.0) | My X Circle image | `shared/circle.js` | Free (small growxapp.org mark); Premium can hide the mark |
+| All Tools (2.6.0) | Export center (any people list as CSV) | `dashboard-exports.js` | Free: first 500 rows; Premium: all rows |
+| All Tools (2.6.0) | Followers cleanup (remove, block, mute, unblock, unmute) | `shared/fcleanup.js` | Free: 50 per run; Premium: 1,000 |
+| All Tools (2.6.0) | Delete and clean history, from your profile | `shared/history.js` | Free: 100 per run; Premium: 5,000 |
+| All Tools (2.6.0) | Delete with archive | `shared/archive.js` | Free: 200 per run; Premium: 10,000 |
+| All Tools (2.6.0) | Auto-delete | `shared/autodel.js` | Premium |
+| All Tools (2.6.0) | Account watcher | `shared/watcher.js` | Free: 3 accounts every 24 h; Premium: 50 every 6 h + Smart follows |
+| All Tools (2.6.0) | Mention and keyword monitor | `shared/monitor.js` | Free: 2 monitors hourly, 7 days; Premium: 25 every 15 min, 90 days, charts |
+| All Tools (2.6.0) | X List manager | `shared/xlists.js` | Free: 2 lists, 100 adds per run; Premium: any number, 1,000 per run |
+| All Tools (2.6.0) | Bookmarks manager | `shared/bookmarks.js` | Free: reads 200; Premium: 20,000, bulk remove, folders |
+| All Tools (2.6.0) | Safety engine for every write, background jobs page, pause all | `shared/safety.js`, `shared/jobs.js` | Free (safety is never paywalled) |
 
 ## Open numbers (need your decision, not invented here)
 - Free daily manual-unfollow allowance (suggested: keep it near the Safe unfollow pace's hourly cap so it feels usable; Safe is 200/day in the extension, so a lower free cap such as 50-100/day is one option).

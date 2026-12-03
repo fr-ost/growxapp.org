@@ -63,6 +63,13 @@ export const MANUAL_COMPARISONS: Record<FeatureSlug, ManualComparisonRow[]> = {
     { task: "Keep track", byHand: "Lose your place in a long list.", growx: "Every account is marked followed, requested or skipped with the reason; Stop keeps your progress." },
     { task: "Long lists", byHand: "Hours of clicking.", growx: "Lists of 50 at a time on the free plan, up to 5,000 on Premium." },
   ],
+  "twitter-toolkit": [
+    { task: "Remove bot followers", byHand: "Open each follower's profile and remove them one by one.", growx: "Followers cleanup finds likely bots, inactive and empty accounts and removes them at a careful pace: 50 per run free, 1,000 on Premium." },
+    { task: "Delete old posts", byHand: "Scroll back through your profile and delete each post.", growx: "Delete and clean history filters by date and words, starts with a backup and deletes 100 per run free, 5,000 on Premium." },
+    { task: "Keep an eye on an account", byHand: "Open its following list every few days and try to spot what changed.", growx: "The account watcher checks in the background and alerts you to new follows: 3 accounts every 24 hours free, 50 every 6 hours on Premium." },
+    { task: "Track mentions of your brand", byHand: "Run the same X search again and again.", growx: "The mention and keyword monitor runs your search every hour (every 15 minutes on Premium) and keeps a feed with alerts." },
+    { task: "Get a list out of X", byHand: "Copy names into a spreadsheet by hand.", growx: "The Export center saves any people list as a CSV file: the first 500 rows free, all rows on Premium." },
+  ],
 };
 
 export interface SafetyBlock {
@@ -147,6 +154,16 @@ export const SAFETY: Record<FeatureSlug, SafetyBlock> = {
       "Accounts you already follow are skipped, and protected accounts get a follow request.",
       "Stop keeps your progress, and every account shows what happened to it.",
       "Lists of 50 at a time on the free plan, up to 5,000 on Premium.",
+    ],
+  },
+  "twitter-toolkit": {
+    question: "Is GrowX All Tools safe to use?",
+    points: [
+      "Every change on X (remove, block, mute, delete, unlike, list changes, unbookmark) has its own delays, breaks and rolling hourly and daily caps.",
+      "A rate limit, an automation warning, a challenge, a sign-out or an account switch stops the run. Resume waits for X: 15 minutes after a rate limit, 6 hours after an automation warning.",
+      "Runs start only from a list you previewed and confirmed. Deletes start with a backup, and you type `DELETE` and the number to confirm.",
+      "Never runs at the same time as the autopilot, List follow or an unfollow run, and **Alt+Shift+S** stops everything.",
+      "Background jobs run only while Chrome is open and you are signed in to x.com, and any warning from X pauses every job. No tool can promise zero risk on X.",
     ],
   },
 };

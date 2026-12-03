@@ -14,7 +14,7 @@ export interface Release {
   groups: { title: string; items: string[] }[];
 }
 
-export const CURRENT_VERSION = "2.5.1";
+export const CURRENT_VERSION = "2.6.0";
 
 /** The extension's interface languages (shared/i18n.js LANGS): BCP 47 code, native name, English name. */
 export const LANGUAGES: { code: string; native: string; english: string }[] = [
@@ -42,6 +42,104 @@ export const LANGUAGES: { code: string; native: string; english: string }[] = [
 ];
 
 export const releases: Release[] = [
+  {
+    version: "2.6.0",
+    date: "2026-12-03",
+    title: "Eleven tools in one place with All Tools",
+    intro:
+      "Watch accounts, monitor mentions, clean up followers, delete old posts, export lists and pick giveaway winners, in a fresh new look.",
+    groups: [
+      {
+        title: "New: All Tools",
+        items: [
+          "One page for every tool, each with a plan badge (Free with limits, or Premium): List follow, Audience exporter, Giveaway picker, My X Circle, Export center, Followers cleanup, Delete and clean history, Account watcher, Mention and keyword monitor, X List manager and Bookmarks manager. [See All Tools](/features/twitter-toolkit)",
+          "Every write (remove, block, mute, delete, unlike, add to a list) goes through the same safety engine: X's pace, breaks, hourly and daily caps, and a stop on any warning from X",
+        ],
+      },
+      {
+        title: "Watch and monitor",
+        items: [
+          "Account watcher: who any X account follows next, with alerts, and Smart follows for accounts several of them just followed. [See the account watcher](/features/twitter-following-tracker)",
+          "Mention and keyword monitor: mentions, keywords, hashtags and $cashtags, with an inbox, grouped alerts and a daily counter. [See the mention tracker](/features/twitter-mention-tracker)",
+          "Background jobs in Settings: what runs, when it runs next, one switch to pause everything, quiet hours for alerts, and the storage each tool uses",
+        ],
+      },
+      {
+        title: "Clean up",
+        items: [
+          "Followers cleanup: remove, block or mute bot and inactive followers; unblock or unmute anytime. [See followers cleanup](/features/remove-twitter-followers)",
+          "Delete and clean history: posts, replies, reposts and likes, with a backup first. [See how to delete old posts](/features/delete-old-tweets)",
+          "Delete with archive: GrowX reads your X archive on this computer and deletes the posts you choose; nothing is uploaded",
+          "Auto-delete (Premium): deletes posts older than you choose, asking before each run unless you turn on fully automatic",
+        ],
+      },
+      {
+        title: "Analytics and AI Creator Studio",
+        items: [
+          "Analytics, Audience: countries, writing scripts, account age, follower sizes, quality and bio words, with segments you can save, export and act on",
+          "Polls in posts, CSV bulk scheduling and hashtag ideas from your own best posts (GrowX AI adds more on Premium). [See bulk scheduling](/features/bulk-schedule-tweets)",
+        ],
+      },
+      {
+        title: "Lists, exports and more",
+        items: [
+          "X List manager and Bookmarks manager. [See the list manager](/features/twitter-list-manager)",
+          "Export center: any people list as a CSV file. [See the exports](/features/export-twitter-followers)",
+          "Giveaway picker with a draw receipt, and My X Circle images. [See the giveaway picker](/features/twitter-giveaway-picker)",
+          "My X Circle builds itself in the background and updates about once a day",
+          "When List follow finishes your list, the autopilot takes over (a switch on the List follow page)",
+          "Backup and restore now include your tools' settings, and optionally their saved data",
+        ],
+      },
+      {
+        title: "New look",
+        items: ["Richer colours, depth and motion across the dashboard and the popup, in light and dark and every colour theme"],
+      },
+    ],
+  },
+  {
+    version: "2.5.3",
+    date: "2026-12-01",
+    title: "Smoother updates",
+    intro: "A small fix so every update takes effect right away.",
+    groups: [
+      {
+        title: "Fixes",
+        items: ["If Chrome keeps running the previous version after an update, GrowX reloads itself"],
+      },
+    ],
+  },
+  {
+    version: "2.5.2",
+    date: "2026-12-01",
+    title: "No stop at 5,000",
+    intro:
+      "GrowX no longer stops at 5,000 accounts followed: X decides. On a new account, Start links your X account so Premium works right away.",
+    groups: [
+      {
+        title: "Following",
+        items: [
+          "No more stop at 5,000 accounts followed: GrowX keeps following as long as X accepts the follows. If X refuses a follow, GrowX rests and tries again a few hours later",
+        ],
+      },
+      {
+        title: "Premium trial",
+        items: ["On a new account, Start links the X account you use on x.com, so Premium works right away. Links are permanent"],
+      },
+      {
+        title: "AI Creator Studio",
+        items: ["The AI Reply Assistant now comes right after Write"],
+      },
+      {
+        title: "Fixes",
+        items: ["Continue with Google shows Google's own button, and clearer messages if sign-in is cancelled or doesn't load"],
+      },
+      {
+        title: "Removed",
+        items: ["TwitterScore on Home"],
+      },
+    ],
+  },
   {
     version: "2.5.1",
     date: "2026-11-27",
@@ -73,23 +171,10 @@ export const releases: Release[] = [
         ],
       },
       {
-        title: "New: your TwitterScore on Home",
-        items: [
-          "Home shows your account's TwitterScore (twitterscore.io) next to your Growth Score, with the change this week, refreshed once a day",
-          "GrowX sends only your @username, after you allow it once; turn it off in Settings, General",
-        ],
-      },
-      {
         title: "Paces",
         items: [
           "Safe is now Slow: about 100 follows a day, 50 to 120 seconds apart with a 20-minute break every 10 follows. Free forever",
           "Balanced, Turbo and X Premium come with Premium and the 14-day trial. On Free a faster choice is kept, and used again once Premium is active. [How the paces work](/how-it-works)",
-        ],
-      },
-      {
-        title: "Also new",
-        items: [
-          "The first time you start the autopilot, GrowX asks once whether you'd like to follow its creator, @0x_nation. Nobody is followed without your click",
         ],
       },
       {

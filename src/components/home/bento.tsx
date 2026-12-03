@@ -2,7 +2,6 @@ import { IntentLink } from "@/components/ui/intent-link";
 import type { ReactNode } from "react";
 import { FeatureIcon } from "@/components/feature-icon";
 import { IconArrowRight } from "@/components/icons";
-import { Kbd } from "@/components/motion/kbd";
 import { LazyDemo } from "@/components/motion/demos/lazy-demo";
 import { stagger } from "@/components/motion/stagger";
 import { featureNav } from "@/config/nav";
@@ -39,8 +38,11 @@ function LearnMore({ label = "Learn more", tone = "light" }: { label?: string; t
   );
 }
 
+/** A few of the tools on the All Tools tile (decorative: the sentence above names them). */
+const TOOL_CHIPS = ["Account watcher", "Mention monitor", "Followers cleanup", "Delete history", "Export center", "Giveaway picker"] as const;
+
 /**
- * The seven pillars + "And much more" as a bento. Each tile is ONE link (label, sentence, "Learn more"
+ * The seven pillars + the All Tools tile (new in 2.6.0) as a bento. Each tile is ONE link (label, sentence, "Learn more"
  * and an aria-hidden demo). Demos in tiles A-D only below 640px.
  */
 export function Bento() {
@@ -80,18 +82,20 @@ export function Bento() {
         );
       })}
       <li className="reveal" style={stagger(featureNav.length % 4)}>
-        <IntentLink href="/features" data-spotlight="ink" className={`${tile} on-ink border-white/10 bg-ink text-white`}>
-          <h3 className="font-display text-lg font-bold tracking-tight">And much more</h3>
+        <IntentLink href="/features/twitter-toolkit" data-spotlight="ink" className={`${tile} on-ink border-white/10 bg-ink text-white`}>
+          <h3 className="font-display text-lg font-bold tracking-tight">All Tools: eleven more</h3>
           <p className="mt-2 text-sm leading-relaxed text-white/75 [text-wrap:pretty]">
-            21 languages, daily goals and streaks, a workspace per X account, 8 colour themes, dark mode and a command palette.
+            Watch accounts, track mentions, remove bot followers, delete old posts, export lists and pick giveaway winners. Ten are free with
+            limits.
           </p>
-          <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-white/70">
-            <Kbd tone="ink">Ctrl</Kbd> + <Kbd tone="ink">K</Kbd>
-          </p>
-          <div className="mt-auto hidden pt-6 sm:block">
-            <LazyDemo name="palette" size="sm" tone="ink" decorative />
-          </div>
-          <LearnMore label="All features" tone="ink" />
+          <ul aria-hidden="true" className="mt-auto hidden flex-wrap gap-1.5 pt-6 sm:flex">
+            {TOOL_CHIPS.map((t) => (
+              <li key={t} className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/85 ring-1 ring-white/15">
+                {t}
+              </li>
+            ))}
+          </ul>
+          <LearnMore label="See All Tools" tone="ink" />
         </IntentLink>
       </li>
     </ul>

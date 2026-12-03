@@ -14,7 +14,7 @@ export async function generateImageMetadata({ params }: { params: Promise<{ slug
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const page = getAlternative((await params).slug);
   return ogImage({
-    kicker: `GrowX · ${page?.name ?? "Tool"} alternative`,
+    kicker: `${page?.name ?? "Tool"} alternative`,
     title: page ? `${page.name} vs GrowX` : "GrowX compared",
     subtitle: page?.blurb,
     chips: ["No X password", "On-device AI", "Smart auto follow", byCard("Prepaid, no auto-renew", "Card or crypto")],

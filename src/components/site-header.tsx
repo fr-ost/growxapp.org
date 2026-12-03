@@ -194,21 +194,22 @@ export function SiteHeader() {
               <IconChevronDown size={15} className={`motion-ok:transition-[rotate] motion-ok:duration-200 motion-ok:ease-glide ${menu ? "rotate-180" : ""}`} />
             </button>
             {/* The panel's links are rendered only while it is open: every page's HTML stays small (the footer carries the same links). */}
-            <div id={menuId} hidden={!menu} className="absolute left-1/2 top-full w-[46rem] -translate-x-1/2 pt-3" onKeyDown={onMenuKey}>
+            <div id={menuId} hidden={!menu} className="absolute left-1/2 top-full w-[57rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-3" onKeyDown={onMenuKey}>
               {menu ? (
                 <div
                   ref={menuPanelRef}
                   className="grid grid-cols-[minmax(0,1fr)_13rem] gap-2 rounded-3xl border border-hairline bg-white p-2.5 shadow-[var(--shadow-float)] motion-ok:transition-[opacity,translate,scale] motion-ok:duration-200 motion-ok:ease-glide motion-ok:starting:-translate-y-1.5 motion-ok:starting:scale-[.985] motion-ok:starting:opacity-0"
                 >
-                  <div className="grid grid-cols-2 content-start gap-x-2 gap-y-3 p-1">
+                  <div className="grid grid-cols-3 content-start gap-x-2 gap-y-3 p-1">
                     {featureMenu.map((g, gi) => (
                       <div
                         key={g.id}
                         style={stagger(gi)}
-                        className="motion-ok:transition-[opacity,translate] motion-ok:delay-[calc(var(--i)*18ms)] motion-ok:duration-200 motion-ok:ease-glide motion-ok:starting:translate-y-1 motion-ok:starting:opacity-0"
+                        // All Tools (2.6.0) has the most items: it spans two columns and lists them in two, so the panel stays short.
+                        className={`${g.id === "tools" ? "col-span-2 " : ""}motion-ok:transition-[opacity,translate] motion-ok:delay-[calc(var(--i)*18ms)] motion-ok:duration-200 motion-ok:ease-glide motion-ok:starting:translate-y-1 motion-ok:starting:opacity-0`}
                       >
                         <p className="px-2.5 pt-1 text-xs font-bold uppercase tracking-[0.12em] text-muted">{g.label}</p>
-                        <ul className="mt-1 grid">
+                        <ul className={`mt-1 grid${g.id === "tools" ? " grid-cols-2 gap-x-2" : ""}`}>
                           {g.items.map((it) => (
                             <li key={it.slug}>
                               <Link
@@ -223,7 +224,7 @@ export function SiteHeader() {
                         </ul>
                       </div>
                     ))}
-                    <Link href="/features" className="group col-span-2 flex items-center gap-3 rounded-2xl bg-surface-2 p-3 hover:bg-tint focus-visible:bg-tint">
+                    <Link href="/features" className="group col-span-3 flex items-center gap-3 rounded-2xl bg-surface-2 p-3 hover:bg-tint focus-visible:bg-tint">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink text-white">
                         <IconArrowRight size={18} className="nudge" />
                       </span>

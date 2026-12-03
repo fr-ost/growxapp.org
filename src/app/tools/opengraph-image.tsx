@@ -7,7 +7,7 @@ export const contentType = OG_TYPE;
 
 export default function Image() {
   return ogImage({
-    kicker: "GrowX · Free tools",
+    kicker: "Free tools",
     title: `${toolNav.length} free X (Twitter) tools, no sign-up`,
     subtitle: "Small, fast tools that run in your browser. Nothing you type leaves your computer.",
     chips: ["Shadowban checker", "Character counter", "Thread maker", "Bio generator"],

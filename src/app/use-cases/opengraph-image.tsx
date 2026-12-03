@@ -6,7 +6,7 @@ export const contentType = OG_TYPE;
 
 export default function Image() {
   return ogImage({
-    kicker: "GrowX · Use cases",
+    kicker: "Use cases",
     title: "Who GrowX helps grow on X.",
     subtitle: "Crypto and Web3 accounts, brand new accounts, and creators or founders who build in public.",
     chips: ["Crypto Twitter", "New accounts", "Build in public"],

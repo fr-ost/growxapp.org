@@ -20,7 +20,7 @@ export const metadata = pageMetadata({
   description: whatsNewDescription,
   path: "/whats-new",
   defaultImage: false,
-  keywords: ["GrowX update", "GrowX changelog", "GrowX release notes", `GrowX ${CURRENT_VERSION}`, "GrowX AI Creator Studio", "GrowX Growth Score", "who followed back on X", "GrowX AI Reply Assistant", "what's new in GrowX"],
+  keywords: ["GrowX update", "GrowX changelog", "GrowX release notes", `GrowX ${CURRENT_VERSION}`, "GrowX All Tools", "GrowX account watcher", "GrowX mention monitor", "GrowX followers cleanup", "delete old tweets", "what's new in GrowX"],
 });
 
 export default function WhatsNewPage() {
