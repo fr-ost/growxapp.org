@@ -135,7 +135,7 @@ with checks(item, ok) as (
                 'referral_ensure_code(uuid)','referral_balance_of(uuid)','referral_referrer_flags(uuid)',
                 'referral_attach(uuid,text,text[],text)','premium_base_end(uuid)','premium_extend(uuid,integer,text,text)',
                 'premium_extension_rebase(uuid,text)','premium_clawback(uuid,integer,text)',
-                'referral_accrue(text,text,uuid,uuid,bigint,text,timestamptz)',
+                'referral_accrue(text,text,uuid,uuid,bigint,text,timestamptz,timestamptz)',
                 'referral_reverse(text,text,text,bigint,text)','referral_reverse_friend(uuid,text)',
                 'referral_payment_commission()','referral_adjustment_reversal()','premium_extension_rebase_trigger()']) f
   union all
@@ -159,6 +159,11 @@ with checks(item, ok) as (
                 from unnest(array['user_id','starts_at','expires_at','updated_at']) c)
          and not (has_table_privilege('authenticated', 'public.premium_extensions', 'INSERT') or has_table_privilege('authenticated', 'public.premium_extensions', 'UPDATE') or has_table_privilege('authenticated', 'public.premium_extensions', 'DELETE'))
          and exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'premium_extensions' and policyname = 'premium_extensions_select_own')
+  union all
+  select 'column public.premium_extensions.paused_unused (bonus banked under lifetime; not readable by authenticated)',
+         exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'premium_extensions'
+                  and column_name = 'paused_unused' and data_type = 'interval')
+         and not has_column_privilege('authenticated', 'public.premium_extensions', 'paused_unused', 'SELECT')
   union all
   select 'trigger ' || t, exists (select 1 from pg_trigger where tgname = t and not tgisinternal)
   from unnest(array['payments_referral_commission','payment_adjustments_referral_reversal','subscriptions_premium_rebase','trials_premium_rebase',

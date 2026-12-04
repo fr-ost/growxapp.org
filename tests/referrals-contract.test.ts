@@ -354,7 +354,7 @@ describe("referral flows through the app code against real PGlite results", () =
     const m = mapReferralOverview(raw);
     // Every top-level key the SQL returns is consumed by the mapper (no silent drift either way).
     expect(Object.keys(raw).sort()).toEqual(
-      ["auto_code", "balance", "bonus", "can_change_code", "code", "custom_code", "friends", "late_entry", "ledger", "lifetime", "open_withdrawal_id", "referred", "settings", "stats", "status", "withdrawals"].sort(),
+      ["auto_code", "balance", "bonus", "bonus_paused_days", "can_change_code", "code", "custom_code", "friends", "late_entry", "ledger", "lifetime", "open_withdrawal_id", "referred", "settings", "stats", "status", "withdrawals"].sort(),
     );
     expect(m).toMatchObject({
       code: "CONTRACT9",
@@ -372,9 +372,11 @@ describe("referral flows through the app code against real PGlite results", () =
     expect(m.lateEntry.until).toEqual(expect.any(String));
     expect(m.settings.networks).toEqual(["tron_usdt", "bsc_usdt", "base_usdc", "sol_usdt", "eth_usdt"]);
     expect(m.bonus).toEqual({ startsAt: expect.any(String), expiresAt: expect.any(String) });
+    expect(m.bonusPausedDays).toBeNull();
     expect(m.friends).toEqual([{ label: "j•••@g•••", joinedOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), status: "verified", verifiedOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), rewardDays: 7, rewardNote: "granted" }]);
     expect(m.ledger.map((l) => [l.kind, l.amountMinor]).sort()).toEqual([["commission", 149], ["commission", 1500], ["withdrawal", -1000]].sort());
-    for (const l of m.ledger) expect(l).toEqual({ id: expect.any(Number), kind: l.kind, amountMinor: l.amountMinor, createdOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), availableOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) });
+    // every line here is already available: the server's pending flag (available_at > now()) says so
+    for (const l of m.ledger) expect(l).toEqual({ id: expect.any(Number), kind: l.kind, amountMinor: l.amountMinor, createdOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), availableOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), pending: false });
     expect(m.withdrawals).toEqual([
       { id: withdrawalId, amountMinor: 1000, network: "tron_usdt", address: TRON, displayAddress: TRON, status: "pending", firstAddress: true, holdUntil: expect.any(String), createdAt: expect.any(String), decidedAt: null, txHash: null, rejectReason: null },
     ]);
@@ -407,7 +409,7 @@ describe("referral flows through the app code against real PGlite results", () =
       {
         id: withdrawalId, userId: owner, email: "owner.person@example.com", amountMinor: 1000, network: "tron_usdt", address: TRON, displayAddress: TRON,
         status: "pending", firstAddress: true, holdUntil: expect.any(String), createdAt: expect.any(String), startedAt: null, startedByEmail: null,
-        decidedAt: null, decidedByEmail: null, txHash: null, rejectReason: null, availableMinor: 649,
+        decidedAt: null, decidedByEmail: null, txHash: null, rejectReason: null, correctable: false, availableMinor: 649,
         flags: expect.arrayContaining([{ code: "new_address", detail: expect.anything() }]),
       },
     ]);
@@ -463,7 +465,7 @@ describe("referral flows through the app code against real PGlite results", () =
     expect(ur!.balance).toEqual({ pendingMinor: 0, availableMinor: 649 });
     expect(ur!.ledger.length).toBe(3);
     expect(ur!.withdrawals).toEqual([expect.objectContaining({ id: withdrawalId, status: "paid", txHash: TRON_TX, displayAddress: TRON })]);
-    expect(ur!.bonus).toEqual({ startsAt: expect.any(String), expiresAt: expect.any(String) });
+    expect(ur!.bonus).toEqual({ startsAt: expect.any(String), expiresAt: expect.any(String), pausedDays: null });
     expect(ur!.bonusEvents.length).toBeGreaterThan(0);
     const fr = await adminUserReferrals(fakeClient as never, admin, friend);
     expect(fr!.referredBy).toEqual(expect.objectContaining({ referrerId: owner, email: "owner.person@example.com", code: ownerCode, status: "verified", rewardDays: 7 }));

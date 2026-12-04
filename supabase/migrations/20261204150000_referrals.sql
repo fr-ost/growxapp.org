@@ -173,12 +173,16 @@ create table if not exists public.withdrawal_events (
 );
 create index if not exists withdrawal_events_withdrawal_idx on public.withdrawal_events (withdrawal_id, id);
 
+-- paused_unused: the unused bonus length banked while a lifetime plan or lifetime gift covers the account (the
+-- segment is then empty, starts_at = expires_at, so wall-clock time never uses it up); null when not paused.
 create table if not exists public.premium_extensions (
-  user_id     uuid primary key references public.profiles (id) on delete cascade,
-  starts_at   timestamptz not null,
-  expires_at  timestamptz not null,
-  updated_at  timestamptz not null default now(),
-  constraint premium_extensions_range_check check (expires_at >= starts_at)
+  user_id        uuid primary key references public.profiles (id) on delete cascade,
+  starts_at      timestamptz not null,
+  expires_at     timestamptz not null,
+  paused_unused  interval,
+  updated_at     timestamptz not null default now(),
+  constraint premium_extensions_range_check check (expires_at >= starts_at),
+  constraint premium_extensions_paused_check check (paused_unused is null or paused_unused >= interval '0')
 );
 
 create table if not exists public.premium_extension_events (
@@ -303,8 +307,11 @@ as $$
       'CONTACT', 'INFO', 'SALES', 'PRESS', 'NEWS', 'TEST', 'NULL', 'UNDEFINED', 'PREMIUM', 'TRIAL', 'FREE',
       -- brands
       'TWITTER', 'XCOM', 'XCORP', 'ELONMUSK', 'CHROME', 'GOOGLE', 'FREEMIUS', 'NOWPAYMENTS',
-      -- directories (src/data/badges.ts)
-      'PRODUCTHUNT'),
+      -- directories, launch sites and other referrers that add their own ?ref=<site> source tag to outbound links
+      -- (src/data/badges.ts, docs/BACKLINKS.md section 3, live listings). Adding a listing adds its tag here and in TS.
+      'PRODUCTHUNT', 'TOOLFOUND', 'ALTERNATIVETO', 'SAASHUB', 'BETALIST', 'UNEED', 'MICROLAUNCH', 'FAZIER', 'PEERLIST',
+      'INDIEHACKERS', 'SIDEPROJECTORS', 'LAUNCHINGNEXT', 'CRUNCHBASE', 'CAPTERRA', 'TAAFT', 'FUTURETOOLS', 'TOOLIFY',
+      'FUTUREPEDIA', 'HACKERNEWS', 'REDDIT', 'NEWSLETTER'),
     'substrings', jsonb_build_array('GROWX', 'XFOLLOW')
   )
 $$;
@@ -567,13 +574,15 @@ begin
   end if;
   select * into v_row from public.premium_extensions where user_id = p_user for update;
   if found then
-    v_unused := greatest(v_row.expires_at - greatest(v_row.starts_at, now()), interval '0');
+    -- a pause left behind (its restore failed) is the true unused length, not the empty segment
+    v_unused := coalesce(v_row.paused_unused, greatest(v_row.expires_at - greatest(v_row.starts_at, now()), interval '0'));
   end if;
   v_start := greatest(now(), coalesce(v_base, now()));
   v_end := v_start + v_unused + make_interval(days => p_days);
-  insert into public.premium_extensions (user_id, starts_at, expires_at, updated_at)
-  values (p_user, v_start, v_end, now())
-  on conflict (user_id) do update set starts_at = excluded.starts_at, expires_at = excluded.expires_at, updated_at = now();
+  insert into public.premium_extensions (user_id, starts_at, expires_at, paused_unused, updated_at)
+  values (p_user, v_start, v_end, null, now())
+  on conflict (user_id) do update set starts_at = excluded.starts_at, expires_at = excluded.expires_at, paused_unused = null,
+                                      updated_at = now();
   insert into public.premium_extension_events (user_id, source, days, prev_starts_at, prev_expires_at, new_starts_at,
                                                new_expires_at, base_end, ref)
   values (p_user, p_source, p_days, v_row.starts_at, v_row.expires_at, v_start, v_end, v_base, p_ref);
@@ -582,6 +591,9 @@ end;
 $$;
 
 -- Moves the unused bonus behind the current coverage (refunds, revocations, renewals, new periods, gifts).
+-- Under lifetime coverage the unused length is paused (banked in paused_unused, the segment emptied) once; when the
+-- coverage is finite again the banked length is placed after it, so a lifetime refund, chargeback or gift revocation
+-- brings every unused day back however long the lifetime lasted. Both steps write a 'rebase' event.
 create or replace function public.premium_extension_rebase(p_user uuid, p_cause text)
 returns void
 language plpgsql
@@ -602,7 +614,32 @@ begin
   end if;
   v_base := public.premium_base_end(p_user);
   if v_base = 'infinity'::timestamptz then
-    return;   -- left untouched: a later lifetime refund brings the days back
+    if v_row.paused_unused is not null then
+      return;   -- already paused: keep the length banked when lifetime began
+    end if;
+    v_unused := greatest(v_row.expires_at - greatest(v_row.starts_at, now()), interval '0');
+    if v_unused = interval '0' then
+      return;   -- nothing left to keep
+    end if;
+    update public.premium_extensions set starts_at = now(), expires_at = now(), paused_unused = v_unused, updated_at = now()
+     where user_id = p_user;
+    insert into public.premium_extension_events (user_id, source, days, prev_starts_at, prev_expires_at, new_starts_at,
+                                                 new_expires_at, base_end, cause)
+    values (p_user, 'rebase', null, v_row.starts_at, v_row.expires_at, now(), now(), v_base, p_cause || ':paused');
+    return;
+  end if;
+  if v_row.paused_unused is not null then
+    -- coverage is finite again: the banked length goes after it (cleared even when nothing is left)
+    v_unused := v_row.paused_unused;
+    v_start := greatest(now(), coalesce(v_base, now()));
+    v_end := v_start + v_unused;
+    update public.premium_extensions set starts_at = v_start, expires_at = v_end, paused_unused = null, updated_at = now()
+     where user_id = p_user;
+    insert into public.premium_extension_events (user_id, source, days, prev_starts_at, prev_expires_at, new_starts_at,
+                                                 new_expires_at, base_end, cause)
+    values (p_user, 'rebase', null, v_row.starts_at, v_row.starts_at + v_unused, v_start, v_end, v_base,
+            p_cause || ':resumed');
+    return;
   end if;
   v_unused := greatest(v_row.expires_at - greatest(v_row.starts_at, now()), interval '0');
   if v_unused = interval '0' then
@@ -621,7 +658,9 @@ begin
 end;
 $$;
 
--- Removes up to p_days of whatever bonus remains (never into the past). Returns the days removed (2 decimals).
+-- Removes up to p_days of whatever bonus remains (never into the past), from the paused length while lifetime covers.
+-- Returns the days removed (2 decimals). For a paused row the event records the banked length as if placed at the
+-- pause point (prev = starts_at + banked, new = starts_at + what is left), so a replay returns the same number.
 create or replace function public.premium_clawback(p_user uuid, p_days integer, p_ref text)
 returns numeric
 language plpgsql
@@ -647,7 +686,15 @@ begin
   end if;
   v_base := public.premium_base_end(p_user);
   select * into v_row from public.premium_extensions where user_id = p_user for update;
-  if found then
+  if found and v_row.paused_unused is not null then
+    v_remove := least(v_row.paused_unused, make_interval(days => p_days));
+    update public.premium_extensions set paused_unused = paused_unused - v_remove, updated_at = now() where user_id = p_user;
+    insert into public.premium_extension_events (user_id, source, days, prev_starts_at, prev_expires_at, new_starts_at,
+                                                 new_expires_at, base_end, ref, cause)
+    values (p_user, 'clawback', -p_days, v_row.starts_at, v_row.starts_at + v_row.paused_unused, v_row.starts_at,
+            v_row.starts_at + v_row.paused_unused - v_remove, v_base, p_ref, 'paused');
+    return round((extract(epoch from v_remove) / 86400)::numeric, 2);
+  elsif found then
     v_remove := least(greatest(v_row.expires_at - greatest(v_row.starts_at, now()), interval '0'), make_interval(days => p_days));
     v_end := greatest(v_row.expires_at - v_remove, least(greatest(v_row.starts_at, now()), v_row.expires_at));
     v_remove := v_row.expires_at - v_end;
@@ -779,6 +826,62 @@ begin
 end;
 $$;
 
+-- start_account_trial (20261127185031_auto_trial.sql), SAME signature and body, plus the account's x_accounts lock
+-- taken before the trial lock (lock order 4.2). register_x_account holds only x_accounts, and its bind trigger finds
+-- no trial row while a trial insert is uncommitted; holding both here makes "start a trial" and "link an X account"
+-- wait for each other, so a trial is either bound by the trigger or sees the committed binding. Advisory locks
+-- re-enter, so callers that already hold x_accounts (referral_start_trial, referral_apply_code) are unaffected.
+create or replace function public.start_account_trial(p_user uuid, p_days integer default 30)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_confirmed timestamptz;
+  v_norm text;
+  v_row public.trials;
+begin
+  if p_days is null or p_days < 1 or p_days > 60 then
+    raise exception 'invalid_trial_days' using errcode = 'P0001';
+  end if;
+  if p_user is null or not exists (select 1 from public.profiles where id = p_user) then
+    return jsonb_build_object('status', 'no_account');
+  end if;
+  select email_confirmed_at into v_confirmed from auth.users where id = p_user;
+  if v_confirmed is null then
+    return jsonb_build_object('status', 'email_not_verified');
+  end if;
+
+  -- One start at a time per account, serialized with X account linking (the unique constraint is the final word).
+  perform pg_advisory_xact_lock(hashtextextended('growx.x_accounts:' || p_user::text, 0));
+  perform pg_advisory_xact_lock(hashtextextended('growx.trial:' || p_user::text, 0));
+  if exists (select 1 from public.trials where user_id = p_user) then
+    return jsonb_build_object('status', 'already_used');
+  end if;
+
+  -- An account that already linked an X account (for example on the website) is bound to its first one now.
+  select normalized_username into v_norm
+    from public.x_account_bindings
+   where user_id = p_user and status = 'active'
+   order by created_at asc, id asc
+   limit 1;
+  if v_norm is not null and exists (select 1 from public.trials where x_username_normalized = v_norm) then
+    return jsonb_build_object('status', 'x_account_trial_used');
+  end if;
+
+  insert into public.trials (user_id, x_username_normalized, started_at, expires_at, status)
+  values (p_user, v_norm, now(), now() + make_interval(days => p_days), 'active')
+  returning * into v_row;
+
+  return jsonb_build_object('status', 'started', 'started_at', v_row.started_at, 'expires_at', v_row.expires_at,
+                            'x_username', v_row.x_username_normalized);
+exception when unique_violation then
+  -- a concurrent start won the race (or the username was bound a moment ago): nothing was created here
+  return jsonb_build_object('status', 'already_used');
+end;
+$$;
+
 -- First activation with a code: attaches only when the trial will start, then starts it (longer when attached).
 create or replace function public.referral_start_trial(p_user uuid, p_days integer, p_referral_days integer, p_code text,
                                                        p_device text[] default '{}'::text[])
@@ -795,6 +898,9 @@ begin
   if p_days is null or p_days < 1 or p_days > 60 or p_referral_days is null or p_referral_days < 1 or p_referral_days > 60 then
     raise exception 'invalid_trial_days' using errcode = 'P0001';
   end if;
+  -- x_accounts before trial (4.2): the binding pre-check below and start_account_trial must see a binding that a
+  -- concurrent register_x_account commits, and that call's bind trigger must see the trial this call inserts.
+  perform pg_advisory_xact_lock(hashtextextended('growx.x_accounts:' || coalesce(p_user::text, ''), 0));
   perform pg_advisory_xact_lock(hashtextextended('growx.trial:' || coalesce(p_user::text, ''), 0));
   if exists (select 1 from public.trials where user_id = p_user) then
     return jsonb_build_object('status', 'already_used', 'referral', 'not_new');
@@ -930,8 +1036,11 @@ end;
 $$;
 
 -- ================================================================ 5. commission (4.7)
+-- p_charged_at is the purchase time (before_referral and the 12-month window are judged on it); the pending days run
+-- from p_available_from when given (NOWPayments: the confirmation), else from the purchase time (never the future).
 create or replace function public.referral_accrue(p_provider text, p_charge_ref text, p_payer uuid, p_payment_id uuid,
-                                                  p_base_minor bigint, p_currency text, p_charged_at timestamptz)
+                                                  p_base_minor bigint, p_currency text, p_charged_at timestamptz,
+                                                  p_available_from timestamptz default null)
 returns jsonb
 language plpgsql
 security definer
@@ -981,7 +1090,8 @@ begin
   if exists (select 1 from public.referral_commissions where provider = p_provider and charge_ref = p_charge_ref) then
     return jsonb_build_object('status', 'duplicate');
   end if;
-  v_available := greatest(least(v_charged, now()) + make_interval(days => (v_settings ->> 'pending_days')::integer), now());
+  v_available := greatest(coalesce(p_available_from, least(v_charged, now()))
+                          + make_interval(days => (v_settings ->> 'pending_days')::integer), now());
   insert into public.referral_commissions (referrer_id, referred_user_id, provider, charge_ref, payment_id, base_minor,
                                            commission_minor, charged_at, available_at)
   values (v_ref.referrer_id, p_payer, p_provider, p_charge_ref, p_payment_id, p_base_minor, v_commission, v_charged, v_available)
@@ -1077,7 +1187,9 @@ begin
 end;
 $$;
 
--- NOWPayments: commission once, on the transition to succeeded, checked again at commit.
+-- NOWPayments: commission once, on the transition to succeeded, checked again at commit. The purchase time is when
+-- the order was opened (or the payment first seen), so an invoice opened before a late-entry attach earns nothing
+-- even when it confirms after it (1.6); the 14 pending days still run from the confirmation (now()).
 create or replace function public.referral_payment_commission()
 returns trigger
 language plpgsql
@@ -1087,6 +1199,7 @@ as $$
 declare
   v_pay public.payments;
   v_order_status text;
+  v_order_created timestamptz;
 begin
   if tg_op = 'UPDATE' and old.status is not distinct from 'succeeded' then
     return null;
@@ -1097,13 +1210,13 @@ begin
       return null;
     end if;
     if v_pay.order_id is not null then
-      select status into v_order_status from public.checkout_orders where id = v_pay.order_id;
+      select status, created_at into v_order_status, v_order_created from public.checkout_orders where id = v_pay.order_id;
       if v_order_status = 'refund_required' then
         return null;
       end if;
     end if;
     perform public.referral_accrue('nowpayments', v_pay.provider_payment_id, v_pay.user_id, v_pay.id, v_pay.amount_minor,
-                                   v_pay.currency, now());
+                                   v_pay.currency, coalesce(least(v_order_created, v_pay.created_at), now()), now());
   exception when others then
     perform public.referral_log_issue('payment_commission', new.id::text, sqlstate, sqlerrm);
   end;
@@ -1148,6 +1261,7 @@ create trigger payment_adjustments_referral_reversal
   execute function public.referral_adjustment_reversal();
 
 -- Freemius: one call per Freemius payment of type 'payment' (live only), keyed fs:<payment id>.
+-- unlinked | sandbox | refund_required (the license's order must be refunded) | referral_accrue's statuses.
 create or replace function public.referral_freemius_charge(p_license text, p_charge_ref text, p_base_minor bigint,
                                                            p_currency text, p_charged_at timestamptz)
 returns jsonb
@@ -1164,6 +1278,11 @@ begin
   end if;
   if v_pay.sandbox then
     return jsonb_build_object('status', 'sandbox');
+  end if;
+  -- a sale GrowX must refund (for example an early bird bought after the spots were gone) earns nothing, as for crypto
+  if v_pay.order_id is not null
+     and exists (select 1 from public.checkout_orders where id = v_pay.order_id and status = 'refund_required') then
+    return jsonb_build_object('status', 'refund_required');
   end if;
   return public.referral_accrue('freemius', p_charge_ref, v_pay.user_id, v_pay.id, p_base_minor, p_currency, p_charged_at);
 end;
@@ -1348,7 +1467,9 @@ begin
   select coalesce(jsonb_agg(jsonb_build_object(
            'id', l.id, 'kind', l.kind, 'amount_minor', l.amount_minor,
            'created_on', to_char(l.created_at at time zone 'UTC', 'YYYY-MM-DD'),
-           'available_on', to_char(l.available_at at time zone 'UTC', 'YYYY-MM-DD')) order by l.created_at desc, l.id desc), '[]'::jsonb)
+           'available_on', to_char(l.available_at at time zone 'UTC', 'YYYY-MM-DD'),
+           -- the Pending total's comparison (referral_balance_of), so a line is tagged pending exactly while it counts there
+           'pending', l.available_at > clock_timestamp()) order by l.created_at desc, l.id desc), '[]'::jsonb)
     into v_ledger
     from (select * from public.balance_ledger where user_id = p_user order by created_at desc, id desc limit 30) l;
 
@@ -1371,6 +1492,9 @@ begin
                                      'reason', v_reason),
     'lifetime', coalesce(public.premium_base_end(p_user) = 'infinity'::timestamptz, false),
     'bonus', v_bonus,
+    -- days banked while a lifetime covers the account (null when not paused); 'bonus' is null meanwhile
+    'bonus_paused_days', (select round((extract(epoch from paused_unused) / 86400)::numeric, 2)
+                            from public.premium_extensions where user_id = p_user and paused_unused is not null),
     'stats', v_stats,
     'friends', v_friends,
     'balance', public.referral_balance_of(p_user),
@@ -1603,6 +1727,11 @@ begin
                      'hold_until', f.hold_until, 'created_at', f.created_at, 'started_at', f.started_at,
                      'started_by_email', ps.email, 'decided_at', f.decided_at, 'decided_by_email', pd.email,
                      'tx_hash', f.tx_hash, 'reject_reason', f.reject_reason,
+                     -- admin_correct_withdrawal's rule: rejected or canceled after a start (release clears started_at)
+                     'correctable', f.status in ('rejected', 'canceled')
+                                    and (f.started_at is not null
+                                         or exists (select 1 from public.withdrawal_events e
+                                                     where e.withdrawal_id = f.id and e.action = 'started')),
                      'available_minor', (public.referral_balance_of(f.user_id) ->> 'available_minor')::bigint,
                      'flags', public.referral_referrer_flags(f.user_id)
                               || case when f.first_address then jsonb_build_array(jsonb_build_object('code', 'new_address',
@@ -1675,6 +1804,9 @@ begin
   select * into v_w from public.withdrawal_requests where id = p_id;
   if not found then
     return jsonb_build_object('status', 'not_found');
+  end if;
+  if v_w.user_id = p_admin then
+    return jsonb_build_object('status', 'self');   -- else: release, then cancel, while another admin is sending
   end if;
   perform pg_advisory_xact_lock(hashtextextended('growx.referral:' || v_w.user_id::text, 0));
   select * into v_w from public.withdrawal_requests where id = p_id for update;
@@ -1759,6 +1891,9 @@ begin
   if not found then
     return jsonb_build_object('status', 'not_found');
   end if;
+  if v_w.user_id = p_admin then
+    return jsonb_build_object('status', 'self');   -- an admin's own pending request is canceled as a user
+  end if;
   perform pg_advisory_xact_lock(hashtextextended('growx.referral:' || v_w.user_id::text, 0));
   select * into v_w from public.withdrawal_requests where id = p_id for update;
   if v_w.status not in ('pending', 'processing') then
@@ -1776,7 +1911,9 @@ begin
 end;
 $$;
 
--- Funds were sent for a request that was then rejected by mistake: record it as paid and debit the amount again.
+-- Funds were sent for a request that was then rejected, or released and canceled, by mistake: record it as paid and
+-- debit the amount again (wdc: offsets the wdr: return). Only a request that was ever started: started_at, or a
+-- 'started' row in the append-only withdrawal_events (release clears started_*).
 create or replace function public.admin_correct_withdrawal(p_admin uuid, p_id uuid, p_tx_hash text, p_reason text)
 returns jsonb
 language plpgsql
@@ -1802,7 +1939,9 @@ begin
   end if;
   perform pg_advisory_xact_lock(hashtextextended('growx.referral:' || v_w.user_id::text, 0));
   select * into v_w from public.withdrawal_requests where id = p_id for update;
-  if v_w.status <> 'rejected' or v_w.started_at is null then
+  if v_w.status not in ('rejected', 'canceled')
+     or (v_w.started_at is null
+         and not exists (select 1 from public.withdrawal_events where withdrawal_id = p_id and action = 'started')) then
     return jsonb_build_object('status', 'not_correctable');
   end if;
   v_key := case
@@ -1818,7 +1957,7 @@ begin
   end if;
   begin
     update public.withdrawal_requests set status = 'paid', tx_hash = v_hash, tx_key = v_key, decided_at = now(), decided_by = p_admin
-     where id = p_id and status = 'rejected';
+     where id = p_id and status in ('rejected', 'canceled');
   exception when unique_violation then
     return jsonb_build_object('status', 'tx_hash_used');
   end;
@@ -2007,7 +2146,8 @@ begin
     from (select * from public.balance_ledger where user_id = p_user order by created_at desc, id desc limit 50) l;
   select coalesce(jsonb_agg(to_jsonb(w) order by w.created_at desc), '[]'::jsonb) into v_withdrawals
     from (select * from public.withdrawal_requests where user_id = p_user order by created_at desc limit 20) w;
-  select jsonb_build_object('starts_at', starts_at, 'expires_at', expires_at) into v_bonus
+  select jsonb_build_object('starts_at', starts_at, 'expires_at', expires_at,
+                            'paused_days', round((extract(epoch from paused_unused) / 86400)::numeric, 2)) into v_bonus
     from public.premium_extensions where user_id = p_user;
   select coalesce(jsonb_agg(to_jsonb(e) order by e.id desc), '[]'::jsonb) into v_events
     from (select * from public.premium_extension_events where user_id = p_user order by id desc limit 20) e;
@@ -2339,6 +2479,7 @@ $$;
 revoke all on function public.referral_settings() from public, anon, authenticated;
 revoke all on function public.referral_lookup(text) from public, anon, authenticated;
 revoke all on function public.referral_start_trial(uuid, integer, integer, text, text[]) from public, anon, authenticated;
+revoke all on function public.start_account_trial(uuid, integer) from public, anon, authenticated;
 revoke all on function public.referral_apply_code(uuid, text, text[]) from public, anon, authenticated;
 revoke all on function public.referral_set_code(uuid, text) from public, anon, authenticated;
 revoke all on function public.referral_verify(uuid) from public, anon, authenticated;
@@ -2363,6 +2504,7 @@ revoke all on function public.billing_apply(text, text, text, timestamptz, jsonb
 grant execute on function public.referral_settings() to service_role;
 grant execute on function public.referral_lookup(text) to service_role;
 grant execute on function public.referral_start_trial(uuid, integer, integer, text, text[]) to service_role;
+grant execute on function public.start_account_trial(uuid, integer) to service_role;
 grant execute on function public.referral_apply_code(uuid, text, text[]) to service_role;
 grant execute on function public.referral_set_code(uuid, text) to service_role;
 grant execute on function public.referral_verify(uuid) to service_role;
@@ -2399,7 +2541,7 @@ revoke all on function public.premium_base_end(uuid) from public, anon, authenti
 revoke all on function public.premium_extend(uuid, integer, text, text) from public, anon, authenticated, service_role;
 revoke all on function public.premium_extension_rebase(uuid, text) from public, anon, authenticated, service_role;
 revoke all on function public.premium_clawback(uuid, integer, text) from public, anon, authenticated, service_role;
-revoke all on function public.referral_accrue(text, text, uuid, uuid, bigint, text, timestamptz) from public, anon, authenticated, service_role;
+revoke all on function public.referral_accrue(text, text, uuid, uuid, bigint, text, timestamptz, timestamptz) from public, anon, authenticated, service_role;
 revoke all on function public.referral_reverse(text, text, text, bigint, text) from public, anon, authenticated, service_role;
 revoke all on function public.referral_reverse_friend(uuid, text) from public, anon, authenticated, service_role;
 revoke all on function public.referral_payment_commission() from public, anon, authenticated, service_role;

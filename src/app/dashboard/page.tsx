@@ -27,11 +27,11 @@ import { requireUser } from "@/lib/supabase/require-user";
 import { loadXAccounts } from "@/lib/x-accounts";
 import { isAdmin } from "@/lib/admin/auth";
 import { signInMethods } from "@/lib/auth/flow";
-import { ensureAutoTrial, qualifiesForAutoTrial } from "@/lib/trial/auto";
 import { INVOICE_STATUSES, invoiceNumber, issuesOwnInvoice } from "@/lib/invoices";
 import { normalizeReferralCode } from "@/lib/referrals/code";
 import { REFERRAL_COOKIE } from "@/lib/referrals/cookies";
 import { getReferralOverview } from "@/lib/referrals/service";
+import { dashboardSafetyNet } from "./safety-net";
 
 export const metadata = pageMetadata({ title: "Dashboard", description: "Your GrowX account, plan, X accounts and payments.", path: "/dashboard", noindex: true });
 export const dynamic = "force-dynamic";
@@ -80,7 +80,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const supabase = await createClient();
 
   // Independent loads: one failing section never blanks the others.
-  const [loadedEnt, xAccounts, xProfile, payments, subs, orders, slotHistory, admin, trialRow, referral, refCookie] = await Promise.all([
+  const loadOverview = () => getReferralOverview(user.id).catch(() => ({ status: "unavailable" as const }));
+  const [loadedEnt, xAccounts, xProfile, payments, subs, orders, slotHistory, admin, trialRow, loadedReferral, refCookie] = await Promise.all([
     tryLoadEntitlement(supabase, user.id),
     loadXAccounts(supabase, user.id).catch(() => null),
     supabase.from("x_profiles").select(COLUMNS.x_profiles).eq("user_id", user.id).maybeSingle(),
@@ -92,13 +93,21 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     // The trial's X binding (select * keeps working before and after the automatic-trial migration).
     supabase.from("trials").select("*").eq("user_id", user.id).maybeSingle(),
     // Referral program (service role, never throws): not_installed hides it, other failures show a line in the panels.
-    getReferralOverview(user.id).catch(() => ({ status: "unavailable" as const })),
+    loadOverview(),
     referralCookie(),
   ]);
-  // Safety net: a new account whose trial didn't start at sign-in gets it now.
+  // Safety net: a new account whose trial didn't start at sign-in gets it now (and may attach its sign-up code), so
+  // the entitlement and the referral overview are reloaded and its referral status feeds the one-time notice.
   let ent = loadedEnt;
-  if (ent.entitlement && !ent.entitlement.trial.used && qualifiesForAutoTrial(user) && (await ensureAutoTrial(user)) === "started") {
-    ent = await tryLoadEntitlement(supabase, user.id);
+  let referral = loadedReferral;
+  let safetyNetReferral: string | null = null;
+  if (ent.entitlement && !ent.entitlement.trial.used) {
+    const net = await dashboardSafetyNet(user, { entitlement: () => tryLoadEntitlement(supabase, user.id), overview: loadOverview });
+    if (net.started) {
+      ent = net.entitlement;
+      referral = net.overview;
+      safetyNetReferral = net.referral;
+    }
   }
   const trial = (trialRow.data ?? null) as { status?: string; x_username_normalized?: string | null; revoked_reason?: string | null } | null;
 
@@ -140,7 +149,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const overview = referral.status === "ok" ? referral.overview : null;
   const lateOpen = !!overview?.lateEntry.open;
   const lateLine = overview ? lateEntryLine(overview.lateEntry.until) : "";
-  const notice = referralShown ? activationNotice(sp.referral, lateOpen ? (overview?.lateEntry.until ?? null) : null) : null;
+  const notice = referralShown ? activationNotice(sp.referral ?? safetyNetReferral, lateOpen ? (overview?.lateEntry.until ?? null) : null) : null;
 
   return (
     <AppShell email={user.email} admin={admin}>

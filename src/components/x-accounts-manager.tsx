@@ -7,6 +7,7 @@ import { StartCardCheckout } from "@/components/billing/start-card-checkout";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/form";
 import { Badge, Notice } from "@/components/ui/primitives";
+import { useFocusAfterRender } from "@/components/ui/use-focus-after-render";
 import { MAX_PURCHASED_X_ACCOUNT_SLOTS } from "@/config/x-account-slots";
 import type { XAccountSummary } from "@/lib/x-accounts";
 import { normalizeXUsername } from "@/lib/x-accounts/username";
@@ -40,6 +41,8 @@ export function XAccountsManager({
   const [understood, setUnderstood] = useState(false);
   const [busy, setBusy] = useState<"link" | "buy" | null>(null);
   const [message, setMessage] = useState<{ tone: "success" | "error"; text: string } | null>(null);
+  // The inline confirm step replaces the focused button: move focus to its title, and back when it closes.
+  const focusAfterRender = useFocusAfterRender();
 
   const full = summary.availableAccountSlots <= 0;
   // Gifted slots do not count toward the purchase limit; the checkout route enforces it (open payments included).
@@ -53,6 +56,7 @@ export function XAccountsManager({
     if (alreadyLinked.has(n.normalizedUsername)) return setMessage({ tone: "error", text: `@${n.username} is already linked to your account.` });
     setUnderstood(false);
     setPending({ username: n.username });
+    focusAfterRender("#x-confirm-title");
   };
 
   const link = async () => {
@@ -71,10 +75,14 @@ export function XAccountsManager({
         setMessage({ tone: "success", text: `@${pending.username} is now permanently linked to your GrowX account.` });
         setPending(null);
         setInput("");
+        focusAfterRender("#x_account_username");
         router.refresh();
       } else {
         setMessage({ tone: "error", text: json.error?.message ?? "Could not link the X username. Try again." });
-        if (json.error?.code !== "session_check_unavailable") setPending(null);
+        if (json.error?.code !== "session_check_unavailable") {
+          setPending(null);
+          focusAfterRender("#x_account_username");
+        }
       }
     } catch {
       setMessage({ tone: "error", text: "Network error. Nothing was linked. Try again." });
@@ -140,8 +148,8 @@ export function XAccountsManager({
       {message ? <Notice tone={message.tone}>{message.text}</Notice> : null}
 
       {pending ? (
-        <div className="space-y-4 rounded-xl border border-accent/40 bg-accent/5 p-5" role="dialog" aria-labelledby="x-confirm-title">
-          <p id="x-confirm-title" className="font-bold">Permanently link @{pending.username}?</p>
+        <div className="space-y-4 rounded-xl border border-accent/40 bg-accent/5 p-5" role="group" aria-labelledby="x-confirm-title">
+          <p id="x-confirm-title" tabIndex={-1} className="font-bold outline-none">Permanently link @{pending.username}?</p>
           <p className="text-sm text-text-2">
             Check the spelling carefully. After you confirm, <strong>@{pending.username}</strong> stays linked to this GrowX account and uses one slot permanently.
             You will not be able to change or remove it yourself; only support can correct it.
@@ -155,7 +163,14 @@ export function XAccountsManager({
               {busy === "link" ? <Spinner /> : null}
               {busy === "link" ? "Linking..." : `Link @${pending.username} permanently`}
             </Button>
-            <Button variant="ghost" onClick={() => setPending(null)} disabled={busy !== null}>
+            <Button
+              variant="ghost"
+              onClick={() => {
+                setPending(null);
+                focusAfterRender("#x-accounts-review");
+              }}
+              disabled={busy !== null}
+            >
               Go back
             </Button>
           </div>
@@ -206,7 +221,9 @@ export function XAccountsManager({
               @
             </span>
           </div>
-          <Button type="submit" variant="secondary">Review and link</Button>
+          <Button id="x-accounts-review" type="submit" variant="secondary">
+            Review and link
+          </Button>
         </form>
       )}
     </div>

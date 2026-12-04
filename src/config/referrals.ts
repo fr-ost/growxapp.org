@@ -67,8 +67,10 @@ export type BalancePlan = (typeof BALANCE_PLANS)[number];
 export const BALANCE_PLAN_DAYS: Record<BalancePlan, number> = { PRO_MONTHLY: 30, PRO_YEARLY: 365 };
 
 /**
- * Custom codes that are refused (and ?ref= values the proxy ignores): brands, staff words and the directories in
- * src/data/badges.ts. The TS mirror of the SQL list in public.referral_reserved_names() (the offensive list and the
+ * Custom codes that are refused (and ?ref= values the proxy ignores): brands, staff words, and the directories, launch
+ * sites and other referrers that add their own ?ref=<site> source tag to outbound links (src/data/badges.ts,
+ * docs/BACKLINKS.md section 3, live listings), so nobody can claim such a tag as a custom code and collect organic
+ * traffic. Adding a listing adds its tag here and in SQL. The TS mirror of the SQL list in public.referral_reserved_names() (the offensive list and the
  * automatic-code pattern live only in SQL). Upper case, 4 to 16 letters or digits.
  */
 export const RESERVED_REFERRAL_NAMES: readonly string[] = [
@@ -111,7 +113,28 @@ export const RESERVED_REFERRAL_NAMES: readonly string[] = [
   "GOOGLE",
   "FREEMIUS",
   "NOWPAYMENTS",
+  // directories, launch sites and other ?ref=<site> source tags
   "PRODUCTHUNT",
+  "TOOLFOUND",
+  "ALTERNATIVETO",
+  "SAASHUB",
+  "BETALIST",
+  "UNEED",
+  "MICROLAUNCH",
+  "FAZIER",
+  "PEERLIST",
+  "INDIEHACKERS",
+  "SIDEPROJECTORS",
+  "LAUNCHINGNEXT",
+  "CRUNCHBASE",
+  "CAPTERRA",
+  "TAAFT",
+  "FUTURETOOLS",
+  "TOOLIFY",
+  "FUTUREPEDIA",
+  "HACKERNEWS",
+  "REDDIT",
+  "NEWSLETTER",
 ];
 
 /** Any code containing one of these is refused. */

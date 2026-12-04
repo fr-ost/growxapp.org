@@ -381,12 +381,13 @@ const referralRpc = {
       referred: mine ? { code: mine.code, joined_on: day(mine.created_at), status: mine.status } : null,
       late_entry: lateEntry(u), lifetime: lifetimeOf(p_user),
       bonus: ext && Date.parse(ext.expires_at) > Date.now() ? { starts_at: ext.starts_at, expires_at: ext.expires_at } : null,
+      bonus_paused_days: null,
       stats: { signed_up: friends.length, pending: friends.filter((f) => f.status === "pending").length, verified: friends.filter((f) => f.status === "verified").length,
         not_counted: friends.filter((f) => f.status === "rejected").length, canceled: friends.filter((f) => f.status === "canceled").length,
         days_earned: daysEarned(p_user), days_cap: REF.cap_days, commission_total_minor: commissionOf(p_user) },
       friends: friends.slice(0, 50).map((f) => ({ label: mask(emailOf(f.referred_user_id)), joined_on: day(f.created_at), status: f.status, verified_on: day(f.verified_at), reward_days: f.reward_days, reward_note: f.reward_note })),
       balance: balanceOf(p_user),
-      ledger: ledger.filter((l) => l.user_id === p_user).slice(-30).reverse().map((l) => ({ id: l.id, kind: l.kind, amount_minor: l.amount_minor, created_on: day(l.created_at), available_on: day(l.available_at) })),
+      ledger: ledger.filter((l) => l.user_id === p_user).slice(-30).reverse().map((l) => ({ id: l.id, kind: l.kind, amount_minor: l.amount_minor, created_on: day(l.created_at), available_on: day(l.available_at), pending: Date.parse(l.available_at) > Date.now() })),
       withdrawals: mineW.slice(0, 20).map(wdRow),
       open_withdrawal_id: mineW.find((w) => w.status === "pending" || w.status === "processing")?.id ?? null,
       settings: REF,
@@ -429,7 +430,10 @@ const referralRpc = {
     return { status: "purchased", expires_at: expires, days };
   },
 };
+/** admin_correct_withdrawal's rule: rejected or canceled after a start (ever_started survives a release, like the 'started' withdrawal_event). */
+const correctable = (w) => (w.status === "rejected" || w.status === "canceled") && (!!w.started_at || !!w.ever_started);
 const wdAdminRow = (w) => ({ ...wdRow(w), user_id: w.user_id, email: emailOf(w.user_id), started_at: w.started_at, started_by_email: emailOf(w.started_by), decided_by_email: emailOf(w.decided_by),
+  correctable: correctable(w),
   available_minor: balanceOf(w.user_id).available_minor, flags: [...flagsOf(w.user_id), ...(w.first_address ? [{ code: "new_address", detail: {} }] : []), ...(withdrawals.some((x) => x.user_id !== w.user_id && x.address_key === w.address_key) ? [{ code: "shared_address", detail: {} }] : [])] });
 /** Admin referral functions (docs/REFERRALS.md 4.10); dispatched through adminRpc (p_admin must be an admin). */
 Object.assign(adminRpc, {
@@ -444,13 +448,14 @@ Object.assign(adminRpc, {
     if (w.status !== "pending") return { status: "not_pending" };
     if (w.user_id === p_admin) return { status: "self" };
     if (Date.parse(w.hold_until) > Date.now()) return { status: "on_hold", hold_until: w.hold_until };
-    Object.assign(w, { status: "processing", started_at: new Date().toISOString(), started_by: p_admin });
+    Object.assign(w, { status: "processing", started_at: new Date().toISOString(), started_by: p_admin, ever_started: true });
     logAdmin(p_admin, w.user_id, "withdrawal_start", null, { withdrawal_id: w.id, amount_minor: w.amount_minor, network: w.network });
     return { status: "started", network: w.network, address: w.address, amount_minor: w.amount_minor, available_minor: balanceOf(w.user_id).available_minor };
   },
   admin_release_withdrawal: ({ p_admin, p_id, p_reason }) => {
     if (!reasonOk(p_reason)) return { status: "reason_required" };
     const w = withdrawals.find((x) => x.id === p_id); if (!w) return { status: "not_found" };
+    if (w.user_id === p_admin) return { status: "self" };
     if (w.status !== "processing") return { status: "not_processing" };
     Object.assign(w, { status: "pending", started_at: null, started_by: null });
     logAdmin(p_admin, w.user_id, "withdrawal_release", p_reason.trim(), { withdrawal_id: w.id, amount_minor: w.amount_minor, network: w.network });
@@ -469,6 +474,7 @@ Object.assign(adminRpc, {
   admin_reject_withdrawal: ({ p_admin, p_id, p_reason }) => {
     if (!reasonOk(p_reason)) return { status: "reason_required" };
     const w = withdrawals.find((x) => x.id === p_id); if (!w) return { status: "not_found" };
+    if (w.user_id === p_admin) return { status: "self" };
     if (w.status !== "pending" && w.status !== "processing") return { status: "not_pending" };
     Object.assign(w, { status: "rejected", reject_reason: p_reason.trim(), decided_at: new Date().toISOString(), decided_by: p_admin });
     addLedger(w.user_id, "withdrawal_return", w.amount_minor, `wdr:${w.id}`);
@@ -478,7 +484,7 @@ Object.assign(adminRpc, {
   admin_correct_withdrawal: ({ p_admin, p_id, p_tx_hash, p_reason }) => {
     if (!reasonOk(p_reason)) return { status: "reason_required" };
     const w = withdrawals.find((x) => x.id === p_id); if (!w) return { status: "not_found" };
-    if (w.status !== "rejected" || !w.started_at) return { status: "not_correctable" };
+    if (!correctable(w)) return { status: "not_correctable" };
     if (w.user_id === p_admin) return { status: "self" };
     const h = String(p_tx_hash ?? "").trim(); if (!TX[fmt(w.network)].test(h)) return { status: "invalid_tx_hash" };
     if (withdrawals.some((x) => x.tx_hash && x.tx_hash.toLowerCase() === h.toLowerCase())) return { status: "tx_hash_used" };
@@ -534,7 +540,7 @@ Object.assign(adminRpc, {
       balance: { pending_minor: balanceOf(p_user).pending_minor, available_minor: balanceOf(p_user).available_minor },
       ledger: ledger.filter((l) => l.user_id === p_user).slice(-50).reverse().map((l) => { const row = { ...l }; delete row.friend; return row; }),
       withdrawals: withdrawals.filter((w) => w.user_id === p_user).slice(-20).reverse(),
-      bonus: ext ? { starts_at: ext.starts_at, expires_at: ext.expires_at } : null,
+      bonus: ext ? { starts_at: ext.starts_at, expires_at: ext.expires_at, paused_days: null } : null,
       bonus_events: extEvents.filter((e) => e.user_id === p_user).slice(0, 20),
       flags: flagsOf(p_user),
     };

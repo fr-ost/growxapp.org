@@ -62,6 +62,8 @@ interface UserLike {
   identities?: { provider: string }[] | null;
   user_metadata?: Record<string, unknown> | null;
   confirmation_sent_at?: string | null;
+  /** Set by GoTrue when a password reset (recovery) email is sent; a reset link also confirms an unconfirmed address. */
+  recovery_sent_at?: string | null;
 }
 
 /** A confirmed account created on or after AUTO_TRIAL_FROM gets its trial without asking. */
@@ -121,11 +123,14 @@ export async function activateAccount(
   try {
     const admin = createAdminClient();
     let result: { trial: AccountTrialStatus; referral: ReferralAttachStatus | null };
-    const source = opts.attach === false ? { code: null, metadataIgnored: false } : referralCodeForActivation(user, opts.referralCode);
+    const source = opts.attach === false ? { code: null, typed: false, metadataIgnored: false } : referralCodeForActivation(user, opts.referralCode);
     if (source.metadataIgnored) log("referral_metadata_ignored", {});
     if (source.code) {
       const device = opts.device ?? (await readSeenTokens());
       result = await startReferralTrial(admin, user.id, source.code, device);
+      // A code nobody typed (the gx_ref cookie, possibly a directory or campaign ?ref tag) that does not resolve is not
+      // an error the user made: no "couldn't find that code" notice (section 5.5). The trial still started.
+      if (!source.typed && (result.referral === "not_found" || result.referral === "invalid_code")) result = { ...result, referral: null };
     } else {
       result = { trial: (await startAccountTrial(admin, user.id)).status, referral: null };
     }

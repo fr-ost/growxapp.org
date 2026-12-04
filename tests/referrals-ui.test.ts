@@ -36,8 +36,10 @@ const { default: SignupPage } = await import("@/app/signup/page");
 const { ReferFriends, BalancePanel } = await import("@/components/referrals/panels");
 const { LateEntryBox } = await import("@/components/referrals/late-entry");
 const { PlanSummary } = await import("@/components/plan-summary");
-const { activationNotice, friendStatusLabel, lateEntryLine, signedUsd } = await import("@/components/referrals/format");
-const { parseDollars } = await import("@/components/referrals/withdraw");
+const { activationNotice, friendStatusLabel, lateEntryLine, ledgerLinePending, signedUsd, usdMinor } = await import("@/components/referrals/format");
+const { parseDollars, reviewErrors } = await import("@/components/referrals/withdraw");
+const { changeCodeView, ConfirmStep } = await import("@/components/referrals/change-code");
+const { buyView, BuyConfirmStep } = await import("@/components/referrals/buy-with-balance");
 const { REFERRAL, REFERRAL_SHARE_TEXT } = await import("@/config/referrals");
 const { TRIAL_DAYS } = await import("@/config/pricing");
 
@@ -77,6 +79,7 @@ const overview = (over: Partial<ReferralOverview> = {}): ReferralOverview => ({
   lateEntry: { open: false, until: null, reason: "too_late" },
   lifetime: false,
   bonus: null,
+  bonusPausedDays: null,
   stats: { signedUp: 3, pending: 1, verified: 2, notCounted: 0, canceled: 0, daysEarned: 14, daysCap: 90, commissionTotalMinor: 1234 },
   friends: [
     { label: "j•••@g•••", joinedOn: "2026-12-01", status: "verified", verifiedOn: "2026-12-02", rewardDays: 7, rewardNote: "granted" },
@@ -192,6 +195,13 @@ describe("Refer friends panel", () => {
     expect(out).toContain("You joined with code ABCD.");
     expect(out).toContain("Lifetime accounts earn commission, not days.");
     expect(out).not.toContain("Change code");
+    expect(out).not.toContain('data-testid="bonus-paused"');
+  });
+
+  it("bonus days banked under a lifetime plan are named, with no dates", () => {
+    const out = decode(render(createElement(ReferFriends, { o: overview({ lifetime: true, bonusPausedDays: 6.5 }) })));
+    expect(out).toContain("7 bonus days are paused while your lifetime plan is active. If the lifetime plan ends, they come back in full.");
+    expect(out).not.toMatch(/[–—]/);
   });
 });
 
@@ -244,6 +254,92 @@ describe("Balance panel", () => {
     expect(processing).not.toContain("Cancel request");
     expect(processing).toContain(`href="https://tronscan.org/#/transaction/${"ab".repeat(32)}"`);
     expect(processing).toContain("Reason: Wrong network");
+  });
+});
+
+describe("money and dates shown honestly", () => {
+  it("a negative available balance reads -$2.99, never $-2.99", () => {
+    expect(usdMinor(-299)).toBe("-$2.99");
+    expect(usdMinor(0)).toBe("$0.00");
+    expect(usdMinor(1500)).toBe("$15.00");
+    const out = decode(render(createElement(BalancePanel, { o: overview({ balance: { pendingMinor: 0, availableMinor: -299, nextAvailableAt: null } }), now: NOW })));
+    expect(out).toMatch(/data-testid="balance-available"[^>]*>-\$2\.99</);
+    expect(out).not.toContain("$-");
+  });
+
+  it("a ledger line keeps its 'available' tag for as long as its amount is pending", () => {
+    // available_at 2026-12-15 18:00 UTC, seen at 09:00 UTC that day: still pending
+    const dec15 = Date.parse("2026-12-15T09:00:00Z");
+    const commission = { createdOn: "2026-12-01", availableOn: "2026-12-15" };
+    expect(ledgerLinePending(commission, dec15)).toBe(true);
+    expect(ledgerLinePending(commission, Date.parse("2026-12-16T00:00:01Z"))).toBe(false);
+    // a debit written available now is never tagged, even on its own day
+    expect(ledgerLinePending({ createdOn: "2026-12-04", availableOn: "2026-12-04" }, NOW)).toBe(false);
+    // the server's flag wins when the overview sends it
+    expect(ledgerLinePending({ ...commission, pending: false }, dec15)).toBe(false);
+    expect(ledgerLinePending({ ...commission, pending: true }, Date.parse("2026-12-20T00:00:00Z"))).toBe(true);
+    const out = decode(render(createElement(BalancePanel, { o: overview(), now: dec15 })));
+    expect(out).toContain("available Dec 15, 2026");
+  });
+
+  it("the payout amount accepts a decimal comma and explains a bad format separately from the minimum", () => {
+    expect(parseDollars("25,50")).toBe(2550);
+    expect(parseDollars("1,5")).toBe(150);
+    expect(parseDollars("1,000")).toBeNull();
+    expect(parseDollars("1.000,50")).toBeNull();
+    const base = { network: "tron_usdt" as const, address: "TJRabPrwbZy45sbavfcjinPJC18kjpRTv8", availableMinor: 4000, minCents: 1000 };
+    expect(reviewErrors({ ...base, amount: "25,50" })).toEqual({});
+    expect(reviewErrors({ ...base, amount: "abc" }).amount).toBe("Enter an amount like 12.50.");
+    expect(reviewErrors({ ...base, amount: "5" }).amount).toBe("The minimum is $10.00.");
+    expect(reviewErrors({ ...base, amount: "50" }).amount).toBe("That is more than your available balance.");
+    expect(reviewErrors({ ...base, amount: "20", network: null })).toEqual({ network: "Choose a network." });
+    expect(reviewErrors({ ...base, amount: "20", address: "nope" })).toEqual({ address: "Check the address: it is not a valid address for this network." });
+  });
+});
+
+describe("confirm steps and their messages", () => {
+  const noop = () => undefined;
+
+  it("an already_changed refusal that closes the editor (canChange now false) is shown, not swallowed", () => {
+    const state = { status: "already_changed", message: "You have already changed your code once.", subject: "JOHN" };
+    const v = changeCodeView({ canChange: false, editing: true, confirming: null, input: "john", state });
+    expect(v.open).toBe(false);
+    expect(v.topNotice).toEqual({ tone: "error", text: "You have already changed your code once." });
+    // while the editor is open the refusal shows inside it, not on top
+    const open = changeCodeView({ canChange: true, editing: true, confirming: null, input: "john", state: { ...state, status: "taken", message: "That code is already taken." } });
+    expect(open.topNotice).toBeNull();
+    expect(open.formError).toBe("That code is already taken.");
+  });
+
+  it("a refusal for one code never shows in the confirm step for another", () => {
+    const taken = { status: "taken", message: "That code is already taken.", subject: "JOHN" };
+    expect(changeCodeView({ canChange: true, editing: true, confirming: "JOHN2", input: "JOHN2", state: taken }).confirmError).toBeNull();
+    expect(changeCodeView({ canChange: true, editing: true, confirming: "JOHN", input: "john", state: taken }).confirmError).toBe("That code is already taken.");
+    // and it leaves the input once the user types another code
+    expect(changeCodeView({ canChange: true, editing: true, confirming: null, input: "JOHN2", state: taken }).formError).toBeNull();
+    expect(changeCodeView({ canChange: true, editing: true, confirming: null, input: " john ", state: taken }).formError).toBe("That code is already taken.");
+  });
+
+  it("a balance purchase refusal shows only in the confirm step of that purchase (same request id)", () => {
+    const refused = { status: "insufficient_balance", message: "Your available balance does not cover this plan.", subject: "req-yearly" };
+    expect(buyView({ confirm: { plan: "PRO_MONTHLY", requestId: "req-monthly" }, state: refused }).confirmError).toBeNull();
+    expect(buyView({ confirm: { plan: "PRO_YEARLY", requestId: "req-yearly" }, state: refused }).confirmError).toBe("Your available balance does not cover this plan.");
+    expect(buyView({ confirm: null, state: refused }).topNotice).toEqual({ tone: "error", text: "Your available balance does not cover this plan." });
+    expect(buyView({ confirm: { plan: "PRO_MONTHLY", requestId: "req-monthly" }, state: refused }).topNotice).toBeNull();
+  });
+
+  it("confirm steps are labelled groups whose title can take focus (no role=dialog without a real dialog)", () => {
+    const code = render(createElement(ConfirmStep, { code: "JOHN", autoCode: "GX7K2Q", error: null, action: noop, onBack: noop }));
+    const buy = render(createElement(BuyConfirmStep, { plan: "PRO_MONTHLY", requestId: "r1", price: 299, error: null, action: noop, onBack: noop }));
+    for (const [out, title] of [[code, "code-confirm-title"], [buy, "buy-confirm-title"]] as const) {
+      expect(out).toContain(`role="group" aria-labelledby="${title}"`);
+      expect(out).toMatch(new RegExp(`<p id="${title}" tabindex="-1"`));
+      expect(out).not.toContain('role="dialog"');
+    }
+    const panel = render(createElement(BalancePanel, { o: overview(), now: NOW }));
+    expect(panel).toMatch(/<p role="alert" class="sr-only" data-testid="withdraw-review-errors">/);
+    expect(panel).toMatch(/<button[^>]*id="withdraw-review"/);
+    expect(panel).toMatch(/<button[^>]*id="buy-balance-pro_monthly"/);
   });
 });
 

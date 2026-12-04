@@ -36,10 +36,12 @@ export interface WithdrawalActionView {
   /** Full address (EIP-55 for EVM), present only while processing. */
   displayAddress: string | null;
   startedAt: string | null;
+  /** Rejected or canceled after a start: "Record as paid" is allowed (admin_correct_withdrawal's rule). */
+  correctable: boolean;
   /** The new-address wait has not ended yet (computed on the server). */
   onHold: boolean;
   holdUntilLabel: string | null;
-  /** The request belongs to the viewing admin: start, mark paid and record as paid are refused. */
+  /** The request belongs to the viewing admin: start, release, mark paid, reject and record as paid are all refused. */
   isSelf: boolean;
 }
 
@@ -136,16 +138,16 @@ export function WithdrawalActions({ w }: { w: WithdrawalActionView }) {
     approve: <>Record <strong>{amount}</strong> on <strong>{network}</strong> as paid with this transaction? This cannot be undone.</>,
     release: <>Put this request back to pending? Only do this when no funds were sent.</>,
     reject: <>Reject this request? <strong>{amount}</strong> returns to the user&apos;s balance.</>,
-    correct: <>Record this rejected request as paid? <strong>{amount}</strong> is debited from the user&apos;s balance again, which can make it negative.</>,
+    correct: <>Record this {w.status === "canceled" ? "canceled" : "rejected"} request as paid? <strong>{amount}</strong> is debited from the user&apos;s balance again, which can make it negative.</>,
   };
   const confirmLabel: Record<Mode, string> = { start: "Start payout", approve: "Mark paid", release: "Release", reject: "Reject", correct: "Record as paid" };
 
   const buttons: { m: Mode; label: string; show: boolean }[] = [
     { m: "start", label: "Start payout", show: w.status === "pending" && !w.isSelf },
     { m: "approve", label: "Mark paid", show: w.status === "processing" && !w.isSelf },
-    { m: "release", label: "Release", show: w.status === "processing" },
-    { m: "reject", label: "Reject", show: w.status === "pending" || w.status === "processing" },
-    { m: "correct", label: "Record as paid", show: w.status === "rejected" && !!w.startedAt && !w.isSelf },
+    { m: "release", label: "Release", show: w.status === "processing" && !w.isSelf },
+    { m: "reject", label: "Reject", show: (w.status === "pending" || w.status === "processing") && !w.isSelf },
+    { m: "correct", label: "Record as paid", show: w.correctable && !w.isSelf },
   ];
   const visible = buttons.filter((b) => b.show);
 
@@ -172,8 +174,8 @@ export function WithdrawalActions({ w }: { w: WithdrawalActionView }) {
           </p>
         </div>
       ) : null}
-      {w.isSelf && (w.status === "pending" || w.status === "processing" || (w.status === "rejected" && w.startedAt)) ? (
-        <Notice tone="info">This is your own request. Another administrator must start it and record the payout.</Notice>
+      {w.isSelf && (w.status === "pending" || w.status === "processing" || w.correctable) ? (
+        <Notice tone="info">This is your own request. Another administrator must handle it. While it is pending you can cancel it from your dashboard.</Notice>
       ) : null}
       {w.status === "pending" && w.onHold ? (
         <p className="text-sm text-text-2">New address: the payout can start after {w.holdUntilLabel ?? "the wait"}.</p>

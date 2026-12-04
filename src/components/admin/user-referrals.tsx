@@ -80,7 +80,11 @@ export function UserReferralsPanel({ load, userId, viewerId }: { load: UserRefer
           ],
           [
             "Bonus days",
-            r.bonus ? (
+            r.bonus && r.bonus.pausedDays != null ? (
+              <span key="bonus" data-testid="bonus-paused">
+                Paused while lifetime is active ({r.bonus.pausedDays} days banked)
+              </span>
+            ) : r.bonus ? (
               <span key="bonus">
                 {fmtDate(r.bonus.startsAt)} → {fmtDate(r.bonus.expiresAt)}
                 {isFuture(r.bonus.startsAt) ? <span className="block text-xs text-text-2">Waiting behind the current plan, trial or gift.</span> : null}

@@ -1190,7 +1190,27 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   const rp = await signIn("referrer@example.com");
   await rp.locator("[data-testid=referral-balance]").waitFor({ timeout: 15000 });
   ok("referrer: available balance $25.00 and the paid payout in the history", (await rp.locator("[data-testid=balance-available]").innerText()).includes("$25.00") && /Paid/.test(await rp.locator("[data-testid=withdrawal-history]").innerText()));
-  const requestPayout = async (amount) => {
+  const focusedId = () => rp.evaluate(() => document.activeElement?.id || document.activeElement?.tagName || "");
+  const requestPayout = async (amount, checkFocus = false) => {
+    if (checkFocus) {
+      // client checks: announced once, focus on the first invalid control; a decimal comma is accepted
+      await rp.fill("#withdraw_amount", "abc");
+      await rp.click("button:has-text('Review payout')");
+      await rp.waitForTimeout(200);
+      const alert = await rp.locator("[data-testid=withdraw-review-errors]").innerText();
+      ok("payout review errors: announced in one alert and focus moves to the amount", /Enter an amount like 12\.50\./.test(alert) && /Choose a network\./.test(alert) && (await focusedId()) === "withdraw_amount", `${alert} | ${await focusedId()}`);
+      await rp.fill("#withdraw_amount", "12,5");
+      await rp.locator("[data-testid=withdraw-form] label", { hasText: "USDT on TRON (TRC20)" }).click();
+      await rp.fill("#withdraw_address", TRON);
+      await rp.click("button:has-text('Review payout')");
+      await rp.locator("[data-testid=withdraw-confirm]").waitFor({ timeout: 10000 });
+      await rp.waitForTimeout(200);
+      const commaText = await rp.locator("[data-testid=withdraw-confirm]").innerText();
+      ok("payout confirm: '12,5' reads as $12.50, the step is a labelled group and its title has focus", /\$12\.50/.test(commaText) && (await rp.locator("[data-testid=withdraw-confirm][role=group]").count()) === 1 && (await focusedId()) === "withdraw-confirm-title", `${await focusedId()}`);
+      await rp.click("[data-testid=withdraw-confirm] button:has-text('Go back')");
+      await rp.waitForTimeout(200);
+      ok("payout confirm: Go back returns focus to Review payout", (await focusedId()) === "withdraw-review", await focusedId());
+    }
     await rp.fill("#withdraw_amount", amount);
     await rp.locator("[data-testid=withdraw-form] label", { hasText: "USDT on TRON (TRC20)" }).click();
     await rp.fill("#withdraw_address", TRON);
@@ -1200,9 +1220,13 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
     await rp.click("[data-testid=withdraw-confirm] button:has-text('Request payout')");
     await rp.locator("text=Request sent. We pay requests by hand.").waitFor({ timeout: 15000 });
     await rp.locator("[data-testid=open-withdrawal]").waitFor({ timeout: 15000 });
+    if (checkFocus) {
+      await rp.waitForTimeout(200);
+      ok("payout result: focus moves to the result message, not <body>", (await focusedId()) === "withdraw-result", await focusedId());
+    }
     return confirmText;
   };
-  const confirmText = await requestPayout("12");
+  const confirmText = await requestPayout("12", true);
   ok("payout confirm step repeats amount, network and the full address; fees on us; no wait for an address paid before",
     /\$12\.00/.test(confirmText) && /USDT on TRON \(TRC20\)/.test(confirmText) && confirmText.includes(TRON) && /Network fees are on us\./.test(confirmText) && /cannot be reversed/.test(confirmText) && !/New addresses wait/.test(confirmText), confirmText.replace(/\s+/g, " "));
   ok("open request: pending with Cancel", /Pending/.test(await rp.locator("[data-testid=open-withdrawal]").innerText()) && (await rp.locator("button:has-text('Cancel request')").count()) === 1);

@@ -10,7 +10,8 @@ import { Badge, Notice } from "@/components/ui/primitives";
 import { formatUsd } from "@/config/pricing";
 import { PAYOUT_NETWORKS, type PayoutNetworkId } from "@/config/referrals";
 import { validatePayoutAddress } from "@/lib/referrals/address";
-import { formatDeadline } from "./format";
+import { formatDeadline, usdMinor } from "./format";
+import { useFocusAfterRender } from "@/components/ui/use-focus-after-render";
 
 const initial: ReferralFormState = {};
 
@@ -25,12 +26,36 @@ export interface OpenWithdrawal {
   holdUntil: string | null;
 }
 
-/** "12", "12.5", "12.50" or "$12" to cents; null otherwise (the server parses the same way). */
+/**
+ * "12", "12.5", "12.50" or "$12" to cents; null otherwise. A single decimal comma ("25,50", what comma-decimal keypads
+ * type) reads as a point; "1,000" stays invalid (three decimals), so a thousands separator is never misread. The
+ * confirm step always posts the amount as "25.50", which the server parses the same way.
+ */
 export function parseDollars(raw: string): number | null {
-  const v = raw.trim().replace(/^\$/, "");
+  let v = raw.trim().replace(/^\$/, "");
+  if (!v.includes(".") && (v.match(/,/g) ?? []).length === 1) v = v.replace(",", ".");
   if (!/^\d{1,7}(\.\d{1,2})?$/.test(v)) return null;
   const [whole, frac = ""] = v.split(".");
   return Number(whole) * 100 + Number(frac.padEnd(2, "0"));
+}
+
+/**
+ * The client checks before the confirm step. Pure (tested). An amount that does not parse gets its own line; the
+ * server's invalid_amount and below_minimum keep "The minimum is ..." (section 6 action messages).
+ */
+export function reviewErrors(p: { amount: string; network: PayoutNetworkId | null; address: string; availableMinor: number; minCents: number }): {
+  amount?: string;
+  network?: string;
+  address?: string;
+} {
+  const next: { amount?: string; network?: string; address?: string } = {};
+  const cents = parseDollars(p.amount);
+  if (cents === null) next.amount = "Enter an amount like 12.50.";
+  else if (cents < p.minCents) next.amount = `The minimum is ${formatUsd(p.minCents)}.`;
+  else if (cents > p.availableMinor) next.amount = "That is more than your available balance.";
+  if (!p.network) next.network = "Choose a network.";
+  else if (!validatePayoutAddress(p.network, p.address).ok) next.address = "Check the address: it is not a valid address for this network.";
+  return next;
 }
 
 function SubmitButton({ idle, busy, variant = "primary" }: { idle: string; busy: string; variant?: "primary" | "secondary" | "ghost" }) {
@@ -104,6 +129,7 @@ export function Withdraw({
   // The newest result of either form is the one shown.
   const [seen, setSeen] = useState({ state, cancelState });
   const [latest, setLatest] = useState<ReferralFormState>(initial);
+  const focusAfterRender = useFocusAfterRender();
   if (state !== seen.state) {
     setSeen({ state, cancelState });
     setLatest(state);
@@ -113,29 +139,37 @@ export function Withdraw({
       setAddress("");
       setNetwork(null);
     }
+    // The focused Request payout button is gone: focus the result.
+    focusAfterRender("#withdraw-result");
   } else if (cancelState !== seen.cancelState) {
     setSeen({ state, cancelState });
     setLatest(cancelState);
+    focusAfterRender("#withdraw-result");
   }
 
   const choices = PAYOUT_NETWORKS.filter((n) => networks.includes(n.id));
-  const minimum = `The minimum is ${formatUsd(minCents)}.`;
 
   const review = (e: React.FormEvent) => {
     e.preventDefault();
-    const next: typeof errors = {};
-    const cents = parseDollars(amount);
-    if (cents === null || cents < minCents) next.amount = minimum;
-    else if (cents > availableMinor) next.amount = "That is more than your available balance.";
-    if (!network) next.network = "Choose a network.";
-    const checked = network ? validatePayoutAddress(network, address) : null;
-    if (network && !checked?.ok) next.address = "Check the address: it is not a valid address for this network.";
+    const next = reviewErrors({ amount, network, address, availableMinor, minCents });
     setErrors(next);
-    if (Object.keys(next).length || cents === null || !network || !checked?.ok) return;
+    // Focus the first invalid control (its error is linked to it), or the confirm step's title.
+    if (next.amount) return focusAfterRender("#withdraw_amount");
+    if (next.network) return focusAfterRender('input[name="withdraw_network"]');
+    if (next.address) return focusAfterRender("#withdraw_address");
+    const cents = parseDollars(amount);
+    const checked = network ? validatePayoutAddress(network, address) : null;
+    if (cents === null || !network || !checked?.ok) return;
     setConfirm({ cents, network, address: checked.address, display: checked.display, first: !paidHoldKeys.includes(`${network}:${checked.address}`) });
+    focusAfterRender("#withdraw-confirm-title");
   };
 
-  const message = latest.message ? <Notice tone={latest.ok ? "success" : "error"}>{latest.message}</Notice> : null;
+  const message = latest.message ? (
+    <div id="withdraw-result" tabIndex={-1} className="outline-none">
+      <Notice tone={latest.ok ? "success" : "error"}>{latest.message}</Notice>
+    </div>
+  ) : null;
+  const errorList = [errors.amount, errors.network, errors.address].filter(Boolean);
   if (open) {
     return (
       <div className="space-y-3">
@@ -155,11 +189,11 @@ export function Withdraw({
   if (confirm) {
     const label = PAYOUT_NETWORKS.find((n) => n.id === confirm.network)?.label ?? confirm.network;
     return (
-      <form action={action} className="space-y-3 rounded-xl border border-accent/40 bg-accent/5 p-4" role="dialog" aria-labelledby="withdraw-confirm-title" data-testid="withdraw-confirm">
+      <form action={action} className="space-y-3 rounded-xl border border-accent/40 bg-accent/5 p-4" role="group" aria-labelledby="withdraw-confirm-title" data-testid="withdraw-confirm">
         <input type="hidden" name="amount" value={(confirm.cents / 100).toFixed(2)} />
         <input type="hidden" name="network" value={confirm.network} />
         <input type="hidden" name="address" value={confirm.address} />
-        <p id="withdraw-confirm-title" className="font-bold">
+        <p id="withdraw-confirm-title" tabIndex={-1} className="font-bold outline-none">
           Send {formatUsd(confirm.cents)} as {label}?
         </p>
         <dl className="space-y-2 text-sm">
@@ -177,7 +211,14 @@ export function Withdraw({
         {confirm.first ? <p className="text-sm text-text-2">New addresses wait {holdHours} hours before the payout can be sent.</p> : null}
         <div className="flex flex-wrap gap-3">
           <SubmitButton idle="Request payout" busy="Sending..." />
-          <Button type="button" variant="ghost" onClick={() => setConfirm(null)}>
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => {
+              setConfirm(null);
+              focusAfterRender("#withdraw-review");
+            }}
+          >
             Go back
           </Button>
         </div>
@@ -187,13 +228,17 @@ export function Withdraw({
   return (
     <form onSubmit={review} className="space-y-4" noValidate data-testid="withdraw-form">
       {message}
+      {/* One announcement for the client checks; each error is also linked to its control, which takes focus. */}
+      <p role="alert" className="sr-only" data-testid="withdraw-review-errors">
+        {errorList.length ? `Check the form: ${errorList.join(" ")}` : ""}
+      </p>
       <Field
         label="Amount (USD)"
         id="withdraw_amount"
         inputMode="decimal"
         autoComplete="off"
         placeholder={(minCents / 100).toFixed(2)}
-        hint={`From ${formatUsd(minCents)} up to your available ${formatUsd(availableMinor)}.`}
+        hint={`From ${formatUsd(minCents)} up to your available ${usdMinor(availableMinor)}.`}
         error={errors.amount}
         value={amount}
         onChange={(e) => setAmount(e.target.value)}
@@ -227,7 +272,9 @@ export function Withdraw({
         value={address}
         onChange={(e) => setAddress(e.target.value)}
       />
-      <Button type="submit">Review payout</Button>
+      <Button id="withdraw-review" type="submit">
+        Review payout
+      </Button>
     </form>
   );
 }

@@ -27,7 +27,9 @@ Contents: 1 Rules, 2 Settings, 3 Data model, 4 Database functions, 5 App flows a
   O), for example `GX7K2Q`. It is created the first time the account's referral details are read (dashboard), never
   in the sign-up path.
 - A user may add ONE custom code, once: 4 to 16 letters or digits, stored upper case, matched case-insensitively.
-  Blocked: reserved names (brands, staff words, every directory listed in `src/data/badges.ts` such as PRODUCTHUNT),
+  Blocked: reserved names (brands, staff words, and the source tags of the directories and launch sites GrowX is
+  listed on or submitted to: `src/data/badges.ts` plus docs/BACKLINKS.md section 3, such as PRODUCTHUNT, BETALIST,
+  SAASHUB, and common referrers such as REDDIT and NEWSLETTER; adding a listing adds its tag to both lists),
   offensive words and anything shaped like an automatic code. The automatic code keeps working after the change.
 - Codes are never reused: a deleted account's codes stay taken and stop resolving.
 - Links: `https://www.growxapp.org/r/CODE` and `?ref=CODE` on any page set the `gx_ref` cookie for 60 days.
@@ -97,7 +99,10 @@ friend is reversed. X account age is not checked (the server has no creation dat
 - Card (Freemius): every Freemius payment of type `payment` (first charge, renewals, upgrades), base `gross`
   (pre-tax), live payments only (`environment !== 1`).
 - Crypto (NOWPayments): every payment that turns `succeeded`, base `payments.amount_minor` (the USD price), never a
-  sandbox payment (`payments.sandbox`, section 4.8). Payments whose order ends `refund_required` earn nothing.
+  sandbox payment (`payments.sandbox`, section 4.8).
+- Card and crypto alike: a payment whose order ends `refund_required` (for example an early bird bought after the
+  spots were gone) earns nothing. A crypto purchase counts from when its order was opened, so an invoice opened
+  before a late entry earns nothing even when it confirms after it (the friend can open a new order).
 - Never on gifts, admin grants, Premium bought with balance or sandbox payments. Only USD.
 - Pending for 14 days after the charge (the refund window), then available. Refunds reverse it pro rata, chargebacks
   in full, also after it became available (the balance can go negative; later commission pays it back).
@@ -127,8 +132,10 @@ friend is reversed. X account age is not checked (the server has no creation dat
   amount to send) -> `paid` (admin pasted the transaction hash). From `pending` the user can cancel; from `processing`
   the user can NOT cancel ("Being paid"). An admin can reject from `pending` or `processing` with a reason (the amount
   returns), or release a `processing` request back to `pending` when no funds were sent. If funds were sent for a
-  request that was then rejected by mistake, an admin records it as paid (`admin_correct_withdrawal`), which debits
-  the amount again (the balance may go negative). Admins cannot start, approve or correct their own request.
+  request that was then rejected, or released and then canceled by the user, by mistake, an admin records it as paid
+  (`admin_correct_withdrawal`, any request that was ever started), which debits the amount again (the balance may go
+  negative). Admins cannot start, release, approve, reject or correct their own request (an admin's own pending
+  request is canceled from the dashboard like any user's).
 - No emails are sent (the site has no email sender): admins see an open-request badge on the Withdrawals tab and the
   overview; users see the status on the dashboard.
 
@@ -202,7 +209,7 @@ have NO foreign keys to `profiles`, so deleting an account never deletes financi
 | `balance_ledger` | Append-only: `id bigint identity pk`, `user_id uuid not null`, `kind text check (kind in ('commission','commission_reversal','withdrawal','withdrawal_return','withdrawal_correction','plan_purchase'))`, `amount_minor bigint not null check (amount_minor <> 0)`, sign check: `(kind in ('commission','withdrawal_return')) = (amount_minor > 0)`, `available_at timestamptz not null`, `ref text not null`, `commission_id bigint`, `reversal_id bigint`, `withdrawal_id uuid`, `created_at`. Unique `(kind, ref)`. Indexes `(user_id, created_at desc)`, `(user_id, available_at)`. |
 | `withdrawal_requests` | `id uuid pk default gen_random_uuid()`, `user_id uuid not null` (no FK), `amount_minor bigint not null check (amount_minor >= 1000)`, `network text not null check (network in ('tron_usdt','bsc_usdt','base_usdc','sol_usdt','eth_usdt'))`, `address text not null` (canonical: EVM lower case, TRON and Solana as entered, trimmed), `address_key text not null` (`'evm:' \|\| lower(address)` for the three EVM networks, `network \|\| ':' \|\| address` otherwise), `hold_key text not null` (`network \|\| ':' \|\| address`), `status text not null default 'pending' check (status in ('pending','processing','paid','rejected','canceled'))`, `first_address boolean not null`, `hold_until timestamptz not null`, `created_at`, `started_at`, `started_by uuid`, `decided_at`, `decided_by uuid`, `tx_hash text`, `tx_key text`, `reject_reason text check (char_length(reject_reason) <= 500)`. Checks: `(status = 'paid') = (tx_hash is not null and tx_key is not null)`; `status <> 'processing' or started_at is not null`; `status <> 'rejected' or reject_reason is not null`. Indexes: unique `(user_id) where status in ('pending','processing')`; unique `(tx_key) where tx_key is not null`; `(address_key)`; `(hold_key) where status = 'paid'`; `(status, created_at)`. |
 | `withdrawal_events` | Append-only: `id bigint identity pk`, `withdrawal_id uuid`, `user_id uuid`, `admin_id uuid`, `action text check (action in ('requested','canceled','started','released','paid','rejected','corrected'))`, `amount_minor bigint`, `network text`, `tx_hash text`, `reason text`, `created_at`. |
-| `premium_extensions` | Bonus days, one row per user: `user_id uuid pk references public.profiles(id) on delete cascade`, `starts_at timestamptz not null`, `expires_at timestamptz not null`, `updated_at timestamptz not null default now()`, check `expires_at >= starts_at`. `grant select (user_id, starts_at, expires_at, updated_at) on public.premium_extensions to authenticated` plus policy `premium_extensions_select_own ... using (user_id = (select auth.uid()))`. The bonus counts only while `starts_at <= now() < expires_at`. |
+| `premium_extensions` | Bonus days, one row per user: `user_id uuid pk references public.profiles(id) on delete cascade`, `starts_at timestamptz not null`, `expires_at timestamptz not null`, `paused_unused interval` (the unused length banked while a lifetime covers the account, null otherwise; check `>= 0`; not granted to authenticated), `updated_at timestamptz not null default now()`, check `expires_at >= starts_at`. `grant select (user_id, starts_at, expires_at, updated_at) on public.premium_extensions to authenticated` plus policy `premium_extensions_select_own ... using (user_id = (select auth.uid()))`. The bonus counts only while `starts_at <= now() < expires_at`. |
 | `premium_extension_events` | Append-only: `id bigint identity pk`, `user_id uuid`, `source text check (source in ('referral_reward','balance_purchase','clawback','rebase'))`, `days int` (grants positive, clawback negative requested days, rebase null), `prev_starts_at`, `prev_expires_at` (null for a new row), `new_starts_at`, `new_expires_at`, `base_end timestamptz` (the coverage end without bonus at that moment; `infinity` for lifetime), `cause text` (rebase only: `'<table>:<TG_OP>'`), `ref text`, `created_at`. Unique `(source, ref) where ref is not null and source <> 'rebase'`. Index `(user_id, created_at desc)`. |
 | `referral_issues` | Append-only error log written only by `referral_log_issue`: `id bigint identity pk`, `context text`, `ref text`, `sqlstate text`, `message text` (truncated to 500), `created_at`. Shown on /admin/referrals. Referral code never makes billing, linking or sign-in fail. |
 
@@ -280,7 +287,9 @@ Rules:
   locks in the order above, (3) re-selects the row `for update` and (4) decides on that re-selected row, returning the
   existing status (`not_pending`, `not_processing`, `already_*`, `canceled`, `not_eligible`) when it no longer
   applies. Guarded updates (`update ... where status = '<expected>'`) are allowed as an extra, never instead.
-- Who takes what: `referral_start_trial` trial -> pair -> (trial insert fires rebase: referral:friend).
+- Who takes what: `referral_start_trial` x_accounts -> trial -> pair -> (trial insert fires rebase: referral:friend).
+  `start_account_trial` (re-created by this migration with the same body) x_accounts -> trial, so starting a trial
+  and `register_x_account` always wait for each other (re-entrant for callers that already hold x_accounts).
   `referral_apply_code` x_accounts -> trial -> pair -> (last statement: the trial extension or
   `start_account_trial`, whose trial write fires rebase: referral:friend). `referral_verify` and `admin_cancel_referral`
   x_accounts:friend -> referral:referrer. `referral_buy_plan` early_adopter -> referral:user. Withdrawal functions
@@ -324,18 +333,27 @@ last change, so the bonus is used only when nothing else covers. Every grant, re
 - `premium_extend(p_user uuid, p_days int, p_source text, p_ref text) returns timestamptz` (internal). Under
   `growx.referral:<user>`: if `p_ref` is not null and an event `(p_source, p_ref)` exists, return its
   `new_expires_at` (idempotent replay). `v_base := premium_base_end(p_user)`; `'infinity'` returns null (no change, no
-  event). `v_unused := greatest(expires_at - greatest(starts_at, now()), 0)` of the existing row (0 when none);
+  event). `v_unused := coalesce(paused_unused, greatest(expires_at - greatest(starts_at, now()), 0))` of the existing
+  row (0 when none; a pause whose restore failed counts in full and is cleared);
   `starts_at := greatest(now(), coalesce(v_base, now()))`; `expires_at := starts_at + v_unused + p_days days`; upsert;
   event; return `expires_at`.
 - `premium_extension_rebase(p_user uuid, p_cause text) returns void` (internal). Under `growx.referral:<user>`, row
-  `for update`; return when no row, when `v_base = 'infinity'` (row left untouched so a later lifetime refund brings the
-  days back) or when `v_unused = 0`. Else `v_start := greatest(now(), coalesce(v_base, now()))`, `v_end := v_start +
+  `for update`; return when no row. When `v_base = 'infinity'` (a lifetime plan or lifetime gift covers the account)
+  the unused length is paused once: `paused_unused := v_unused`, `starts_at = expires_at = now()` (an empty segment,
+  so wall-clock time under the lifetime never uses it up), event `rebase` with cause `<cause>:paused`; nothing when
+  already paused or `v_unused = 0`. When the base is finite again and `paused_unused` is set, the banked length is
+  placed at `[greatest(now(), v_base), +paused_unused)`, the column is cleared (also when 0) and a `rebase` event with
+  cause `<cause>:resumed` is written; so a lifetime refund, chargeback or gift revocation brings every unused day back
+  however long the lifetime lasted. Known limit: a lifetime gift scheduled with a future `starts_at` causes no write
+  when it begins, so no pause happens for it. Otherwise return when `v_unused = 0`. Else `v_start := greatest(now(), coalesce(v_base, now()))`, `v_end := v_start +
   v_unused`; when `v_end = expires_at and v_start = greatest(starts_at, now())` do nothing (no write, no event);
   otherwise update and write a `rebase` event with `cause`.
 - `premium_clawback(p_user uuid, p_days int, p_ref text) returns numeric` (internal; days removed, 2 decimals). Under
   the referral lock: `v_remove := least(v_unused, p_days days)`; `expires_at := expires_at - v_remove` (never below
   `greatest(starts_at, now())`); event `clawback` with `days = -p_days`. Days are fungible: the clawback removes up to
-  that referral's days from whatever bonus remains. Never implemented as `premium_extend` with negative days.
+  that referral's days from whatever bonus remains. While paused it takes from `paused_unused` (never below 0) and its
+  event records the banked length as if placed at the pause point, so a replay returns the same number. Never
+  implemented as `premium_extend` with negative days.
 - Trigger function `premium_extension_rebase_trigger()` (internal) calls `premium_extension_rebase(new.user_id,
   TG_TABLE_NAME || ':' || TG_OP)` inside `begin ... exception when others then perform referral_log_issue(...) end`.
   It always takes the referral lock (cheap) so it cannot race a concurrent grant. Triggers:
@@ -368,7 +386,10 @@ Worked examples (each is a required PGlite test, section 9.1):
 6. Bonus then crypto then admin cancel: coverage ends at purchase + 30. Crypto then bonus then cancel: coverage ends at
    the crypto end.
 7. Balance Monthly stacked on a crypto Yearly, Yearly refunded: 30 days from now.
-8. Lifetime bought while bonus exists: row untouched; lifetime refunded: rebase restores the days after now.
+8. Lifetime bought while bonus exists: the unused length is paused (empty segment, `paused_unused` set); lifetime
+   refunded, charged back or the lifetime gift revoked, however much later: the full banked length comes back from
+   now (or after the remaining coverage). Variants tested: bonus running when the lifetime is bought, balance days
+   parked past their end under the lifetime, a lifetime gift revoked, a clawback while paused.
 9. A card renewal moves parked bonus by one period.
 
 ### 4.5 Sign-up and codes
@@ -381,7 +402,8 @@ Worked examples (each is a required PGlite test, section 9.1):
 - `referral_lookup(p_code text)` API -> `ok` (with normalized `code`) | `invalid` | `not_found`. Never reveals the
   owner. `not_found` also for blocked names and codes whose owner profile is gone.
 - `referral_start_trial(p_user uuid, p_days int, p_referral_days int, p_code text, p_device text[] default '{}')` API.
-  Raises `invalid_trial_days` when either day count is outside 1..60. Takes the trial lock; when the account already
+  Raises `invalid_trial_days` when either day count is outside 1..60. Takes the x_accounts lock, then the trial lock
+  (so a concurrent `register_x_account` is either seen by the pre-check or binds the trial in its trigger); when the account already
   has a trial returns `{status:'already_used', referral:'not_new'}` without attaching. It then repeats
   `start_account_trial`'s other refusals BEFORE attaching, so a code is never attached to an account whose trial does
   not start: unknown profile -> `{status:'no_account', referral:'skipped'}`, email not confirmed ->
@@ -422,13 +444,14 @@ Worked examples (each is a required PGlite test, section 9.1):
 
 ### 4.7 Commission (internal unless noted)
 - `referral_accrue(p_provider text, p_charge_ref text, p_payer uuid, p_payment_id uuid, p_base_minor bigint,
-  p_currency text, p_charged_at timestamptz)`: `currency` (not USD) | `zero` (base <= 0 or commission rounds to 0) |
+  p_currency text, p_charged_at timestamptz, p_available_from timestamptz default null)`: `currency` (not USD) | `zero` (base <= 0 or commission rounds to 0) |
   `no_referral` | then under `growx.referral:<referrer>` with the referral re-selected `for update`: `not_eligible`
   (status not pending/verified, or referrer profile gone) | `before_referral` (`p_charged_at <
   referrals.created_at`) | `outside_window` (`p_charged_at >= profiles.created_at + commission_months`) | `duplicate`
   (`(provider, charge_ref)` exists) | `accrued` (`commission_id`, `commission_minor`). Commission =
-  `floor(base * commission_bps / 10000)`; `available_at = greatest(least(p_charged_at, now()) + pending_days, now())`;
-  ledger `com:<id>`.
+  `floor(base * commission_bps / 10000)`; `available_at = greatest(coalesce(p_available_from, least(p_charged_at,
+  now())) + pending_days, now())`; ledger `com:<id>`. `p_charged_at` is the purchase time (before_referral and the
+  window are judged on it); `p_available_from` lets the pending days run from a later confirmation.
 - `referral_reverse(p_provider text, p_reversal_ref text, p_charge_ref text, p_amount_minor bigint, p_kind text)`:
   `p_kind` in `refund`, `chargeback`, `void` (else raise `invalid_kind`). `no_commission` when no commission has that
   charge ref (nothing recorded). Otherwise under the referrer lock with the commission `for update`: `duplicate` when
@@ -449,8 +472,10 @@ Worked examples (each is a required PGlite test, section 9.1):
   `TG_OP = 'UPDATE' and old.status is not distinct from 'succeeded'` (billing_apply sets `status` on every upsert and
   on partial refunds; this guard makes it fire once, on the transition). At commit it re-reads the payment and its
   order, returns when the payment is no longer succeeded, is sandbox, or the order is `refund_required`, then calls
-  `referral_accrue('nowpayments', provider_payment_id, user_id, id, amount_minor, currency, now())`. Errors are caught
-  and logged; billing never fails.
+  `referral_accrue('nowpayments', provider_payment_id, user_id, id, amount_minor, currency, coalesce(least(order
+  created_at, payment created_at), now()), now())`: the purchase time is when the order was opened (or the payment
+  first seen), so an invoice opened before a late-entry attach is `before_referral` even when it confirms after it
+  (1.6), while the 14 pending days still run from the confirmation. Errors are caught and logged; billing never fails.
 - Trigger `payment_adjustments_referral_reversal`: `after insert on public.payment_adjustments for each row when
   (new.provider = 'nowpayments') execute function public.referral_adjustment_reversal()` (a plain AFTER trigger, not
   deferred: the commission was accrued in an earlier transaction) -> `referral_reverse('nowpayments', 'np:' ||
@@ -458,7 +483,10 @@ Worked examples (each is a required PGlite test, section 9.1):
   already limited to refund and chargeback by its check. Caught and logged.
 - `referral_freemius_charge(p_license text, p_charge_ref text, p_base_minor bigint, p_currency text, p_charged_at
   timestamptz)` API: payer = `payments` row with `provider = 'freemius' and provider_payment_id = p_license`;
-  `unlinked` when none; `sandbox` when that row is sandbox; else `referral_accrue('freemius', ...)`.
+  `unlinked` when none; `sandbox` when that row is sandbox; `refund_required` when its order (`payments.order_id`)
+  is `refund_required` (an early bird bought after the spots were gone: billing_apply keeps the payment row but grants
+  nothing); else `referral_accrue('freemius', ...)`. The payment effect runs before the charge loop in the same sync,
+  so the order status is final when this runs; an order fulfilled later by an admin accrues on the next sync.
 - `referral_freemius_reversal(p_license text, p_reversal_ref text, p_charge_ref text, p_amount_minor bigint, p_kind
   text)` API: `p_kind` in refund, chargeback; `referral_reverse('freemius', ...)`.
 - Refs: Freemius charge `fs:<payment id>`, Freemius reversal `fs:<payment id>` with charge `fs:<bound_payment_id>`;
@@ -493,13 +521,14 @@ must not be prefixed). The marker is the new `payments.sandbox` column:
     "late_entry": { "open": true, "until": "2026-12-08T10:00:00Z", "reason": null },
     "lifetime": false,
     "bonus": { "starts_at": "2026-12-15T10:00:00Z", "expires_at": "2026-12-22T10:00:00Z" },
+    "bonus_paused_days": null,
     "stats": { "signed_up": 3, "pending": 1, "verified": 2, "not_counted": 0, "canceled": 0,
                "days_earned": 14, "days_cap": 90, "commission_total_minor": 1234 },
     "friends": [ { "label": "j•••@g•••", "joined_on": "2026-12-01", "status": "verified",
                    "verified_on": "2026-12-02", "reward_days": 7, "reward_note": "granted" } ],
     "balance": { "pending_minor": 149, "available_minor": 1500, "next_available_at": "2026-12-15T00:00:00Z" },
     "ledger": [ { "id": 1, "kind": "commission", "amount_minor": 149, "created_on": "2026-12-01",
-                  "available_on": "2026-12-15" } ],
+                  "available_on": "2026-12-15", "pending": true } ],
     "withdrawals": [ { "id": "…", "amount_minor": 1000, "network": "tron_usdt", "address": "T…",
                        "status": "pending", "first_address": true, "hold_until": "…", "created_at": "…",
                        "decided_at": null, "tx_hash": null, "reject_reason": null } ],
@@ -507,14 +536,18 @@ must not be prefixed). The marker is the new `payments.sandbox` column:
     "settings": { "...": "referral_settings() verbatim" } }
   ```
   - `referred`: null when the user was not referred. `late_entry.reason` when closed: too_late | has_x_account |
-    already_referred. `bonus`: null unless a row exists with `expires_at > now()`.
+    already_referred. `bonus`: null unless a row exists with `expires_at > now()` (so null while paused).
+    `bonus_paused_days`: the length banked while a lifetime covers the account (2 decimals), null when not paused;
+    the panel shows "N bonus days are paused while your lifetime plan is active. If the lifetime plan ends, they come
+    back in full." (N rounded up).
   - `friends`: latest 50; `status` in pending | verified | rejected | canceled (no reason field; rejected always means
     the X account was used before); `label` = first character of the local part + `•••@` + first character of the
     domain + `•••` (`Friend` when the email is unknown); dates are `YYYY-MM-DD` (UTC); no per-friend commission, no
     times, no X handle.
   - `stats.days_earned` = sum of `referral_reward` event days (cap usage); `commission_total_minor` = sum of
     `commission_minor - reversed_minor` over the referrer's commissions.
-  - `ledger`: latest 30, no friend id, dates only. `withdrawals`: latest 20; `address` canonical (TS shows EVM in
+  - `ledger`: latest 30, no friend id, dates only; `pending` = `available_at > clock_timestamp()`, the Pending total's
+    own comparison (no time is exposed). `withdrawals`: latest 20; `address` canonical (TS shows EVM in
     checksum form).
 - `referral_request_withdrawal(p_user uuid, p_amount_minor bigint, p_network text, p_address text)` API -> requested
   (`id`, `hold_until`, `first_address`) | invalid_amount | below_minimum | invalid_network | invalid_address (format
@@ -543,24 +576,29 @@ action of section 3.
   pending | processing | paid | rejected | canceled (`invalid_filter` otherwise; open = pending + processing) ->
   `{status:'ok', total, counts:{pending, processing, paid, rejected, canceled}, rows:[{id, user_id, email,
   amount_minor, network, address, status, first_address, hold_until, created_at, started_at, started_by_email,
-  decided_at, decided_by_email, tx_hash, reject_reason, available_minor, flags:[{code, detail}]}]}`. Flags:
+  decided_at, decided_by_email, tx_hash, reject_reason, correctable, available_minor, flags:[{code, detail}]}]}`
+  (`correctable`: admin_correct_withdrawal's rule below). Flags:
   `referral_referrer_flags(user)` plus `new_address` (first_address) and `shared_address` (another user has a request
   with the same `address_key`).
 - `admin_start_withdrawal(p_admin uuid, p_id uuid)` -> started (`network`, `address`, `amount_minor`,
   `available_minor`) | not_found | not_pending | on_hold (`hold_until`) | self. Sets `processing`, `started_at`,
   `started_by`; event `started`.
-- `admin_release_withdrawal(p_admin uuid, p_id uuid, p_reason text)` -> released | not_found | not_processing |
+- `admin_release_withdrawal(p_admin uuid, p_id uuid, p_reason text)` -> released | not_found | self | not_processing |
   reason_required. Back to `pending` (clears `started_*`); event `released`. Only when no funds were sent (UI
   confirm).
 - `admin_approve_withdrawal(p_admin uuid, p_id uuid, p_tx_hash text)` -> paid | not_found | not_processing | self |
   invalid_tx_hash | tx_hash_used. Only from `processing`. Sets `tx_hash` (trimmed), `tx_key`, `decided_*`; event
   `paid`.
-- `admin_reject_withdrawal(p_admin uuid, p_id uuid, p_reason text)` -> rejected | not_found | not_pending (already
-  paid, rejected or canceled) | reason_required. From `pending` or `processing`; ledger `wdr:<id>`; event `rejected`
+- `admin_reject_withdrawal(p_admin uuid, p_id uuid, p_reason text)` -> rejected | not_found | self | not_pending
+  (already paid, rejected or canceled) | reason_required. From `pending` or `processing`; ledger `wdr:<id>`; event `rejected`
   (reason = the admin's reason). The UI requires "No funds were sent" for a processing request.
 - `admin_correct_withdrawal(p_admin uuid, p_id uuid, p_tx_hash text, p_reason text)` -> corrected | not_found |
-  not_correctable (only `rejected` rows with `started_at` not null) | self | invalid_tx_hash | tx_hash_used |
-  reason_required. Sets `paid` with the hash; ledger `wdc:<id>` (debit); event `corrected`.
+  not_correctable | self | invalid_tx_hash | tx_hash_used | reason_required. Accepts a `rejected` or `canceled`
+  request that was ever started (`started_at` not null, or a `started` row in the append-only `withdrawal_events`,
+  since release clears `started_*`): a mistaken reject, or a mistaken release followed by a user cancel, can still be
+  booked. Sets `paid` with the hash; ledger `wdc:<id>` (debit, offsetting the `wdr:` return); event `corrected`.
+  Known limit: a released request that is started again and paid with a second hash leaves the first transfer
+  unbooked (it shows in `withdrawal_events` and the admin log).
 - `admin_cancel_referral(p_admin uuid, p_referred uuid, p_reason text)` -> canceled (`days_removed`,
   `reversed_minor`) | not_found | already_canceled | already_rejected | self (admin is the friend or the referrer) |
   reason_required. Locks x_accounts:friend then referral:referrer, re-selects `for update`. Verified with reward days:
@@ -578,7 +616,7 @@ action of section 3.
 - `admin_user_referrals(p_admin uuid, p_user uuid)` -> `{status:'ok', codes:[{code, kind}], referred_by:{referrer_id,
   email, code, status, created_at, verified_at, reward_days} | null, friends:[{user_id, email, status, created_at,
   verified_at, reward_days, reward_note, commission_minor}], balance:{pending_minor, available_minor}, ledger:[latest
-  50], withdrawals:[latest 20], bonus:{starts_at, expires_at} | null, bonus_events:[latest 20], flags:[...]}` |
+  50], withdrawals:[latest 20], bonus:{starts_at, expires_at, paused_days} | null, bonus_events:[latest 20], flags:[...]}` |
   `user_not_found`. Admins see full detail; this never reaches a referrer.
 
 ## 5. App flows and TS contracts
@@ -653,7 +691,7 @@ export async function fetchFreemiusPayments(userId: string | number): Promise<Fr
 export interface AutoTrialOptions { referralCode?: string | null; device?: string[]; attach?: boolean } // attach default true
 export async function activateAccount(user: UserLike | null | undefined, opts?: AutoTrialOptions): Promise<{ trial: AccountTrialStatus | "skipped"; referral: ReferralAttachStatus | null }>;
 export async function ensureAutoTrial(user: UserLike | null | undefined, opts?: AutoTrialOptions): Promise<AccountTrialStatus | "skipped">; // unchanged return type
-// UserLike gains: identities?: { provider: string }[]; user_metadata?: Record<string, unknown>; confirmation_sent_at?: string | null.
+// UserLike gains: identities?: { provider: string }[]; user_metadata?: Record<string, unknown>; confirmation_sent_at?: string | null; recovery_sent_at?: string | null.
 
 // src/lib/admin/referrals.ts: thin wrappers over the section 4.10 RPCs, same names in camelCase, throwing on DB error
 // like the other console loaders (callers catch, see section 7).
@@ -684,7 +722,9 @@ export async function ensureAutoTrial(user: UserLike | null | undefined, opts?: 
   robots `PRIVATE_PATHS`.
 - `src/proxy.ts`: one more matcher object AFTER the AI-crawler one (tests/ai-crawlers.test.ts reads the first):
   `{ source: "/((?!_next/|api/|r/|.*\\.[a-zA-Z0-9]{2,5}$).*)", has: [{ type: "query", key: "ref" }] }`. Logic: `code =
-  normalizeReferralCode(ref)`; drop when null or reserved (covers `?ref=producthunt` and other directory tags). No
+  normalizeReferralCode(ref)`; drop when null or reserved (covers `?ref=producthunt`, `?ref=betalist` and the other
+  reserved directory and source tags; an unreserved tag is stored unchecked and, if it never resolves, only costs a
+  failed attach with no notice, section 5.5). No
   existing `gx_ref`, or the same value: set it. A different existing value: `lookupReferralCode(code)` and overwrite
   only on `ok` (rare, so the cost is small). Session pages keep `updateSession` and get the cookie on its response.
   Public pages stay static otherwise.
@@ -714,21 +754,33 @@ export async function ensureAutoTrial(user: UserLike | null | undefined, opts?: 
   `growx_referral_at` exists and is within `metadataWindowSeconds` (120) of `user.created_at`, and
   `user.confirmation_sent_at` is null (auto-confirm) or within 120 seconds of `user.created_at`. GoTrue keeps the
   FIRST sign-up's metadata and bumps `confirmation_sent_at` when an unconfirmed address signs up again, so a code
-  planted by pre-registering someone's address is ignored (log `referral_metadata_ignored`, no user data). Accepted
-  cost: a real user who submits the sign-up form twice also loses the typed code and uses late entry. A Google takeover
-  of an unconfirmed account drops the email identity, so its metadata is ignored too.
+  planted by pre-registering someone's address is ignored (log `referral_metadata_ignored`, no user data). A password
+  reset (recovery link) also confirms an unconfirmed address and leaves `confirmation_sent_at` alone, so the metadata
+  is also untrusted when `user.recovery_sent_at` is set and is not more than 5 seconds after `user.email_confirmed_at`
+  (or the address is still unconfirmed): the reset confirmed the address, not the sign-up link. The check lives in
+  `metadataTrusted`, so every caller gets it. There is no rule on how long after `confirmation_sent_at` the address
+  is confirmed (real users confirm hours later). Accepted costs: a real user who submits the sign-up form twice, or
+  whose first sign-in is a password reset, loses the typed code and uses late entry. Honest limit: a victim who clicks
+  the sign-up confirmation email the attacker triggered cannot be told apart from a real sign-up (the attacker then
+  also knows that account's password, a GoTrue pre-registration risk larger than the referral). A Google takeover of
+  an unconfirmed account drops the email identity, so its metadata is ignored too.
 - With a code: `referral_start_trial(user, TRIAL_DAYS, REFERRAL.friendTrialDays, code, device)`; `not_installed` ->
   plain `start_account_trial`. Without: unchanged.
 - Outcome notice: /auth/callback, /auth/confirm, loginAction and signupAction append `referral=<status>` to the redirect
   only when the trial status is `started` (this activation created the trial; loginAction activates on EVERY
   password sign-in and returns `already_used` after the first, so no notice then), the target path is `/dashboard`,
   and the status is attached, self, same_email, same_device, cycle, not_new, already_referred, invalid_code,
-  not_found or error. The dashboard shows the matching one-time notice (section 6);
-  nothing is stored.
+  not_found or error. A code nobody typed (`opts.referralCode`, the `gx_ref` cookie, which may hold an unchecked
+  directory or campaign `?ref` tag) that comes back `not_found` or `invalid_code` gives referral null, so no notice:
+  the trial starts as usual and `gx_ref` is still deleted. The dashboard shows the matching one-time notice (section 6);
+  nothing is stored. The dashboard safety net (below) shows the same notice from its own activation result when the
+  URL has no `referral=` and it started the trial.
 - `ensureAutoTrial(user, opts)` = `(await activateAccount(user, opts)).trial`, so its callers and
   tests/auto-trial.test.ts keep their types. Callers: /auth/callback, /auth/confirm, loginAction, signupAction use
-  `activateAccount`; the dashboard page uses `ensureAutoTrial(user)`; `/api/entitlement` uses `ensureAutoTrial(user,
-  { attach: false })`.
+  `activateAccount`; the dashboard page uses `activateAccount(user)` through `dashboardSafetyNet`
+  (src/app/dashboard/safety-net.ts) and, when it started the trial, reloads the entitlement AND the referral overview
+  before rendering (so the late-entry box, the step note and the X accounts warning never show for a code it just
+  attached); `/api/entitlement` uses `ensureAutoTrial(user, { attach: false })`.
 
 ### 5.6 Late entry
 Dashboard form (shown while `late_entry.open`, near the top of the dashboard, section 6), pre-filled from `gx_ref`,
@@ -829,7 +881,10 @@ not days."
 {starts_at}". Note line: "Bonus days are used after your current paid plan, trial or gift ends." With an active
 renewing card subscription (through `byCard()`): "Your bonus days wait until your card subscription ends."
 
-**Balance**: Pending and Available, and when the next commission becomes available. Buy Monthly / Buy Yearly with
+**Balance**: Pending and Available (a negative amount reads "-$2.99", minus sign first), and when the next commission
+becomes available. A ledger line shows "available {date}" while its `pending` flag (the server's `available_at >
+now()`, the Pending total's comparison; dates only, no times) is true; without the flag, while it was written pending
+and its availability day has not ended. Buy Monthly / Buy Yearly with
 balance: enabled only when Available covers the price; confirm step "Buy Premium {plan} for ${price} from your
 balance? This is a one-time purchase and final. The days are added after your current plan or trial ends."; a hidden
 `request_id` (uuid generated when the confirm step renders, kept across an error re-render, new after success); the
@@ -839,7 +894,14 @@ see "Lifetime accounts earn commission only." instead of the Buy buttons.
 **Withdrawal form**: amount, network pills with the `PAYOUT_NETWORKS` labels, address; confirm step repeats amount,
 network label and the FULL address, with "Send only to an address on this network. Blockchain transfers cannot be
 reversed, and funds sent to a wrong address or network are lost." and "Network fees are on us."; first address:
-"New addresses wait {newAddressHoldHours} hours before the payout can be sent." Open request: pending with Cancel;
+"New addresses wait {newAddressHoldHours} hours before the payout can be sent." Client check before the confirm step:
+a single decimal comma reads as a point ("25,50" is $25.50; "1,000" stays invalid); an amount that does not parse
+shows "Enter an amount like 12.50." (the server's invalid_amount keeps the minimum line below); the errors are
+announced once (`role="alert"`) and focus moves to the first invalid control. Confirm steps (withdraw, buy, change
+code) are inline groups labelled by their title (not modal dialogs); the title takes focus when the step opens, Go
+back returns focus to the button that opened it, and a server result moves focus to the result message. A refusal
+shows only with the code or purchase (request id) it was about; actions echo it as `subject`. A refusal that closes
+the editor (already_changed from another tab) shows above the panel, never hidden with the form. Open request: pending with Cancel;
 processing: "Being paid: it can no longer be canceled." History: Pending, Being paid, Paid (explorer link from
 `explorerTx`), Rejected (reason), Canceled; recent ledger lines (kind, amount, date).
 
@@ -870,7 +932,11 @@ processing: "Being paid: it can no longer be canceled." History: Pending, Being 
   - processing: only now the full address (EIP-55 display for EVM) and the amount appear with Copy buttons; "Mark
     paid" (transaction hash validated per network, explicit confirm); "Release" (reason, confirm "No funds were
     sent"); Reject (reason, confirm checkbox "No funds were sent").
-  - rejected with `started_at`: "Record as paid" (hash and reason) for funds that were sent after all.
+  - rejected or canceled after a start (`correctable`): "Record as paid" (hash and reason) for funds that were sent
+    after all.
+  - an admin's own request: no action buttons at all, and the notice "This is your own request. Another administrator
+    must handle it. While it is pending you can cancel it from your dashboard."
+- User page bonus: a paused bonus shows "Paused while lifetime is active (N days banked)" instead of its empty dates.
 - `/admin/referrals`: stats, top referrers with flags, searchable referrals list with referrer flags and Cancel
   (reason), latest issues, and a notice "Crypto is in sandbox mode: sandbox payments never earn commission." while
   `NOWPAYMENTS_ENV=sandbox`.
@@ -1004,13 +1070,16 @@ balance is a one-time purchase and final."
   events survives deletion of a verified friend; cancel does not give cap back; second referrer impossible after the
   referrer's deletion (row survives).
 - Commission: card charge before the late-entry attach -> before_referral, a renewal after it accrues, a replay of the
-  old charge stays before_referral; a sandbox NOWPayments payment (insert as succeeded, and update to succeeded)
+  old charge stays before_referral; a crypto order opened before the late-entry attach and confirmed after it ->
+  before_referral (an order opened after it accrues, its pending days running from the confirmation); a card payment
+  whose order ended `refund_required` (early bird after sell-out) -> refund_required, no commission; a sandbox NOWPayments payment (insert as succeeded, and update to succeeded)
   creates no commission; replayed IPN upserts and partial-refund updates fire the trigger once; a friend with three
   commissions canceled reverses all three (refs `cancel:<friend>:<id>`); a 10-cent partial refund on a 299-cent charge
   replayed 50 times records one `nothing_left` reversal and reverses nothing more; chargeback after available makes
   the balance negative.
 - Withdrawals: cancel works only from pending; processing returns `processing`; approve only from processing; reject
-  from both; release back to pending; correct only rejected-after-start; a checksum address and its lower-case form
+  from both; release back to pending; release and reject of an admin's own request -> self; correct any rejected or
+  canceled request that was ever started (also released then canceled), never one that was not; a checksum address and its lower-case form
   are one address (no second hold, `shared_address` flagged across EVM networks); first payout on another EVM network
   still waits 24 hours (hold key is per network).
 - Buy plan: request id replay returns `already_purchased` with no second debit; a request id of another user does
@@ -1033,7 +1102,7 @@ Internal (nobody): `referral_normalize_code(text)`, `referral_reserved_names()`,
 `referral_ensure_code(uuid)`, `referral_balance_of(uuid)`, `referral_referrer_flags(uuid)`,
 `referral_attach(uuid,text,text[],text)`, `premium_base_end(uuid)`, `premium_extend(uuid,integer,text,text)`,
 `premium_extension_rebase(uuid,text)`, `premium_clawback(uuid,integer,text)`,
-`referral_accrue(text,text,uuid,uuid,bigint,text,timestamptz)`, `referral_reverse(text,text,text,bigint,text)`,
+`referral_accrue(text,text,uuid,uuid,bigint,text,timestamptz,timestamptz)`, `referral_reverse(text,text,text,bigint,text)`,
 `referral_reverse_friend(uuid,text)`, `referral_payment_commission()`, `referral_adjustment_reversal()`,
 `premium_extension_rebase_trigger()`. Tables of section 3: RLS on, no anon SELECT, no authenticated access except
 SELECT on the four `premium_extensions` columns. Triggers `payments_referral_commission`,
@@ -1129,7 +1198,7 @@ Each confirmed finding of the adversarial review (index 0 to 43) and where it is
 | 10 | googlemail alias and EVM case | 4.3 `referral_email_key`, 3 `address_key`/`hold_key`, 9.1 |
 | 11 | Helpers without grant rules | 4.1, 9.1, 9.2 |
 | 12 | Single end date keeps Premium after revocation | 4.4, 1.5 |
-| 13 | Double payout, no way to book it | 1.8, 4.10 (`processing`, `admin_correct_withdrawal`, `negative_balance` flag) |
+| 13 | Double payout, no way to book it | 1.8, 4.10 (`processing`, `admin_correct_withdrawal` for any request ever started, incl. released then canceled; self refused on every admin action; `negative_balance` flag) |
 | 14 | Reversal idempotency broken | 3 `referral_reversals` and ledger refs, 4.7, 9.1 |
 | 15 | Sandbox crypto earns commission | 4.8, 5.8 |
 | 16 | Freemius fetch errors read as no refunds; paging | 5.8, 9.4 freemius-sync |
@@ -1149,7 +1218,7 @@ Each confirmed finding of the adversarial review (index 0 to 43) and where it is
 | 30 | Directory ?ref overwrites gx_ref | 5.3, 2 reserved lists, 9.1 |
 | 31 | Cookie writes in a Server Component | 5.2 cookie writers, 9.4 google-sign-in mock |
 | 32 | Fixed bonus date on changing coverage | 4.4 (rebase on renewals and revocations), 6 copy, 8.4 FAQ |
-| 33 | Purchases before late entry | 1.6, 4.7 `before_referral`, 8.4 FAQ |
+| 33 | Purchases before late entry | 1.6, 4.7 `before_referral` (card: the Freemius payment time; crypto: the order creation time), 8.4 FAQ |
 | 34 | Same-browser rule not applied | 5.2, 5.5 |
 | 35 | Sandbox crypto earns commission | 4.8, 7 sandbox notice; 10 item 5 |
 | 36 | ?ref and /r/ overwrite with dead codes | 1.1, 5.3, 5.4 (signup tries ?ref then cookie), 5.1 (`lookup.ts` is proxy-safe), 9.3 |

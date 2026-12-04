@@ -36,6 +36,7 @@ const w = (o: Partial<W> = {}): W => ({
   availableMinor: 500,
   displayAddress: null,
   startedAt: null,
+  correctable: false,
   onHold: false,
   holdUntilLabel: null,
   isSelf: false,
@@ -107,19 +108,21 @@ describe("withdrawal controls", () => {
     expect(out).not.toContain(">Start payout<");
   });
 
-  it("an admin's own request: no Start payout, Mark paid or Record as paid", () => {
+  it("an admin's own request: no button at all (no Start payout, Release, Mark paid, Reject or Record as paid)", () => {
     const pending = actions({ isSelf: true });
-    expect(pending).not.toContain(">Start payout<");
-    expect(pending).toContain(">Reject<");
+    expect(pending).not.toContain("<button");
     expect(pending).toContain("This is your own request.");
     const processing = actions({ status: "processing", displayAddress: EVM, startedAt: "2026-12-04T10:00:00Z", isSelf: true });
-    expect(processing).not.toContain(">Mark paid<");
-    expect(processing).toContain(">Release<");
-    expect(actions({ status: "rejected", startedAt: "2026-12-04T10:00:00Z", isSelf: true })).not.toContain("Record as paid");
+    for (const b of ["Mark paid", "Release", "Reject"]) expect(processing).not.toContain(`>${b}<`);
+    const own = actions({ status: "canceled", correctable: true, isSelf: true });
+    expect(own).not.toContain("Record as paid");
+    expect(own).toContain("This is your own request.");
   });
 
-  it("rejected after start offers Record as paid; other final states offer nothing", () => {
-    expect(actions({ status: "rejected", startedAt: "2026-12-04T10:00:00Z" })).toContain(">Record as paid<");
+  it("rejected or canceled after a start offers Record as paid; other final states offer nothing", () => {
+    expect(actions({ status: "rejected", startedAt: "2026-12-04T10:00:00Z", correctable: true })).toContain(">Record as paid<");
+    // released (started_at cleared) and then canceled by the user: still correctable
+    expect(actions({ status: "canceled", correctable: true })).toContain(">Record as paid<");
     for (const status of ["rejected", "paid", "canceled"] as const) expect(actions({ status })).not.toContain("<button");
   });
 });
@@ -171,7 +174,7 @@ describe("user page referral panel", () => {
     balance: { pendingMinor: 99, availableMinor: -50 },
     ledger: [{ id: 1, kind: "commission_reversal", amountMinor: -50, availableAt: "2026-01-01T00:00:00Z", createdAt: "2026-12-03T00:00:00Z" }],
     withdrawals: [{ id: "w1", status: "paid", network: "eth_usdt", address: EVM.toLowerCase(), displayAddress: EVM, amountMinor: 1000, txHash: "0x" + "a".repeat(64), createdAt: "2026-12-03T00:00:00Z" }],
-    bonus: { startsAt: "2026-12-01T00:00:00Z", expiresAt: "2026-12-08T00:00:00Z" },
+    bonus: { startsAt: "2026-12-01T00:00:00Z", expiresAt: "2026-12-08T00:00:00Z", pausedDays: null as number | null },
     bonusEvents: [{ id: 3, source: "referral_reward", days: 7, newStartsAt: "2026-12-01T00:00:00Z", newExpiresAt: "2026-12-08T00:00:00Z", createdAt: "2026-12-02T00:00:00Z" }],
     flags: [{ code: "negative_balance", detail: "Available balance -50 cents" }],
   };
@@ -189,6 +192,12 @@ describe("user page referral panel", () => {
     // The address is shortened here; payouts are handled on the Withdrawals tab.
     expect(out).not.toContain(EVM);
     expect(out).toContain('data-testid="cancel-referral"');
+  });
+
+  it("a bonus paused under lifetime shows the banked days, not its empty dates", () => {
+    const out = panel({ status: "ok", data: { ...data, bonus: { startsAt: "2026-12-04T00:00:00Z", expiresAt: "2026-12-04T00:00:00Z", pausedDays: 7 } } });
+    expect(out).toContain("Paused while lifetime is active (7 days banked)");
+    expect(out).not.toContain("Waiting behind the current plan");
   });
 
   it("no Cancel when the viewing admin is the referrer", () => {

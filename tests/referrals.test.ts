@@ -23,6 +23,10 @@ describe("referral code helpers", () => {
     expect(isReservedReferralName("XFOLLOW1")).toBe(true);
     expect(isReservedReferralName("GX7K2Q")).toBe(false);
     expect(isReservedReferralName("NOPE22")).toBe(false);
+    // directory and launch-site ?ref= source tags (docs/BACKLINKS.md section 3) can never be claimed or captured
+    for (const tag of ["betalist", "SAASHUB", "uneed", "MICROLAUNCH", "PEERLIST", "TOOLIFY", "TAAFT", "FUTURETOOLS", "ALTERNATIVETO", "HACKERNEWS", "REDDIT", "NEWSLETTER", "TOOLFOUND"]) {
+      expect(isReservedReferralName(tag), tag).toBe(true);
+    }
     for (const name of RESERVED_REFERRAL_NAMES) {
       expect(normalizeReferralCode(name)).toBe(name);
       expect(isReservedReferralName(name)).toBe(true);
@@ -155,26 +159,42 @@ describe("trusted sign-up metadata", () => {
   it("trusts a code written with the account (confirmation pending or auto-confirm)", () => {
     expect(metadataTrusted(emailUser())).toBe(true);
     expect(metadataTrusted(emailUser({ confirmation_sent_at: null }))).toBe(true);
-    expect(referralCodeForActivation(emailUser(), "OTHER1")).toEqual({ code: "GX7K2Q", metadataIgnored: false });
+    expect(referralCodeForActivation(emailUser(), "OTHER1")).toEqual({ code: "GX7K2Q", typed: true, metadataIgnored: false });
   });
 
   it("ignores a planted code after a repeated sign-up of an unconfirmed address (confirmation_sent_at bumped)", () => {
     const repeated = emailUser({ confirmation_sent_at: plus(3 * 3600) });
     expect(metadataTrusted(repeated)).toBe(false);
-    expect(referralCodeForActivation(repeated, null)).toEqual({ code: null, metadataIgnored: true });
-    expect(referralCodeForActivation(repeated, "abcd12")).toEqual({ code: "ABCD12", metadataIgnored: true });
+    expect(referralCodeForActivation(repeated, null)).toEqual({ code: null, typed: false, metadataIgnored: true });
+    expect(referralCodeForActivation(repeated, "abcd12")).toEqual({ code: "ABCD12", typed: false, metadataIgnored: true });
+  });
+
+  it("ignores a planted code when a password reset confirmed the address (recovery_sent_at before email_confirmed_at)", () => {
+    // The attacker signed up once (confirmation_sent_at ~ created_at); the victim got in with Forgot password days later.
+    const viaReset = emailUser({ recovery_sent_at: plus(2 * 86400), email_confirmed_at: plus(2 * 86400 + 90) });
+    expect(metadataTrusted(viaReset)).toBe(false);
+    expect(referralCodeForActivation(viaReset, null)).toEqual({ code: null, typed: false, metadataIgnored: true });
+    // a reset requested while the address is still unconfirmed: the reset (or a later confirmation) cannot prove the code
+    expect(metadataTrusted(emailUser({ recovery_sent_at: plus(60), email_confirmed_at: null }))).toBe(false);
+    expect(metadataTrusted(emailUser({ recovery_sent_at: plus(60) }))).toBe(false);
+  });
+
+  it("keeps the code for a real user who confirmed late, or who reset the password after confirming", () => {
+    expect(metadataTrusted(emailUser({ email_confirmed_at: plus(20 * 3600) }))).toBe(true);
+    expect(metadataTrusted(emailUser({ email_confirmed_at: plus(300), recovery_sent_at: plus(3 * 86400) }))).toBe(true);
+    expect(metadataTrusted(emailUser({ confirmation_sent_at: null, email_confirmed_at: plus(1), recovery_sent_at: plus(86400) }))).toBe(true);
   });
 
   it("ignores metadata written outside the window or without an email identity", () => {
     expect(metadataTrusted(emailUser({ user_metadata: { growx_referral_code: "GX7K2Q", growx_referral_at: plus(121) } }))).toBe(false);
     expect(metadataTrusted(emailUser({ user_metadata: { growx_referral_code: "GX7K2Q", growx_referral_at: plus(120) } }))).toBe(true);
     expect(metadataTrusted(emailUser({ user_metadata: { growx_referral_code: "GX7K2Q" } }))).toBe(false);
-    expect(referralCodeForActivation(emailUser({ identities: [{ provider: "google" }] }), null)).toEqual({ code: null, metadataIgnored: true });
+    expect(referralCodeForActivation(emailUser({ identities: [{ provider: "google" }] }), null)).toEqual({ code: null, typed: false, metadataIgnored: true });
   });
 
   it("uses the caller's code when there is no metadata code", () => {
-    expect(referralCodeForActivation({ created_at: created, identities: [{ provider: "google" }], user_metadata: {} }, " gx7k2q")).toEqual({ code: "GX7K2Q", metadataIgnored: false });
-    expect(referralCodeForActivation({ created_at: created }, "bad!")).toEqual({ code: null, metadataIgnored: false });
+    expect(referralCodeForActivation({ created_at: created, identities: [{ provider: "google" }], user_metadata: {} }, " gx7k2q")).toEqual({ code: "GX7K2Q", typed: false, metadataIgnored: false });
+    expect(referralCodeForActivation({ created_at: created }, "bad!")).toEqual({ code: null, typed: false, metadataIgnored: false });
   });
 });
 

@@ -17,6 +17,11 @@ import type { FormState } from "./actions";
 export interface ReferralFormState extends FormState {
   /** The status the server returned (for tests and for UI details such as resetting a form after success). */
   status?: string;
+  /**
+   * What the submission was about (the code for a change, the request id for a purchase), so a refusal is shown only
+   * with the input it belongs to and never inside a later confirm step for another code or plan.
+   */
+  subject?: string;
 }
 
 const GENERIC = "That did not work right now. Please try again.";
@@ -70,49 +75,53 @@ export async function applyReferralCodeAction(_prev: ReferralFormState, formData
 
 /** The one-time custom code. */
 export async function changeReferralCodeAction(_prev: ReferralFormState, formData: FormData): Promise<ReferralFormState> {
+  const code = String(formData.get("code") ?? "");
+  const about = (s: ReferralFormState): ReferralFormState => ({ ...s, subject: code });
   const user = await getCurrentUser();
-  if (!user) return { message: SIGNED_OUT };
-  const r = await setReferralCode(user.id, String(formData.get("code") ?? ""));
+  if (!user) return about({ message: SIGNED_OUT });
+  const r = await setReferralCode(user.id, code);
   switch (r.status) {
     case "changed":
-      return done(r.status, `Your code is now ${r.code}.`, true);
+      return about(done(r.status, `Your code is now ${r.code}.`, true));
     case "invalid_code":
-      return done(r.status, "Use 4 to 16 letters or digits.");
+      return about(done(r.status, "Use 4 to 16 letters or digits."));
     case "blocked":
-      return done(r.status, "That code is not available. Try another one.");
+      return about(done(r.status, "That code is not available. Try another one."));
     case "taken":
-      return done(r.status, "That code is already taken.");
+      return about(done(r.status, "That code is already taken."));
     case "same_code":
-      return done(r.status, "That is already your code.");
+      return about(done(r.status, "That is already your code."));
     case "already_changed":
-      return done(r.status, "You have already changed your code once.");
+      return about(done(r.status, "You have already changed your code once."));
     default:
-      return done(r.status, GENERIC);
+      return about(done(r.status, GENERIC));
   }
 }
 
 /** Premium bought with the available balance. `request_id` (a uuid made when the confirm step renders) makes a double submit buy once. */
 export async function buyPlanWithBalanceAction(_prev: ReferralFormState, formData: FormData): Promise<ReferralFormState> {
+  const requestId = String(formData.get("request_id") ?? "");
+  const about = (s: ReferralFormState): ReferralFormState => ({ ...s, subject: requestId });
   const user = await getCurrentUser();
-  if (!user) return { message: SIGNED_OUT };
+  if (!user) return about({ message: SIGNED_OUT });
   const product = String(formData.get("product") ?? "");
-  if (!(BALANCE_PLANS as readonly string[]).includes(product)) return { status: "invalid_product", message: GENERIC };
-  const r = await buyPlanWithBalance(user.id, product as BalancePlan, String(formData.get("request_id") ?? ""));
+  if (!(BALANCE_PLANS as readonly string[]).includes(product)) return about({ status: "invalid_product", message: GENERIC });
+  const r = await buyPlanWithBalance(user.id, product as BalancePlan, requestId);
   switch (r.status) {
     case "purchased": {
       const until = day(r.expiresAt);
-      return done(r.status, until ? `Done: Premium until ${until}.` : "Done.", true);
+      return about(done(r.status, until ? `Done: Premium until ${until}.` : "Done.", true));
     }
     case "already_purchased":
-      return done(r.status, "Already purchased.", true);
+      return about(done(r.status, "Already purchased.", true));
     case "insufficient_balance":
-      return done(r.status, "Your available balance does not cover this plan.");
+      return about(done(r.status, "Your available balance does not cover this plan."));
     case "lifetime":
-      return done(r.status, "Lifetime accounts earn commission only.");
+      return about(done(r.status, "Lifetime accounts earn commission only."));
     case "card_subscription_active":
-      return done(r.status, "Not available while a subscription renews automatically.");
+      return about(done(r.status, "Not available while a subscription renews automatically."));
     default:
-      return done(r.status, GENERIC);
+      return about(done(r.status, GENERIC));
   }
 }
 

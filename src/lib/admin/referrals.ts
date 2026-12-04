@@ -71,6 +71,8 @@ export interface AdminWithdrawalRow {
   decidedByEmail: string | null;
   txHash: string | null;
   rejectReason: string | null;
+  /** admin_correct_withdrawal accepts it: rejected or canceled after it was started (release clears startedAt). */
+  correctable: boolean;
   availableMinor: number;
   flags: AdminFlag[];
 }
@@ -93,6 +95,7 @@ export async function adminListWithdrawals(
   const rows = ((r.rows ?? []) as Omit<AdminWithdrawalRow, "displayAddress">[]).map((w) => ({
     ...w,
     amountMinor: Number(w.amountMinor ?? 0),
+    correctable: w.correctable === true,
     availableMinor: Number(w.availableMinor ?? 0),
     flags: Array.isArray(w.flags) ? w.flags : [],
     displayAddress: displayPayoutAddress(w.network, w.address ?? ""),
@@ -117,7 +120,7 @@ export async function adminStartWithdrawal(admin: SupabaseClient, adminId: strin
   return camelize(await rpc(admin, "admin_start_withdrawal", { p_admin: adminId, p_id: id }));
 }
 
-/** processing -> pending (no funds were sent). released | not_found | not_processing | reason_required. */
+/** processing -> pending (no funds were sent). released | not_found | not_processing | self | reason_required. */
 export async function adminReleaseWithdrawal(admin: SupabaseClient, adminId: string, id: string, reason: string): Promise<AdminActionResult> {
   return camelize(await rpc(admin, "admin_release_withdrawal", { p_admin: adminId, p_id: id, p_reason: reason }));
 }
@@ -127,12 +130,12 @@ export async function adminApproveWithdrawal(admin: SupabaseClient, adminId: str
   return camelize(await rpc(admin, "admin_approve_withdrawal", { p_admin: adminId, p_id: id, p_tx_hash: txHash }));
 }
 
-/** pending or processing -> rejected (the amount returns). rejected | not_found | not_pending | reason_required. */
+/** pending or processing -> rejected (the amount returns). rejected | not_found | not_pending | self | reason_required. */
 export async function adminRejectWithdrawal(admin: SupabaseClient, adminId: string, id: string, reason: string): Promise<AdminActionResult> {
   return camelize(await rpc(admin, "admin_reject_withdrawal", { p_admin: adminId, p_id: id, p_reason: reason }));
 }
 
-/** rejected after start -> paid (debits again). corrected | not_found | not_correctable | self | invalid_tx_hash | tx_hash_used | reason_required. */
+/** rejected, or released and then canceled, after a start -> paid (debits again). corrected | not_found | not_correctable | self | invalid_tx_hash | tx_hash_used | reason_required. */
 export async function adminCorrectWithdrawal(admin: SupabaseClient, adminId: string, id: string, txHash: string, reason: string): Promise<AdminActionResult> {
   return camelize(await rpc(admin, "admin_correct_withdrawal", { p_admin: adminId, p_id: id, p_tx_hash: txHash, p_reason: reason }));
 }
@@ -237,10 +240,18 @@ export interface AdminUserReferrals {
   ledger: Record<string, unknown>[];
   /** Latest 20 withdrawal requests (camelCase), each with displayAddress. */
   withdrawals: (Record<string, unknown> & { network?: string; address?: string; displayAddress: string })[];
-  bonus: { startsAt: string; expiresAt: string } | null;
+  /** pausedDays: the unused length banked while a lifetime covers the account (the dates are then an empty segment). */
+  bonus: { startsAt: string; expiresAt: string; pausedDays: number | null } | null;
   /** Latest 20 premium_extension_events (camelCase). */
   bonusEvents: Record<string, unknown>[];
   flags: AdminFlag[];
+}
+
+function bonusOf(raw: unknown): AdminUserReferrals["bonus"] {
+  if (!raw || typeof raw !== "object") return null;
+  const b = raw as Record<string, unknown>;
+  const paused = b.pausedDays == null ? null : Number(b.pausedDays);
+  return { startsAt: String(b.startsAt ?? ""), expiresAt: String(b.expiresAt ?? ""), pausedDays: paused !== null && Number.isFinite(paused) ? paused : null };
 }
 
 /** One account's referral side for the admin user page; null when the user does not exist. Throws on a DB error. */
@@ -259,7 +270,7 @@ export async function adminUserReferrals(admin: SupabaseClient, adminId: string,
     balance: { pendingMinor: Number((r.balance as Record<string, unknown> | undefined)?.pendingMinor ?? 0), availableMinor: Number((r.balance as Record<string, unknown> | undefined)?.availableMinor ?? 0) },
     ledger: (r.ledger ?? []) as Record<string, unknown>[],
     withdrawals,
-    bonus: (r.bonus ?? null) as AdminUserReferrals["bonus"],
+    bonus: bonusOf(r.bonus),
     bonusEvents: (r.bonusEvents ?? []) as Record<string, unknown>[],
     flags: (r.flags ?? []) as AdminFlag[],
   };

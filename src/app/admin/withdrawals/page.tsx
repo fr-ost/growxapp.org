@@ -138,7 +138,7 @@ function WithdrawalList({ list, status, page, link, viewerId }: { list: AdminWit
         </nav>
       ) : null}
       <p className="text-xs text-muted">
-        Minimum {usd(REFERRAL.minWithdrawalCents)}. A first payout to an address on a network waits {REFERRAL.newAddressHoldHours} hours. Admins cannot start, mark paid or record as paid their own request. Do not start payouts for suspended accounts.
+        Minimum {usd(REFERRAL.minWithdrawalCents)}. A first payout to an address on a network waits {REFERRAL.newAddressHoldHours} hours. Admins cannot start, release, mark paid, reject or record as paid their own request. Do not start payouts for suspended accounts.
       </p>
     </div>
   );
@@ -155,11 +155,12 @@ function WithdrawalRow({ w, viewerId }: { w: AdminWithdrawalRow; viewerId: strin
     availableMinor: w.availableMinor,
     displayAddress: w.status === "processing" ? w.displayAddress : null,
     startedAt: w.startedAt,
+    correctable: w.correctable,
     onHold,
     holdUntilLabel: w.holdUntil ? fmtDate(w.holdUntil) : null,
     isSelf: w.userId === viewerId,
   };
-  const hasActions = w.status === "pending" || w.status === "processing" || (w.status === "rejected" && !!w.startedAt);
+  const hasActions = w.status === "pending" || w.status === "processing" || w.correctable;
   return (
     <tbody className="border-b border-border" data-testid="withdrawal-row" data-status={w.status}>
       <tr>

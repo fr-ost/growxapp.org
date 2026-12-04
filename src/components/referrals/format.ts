@@ -21,6 +21,22 @@ export function formatDeadline(iso: string | null | undefined): string {
   return Number.isNaN(d.getTime()) ? "" : `${new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(d)} UTC`;
 }
 
+/** Cents as dollars with the minus sign in front: "$12.50", "-$2.99" (formatUsd alone would give "$-2.99"). */
+export const usdMinor = (cents: number): string => `${cents < 0 ? "-" : ""}${formatUsd(Math.abs(cents))}`;
+
+/**
+ * Whether a ledger line shows its "available {date}" tag. The overview's `pending` flag (the server's
+ * `available_at > now()`, the same comparison as the Pending total) decides when present. Without it (an older
+ * database), the UTC days decide: the line was pending when written (available on a later day than it was created)
+ * and its availability day has not ended, so a line never loses its tag while its amount is still in Pending.
+ */
+export function ledgerLinePending(l: { createdOn: string; availableOn: string; pending?: boolean | null }, now: number): boolean {
+  if (typeof l.pending === "boolean") return l.pending;
+  if (!l.availableOn || !(l.availableOn > l.createdOn)) return false;
+  const end = Date.parse(`${l.availableOn}T00:00:00Z`) + 86_400_000;
+  return Number.isFinite(end) && end > now;
+}
+
 /** Cents with a sign for ledger lines: "+$1.49", "-$10.00". */
 export const signedUsd = (cents: number): string => `${cents < 0 ? "-" : "+"}${formatUsd(Math.abs(cents))}`;
 

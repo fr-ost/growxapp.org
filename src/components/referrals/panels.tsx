@@ -8,7 +8,7 @@ import { referralLink, xShareUrl } from "@/lib/referrals/share";
 import type { ReferralOverview } from "@/lib/referrals/service";
 import { BuyWithBalance } from "./buy-with-balance";
 import { ChangeCode } from "./change-code";
-import { LEDGER_LABEL, WITHDRAWAL_LABEL, formatDay, formatDeadline, friendStatusLabel, shortAddress, signedUsd } from "./format";
+import { LEDGER_LABEL, WITHDRAWAL_LABEL, formatDay, formatDeadline, friendStatusLabel, ledgerLinePending, shortAddress, signedUsd, usdMinor } from "./format";
 import { Withdraw, type OpenWithdrawal } from "./withdraw";
 
 /** Shown inside a panel when the referral details could not be read (any status but ok and not_installed). */
@@ -28,6 +28,11 @@ export function ReferFriends({ o }: { o: ReferralOverview }) {
         {s.capDays}) and {s.commissionBps / 100}% of what they pay for {s.commissionMonths} months.
       </p>
       {o.lifetime ? <p className="text-sm font-semibold text-text-2">Lifetime accounts earn commission, not days.</p> : null}
+      {o.bonusPausedDays && o.bonusPausedDays > 0 ? (
+        <p className="text-sm text-text-2" data-testid="bonus-paused">
+          {Math.ceil(o.bonusPausedDays)} bonus days are paused while your lifetime plan is active. If the lifetime plan ends, they come back in full.
+        </p>
+      ) : null}
 
       <div className="space-y-3 rounded-xl border border-border p-4">
         <div>
@@ -121,12 +126,12 @@ export function BalancePanel({ o, now }: { o: ReferralOverview; now: number }) {
         <div className={statClass}>
           <dt className={dtClass}>Available</dt>
           <dd className="mt-1 text-2xl font-bold" data-testid="balance-available">
-            {formatUsd(o.balance.availableMinor)}
+            {usdMinor(o.balance.availableMinor)}
           </dd>
         </div>
         <div className={statClass}>
           <dt className={dtClass}>Pending</dt>
-          <dd className="mt-1 text-2xl font-bold">{formatUsd(o.balance.pendingMinor)}</dd>
+          <dd className="mt-1 text-2xl font-bold">{usdMinor(o.balance.pendingMinor)}</dd>
           {o.balance.nextAvailableAt ? <p className="mt-0.5 text-xs text-muted">Next amount becomes available {formatDeadline(o.balance.nextAvailableAt)}.</p> : null}
         </div>
       </dl>
@@ -193,7 +198,7 @@ export function BalancePanel({ o, now }: { o: ReferralOverview; now: number }) {
                 <span className="flex flex-wrap items-center gap-3 text-text-2">
                   <span className={l.amountMinor < 0 ? "" : "text-ok"}>{signedUsd(l.amountMinor)}</span>
                   <span className="text-muted">{formatDay(l.createdOn)}</span>
-                  {l.availableOn && Date.parse(`${l.availableOn}T00:00:00Z`) > now ? <span className="text-muted">available {formatDay(l.availableOn)}</span> : null}
+                  {ledgerLinePending(l, now) ? <span className="text-muted">available {formatDay(l.availableOn)}</span> : null}
                 </span>
               </li>
             ))}

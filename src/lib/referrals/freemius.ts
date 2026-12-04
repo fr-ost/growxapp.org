@@ -24,7 +24,11 @@ async function rpcStatus(admin: SupabaseClient, fn: string, args: Record<string,
   }
 }
 
-/** One Freemius charge (type payment): commission base = pre-tax gross. Charge ref `fs:<payment id>`. */
+/**
+ * One Freemius charge (type payment): commission base = pre-tax gross. Charge ref `fs:<payment id>`. Statuses:
+ * accrued | duplicate | unlinked | sandbox | refund_required (the license's order must be refunded: no commission) |
+ * referral_accrue's not-eligible statuses | unavailable. None of them fails the sync.
+ */
 export function recordFreemiusCharge(
   admin: SupabaseClient,
   c: { licenseId: string; paymentId: string; baseMinor: number; currency: string; chargedAt: string },

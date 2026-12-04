@@ -53,6 +53,7 @@ const { loginAction } = await import("@/app/login/actions");
 const { applyReferralCodeAction } = await import("@/app/dashboard/referral-actions");
 const { signupReferralPrefill } = await import("@/lib/referrals/prefill");
 const { seenToken } = await import("@/lib/referrals/cookies");
+const { dashboardSafetyNet } = await import("@/app/dashboard/safety-net");
 
 const ORIGIN = "https://www.growxapp.org";
 const OWNER = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"; // the code owner, who signed in on this browser before
@@ -132,6 +133,22 @@ describe("capture: /r/CODE and ?ref=", () => {
     expect(fresh.ref).toBeUndefined();
     const reserved = await browser().r("admin");
     expect(location(reserved)).toBe(`${ORIGIN}/signup`);
+  });
+
+  it("a directory's own ?ref= tag never sets or replaces gx_ref, even when it would resolve as someone's code", async () => {
+    LIVE.add("BETALIST"); // as if someone had claimed it before it was reserved: reserved names are dropped before any lookup
+    try {
+      const fresh = browser();
+      for (const tag of ["betalist", "saashub", "reddit", "newsletter", "uneed"]) await fresh.page(`/?ref=${tag}`);
+      expect(fresh.ref).toBeUndefined();
+      const b = browser();
+      await b.r("GX7K2Q");
+      await b.page("/pricing?ref=betalist");
+      expect(b.ref).toBe("GX7K2Q");
+      expect(await signupReferralPrefill("betalist", "GX7K2Q")).toBe("GX7K2Q");
+    } finally {
+      LIVE.delete("BETALIST");
+    }
   });
 
   it("an unavailable check stores the code only when there is no cookie", async () => {
@@ -257,6 +274,92 @@ describe("activation paths", () => {
     rpc.mockResolvedValueOnce({ data: { status: "already_used", referral: "not_new" }, error: null });
     await expect(loginAction({}, form())).rejects.toThrow(/^REDIRECT:\/dashboard$/);
     expect(jar.get("gx_ref")).toBe("ABCD12"); // only a started trial drops it
+  });
+});
+
+describe("codes nobody typed and codes nobody can prove", () => {
+  const newGoogleUser = () => {
+    const now = new Date().toISOString();
+    return {
+      id: FRIEND,
+      email: "friend@gmail.com",
+      created_at: now,
+      last_sign_in_at: now,
+      email_confirmed_at: now,
+      app_metadata: { provider: "google", providers: ["google"] },
+      identities: [{ provider: "google", created_at: now, last_sign_in_at: now }],
+      user_metadata: {},
+    };
+  };
+
+  it("a new Google account whose gx_ref holds an unknown directory tag gets its trial with no 'couldn't find that code' notice", async () => {
+    exchangeCodeForSession.mockResolvedValue({ data: { session: { access_token: "a" }, user: newGoogleUser() }, error: null });
+    rpc.mockResolvedValue({ data: { status: "started", referral: "not_found" }, error: null });
+    const res = await callback(new NextRequest(`${ORIGIN}/auth/callback?code=c&flow=google&next=%2Fdashboard`, { headers: { cookie: "gx_ref=AITOOLSHUB" } }));
+    expect(rpc).toHaveBeenCalledWith("referral_start_trial", expect.objectContaining({ p_user: FRIEND, p_code: "AITOOLSHUB" }));
+    expect(location(res)).toBe(`${ORIGIN}/dashboard`);
+    expect(setCookie(res, "gx_ref")).toBe("");
+
+    // a cookie code that resolves still reports its outcome
+    rpc.mockResolvedValue({ data: { status: "started", referral: "attached" }, error: null });
+    const ok = await callback(new NextRequest(`${ORIGIN}/auth/callback?code=c&flow=google&next=%2Fdashboard`, { headers: { cookie: "gx_ref=GX7K2Q" } }));
+    expect(location(ok)).toBe(`${ORIGIN}/dashboard?referral=attached`);
+  });
+
+  it("a typed sign-up code that is not found still shows the notice", async () => {
+    const created = new Date().toISOString();
+    const user = { id: FRIEND, created_at: created, email_confirmed_at: created, confirmation_sent_at: created, identities: [{ provider: "email" }], user_metadata: { growx_referral_code: "NOPE22", growx_referral_at: created } };
+    exchangeCodeForSession.mockResolvedValue({ data: { session: { access_token: "a" }, user }, error: null });
+    rpc.mockResolvedValue({ data: { status: "started", referral: "not_found" }, error: null });
+    const res = await callback(new NextRequest(`${ORIGIN}/auth/callback?code=c&next=%2Fdashboard`));
+    expect(location(res)).toBe(`${ORIGIN}/dashboard?referral=not_found`);
+  });
+
+  it("a code planted by pre-registering the address is not attached when the victim gets in by password reset", async () => {
+    const created = new Date(Date.now() - 3 * 86400_000).toISOString();
+    const resetSent = new Date(Date.now() - 120_000).toISOString();
+    const confirmed = new Date().toISOString();
+    // One attacker sign-up (confirmation_sent_at = created_at); the reset link confirmed the address.
+    const user = {
+      id: FRIEND,
+      created_at: created,
+      confirmation_sent_at: created,
+      recovery_sent_at: resetSent,
+      email_confirmed_at: confirmed,
+      identities: [{ provider: "email" }],
+      user_metadata: { growx_referral_code: "GX7K2Q", growx_referral_at: created },
+    };
+    exchangeCodeForSession.mockResolvedValue({ data: { session: { access_token: "a" }, user }, error: null });
+    rpc.mockResolvedValue({ data: { status: "started" }, error: null });
+    const res = await callback(new NextRequest(`${ORIGIN}/auth/callback?code=c&next=%2Fdashboard`));
+    expect(rpc).toHaveBeenCalledTimes(1);
+    expect(rpc).toHaveBeenCalledWith("start_account_trial", { p_user: FRIEND, p_days: 14 });
+    expect(location(res)).toBe(`${ORIGIN}/dashboard`);
+  });
+});
+
+describe("the dashboard safety net", () => {
+  const created = new Date().toISOString();
+  const emailUser = { id: FRIEND, created_at: created, email_confirmed_at: created, confirmation_sent_at: created, identities: [{ provider: "email" }], user_metadata: { growx_referral_code: "GX7K2Q", growx_referral_at: created } };
+
+  it("attaching the sign-up code reloads the overview and returns the status for the notice", async () => {
+    rpc.mockResolvedValue({ data: { status: "started", referral: "attached" }, error: null });
+    const entitlement = vi.fn(async () => "fresh entitlement");
+    const overview = vi.fn(async () => ({ status: "ok", lateEntryOpen: false }));
+    const net = await dashboardSafetyNet(emailUser, { entitlement, overview });
+    expect(rpc).toHaveBeenCalledWith("referral_start_trial", expect.objectContaining({ p_user: FRIEND, p_code: "GX7K2Q" }));
+    expect(net).toEqual({ started: true, referral: "attached", entitlement: "fresh entitlement", overview: { status: "ok", lateEntryOpen: false } });
+    expect(overview).toHaveBeenCalledTimes(1);
+  });
+
+  it("reloads nothing when the trial did not start", async () => {
+    rpc.mockResolvedValue({ data: { status: "already_used", referral: "not_new" }, error: null });
+    const entitlement = vi.fn();
+    const overview = vi.fn();
+    expect(await dashboardSafetyNet(emailUser, { entitlement, overview })).toEqual({ started: false });
+    expect(await dashboardSafetyNet({ ...emailUser, email_confirmed_at: null }, { entitlement, overview })).toEqual({ started: false });
+    expect(entitlement).not.toHaveBeenCalled();
+    expect(overview).not.toHaveBeenCalled();
   });
 });
 

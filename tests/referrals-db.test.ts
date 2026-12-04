@@ -58,6 +58,11 @@ const referralOf = async (u: string) =>
     "select * from public.referrals where referred_user_id = $1", [u]))[0];
 const trialOf = async (u: string) =>
   (await rows<{ status: string; started_at: string; expires_at: string; revoked_reason: string | null }>("select * from public.trials where user_id = $1", [u]))[0];
+/** The paused length (days, while a lifetime covers the account), or null when not paused. */
+const pausedDays = async (u: string) => {
+  const v = (await rows<{ d: string | null }>("select extract(epoch from paused_unused) / 86400 as d from public.premium_extensions where user_id = $1", [u]))[0]?.d;
+  return v === null || v === undefined ? null : Number(v);
+};
 const bonusOf = async (u: string) => (await rows<{ starts_at: string; expires_at: string }>("select starts_at, expires_at from public.premium_extensions where user_id = $1", [u]))[0];
 const extend = (u: string, days: number, source = "referral_reward", ref: string | null = null) =>
   rpc<string | null>("public.premium_extend($1::uuid, $2, $3, $4)", [u, days, source, ref]);
@@ -170,7 +175,7 @@ const INTERNAL = [
   "referral_normalize_code(text)", "referral_reserved_names()", "referral_code_blocked(text)", "referral_email_key(text)", "referral_seen_token(uuid)",
   "referral_log_issue(text,text,text,text)", "referral_ensure_code(uuid)", "referral_balance_of(uuid)", "referral_referrer_flags(uuid)",
   "referral_attach(uuid,text,text[],text)", "premium_base_end(uuid)", "premium_extend(uuid,integer,text,text)", "premium_extension_rebase(uuid,text)",
-  "premium_clawback(uuid,integer,text)", "referral_accrue(text,text,uuid,uuid,bigint,text,timestamptz)", "referral_reverse(text,text,text,bigint,text)",
+  "premium_clawback(uuid,integer,text)", "referral_accrue(text,text,uuid,uuid,bigint,text,timestamptz,timestamptz)", "referral_reverse(text,text,text,bigint,text)",
   "referral_reverse_friend(uuid,text)", "referral_payment_commission()", "referral_adjustment_reversal()", "premium_extension_rebase_trigger()",
 ];
 const TABLES = ["referral_codes", "referrals", "referral_events", "referral_commissions", "referral_reversals", "balance_ledger", "withdrawal_requests",
@@ -291,6 +296,12 @@ describe("settings and the TS mirror", () => {
     const blocked = (c: string) => rpc<boolean>("public.referral_code_blocked($1)", [c]);
     for (const c of ["PRODUCTHUNT", "ADMIN", "MYGROWXCODE", "XFOLLOW99", "SHITCODE", "GX7K2Q", "GXABCD"]) expect(await blocked(c), c).toBe(true);
     for (const c of ["ALICE", "GX0000", "GXL234", "GX7K2Q9", "SUPERMAN"]) expect(await blocked(c), c).toBe(false);
+    // directory and launch-site ?ref= source tags can never become someone's custom code
+    for (const c of ["TOOLFOUND", "SAASHUB", "BETALIST", "UNEED", "FAZIER", "MICROLAUNCH", "PEERLIST", "TOOLIFY", "TAAFT", "FUTURETOOLS", "FUTUREPEDIA", "ALTERNATIVETO", "HACKERNEWS", "REDDIT", "NEWSLETTER"]) {
+      expect(await blocked(c), c).toBe(true);
+    }
+    const u = await user();
+    expect((await rpc("public.referral_set_code($1::uuid, 'toolfound')", [u])).status).toBe("blocked");
   });
 
   it("referral_email_key: lower case, googlemail as gmail, +tag removed, gmail dots removed", async () => {
@@ -431,6 +442,24 @@ describe("referral_start_trial (first activation with a code)", () => {
     expect(await startTrial(f, null)).toMatchObject({ status: "started", referral: "attached" });
     const t = await trialOf(f);
     expect(Math.round(span(t.started_at, t.expires_at))).toBe(21);
+  });
+
+  it("referral_start_trial and start_account_trial hold the account's x_accounts lock (serialized with register_x_account)", async () => {
+    const held = async (u: string, call: () => Promise<unknown>) => {
+      await db.exec("begin");
+      try {
+        await call();
+        return await num(
+          `select count(*) from pg_locks where locktype = 'advisory' and pid = pg_backend_pid() and objsubid = 1
+              and ((classid::bigint << 32) | objid::bigint) = hashtextextended('growx.x_accounts:' || $1::text, 0)`, [u]);
+      } finally {
+        await db.exec("rollback");
+      }
+    };
+    const f = await user();
+    expect(await held(f, () => startTrial(f, null))).toBe(1);
+    const g = await user();
+    expect(await held(g, () => rpc("public.start_account_trial($1::uuid, 14)", [g]))).toBe(1);
   });
 
   it("rejects day counts outside 1..60", async () => {
@@ -731,22 +760,94 @@ describe("bonus days (premium_extensions)", () => {
     at(b.expires_at, 30);
   });
 
-  it("8. lifetime bought while bonus exists: row untouched; lifetime refunded: the days come back after now", async () => {
+  it("8. lifetime bought while bonus exists: the unused length is paused; lifetime refunded: the days come back after now", async () => {
     const r = await user();
     const monthly = await cryptoBuy(r, "PRO_MONTHLY");
     await extend(r, 7);
-    const before = await bonusOf(r);
-    at(before.starts_at, 30);
+    at((await bonusOf(r)).starts_at, 30);
     const life = await cryptoBuy(r, "PRO_LIFETIME");
     expect(await baseEnd(r)).toBe("infinity");
-    expect(await bonusOf(r)).toEqual(before);
+    expect(await pausedDays(r)).toBeCloseTo(7, 2);
+    const p = await bonusOf(r);
+    expect(ms(p.expires_at)).toBe(ms(p.starts_at));   // an empty segment: nothing runs while lifetime covers
+    // readers: the overview names the banked days (no running bonus window), the admin view carries paused_days
+    const ov = await rpc<{ bonus: unknown; bonus_paused_days: number | string | null; lifetime: boolean }>("public.referral_overview($1::uuid)", [r]);
+    expect(ov.lifetime).toBe(true);
+    expect(ov.bonus).toBeNull();
+    expect(Number(ov.bonus_paused_days)).toBeCloseTo(7, 2);
+    const adm = await adminUser();
+    const au = await rpc<{ bonus: { paused_days: number | string | null } }>("public.admin_user_referrals($1::uuid, $2::uuid)", [adm, r]);
+    expect(Number(au.bonus.paused_days)).toBeCloseTo(7, 2);
     await cryptoRefund(monthly.payId, PRICE.PRO_MONTHLY);   // the plan it waited behind ends while lifetime covers
-    expect(await bonusOf(r)).toEqual(before);
+    expect(await pausedDays(r)).toBeCloseTo(7, 2);
     expect(await extend(r, 7, "referral_reward", `life:${r}`)).toBeNull();     // lifetime earns no days
     await cryptoRefund(life.payId, PRICE.PRO_LIFETIME);
     const b = await bonusOf(r);
     at(b.starts_at, 0);
     at(b.expires_at, 7);
+    expect(await pausedDays(r)).toBeNull();
+    expect((await rpc<{ bonus_paused_days: unknown }>("public.referral_overview($1::uuid)", [r])).bonus_paused_days).toBeNull();
+  });
+
+  it("8b. bonus running when a lifetime is bought, lifetime refunded 10 days later: the full 7 days come back from now", async () => {
+    const r = await user();
+    await extend(r, 7);
+    at((await bonusOf(r)).starts_at, 0);
+    const life = await cryptoBuy(r, "PRO_LIFETIME");
+    await travel(r, 10);
+    await cryptoRefund(life.payId, PRICE.PRO_LIFETIME);
+    const b = await bonusOf(r);
+    at(b.starts_at, 0);
+    at(b.expires_at, 7);
+    const ev = await rows<{ cause: string; base_end: string | null }>("select cause, to_jsonb(base_end) #>> '{}' as base_end from public.premium_extension_events where user_id = $1 and source = 'rebase' order by id", [r]);
+    expect(ev).toEqual([   // paused, then resumed: both audited
+      { cause: expect.stringMatching(/^subscriptions:INSERT:paused$/), base_end: "infinity" },
+      { cause: expect.stringMatching(/:resumed$/), base_end: null },
+    ]);
+  });
+
+  it("8c. balance days parked behind a Monthly, lifetime bought, refunded on day 40 (after the parked end): the 30 paid days all come back", async () => {
+    const r = await user();
+    await cryptoBuy(r, "PRO_MONTHLY");
+    await fund(r, 1000);
+    expect((await rpc("public.referral_buy_plan($1::uuid, 'PRO_MONTHLY', 199, $2::uuid)", [r, uid()])).status).toBe("purchased");
+    at((await bonusOf(r)).expires_at, 60);
+    const life = await cryptoBuy(r, "PRO_LIFETIME");
+    await travel(r, 40);
+    await cryptoRefund(life.payId, PRICE.PRO_LIFETIME);
+    const b = await bonusOf(r);
+    at(b.starts_at, 0);
+    at(b.expires_at, 30);
+  });
+
+  it("8d. a lifetime gift revoked 10 days after it was granted over running balance days gives them all back", async () => {
+    const a = await adminUser();
+    const r = await user();
+    await extend(r, 7, "balance_purchase", `plan:gift:${r}`);
+    expect((await rpc("public.admin_grant_gift($1::uuid, $2::uuid, 'lifetime', 'thanks')", [a, r])).status).toBe("granted");
+    expect(await baseEnd(r)).toBe("infinity");
+    expect(await pausedDays(r)).toBeCloseTo(7, 2);
+    await travel(r, 10);
+    const giftId = (await rows<{ id: string }>("select id from public.premium_gifts where user_id = $1", [r]))[0].id;
+    expect((await rpc("public.admin_revoke_gift($1::uuid, $2::uuid, 'mistake')", [a, giftId])).status).toBe("revoked");
+    const b = await bonusOf(r);
+    at(b.starts_at, 0);
+    at(b.expires_at, 7);
+  });
+
+  it("8e. a clawback while lifetime covers takes from the paused length (replay returns the same); a later refund restores the rest", async () => {
+    const r = await user();
+    await extend(r, 7);
+    const life = await cryptoBuy(r, "PRO_LIFETIME");
+    expect(Number(await rpc<string>("public.premium_clawback($1::uuid, 3, 'clawback:paused')", [r]))).toBeCloseTo(3, 2);
+    expect(Number(await rpc<string>("public.premium_clawback($1::uuid, 3, 'clawback:paused')", [r]))).toBeCloseTo(3, 2);
+    expect(await pausedDays(r)).toBeCloseTo(4, 2);
+    expect(Number(await rpc<string>("public.premium_clawback($1::uuid, 30, 'clawback:paused2')", [r]))).toBeCloseTo(4, 2);
+    expect(await pausedDays(r)).toBeCloseTo(0, 2);
+    await cryptoRefund(life.payId, PRICE.PRO_LIFETIME);
+    expect(await pausedDays(r)).toBeNull();
+    const b = await bonusOf(r);
+    expect(ms(b.expires_at)).toBeLessThanOrEqual(Date.now() + 60_000);   // nothing left to restore
   });
 
   it("9. a card renewal moves the parked bonus by one period", async () => {
@@ -902,6 +1003,56 @@ describe("commission", () => {
     await db.query("update public.checkout_orders set status = 'refund_required' where id = $1", [orderId]);
     expect(await apply("nowpayments", cryptoEffect(orderId, payId, "PRO_MONTHLY", "succeeded"))).toBe("rejected:refund_required");
     expect(await num("select count(*) from public.referral_commissions where referred_user_id = $1", [f])).toBe(0);
+  });
+
+  it("card: a payment whose order ended refund_required (early bird bought after sell-out) earns nothing", async () => {
+    const owner = await user();
+    const f = await friendOf(owner);
+    const prev = (await rows<{ enabled: boolean; sales_cap: number }>("select enabled, sales_cap from public.early_bird_settings where id = 1"))[0];
+    await db.query("update public.early_bird_settings set enabled = true, sales_cap = (select count(*) from public.early_adopter_slots) where id = 1");
+    try {
+      const license = `lic_ref_${++licN}`;
+      const email = (await rows<{ email: string }>("select email from auth.users where id = $1", [f]))[0].email;
+      const b = await rpc<{ status: string; order_id: string }>("public.freemius_bind_order($1, $2, 'PRO_LIFETIME_EARLY', 2499, 'USD')", [license, email]);
+      expect(await apply("freemius", {
+        kind: "payment", order_id: b.order_id, provider_payment_id: license, product: "PRO_LIFETIME_EARLY", price_product: "PRO_LIFETIME_EARLY",
+        amount_minor: 2499, currency: "USD", status: "succeeded", fulfill: true, provider_status: "freemius:live", sandbox: false,
+      })).toBe("refund_required:early_adopter_unavailable");
+      expect(await charge(license, "fs:eb_soldout", 2499)).toEqual({ status: "refund_required" });
+      expect(await num("select count(*) from public.referral_commissions where referred_user_id = $1", [f])).toBe(0);
+      expect(await balance(owner)).toMatchObject({ pending_minor: 0, available_minor: 0 });
+    } finally {
+      await db.query("update public.early_bird_settings set enabled = $1, sales_cap = $2 where id = 1", [prev.enabled, prev.sales_cap]);
+    }
+  });
+
+  it("NOWPayments: an order opened before a late-entry attach earns nothing even when it confirms after it", async () => {
+    const owner = await user();
+    const f = await user();
+    const payId = `np_ref_${++payN}`;
+    const orderId = await cryptoOrder(f, "PRO_YEARLY", payId);
+    expect(await apply("nowpayments", cryptoEffect(orderId, payId, "PRO_YEARLY", "confirming"))).toBe("applied");   // funds sent
+    expect((await applyCode(f, await codeOf(owner))).status).toBe("attached");
+    expect(await apply("nowpayments", cryptoEffect(orderId, payId, "PRO_YEARLY", "succeeded"))).toBe("applied");
+    expect(await num("select count(*) from public.referral_commissions where referred_user_id = $1", [f])).toBe(0);
+    expect(await num("select count(*) from public.referral_issues where ref in (select id::text from public.payments where provider_payment_id = $1)", [payId])).toBe(0);
+    // an order opened after the attach accrues
+    const later = await cryptoBuy(f, "PRO_MONTHLY");
+    expect(await rows("select charge_ref, commission_minor from public.referral_commissions where referred_user_id = $1", [f])).toEqual([{ charge_ref: later.payId, commission_minor: 19 }]);
+  });
+
+  it("NOWPayments: charged_at is the order's creation; the 14 pending days still run from the confirmation", async () => {
+    const owner = await user();
+    const f = await friendOf(owner);
+    await db.query("update public.referrals set created_at = now() - interval '20 days' where referred_user_id = $1", [f]);
+    await db.query("update public.profiles set created_at = now() - interval '20 days' where id = $1", [f]);
+    const payId = `np_ref_${++payN}`;
+    const orderId = await cryptoOrder(f, "PRO_YEARLY", payId);
+    await db.query("update public.checkout_orders set created_at = now() - interval '10 days' where id = $1", [orderId]);
+    expect(await apply("nowpayments", cryptoEffect(orderId, payId, "PRO_YEARLY", "succeeded"))).toBe("applied");
+    const c = (await rows<{ charged_at: string; available_at: string }>("select charged_at, available_at from public.referral_commissions where referred_user_id = $1", [f]))[0];
+    at(c.charged_at, -10);
+    at(c.available_at, 14);
   });
 
   it("refunds reverse pro rata and replays never add twice; a 10-cent refund on 299 replayed 50 times: one nothing_left", async () => {
@@ -1101,6 +1252,42 @@ describe("withdrawals", () => {
     expect(await num("select count(*) from public.admin_actions where target_user_id = $1 and action in ('withdrawal_reject','withdrawal_release','withdrawal_correct')", [u])).toBe(4);
   });
 
+  it("admins cannot release or reject their own request; a request started, released and then canceled can still be recorded as paid", async () => {
+    const a = await adminUser();
+    const other = await adminUser();
+    await fund(a, 5000);
+    const own = await request(a, 2000, "tron_usdt", TRON);
+    await endHold(own.id);
+    expect((await start(other, own.id)).status).toBe("started");
+    // the requester cannot undo the payout another admin is sending
+    expect(await release(a, own.id)).toEqual({ status: "self" });
+    expect(await reject(a, own.id, "no funds were sent")).toEqual({ status: "self" });
+    expect(await statusOf(own.id)).toBe("processing");
+    expect(await cancel(a, own.id)).toEqual({ status: "processing" });
+    expect((await balance(a)).available_minor).toBe(3000);
+    // a release by mistake after the funds went out, then the user cancels: the payout can still be booked
+    expect(await release(other, own.id)).toEqual({ status: "released" });
+    expect(await cancel(a, own.id)).toEqual({ status: "canceled" });
+    expect((await balance(a)).available_minor).toBe(5000);
+    const listed = async (id: unknown) => (await rpc<{ rows: { id: string; correctable: boolean }[] }>(
+      "public.admin_list_withdrawals($1::uuid, 'canceled', 100, 0)", [other])).rows.find((x) => x.id === id);
+    expect(await listed(own.id)).toMatchObject({ correctable: true });
+    const tx = txEvm().slice(2);
+    expect(await correct(a, own.id, tx)).toEqual({ status: "self" });
+    expect(await correct(other, own.id, tx)).toEqual({ status: "corrected" });
+    expect((await rows("select status, tx_hash from public.withdrawal_requests where id = $1", [own.id]))[0]).toEqual({ status: "paid", tx_hash: tx });
+    expect((await balance(a)).available_minor).toBe(3000);
+    expect((await rows<{ action: string }>("select action from public.withdrawal_events where withdrawal_id = $1 order by id", [own.id])).map((e) => e.action))
+      .toEqual(["requested", "started", "released", "canceled", "corrected"]);
+    // a request canceled (or rejected) without ever being started stays not_correctable
+    const u = await user();
+    await fund(u, 1000);
+    const never = await request(u, 1000, "tron_usdt", TRON);
+    expect(await cancel(u, never.id)).toEqual({ status: "canceled" });
+    expect(await listed(never.id)).toMatchObject({ correctable: false });
+    expect(await correct(other, never.id, txEvm().slice(2))).toEqual({ status: "not_correctable" });
+  });
+
   it("a checksum address and its lower-case form are one address; the hold key is per network; shared_address across EVM networks", async () => {
     const u = await user();
     const a = await adminUser();
@@ -1202,8 +1389,9 @@ describe("referral_overview", () => {
     expect(o.settings).toEqual(await rpc("public.referral_settings()"));
     expect(o.friends).toEqual([{ label: "j•••@g•••", joined_on: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), status: "verified", verified_on: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), reward_days: 7, reward_note: "granted" }]);
     expect(JSON.stringify(o.friends)).not.toMatch(/jane|doe|rx_|lic_|amount|commission/i);
-    expect(o.ledger).toEqual([expect.objectContaining({ kind: "commission", amount_minor: 100 })]);
-    expect(Object.keys((o.ledger as Record<string, unknown>[])[0]).sort()).toEqual(["amount_minor", "available_on", "created_on", "id", "kind"]);
+    // pending: the same available_at > now comparison as the Pending total (this commission is 14 days out)
+    expect(o.ledger).toEqual([expect.objectContaining({ kind: "commission", amount_minor: 100, pending: true })]);
+    expect(Object.keys((o.ledger as Record<string, unknown>[])[0]).sort()).toEqual(["amount_minor", "available_on", "created_on", "id", "kind", "pending"]);
     expect(o.bonus).toMatchObject({ starts_at: expect.any(String), expires_at: expect.any(String) });
 
     const fo = await rpc<Record<string, unknown>>("public.referral_overview($1::uuid)", [f]);

@@ -63,6 +63,8 @@ export interface ReferralLedgerLine {
   amountMinor: number;
   createdOn: string;
   availableOn: string;
+  /** available_at > now() on the server (the Pending total's comparison); null when the database does not send it. */
+  pending?: boolean | null;
 }
 
 export interface ReferralWithdrawal {
@@ -92,6 +94,8 @@ export interface ReferralOverview {
   lateEntry: { open: boolean; until: string | null; reason: "too_late" | "has_x_account" | "already_referred" | null };
   lifetime: boolean;
   bonus: { startsAt: string; expiresAt: string } | null;
+  /** Unused bonus days banked while a lifetime plan or lifetime gift covers the account (null when not paused). */
+  bonusPausedDays: number | null;
   stats: { signedUp: number; pending: number; verified: number; notCounted: number; canceled: number; daysEarned: number; daysCap: number; commissionTotalMinor: number };
   friends: ReferralFriend[];
   balance: { pendingMinor: number; availableMinor: number; nextAvailableAt: string | null };
@@ -175,6 +179,7 @@ export function mapReferralOverview(r: Record<string, unknown>): ReferralOvervie
     lateEntry: { open: late.open === true, until: str(late.until), reason: known(late.reason, ["too_late", "has_x_account", "already_referred"] as const) },
     lifetime: r.lifetime === true,
     bonus: bonus && str(bonus.starts_at) && str(bonus.expires_at) ? { startsAt: str(bonus.starts_at)!, expiresAt: str(bonus.expires_at)! } : null,
+    bonusPausedDays: r.bonus_paused_days == null || !Number.isFinite(Number(r.bonus_paused_days)) ? null : Number(r.bonus_paused_days),
     stats: {
       signedUp: num(stats.signed_up),
       pending: num(stats.pending),
@@ -200,6 +205,7 @@ export function mapReferralOverview(r: Record<string, unknown>): ReferralOvervie
       amountMinor: num(l.amount_minor),
       createdOn: str(l.created_on) ?? "",
       availableOn: str(l.available_on) ?? "",
+      pending: typeof l.pending === "boolean" ? l.pending : null,
     })),
     withdrawals: arr(r.withdrawals).map((w) => {
       const network = isPayoutNetwork(w.network) ? w.network : "tron_usdt";
