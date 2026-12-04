@@ -1,11 +1,24 @@
 import "server-only";
-import { idToNumber, type PaymentEntity } from "@freemius/sdk";
+import { idToNumber, parseDateTime, type PaymentEntity } from "@freemius/sdk";
 import { getFreemius } from "./client";
 
 export type FreemiusPayment = PaymentEntity;
 
 const PAGE_SIZE = 50;
 const MAX_PAGES = 10;
+const EXPLICIT_ZONE = /(?:[zZ]|[+-]\d\d:?\d\d)$/;
+
+/**
+ * A raw Freemius API timestamp as a Date. payments.json sends "YYYY-MM-DD HH:MM:SS" in UTC with no zone, which
+ * `new Date()` would read as the server's local time; this uses the SDK's own UTC parser (the one behind
+ * purchase.created). A string that already carries an explicit zone (ISO with Z or an offset) is parsed as is. Anything
+ * else is null, never read as local time.
+ */
+export function freemiusTime(value: unknown): Date | null {
+  if (typeof value !== "string" || !value) return null;
+  const d = parseDateTime(value) ?? (EXPLICIT_ZONE.test(value) ? new Date(value) : null);
+  return d && !Number.isNaN(d.getTime()) ? d : null;
+}
 
 /**
  * Every payment Freemius recorded for one Freemius user (charges, renewals, refunds, disputes), paged. Unlike the SDK's

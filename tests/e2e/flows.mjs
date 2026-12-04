@@ -1128,6 +1128,8 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
     (await sp.inputValue("#referral_code")) === "GX7K2Q" && (await sp.locator("[data-testid=referral-signup-note]").count()) === 1 && /21-day Premium trial/.test(await mainText(sp)) && /The person who invited you will see that you joined/.test(await mainText(sp)),
     (await mainText(sp)).slice(0, 300).replace(/\s+/g, " "));
   ok("the Google form on /signup carries the same code", (await sp.locator("form:has([data-testid=google-sign-in]) input[type=hidden][name=referral_code]").inputValue().catch(() => "")) === "GX7K2Q");
+  // the pre-fill marker: an emptied box deletes gx_ref only when it started with a code (docs/REFERRALS.md 5.4)
+  ok("the Google form on /signup also says what the box started with", (await sp.locator("form:has([data-testid=google-sign-in]) input[type=hidden][name=referral_prefill]").inputValue().catch(() => "")) === "GX7K2Q");
   await sp.goto(BASE + "/?ref=producthunt");
   await sp.goto(BASE + "/r/NOPE22");
   await sp.goto(BASE + "/pricing?ref=n0!");

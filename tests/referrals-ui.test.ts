@@ -119,6 +119,7 @@ describe("/signup and the referral code box", () => {
     expect(out).toContain("Referral code (optional)");
     expect(out).toMatch(/<input[^>]*id="referral_code"[^>]*value="GX7K2Q"/);
     expect(out).toContain('<input type="hidden" name="referral_code" value="GX7K2Q"/>');
+    expect(out).toContain('<input type="hidden" name="referral_prefill" value="GX7K2Q"/>');
     expect(out).toContain(`Your ${REFERRAL.friendTrialDays}-day Premium trial`);
     expect(out).toContain("Create your account on this page (email or Google) to get the longer trial.");
     expect(out).toContain("The person who invited you will see that you joined. See our");
@@ -130,6 +131,8 @@ describe("/signup and the referral code box", () => {
     available = true;
     const out = decode(await html(await SignupPage({ searchParams: Promise.resolve({}) })));
     expect(out).toMatch(/<input[^>]*id="referral_code"[^>]*value=""/);
+    // the Google form says the box started empty, so an untouched empty box never deletes gx_ref
+    expect(out).toContain('<input type="hidden" name="referral_prefill" value=""/>');
     expect(out).toContain(`Your ${TRIAL_DAYS}-day Premium trial`);
     expect(out).not.toContain("to get the longer trial");
   });
@@ -429,5 +432,22 @@ describe("plan summary: bonus days", () => {
     expect(on).toContain("+5 bonus days");
     const off = render(createElement(PlanSummary, { e: ent({}) }));
     expect(off).not.toContain("bonus days");
+  });
+});
+
+describe("reward-day copy after a refund matches the rebase (docs/REFERRALS.md 1.5 and 4.4)", () => {
+  // premium_extension_rebase moves unused reward days to the end of any remaining trial, gift or plan, not to now.
+  it("the FAQ and Terms 7.4 never promise that parked reward days start at once when other Premium time remains", async () => {
+    const { allFaqs } = await import("@/content/faq");
+    const { default: TermsPage } = await import("@/app/terms/page");
+    const faq = allFaqs.find((f) => f.q === "When are my referral reward days used?");
+    expect(faq).toBeTruthy();
+    const terms = decode(await html(createElement(TermsPage))).replace(/\s+/g, " ");
+    const section = terms.slice(terms.indexOf("7.4 Verified referrals"), terms.indexOf("7.5 Commission"));
+    for (const text of [faq!.a, section]) {
+      expect(text).not.toMatch(/start right away instead|start from that moment instead/);
+      expect(text).toMatch(/refunded, charged back or revoked, they move up and start (as soon as any other Premium time you have ends|when any other trial, gift or plan you have ends)/);
+      expect(text).not.toMatch(/[\u2013\u2014]/);
+    }
   });
 });

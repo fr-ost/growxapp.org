@@ -164,9 +164,12 @@ export async function googleSignUpAction(_prev: AuthState, formData: FormData): 
 }
 
 /**
- * The referral code field (only on /signup): empty deletes gx_ref; an accepted code sets it (the callback attaches it
- * for a brand-new Google account); a code that does not resolve deletes gx_ref and returns the field error without
- * starting OAuth; "unavailable" leaves the cookie alone. Without the field (/login) the cookie is left alone.
+ * The referral code field (only on /signup): empty after a pre-fill (the person cleared the code they were shown,
+ * `referral_prefill` non-empty) deletes gx_ref; empty with no pre-fill (none resolved, or the pre-fill check was
+ * unavailable) leaves the cookie alone, so the callback still attaches it and referral_start_trial checks it again;
+ * an accepted code sets it (the callback attaches it for a brand-new Google account); a code that does not resolve
+ * deletes gx_ref and returns the field error without starting OAuth; "unavailable" leaves the cookie alone. Without
+ * the field (/login) the cookie is left alone.
  */
 async function startGoogleSignIn(formData: FormData): Promise<AuthState> {
   const next = safeNextPath(formData.get("next"));
@@ -176,7 +179,7 @@ async function startGoogleSignIn(formData: FormData): Promise<AuthState> {
     const store = await cookies();
     const secure = (await requestOrigin()).startsWith("https:");
     if (!raw) {
-      store.delete(REFERRAL_COOKIE);
+      if (String(formData.get("referral_prefill") ?? "").trim()) store.delete(REFERRAL_COOKIE);
     } else {
       const code = normalizeReferralCode(raw);
       const r = code ? await lookupReferralCode(code) : ({ status: "invalid" } as const);

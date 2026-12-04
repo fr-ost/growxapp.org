@@ -1,6 +1,8 @@
 import type { PGlite } from "@electric-sql/pglite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { asRole, freshDb, uid } from "./helpers/pg";
+import { readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { MIGRATIONS_DIR, asRole, freshDb, uid } from "./helpers/pg";
 
 /**
  * The referral program on the REAL migrations (PGlite): docs/REFERRALS.md sections 3, 4 and 9.1.
@@ -251,6 +253,26 @@ describe("privileges under Supabase's default privileges", () => {
 });
 
 // ================================================================== settings and helpers (4.3)
+describe("the migration header (what the owner approves)", () => {
+  // Review round 4, #4: the header must name every EXISTING function this file re-creates, so approving the header
+  // covers every changed production path (start_account_trial runs on every new account's first activation).
+  const REFERRALS = "20261204150000_referrals.sql";
+  const files = readdirSync(MIGRATIONS_DIR).filter((f) => f.endsWith(".sql")).sort();
+  const read = (f: string) => readFileSync(path.join(MIGRATIONS_DIR, f), "utf8");
+  const defined = (sql: string) => new Set([...sql.matchAll(/create\s+(?:or\s+replace\s+)?function\s+public\.(\w+)/gi)].map((m) => m[1].toLowerCase()));
+  const sql = read(REFERRALS);
+  const header = sql.slice(0, sql.indexOf("-- ================================================================ 0."));
+
+  it("lists every re-created existing function and claims no trial function is untouched only when true", () => {
+    const earlier = new Set(files.slice(0, files.indexOf(REFERRALS)).flatMap((f) => [...defined(read(f))]));
+    const recreated = [...defined(sql)].filter((f) => earlier.has(f)).sort();
+    expect(recreated).toEqual(["admin_list_users", "admin_log_action", "billing_apply", "start_account_trial"]);
+    expect(recreated.filter((f) => !header.includes(f))).toEqual([]);
+    expect(header).not.toMatch(/no trial, subscription or gift function is re-created/);
+    expect(header).not.toMatch(/New tables and functions only/);
+  });
+});
+
 describe("settings and the TS mirror", () => {
   it("referral_settings() agrees with REFERRAL, PAYOUT_NETWORKS and BALANCE_PLANS", async () => {
     const { REFERRAL, PAYOUT_NETWORKS, BALANCE_PLANS, BALANCE_PLAN_DAYS } = await import("@/config/referrals");

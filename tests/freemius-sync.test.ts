@@ -217,6 +217,33 @@ describe("Freemius payments: paging, errors and referral commission", () => {
     expect(firstReferral).toBeLessThan(firstAdjustment);
   });
 
+  it("payments.json times are zoneless UTC: read as UTC on a host in any time zone, never as local time", async () => {
+    const tz = process.env.TZ;
+    process.env.TZ = "America/New_York";
+    try {
+      // the guard: on this zone the old `new Date(raw)` really did shift the instant
+      expect(new Date("2026-12-02 10:00:00").toISOString()).toBe("2026-12-02T15:00:00.000Z");
+      payments = [
+        { id: "p1", license_id: "900", type: "payment", gross: 2.99, environment: 0, currency: "usd", created: "2026-12-02 10:00:00" },
+        { id: "p2", license_id: "900", type: "payment", gross: 2.99, environment: 0, currency: "usd", created: "2026-12-03T10:00:00+02:00" },
+        { id: "p3", license_id: "900", type: "payment", gross: 2.99, environment: 0, currency: "usd", created: "2026-12-04T10:00:00" }, // no zone, not Freemius form: skipped
+        { id: "r1", license_id: "900", type: "refund", gross: -1, bound_payment_id: "p1", created: "2026-12-05 08:30:00" },
+      ];
+      const { admin, calls, effects } = fakeAdmin();
+      await syncFreemiusLicense(admin, "900");
+      const charges = referralCalls(calls).filter((c) => c[0] === "referral_freemius_charge").map((c) => [c[1].p_charge_ref, c[1].p_charged_at]);
+      expect(charges).toEqual([
+        ["fs:p1", "2026-12-02T10:00:00.000Z"],
+        ["fs:p2", "2026-12-03T08:00:00.000Z"],
+      ]);
+      const adj = effects().find((e) => e.p_event_id === "fs:900:adj:r1");
+      expect(adj?.p_occurred_at).toBe("2026-12-05T08:30:00.000Z");
+    } finally {
+      if (tz === undefined) delete process.env.TZ;
+      else process.env.TZ = tz;
+    }
+  });
+
   it("a referral database error is logged and never fails the sync", async () => {
     payments = [{ id: "p1", license_id: "900", type: "payment", gross: 2.99, created: "2026-12-02T10:00:00Z" }];
     const calls: Call[] = [];

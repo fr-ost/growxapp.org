@@ -30,7 +30,18 @@ This explains the three production errors, what the code now does about them, an
 - `src/lib/db/queries.ts` is the single list of columns the app reads; a test checks every one exists in the migrations and is readable by `authenticated`.
 
 ## Migrations (applied to production on 2026-10-09)
-Production project: `growx`, ref `zyzfufifzitjmwxfqbqx` (confirmed: the site's Supabase API traffic, including the earlier 404s, comes from this project). Applied through the Supabase MCP `apply_migration` tool, which records them in `supabase_migrations.schema_migrations`. The local file versions match the recorded versions, so `supabase migration list` / `supabase db push` treat them as applied.
+Production project: `growx`, ref `zyzfufifzitjmwxfqbqx` (confirmed: the site's Supabase API traffic, including the earlier 404s, comes from this project). Applied through the Supabase MCP `apply_migration` tool, which records them in `supabase_migrations.schema_migrations`. The five files below have the versions production recorded. The later history has drifted (next section), so do not use `supabase db push` on production.
+
+## Production migration history (checked 2026-12-04, read-only)
+Production records 16 versions. They match `supabase/migrations/` file for file except:
+- `20261014000100_active_sessions.sql` is **not recorded**: the owner ran it in the SQL Editor on 2026-10-16 (docs/X_ACCOUNTS.md).
+- `20261110101224 device_limit_by_slots` and `20261122130818 session_devices` are recorded in production but have **no file in this repo** (their statements say they come from the extension repo, fr-ost/XFOLLOW). They replaced the single-login session logic with "as many logins as the account has X account slots": `active_sessions` has 5 columns in production (4 in the repo file), plus `session_revocations`, `_revoke_session`, `_trim_active_sessions`, `my_devices`, `sign_out_my_device` and `session_device_limit`, and different bodies for `register_active_session`, `check_active_session` and `release_active_session`.
+
+Consequences:
+- `supabase db push` refuses (remote versions missing locally). With `--include-all` it would run `20261014000100_active_sessions.sql` first and stop on `create table public.active_sessions` (relation exists), before any later file. **Never run `20261014000100_active_sessions.sql` on production, and never make it idempotent to get a push through**: its `create or replace` of the three session functions would bring back single-login sign-outs over the slot-based device limit.
+- Production route until the history is reconciled: Supabase MCP `apply_migration` (or the SQL Editor), one reviewed and owner-approved file at a time, then `supabase/verify.sql`. `apply_migration` records the time of the call as the version, so rename the repo file to the recorded version afterwards and note it here.
+- Reconcile before anyone uses the CLI on production again: (a) add `20261110101224_device_limit_by_slots.sql` and `20261122130818_session_devices.sql` to `supabase/migrations/` with the exact statements from `supabase_migrations.schema_migrations` and a header naming fr-ost/XFOLLOW as the owner (without them, a project built from this repo lacks the device logic production runs); (b) `supabase migration repair --status applied 20261014000100`; (c) `supabase migration list` shows no local-only or remote-only entries.
+- The referral migration (`20261204150000_referrals.sql`) touches none of the drifted objects and is newer than every recorded version; apply it by the production route above (docs/REFERRALS.md).
 
 | File | Purpose |
 |---|---|
@@ -42,7 +53,7 @@ Production project: `growx`, ref `zyzfufifzitjmwxfqbqx` (confirmed: the site's S
 
 Verification run on production after applying: `supabase/verify.sql` 34/34 ok; a rolled-back role test (16/16): users see only their own rows, cannot write trials/subscriptions/payments or call `start_trial`, anon has no access, repeat trials are refused, the signup trigger creates profiles.
 
-For a fresh project (e.g. staging), run all five files in order, then `supabase/verify.sql`. Do not use `db reset` on production.
+For a fresh project (e.g. staging), run every file in `supabase/migrations/` in order (and, until they are in the repo, the two device migrations listed above), then `supabase/verify.sql`. Do not use `db reset` or `db push` on production.
 
 ## Manual Supabase Dashboard changes
 1. **Authentication > URL Configuration**

@@ -6,7 +6,7 @@ import { getBillable, type BillableId } from "@/lib/billing/catalog";
 import { applyBillingEffect } from "@/lib/billing/service";
 import { recordFreemiusCharge, recordFreemiusReversal } from "@/lib/referrals/freemius";
 import { freemiusSandbox, getFreemius } from "./client";
-import { fetchFreemiusPayments } from "./payments";
+import { fetchFreemiusPayments, freemiusTime } from "./payments";
 
 /** What syncing one Freemius license did. Never contains keys or personal data beyond ids. */
 export type LicenseSync =
@@ -135,8 +135,8 @@ export async function syncFreemiusLicense(admin: SupabaseClient, licenseIdIn: st
 
   // Referral commission on every live charge (first payment, renewals, upgrades). Charges before reversals.
   for (const p of ofLicense) {
-    const chargedAt = p.created ? new Date(p.created) : null;
-    if (p.type !== "payment" || !p.id || !(typeof p.gross === "number" && p.gross > 0) || p.environment === 1 || !chargedAt || Number.isNaN(chargedAt.getTime())) continue;
+    const chargedAt = freemiusTime(p.created);
+    if (p.type !== "payment" || !p.id || !(typeof p.gross === "number" && p.gross > 0) || p.environment === 1 || !chargedAt) continue;
     results[`referral:charge:${p.id}`] = await recordFreemiusCharge(admin, {
       licenseId,
       paymentId: String(p.id),
@@ -153,7 +153,7 @@ export async function syncFreemiusLicense(admin: SupabaseClient, licenseIdIn: st
     const original = ofLicense.find((o) => String(o.id) === String(p.bound_payment_id ?? ""));
     const amount = toMinor(p.gross);
     const full = !original || amount >= toMinor(original.gross);
-    results[`adjustment:${p.id}`] = await applyBillingEffect(admin, "freemius", `fs:${licenseId}:adj:${p.id}`, `freemius.payment.${p.type}`, p.created ? new Date(p.created).toISOString() : null, {
+    results[`adjustment:${p.id}`] = await applyBillingEffect(admin, "freemius", `fs:${licenseId}:adj:${p.id}`, `freemius.payment.${p.type}`, freemiusTime(p.created)?.toISOString() ?? null, {
       kind: "adjustment",
       provider_payment_id: licenseId,
       adjustment_id: `fs:${p.id}`,

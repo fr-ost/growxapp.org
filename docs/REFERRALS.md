@@ -8,8 +8,13 @@ invent it.
 Numbers live in one place per side (`public.referral_settings()` in SQL, `REFERRAL` in `src/config/referrals.ts`);
 `tests/referrals-db.test.ts` checks the two agree.
 
-Migration: `supabase/migrations/20261204150000_referrals.sql` (additive; needs review and approval before it is
-applied to production, like every migration). Ship order: code first, migration after approval. Until the migration
+Migration: `supabase/migrations/20261204150000_referrals.sql` (new tables and functions plus listed changes to
+existing objects, see its header; needs review and approval before it is applied to production, like every migration;
+apply it in one transaction, it takes its locks up front with a 3s lock_timeout, and after a lock-timeout failure
+confirm with list_migrations that it is not recorded, then retry). Production route: Supabase MCP `apply_migration` (name `referrals`) or
+the SQL Editor, never `supabase db push` (the production history has drifted, docs/SUPABASE_PRODUCTION.md "Production
+migration history"); `apply_migration` records the call time as the version, so rename the file to that version
+afterwards. Ship order: code first, migration after approval. Until the migration
 is applied every referral surface hides itself or falls back (PostgREST `PGRST202` / `PGRST205`), and `/api/health`
 returns 503 listing `premium_extensions` as missing, exactly as docs/ADMIN.md:5 describes for earlier migrations. That
 is expected, not a broken deploy.
@@ -88,8 +93,9 @@ friend is reversed. X account age is not checked (the server has no creation dat
 - Lifetime Premium (an active lifetime subscription or lifetime gift) earns no days; commission still applies.
 - Bonus days are banked time, used only when nothing else covers the account: they start after the current paid
   plan, trial or gift ends, they wait while a card subscription keeps renewing, and if the plan they were waiting
-  behind is refunded, charged back or revoked, they move forward to now (they never inherit the revoked time).
-  Section 4.4 is the exact model.
+  behind is refunded, charged back or revoked, they move forward to the end of the remaining coverage (another
+  trial, gift or plan), or to now when nothing else covers the account (they never inherit the revoked time). The
+  FAQ and Terms 7.4 say the same. Section 4.4 is the exact model.
 
 ### 1.6 Commission
 - 10% of what the friend actually paid, before tax, on every purchase that is (a) made after the code was attached
@@ -231,6 +237,13 @@ Also in the migration:
   `bonus_active` (a `premium_extensions` segment in force now: `starts_at <= now() < expires_at`, so parked, paused
   and expired segments do not count). Filters follow resolveEntitlement, where a trial wins over bonus days: premium =
   paid or gift or (bonus and not trial); free = none of trial, paid, gift, bonus; trial unchanged.
+- `start_account_trial` (re-created with the same signature and body from 20261127185031_auto_trial.sql) takes the
+  account's `growx.x_accounts:<u>` lock before `growx.trial:<u>` (section 4.2). It runs on every new account's first
+  activation.
+- Section 0 of the migration takes every lock it needs on existing tables up front: `set local lock_timeout = '3s'`,
+  then SHARE ROW EXCLUSIVE on payment_adjustments, payments, subscriptions, trials, premium_gifts, profiles,
+  x_account_binding_events and admin_actions, then ACCESS EXCLUSIVE on payments and admin_actions.
+  tests/referrals-concurrency.test.ts checks that no later statement needs more.
 
 Ledger `ref` per kind (unique `(kind, ref)`):
 
@@ -729,8 +742,8 @@ export async function ensureAutoTrial(user: UserLike | null | undefined, opts?: 
 - Who writes or deletes cookies: only Route Handlers and Server Actions. Server Components (the dashboard page) and
   `/api/entitlement` never write cookies; a leftover `gx_ref` only pre-fills the late-entry box. `gx_ref` is deleted
   by: /auth/callback and /auth/confirm on the redirect response when the trial status is `started`; loginAction and
-  signupAction (`cookies().delete`) when their activation returns `started`; googleAction when the field is empty or
-  the code is invalid; applyReferralCodeAction on `attached`.
+  signupAction (`cookies().delete`) when their activation returns `started`; googleAction when the field was emptied
+  after a pre-fill or the code is invalid; applyReferralCodeAction on `attached`.
 
 ### 5.3 Capture
 - `src/app/r/[code]/route.ts` (GET, dynamic, `Cache-Control: no-store`, `X-Robots-Tag: noindex`): `code =
@@ -755,13 +768,17 @@ export async function ensureAutoTrial(user: UserLike | null | undefined, opts?: 
   "Referral code (optional)", value echoed through `AuthState.referralCode` (React 19 form reset), error in
   `fieldErrors.referral_code`, help line (section 8.4). A client `ReferralCodeProvider`
   (src/components/auth/referral-code.tsx) shares the value with the Google form, which posts it as a hidden
-  `referral_code` input (only on /signup).
+  `referral_code` input (only on /signup), plus a hidden `referral_prefill` holding the server's pre-fill ("" when
+  none).
 - `signupAction`: a non-empty code: `normalizeReferralCode` null -> field error "Check the code: 4 to 16 letters or
   digits."; `lookupReferralCode` `not_found` or `invalid` -> "We couldn't find that code. Check it, or leave the box
   empty."; `unavailable` -> sign up without the code. The code goes to `signUp({ options: { data: {
   growx_referral_code: code, growx_referral_at: new Date().toISOString() } } })`. It is attached later, at the first
   activation.
-- `googleAction`, when the form has a `referral_code` field: empty -> delete `gx_ref`; accepted -> set `gx_ref`;
+- `googleAction`, when the form has a `referral_code` field: empty after a pre-fill (`referral_prefill` non-empty,
+  the person cleared the code) -> delete `gx_ref`; empty with no pre-fill (none resolved, or the pre-fill check was
+  `unavailable`) -> leave the cookie (the callback attaches it and `referral_start_trial` checks it again; an
+  unresolved tag only costs a failed attach with no notice, section 5.3); accepted -> set `gx_ref`;
   `not_found`/`invalid`/bad format -> delete `gx_ref` and return the field error without starting OAuth;
   `unavailable` -> leave the cookie, continue. Without the field (/login) the cookie is left alone.
 
@@ -836,6 +853,9 @@ tests/api-entitlement.test.ts and tests/x-accounts-api.test.ts pass unchanged wi
     `retrievePayments`, node_modules/@freemius/sdk/dist/index.js:474-487). It THROWS when `response.response.status
     !== 200` or `data.payments` is not an array (the SDK's `retrievePayments` returns `[]` then, which today reads as
     "no refunds").
+  - Timestamps: payments.json sends `created` as zoneless UTC (`YYYY-MM-DD HH:MM:SS`). `freemiusTime` (payments.ts)
+    parses it with the SDK's `parseDateTime` (UTC), accepts a string with an explicit zone as is, and returns null for
+    anything else, so `p_charged_at` and the adjustment time never depend on the host's TZ.
   - Stop rule: stop when a page has fewer than 50 rows, as the SDK's `iterateAll` does; at most 10 pages; dedupe by
     id. Reaching 10 full pages logs `freemius_payments_page_cap` and continues with what it has (everything
     downstream is idempotent).

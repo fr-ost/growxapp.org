@@ -73,7 +73,8 @@ export default function TermsPage() {
         who owns it (see section 4). For each verified referral you get {REFERRAL.rewardDays} days of Premium, up to {REFERRAL.capDays} days in
         total (the last reward may be shorter). Reward days are used after your current paid plan, trial or gift ends
         {byCard("", ", and they wait while a card subscription keeps renewing")}. If the plan they were waiting behind is refunded, charged back or
-        revoked, they start from that moment instead. Lifetime accounts earn no days. If the first X account a friend links was already used with
+        revoked, they move up and start when any other trial, gift or plan you have ends, or from that moment if nothing else covers the
+        account. Lifetime accounts earn no days. If the first X account a friend links was already used with
         GrowX, the referral does not count and any commission from that friend is reversed.
       </p>
       <p>

@@ -317,7 +317,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "When are my referral reward days used?",
-        a: `Reward days are used after your current paid plan, trial or gift ends, so they never overlap time you already have.${byCard("", " With a card subscription that renews automatically, they wait until the subscription ends.")} If the plan they were waiting behind is refunded, they start right away instead. You can earn up to ${REFERRAL.capDays} reward days in total; lifetime accounts earn commission but no days.`,
+        a: `Reward days are used after your current paid plan, trial or gift ends, so they never overlap time you already have.${byCard("", " With a card subscription that renews automatically, they wait until the subscription ends.")} If the plan they were waiting behind is refunded, charged back or revoked, they move up and start as soon as any other Premium time you have ends, or right away if you have none. You can earn up to ${REFERRAL.capDays} reward days in total; lifetime accounts earn commission but no days.`,
       },
       {
         q: "How much referral commission do I earn, and when can I use it?",

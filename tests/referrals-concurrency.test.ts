@@ -1,4 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { Client, type ClientConfig } from "pg";
+import { MIGRATIONS_DIR, SUPABASE_STUBS } from "./helpers/pg";
 import { findPostgresBin, startRealPg, type RealPg } from "./helpers/realpg";
 
 /**
@@ -260,5 +264,115 @@ describe.skipIf(!available)("referrals under real concurrency (PostgreSQL)", () 
     expect(results.every((r) => ["requested", "already_open", "insufficient_balance", "purchased"].includes(r.status))).toBe(true);
     expect(await available_(u)).toBe(1500 - 1000 * requested - 199 * bought);
     expect(await available_(u)).toBeGreaterThanOrEqual(0);
+  }, 60_000);
+});
+
+/**
+ * Applying 20261204150000_referrals.sql to a live database (review round 4, #5). The migration must take every lock it
+ * needs on an existing table up front (section 0) with a lock_timeout, so that a busy table makes the apply fail
+ * within seconds while readers of payments and admin_actions keep running, instead of the apply sitting on ACCESS
+ * EXCLUSIVE payments while it queues for another table. Runs in a second database of the same server holding every
+ * migration before this one.
+ */
+describe.skipIf(!available)("applying the referral migration to a live database (PostgreSQL)", () => {
+  const files = readdirSync(MIGRATIONS_DIR).filter((f) => f.endsWith(".sql")).sort();
+  const REFERRALS = "20261204150000_referrals.sql";
+  const referralSql = readFileSync(path.join(MIGRATIONS_DIR, REFERRALS), "utf8");
+  // The statements of section 0 that only take locks (everything before the first change to an existing table).
+  const preamble = referralSql.slice(0, referralSql.indexOf("alter table public.payments add column"));
+  let cfg: ClientConfig;
+  const client = async () => {
+    const c = new Client(cfg);
+    await c.connect();
+    return c;
+  };
+  const RANK: Record<string, number> = {
+    AccessShareLock: 1, RowShareLock: 2, RowExclusiveLock: 3, ShareUpdateExclusiveLock: 4, ShareLock: 5,
+    ShareRowExclusiveLock: 6, ExclusiveLock: 7, AccessExclusiveLock: 8,
+  };
+  /** The strongest lock `c` holds on each table that existed before the migration (beyond plain reads). */
+  const heldOnExisting = async (c: Client, existing: Set<string>) => {
+    const pid = (await c.query("select pg_backend_pid() as p")).rows[0].p;
+    const rows = (await c.query(
+      `select n.nspname || '.' || r.relname as rel, l.mode from pg_locks l join pg_class r on r.oid = l.relation
+         join pg_namespace n on n.oid = r.relnamespace where l.pid = $1 and l.granted and r.relkind in ('r', 'p')`, [pid])).rows;
+    const out: Record<string, number> = {};
+    for (const { rel, mode } of rows) if (existing.has(rel) && RANK[mode] > RANK.AccessShareLock) out[rel] = Math.max(out[rel] ?? 0, RANK[mode]);
+    return out;
+  };
+  let existing: Set<string>;
+
+  beforeAll(async () => {
+    const opts = pg.pool.options;
+    await q("create database referral_apply");
+    cfg = { host: opts.host, port: opts.port, user: opts.user, database: "referral_apply" };
+    const c = await client();
+    try {
+      // Roles are per cluster and already exist; the rest of the stubs is per database.
+      await c.query(SUPABASE_STUBS.replace(/create role [^;]*;/g, ""));
+      for (const f of files.slice(0, files.indexOf(REFERRALS))) await c.query(readFileSync(path.join(MIGRATIONS_DIR, f), "utf8"));
+      existing = new Set((await c.query(
+        "select n.nspname || '.' || r.relname as rel from pg_class r join pg_namespace n on n.oid = r.relnamespace where r.relkind in ('r', 'p')")).rows.map((r) => r.rel));
+    } finally {
+      await c.end();
+    }
+  }, 120_000);
+
+  it("section 0 already holds every lock the whole migration takes on an existing table", async () => {
+    const c = await client();
+    try {
+      await c.query("begin");
+      await c.query(preamble);
+      const early = await heldOnExisting(c, existing);
+      await c.query("rollback");
+      await c.query("begin");
+      await c.query(referralSql);
+      const full = await heldOnExisting(c, existing);
+      await c.query("rollback");
+      expect(Object.keys(full).length).toBeGreaterThan(0);
+      const short = Object.entries(full).filter(([rel, rank]) => (early[rel] ?? 0) < rank).map(([rel]) => rel);
+      expect(short).toEqual([]);
+      expect(full["public.payments"]).toBe(RANK.AccessExclusiveLock);
+    } finally {
+      await c.end();
+    }
+  }, 60_000);
+
+  it("a busy trials table: payments and admin_actions stay readable and the apply fails fast, changing nothing", async () => {
+    const slow = await client();
+    const m = await client();
+    const reader = await client();
+    try {
+      await slow.query("begin");
+      await slow.query("update public.trials set status = status where false"); // an in-flight writer (webhook, admin action)
+      await m.query("begin");
+      const t0 = Date.now();
+      const applying = m.query(referralSql).then(() => "applied", (e: Error) => e.message);
+      await sleep(500); // the apply is now waiting for trials
+      await reader.query("set statement_timeout = '1500ms'");
+      const read = async (sql: string) => reader.query(sql).then(() => "ok", (e: Error) => e.message);
+      expect(await read("select count(*) from public.payments")).toBe("ok");
+      expect(await read("select count(*) from public.admin_actions")).toBe("ok");
+      expect(await applying).toMatch(/lock timeout/);
+      expect(Date.now() - t0).toBeLessThan(10_000);
+      await m.query("rollback");
+      await slow.query("commit");
+      const col = await reader.query("select 1 from information_schema.columns where table_schema = 'public' and table_name = 'payments' and column_name = 'sandbox'");
+      expect(col.rowCount).toBe(0);
+      expect((await reader.query("select to_regclass('public.referrals') as r")).rows[0].r).toBeNull();
+    } finally {
+      await Promise.all([slow.end(), m.end(), reader.end()]);
+    }
+  }, 60_000);
+
+  it("on a quiet database the migration applies in one transaction", async () => {
+    const c = await client();
+    try {
+      await c.query("begin");
+      await c.query(referralSql);
+      await c.query("rollback");
+    } finally {
+      await c.end();
+    }
   }, 60_000);
 });

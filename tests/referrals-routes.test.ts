@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { NextRequest } from "next/server";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // ---------- mocks
 // Referral lookup: GX7K2Q and ABCD12 resolve; everything else does not.
@@ -32,8 +32,9 @@ vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ rpc: (...a:
 const exchangeCodeForSession = vi.fn();
 const signInWithPassword = vi.fn();
 const getUser = vi.fn();
+const signInWithOAuth = vi.fn(async () => ({ data: { url: "https://x.supabase.co/auth/v1/authorize?provider=google" }, error: null }));
 vi.mock("@/lib/supabase/server", () => ({
-  createClient: async () => ({ auth: { exchangeCodeForSession, signInWithPassword, getUser, signOut: async () => ({ error: null }), initialize: async () => ({ error: null }) } }),
+  createClient: async () => ({ auth: { exchangeCodeForSession, signInWithPassword, getUser, signInWithOAuth, signOut: async () => ({ error: null }), initialize: async () => ({ error: null }) } }),
 }));
 vi.mock("@/lib/session/web", () => ({ registerWebSession: async () => true }));
 vi.mock("@/lib/session/active", () => ({ verifiedSessionId: async () => "55555555-5555-4555-8555-555555555555", checkActiveSession: async () => "active" }));
@@ -49,7 +50,7 @@ const { GET: referralLink } = await import("@/app/r/[code]/route");
 const { proxy } = await import("@/proxy");
 const { GET: callback } = await import("@/app/auth/callback/route");
 const { GET: entitlement } = await import("@/app/api/entitlement/route");
-const { loginAction } = await import("@/app/login/actions");
+const { loginAction, googleSignUpAction } = await import("@/app/login/actions");
 const { applyReferralCodeAction } = await import("@/app/dashboard/referral-actions");
 const { signupReferralPrefill } = await import("@/lib/referrals/prefill");
 const { seenToken } = await import("@/lib/referrals/cookies");
@@ -171,6 +172,44 @@ describe("/signup pre-fill", () => {
     expect(await signupReferralPrefill("NOPE22", "NOPE33")).toBeNull();
     expect(await signupReferralPrefill("producthunt", null)).toBeNull();
     expect(await signupReferralPrefill(undefined, undefined)).toBeNull();
+  });
+});
+
+describe("Continue with Google on /signup: the referral box and gx_ref", () => {
+  const AUTHORIZE = "REDIRECT:https://x.supabase.co/auth/v1/authorize?provider=google";
+  const settings = async () => new Response(JSON.stringify({ external: { google: true } }), { status: 200 });
+  const form = (code: string, prefill: string) => {
+    const f = new FormData();
+    f.set("referral_code", code);
+    f.set("referral_prefill", prefill);
+    return f;
+  };
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn(settings));
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("an empty box that started empty (the pre-fill check was unavailable) keeps the gx_ref that /r stored", async () => {
+    jar.set("gx_ref", "GX7K2Q");
+    await expect(googleSignUpAction({}, form("", ""))).rejects.toThrow(AUTHORIZE);
+    expect(jar.get("gx_ref")).toBe("GX7K2Q");
+    expect(lookup).not.toHaveBeenCalled();
+  });
+
+  it("clearing a pre-filled code deletes gx_ref", async () => {
+    jar.set("gx_ref", "GX7K2Q");
+    await expect(googleSignUpAction({}, form(" ", "GX7K2Q"))).rejects.toThrow(AUTHORIZE);
+    expect(jar.has("gx_ref")).toBe(false);
+  });
+
+  it("an accepted code sets gx_ref; a code that does not resolve deletes it and returns the field error", async () => {
+    await expect(googleSignUpAction({}, form("abcd12", ""))).rejects.toThrow(AUTHORIZE);
+    expect(jar.get("gx_ref")).toBe("ABCD12");
+    const r = await googleSignUpAction({}, form("NOPE22", "ABCD12"));
+    expect(r.fieldErrors?.referral_code).toBeTruthy();
+    expect(jar.has("gx_ref")).toBe(false);
   });
 });
 

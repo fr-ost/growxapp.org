@@ -9,6 +9,8 @@ interface ReferralCodeContext {
   /** A field error returned by the Google form, shown on the shared box until the code is edited. */
   error: string | undefined;
   setError: (v: string | undefined) => void;
+  /** The server's pre-fill the box started with ("" when none resolved or the check was unavailable). */
+  initial: string;
 }
 
 const Ctx = createContext<ReferralCodeContext | null>(null);
@@ -19,7 +21,8 @@ const Ctx = createContext<ReferralCodeContext | null>(null);
  * `initial` is the server's pre-fill (?ref, then gx_ref, the first code that resolves).
  */
 export function ReferralCodeProvider({ initial, children }: { initial?: string | null; children: ReactNode }) {
-  const [code, setCodeState] = useState(initial ?? "");
+  const start = initial ?? "";
+  const [code, setCodeState] = useState(start);
   const [error, setError] = useState<string | undefined>(undefined);
   const value = useMemo<ReferralCodeContext>(
     () => ({
@@ -30,8 +33,9 @@ export function ReferralCodeProvider({ initial, children }: { initial?: string |
       },
       error,
       setError,
+      initial: start,
     }),
-    [code, error],
+    [code, error, start],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
@@ -41,9 +45,18 @@ export function useReferralCode(): ReferralCodeContext | null {
   return useContext(Ctx);
 }
 
-/** The hidden `referral_code` input the Google form posts (renders nothing outside a provider). */
+/**
+ * The hidden inputs the Google form posts (renders nothing outside a provider): `referral_code` (the box now) and
+ * `referral_prefill` (what the box started with). An empty box deletes gx_ref only when it started pre-filled, so an
+ * empty box caused by an unavailable pre-fill check never drops the attribution /r or ?ref stored (section 5.4).
+ */
 export function ReferralCodeHiddenInput() {
   const ctx = useReferralCode();
   if (!ctx) return null;
-  return <input type="hidden" name="referral_code" value={ctx.code} />;
+  return (
+    <>
+      <input type="hidden" name="referral_code" value={ctx.code} />
+      <input type="hidden" name="referral_prefill" value={ctx.initial} />
+    </>
+  );
 }

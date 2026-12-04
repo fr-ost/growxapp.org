@@ -1,7 +1,7 @@
 -- Referral program: codes, referrals, the referrer's bonus days, commission, the balance ledger and withdrawals.
 -- Contract: docs/REFERRALS.md (sections 3 and 4).
 --
--- Additive. New tables and functions only, plus:
+-- New tables and functions, plus these changes to existing objects:
 --   * payments.sandbox (new column, default false). Existing Freemius sandbox rows (provider_status
 --     'freemius:sandbox') are marked; every other existing row keeps false.
 --   * an index on x_account_binding_events (normalized_username) for the "X account used before" check.
@@ -9,16 +9,41 @@
 --     (admin_log_action re-created with the SAME signature; body from 20261121052111_admin_console.sql).
 --   * billing_apply re-created with the SAME signature and the full body of 20261202073931_freemius_provider.sql,
 --     changed only in the payments upsert (stores the sticky payments.sandbox marker).
+--   * start_account_trial re-created with the SAME signature and body of 20261127185031_auto_trial.sql, plus the
+--     growx.x_accounts:<u> advisory lock taken before growx.trial:<u> (lock order 4.2). It runs on every new
+--     account's first activation.
+--   * admin_list_users re-created with the SAME signature and body of 20261121052111_admin_console.sql, plus a
+--     bonus_active column; the 'premium' filter now also counts active bonus days without a trial, and 'free'
+--     excludes them.
 --   * three AFTER triggers (subscriptions, trials, premium_gifts) that move unused bonus days behind the current
---     coverage, and two triggers that record or reverse commission for NOWPayments payments.
--- Not changed: existing rows of subscriptions, trials, gifts, payments, orders and X account bindings; no trial,
--- subscription or gift function is re-created. Money and history tables have no foreign keys to profiles, so
--- deleting an account never deletes financial records.
+--     coverage, and two triggers (payments, payment_adjustments) that record or reverse commission for NOWPayments
+--     payments.
+--   * referrals and premium_extensions reference profiles (on delete cascade), which adds FK triggers on profiles.
+-- Not changed: existing rows of subscriptions, trials, gifts, payments, orders and X account bindings; no subscription
+-- or gift function is re-created, and start_account_trial is the only trial function re-created (see above). Money
+-- and history tables have no foreign keys to profiles, so deleting an account never deletes financial records.
+--
+-- Apply: in ONE transaction (Supabase apply_migration and `supabase db push` do; by hand: psql --single-transaction
+-- or begin/commit). Section 0 takes every lock this file needs on existing tables up front, with a lock_timeout, so
+-- a busy table makes the apply fail within seconds and roll back cleanly instead of queueing traffic behind it.
+-- After such a failure check that the migration is not recorded (list_migrations), then retry in a quiet moment.
 --
 -- Locks (one order everywhere, section 4.2): growx.early_adopter, growx.x_accounts:<u>, growx.trial:<u>,
 -- growx.gift:<u>, growx.referral_pair:<a>:<b>, growx.referral:<u> (always last).
 
 -- ================================================================ 0. existing tables
+-- Every lock on an existing table, taken here before any change (tests/referrals-concurrency.test.ts checks that no
+-- later statement needs more). First SHARE ROW EXCLUSIVE, which stops writers but not readers, in billing_apply's
+-- write order (payment_adjustments, payments, subscriptions) so it waits for an in-flight billing_apply instead of
+-- deadlocking with it; any wait for a busy table therefore happens while every reader still runs. Only then ACCESS
+-- EXCLUSIVE on payments and admin_actions (the column add and the constraint swap), which waits only for in-flight
+-- reads. lock_timeout bounds each wait: a blocked apply fails fast and rolls back, and nothing is changed.
+-- (LOCK TABLE refuses to run outside a transaction block, so an autocommit apply stops here before changing anything.)
+set local lock_timeout = '3s';
+lock table public.payment_adjustments, public.payments, public.subscriptions, public.trials, public.premium_gifts,
+  public.profiles, public.x_account_binding_events, public.admin_actions in share row exclusive mode;
+lock table public.payments, public.admin_actions in access exclusive mode;
+
 alter table public.payments add column if not exists sandbox boolean not null default false;
 update public.payments set sandbox = true where provider_status = 'freemius:sandbox' and not sandbox;
 
