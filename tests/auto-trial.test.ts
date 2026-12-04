@@ -188,6 +188,44 @@ describe("the dashboard's Start button", () => {
     expect(rpc).not.toHaveBeenCalled();
   });
 
+  it("a new account whose sign-in activation failed: the button attaches the trusted sign-up code (21 days), never a plain 14-day trial", async () => {
+    currentUser = {
+      ...user({ created_at: "2026-11-28T10:00:00.000Z" }),
+      identities: [{ provider: "email" }],
+      user_metadata: { growx_referral_code: "GX7K2Q", growx_referral_at: "2026-11-28T10:00:01.000Z" },
+      confirmation_sent_at: "2026-11-28T10:00:01.000Z",
+    };
+    rpc.mockResolvedValue({ data: { status: "started", referral: "attached" }, error: null });
+    const r = await startTrialAction();
+    expect(rpc).toHaveBeenCalledTimes(1);
+    expect(rpc).toHaveBeenCalledWith("referral_start_trial", expect.objectContaining({ p_days: 14, p_referral_days: 21, p_code: "GX7K2Q" }));
+    expect(r).toMatchObject({ ok: true });
+    expect(r.message).toContain("Your 21-day Premium trial has started.");
+
+    // a refused code is said, not silent; the trial is the regular length
+    rpc.mockReset();
+    rpc.mockResolvedValue({ data: { status: "started", referral: "same_device" }, error: null });
+    const refused = await startTrialAction();
+    expect(refused.message).toContain("Your 14-day Premium trial has started.");
+    expect(refused.message).toContain("Your code could not be used for this account");
+
+    // still failing: an error with a reference, never a plain trial behind the code's back
+    rpc.mockReset();
+    rpc.mockResolvedValue({ data: null, error: { code: "57014", message: "timeout" } });
+    const failed = await startTrialAction();
+    expect(failed.ok).toBeFalsy();
+    expect(failed.message).toContain("reference: activate_account");
+  });
+
+  it("a new account without a code uses the same activation (plain trial) and its refusals", async () => {
+    currentUser = user();
+    rpc.mockResolvedValue({ data: { status: "started" }, error: null });
+    expect((await startTrialAction()).message).toContain("Your 14-day Premium trial has started.");
+    expect(rpc).toHaveBeenCalledWith("start_account_trial", expect.anything());
+    rpc.mockResolvedValue({ data: { status: "already_used" }, error: null });
+    expect((await startTrialAction()).message).toMatch(/already used its free trial/);
+  });
+
   it("falls back to the old flow (linked X account required) until the migration is applied", async () => {
     currentUser = user({ created_at: OLD });
     rpc.mockResolvedValue({ data: null, error: { code: "PGRST202", message: "Could not find the function" } });

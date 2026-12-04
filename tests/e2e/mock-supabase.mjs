@@ -132,9 +132,10 @@ const adminRpc = {
     const rows = [...users.values()].map((u) => ({ id: u.id, email: u.email, created_at: u.created_at, last_sign_in_at: null, email_confirmed_at: u.email_confirmed_at, banned_until: u.banned_until ?? null,
       providers: u.app_metadata.providers, trial_active: trials.has(u.id), trial_used: trials.has(u.id), paid_active: false,
       gift_active: gifts.some((g) => g.user_id === u.id && g.status === "active"), payments: mockPayments.filter((pp) => pp.user_id === u.id && pp.status === "succeeded").length,
-      x_accounts: [...xbindings.values()].filter((b) => b.user_id === u.id).map((b) => b.username), is_admin: adminIds.has(u.id) }))
+      x_accounts: [...xbindings.values()].filter((b) => b.user_id === u.id).map((b) => b.username), is_admin: adminIds.has(u.id),
+      bonus_active: extensions.has(u.id) && Date.parse(extensions.get(u.id).starts_at) <= Date.now() && Date.parse(extensions.get(u.id).expires_at) > Date.now() }))
       .filter((r) => !q || r.email.includes(q) || r.id === q || [...xbindings.values()].some((b) => b.user_id === r.id && b.normalized_username.includes(x)))
-      .filter((r) => ({ all: true, premium: r.paid_active || r.gift_active, trial: r.trial_active && !r.gift_active, free: !r.trial_active && !r.gift_active, paid: r.payments > 0, gift: r.gift_active,
+      .filter((r) => ({ all: true, premium: r.paid_active || r.gift_active || (r.bonus_active && !r.trial_active), trial: r.trial_active && !r.gift_active, free: !r.trial_active && !r.gift_active && !r.bonus_active, paid: r.payments > 0, gift: r.gift_active,
         unconfirmed: !r.email_confirmed_at, suspended: !!r.banned_until && new Date(r.banned_until) > new Date(), admins: r.is_admin })[p_filter || "all"])
       .reverse();
     return { status: "ok", total: rows.length, limit: p_limit, offset: p_offset, rows: rows.slice(p_offset, p_offset + p_limit) };
@@ -433,8 +434,8 @@ const referralRpc = {
 /** admin_correct_withdrawal's rule: rejected or canceled after a start (ever_started survives a release, like the 'started' withdrawal_event). */
 const correctable = (w) => (w.status === "rejected" || w.status === "canceled") && (!!w.started_at || !!w.ever_started);
 const wdAdminRow = (w) => ({ ...wdRow(w), user_id: w.user_id, email: emailOf(w.user_id), started_at: w.started_at, started_by_email: emailOf(w.started_by), decided_by_email: emailOf(w.decided_by),
-  correctable: correctable(w),
-  available_minor: balanceOf(w.user_id).available_minor, flags: [...flagsOf(w.user_id), ...(w.first_address ? [{ code: "new_address", detail: {} }] : []), ...(withdrawals.some((x) => x.user_id !== w.user_id && x.address_key === w.address_key) ? [{ code: "shared_address", detail: {} }] : [])] });
+  correctable: correctable(w), account_deleted: !userById(w.user_id),
+  available_minor: balanceOf(w.user_id).available_minor, flags: [...(userById(w.user_id) ? [] : [{ code: "account_deleted", detail: "The account was deleted; its balance is forfeited. Reject the request" }]), ...flagsOf(w.user_id), ...(w.first_address ? [{ code: "new_address", detail: {} }] : []), ...(withdrawals.some((x) => x.user_id !== w.user_id && x.address_key === w.address_key) ? [{ code: "shared_address", detail: {} }] : [])] });
 /** Admin referral functions (docs/REFERRALS.md 4.10); dispatched through adminRpc (p_admin must be an admin). */
 Object.assign(adminRpc, {
   admin_list_withdrawals: ({ p_status, p_limit, p_offset }) => {
@@ -447,6 +448,7 @@ Object.assign(adminRpc, {
     const w = withdrawals.find((x) => x.id === p_id); if (!w) return { status: "not_found" };
     if (w.status !== "pending") return { status: "not_pending" };
     if (w.user_id === p_admin) return { status: "self" };
+    if (!userById(w.user_id)) return { status: "account_deleted" };
     if (Date.parse(w.hold_until) > Date.now()) return { status: "on_hold", hold_until: w.hold_until };
     Object.assign(w, { status: "processing", started_at: new Date().toISOString(), started_by: p_admin, ever_started: true });
     logAdmin(p_admin, w.user_id, "withdrawal_start", null, { withdrawal_id: w.id, amount_minor: w.amount_minor, network: w.network });
@@ -471,11 +473,12 @@ Object.assign(adminRpc, {
     logAdmin(p_admin, w.user_id, "withdrawal_paid", null, { withdrawal_id: w.id, amount_minor: w.amount_minor, network: w.network, tx_hash: h });
     return { status: "paid" };
   },
-  admin_reject_withdrawal: ({ p_admin, p_id, p_reason }) => {
+  admin_reject_withdrawal: ({ p_admin, p_id, p_reason, p_expected_status }) => {
     if (!reasonOk(p_reason)) return { status: "reason_required" };
     const w = withdrawals.find((x) => x.id === p_id); if (!w) return { status: "not_found" };
     if (w.user_id === p_admin) return { status: "self" };
     if (w.status !== "pending" && w.status !== "processing") return { status: "not_pending" };
+    if (w.status !== p_expected_status) return { status: "state_changed", current: w.status };
     Object.assign(w, { status: "rejected", reject_reason: p_reason.trim(), decided_at: new Date().toISOString(), decided_by: p_admin });
     addLedger(w.user_id, "withdrawal_return", w.amount_minor, `wdr:${w.id}`);
     logAdmin(p_admin, w.user_id, "withdrawal_reject", p_reason.trim(), { withdrawal_id: w.id, amount_minor: w.amount_minor, network: w.network });
@@ -660,6 +663,7 @@ http.createServer(async (req, res) => {
     if (req.method === "PUT") {
       if (body.ban_duration) tu.banned_until = body.ban_duration === "none" ? null : new Date(Date.now() + 100 * 365 * 86400000).toISOString();
       if (body.email_confirm && !tu.email_confirmed_at) tu.email_confirmed_at = new Date().toISOString();
+      if (body.app_metadata && typeof body.app_metadata === "object") tu.app_metadata = { ...tu.app_metadata, ...body.app_metadata }; // GoTrue merges app_metadata
       if (body.email && body.email !== tu.email) { if (users.has(body.email)) return send(res, 422, { error_code: "email_exists", msg: "taken" }); users.delete(tu.email); tu.email = body.email; users.set(tu.email, tu); }
     }
     return send(res, 200, tu);

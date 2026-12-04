@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
   if (!parsed.success) return errorResponse(400, "invalid_request");
   if (!freemiusStatus().available) return errorResponse(503, "card_unavailable");
   try {
-    const r = await syncFreemiusLicense(createAdminClient(), parsed.data.licenseId);
+    const r = await syncFreemiusLicense(createAdminClient(), parsed.data.licenseId, { strictPayments: false });
     if (r.status === "ok" && r.userId === auth.user.id) return jsonResponse({ status: "ok", orderId: r.orderId });
     return jsonResponse({ status: r.status === "ok" ? "pending" : r.status }, 202);
   } catch (e) {

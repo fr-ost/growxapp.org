@@ -6,7 +6,7 @@ import { AppShell, Panel } from "@/components/app-shell";
 import { IconUsers } from "@/components/icons";
 import { Badge, Notice } from "@/components/ui/primitives";
 import { isAdmin } from "@/lib/admin/auth";
-import { USER_FILTERS, USER_FILTER_LABELS, isSuspended, isUserFilter, listUsers, planLabel } from "@/lib/admin/console";
+import { USER_FILTERS, USER_FILTER_LABELS, isSuspended, isUserFilter, listUsers, planLabel, planTone } from "@/lib/admin/console";
 import { pageMetadata } from "@/lib/seo";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/lib/supabase/require-user";
@@ -105,7 +105,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: S
                         </td>
                         <td className="py-2.5 pr-3 text-text-2"><Country code={u.country} /></td>
                         <td className="py-2.5 pr-3">
-                          <Badge tone={u.paidActive || u.giftActive ? "ok" : u.trialActive ? "accent" : "neutral"}>{planLabel(u)}</Badge>
+                          <Badge tone={planTone(u)}>{planLabel(u)}</Badge>
                           {u.payments ? <span className="ml-1 text-xs text-muted">{u.payments} payment{u.payments === 1 ? "" : "s"}</span> : null}
                         </td>
                         <td className="py-2.5 pr-3 text-text-2">{u.xAccounts.length ? u.xAccounts.map((x) => `@${x}`).join(", ") : "-"}</td>

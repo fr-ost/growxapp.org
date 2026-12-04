@@ -31,9 +31,19 @@ const log = (event: string, data: Record<string, unknown>) => console.log(JSON.s
  *      (referral_freemius_charge / referral_freemius_reversal; idempotent, never fails the sync).
  * A sandbox license (test card) counts only while the site itself is in sandbox mode; a live purchase always counts.
  * Fetching the license's payments from Freemius fails the sync when Freemius does not answer properly (the webhook then
- * answers 500 and Freemius retries), so a refund that revokes access is never silently skipped.
+ * answers 500 and Freemius retries), so a refund that revokes access is never silently skipped. That is the default
+ * (strictPayments true, the webhook). The buyer-facing callers (card confirm, card redirect, order poll) pass
+ * strictPayments false: the payment and subscription effects are already applied by then, so a payments.json hiccup is
+ * logged, results.payments is 'unavailable' and the sync still answers ok (the webhook retry records refunds and
+ * commission later).
  */
-export async function syncFreemiusLicense(admin: SupabaseClient, licenseIdIn: string | number): Promise<LicenseSync> {
+export interface SyncOptions {
+  /** true (default, webhooks): a failed payments fetch throws. false: logged and reported as results.payments = 'unavailable'. */
+  strictPayments?: boolean;
+}
+
+export async function syncFreemiusLicense(admin: SupabaseClient, licenseIdIn: string | number, opts: SyncOptions = {}): Promise<LicenseSync> {
+  const strictPayments = opts.strictPayments !== false;
   const licenseId = String(licenseIdIn).trim();
   if (!/^\d{1,20}$/.test(licenseId)) return { status: "invalid_request", licenseId };
   const fs = getFreemius();
@@ -111,7 +121,16 @@ export async function syncFreemiusLicense(admin: SupabaseClient, licenseIdIn: st
   }
 
   // Every payment Freemius recorded for this license: one fetch (paged; throws on a bad answer), used for both loops.
-  const payments = await fetchFreemiusPayments(purchase.userId);
+  let payments: Awaited<ReturnType<typeof fetchFreemiusPayments>>;
+  try {
+    payments = await fetchFreemiusPayments(purchase.userId);
+  } catch (e) {
+    if (strictPayments) throw e;
+    // The purchase is applied; refunds and commission wait for the webhook retry. Only the license id is logged.
+    log("freemius_payments_unavailable", { license_id: licenseId });
+    results.payments = "unavailable";
+    return { status: "ok", licenseId, orderId: b.order_id, userId: b.user_id, product, results };
+  }
   const ofLicense = payments.filter((p) => String(p.license_id ?? "") === licenseId);
 
   // Referral commission on every live charge (first payment, renewals, upgrades). Charges before reversals.
@@ -171,13 +190,13 @@ export async function reconcileFreemiusOrder(
   email: string,
 ): Promise<void> {
   if (order.provider_ref) {
-    await syncFreemiusLicense(admin, order.provider_ref);
+    await syncFreemiusLicense(admin, order.provider_ref, { strictPayments: false });
     return;
   }
   const since = Date.parse(order.created_at) - 5 * 60_000;
   const purchases = await getFreemius().purchase.retrievePurchasesByEmail(email);
   for (const p of purchases) {
     if (productForFreemiusPlan(p.planId) !== order.product || p.created.getTime() < since) continue;
-    await syncFreemiusLicense(admin, p.licenseId);
+    await syncFreemiusLicense(admin, p.licenseId, { strictPayments: false });
   }
 }

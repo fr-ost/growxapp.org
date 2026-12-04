@@ -68,7 +68,8 @@ describe("POST /api/admin/withdrawals/:id", () => {
       [{ action: "start" }, "admin_start_withdrawal", { p_admin: ADMIN, p_id: ID }, { status: "started", started_at: "2026-12-04T10:00:00Z", network: "tron_usdt", address: "T1", amount_minor: 1500 }],
       [{ action: "release", reason: "wrong network" }, "admin_release_withdrawal", { p_admin: ADMIN, p_id: ID, p_reason: "wrong network" }, { status: "released" }],
       [{ action: "approve", txHash: hash }, "admin_approve_withdrawal", { p_admin: ADMIN, p_id: ID, p_tx_hash: hash }, { status: "paid" }],
-      [{ action: "reject", reason: "abuse" }, "admin_reject_withdrawal", { p_admin: ADMIN, p_id: ID, p_reason: "abuse" }, { status: "rejected" }],
+      [{ action: "reject", reason: "abuse", expected: "pending" }, "admin_reject_withdrawal", { p_admin: ADMIN, p_id: ID, p_reason: "abuse", p_expected_status: "pending" }, { status: "rejected" }],
+      [{ action: "reject", reason: "no funds sent", expected: "processing" }, "admin_reject_withdrawal", { p_admin: ADMIN, p_id: ID, p_reason: "no funds sent", p_expected_status: "processing" }, { status: "rejected" }],
       [{ action: "correct", txHash: hash, reason: "sent before reject" }, "admin_correct_withdrawal", { p_admin: ADMIN, p_id: ID, p_tx_hash: hash, p_reason: "sent before reject" }, { status: "corrected" }],
     ];
     for (const [body, fn, args, data] of cases) {
@@ -93,6 +94,7 @@ describe("POST /api/admin/withdrawals/:id", () => {
       [{ status: "reason_required" }, 400],
       [{ status: "not_pending" }, 409],
       [{ status: "not_processing" }, 409],
+      [{ status: "state_changed", current: "processing" }, 409],
       [{ status: "on_hold", hold_until: "2026-12-05T10:00:00Z" }, 409],
       [{ status: "tx_hash_used" }, 409],
       [{ status: "not_correctable" }, 409],
@@ -107,6 +109,16 @@ describe("POST /api/admin/withdrawals/:id", () => {
     }
     answer({ status: "on_hold", hold_until: "2026-12-05T10:00:00Z" });
     expect(await (await withdrawal({ action: "start" })).json()).toMatchObject({ holdUntil: "2026-12-05T10:00:00Z" });
+  });
+
+  it("a reject must say which status the admin acted on; a stale view gets 409 state_changed and nothing is applied", async () => {
+    rpc.mockClear();
+    for (const bad of [{ action: "reject", reason: "abuse" }, { action: "reject", reason: "abuse", expected: "paid" }]) expect((await withdrawal(bad)).status).toBe(400);
+    expect(rpc).not.toHaveBeenCalled();
+    answer({ status: "state_changed", current: "processing" });
+    const res = await withdrawal({ action: "reject", reason: "address looks wrong", expected: "pending" });
+    expect(res.status).toBe(409);
+    expect(await res.json()).toMatchObject({ status: "state_changed", current: "processing", error: { code: "state_changed" } });
   });
 
   it("a forbidden database answer (42501) is a 404; any other error a 503", async () => {

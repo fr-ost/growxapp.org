@@ -179,6 +179,21 @@ describe("trusted sign-up metadata", () => {
     expect(metadataTrusted(emailUser({ recovery_sent_at: plus(60) }))).toBe(false);
   });
 
+  it("ignores a planted code once an administrator confirmed the address or changed the email (app_metadata flag)", () => {
+    const adminConfirmed = { app_metadata: { provider: "email", growx_referral_untrusted: true }, email_confirmed_at: plus(2 * 86400) };
+    // admin confirm, then a password reset a minute later (recovery_sent_at > email_confirmed_at + slack)
+    const thenReset = emailUser({ ...adminConfirmed, recovery_sent_at: plus(2 * 86400 + 60) });
+    expect(metadataTrusted(thenReset)).toBe(false);
+    expect(referralCodeForActivation(thenReset, null)).toEqual({ code: null, typed: false, metadataIgnored: true });
+    // admin confirm, then the pre-registering attacker signs in with the password (or a Google link): no recovery at all
+    const thenSignIn = emailUser({ ...adminConfirmed, recovery_sent_at: null });
+    expect(metadataTrusted(thenSignIn)).toBe(false);
+    expect(referralCodeForActivation(thenSignIn, "abcd12")).toEqual({ code: "ABCD12", typed: false, metadataIgnored: true });
+    // the same account without the flag would have been trusted: the flag is what refuses it
+    expect(metadataTrusted(emailUser({ email_confirmed_at: plus(2 * 86400), recovery_sent_at: plus(2 * 86400 + 60) }))).toBe(true);
+    expect(metadataTrusted(emailUser({ app_metadata: { growx_referral_untrusted: "true" } }))).toBe(true);
+  });
+
   it("keeps the code for a real user who confirmed late, or who reset the password after confirming", () => {
     expect(metadataTrusted(emailUser({ email_confirmed_at: plus(20 * 3600) }))).toBe(true);
     expect(metadataTrusted(emailUser({ email_confirmed_at: plus(300), recovery_sent_at: plus(3 * 86400) }))).toBe(true);

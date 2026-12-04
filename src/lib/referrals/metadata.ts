@@ -11,8 +11,11 @@ import { normalizeReferralCode } from "./code";
  * someone's address is ignored. A password reset (or any recovery link) also confirms an unconfirmed address without
  * touching confirmation_sent_at, so the metadata is ignored when a recovery email was sent before (or when) the
  * address was confirmed: then the reset confirmed it, not the sign-up link. A Google takeover of an unconfirmed account
- * drops the email identity, so it is ignored too. Otherwise the caller's code (the gx_ref cookie for a brand-new Google
- * account) is used.
+ * drops the email identity, so it is ignored too. When an administrator confirmed the address or changed the email
+ * (the admin console's confirm_email and change_email actions), neither the sign-up link nor a reset proves the sign-up
+ * came from the address owner, so those actions set app_metadata.growx_referral_untrusted (only the service role can
+ * write app_metadata) and the metadata is ignored for good. Otherwise the caller's code (the gx_ref cookie for a
+ * brand-new Google account) is used.
  *
  * Accepted limit: a victim who clicks the sign-up confirmation email the attacker triggered cannot be told apart from a
  * real sign-up (GoTrue's pre-registration problem; the attacker also knows that account's password).
@@ -20,11 +23,15 @@ import { normalizeReferralCode } from "./code";
 
 export const METADATA_CODE_KEY = "growx_referral_code";
 export const METADATA_AT_KEY = "growx_referral_at";
+/** app_metadata flag set by the admin console when it confirms an address or changes the email: the sign-up code is void. */
+export const UNTRUSTED_APP_KEY = "growx_referral_untrusted";
 
 export interface ReferralUserLike {
   created_at?: string | null;
   identities?: { provider: string }[] | null;
   user_metadata?: Record<string, unknown> | null;
+  /** Server-only metadata; UNTRUSTED_APP_KEY === true voids the sign-up code. */
+  app_metadata?: Record<string, unknown> | null;
   confirmation_sent_at?: string | null;
   email_confirmed_at?: string | null;
   recovery_sent_at?: string | null;
@@ -41,6 +48,8 @@ const ms = (v: unknown): number | null => {
 
 /** True when the sign-up metadata was written together with this account (see above). */
 export function metadataTrusted(user: ReferralUserLike, windowSeconds: number = REFERRAL.metadataWindowSeconds): boolean {
+  // An administrator confirmed the address (or changed the email): nothing ties the sign-up metadata to the owner.
+  if (user.app_metadata?.[UNTRUSTED_APP_KEY] === true) return false;
   const created = ms(user.created_at);
   const at = ms(user.user_metadata?.[METADATA_AT_KEY]);
   if (created === null || at === null) return false;

@@ -409,7 +409,7 @@ describe("referral flows through the app code against real PGlite results", () =
       {
         id: withdrawalId, userId: owner, email: "owner.person@example.com", amountMinor: 1000, network: "tron_usdt", address: TRON, displayAddress: TRON,
         status: "pending", firstAddress: true, holdUntil: expect.any(String), createdAt: expect.any(String), startedAt: null, startedByEmail: null,
-        decidedAt: null, decidedByEmail: null, txHash: null, rejectReason: null, correctable: false, availableMinor: 649,
+        decidedAt: null, decidedByEmail: null, txHash: null, rejectReason: null, correctable: false, availableMinor: 649, accountDeleted: false,
         flags: expect.arrayContaining([{ code: "new_address", detail: expect.anything() }]),
       },
     ]);
@@ -429,7 +429,7 @@ describe("referral flows through the app code against real PGlite results", () =
     expect((await r.adminReleaseWithdrawal(fakeClient as never, admin, withdrawalId, "no")).status).toBe("reason_required");
     expect((await r.adminApproveWithdrawal(fakeClient as never, admin, withdrawalId, "bad")).status).toBe("invalid_tx_hash");
     expect((await r.adminApproveWithdrawal(fakeClient as never, admin, withdrawalId, TRON_TX)).status).toBe("paid");
-    expect((await r.adminRejectWithdrawal(fakeClient as never, admin, withdrawalId, "too late now")).status).toBe("not_pending");
+    expect((await r.adminRejectWithdrawal(fakeClient as never, admin, withdrawalId, "too late now", "processing")).status).toBe("not_pending");
     expect((await r.adminCorrectWithdrawal(fakeClient as never, admin, withdrawalId, TRON_TX, "already paid")).status).toBe("not_correctable");
     await expect(r.adminStartWithdrawal(fakeClient as never, owner, withdrawalId)).rejects.toMatchObject({ code: "42501" });
 

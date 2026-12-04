@@ -243,7 +243,7 @@ describe("Balance panel", () => {
           openWithdrawalId: "w1",
           withdrawals: [
             { ...base, id: "w1", amountMinor: 1000, status: "processing" },
-            { ...base, id: "w0", amountMinor: 2000, status: "paid", txHash: "ab".repeat(32) },
+            { ...base, id: "w0", amountMinor: 2000, status: "paid", txHash: `0x${"ab".repeat(32)}` },
             { ...base, id: "w2", amountMinor: 1100, status: "rejected", rejectReason: "Wrong network" },
           ],
         }),
@@ -252,7 +252,9 @@ describe("Balance panel", () => {
     );
     expect(processing).toContain("Being paid: it can no longer be canceled.");
     expect(processing).not.toContain("Cancel request");
+    // stored with the 0x the admin typed; the Tronscan link uses the bare id
     expect(processing).toContain(`href="https://tronscan.org/#/transaction/${"ab".repeat(32)}"`);
+    expect(processing).not.toContain("transaction/0x");
     expect(processing).toContain("Reason: Wrong network");
   });
 });
@@ -385,6 +387,26 @@ describe("plan summary: bonus days", () => {
     expect(out).toContain("Your trial ends Dec 15, 2026, 12:00 PM UTC. Your bonus days follow: Premium until Dec 22, 2026, 12:00 PM UTC.");
     expect(out).toContain("Bonus days are used after your current paid plan, trial or gift ends.");
     expect(out).toContain("Premium trial");
+  });
+
+  it("a trial with a longer paid plan: the bonus does not follow the trial, the real start date shows", () => {
+    // trial ends Dec 18 2026, Yearly bought on day 2 ends Dec 4 2027, so the 7 bonus days are parked behind the Yearly
+    const out = render(
+      createElement(PlanSummary, {
+        e: ent({
+          plan: "PRO_YEARLY",
+          isPremium: true,
+          source: "subscription",
+          expiresAt: "2027-12-11T12:00:00Z",
+          trial: { used: true, active: true, startedAt: "2026-12-04T12:00:00Z", expiresAt: "2026-12-18T12:00:00Z" },
+          bonus: { startsAt: "2027-12-04T12:00:00Z", expiresAt: "2027-12-11T12:00:00Z", effective: false },
+        }),
+      }),
+    );
+    expect(out).toContain("+7 bonus days");
+    expect(out).toContain("Bonus days start on Dec 4, 2027, 12:00 PM UTC.");
+    expect(out).not.toContain("Your bonus days follow");
+    expect(out).not.toContain("Your trial ends");
   });
 
   it("a parked segment and the card wait line (card wording only through byCard)", () => {

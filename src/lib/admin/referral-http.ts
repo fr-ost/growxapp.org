@@ -15,6 +15,8 @@ const MESSAGES: Record<string, [number, string]> = {
   reason_required: [400, "Give a reason (3 to 500 characters)."],
   not_pending: [409, "This request is no longer pending."],
   not_processing: [409, "This request is not being paid."],
+  state_changed: [409, "This request changed: another administrator acted on it. Review it again before rejecting."],
+  account_deleted: [409, "This account was deleted: its balance is forfeited. Reject the request instead."],
   on_hold: [409, `This address is new: the payout can start after the ${REFERRAL.newAddressHoldHours}-hour wait.`],
   tx_hash_used: [409, "This transaction hash is already recorded for another payout."],
   not_correctable: [409, "Only a request rejected after its payout started can be recorded as paid."],

@@ -20,7 +20,7 @@ export class AdminRpcError extends Error {
 }
 
 export interface AdminFlag {
-  /** new_account | burst | inactive_friends | negative_balance | suspended | new_address | shared_address */
+  /** new_account | burst | inactive_friends | negative_balance | suspended | new_address | shared_address | account_deleted */
   code: string;
   detail: unknown;
 }
@@ -74,6 +74,8 @@ export interface AdminWithdrawalRow {
   /** admin_correct_withdrawal accepts it: rejected or canceled after it was started (release clears startedAt). */
   correctable: boolean;
   availableMinor: number;
+  /** The requester's account was deleted: the balance is forfeited (1.11); a payout cannot start, reject closes it. */
+  accountDeleted: boolean;
   flags: AdminFlag[];
 }
 
@@ -97,6 +99,7 @@ export async function adminListWithdrawals(
     amountMinor: Number(w.amountMinor ?? 0),
     correctable: w.correctable === true,
     availableMinor: Number(w.availableMinor ?? 0),
+    accountDeleted: w.accountDeleted === true,
     flags: Array.isArray(w.flags) ? w.flags : [],
     displayAddress: displayPayoutAddress(w.network, w.address ?? ""),
   }));
@@ -115,7 +118,10 @@ export async function loadOpenWithdrawalCount(admin: SupabaseClient, adminId: st
 
 export type AdminActionResult = { status: string } & Record<string, unknown>;
 
-/** pending -> processing. started (network, address, amountMinor, availableMinor) | not_found | not_pending | on_hold (holdUntil) | self. */
+/**
+ * pending -> processing. started (network, address, amountMinor, availableMinor) | not_found | not_pending |
+ * account_deleted (the balance is forfeited: reject instead) | on_hold (holdUntil) | self.
+ */
 export async function adminStartWithdrawal(admin: SupabaseClient, adminId: string, id: string): Promise<AdminActionResult> {
   return camelize(await rpc(admin, "admin_start_withdrawal", { p_admin: adminId, p_id: id }));
 }
@@ -130,9 +136,19 @@ export async function adminApproveWithdrawal(admin: SupabaseClient, adminId: str
   return camelize(await rpc(admin, "admin_approve_withdrawal", { p_admin: adminId, p_id: id, p_tx_hash: txHash }));
 }
 
-/** pending or processing -> rejected (the amount returns). rejected | not_found | not_pending | self | reason_required. */
-export async function adminRejectWithdrawal(admin: SupabaseClient, adminId: string, id: string, reason: string): Promise<AdminActionResult> {
-  return camelize(await rpc(admin, "admin_reject_withdrawal", { p_admin: adminId, p_id: id, p_reason: reason }));
+/**
+ * pending or processing -> rejected (the amount returns), only when the row is still in `expected`, the status the admin
+ * acted on ('processing' only with the "No funds were sent" confirmation).
+ * rejected | not_found | not_pending | state_changed (current) | self | reason_required.
+ */
+export async function adminRejectWithdrawal(
+  admin: SupabaseClient,
+  adminId: string,
+  id: string,
+  reason: string,
+  expected: "pending" | "processing",
+): Promise<AdminActionResult> {
+  return camelize(await rpc(admin, "admin_reject_withdrawal", { p_admin: adminId, p_id: id, p_reason: reason, p_expected_status: expected }));
 }
 
 /** rejected, or released and then canceled, after a start -> paid (debits again). corrected | not_found | not_correctable | self | invalid_tx_hash | tx_hash_used | reason_required. */

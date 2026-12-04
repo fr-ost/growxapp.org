@@ -15,7 +15,7 @@ export const isUserFilter = (v: unknown): v is UserFilter => typeof v === "strin
 
 export const USER_FILTER_LABELS: Record<UserFilter, string> = {
   all: "All users",
-  premium: "Premium (paid or gift)",
+  premium: "Premium (paid, gift or bonus days)",
   trial: "On trial",
   free: "Free",
   paid: "Has paid",
@@ -58,6 +58,8 @@ export interface ListedUser {
   trialUsed: boolean;
   paidActive: boolean;
   giftActive: boolean;
+  /** Bonus days (premium_extensions) in force now: reward days or Premium bought with balance (docs/REFERRALS.md 4.6). */
+  bonusActive: boolean;
   /** Two-letter country code of the user's latest visit or extension check-in; null until one is recorded. */
   country: string | null;
 }
@@ -82,12 +84,23 @@ async function loadCountryRow(admin: SupabaseClient, userId: string): Promise<{ 
 
 export const isSuspended = (bannedUntil: string | null, now = Date.now()) => !!bannedUntil && new Date(bannedUntil).getTime() > now;
 
-/** A short plan label for the directory, from the database flags. The user page shows the full entitlement. */
-export function planLabel(u: Pick<ListedUser, "paidActive" | "giftActive" | "trialActive">): string {
+/**
+ * A short plan label for the directory, from the database flags, in resolveEntitlement's precedence (a trial wins over
+ * bonus days). The user page shows the full entitlement.
+ */
+export function planLabel(u: Pick<ListedUser, "paidActive" | "giftActive" | "trialActive" | "bonusActive">): string {
   if (u.paidActive) return "Premium (paid)";
   if (u.giftActive) return "Premium (gift)";
   if (u.trialActive) return "Trial";
+  if (u.bonusActive) return "Premium (bonus days)";
   return "Free";
+}
+
+/** Badge tone for planLabel: Premium of any source is "ok", a trial "accent", Free "neutral". */
+export function planTone(u: Pick<ListedUser, "paidActive" | "giftActive" | "trialActive" | "bonusActive">): "ok" | "accent" | "neutral" {
+  if (u.paidActive || u.giftActive) return "ok";
+  if (u.trialActive) return "accent";
+  return u.bonusActive ? "ok" : "neutral";
 }
 
 export async function listUsers(admin: SupabaseClient, adminId: string, opts: { q: string; filter: UserFilter; page: number }) {
@@ -103,6 +116,7 @@ export async function listUsers(admin: SupabaseClient, adminId: string, opts: { 
   type Row = {
     id: string; email: string | null; created_at: string; last_sign_in_at: string | null; email_confirmed_at: string | null; banned_until: string | null;
     providers: string[] | null; x_accounts: string[] | null; payments: number; is_admin: boolean; trial_active: boolean; trial_used: boolean; paid_active: boolean; gift_active: boolean;
+    bonus_active: boolean;
   };
   const r = data as { total: number; rows: Row[] };
   const countries = await loadCountries(admin, r.rows.map((x) => x.id)).catch(() => new Map<string, string>());
@@ -125,6 +139,7 @@ export async function listUsers(admin: SupabaseClient, adminId: string, opts: { 
       trialUsed: x.trial_used,
       paidActive: x.paid_active,
       giftActive: x.gift_active,
+      bonusActive: x.bonus_active === true,
       country: countries.get(x.id) ?? null,
     })),
   };

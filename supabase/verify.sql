@@ -109,6 +109,14 @@ with checks(item, ok) as (
   -- referral program (20261204150000_referrals.sql, docs/REFERRALS.md 9.2)
   select 'column payments.sandbox', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'payments' and column_name = 'sandbox')
   union all
+  select 'admin_list_users counts bonus days (bonus_active)',
+         to_regprocedure('public.admin_list_users(uuid,text,text,integer,integer)') is not null
+         and position('bonus_active' in pg_get_functiondef(to_regprocedure('public.admin_list_users(uuid,text,text,integer,integer)'))) > 0
+  union all
+  select 'admin_log_action audits withdrawal actions on deleted accounts, admin_start_withdrawal refuses them',
+         position('withdrawal_correct'')' in pg_get_functiondef(to_regprocedure('public.admin_log_action(uuid,uuid,text,text,jsonb)'))) > 0
+         and position('account_deleted' in pg_get_functiondef(to_regprocedure('public.admin_start_withdrawal(uuid,uuid)'))) > 0
+  union all
   select 'service_role (only) can execute public.' || f,
          to_regprocedure('public.' || f) is not null
          and has_function_privilege('service_role', to_regprocedure('public.' || f), 'EXECUTE')
@@ -121,7 +129,7 @@ with checks(item, ok) as (
                 'referral_request_withdrawal(uuid,bigint,text,text)','referral_cancel_withdrawal(uuid,uuid)',
                 'referral_buy_plan(uuid,text,bigint,uuid)','admin_list_withdrawals(uuid,text,integer,integer)',
                 'admin_start_withdrawal(uuid,uuid)','admin_release_withdrawal(uuid,uuid,text)',
-                'admin_approve_withdrawal(uuid,uuid,text)','admin_reject_withdrawal(uuid,uuid,text)',
+                'admin_approve_withdrawal(uuid,uuid,text)','admin_reject_withdrawal(uuid,uuid,text,text)',
                 'admin_correct_withdrawal(uuid,uuid,text,text)','admin_cancel_referral(uuid,uuid,text)',
                 'admin_referral_overview(uuid,text,text,integer,integer)','admin_user_referrals(uuid,uuid)']) f
   union all

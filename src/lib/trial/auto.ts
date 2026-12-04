@@ -61,6 +61,8 @@ interface UserLike {
   /** Sign-in methods (a referral code in the sign-up metadata counts only with an "email" identity). */
   identities?: { provider: string }[] | null;
   user_metadata?: Record<string, unknown> | null;
+  /** Server-only metadata (growx_referral_untrusted: an admin confirmed the address, so the sign-up code is void). */
+  app_metadata?: Record<string, unknown> | null;
   confirmation_sent_at?: string | null;
   /** Set by GoTrue when a password reset (recovery) email is sent; a reset link also confirms an unconfirmed address. */
   recovery_sent_at?: string | null;

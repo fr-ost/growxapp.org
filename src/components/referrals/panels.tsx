@@ -3,7 +3,7 @@ import { CopyButton } from "@/components/tools/ui";
 import { ExternalButton } from "@/components/ui/button";
 import { Badge } from "@/components/ui/primitives";
 import { formatUsd } from "@/config/pricing";
-import { PAYOUT_NETWORKS } from "@/config/referrals";
+import { PAYOUT_NETWORKS, txExplorerUrl } from "@/config/referrals";
 import { referralLink, xShareUrl } from "@/lib/referrals/share";
 import type { ReferralOverview } from "@/lib/referrals/service";
 import { BuyWithBalance } from "./buy-with-balance";
@@ -175,7 +175,7 @@ export function BalancePanel({ o, now }: { o: ReferralOverview; now: number }) {
                     <Badge tone={st.tone}>{st.text}</Badge>
                     <span className="text-muted">{formatDay(w.createdAt)}</span>
                     {w.status === "paid" && w.txHash && network ? (
-                      <a href={`${network.explorerTx}${w.txHash}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline-offset-2 hover:underline">
+                      <a href={txExplorerUrl(w.network, w.txHash) ?? undefined} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline-offset-2 hover:underline">
                         View transaction
                       </a>
                     ) : null}

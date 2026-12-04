@@ -159,6 +159,7 @@ function WithdrawalRow({ w, viewerId }: { w: AdminWithdrawalRow; viewerId: strin
     onHold,
     holdUntilLabel: w.holdUntil ? fmtDate(w.holdUntil) : null,
     isSelf: w.userId === viewerId,
+    accountDeleted: w.accountDeleted,
   };
   const hasActions = w.status === "pending" || w.status === "processing" || w.correctable;
   return (

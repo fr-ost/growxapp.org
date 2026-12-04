@@ -97,6 +97,15 @@ describe("withdrawal controls", () => {
     expect(out).toContain("the payout can start after Dec 5, 2026, 9:30 AM UTC");
   });
 
+  it("pending on a deleted account: no Start payout, only Reject, and the forfeit is named", () => {
+    const out = actions({ accountDeleted: true, onHold: true, holdUntilLabel: "Dec 5, 2026, 9:30 AM UTC" });
+    expect(out).not.toContain("Start payout");
+    expect(out).toContain(">Reject<");
+    expect(out).toContain("This account was deleted: its balance is forfeited.");
+    expect(out).not.toContain("the payout can start after");
+    expect(out).not.toMatch(/[–—]/);
+  });
+
   it("processing: the full address and amount with Copy buttons, then Mark paid, Release and Reject", () => {
     const out = actions({ status: "processing", displayAddress: EVM, startedAt: "2026-12-04T10:00:00Z" });
     expect(out).toContain('data-testid="payout-details"');
@@ -136,6 +145,12 @@ describe("referral view helpers", () => {
     expect(view.shortAddress("short")).toBe("short");
     expect(view.explorerUrl("tron_usdt", "abc")).toBe("https://tronscan.org/#/transaction/abc");
     expect(view.explorerUrl("nope", "abc")).toBeNull();
+    // a TRON id entered with 0x links to the bare id (Tronscan does not resolve 0x...); EVM hashes keep their 0x
+    const h = "ab".repeat(32);
+    expect(view.explorerUrl("tron_usdt", `0x${h}`)).toBe(`https://tronscan.org/#/transaction/${h}`);
+    expect(view.explorerUrl("tron_usdt", `0X${h}`)).toBe(`https://tronscan.org/#/transaction/${h}`);
+    expect(view.explorerUrl("bsc_usdt", `0x${h}`)).toBe(`https://bscscan.com/tx/0x${h}`);
+    expect(view.explorerUrl("sol_usdt", "5a/b")).toBe("https://solscan.io/tx/5a%2Fb");
     expect(view.networkLabel("base_usdc")).toBe("USDC on Base");
   });
 
@@ -147,11 +162,12 @@ describe("referral view helpers", () => {
     expect(view.referralActionText("referral_cancel", { days_removed: 7, reversed_minor: 150 }, "x")).toBe("Canceled a referral: 7 bonus days taken back, $1.50 commission reversed");
   });
 
-  it("shows negative_balance, suspended and shared_address as warnings", () => {
-    const out = html(createElement(view.FlagBadges, { flags: ["negative_balance", "suspended", "shared_address", "new_address", "burst"].map((code) => ({ code, detail: "d" })) }));
+  it("shows negative_balance, suspended, shared_address and account_deleted as warnings", () => {
+    const out = html(createElement(view.FlagBadges, { flags: ["account_deleted", "negative_balance", "suspended", "shared_address", "new_address", "burst"].map((code) => ({ code, detail: "d" })) }));
     const warn = [...out.matchAll(/data-flag="([a-z_]+)"[^>]*><span class="[^"]*bg-warn-soft/g)].map((m) => m[1]);
-    expect(warn).toEqual(["negative_balance", "suspended", "shared_address"]);
+    expect(warn).toEqual(["account_deleted", "negative_balance", "suspended", "shared_address"]);
     expect(out).toContain("New address");
+    expect(out).toContain("Account deleted");
   });
 
   it("copy has no em or en dashes", () => {
@@ -202,5 +218,34 @@ describe("user page referral panel", () => {
 
   it("no Cancel when the viewing admin is the referrer", () => {
     expect(panel({ status: "ok", data }, data.referredBy.referrerId)).not.toContain('data-testid="cancel-referral"');
+  });
+});
+
+describe("admin user directory: bonus days", () => {
+  const flags = (o: Partial<Record<"paidActive" | "giftActive" | "trialActive" | "bonusActive", boolean>>) =>
+    ({ paidActive: false, giftActive: false, trialActive: false, bonusActive: false, ...o });
+
+  it("labels bonus-only Premium as Premium, in resolveEntitlement's precedence (paid > gift > trial > bonus)", async () => {
+    const { planLabel, planTone, USER_FILTER_LABELS } = await import("@/lib/admin/console");
+    expect(planLabel(flags({ bonusActive: true }))).toBe("Premium (bonus days)");
+    expect(planTone(flags({ bonusActive: true }))).toBe("ok");
+    expect(planLabel(flags({ bonusActive: true, trialActive: true }))).toBe("Trial");
+    expect(planTone(flags({ bonusActive: true, trialActive: true }))).toBe("accent");
+    expect(planLabel(flags({ bonusActive: true, paidActive: true }))).toBe("Premium (paid)");
+    expect(planLabel(flags({ bonusActive: true, giftActive: true }))).toBe("Premium (gift)");
+    expect(planLabel(flags({}))).toBe("Free");
+    expect(planTone(flags({}))).toBe("neutral");
+    expect(USER_FILTER_LABELS.premium).toBe("Premium (paid, gift or bonus days)");
+  });
+
+  it("listUsers carries admin_list_users' bonus_active through", async () => {
+    const { listUsers } = await import("@/lib/admin/console");
+    const row = { id: "u1", email: "a@example.com", created_at: "2026-12-01T00:00:00Z", last_sign_in_at: null, email_confirmed_at: null, banned_until: null,
+      providers: ["email"], x_accounts: [], payments: 0, is_admin: false, trial_active: false, trial_used: true, paid_active: false, gift_active: false };
+    const client = (rows: unknown[]) => ({ rpc: async () => ({ data: { total: rows.length, rows }, error: null }), from: () => { throw new Error("no table"); } });
+    const on = await listUsers(client([{ ...row, bonus_active: true }]) as never, ADMIN, { q: "", filter: "premium", page: 1 });
+    expect(on.rows[0]).toMatchObject({ bonusActive: true, paidActive: false, country: null });
+    const off = await listUsers(client([{ ...row, bonus_active: false }]) as never, ADMIN, { q: "", filter: "free", page: 1 });
+    expect(off.rows[0].bonusActive).toBe(false);
   });
 });

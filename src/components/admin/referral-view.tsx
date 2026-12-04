@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { payoutNetwork } from "@/config/referrals";
+import { payoutNetwork, txExplorerUrl } from "@/config/referrals";
 import { Badge } from "@/components/ui/primitives";
 
 /**
@@ -20,10 +20,11 @@ export const FLAG_LABELS: Record<string, string> = {
   suspended: "Suspended",
   new_address: "New address",
   shared_address: "Shared address",
+  account_deleted: "Account deleted",
 };
 
 /** Flags shown as a warning badge (the rest are neutral hints). */
-export const WARN_FLAGS: ReadonlySet<string> = new Set(["negative_balance", "suspended", "shared_address"]);
+export const WARN_FLAGS: ReadonlySet<string> = new Set(["negative_balance", "suspended", "shared_address", "account_deleted"]);
 
 export const WITHDRAWAL_STATUS_LABELS: Record<string, string> = {
   pending: "Pending",
@@ -89,10 +90,7 @@ export const usd = (minor: number | null | undefined) => {
 export const networkLabel = (id: string | null | undefined) => (id ? payoutNetwork(id)?.label ?? id : "-");
 
 /** Explorer link for a payout transaction, or null for an unknown network. */
-export const explorerUrl = (network: string, txHash: string) => {
-  const n = payoutNetwork(network);
-  return n ? n.explorerTx + encodeURIComponent(txHash) : null;
-};
+export const explorerUrl = (network: string, txHash: string) => txExplorerUrl(network, txHash);
 
 /** "TXyz12…9abc": enough to recognise an address without showing it in full. */
 export const shortAddress = (a: string | null | undefined) => (!a ? "-" : a.length <= 14 ? a : `${a.slice(0, 6)}…${a.slice(-4)}`);

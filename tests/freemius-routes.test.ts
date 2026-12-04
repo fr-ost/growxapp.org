@@ -133,7 +133,7 @@ describe("POST /api/billing/card/confirm", () => {
     sync.mockResolvedValue({ status: "ok", orderId: "ord-1", userId: "user-1" });
     let r = await confirm.POST(post("/api/billing/card/confirm", { licenseId: "900" }));
     expect([r.status, await r.json()]).toEqual([200, { status: "ok", orderId: "ord-1" }]);
-    expect(sync).toHaveBeenCalledWith(expect.anything(), "900");
+    expect(sync).toHaveBeenCalledWith(expect.anything(), "900", { strictPayments: false });
     sync.mockResolvedValue({ status: "ok", orderId: "ord-9", userId: "someone-else" });
     r = await confirm.POST(post("/api/billing/card/confirm", { licenseId: 900 }));
     expect([r.status, await r.json()]).toEqual([202, { status: "pending" }]);
@@ -153,6 +153,8 @@ describe("GET /api/billing/card/redirect", () => {
     const r = await get("license_id=900&signature=abc");
     expect(sdk.checkout.processRedirect).toHaveBeenCalledWith("https://www.growxapp.org/api/billing/card/redirect?license_id=900&signature=abc", "https://www.growxapp.org");
     expect([r.status, r.headers.get("location")]).toEqual([303, "https://www.growxapp.org/checkout/ord-1"]);
+    // a payments.json hiccup after the purchase is applied must not send the buyer to /dashboard
+    expect(sync).toHaveBeenCalledWith(expect.anything(), "900", { strictPayments: false });
   });
   it("an invalid signature never syncs", async () => {
     sdk.checkout.processRedirect.mockResolvedValue(null);

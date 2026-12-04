@@ -4,6 +4,8 @@
 
 Migration: `supabase/migrations/20261121052111_admin_console.sql`. **Applied to production on 2026-11-21** (version `20261121052111`). It is additive: one append-only table (`admin_actions`) and four functions (`admin_list_users`, `admin_stats`, `admin_revoke_sessions`, `admin_log_action`), executable by the website server (service_role) only. No existing table, row or function changed. On a database without it (a fresh project or a new branch), the new pages show "could not be loaded", the account controls refuse with `console_not_installed` (nothing is changed), and `/api/health` lists `admin_actions` as missing.
 
+The referral migration (`20261204150000_referrals.sql`, docs/REFERRALS.md section 3) re-creates `admin_list_users` with a `bonus_active` flag (bonus days in force count as Premium in the directory and its filters; a trial wins) and `admin_log_action` with the withdrawal actions, which are audited even after the account is deleted.
+
 Pages (admins only; everyone else gets a 404). Every page has the same section tabs: Overview, Users, Gifts, Payments, X accounts, Early bird, Referrals, Withdrawals, Audit log (the Referrals and Withdrawals pages are described under "Referrals and withdrawals" below).
 * `/admin`: overview (users, new sign-ups, paid Premium, lifetime, gifts, trials, net and 30-day revenue, refunds to make, unconfirmed emails, suspended accounts, linked X accounts, active sessions, 14-day sign-up chart), newest users (with their country) and recent admin actions.
 * `/admin/users`: search by email (contains), exact user id or linked X username; filters (premium, trial, free, has paid, gift, unconfirmed, suspended, admins); newest first, 25 per page. A Country column shows each user's country (see "Country" below).

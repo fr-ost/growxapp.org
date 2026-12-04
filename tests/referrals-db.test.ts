@@ -168,7 +168,7 @@ const API = [
   "referral_freemius_reversal(text,text,text,bigint,text)", "referral_overview(uuid)", "referral_request_withdrawal(uuid,bigint,text,text)",
   "referral_cancel_withdrawal(uuid,uuid)", "referral_buy_plan(uuid,text,bigint,uuid)", "admin_list_withdrawals(uuid,text,integer,integer)",
   "admin_start_withdrawal(uuid,uuid)", "admin_release_withdrawal(uuid,uuid,text)", "admin_approve_withdrawal(uuid,uuid,text)",
-  "admin_reject_withdrawal(uuid,uuid,text)", "admin_correct_withdrawal(uuid,uuid,text,text)", "admin_cancel_referral(uuid,uuid,text)",
+  "admin_reject_withdrawal(uuid,uuid,text,text)", "admin_correct_withdrawal(uuid,uuid,text,text)", "admin_cancel_referral(uuid,uuid,text)",
   "admin_referral_overview(uuid,text,text,integer,integer)", "admin_user_referrals(uuid,uuid)",
 ];
 const INTERNAL = [
@@ -1136,7 +1136,9 @@ describe("withdrawals", () => {
   const cancel = (u: string, id: unknown) => rpc("public.referral_cancel_withdrawal($1::uuid, $2::uuid)", [u, id]);
   const start = (a: string, id: unknown) => rpc("public.admin_start_withdrawal($1::uuid, $2::uuid)", [a, id]);
   const approve = (a: string, id: unknown, tx: string) => rpc("public.admin_approve_withdrawal($1::uuid, $2::uuid, $3)", [a, id, tx]);
-  const reject = (a: string, id: unknown, reason = "address looks wrong") => rpc("public.admin_reject_withdrawal($1::uuid, $2::uuid, $3)", [a, id, reason]);
+  // expected: the status the admin acted on; by default the row's current status (a fresh view)
+  const reject = (a: string, id: unknown, reason = "address looks wrong", expected: string | null = null) =>
+    rpc("public.admin_reject_withdrawal($1::uuid, $2::uuid, $3, coalesce($4::text, (select status from public.withdrawal_requests where id = $2::uuid)))", [a, id, reason, expected]);
   const release = (a: string, id: unknown, reason = "not sent yet") => rpc("public.admin_release_withdrawal($1::uuid, $2::uuid, $3)", [a, id, reason]);
   const correct = (a: string, id: unknown, tx: string, reason = "funds were sent after all") => rpc("public.admin_correct_withdrawal($1::uuid, $2::uuid, $3, $4)", [a, id, tx, reason]);
   const endHold = (id: unknown) => db.query("update public.withdrawal_requests set hold_until = now() - interval '1 second' where id = $1", [id]);
@@ -1252,6 +1254,38 @@ describe("withdrawals", () => {
     expect(await num("select count(*) from public.admin_actions where target_user_id = $1 and action in ('withdrawal_reject','withdrawal_release','withdrawal_correct')", [u])).toBe(4);
   });
 
+  it("a reject from a stale view is refused: pending seen, another admin started it (state_changed, nothing written)", async () => {
+    const u = await user();
+    const a = await adminUser();
+    const b = await adminUser();
+    await fund(u, 3000);
+    const r = await request(u, 1000, "tron_usdt", TRON);
+    await endHold(r.id);
+    expect((await start(a, r.id)).status).toBe("started");
+    // B's page still shows pending, so B never saw the "No funds were sent" confirmation
+    expect(await reject(b, r.id, "address looks wrong", "pending")).toEqual({ status: "state_changed", current: "processing" });
+    expect(await statusOf(r.id)).toBe("processing");
+    expect(await num("select count(*) from public.balance_ledger where ref = $1", [`wdr:${r.id}`])).toBe(0);
+    expect(await num("select count(*) from public.withdrawal_events where withdrawal_id = $1 and action = 'rejected'", [r.id])).toBe(0);
+    expect(await num("select count(*) from public.admin_actions where action = 'withdrawal_reject' and target_user_id = $1", [u])).toBe(0);
+    expect((await balance(u)).available_minor).toBe(2000);
+    // with the confirmation (expected processing) it is rejected once
+    expect(await reject(b, r.id, "no funds were sent", "processing")).toEqual({ status: "rejected" });
+    expect(await num("select count(*) from public.balance_ledger where ref = $1", [`wdr:${r.id}`])).toBe(1);
+    expect((await balance(u)).available_minor).toBe(3000);
+    // a missing expected status never rejects
+    const r2 = await request(u, 1000, "tron_usdt", TRON);
+    expect(await rpc("public.admin_reject_withdrawal($1::uuid, $2::uuid, $3, null)", [b, r2.id, "address looks wrong"])).toEqual({ status: "state_changed", current: "pending" });
+    expect(await statusOf(r2.id)).toBe("pending");
+    // a released request (back to pending) seen as processing is refused too
+    await endHold(r2.id);
+    await start(a, r2.id);
+    expect(await release(a, r2.id)).toEqual({ status: "released" });
+    expect(await reject(b, r2.id, "no funds were sent", "processing")).toEqual({ status: "state_changed", current: "pending" });
+    expect(await statusOf(r2.id)).toBe("pending");
+    expect(await reject(b, r2.id, "address looks wrong", "pending")).toEqual({ status: "rejected" });
+  });
+
   it("admins cannot release or reject their own request; a request started, released and then canceled can still be recorded as paid", async () => {
     const a = await adminUser();
     const other = await adminUser();
@@ -1321,6 +1355,65 @@ describe("withdrawals", () => {
     expect(list.counts.paid).toBeGreaterThanOrEqual(2);
     await expect(rpc("public.admin_list_withdrawals($1::uuid, 'weird', 10, 0)", [a])).rejects.toThrow(/invalid_filter/);
     await expect(rpc("public.admin_list_withdrawals($1::uuid, 'all', 10, 0)", [u])).rejects.toThrow(/not_admin/);
+  });
+
+  it("a deleted account: flagged in the list, no payout starts, and reject, approve and correct still work and are audited", async () => {
+    const a = await adminUser();
+    const logged = async (u: string) => (await rows<{ action: string; admin_id: string }>(
+      "select action, admin_id from public.admin_actions where target_user_id = $1 order by id", [u])).map((x) => x.action);
+    const gone = async (u: string) => db.query("delete from auth.users where id = $1", [u]);   // cascades to the profile
+
+    // (1) pending when the account is deleted: listed with account_deleted, start refused, reject closes it (audited)
+    const u1 = await user();
+    await fund(u1, 3000);
+    const r1 = await request(u1, 1000, "tron_usdt", TRON);
+    await endHold(r1.id);
+    await gone(u1);
+    const list = await rpc<{ rows: { id: string; email: string | null; account_deleted: boolean; flags: { code: string }[] }[] }>(
+      "public.admin_list_withdrawals($1::uuid, 'open', 100, 0)", [a]);
+    const row = list.rows.find((x) => x.id === r1.id)!;
+    expect(row).toMatchObject({ email: null, account_deleted: true });
+    expect(row.flags[0].code).toBe("account_deleted");
+    expect(list.rows.filter((x) => x.id !== r1.id && x.account_deleted === false).length).toBe(list.rows.filter((x) => x.id !== r1.id).length);
+    expect(await start(a, r1.id)).toEqual({ status: "account_deleted" });
+    expect(await statusOf(r1.id)).toBe("pending");
+    expect(await num("select count(*) from public.withdrawal_events where withdrawal_id = $1 and action = 'started'", [r1.id])).toBe(0);
+    expect(await reject(a, r1.id, "account deleted")).toEqual({ status: "rejected" });
+    expect(await logged(u1)).toEqual(["withdrawal_reject"]);
+
+    // (2) started, then the account is deleted while funds are on the way: approve still books the payout (audited)
+    const u2 = await user();
+    await fund(u2, 3000);
+    const r2 = await request(u2, 1000, "eth_usdt", EVM);
+    await endHold(r2.id);
+    expect((await start(a, r2.id)).status).toBe("started");
+    await gone(u2);
+    expect(await approve(a, r2.id, txEvm())).toEqual({ status: "paid" });
+    expect(await logged(u2)).toEqual(["withdrawal_start", "withdrawal_paid"]);
+
+    // (3) started and released after the deletion (audited), then rejected
+    const u3 = await user();
+    await fund(u3, 3000);
+    const r3 = await request(u3, 1000, "tron_usdt", TRON);
+    await endHold(r3.id);
+    expect((await start(a, r3.id)).status).toBe("started");
+    await gone(u3);
+    expect(await release(a, r3.id)).toEqual({ status: "released" });
+    expect(await start(a, r3.id)).toEqual({ status: "account_deleted" });
+    expect(await reject(a, r3.id)).toEqual({ status: "rejected" });
+    expect(await logged(u3)).toEqual(["withdrawal_start", "withdrawal_release", "withdrawal_reject"]);
+
+    // (4) started and rejected by mistake, the account deleted, then the transfer is found: correct books it (audited)
+    const u4 = await user();
+    await fund(u4, 3000);
+    const r4 = await request(u4, 1000, "eth_usdt", EVM);
+    await endHold(r4.id);
+    expect((await start(a, r4.id)).status).toBe("started");
+    expect((await reject(a, r4.id)).status).toBe("rejected");
+    await gone(u4);
+    expect(await correct(a, r4.id, txEvm())).toEqual({ status: "corrected" });
+    expect(await logged(u4)).toEqual(["withdrawal_start", "withdrawal_reject", "withdrawal_correct"]);
+    expect(await ledger(u4)).toContainEqual(expect.objectContaining({ kind: "withdrawal_correction", amount_minor: -1000, ref: `wdc:${r4.id}` }));
   });
 });
 
@@ -1460,5 +1553,55 @@ describe("admin functions", () => {
     expect((await rpc("public.admin_log_action($1::uuid, $2::uuid, 'referral_cancel', 'r', '{}'::jsonb)", [a, u])).status).toBe("ok");
     expect((await rpc("public.admin_log_action($1::uuid, $2::uuid, 'suspend', 'r', '{}'::jsonb)", [a, u])).status).toBe("ok");
     await expect(rpc("public.admin_log_action($1::uuid, $2::uuid, 'revoke_sessions', 'r', '{}'::jsonb)", [a, u])).rejects.toThrow(/invalid_action/);
+    // no profile: the console actions stay not_found (404 in their routes); withdrawal actions are still audited
+    const ghost = uid();
+    expect(await rpc("public.admin_log_action($1::uuid, $2::uuid, 'suspend', 'r', '{}'::jsonb)", [a, ghost])).toEqual({ status: "not_found" });
+    expect(await rpc("public.admin_log_action($1::uuid, $2::uuid, 'referral_cancel', 'r', '{}'::jsonb)", [a, ghost])).toEqual({ status: "not_found" });
+    expect(await rpc("public.admin_log_action($1::uuid, null, 'withdrawal_reject', 'r', '{}'::jsonb)", [a])).toEqual({ status: "not_found" });
+    expect((await rpc("public.admin_log_action($1::uuid, $2::uuid, 'withdrawal_reject', 'r', '{}'::jsonb)", [a, ghost])).status).toBe("ok");
+    expect(await num("select count(*) from public.admin_actions where target_user_id = $1", [ghost])).toBe(1);
+  });
+
+  it("admin_list_users counts bonus days the way resolveEntitlement does (in force only; a trial wins)", async () => {
+    const a = await adminUser();
+    const tag = `dir${Date.now()}`;
+    const named = (n: string) => user({ email: `${tag}.${n}@example.com` });
+    const seg = (u: string, from: string, to: string, paused: string | null = null) =>
+      db.query(`insert into public.premium_extensions (user_id, starts_at, expires_at, paused_unused) values ($1, ${from}, ${to}, $2::interval)
+                on conflict (user_id) do update set starts_at = excluded.starts_at, expires_at = excluded.expires_at, paused_unused = excluded.paused_unused`, [u, paused]);
+    type Row = { id: string; trial_active: boolean; paid_active: boolean; gift_active: boolean; bonus_active: boolean };
+    const list = async (filter: string) =>
+      (await rpc<{ rows: Row[] }>("public.admin_list_users($1::uuid, $2, $3, 100, 0)", [a, tag, filter])).rows;
+    const ids = async (filter: string) => (await list(filter)).map((r) => r.id).sort();
+
+    const bonus = await named("bonus");                  // reward days with no plan: Premium from bonus days
+    await extend(bonus, 7);
+    const bought = await named("bought");                // Premium Yearly bought with balance
+    await fund(bought, 5000);
+    expect((await rpc("public.referral_buy_plan($1::uuid, 'PRO_YEARLY', 1499, $2::uuid)", [bought, uid()])).status).toBe("purchased");
+    const parked = await named("parked");                // a future segment grants nothing yet
+    await seg(parked, "now() + interval '1 day'", "now() + interval '8 days'");
+    const paused = await named("paused");                // an empty (paused) segment grants nothing
+    await seg(paused, "now()", "now()", "7 days");
+    const expired = await named("expired");
+    await seg(expired, "now() - interval '8 days'", "now() - interval '1 day'");
+    const life = await named("life");                    // lifetime with the days paused: paid, not bonus
+    await extend(life, 7);
+    await cryptoBuy(life, "PRO_LIFETIME");
+    expect(await pausedDays(life)).toBeCloseTo(7, 2);
+    const trial = await named("trial");                  // trial with a segment in force: the trial wins
+    expect((await rpc("public.start_account_trial($1::uuid, 14)", [trial])).status).toBe("started");
+    await seg(trial, "now() - interval '1 day'", "now() + interval '6 days'");
+
+    const all = new Map((await list("all")).map((r) => [r.id, r]));
+    expect(all.get(bonus)).toMatchObject({ bonus_active: true, paid_active: false, gift_active: false, trial_active: false });
+    expect(all.get(bought)).toMatchObject({ bonus_active: true, paid_active: false });
+    for (const u of [parked, paused, expired]) expect(all.get(u)).toMatchObject({ bonus_active: false, paid_active: false, trial_active: false });
+    expect(all.get(life)).toMatchObject({ bonus_active: false, paid_active: true });
+    expect(all.get(trial)).toMatchObject({ bonus_active: true, trial_active: true });
+
+    expect(await ids("premium")).toEqual([bonus, bought, life].sort());
+    expect(await ids("free")).toEqual([parked, paused, expired].sort());
+    expect(await ids("trial")).toEqual([trial]);
   });
 });

@@ -1,7 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { startAccountTrial } from "@/lib/trial/auto";
+import { cookies } from "next/headers";
+import { activateAccount, qualifiesForAutoTrial, startAccountTrial } from "@/lib/trial/auto";
+import { REFERRAL } from "@/config/referrals";
+import { activationNotice } from "@/components/referrals/format";
+import { REFERRAL_COOKIE } from "@/lib/referrals/cookies";
 import { startTrial } from "@/lib/trial/start";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -22,10 +26,16 @@ const TRIAL_MESSAGES = {
   error: "We could not start the trial. Please try again later.",
 } as const;
 
+const STARTED_TAIL = "It's linked to the first X account you run the autopilot with.";
+
 /**
  * Starts the one-time trial (accounts created before the automatic trial; new accounts get it by themselves). No X
  * account is needed: the database binds the trial to the first X account the account links, in practice at the first
  * autopilot run. The user id comes from the verified session only.
+ *
+ * A new account (qualifiesForAutoTrial) sees this button only when its activation at sign-in and the dashboard safety
+ * net both failed; it goes through activateAccount like every other first activation (docs/REFERRALS.md section 5.5),
+ * so the trusted sign-up code is attached and the friend's trial length applies. A refused code is said in the message.
  */
 export async function startTrialAction(): Promise<FormState> {
   const user = await getCurrentUser();
@@ -39,11 +49,40 @@ export async function startTrialAction(): Promise<FormState> {
     console.error(JSON.stringify({ event: "start_trial_unavailable", message: e instanceof Error ? e.message.slice(0, 120) : "unknown" }));
     return { message: `${TRIAL_MESSAGES.error} (reference: start_trial/not_configured)` };
   }
+  if (qualifiesForAutoTrial(user)) {
+    const a = await activateAccount(user);
+    switch (a.trial) {
+      case "started": {
+        revalidatePath("/dashboard");
+        try {
+          (await cookies()).delete(REFERRAL_COOKIE); // as the sign-in paths do once the trial started (section 5.2)
+        } catch {
+          // bookkeeping only
+        }
+        const days = a.referral === "attached" ? REFERRAL.friendTrialDays : TRIAL_DAYS;
+        const notice = a.referral && a.referral !== "attached" ? activationNotice(a.referral, null) : null;
+        return { ok: true, message: `Your ${days}-day Premium trial has started. ${STARTED_TAIL}${notice ? ` ${notice.text}` : ""}` };
+      }
+      case "already_used":
+        return { message: TRIAL_MESSAGES.already_used };
+      case "x_account_trial_used":
+        return { message: TRIAL_MESSAGES.username_already_used };
+      case "email_not_verified":
+        return { message: TRIAL_MESSAGES.email_not_verified };
+      case "not_installed":
+        return legacyStartTrial(user.id);
+      case "skipped":
+        break; // cannot happen after qualifiesForAutoTrial; the plain path below decides
+      default:
+        return { message: `${TRIAL_MESSAGES.error} (reference: activate_account)` };
+    }
+  }
+
   const r = await startAccountTrial(admin, user.id);
   switch (r.status) {
     case "started":
       revalidatePath("/dashboard");
-      return { ok: true, message: `Your ${TRIAL_DAYS}-day Premium trial has started. It's linked to the first X account you run the autopilot with.` };
+      return { ok: true, message: `Your ${TRIAL_DAYS}-day Premium trial has started. ${STARTED_TAIL}` };
     case "already_used":
       return { message: TRIAL_MESSAGES.already_used };
     case "x_account_trial_used":

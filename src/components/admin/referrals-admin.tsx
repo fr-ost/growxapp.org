@@ -43,6 +43,8 @@ export interface WithdrawalActionView {
   holdUntilLabel: string | null;
   /** The request belongs to the viewing admin: start, release, mark paid, reject and record as paid are all refused. */
   isSelf: boolean;
+  /** The requester's account was deleted: the balance is forfeited, so no payout starts (reject closes the request). */
+  accountDeleted?: boolean;
 }
 
 type Mode = "start" | "approve" | "release" | "reject" | "correct";
@@ -108,10 +110,19 @@ export function WithdrawalActions({ w }: { w: WithdrawalActionView }) {
           ? { action: "approve", txHash: txHash.trim() }
           : mode === "correct"
             ? { action: "correct", txHash: txHash.trim(), reason: reason.trim() }
-            : { action: mode, reason: reason.trim() };
+            : mode === "reject"
+              ? // the status this admin acted on: 'processing' only gets here with "No funds were sent" ticked (ready)
+                { action: "reject", reason: reason.trim(), expected: w.status === "processing" ? "processing" : "pending" }
+              : { action: mode, reason: reason.trim() };
     const r = await post(`/api/admin/withdrawals/${w.id}`, body);
     if (r.ok) {
       setMsg({ tone: "success", text: `${SUCCESS[mode]} Recorded in the audit log.` });
+      reset();
+      router.refresh();
+    } else if (r.json.status === "state_changed") {
+      // another administrator started (or settled) it since this page loaded: reload so the right controls show
+      // (for a started payout, the "No funds were sent" confirmation)
+      setMsg({ tone: "error", text: r.json.error?.message ?? "This request changed. Review it again." });
       reset();
       router.refresh();
     } else {
@@ -124,7 +135,7 @@ export function WithdrawalActions({ w }: { w: WithdrawalActionView }) {
   const hashValid = hashOk(w.network, txHash);
   const ready =
     mode === "start"
-      ? !w.onHold && !w.isSelf
+      ? !w.onHold && !w.isSelf && !w.accountDeleted
       : mode === "approve"
         ? hashValid
         : mode === "correct"
@@ -143,7 +154,7 @@ export function WithdrawalActions({ w }: { w: WithdrawalActionView }) {
   const confirmLabel: Record<Mode, string> = { start: "Start payout", approve: "Mark paid", release: "Release", reject: "Reject", correct: "Record as paid" };
 
   const buttons: { m: Mode; label: string; show: boolean }[] = [
-    { m: "start", label: "Start payout", show: w.status === "pending" && !w.isSelf },
+    { m: "start", label: "Start payout", show: w.status === "pending" && !w.isSelf && !w.accountDeleted },
     { m: "approve", label: "Mark paid", show: w.status === "processing" && !w.isSelf },
     { m: "release", label: "Release", show: w.status === "processing" && !w.isSelf },
     { m: "reject", label: "Reject", show: (w.status === "pending" || w.status === "processing") && !w.isSelf },
@@ -177,7 +188,10 @@ export function WithdrawalActions({ w }: { w: WithdrawalActionView }) {
       {w.isSelf && (w.status === "pending" || w.status === "processing" || w.correctable) ? (
         <Notice tone="info">This is your own request. Another administrator must handle it. While it is pending you can cancel it from your dashboard.</Notice>
       ) : null}
-      {w.status === "pending" && w.onHold ? (
+      {w.accountDeleted && w.status === "pending" && !w.isSelf ? (
+        <Notice tone="warn">This account was deleted: its balance is forfeited. Reject the request instead of paying it.</Notice>
+      ) : null}
+      {w.status === "pending" && w.onHold && !w.accountDeleted ? (
         <p className="text-sm text-text-2">New address: the payout can start after {w.holdUntilLabel ?? "the wait"}.</p>
       ) : null}
       {visible.length ? (

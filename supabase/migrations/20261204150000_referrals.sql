@@ -1658,6 +1658,9 @@ $$;
 
 -- ================================================================ 8. admin (4.10)
 -- Same signature and body as 20261121052111_admin_console.sql, with the six referral actions in the allowlist.
+-- The withdrawal_* actions are logged even when the target's profile is gone: withdrawal_requests and
+-- admin_actions.target_user_id have no FK (history survives deletion), and a reject or a correction on a deleted
+-- account must still reach the audit log. The console actions keep not_found (their routes answer 404).
 create or replace function public.admin_log_action(p_admin uuid, p_target uuid, p_action text, p_reason text, p_details jsonb default '{}'::jsonb)
 returns jsonb
 language plpgsql
@@ -1675,7 +1678,9 @@ begin
     raise exception 'invalid_action' using errcode = '22023';
   end if;
   if v_reason is not null and length(v_reason) > 500 then raise exception 'reason_too_long' using errcode = '22023'; end if;
-  if p_target is null or not exists (select 1 from public.profiles where id = p_target) then
+  if p_target is null
+     or (p_action not in ('withdrawal_start', 'withdrawal_release', 'withdrawal_paid', 'withdrawal_reject', 'withdrawal_correct')
+         and not exists (select 1 from public.profiles where id = p_target)) then
     return jsonb_build_object('status', 'not_found');
   end if;
   insert into public.admin_actions (admin_id, target_user_id, action, reason, details)
@@ -1733,7 +1738,10 @@ begin
                                          or exists (select 1 from public.withdrawal_events e
                                                      where e.withdrawal_id = f.id and e.action = 'started')),
                      'available_minor', (public.referral_balance_of(f.user_id) ->> 'available_minor')::bigint,
-                     'flags', public.referral_referrer_flags(f.user_id)
+                     'account_deleted', pu.id is null,
+                     'flags', case when pu.id is null then jsonb_build_array(jsonb_build_object('code', 'account_deleted',
+                                     'detail', 'The account was deleted; its balance is forfeited. Reject the request')) else '[]'::jsonb end
+                              || public.referral_referrer_flags(f.user_id)
                               || case when f.first_address then jsonb_build_array(jsonb_build_object('code', 'new_address',
                                         'detail', 'First payout to this address on this network')) else '[]'::jsonb end
                               || case when exists (select 1 from public.withdrawal_requests o
@@ -1771,6 +1779,11 @@ begin
   select * into v_w from public.withdrawal_requests where id = p_id for update;
   if v_w.status <> 'pending' then
     return jsonb_build_object('status', 'not_pending');
+  end if;
+  -- a deleted account's balance is forfeited (1.11): no payout starts. Reject closes the request; approve and correct
+  -- stay open because they book funds already sent.
+  if not exists (select 1 from public.profiles where id = v_w.user_id) then
+    return jsonb_build_object('status', 'account_deleted');
   end if;
   if v_w.hold_until > now() then
     return jsonb_build_object('status', 'on_hold', 'hold_until', v_w.hold_until);
@@ -1873,7 +1886,9 @@ begin
 end;
 $$;
 
-create or replace function public.admin_reject_withdrawal(p_admin uuid, p_id uuid, p_reason text)
+-- p_expected_status: the status the admin acted on ('processing' only with the "No funds were sent" confirmation).
+drop function if exists public.admin_reject_withdrawal(uuid, uuid, text);
+create or replace function public.admin_reject_withdrawal(p_admin uuid, p_id uuid, p_reason text, p_expected_status text)
 returns jsonb
 language plpgsql
 security definer
@@ -1899,8 +1914,13 @@ begin
   if v_w.status not in ('pending', 'processing') then
     return jsonb_build_object('status', 'not_pending');
   end if;
+  -- a stale view of a request another admin started (or released) since is refused and nothing is written, so a
+  -- processing request is never rejected without the "No funds were sent" confirmation
+  if p_expected_status is null or v_w.status <> p_expected_status then
+    return jsonb_build_object('status', 'state_changed', 'current', v_w.status);
+  end if;
   update public.withdrawal_requests set status = 'rejected', reject_reason = v_reason, decided_at = now(), decided_by = p_admin
-   where id = p_id and status in ('pending', 'processing');
+   where id = p_id and status = v_w.status;
   insert into public.balance_ledger (user_id, kind, amount_minor, available_at, ref, withdrawal_id)
   values (v_w.user_id, 'withdrawal_return', v_w.amount_minor, now(), 'wdr:' || p_id, p_id);
   insert into public.withdrawal_events (withdrawal_id, user_id, admin_id, action, amount_minor, network, reason)
@@ -2157,6 +2177,79 @@ begin
                                                           'available_minor', v_balance -> 'available_minor'),
                             'ledger', v_ledger, 'withdrawals', v_withdrawals, 'bonus', v_bonus, 'bonus_events', v_events,
                             'flags', public.referral_referrer_flags(p_user));
+end;
+$$;
+
+-- The user directory: SAME signature and body as 20261121052111_admin_console.sql, plus bonus_active (a segment of
+-- premium_extensions in force now: starts_at <= now() < expires_at; a parked future segment or one paused under a
+-- lifetime, starts_at = expires_at, does not count). The filters follow resolveEntitlement: bonus days give Premium
+-- only when nothing else does, and an active trial wins over them, so 'premium' counts bonus_active without a trial,
+-- 'trial' is unchanged and 'free' excludes bonus_active.
+create or replace function public.admin_list_users(p_admin uuid, p_query text, p_filter text, p_limit integer, p_offset integer)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  v_q text := lower(btrim(coalesce(p_query, '')));
+  v_x text;
+  v_filter text := coalesce(nullif(p_filter, ''), 'all');
+  v_limit integer := least(greatest(coalesce(p_limit, 25), 1), 100);
+  v_offset integer := greatest(coalesce(p_offset, 0), 0);
+  v_total integer;
+  v_rows jsonb;
+begin
+  if not public._is_admin(p_admin) then raise exception 'not_admin' using errcode = '42501'; end if;
+  if v_filter not in ('all', 'premium', 'trial', 'free', 'paid', 'gift', 'unconfirmed', 'suspended', 'admins') then
+    raise exception 'invalid_filter' using errcode = '22023';
+  end if;
+  if length(v_q) > 320 then raise exception 'query_too_long' using errcode = '22023'; end if;
+  v_x := ltrim(v_q, '@');
+
+  with base as (
+    select u.id, u.email, u.created_at, u.last_sign_in_at, u.email_confirmed_at, u.banned_until,
+           coalesce(u.raw_app_meta_data -> 'providers', '[]'::jsonb) as providers,
+           exists (select 1 from public.trials t where t.user_id = u.id and t.status = 'active' and t.expires_at > now()) as trial_active,
+           exists (select 1 from public.trials t where t.user_id = u.id) as trial_used,
+           exists (select 1 from public.subscriptions s where s.user_id = u.id and s.access_revoked_at is null
+                     and ((s.plan = 'PRO_LIFETIME' and s.status = 'active')
+                          or (s.status in ('active', 'past_due') and s.current_period_end > now()))) as paid_active,
+           exists (select 1 from public.premium_gifts g where g.user_id = u.id and g.status = 'active'
+                     and (g.expires_at is null or g.expires_at > now())) as gift_active,
+           exists (select 1 from public.premium_extensions e where e.user_id = u.id
+                     and e.starts_at <= now() and e.expires_at > now()) as bonus_active,
+           (select count(*) from public.payments p where p.user_id = u.id and p.status = 'succeeded')::integer as payments,
+           coalesce((select jsonb_agg(b.username order by b.created_at) from public.x_account_bindings b
+                      where b.user_id = u.id and b.status = 'active'), '[]'::jsonb) as x_accounts,
+           exists (select 1 from public.admins a where a.user_id = u.id) as is_admin
+      from auth.users u
+     where v_q = ''
+        or position(v_q in lower(coalesce(u.email, ''))) > 0
+        or u.id::text = v_q
+        or (v_x <> '' and exists (select 1 from public.x_account_bindings b
+                                   where b.user_id = u.id and position(v_x in b.normalized_username) > 0))
+  ), filtered as (
+    select * from base
+     where case v_filter
+             when 'premium' then paid_active or gift_active or (bonus_active and not trial_active)
+             when 'trial' then trial_active and not paid_active and not gift_active
+             when 'free' then not trial_active and not paid_active and not gift_active and not bonus_active
+             when 'paid' then payments > 0
+             when 'gift' then gift_active
+             when 'unconfirmed' then email_confirmed_at is null
+             when 'suspended' then banned_until is not null and banned_until > now()
+             when 'admins' then is_admin
+             else true
+           end
+  )
+  select (select count(*) from filtered)::integer,
+         coalesce((select jsonb_agg(to_jsonb(f) order by f.created_at desc, f.id)
+                     from (select * from filtered order by created_at desc, id limit v_limit offset v_offset) f), '[]'::jsonb)
+    into v_total, v_rows;
+
+  return jsonb_build_object('status', 'ok', 'total', v_total, 'limit', v_limit, 'offset', v_offset, 'rows', v_rows);
 end;
 $$;
 
@@ -2493,11 +2586,12 @@ revoke all on function public.admin_list_withdrawals(uuid, text, integer, intege
 revoke all on function public.admin_start_withdrawal(uuid, uuid) from public, anon, authenticated;
 revoke all on function public.admin_release_withdrawal(uuid, uuid, text) from public, anon, authenticated;
 revoke all on function public.admin_approve_withdrawal(uuid, uuid, text) from public, anon, authenticated;
-revoke all on function public.admin_reject_withdrawal(uuid, uuid, text) from public, anon, authenticated;
+revoke all on function public.admin_reject_withdrawal(uuid, uuid, text, text) from public, anon, authenticated;
 revoke all on function public.admin_correct_withdrawal(uuid, uuid, text, text) from public, anon, authenticated;
 revoke all on function public.admin_cancel_referral(uuid, uuid, text) from public, anon, authenticated;
 revoke all on function public.admin_referral_overview(uuid, text, text, integer, integer) from public, anon, authenticated;
 revoke all on function public.admin_user_referrals(uuid, uuid) from public, anon, authenticated;
+revoke all on function public.admin_list_users(uuid, text, text, integer, integer) from public, anon, authenticated;
 revoke all on function public.admin_log_action(uuid, uuid, text, text, jsonb) from public, anon, authenticated;
 revoke all on function public.billing_apply(text, text, text, timestamptz, jsonb) from public, anon, authenticated;
 
@@ -2518,11 +2612,12 @@ grant execute on function public.admin_list_withdrawals(uuid, text, integer, int
 grant execute on function public.admin_start_withdrawal(uuid, uuid) to service_role;
 grant execute on function public.admin_release_withdrawal(uuid, uuid, text) to service_role;
 grant execute on function public.admin_approve_withdrawal(uuid, uuid, text) to service_role;
-grant execute on function public.admin_reject_withdrawal(uuid, uuid, text) to service_role;
+grant execute on function public.admin_reject_withdrawal(uuid, uuid, text, text) to service_role;
 grant execute on function public.admin_correct_withdrawal(uuid, uuid, text, text) to service_role;
 grant execute on function public.admin_cancel_referral(uuid, uuid, text) to service_role;
 grant execute on function public.admin_referral_overview(uuid, text, text, integer, integer) to service_role;
 grant execute on function public.admin_user_referrals(uuid, uuid) to service_role;
+grant execute on function public.admin_list_users(uuid, text, text, integer, integer) to service_role;
 grant execute on function public.admin_log_action(uuid, uuid, text, text, jsonb) to service_role;
 grant execute on function public.billing_apply(text, text, text, timestamptz, jsonb) to service_role;
 

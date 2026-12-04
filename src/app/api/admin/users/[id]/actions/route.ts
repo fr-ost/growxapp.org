@@ -4,6 +4,7 @@ import { isAdmin, requireAdmin } from "@/lib/admin/auth";
 import { errorResponse, jsonResponse } from "@/lib/api/guards";
 import { requestOrigin } from "@/lib/origin";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { UNTRUSTED_APP_KEY } from "@/lib/referrals/metadata";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +21,13 @@ type Body = z.infer<typeof body>;
 
 /** Long enough to mean "until an admin lifts it" (Supabase Auth takes a Go duration). */
 const SUSPEND_DURATION = "876000h";
+
+/**
+ * Set with every admin confirmation or email change: the address was not proven by the sign-up link, so a referral code
+ * in the sign-up metadata (possibly planted by someone who pre-registered the address) is never used
+ * (docs/REFERRALS.md section 5.5). GoTrue merges app_metadata, so other keys stay; users cannot write app_metadata.
+ */
+const VOID_SIGNUP_CODE = { [UNTRUSTED_APP_KEY]: true } as const;
 
 /**
  * POST /api/admin/users/:userId/actions : account controls for administrators.
@@ -84,7 +92,7 @@ export async function POST(request: NextRequest, ctx: { params: Promise<{ id: st
     }
     case "confirm_email": {
       if (target.user.email_confirmed_at) return errorResponse(409, "already_confirmed", "This email address is already confirmed.");
-      const { error } = await admin.auth.admin.updateUserById(id, { email_confirm: true });
+      const { error } = await admin.auth.admin.updateUserById(id, { email_confirm: true, app_metadata: VOID_SIGNUP_CODE });
       if (error) return errorResponse(503, "unavailable", "Could not confirm the email. Try again.");
       return done();
     }
@@ -99,7 +107,7 @@ export async function POST(request: NextRequest, ctx: { params: Promise<{ id: st
       if (email && b.email === email.toLowerCase()) return errorResponse(409, "unchanged", "That is already the account's email.");
       const { data: found } = await admin.rpc("admin_find_user", { p_admin: auth.user.id, p_email: b.email });
       if ((found as { status?: string } | null)?.status === "ok") return errorResponse(409, "email_taken", "Another GrowX account already uses that email.");
-      const { error } = await admin.auth.admin.updateUserById(id, { email: b.email, email_confirm: true });
+      const { error } = await admin.auth.admin.updateUserById(id, { email: b.email, email_confirm: true, app_metadata: VOID_SIGNUP_CODE });
       if (error) return errorResponse(error.status === 422 ? 409 : 503, error.status === 422 ? "email_taken" : "unavailable", "Could not change the email.");
       return done({ from: email, to: b.email });
     }

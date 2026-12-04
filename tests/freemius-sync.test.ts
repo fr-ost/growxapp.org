@@ -166,6 +166,20 @@ describe("Freemius payments: paging, errors and referral commission", () => {
     expect(GET).toHaveBeenCalledWith("/products/{product_id}/users/{user_id}/payments.json", { params: { path: { product_id: 21000, user_id: 7 }, query: { count: 50, offset: 0 } } });
   });
 
+  it("buyer-facing callers (strictPayments false): a payments.json failure after the purchase is applied still answers ok", async () => {
+    paymentsStatus = 429;
+    const { admin, effects, calls } = fakeAdmin();
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    const r = await syncFreemiusLicense(admin, "900", { strictPayments: false });
+    expect(r).toMatchObject({ status: "ok", orderId: "ord-1", userId: "user-1", results: { payment: "applied", payments: "unavailable" } });
+    expect(effects().map((e) => (e.p_effect as { kind: string }).kind)).toEqual(["payment"]);
+    expect(calls.filter((c) => c[0].startsWith("referral_"))).toHaveLength(0);
+    expect(log.mock.calls.map((c) => String(c[0])).filter((l) => l.includes("freemius_payments_unavailable"))).toEqual([JSON.stringify({ event: "freemius_payments_unavailable", license_id: "900" })]);
+    log.mockRestore();
+    // the default (webhooks) still throws, so Freemius retries
+    await expect(syncFreemiusLicense(fakeAdmin().admin, "900")).rejects.toThrow(/freemius_payments_failed/);
+  });
+
   it("pages until a short page (50 per page) and uses every page", async () => {
     payments = Array.from({ length: 53 }, (_, i) => ({ id: `p${i}`, license_id: "900", type: "payment", gross: 2.99, environment: 0, currency: "usd", created: "2026-12-02T10:00:00Z" }));
     const { admin, calls } = fakeAdmin();
@@ -251,6 +265,13 @@ describe("reconcileFreemiusOrder", () => {
     await reconcileFreemiusOrder(b.admin, { product: "PRO_LIFETIME", provider_ref: null, created_at: "2026-12-02T09:58:00Z" }, "buyer@example.com");
     expect(sdk.purchase.retrievePurchasesByEmail).toHaveBeenCalledWith("buyer@example.com");
     expect(sdk.purchase.retrievePurchase.mock.calls.map((c) => c[0])).toEqual(["900"]);
+  });
+
+  it("is lenient about the payments fetch (the order poll is buyer-facing)", async () => {
+    paymentsStatus = 503;
+    const a = fakeAdmin();
+    await expect(reconcileFreemiusOrder(a.admin, { product: "PRO_LIFETIME", provider_ref: "900", created_at: "2026-12-02T09:00:00Z" }, "buyer@example.com")).resolves.toBeUndefined();
+    expect(a.effects()).toHaveLength(1);
   });
 });
 

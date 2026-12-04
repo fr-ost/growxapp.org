@@ -111,7 +111,8 @@ describe("actions", () => {
   });
   it("confirm email marks it confirmed, and refuses when it already is", async () => {
     expect((await call(USER, { action: "confirm_email", reason: "Verified by support" })).status).toBe(200);
-    expect(updateUserById).toHaveBeenCalledWith(USER, { email_confirm: true });
+    // The admin confirmation also voids a referral code in the sign-up metadata (docs/REFERRALS.md 5.5).
+    expect(updateUserById).toHaveBeenCalledWith(USER, { email_confirm: true, app_metadata: { growx_referral_untrusted: true } });
     getUserById.mockResolvedValueOnce({ data: { user: { id: USER, email: "u@example.com", email_confirmed_at: "2026-01-01" } }, error: null });
     expect((await call(USER, { action: "confirm_email", reason: "again" })).status).toBe(409);
   });
@@ -121,7 +122,7 @@ describe("actions", () => {
   });
   it("changes the email only when no other account uses it, and logs from/to", async () => {
     expect((await call(USER, { action: "change_email", reason: "Ticket 77", email: "New@Example.com" })).status).toBe(200);
-    expect(updateUserById).toHaveBeenCalledWith(USER, { email: "new@example.com", email_confirm: true });
+    expect(updateUserById).toHaveBeenCalledWith(USER, { email: "new@example.com", email_confirm: true, app_metadata: { growx_referral_untrusted: true } });
     expect(loggedActions()[0]).toMatchObject({ p_action: "change_email", p_details: { from: "u@example.com", to: "new@example.com" } });
 
     rpc.mockImplementation(async (fn: string) => ({ data: fn === "admin_find_user" ? { status: "ok", user_id: "someone-else" } : { status: "ok" }, error: null }));

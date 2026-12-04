@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
   try {
     const info = await getFreemius().checkout.processRedirect(request.url, site.url);
     if (!info?.license_id) return to("/dashboard?card=unverified");
-    const r = await syncFreemiusLicense(createAdminClient(), info.license_id);
+    const r = await syncFreemiusLicense(createAdminClient(), info.license_id, { strictPayments: false });
     return to(r.status === "ok" ? `/checkout/${r.orderId}` : "/dashboard");
   } catch (e) {
     console.error(JSON.stringify({ event: "freemius_redirect_failed", message: e instanceof Error ? e.message.slice(0, 160) : "unknown" }));

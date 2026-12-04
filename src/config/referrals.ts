@@ -60,6 +60,18 @@ export const isPayoutNetwork = (v: unknown): v is PayoutNetworkId => typeof v ==
 
 export const payoutNetwork = (id: string): PayoutNetworkInfo | undefined => PAYOUT_NETWORKS.find((n) => n.id === id);
 
+/**
+ * Explorer link for a payout transaction, or null for an unknown network. The stored tx_hash keeps what the admin
+ * entered (trimmed, docs/REFERRALS.md section 7); a TRON id may carry a 0x prefix that Tronscan does not resolve, so the
+ * link uses the bare id for the tron family. EVM hashes keep their 0x. The hash is URL-encoded.
+ */
+export const txExplorerUrl = (network: string, txHash: string): string | null => {
+  const n = payoutNetwork(network);
+  if (!n) return null;
+  const hash = txHash.trim();
+  return n.explorerTx + encodeURIComponent(n.family === "tron" ? hash.replace(/^0x/i, "") : hash);
+};
+
 /** Plans a referral balance can buy, at the regular price from getBillable(). */
 export const BALANCE_PLANS = ["PRO_MONTHLY", "PRO_YEARLY"] as const;
 export type BalancePlan = (typeof BALANCE_PLANS)[number];

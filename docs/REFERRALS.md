@@ -185,7 +185,10 @@ TS only: `cookieDays: 60` (gx_ref), `seenCookieDays: 365`, `seenMax: 5` (gx_seen
 - `PAYOUT_NETWORKS`: `{ id, label, asset, family: 'evm' | 'tron' | 'solana', explorerTx }[]` with labels exactly
   "USDT on TRON (TRC20)", "USDT on BNB Smart Chain (BEP20)", "USDC on Base", "USDT on Solana", "USDT on Ethereum
   (ERC20)" and explorer prefixes `https://tronscan.org/#/transaction/`, `https://bscscan.com/tx/`,
-  `https://basescan.org/tx/`, `https://solscan.io/tx/`, `https://etherscan.io/tx/`.
+  `https://basescan.org/tx/`, `https://solscan.io/tx/`, `https://etherscan.io/tx/`. Every transaction link (user
+  dashboard, admin withdrawals, admin user page) comes from `txExplorerUrl(network, txHash)`: prefix plus the
+  URL-encoded hash, with a leading `0x`/`0X` dropped for the tron family only (the stored `tx_hash` keeps what the admin
+  entered; Tronscan ids are bare hex). EVM hashes keep their `0x`.
 - `BALANCE_PLANS = ["PRO_MONTHLY", "PRO_YEARLY"] as const`.
 - `RESERVED_REFERRAL_NAMES` (exact names) and `RESERVED_REFERRAL_SUBSTRINGS` (`GROWX`, `XFOLLOW`): the TS mirror of
   the SQL reserved lists (not the offensive list, not the auto-code pattern). The test pins both directions.
@@ -221,7 +224,13 @@ Also in the migration:
 - Index `x_account_binding_events (normalized_username)` for check 2.
 - `admin_actions_action_check` and `admin_log_action`'s allowlist (re-created with the same signature, body from
   20261121052111_admin_console.sql) gain `withdrawal_start`, `withdrawal_release`, `withdrawal_paid`,
-  `withdrawal_reject`, `withdrawal_correct`, `referral_cancel`.
+  `withdrawal_reject`, `withdrawal_correct`, `referral_cancel`. For the five `withdrawal_*` actions it skips the
+  profile-exists check (only a non-null target is required): withdrawal requests and `admin_actions.target_user_id`
+  have no FK, so an action on a deleted account's request is still audited. Every other action keeps `not_found`.
+- `admin_list_users` (re-created with the same signature, body from 20261121052111_admin_console.sql) gains
+  `bonus_active` (a `premium_extensions` segment in force now: `starts_at <= now() < expires_at`, so parked, paused
+  and expired segments do not count). Filters follow resolveEntitlement, where a trial wins over bonus days: premium =
+  paid or gift or (bonus and not trial); free = none of trial, paid, gift, bonus; trial unchanged.
 
 Ledger `ref` per kind (unique `(kind, ref)`):
 
@@ -576,22 +585,31 @@ action of section 3.
   pending | processing | paid | rejected | canceled (`invalid_filter` otherwise; open = pending + processing) ->
   `{status:'ok', total, counts:{pending, processing, paid, rejected, canceled}, rows:[{id, user_id, email,
   amount_minor, network, address, status, first_address, hold_until, created_at, started_at, started_by_email,
-  decided_at, decided_by_email, tx_hash, reject_reason, correctable, available_minor, flags:[{code, detail}]}]}`
-  (`correctable`: admin_correct_withdrawal's rule below). Flags:
+  decided_at, decided_by_email, tx_hash, reject_reason, correctable, available_minor, account_deleted,
+  flags:[{code, detail}]}]}` (`correctable`: admin_correct_withdrawal's rule below; `account_deleted`: the requester
+  has no profile any more). Flags: `account_deleted` first when the account is gone, then
   `referral_referrer_flags(user)` plus `new_address` (first_address) and `shared_address` (another user has a request
-  with the same `address_key`).
+  with the same `address_key`). Counts and the open badge still include a deleted account's open request: it needs
+  closing by reject.
 - `admin_start_withdrawal(p_admin uuid, p_id uuid)` -> started (`network`, `address`, `amount_minor`,
-  `available_minor`) | not_found | not_pending | on_hold (`hold_until`) | self. Sets `processing`, `started_at`,
-  `started_by`; event `started`.
+  `available_minor`) | not_found | not_pending | account_deleted | on_hold (`hold_until`) | self. Sets `processing`,
+  `started_at`, `started_by`; event `started`. `account_deleted` (checked after the lock, before the hold): the
+  requester's profile is gone, the balance is forfeited (1.11), nothing changes. Release, approve, reject and correct
+  stay allowed on a deleted account (approve and correct book funds already sent) and are audited.
 - `admin_release_withdrawal(p_admin uuid, p_id uuid, p_reason text)` -> released | not_found | self | not_processing |
   reason_required. Back to `pending` (clears `started_*`); event `released`. Only when no funds were sent (UI
   confirm).
 - `admin_approve_withdrawal(p_admin uuid, p_id uuid, p_tx_hash text)` -> paid | not_found | not_processing | self |
   invalid_tx_hash | tx_hash_used. Only from `processing`. Sets `tx_hash` (trimmed), `tx_key`, `decided_*`; event
   `paid`.
-- `admin_reject_withdrawal(p_admin uuid, p_id uuid, p_reason text)` -> rejected | not_found | self | not_pending
-  (already paid, rejected or canceled) | reason_required. From `pending` or `processing`; ledger `wdr:<id>`; event `rejected`
-  (reason = the admin's reason). The UI requires "No funds were sent" for a processing request.
+- `admin_reject_withdrawal(p_admin uuid, p_id uuid, p_reason text, p_expected_status text)` -> rejected | not_found |
+  self | not_pending (already paid, rejected or canceled) | state_changed (`current`: the row's status) |
+  reason_required. From `pending` or `processing`, and only when the row (re-read under the lock) is still in
+  `p_expected_status`, the status the admin acted on; otherwise `state_changed` and nothing is written. Ledger
+  `wdr:<id>`; event `rejected` (reason = the admin's reason). The UI requires "No funds were sent" for a processing
+  request and sends `expected: 'processing'` only with that tick, so a reject from a stale 'pending' view of a request
+  another admin has started is refused (409 state_changed; the UI reloads and shows the processing controls with the
+  checkbox). The old 3-argument function is dropped.
 - `admin_correct_withdrawal(p_admin uuid, p_id uuid, p_tx_hash text, p_reason text)` -> corrected | not_found |
   not_correctable | self | invalid_tx_hash | tx_hash_used | reason_required. Accepts a `rejected` or `canceled`
   request that was ever started (`started_at` not null, or a `started` row in the append-only `withdrawal_events`,
@@ -757,10 +775,15 @@ export async function ensureAutoTrial(user: UserLike | null | undefined, opts?: 
   planted by pre-registering someone's address is ignored (log `referral_metadata_ignored`, no user data). A password
   reset (recovery link) also confirms an unconfirmed address and leaves `confirmation_sent_at` alone, so the metadata
   is also untrusted when `user.recovery_sent_at` is set and is not more than 5 seconds after `user.email_confirmed_at`
-  (or the address is still unconfirmed): the reset confirmed the address, not the sign-up link. The check lives in
+  (or the address is still unconfirmed): the reset confirmed the address, not the sign-up link. An administrator
+  confirmation or email change (admin console `confirm_email` / `change_email`, src/app/api/admin/users/[id]/actions)
+  voids the sign-up code: the same `updateUserById` call sets `app_metadata.growx_referral_untrusted = true` (only
+  the service role can write app_metadata; GoTrue merges it), and the metadata is then never trusted, whatever comes
+  next (a reset, a password sign-in by whoever pre-registered the address, a Google link). The check lives in
   `metadataTrusted`, so every caller gets it. There is no rule on how long after `confirmation_sent_at` the address
-  is confirmed (real users confirm hours later). Accepted costs: a real user who submits the sign-up form twice, or
-  whose first sign-in is a password reset, loses the typed code and uses late entry. Honest limit: a victim who clicks
+  is confirmed (real users confirm hours later). Accepted costs: a real user who submits the sign-up form twice,
+  whose first sign-in is a password reset, or whose address support confirmed, loses the typed code and uses late
+  entry. Honest limit: a victim who clicks
   the sign-up confirmation email the attacker triggered cannot be told apart from a real sign-up (the attacker then
   also knows that account's password, a GoTrue pre-registration risk larger than the referral). A Google takeover of
   an unconfirmed account drops the email identity, so its metadata is ignored too.
@@ -780,7 +803,12 @@ export async function ensureAutoTrial(user: UserLike | null | undefined, opts?: 
   `activateAccount`; the dashboard page uses `activateAccount(user)` through `dashboardSafetyNet`
   (src/app/dashboard/safety-net.ts) and, when it started the trial, reloads the entitlement AND the referral overview
   before rendering (so the late-entry box, the step note and the X accounts warning never show for a code it just
-  attached); `/api/entitlement` uses `ensureAutoTrial(user, { attach: false })`.
+  attached); the dashboard Start button (`startTrialAction`, shown to a new account only when both of those failed)
+  uses `activateAccount(user)` for a `qualifiesForAutoTrial` account: the success message names
+  `REFERRAL.friendTrialDays` when the referral is `attached`, adds the `activationNotice` text for any other notice
+  status, deletes `gx_ref` once started, and `unavailable` is an error with reference `activate_account` (plain
+  `start_account_trial` and the legacy flow stay for accounts created before AUTO_TRIAL_FROM and for `not_installed`);
+  `/api/entitlement` uses `ensureAutoTrial(user, { attach: false })`.
 
 ### 5.6 Late entry
 Dashboard form (shown while `late_entry.open`, near the top of the dashboard, section 6), pre-filled from `gx_ref`,
@@ -811,15 +839,21 @@ tests/api-entitlement.test.ts and tests/x-accounts-api.test.ts pass unchanged wi
   - Stop rule: stop when a page has fewer than 50 rows, as the SDK's `iterateAll` does; at most 10 pages; dedupe by
     id. Reaching 10 full pages logs `freemius_payments_page_cap` and continues with what it has (everything
     downstream is idempotent).
-  - The thrown error fails the sync, so the webhook answers 500 and Freemius retries; the confirm, redirect and poll
-    routes already handle a thrown sync. This also fixes the existing silent skip of access-revoking refunds.
+  - The thrown error fails the sync, so the webhook answers 500 and Freemius retries. This also fixes the existing
+    silent skip of access-revoking refunds. The fetch runs after the payment and subscription effects are applied, so
+    the buyer-facing callers (card confirm, card redirect, and the order poll via `reconcileFreemiusOrder`) call
+    `syncFreemiusLicense(admin, id, { strictPayments: false })`: a failed fetch logs `freemius_payments_unavailable`
+    (license id only), sets `results.payments = 'unavailable'` and still returns status ok with the order id (the
+    redirect lands on /checkout/<orderId>, not /dashboard). The webhook keeps the default (strict), so its retry
+    records the refunds and commission.
   - The fetched list is used once for both loops, filtered by `license_id`: (1) charges: type `payment`, `gross > 0`,
     `environment !== 1` -> `recordFreemiusCharge({ paymentId: p.id, baseMinor: toMinor(p.gross), currency, chargedAt:
     p.created })`; (2) the existing adjustment loop (REVERSALS map unchanged: refund, chargeback, lost_dispute;
     `disputed` and `won_dispute` ignored) plus `recordFreemiusReversal({ paymentId: p.id, boundPaymentId:
     p.bound_payment_id, amountMinor: toMinor(p.gross), kind })` (skipped and logged without `bound_payment_id`).
     Charges run before reversals.
-  - "Never fails the sync" applies ONLY to referral RPC errors (logged); fetch errors must fail it.
+  - "Never fails the sync" applies ONLY to referral RPC errors (logged); fetch errors must fail it (strict mode, the
+    webhook).
 
 ### 5.9 Entitlement
 - `loadEntitlement` also reads `premium_extensions` as an array read like gifts:
@@ -876,9 +910,10 @@ friends list (label, joined date, status) with these labels:
 No per-friend commission. "You joined with code X" when referred. Lifetime note: "Lifetime accounts earn commission,
 not days."
 
-**Bonus days**: in the plan summary, "+{n} bonus days" under "Premium until"; while a trial runs: "Your trial ends
-{trial end}. Your bonus days follow: Premium until {bonus end}."; a parked segment shows "Bonus days start on
-{starts_at}". Note line: "Bonus days are used after your current paid plan, trial or gift ends." With an active
+**Bonus days**: in the plan summary, "+{n} bonus days" under "Premium until"; while a trial runs and the segment starts when it
+ends (`starts_at` within a minute of the trial end): "Your trial ends {trial end}. Your bonus days follow: Premium until
+{bonus end}."; otherwise (a paid plan or gift outlasts the trial, or no trial) a parked segment shows "Bonus days start
+on {starts_at}". Note line: "Bonus days are used after your current paid plan, trial or gift ends." With an active
 renewing card subscription (through `byCard()`): "Your bonus days wait until your card subscription ends."
 
 **Balance**: Pending and Available (a negative amount reads "-$2.99", minus sign first), and when the next commission
@@ -903,7 +938,7 @@ back returns focus to the button that opened it, and a server result moves focus
 shows only with the code or purchase (request id) it was about; actions echo it as `subject`. A refusal that closes
 the editor (already_changed from another tab) shows above the panel, never hidden with the form. Open request: pending with Cancel;
 processing: "Being paid: it can no longer be canceled." History: Pending, Being paid, Paid (explorer link from
-`explorerTx`), Rejected (reason), Canceled; recent ledger lines (kind, amount, date).
+`txExplorerUrl`), Rejected (reason), Canceled; recent ledger lines (kind, amount, date).
 
 **Action messages** (every status a referral action can return has one string; `not_installed` hides the panel,
 `unavailable`, `no_account` and anything unexpected show "That did not work right now. Please try again."):
@@ -926,7 +961,7 @@ processing: "Being paid: it can no longer be canceled." History: Pending, Being 
 - Tabs: Referrals and Withdrawals (9 tabs). The Withdrawals tab shows the open count (pending + processing) as a badge.
 - `/admin/withdrawals`: status tabs All, Open, Pending, Processing, Paid, Rejected, Canceled with counts; table with
   user (link to the user page), amount, network, shortened address, requested, hold, started by, flags (warning badge
-  for `negative_balance`, `suspended`, `shared_address`). Actions:
+  for `negative_balance`, `suspended`, `shared_address`, `account_deleted`). Actions:
   - pending: "Start payout" (refused during the hold; confirm "You will send {amount} on {network} by hand. The user can
     no longer cancel.") and Reject (reason).
   - processing: only now the full address (EIP-55 display for EVM) and the amount appear with Copy buttons; "Mark
@@ -941,6 +976,9 @@ processing: "Being paid: it can no longer be canceled." History: Pending, Being 
   (reason), latest issues, and a notice "Crypto is in sandbox mode: sandbox payments never earn commission." while
   `NOWPAYMENTS_ENV=sandbox`.
 - Overview: an open-withdrawals card and a warning notice when any wait.
+- User directory (`/admin/users`): a user whose only Premium is bonus days (reward days or Premium bought with
+  balance) shows "Premium (bonus days)" and is listed under the Premium filter ("Premium (paid, gift or bonus days)"),
+  not Free; a trial wins over bonus days, as in resolveEntitlement.
 - User page: "Referrals and balance" panel from `admin_user_referrals`, loaded OUTSIDE `loadUserDetail`'s
   `Promise.all` (or wrapped with `.catch(() => null)`), so a failure shows an error inside the panel and never turns
   the page into `notFound()` (src/app/admin/users/[id]/page.tsx:44-45). Plan source shows "Bonus days" when
@@ -948,10 +986,10 @@ processing: "Being paid: it can no longer be canceled." History: Pending, Being 
 - Audit log: withdrawal start/release/paid/reject/correct and referral cancellations through `admin_log_action`.
 - API (zod `.strict()` bodies, `requireAdmin(request, { mutating: true })`):
   `POST /api/admin/withdrawals/[id]` `{action:'start'}` | `{action:'release', reason}` | `{action:'approve', txHash}` |
-  `{action:'reject', reason}` | `{action:'correct', txHash, reason}`; `POST /api/admin/referrals/[id]`
+  `{action:'reject', reason, expected: 'pending' | 'processing'}` | `{action:'correct', txHash, reason}`; `POST /api/admin/referrals/[id]`
   `{action:'cancel', reason}` (id = the friend's user id). HTTP: 200 for success statuses; 404 not_found; 403 self; 400
-  invalid_tx_hash, reason_required; 409 not_pending, not_processing, on_hold, tx_hash_used, not_correctable,
-  already_canceled, already_rejected. Body `{ status, ...fields }`.
+  invalid_tx_hash, reason_required; 409 not_pending, not_processing, state_changed, account_deleted, on_hold, tx_hash_used,
+  not_correctable, already_canceled, already_rejected. Body `{ status, ...fields }`.
 
 ## 8. Copy and legal
 
@@ -1094,7 +1132,7 @@ API (service_role yes, anon/authenticated no): `referral_settings()`, `referral_
 `referral_overview(uuid)`, `referral_request_withdrawal(uuid,bigint,text,text)`, `referral_cancel_withdrawal(uuid,uuid)`,
 `referral_buy_plan(uuid,text,bigint,uuid)`, `admin_list_withdrawals(uuid,text,integer,integer)`,
 `admin_start_withdrawal(uuid,uuid)`, `admin_release_withdrawal(uuid,uuid,text)`,
-`admin_approve_withdrawal(uuid,uuid,text)`, `admin_reject_withdrawal(uuid,uuid,text)`,
+`admin_approve_withdrawal(uuid,uuid,text)`, `admin_reject_withdrawal(uuid,uuid,text,text)`,
 `admin_correct_withdrawal(uuid,uuid,text,text)`, `admin_cancel_referral(uuid,uuid,text)`,
 `admin_referral_overview(uuid,text,text,integer,integer)`, `admin_user_referrals(uuid,uuid)`.
 Internal (nobody): `referral_normalize_code(text)`, `referral_reserved_names()`, `referral_code_blocked(text)`,

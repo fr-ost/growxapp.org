@@ -58,6 +58,9 @@ function trialLength(e: Entitlement): number {
   return Math.max(1, Math.round((Date.parse(expiresAt) - Date.parse(startedAt)) / 86_400_000));
 }
 
+/** premium_extend starts a segment exactly at the latest coverage end; a minute absorbs any rounding. */
+const FOLLOWS_TRIAL_SLACK_MS = 60_000;
+
 /** Whole bonus days still to come (from now when the segment already started). */
 export function bonusDays(e: Entitlement): number {
   if (!e.bonus) return 0;
@@ -74,6 +77,10 @@ export function PlanSummary({ e, bonusWaitsForCard = false }: { e: Entitlement; 
   const bonus = e.bonus && e.plan !== "PRO_LIFETIME" ? e.bonus : null;
   const extra = bonus ? bonusDays(e) : 0;
   const parked = !!bonus && Date.parse(bonus.startsAt) > Date.parse(e.checkedAt);
+  // "Your bonus days follow" only when the segment really starts at the trial end; a longer paid plan or gift parks it
+  // further out, and then the parked line names the real start date.
+  const followsTrial =
+    !!bonus && e.trial.active && !!e.trial.expiresAt && Math.abs(Date.parse(bonus.startsAt) - Date.parse(e.trial.expiresAt)) <= FOLLOWS_TRIAL_SLACK_MS;
   const cardWait = bonusWaitsForCard ? byCard<string | null>(null, "Your bonus days wait until your card subscription ends.") : null;
   const ringMax = e.plan === "TRIAL" ? trialLength(e) : e.plan === "PRO_YEARLY" ? 365 : e.plan === "PRO_MONTHLY" ? 31 : 14;
   return (
@@ -120,7 +127,7 @@ export function PlanSummary({ e, bonusWaitsForCard = false }: { e: Entitlement; 
       </div>
       {bonus && extra > 0 ? (
         <div className="space-y-1 rounded-xl border border-border bg-surface-2 px-4 py-3 text-sm text-text-2" data-testid="bonus-note">
-          {e.trial.active && e.trial.expiresAt ? (
+          {followsTrial ? (
             <p>
               Your trial ends {formatDate(e.trial.expiresAt)}. Your bonus days follow: Premium until {formatDate(bonus.expiresAt)}.
             </p>
