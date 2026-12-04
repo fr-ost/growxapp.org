@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { OpenWithdrawalsBadge } from "./open-withdrawals";
 
 const TABS = [
   { href: "/admin", label: "Overview" },
@@ -8,12 +9,17 @@ const TABS = [
   { href: "/admin/payments", label: "Payments" },
   { href: "/admin/x-accounts", label: "X accounts" },
   { href: "/admin/early-bird", label: "Early bird" },
+  { href: "/admin/referrals", label: "Referrals" },
+  { href: "/admin/withdrawals", label: "Withdrawals" },
   { href: "/admin/audit", label: "Audit log" },
 ] as const;
 
 export type AdminTab = (typeof TABS)[number]["href"];
 
-/** Section tabs shared by every admin page. Sub-pages (a user, the gift history) mark their parent section. */
+/**
+ * Section tabs shared by every admin page. Sub-pages (a user, the gift history) mark their parent section. The
+ * Withdrawals tab carries the number of open requests (pending + processing) when any wait.
+ */
 export function AdminNav({ current }: { current: AdminTab }) {
   return (
     <nav aria-label="Admin sections" className="flex flex-wrap gap-2">
@@ -27,6 +33,7 @@ export function AdminNav({ current }: { current: AdminTab }) {
           }`}
         >
           {t.label}
+          {t.href === "/admin/withdrawals" ? <OpenWithdrawalsBadge /> : null}
         </Link>
       ))}
     </nav>

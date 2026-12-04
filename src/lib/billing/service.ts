@@ -86,7 +86,7 @@ export async function handleNowPaymentsIpn(
   const moneyMoved = MONEY_STATUSES.has(String(payment.payment_status ?? "").toLowerCase());
   if (orderId && payment.pay_currency) await bindInvoiceOrder(deps.admin, orderId, paymentId, payment.pay_currency, moneyMoved);
   const product = orderId ? await productForOrder(deps.admin, orderId) : undefined;
-  const effect = mapNowPayment({ ...payment, order_id: orderId }, product);
+  const effect = mapNowPayment({ ...payment, order_id: orderId }, product, { sandbox: cfg.environment === "sandbox" });
   const result = await applyBillingEffect(deps.admin, "nowpayments", nowEventId(payment), `payment.${String(payment.payment_status)}`, payment.updated_at ?? null, effect);
   log("nowpayments_ipn_processed", { payment_id: paymentId, status: payment.payment_status, result });
   if (moneyMoved && result.startsWith("rejected:")) {
@@ -179,11 +179,12 @@ export async function reconcileCryptoOrder(
   admin: SupabaseClient,
   order: { id: string; product: string; provider_ref: string | null },
   fetchPayment: (paymentId: string) => Promise<NowPayment>,
+  env: Env = process.env,
 ): Promise<NowPayment | null> {
   if (!order.provider_ref) return null;
   const payment = await fetchPayment(order.provider_ref);
   if (String(payment.payment_id) !== order.provider_ref || (payment.order_id && payment.order_id !== order.id)) return null;
-  const effect = mapNowPayment({ ...payment, order_id: order.id }, order.product);
+  const effect = mapNowPayment({ ...payment, order_id: order.id }, order.product, { sandbox: getNowPaymentsConfig(env).environment === "sandbox" });
   await applyBillingEffect(admin, "nowpayments", nowEventId(payment), `payment.${String(payment.payment_status)}`, payment.updated_at ?? null, effect);
   return payment;
 }

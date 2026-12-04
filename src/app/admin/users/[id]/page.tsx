@@ -1,16 +1,20 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { AdminNav, fmtDate, fmtMoney } from "@/components/admin/admin-nav";
 import { Country } from "@/components/admin/country";
 import { GiftList, type GiftView } from "@/components/admin/gifts-admin";
+import { isReferralAdminAction, referralActionText } from "@/components/admin/referral-view";
+import { UserReferralsPanel, type UserReferralsLoad } from "@/components/admin/user-referrals";
 import { GrantGiftTo, UserActions } from "@/components/admin/user-controls";
 import { XAccountsAdmin } from "@/components/admin/x-accounts-admin";
 import { AppShell, Panel } from "@/components/app-shell";
-import { IconAt, IconGift, IconLock, IconMail, IconShield, IconUser } from "@/components/icons";
+import { IconAt, IconGift, IconLock, IconMail, IconShield, IconUser, IconUsers } from "@/components/icons";
 import { Badge, Notice } from "@/components/ui/primitives";
 import { isAdmin } from "@/lib/admin/auth";
 import { isSuspended, loadUserDetail } from "@/lib/admin/console";
+import { AdminRpcError, adminUserReferrals } from "@/lib/admin/referrals";
 import { pageMetadata } from "@/lib/seo";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/lib/supabase/require-user";
@@ -35,13 +39,23 @@ function Facts({ rows }: { rows: [string, ReactNode][] }) {
 
 const Empty = ({ children }: { children: ReactNode }) => <p className="text-sm text-muted">{children}</p>;
 
+/** The referral panel's data, loaded beside (never inside) loadUserDetail: a failure shows inside the panel only. */
+async function loadReferrals(admin: SupabaseClient, viewerId: string, userId: string): Promise<UserReferralsLoad> {
+  try {
+    return { status: "ok", data: await adminUserReferrals(admin, viewerId, userId) };
+  } catch (e) {
+    return e instanceof AdminRpcError && e.code === "PGRST202" ? { status: "not_installed" } : { status: "error" };
+  }
+}
+
 /** Everything about one account, with the admin controls. Admins only (404 otherwise); every action is re-checked on the server. */
 export default async function AdminUserPage({ params }: { params: Promise<{ id: string }> }) {
   const viewer = await requireUser("/admin/users");
   if (!(await isAdmin(viewer.id))) notFound();
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
-  const u = await loadUserDetail(createAdminClient(), id).catch(() => null);
+  const admin = createAdminClient();
+  const [u, referrals] = await Promise.all([loadUserDetail(admin, id).catch(() => null), loadReferrals(admin, viewer.id, id)]);
   if (!u) notFound();
 
   const suspended = isSuspended(u.bannedUntil);
@@ -70,6 +84,7 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
           {suspended ? <Badge tone="warn">Suspended</Badge> : null}
           <Badge tone={ent?.isPremium ? "ok" : "neutral"}>{ent ? PLAN_NAMES[ent.plan] ?? ent.plan : "Plan unavailable"}</Badge>
           {ent?.gift?.effective ? <Badge tone="accent">Gift</Badge> : null}
+          {ent?.bonus?.effective ? <Badge tone="accent">Bonus days</Badge> : null}
           {u.emailConfirmedAt ? null : <Badge tone="neutral">Email not confirmed</Badge>}
         </div>
         <AdminNav current="/admin/users" />
@@ -107,10 +122,11 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
             rows={[
               ["Effective plan", PLAN_NAMES[ent.plan] ?? ent.plan],
               ["Premium until", ent.isPremium ? (ent.expiresAt ? fmtDate(ent.expiresAt) : "Never (lifetime)") : "-"],
-              ["Source", ent.gift?.effective ? "Gift" : ent.source === "trial" ? "Trial" : ent.source === "subscription" ? "Payment" : "None"],
+              ["Source", ent.gift?.effective ? "Gift" : ent.bonus?.effective ? "Bonus days" : ent.source === "trial" ? "Trial" : ent.source === "subscription" ? "Payment" : "None"],
               ["Payment warning", ent.paymentWarning ? `Past due, grace ends ${fmtDate(ent.paymentWarning.graceEndsAt)}` : "None"],
               ["Trial", ent.trial.used ? `${ent.trial.active ? "Active" : "Used"} (${fmtDate(ent.trial.startedAt)} → ${fmtDate(ent.trial.expiresAt)})` : "Not used"],
               ["Trial X account", u.trials[0]?.xUsername ? `@${u.trials[0].xUsername}` : "-"],
+              ["Bonus days", ent.bonus ? `${fmtDate(ent.bonus.startsAt)} → ${fmtDate(ent.bonus.expiresAt)}${ent.bonus.effective ? " (in use now)" : ""}` : "None"],
             ]}
           />
         ) : (
@@ -183,6 +199,10 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
         ) : null}
       </Panel>
 
+      <Panel title="Referrals and balance" icon={<IconUsers size={17} />}>
+        <UserReferralsPanel load={referrals} userId={u.id} viewerId={viewer.id} />
+      </Panel>
+
       <Panel title="X accounts" icon={<IconAt size={17} />}>
         <XAccountsAdmin initial={{ userId: u.id, email: u.email ?? "", bindings: u.x.bindings, events: u.x.events }} />
       </Panel>
@@ -191,7 +211,7 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
         {u.actions.length ? (
           <ul className="space-y-1 text-xs text-text-2" aria-label="User admin history">
             {u.actions.map((a) => (
-              <li key={a.id}>{fmtDate(a.createdAt)} · <strong>{a.label}</strong> by {a.admin}{a.reason ? ` · "${a.reason}"` : ""}</li>
+              <li key={a.id}>{fmtDate(a.createdAt)} · <strong>{isReferralAdminAction(a.action) ? referralActionText(a.action, a.details, a.label) : a.label}</strong> by {a.admin}{a.reason ? ` · "${a.reason}"` : ""}</li>
             ))}
           </ul>
         ) : (

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useEffect, useState } from "react";
 import { useAuthBusy } from "@/components/auth/busy";
+import { useReferralCode } from "@/components/auth/referral-code";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/form";
 import { Notice } from "@/components/ui/primitives";
@@ -19,11 +20,17 @@ export function AuthForm({
   action,
   next,
   disabled,
+  referral = false,
+  referralPrefill = null,
 }: {
   mode: "login" | "signup";
   action: (prev: AuthState, fd: FormData) => Promise<AuthState>;
   next?: string;
   disabled: boolean;
+  /** Sign-up only, while the referral program is available: shows the optional "Referral code" box. */
+  referral?: boolean;
+  /** The code that pre-fills the box when there is no ReferralCodeProvider (the provider's value wins). */
+  referralPrefill?: string | null;
 }) {
   const [state, formAction, pending] = useActionState(action, {});
   const [show, setShow] = useState(false);
@@ -86,6 +93,7 @@ export function AuthForm({
           {show ? "Hide" : "Show"}
         </button>
       </div>
+      {!isLogin && referral ? <ReferralCodeField state={state} prefill={referralPrefill} /> : null}
       {isLogin ? (
         <p className="text-right text-sm">
           <Link href="/forgot-password" className="font-semibold text-accent hover:underline">
@@ -128,5 +136,42 @@ export function AuthForm({
         )}
       </p>
     </form>
+  );
+}
+
+/**
+ * The optional referral code box (docs/REFERRALS.md sections 5.4 and 8.4). Inside a ReferralCodeProvider it is
+ * controlled by the shared value (so Continue with Google posts the same code); otherwise it is uncontrolled and
+ * restored from the submitted value after an error (React 19 resets uncontrolled fields after a form action).
+ */
+function ReferralCodeField({ state, prefill }: { state: AuthState; prefill: string | null }) {
+  const shared = useReferralCode();
+  const error = state.fieldErrors?.referral_code ?? shared?.error;
+  const describedBy = error ? "referral_code-error referral_code-help" : "referral_code-help";
+  const common = {
+    label: "Referral code (optional)",
+    id: "referral_code",
+    autoComplete: "off",
+    autoCapitalize: "characters",
+    spellCheck: false,
+    maxLength: 40,
+    error,
+    "aria-describedby": describedBy,
+  } as const;
+  return (
+    <div>
+      {shared ? (
+        <Field {...common} value={shared.code} onChange={(e) => shared.setCode(e.target.value)} />
+      ) : (
+        <Field {...common} defaultValue={state.referralCode ?? prefill ?? ""} key={state.referralCode ?? "referral_code"} />
+      )}
+      <p id="referral_code-help" className="mt-1.5 text-xs text-muted">
+        The person who invited you will see that you joined. See our{" "}
+        <Link href="/privacy" className="underline hover:text-accent">
+          Privacy Policy
+        </Link>
+        .
+      </p>
+    </div>
   );
 }

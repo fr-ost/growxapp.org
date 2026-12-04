@@ -1,0 +1,197 @@
+import { createElement, type ReactElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+/**
+ * Admin referral and withdrawal UI (docs/REFERRALS.md section 7): the nine tabs, the open-withdrawals badge, the payout
+ * controls per status (the full address only while processing), the user page panel and the audit labels.
+ */
+
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh() {} }) }));
+// AdminNav renders the async badge; it is tested on its own below (importActual).
+vi.mock("@/components/admin/open-withdrawals", () => ({ OpenWithdrawalsBadge: () => null, loadOpenWithdrawals: async () => null }));
+
+let currentUser: { id: string } | null = null;
+let rpcResult: { data: unknown; error: { code: string } | null } = { data: null, error: null };
+const rpc = vi.fn(async (fn: string, args: unknown) => (void fn, void args, rpcResult));
+vi.mock("@/lib/supabase/user", () => ({ getCurrentUser: async () => currentUser }));
+vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ rpc: (fn: string, args: unknown) => rpc(fn, args) }) }));
+
+const { AdminNav } = await import("@/components/admin/admin-nav");
+const view = await import("@/components/admin/referral-view");
+const { WithdrawalActions } = await import("@/components/admin/referrals-admin");
+const { UserReferralsPanel } = await import("@/components/admin/user-referrals");
+const badge = await vi.importActual<typeof import("@/components/admin/open-withdrawals")>("@/components/admin/open-withdrawals");
+
+const html = (el: ReactElement) => renderToStaticMarkup(el).replace(/<!-- -->/g, "");
+
+const ADMIN = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+const EVM = "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAeD";
+type W = Parameters<typeof WithdrawalActions>[0]["w"];
+const w = (o: Partial<W> = {}): W => ({
+  id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+  status: "pending",
+  network: "eth_usdt",
+  amountMinor: 1234,
+  availableMinor: 500,
+  displayAddress: null,
+  startedAt: null,
+  onHold: false,
+  holdUntilLabel: null,
+  isSelf: false,
+  ...o,
+});
+const actions = (o: Partial<W> = {}) => html(createElement(WithdrawalActions, { w: w(o) }));
+
+describe("admin nav", () => {
+  it("has nine tabs, with Referrals and Withdrawals before the audit log", () => {
+    const out = html(createElement(AdminNav, { current: "/admin/withdrawals" }));
+    const labels = [...out.matchAll(/<a [^>]*>([^<]+)/g)].map((m) => m[1]);
+    expect(labels).toEqual(["Overview", "Users", "Gifts", "Payments", "X accounts", "Early bird", "Referrals", "Withdrawals", "Audit log"]);
+    expect(out).toMatch(/aria-current="page"[^>]*href="\/admin\/withdrawals"/);
+  });
+});
+
+describe("open withdrawals badge", () => {
+  beforeEach(() => {
+    rpc.mockClear();
+    currentUser = { id: ADMIN };
+  });
+
+  it("counts pending + processing from admin_list_withdrawals('open')", async () => {
+    rpcResult = { data: { status: "ok", total: 3, counts: { pending: 2, processing: 1, paid: 9, rejected: 1, canceled: 4 }, rows: [] }, error: null };
+    const el = await badge.OpenWithdrawalsBadge();
+    expect(rpc).toHaveBeenCalledWith("admin_list_withdrawals", { p_admin: ADMIN, p_status: "open", p_limit: 1, p_offset: 0 });
+    const out = html(el as ReactElement);
+    expect(out).toContain('data-testid="open-withdrawals-badge"');
+    expect(out).toContain(">3<");
+    expect(out).toContain("3 open requests");
+  });
+
+  it("shows nothing when none wait, when the migration is missing, or when signed out", async () => {
+    rpcResult = { data: { status: "ok", total: 0, counts: { pending: 0, processing: 0, paid: 2, rejected: 0, canceled: 0 }, rows: [] }, error: null };
+    expect(await badge.OpenWithdrawalsBadge()).toBeNull();
+    rpcResult = { data: null, error: { code: "PGRST202" } };
+    expect(await badge.OpenWithdrawalsBadge()).toBeNull();
+    currentUser = null;
+    rpc.mockClear();
+    expect(await badge.OpenWithdrawalsBadge()).toBeNull();
+    expect(rpc).not.toHaveBeenCalled();
+  });
+});
+
+describe("withdrawal controls", () => {
+  it("pending: Start payout and Reject, never the address", () => {
+    const out = actions();
+    expect(out).toContain(">Start payout<");
+    expect(out).toContain(">Reject<");
+    expect(out).not.toContain("Mark paid");
+    expect(out).not.toContain("Record as paid");
+    expect(out).not.toContain('data-testid="payout-details"');
+  });
+
+  it("pending on hold: Start payout is disabled and the wait is named", () => {
+    const out = actions({ onHold: true, holdUntilLabel: "Dec 5, 2026, 9:30 AM UTC" });
+    expect(out).toMatch(/<button[^>]*disabled=""[^>]*>Start payout<\/button>/);
+    expect(out).toContain("the payout can start after Dec 5, 2026, 9:30 AM UTC");
+  });
+
+  it("processing: the full address and amount with Copy buttons, then Mark paid, Release and Reject", () => {
+    const out = actions({ status: "processing", displayAddress: EVM, startedAt: "2026-12-04T10:00:00Z" });
+    expect(out).toContain('data-testid="payout-details"');
+    expect(out).toContain(EVM);
+    expect(out).toContain("$12.34");
+    expect(out).toContain("Copy amount");
+    expect(out).toContain("Copy address");
+    for (const b of ["Mark paid", "Release", "Reject"]) expect(out).toContain(`>${b}<`);
+    expect(out).not.toContain(">Start payout<");
+  });
+
+  it("an admin's own request: no Start payout, Mark paid or Record as paid", () => {
+    const pending = actions({ isSelf: true });
+    expect(pending).not.toContain(">Start payout<");
+    expect(pending).toContain(">Reject<");
+    expect(pending).toContain("This is your own request.");
+    const processing = actions({ status: "processing", displayAddress: EVM, startedAt: "2026-12-04T10:00:00Z", isSelf: true });
+    expect(processing).not.toContain(">Mark paid<");
+    expect(processing).toContain(">Release<");
+    expect(actions({ status: "rejected", startedAt: "2026-12-04T10:00:00Z", isSelf: true })).not.toContain("Record as paid");
+  });
+
+  it("rejected after start offers Record as paid; other final states offer nothing", () => {
+    expect(actions({ status: "rejected", startedAt: "2026-12-04T10:00:00Z" })).toContain(">Record as paid<");
+    for (const status of ["rejected", "paid", "canceled"] as const) expect(actions({ status })).not.toContain("<button");
+  });
+});
+
+describe("referral view helpers", () => {
+  it("formats dollars, addresses and explorer links", () => {
+    expect(view.usd(1234)).toBe("$12.34");
+    expect(view.usd(-100)).toBe("-$1.00");
+    expect(view.usd(null)).toBe("-");
+    expect(view.shortAddress(EVM)).toBe("0x5aAe…eAeD");
+    expect(view.shortAddress("short")).toBe("short");
+    expect(view.explorerUrl("tron_usdt", "abc")).toBe("https://tronscan.org/#/transaction/abc");
+    expect(view.explorerUrl("nope", "abc")).toBeNull();
+    expect(view.networkLabel("base_usdc")).toBe("USDC on Base");
+  });
+
+  it("labels the six audit actions and only those", () => {
+    for (const a of ["withdrawal_start", "withdrawal_release", "withdrawal_paid", "withdrawal_reject", "withdrawal_correct", "referral_cancel"]) expect(view.isReferralAdminAction(a)).toBe(true);
+    expect(view.isReferralAdminAction("suspend")).toBe(false);
+    expect(view.referralActionText("withdrawal_start", { amount_minor: 2500, network: "tron_usdt" }, "x")).toBe("Started a payout: $25.00 on USDT on TRON (TRC20)");
+    expect(view.referralActionText("withdrawal_reject", { withdrawal_id: "id", was: "pending" }, "x")).toBe("Rejected a withdrawal");
+    expect(view.referralActionText("referral_cancel", { days_removed: 7, reversed_minor: 150 }, "x")).toBe("Canceled a referral: 7 bonus days taken back, $1.50 commission reversed");
+  });
+
+  it("shows negative_balance, suspended and shared_address as warnings", () => {
+    const out = html(createElement(view.FlagBadges, { flags: ["negative_balance", "suspended", "shared_address", "new_address", "burst"].map((code) => ({ code, detail: "d" })) }));
+    const warn = [...out.matchAll(/data-flag="([a-z_]+)"[^>]*><span class="[^"]*bg-warn-soft/g)].map((m) => m[1]);
+    expect(warn).toEqual(["negative_balance", "suspended", "shared_address"]);
+    expect(out).toContain("New address");
+  });
+
+  it("copy has no em or en dashes", () => {
+    const strings = [
+      ...Object.values(view.FLAG_LABELS),
+      ...Object.values(view.REFERRAL_ADMIN_ACTION_LABELS),
+      ...Object.values(view.LEDGER_KIND_LABELS),
+      ...Object.values(view.REWARD_NOTE_LABELS),
+      actions({ status: "processing", displayAddress: EVM, startedAt: "x" }),
+    ];
+    for (const s of strings) expect(s).not.toMatch(/[–—]/);
+  });
+});
+
+describe("user page referral panel", () => {
+  const data = {
+    codes: [{ code: "GX7K2Q", kind: "auto" as const }, { code: "JANE", kind: "custom" as const }],
+    referredBy: { referrerId: "cccccccc-cccc-4ccc-8ccc-cccccccccccc", email: "ref@example.com", code: "GX2222", status: "pending", createdAt: "2026-12-01T00:00:00Z", verifiedAt: null, rewardDays: 0 },
+    friends: [{ userId: "dddddddd-dddd-4ddd-8ddd-dddddddddddd", email: "friend@example.com", status: "verified", createdAt: "2026-12-01T00:00:00Z", verifiedAt: "2026-12-02T00:00:00Z", rewardDays: 7, rewardNote: "granted", commissionMinor: 99 }],
+    balance: { pendingMinor: 99, availableMinor: -50 },
+    ledger: [{ id: 1, kind: "commission_reversal", amountMinor: -50, availableAt: "2026-01-01T00:00:00Z", createdAt: "2026-12-03T00:00:00Z" }],
+    withdrawals: [{ id: "w1", status: "paid", network: "eth_usdt", address: EVM.toLowerCase(), displayAddress: EVM, amountMinor: 1000, txHash: "0x" + "a".repeat(64), createdAt: "2026-12-03T00:00:00Z" }],
+    bonus: { startsAt: "2026-12-01T00:00:00Z", expiresAt: "2026-12-08T00:00:00Z" },
+    bonusEvents: [{ id: 3, source: "referral_reward", days: 7, newStartsAt: "2026-12-01T00:00:00Z", newExpiresAt: "2026-12-08T00:00:00Z", createdAt: "2026-12-02T00:00:00Z" }],
+    flags: [{ code: "negative_balance", detail: "Available balance -50 cents" }],
+  };
+  const panel = (load: Parameters<typeof UserReferralsPanel>[0]["load"], viewerId = ADMIN) =>
+    html(createElement(UserReferralsPanel, { load, userId: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee", viewerId }));
+
+  it("a failure or a missing migration stays inside the panel", () => {
+    expect(panel({ status: "error" })).toContain("Referral details could not be loaded.");
+    expect(panel({ status: "not_installed" })).toContain("20261204150000_referrals.sql");
+  });
+
+  it("shows codes, referrer, friends, balance, ledger, withdrawals and bonus days", () => {
+    const out = panel({ status: "ok", data });
+    for (const s of ["GX7K2Q", "JANE (custom)", "ref@example.com", "friend@example.com", "+7 days", "-$0.50 available", "Commission reversed", "Negative balance", "Referral reward +7 days", "https://etherscan.io/tx/0x"]) expect(out).toContain(s);
+    // The address is shortened here; payouts are handled on the Withdrawals tab.
+    expect(out).not.toContain(EVM);
+    expect(out).toContain('data-testid="cancel-referral"');
+  });
+
+  it("no Cancel when the viewing admin is the referrer", () => {
+    expect(panel({ status: "ok", data }, data.referredBy.referrerId)).not.toContain('data-testid="cancel-referral"');
+  });
+});

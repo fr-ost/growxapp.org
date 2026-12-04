@@ -19,7 +19,7 @@ vi.mock("@/lib/supabase/server", () => ({
   }),
 }));
 
-const { AUTO_TRIAL_FROM, ensureAutoTrial, qualifiesForAutoTrial, startAccountTrial } = await import("@/lib/trial/auto");
+const { AUTO_TRIAL_FROM, activateAccount, ensureAutoTrial, qualifiesForAutoTrial, startAccountTrial } = await import("@/lib/trial/auto");
 const { startTrialAction } = await import("@/app/dashboard/actions");
 
 const NEW = "2026-11-28T10:00:00Z";
@@ -96,6 +96,63 @@ describe("ensureAutoTrial (sign-in paths, dashboard, /api/entitlement)", () => {
     expect(await ensureAutoTrial(user())).toBe("unavailable");
     adminThrows = true;
     expect(await ensureAutoTrial(user())).toBe("unavailable");
+  });
+});
+
+describe("activateAccount (referral code at the first activation)", () => {
+  const CREATED = "2026-11-28T10:00:00.000Z";
+  const withCode = (over: Record<string, unknown> = {}) => ({
+    ...user({ created_at: CREATED }),
+    identities: [{ provider: "email" }],
+    user_metadata: { growx_referral_code: "GX7K2Q", growx_referral_at: "2026-11-28T10:00:01.000Z" },
+    confirmation_sent_at: "2026-11-28T10:00:01.000Z",
+    ...over,
+  });
+
+  it("a trusted sign-up code goes to referral_start_trial with the trial lengths and this browser's tokens", async () => {
+    rpc.mockResolvedValue({ data: { status: "started", referral: "attached" }, error: null });
+    expect(await activateAccount(withCode(), { device: ["0123456789abcdef"] })).toEqual({ trial: "started", referral: "attached" });
+    expect(rpc).toHaveBeenCalledTimes(1);
+    expect(rpc).toHaveBeenCalledWith("referral_start_trial", { p_user: user().id, p_days: 14, p_referral_days: 21, p_code: "GX7K2Q", p_device: ["0123456789abcdef"] });
+  });
+
+  it("reads gx_seen itself when no device is passed (empty outside a request)", async () => {
+    rpc.mockResolvedValue({ data: { status: "started", referral: "same_device" }, error: null });
+    expect(await activateAccount(withCode())).toEqual({ trial: "started", referral: "same_device" });
+    expect(rpc.mock.calls[0][1]).toMatchObject({ p_device: [] });
+  });
+
+  it("falls back to a plain trial when referral_start_trial is missing (PGRST202) or fails", async () => {
+    rpc.mockResolvedValueOnce({ data: null, error: { code: "PGRST202", message: "Could not find the function" } });
+    rpc.mockResolvedValueOnce({ data: { status: "started" }, error: null });
+    expect(await activateAccount(withCode(), { device: [] })).toEqual({ trial: "started", referral: null });
+    expect(rpc.mock.calls[1]).toEqual(["start_account_trial", { p_user: user().id, p_days: 14 }]);
+    rpc.mockReset();
+    rpc.mockResolvedValueOnce({ data: null, error: { code: "57014", message: "timeout" } });
+    rpc.mockResolvedValueOnce({ data: { status: "started" }, error: null });
+    expect(await activateAccount(withCode(), { device: [] })).toEqual({ trial: "started", referral: "error" });
+  });
+
+  it("attach: false and accounts without a code use start_account_trial", async () => {
+    rpc.mockResolvedValue({ data: { status: "started" }, error: null });
+    expect(await activateAccount(withCode(), { attach: false })).toEqual({ trial: "started", referral: null });
+    expect(await activateAccount(user())).toEqual({ trial: "started", referral: null });
+    expect(rpc.mock.calls.map((c) => c[0])).toEqual(["start_account_trial", "start_account_trial"]);
+  });
+
+  it("ignores a planted code after a repeated sign-up, and uses the caller's code otherwise", async () => {
+    rpc.mockResolvedValue({ data: { status: "started", referral: "attached" }, error: null });
+    await activateAccount(withCode({ confirmation_sent_at: "2026-11-28T13:00:00.000Z" }), { device: [] });
+    expect(rpc.mock.calls[0][0]).toBe("start_account_trial");
+    await activateAccount({ ...user(), identities: [{ provider: "google" }] }, { referralCode: "abcd12", device: [] });
+    expect(rpc.mock.calls[1]).toEqual(["referral_start_trial", expect.objectContaining({ p_code: "ABCD12" })]);
+  });
+
+  it("ensureAutoTrial keeps returning only the trial status", async () => {
+    rpc.mockResolvedValue({ data: { status: "already_used", referral: "not_new" }, error: null });
+    expect(await ensureAutoTrial(withCode(), { device: [] })).toBe("already_used");
+    rpc.mockResolvedValue({ data: { status: "weird" }, error: null });
+    expect(await activateAccount(withCode(), { device: [] })).toEqual({ trial: "unavailable", referral: "error" });
   });
 });
 

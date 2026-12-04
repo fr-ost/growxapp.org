@@ -9,8 +9,10 @@ import {
   type AuthErrorCode,
 } from "@/lib/auth/flow";
 import { isSupabaseConfigured } from "@/lib/env";
+import { REFERRAL_COOKIE, SEEN_COOKIE, writeSeenCookie } from "@/lib/referrals/cookies";
+import { withReferralNotice } from "@/lib/referrals/notice";
 import { registerWebSession } from "@/lib/session/web";
-import { ensureAutoTrial } from "@/lib/trial/auto";
+import { activateAccount } from "@/lib/trial/auto";
 import { createClient } from "@/lib/supabase/server";
 import { safeNextPath } from "@/lib/validation/auth";
 
@@ -66,12 +68,18 @@ export async function GET(request: NextRequest) {
     return fail("session_failed");
   }
 
-  // A new account's Premium trial starts now (email confirmed or Google-verified); never blocks the sign-in.
-  await ensureAutoTrial(data.user);
+  // A new account's Premium trial starts now (email confirmed or Google-verified); never blocks the sign-in. An email
+  // sign-up brings its referral code in the sign-up metadata; a brand-new Google account brings it in gx_ref (only
+  // then: a returning user or a takeover of an unconfirmed account never attaches the cookie's code).
+  const isNew = google && isNewOAuthUser(data.user);
+  const activation = await activateAccount(data.user, isNew ? { referralCode: request.cookies.get(REFERRAL_COOKIE)?.value ?? null } : {});
 
-  const res = NextResponse.redirect(new URL(next, url.origin));
+  const res = NextResponse.redirect(new URL(withReferralNotice(next, activation.trial, activation.referral), url.origin));
+  const secure = url.protocol === "https:";
+  // This browser has now seen this account (the same-browser referral rule).
+  writeSeenCookie(res.cookies, request.cookies.get(SEEN_COOKIE)?.value, data.user.id, secure);
+  if (activation.trial === "started") res.cookies.delete(REFERRAL_COOKIE);
   if (google) {
-    const isNew = isNewOAuthUser(data.user);
     log("google_sign_in", { new_user: isNew });
     // A brand-new account: the browser reports the same sign-up conversion as an email sign-up (when enabled).
     if (isNew) {
@@ -79,7 +87,7 @@ export async function GET(request: NextRequest) {
         path: "/",
         maxAge: 600,
         sameSite: "lax",
-        secure: url.protocol === "https:",
+        secure,
         httpOnly: false,
       });
     }

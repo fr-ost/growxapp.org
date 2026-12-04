@@ -14,6 +14,8 @@ export const COLUMNS = {
   profiles: "id",
   /** Entitlement: admin-granted gifts (recipient-readable columns only; never the reason or the admin). */
   premium_gifts: "status, duration, starts_at, expires_at",
+  /** Entitlement: referral bonus days and balance purchases, one banked segment per user (docs/REFERRALS.md 4.4). */
+  premium_extensions: "starts_at, expires_at",
   /** X Accounts: active permanent bindings and purchased slots (account page, /api/x-accounts, /api/entitlement). */
   x_account_bindings: "username, normalized_username, confirmed_at, created_at",
   account_slot_grants: "slots, status, created_at",

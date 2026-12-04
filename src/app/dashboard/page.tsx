@@ -1,11 +1,15 @@
 import type { ReactNode } from "react";
+import { cookies } from "next/headers";
 import { AppShell, Panel } from "@/components/app-shell";
 import { CardBilling } from "@/components/billing/card-billing";
 import { StartTrialForm } from "@/components/dashboard-forms";
 import { DataIssue } from "@/components/data-issue";
-import { IconAt, IconCheck, IconChrome, IconMail, IconStar, IconUser } from "@/components/icons";
+import { IconAt, IconCheck, IconChart, IconChrome, IconGift, IconMail, IconStar, IconUser } from "@/components/icons";
 import { PlanSummary, formatDate } from "@/components/plan-summary";
 import { CwsButton } from "@/components/cws-link";
+import { activationNotice, lateEntryLine } from "@/components/referrals/format";
+import { LateEntryBox } from "@/components/referrals/late-entry";
+import { BalancePanel, REFERRAL_LOAD_ERROR, ReferFriends } from "@/components/referrals/panels";
 import { LinkButton } from "@/components/ui/button";
 import { Badge, Notice } from "@/components/ui/primitives";
 import { XAccountsManager } from "@/components/x-accounts-manager";
@@ -25,6 +29,9 @@ import { isAdmin } from "@/lib/admin/auth";
 import { signInMethods } from "@/lib/auth/flow";
 import { ensureAutoTrial, qualifiesForAutoTrial } from "@/lib/trial/auto";
 import { INVOICE_STATUSES, invoiceNumber, issuesOwnInvoice } from "@/lib/invoices";
+import { normalizeReferralCode } from "@/lib/referrals/code";
+import { REFERRAL_COOKIE } from "@/lib/referrals/cookies";
+import { getReferralOverview } from "@/lib/referrals/service";
 
 export const metadata = pageMetadata({ title: "Dashboard", description: "Your GrowX account, plan, X accounts and payments.", path: "/dashboard", noindex: true });
 export const dynamic = "force-dynamic";
@@ -43,25 +50,37 @@ const PAYMENT_LABEL: Record<string, { text: string; tone: "ok" | "warn" | "neutr
 const money = (minor: number, cur: string) => `${(minor / 100).toFixed(2)} ${cur}`;
 const serverNow = () => Date.now();
 
-function Step({ done, children }: { done: boolean; children: ReactNode }) {
+function Step({ done, children, note }: { done: boolean; children: ReactNode; note?: string }) {
   return (
-    <li className="flex items-center gap-3">
+    <li className="flex items-start gap-3">
       <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white transition-colors ${done ? "bg-ok" : "bg-white text-transparent ring-2 ring-border-strong"}`}>
         <IconCheck size={15} />
       </span>
-      <span className={`text-sm font-semibold ${done ? "text-muted line-through decoration-muted/50" : "text-text"}`}>{children}</span>
+      <span className="min-w-0 pt-1">
+        <span className={`block text-sm font-semibold ${done ? "text-muted line-through decoration-muted/50" : "text-text"}`}>{children}</span>
+        {note ? <span className="mt-1 block max-w-72 text-xs text-text-2">Have a referral code? {note}</span> : null}
+      </span>
     </li>
   );
 }
 
+/** The referral code left by a /r/ link or ?ref (gx_ref), to pre-fill the late-entry box. Read only, never written here. */
+async function referralCookie(): Promise<string | null> {
+  try {
+    return normalizeReferralCode((await cookies()).get(REFERRAL_COOKIE)?.value ?? null);
+  } catch {
+    return null;
+  }
+}
+
 /** The one signed-in page: plan + trial, X accounts, payments and account settings. */
-export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ password?: string; checkout?: string }> }) {
+export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ password?: string; checkout?: string; referral?: string }> }) {
   const user = await requireUser("/dashboard");
   const sp = await searchParams;
   const supabase = await createClient();
 
   // Independent loads: one failing section never blanks the others.
-  const [loadedEnt, xAccounts, xProfile, payments, subs, orders, slotHistory, admin, trialRow] = await Promise.all([
+  const [loadedEnt, xAccounts, xProfile, payments, subs, orders, slotHistory, admin, trialRow, referral, refCookie] = await Promise.all([
     tryLoadEntitlement(supabase, user.id),
     loadXAccounts(supabase, user.id).catch(() => null),
     supabase.from("x_profiles").select(COLUMNS.x_profiles).eq("user_id", user.id).maybeSingle(),
@@ -72,6 +91,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     isAdmin(user.id),
     // The trial's X binding (select * keeps working before and after the automatic-trial migration).
     supabase.from("trials").select("*").eq("user_id", user.id).maybeSingle(),
+    // Referral program (service role, never throws): not_installed hides it, other failures show a line in the panels.
+    getReferralOverview(user.id).catch(() => ({ status: "unavailable" as const })),
+    referralCookie(),
   ]);
   // Safety net: a new account whose trial didn't start at sign-in gets it now.
   let ent = loadedEnt;
@@ -109,6 +131,16 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const card = freemiusStatus();
   const cardOpen = card.available && (!card.sandbox || admin);
   const hasCardBilling = card.available && ((payments.data ?? []).some((p) => p.provider === "freemius") || (subs.data ?? []).some((s) => s.provider === "freemius"));
+  // A card subscription that renews by itself: bonus days wait behind it.
+  const cardRenewing = (subs.data ?? []).some(
+    (s) => s.provider === "freemius" && s.status === "active" && !s.access_revoked_at && !s.cancel_at_period_end && (!s.current_period_end || Date.parse(s.current_period_end) > now),
+  );
+  // Referral program: hidden entirely until the migration is applied (not_installed).
+  const referralShown = referral.status !== "not_installed";
+  const overview = referral.status === "ok" ? referral.overview : null;
+  const lateOpen = !!overview?.lateEntry.open;
+  const lateLine = overview ? lateEntryLine(overview.lateEntry.until) : "";
+  const notice = referralShown ? activationNotice(sp.referral, lateOpen ? (overview?.lateEntry.until ?? null) : null) : null;
 
   return (
     <AppShell email={user.email} admin={admin}>
@@ -117,6 +149,11 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         <Notice tone="info" title="Thanks! We're confirming your payment">
           Your plan updates only after the payment provider confirms the payment. Refresh in a moment if it hasn&apos;t changed yet.
         </Notice>
+      ) : null}
+      {notice ? (
+        <div data-testid="referral-notice">
+          <Notice tone={notice.tone}>{notice.text}</Notice>
+        </div>
       ) : null}
       <DataIssue title="Some of your account data could not be loaded" issues={issues} />
 
@@ -133,13 +170,17 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           <ol className="space-y-2.5 rounded-2xl bg-white p-5 text-text shadow-lg md:min-w-72">
             <Step done={emailConfirmed}>Confirm your email</Step>
             <Step done={!!entitlement?.trial.used || !!entitlement?.isPremium}>Premium trial</Step>
-            <Step done={linked.length > 0}>Run the autopilot (links your X account)</Step>
+            <Step done={linked.length > 0} note={lateOpen ? lateLine : undefined}>
+              Run the autopilot (links your X account)
+            </Step>
           </ol>
         </div>
       </section>
 
+      {overview ? <LateEntryBox open={lateOpen} line={lateLine} prefill={refCookie} /> : null}
+
       <Panel title="Your plan" icon={<IconStar size={17} />} action={<LinkButton href="/pricing" variant="ghost" size="sm">View plans</LinkButton>}>
-        {entitlement ? <PlanSummary e={entitlement} /> : <p className="text-sm text-text-2">Your plan could not be loaded right now.</p>}
+        {entitlement ? <PlanSummary e={entitlement} bonusWaitsForCard={cardRenewing} /> : <p className="text-sm text-text-2">Your plan could not be loaded right now.</p>}
 
         {entitlement && !entitlement.trial.used && !entitlement.isPremium ? (
           <div className="mt-5 space-y-3 border-t border-border pt-5">
@@ -199,6 +240,13 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       <Panel title="X accounts" icon={<IconAt size={17} />}>
         {xAccounts ? (
           <>
+            {lateOpen ? (
+              <div className="mb-5">
+                <Notice tone="warn" title="Have a referral code?">
+                  {lateLine}
+                </Notice>
+              </div>
+            ) : null}
             <XAccountsManager summary={xAccounts} priceLabel={X_ACCOUNT_SLOT_PRICE_LABEL} checkoutAvailable={nowPaymentsStatus().available} cardAvailable={cardOpen && FREEMIUS_PLANS.X_ACCOUNT_SLOT !== null} suggestion={oldTrialName} />
             {slotHistory.data && slotHistory.data.length > 0 ? (
               <ul className="mt-5 space-y-1 border-t border-border pt-4 text-sm text-text-2">
@@ -271,6 +319,17 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             <CardBilling />
           </Panel>
         </div>
+      ) : null}
+
+      {referralShown ? (
+        <>
+          <Panel title="Refer friends" icon={<IconGift size={17} />} id="refer-friends">
+            {overview ? <ReferFriends o={overview} /> : <p className="text-sm text-text-2">{REFERRAL_LOAD_ERROR}</p>}
+          </Panel>
+          <Panel title="Balance" icon={<IconChart size={17} />} id="balance">
+            {overview ? <BalancePanel o={overview} now={now} /> : <p className="text-sm text-text-2">{REFERRAL_LOAD_ERROR}</p>}
+          </Panel>
+        </>
       ) : null}
 
       <Panel title="Account" icon={<IconUser size={17} />}>

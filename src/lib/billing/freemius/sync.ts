@@ -4,7 +4,9 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { productForFreemiusPlan } from "@/config/freemius";
 import { getBillable, type BillableId } from "@/lib/billing/catalog";
 import { applyBillingEffect } from "@/lib/billing/service";
+import { recordFreemiusCharge, recordFreemiusReversal } from "@/lib/referrals/freemius";
 import { freemiusSandbox, getFreemius } from "./client";
+import { fetchFreemiusPayments } from "./payments";
 
 /** What syncing one Freemius license did. Never contains keys or personal data beyond ids. */
 export type LicenseSync =
@@ -24,8 +26,12 @@ const log = (event: string, data: Record<string, unknown>) => console.log(JSON.s
  *   1. bind the license to the buyer's order (freemius_bind_order: by license, else the email the checkout was locked to);
  *   2. 'payment' once per license (fulfils lifetime, early bird and slots);
  *   3. 'subscription_sync' for monthly and yearly (active until the license expiration, cancel_at_period_end);
- *   4. one 'adjustment' per refund or chargeback Freemius recorded on the license (revokes access).
+ *   4. one 'adjustment' per refund or chargeback Freemius recorded on the license (revokes access);
+ *   5. referral commission: every live charge (type payment) and every refund or chargeback of one is recorded
+ *      (referral_freemius_charge / referral_freemius_reversal; idempotent, never fails the sync).
  * A sandbox license (test card) counts only while the site itself is in sandbox mode; a live purchase always counts.
+ * Fetching the license's payments from Freemius fails the sync when Freemius does not answer properly (the webhook then
+ * answers 500 and Freemius retries), so a refund that revokes access is never silently skipped.
  */
 export async function syncFreemiusLicense(admin: SupabaseClient, licenseIdIn: string | number): Promise<LicenseSync> {
   const licenseId = String(licenseIdIn).trim();
@@ -80,6 +86,7 @@ export async function syncFreemiusLicense(admin: SupabaseClient, licenseIdIn: st
     customer_ref: purchase.userId,
     subscription_ref: recurring ? licenseId : undefined,
     provider_status: providerStatus,
+    sandbox: sandboxLicense,
   });
 
   if (recurring) {
@@ -103,9 +110,24 @@ export async function syncFreemiusLicense(admin: SupabaseClient, licenseIdIn: st
     }
   }
 
-  // Refunds and chargebacks recorded at Freemius for this license (refunds may arrive without any license event).
-  const payments = await fs.api.user.retrievePayments(purchase.userId);
+  // Every payment Freemius recorded for this license: one fetch (paged; throws on a bad answer), used for both loops.
+  const payments = await fetchFreemiusPayments(purchase.userId);
   const ofLicense = payments.filter((p) => String(p.license_id ?? "") === licenseId);
+
+  // Referral commission on every live charge (first payment, renewals, upgrades). Charges before reversals.
+  for (const p of ofLicense) {
+    const chargedAt = p.created ? new Date(p.created) : null;
+    if (p.type !== "payment" || !p.id || !(typeof p.gross === "number" && p.gross > 0) || p.environment === 1 || !chargedAt || Number.isNaN(chargedAt.getTime())) continue;
+    results[`referral:charge:${p.id}`] = await recordFreemiusCharge(admin, {
+      licenseId,
+      paymentId: String(p.id),
+      baseMinor: toMinor(p.gross),
+      currency: String(p.currency ?? purchase.currency ?? "usd"),
+      chargedAt: chargedAt.toISOString(),
+    });
+  }
+
+  // Refunds and chargebacks recorded at Freemius for this license (refunds may arrive without any license event).
   for (const p of ofLicense) {
     const action = p.type ? REVERSALS[p.type] : undefined;
     if (!action || !p.id) continue;
@@ -121,6 +143,17 @@ export async function syncFreemiusLicense(admin: SupabaseClient, licenseIdIn: st
       adj_type: full ? "full" : "partial",
       status: "approved",
       amount_minor: amount,
+    });
+    if (!p.bound_payment_id) {
+      log("freemius_reversal_unbound", { license_id: licenseId, payment_id: String(p.id) });
+      continue;
+    }
+    results[`referral:reversal:${p.id}`] = await recordFreemiusReversal(admin, {
+      licenseId,
+      paymentId: String(p.id),
+      boundPaymentId: String(p.bound_payment_id),
+      amountMinor: amount,
+      kind: action,
     });
   }
 

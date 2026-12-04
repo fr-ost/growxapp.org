@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { useFormStatus } from "react-dom";
+import type { AuthState } from "@/app/login/actions";
 import { useAuthBusy } from "@/components/auth/busy";
+import { ReferralCodeHiddenInput, useReferralCode } from "@/components/auth/referral-code";
 import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/primitives";
 
 /** Google's standard multi-colour "G" mark (Google Identity branding guidelines: unmodified, on a white button). */
 export function GoogleG({ size = 18 }: { size?: number }) {
@@ -46,6 +49,17 @@ function GoogleSubmit() {
  * "pending", so a restored page gets a fresh form.
  */
 export function GoogleSignInForm({ action, next }: { action: (formData: FormData) => Promise<void>; next?: string }) {
+  const attempt = useFreshAttempt();
+  return (
+    <form key={attempt} action={action}>
+      {next ? <input type="hidden" name="next" value={next} /> : null}
+      <GoogleSubmit />
+    </form>
+  );
+}
+
+/** A counter that changes when the page is restored from the back/forward cache (used as a form key). */
+function useFreshAttempt(): number {
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     const onShow = (e: PageTransitionEvent) => {
@@ -54,10 +68,35 @@ export function GoogleSignInForm({ action, next }: { action: (formData: FormData
     window.addEventListener("pageshow", onShow);
     return () => window.removeEventListener("pageshow", onShow);
   }, []);
+  return attempt;
+}
+
+type SignUpAction = (prev: AuthState, formData: FormData) => Promise<AuthState>;
+
+function GoogleSignUpInner({ action, next }: { action: SignUpAction; next?: string }) {
+  const [state, formAction] = useActionState(action, {});
+  const referral = useReferralCode();
+  const error = state.fieldErrors?.referral_code;
+  // The shared code box shows the same error until the code is edited.
+  const setError = referral?.setError;
+  useEffect(() => {
+    if (setError && error) setError(error);
+  }, [state, error, setError]);
   return (
-    <form key={attempt} action={action}>
+    <form action={formAction} className="space-y-3">
       {next ? <input type="hidden" name="next" value={next} /> : null}
+      <ReferralCodeHiddenInput />
       <GoogleSubmit />
+      {error && (!referral || referral.error) ? <Notice tone="error">Referral code: {error}</Notice> : null}
     </form>
   );
+}
+
+/**
+ * The /signup Google form (docs/REFERRALS.md section 5.4): posts the shared referral code box as a hidden
+ * `referral_code`; a code that does not resolve comes back as a field error before Google opens.
+ */
+export function GoogleSignUpForm({ action, next }: { action: SignUpAction; next?: string }) {
+  const attempt = useFreshAttempt();
+  return <GoogleSignUpInner key={attempt} action={action} next={next} />;
 }

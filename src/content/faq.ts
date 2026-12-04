@@ -1,6 +1,7 @@
 import { TRIAL_DAYS } from "@/config/pricing";
 import { CURRENT_VERSION } from "@/content/releases";
 import { byCard } from "@/config/payment-copy";
+import { PAYOUT_NETWORKS, REFERRAL } from "@/config/referrals";
 
 /**
  * The /faq page: every common question in one place, grouped by topic. Answers are plain text (they are also
@@ -18,6 +19,11 @@ export interface FaqGroup {
   title: string;
   items: FaqItem[];
 }
+
+const referralPct = REFERRAL.commissionBps / 100;
+const minWithdrawal = `$${REFERRAL.minWithdrawalCents / 100}`;
+const payoutLabels = PAYOUT_NETWORKS.map((n) => n.label);
+const payoutNetworks = `${payoutLabels.slice(0, -1).join(", ")} or ${payoutLabels[payoutLabels.length - 1]}`;
 
 export const faqGroups: FaqGroup[] = [
   {
@@ -289,6 +295,52 @@ export const faqGroups: FaqGroup[] = [
         q: "Can GrowX pick a random giveaway winner on X?",
         a: "Yes. The Giveaway picker reads a post's replies, reposts, quotes and likes (likes only on your own posts), applies your rules with one entry per person and draws 1 to 100 winners plus backups with the browser's cryptographic random numbers. GrowX never contacts winners: you announce them.",
         more: { href: "/features/twitter-giveaway-picker", label: "Giveaway picker" },
+      },
+    ],
+  },
+  {
+    id: "referrals",
+    title: "Referral program",
+    items: [
+      {
+        q: "How does the GrowX referral program work?",
+        a: `Every GrowX account has a referral link and code on its dashboard. Friends who sign up with it get a longer Premium trial. You get ${REFERRAL.rewardDays} days of Premium for each friend who starts using the extension (up to ${REFERRAL.capDays} days in total) and ${referralPct}% of what they pay for ${REFERRAL.commissionMonths} months. Sharing your link never posts anything by itself.`,
+        more: { href: "/terms", label: "Referral terms (section 7)" },
+      },
+      {
+        q: "What does a friend get when they sign up with my referral link?",
+        a: `A ${REFERRAL.friendTrialDays}-day Premium trial instead of the usual ${TRIAL_DAYS} days, with the same rules as every trial: once per GrowX account and once per X account. If the first X account they link already used a trial with another GrowX account, the trial ends early and the extra days go with it.`,
+      },
+      {
+        q: "When does a referral count?",
+        a: "When your friend has confirmed their email and the first X account they link to GrowX was never linked to, or used for a trial by, another GrowX account. GrowX checks this when the extension reports the linked X account, normally the first time your friend starts the autopilot. If that X account was used with GrowX before, the referral does not count.",
+      },
+      {
+        q: "When are my referral reward days used?",
+        a: `Reward days are used after your current paid plan, trial or gift ends, so they never overlap time you already have.${byCard("", " With a card subscription that renews automatically, they wait until the subscription ends.")} If the plan they were waiting behind is refunded, they start right away instead. You can earn up to ${REFERRAL.capDays} reward days in total; lifetime accounts earn commission but no days.`,
+      },
+      {
+        q: "How much referral commission do I earn, and when can I use it?",
+        a: `${referralPct}% of what each referred friend pays, before tax, for ${REFERRAL.commissionMonths} months after they sign up. Commission stays pending for ${REFERRAL.pendingDays} days (the refund window) and then becomes available. Refunds reverse it in proportion and chargebacks in full. Gifts, test payments and Premium bought with balance earn nothing. Your available balance can buy Premium Monthly or Yearly at the regular price (a one-time, final purchase) or be withdrawn.`,
+        more: { href: "/refund-policy", label: "How refunds affect commission" },
+      },
+      {
+        q: "Do purchases made before entering a referral code earn commission?",
+        a: `No. Only purchases made after the code was attached to your friend's account count. If a friend enters your code on their dashboard after they already bought Premium, that earlier purchase earns nothing; their later purchases within ${REFERRAL.commissionMonths} months of signing up do count.`,
+      },
+      {
+        q: "How do referral withdrawals work?",
+        a: `From your dashboard, request a payout of at least ${minWithdrawal} from your available balance, on ${payoutNetworks}. You can have one open request at a time. We pay the network fee, so you receive the full amount. Payouts are sent by hand, and the first payout to a new address waits ${REFERRAL.newAddressHoldHours} hours. You can cancel a request until it shows "Being paid"; after that it can no longer be canceled. Blockchain transfers cannot be reversed, so check the address and network.`,
+      },
+      {
+        q: "I signed up in the extension. Can I still use a referral code?",
+        a: `Yes. Signing up inside the extension does not carry over a referral link, so enter the code on your dashboard at growxapp.org within ${REFERRAL.attachWindowDays} days of signing up, before you link an X account or press Start in the extension. After that, codes can no longer be added.`,
+        more: { href: "/login", label: "Log in to enter your code" },
+      },
+      {
+        q: "What does the person who invited me see?",
+        a: "A masked version of your email address (such as j•••@g•••), the dates you joined and were verified, your referral status and the total commission they earned. They never see what you bought, amounts per purchase, refunds or your X account. If they referred few people, that total can reveal that you made a purchase.",
+        more: { href: "/privacy", label: "Privacy policy" },
       },
     ],
   },

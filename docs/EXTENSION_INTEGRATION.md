@@ -21,7 +21,7 @@ The extension repository is independent and **was not modified**. This document 
 5. Update the extension's privacy policy and store disclosure (it currently says nothing is sent except anonymous counts).
 
 ## Authentication: the website cookie will NOT work in the extension
-The website session lives in HttpOnly cookies scoped to the website origin; extension contexts do not share them, and relying on them would also create CSRF-like exposure. `/api/entitlement` therefore accepts `Authorization: Bearer <Supabase access token>`.
+The website session lives in cookies scoped to the website origin. They are NOT HttpOnly: @supabase/ssr sets `httpOnly: false` by default, so page JavaScript on the website can read them (and any script can also get a token through GoTrue's password grant with the public key). A Bearer token therefore proves only that the caller holds a valid session, not that the request came from the extension (the referral program relies on this as a timing rule only, docs/REFERRALS.md section 1.4). Extension contexts do not share these cookies, and relying on them would also create CSRF-like exposure. `/api/entitlement` therefore accepts `Authorization: Bearer <Supabase access token>`.
 
 Recommended flow (not implemented yet):
 1. In the service worker, run `chrome.identity.launchWebAuthFlow` against Supabase Auth (PKCE) using the extension redirect URL `https://<extension-id>.chromiumapp.org/`. Add that URL to Supabase **Auth > URL Configuration > Redirect URLs**. This supports email and Google users uniformly.

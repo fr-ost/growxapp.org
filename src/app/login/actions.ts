@@ -1,22 +1,34 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import type { User } from "@supabase/supabase-js";
 import { GOOGLE_FLOW, loginErrorPath, PASSWORD_SET_FLAG } from "@/lib/auth/flow";
 import { googleSignInAvailable } from "@/lib/auth/google";
 import { isSupabaseConfigured } from "@/lib/env";
 import { requestOrigin } from "@/lib/origin";
+import { normalizeReferralCode } from "@/lib/referrals/code";
+import { REFERRAL_COOKIE, referralCookieOptions, SEEN_COOKIE, writeSeenCookie } from "@/lib/referrals/cookies";
+import { lookupReferralCode } from "@/lib/referrals/lookup";
+import { METADATA_AT_KEY, METADATA_CODE_KEY } from "@/lib/referrals/metadata";
+import { withReferralNotice } from "@/lib/referrals/notice";
 import { registerWebSession } from "@/lib/session/web";
-import { ensureAutoTrial } from "@/lib/trial/auto";
+import { activateAccount } from "@/lib/trial/auto";
 import { createClient } from "@/lib/supabase/server";
 import { credentialsSchema, safeNextPath } from "@/lib/validation/auth";
 
 export interface AuthState {
   error?: string;
-  fieldErrors?: { email?: string; password?: string };
+  fieldErrors?: { email?: string; password?: string; referral_code?: string };
   success?: string;
   /** Echo of the submitted email so the field is not cleared after an error. */
   email?: string;
+  /** Echo of the submitted referral code (sign-up only), for the same reason. */
+  referralCode?: string;
 }
+
+const REFERRAL_CODE_FORMAT_ERROR = "Check the code: 4 to 16 letters or digits.";
+const REFERRAL_CODE_NOT_FOUND_ERROR = "We couldn't find that code. Check it, or leave the box empty.";
 
 const NOT_CONFIGURED: AuthState = { error: "Sign-in is temporarily unavailable. Please try again later." };
 const emailOnly = credentialsSchema.pick({ email: true });
@@ -36,6 +48,35 @@ async function pkceClient() {
 function fieldErrors(error: { flatten: () => { fieldErrors: Record<string, string[] | undefined> } }) {
   const f = error.flatten().fieldErrors;
   return { email: f.email?.[0], password: f.password?.[0] };
+}
+
+/**
+ * After a sign-in that created a session: activate the account (trial, plus the referral code from the sign-up
+ * metadata when trusted), remember this browser's account in gx_seen, and drop gx_ref once the trial started.
+ * Returns the redirect target with the one-time referral notice when it applies.
+ */
+async function afterSignIn(user: User, next: string): Promise<string> {
+  const activation = await activateAccount(user);
+  try {
+    const store = await cookies();
+    const secure = (await requestOrigin()).startsWith("https:");
+    writeSeenCookie(store, store.get(SEEN_COOKIE)?.value, user.id, secure);
+    if (activation.trial === "started") store.delete(REFERRAL_COOKIE);
+  } catch {
+    // cookies are bookkeeping only: never fail a sign-in over them
+  }
+  return withReferralNotice(next, activation.trial, activation.referral);
+}
+
+/** Checks a typed referral code: the normalized code to send, a field error, or null (sign up without a code). */
+async function checkReferralCode(raw: string): Promise<{ code: string | null; error?: string }> {
+  if (!raw) return { code: null };
+  const code = normalizeReferralCode(raw);
+  if (!code) return { code: null, error: REFERRAL_CODE_FORMAT_ERROR };
+  const r = await lookupReferralCode(code);
+  if (r.status === "ok") return { code: r.code };
+  if (r.status === "unavailable") return { code: null }; // the program cannot be checked right now: sign up without it
+  return { code: null, error: REFERRAL_CODE_NOT_FOUND_ERROR };
 }
 
 export async function loginAction(_prev: AuthState, formData: FormData): Promise<AuthState> {
@@ -59,37 +100,43 @@ export async function loginAction(_prev: AuthState, formData: FormData): Promise
     await supabase.auth.signOut({ scope: "local" }).catch(() => undefined);
     return { error: "We could not complete sign-in. Please try again.", email };
   }
-  // A new account confirmed in another browser gets its trial at its first sign-in.
-  await ensureAutoTrial(data.user);
-  redirect(safeNextPath(formData.get("next")));
+  // A new account confirmed in another browser gets its trial at its first sign-in (and its referral code, if any).
+  redirect(await afterSignIn(data.user, safeNextPath(formData.get("next"))));
 }
 
 export async function signupAction(_prev: AuthState, formData: FormData): Promise<AuthState> {
   const email = String(formData.get("email") ?? "");
-  if (!isSupabaseConfigured()) return { ...NOT_CONFIGURED, email };
+  const rawCode = String(formData.get("referral_code") ?? "").trim();
+  const echo = rawCode ? { email, referralCode: rawCode } : { email };
+  if (!isSupabaseConfigured()) return { ...NOT_CONFIGURED, ...echo };
   const parsed = credentialsSchema.safeParse({ email, password: formData.get("password") });
-  if (!parsed.success) return { fieldErrors: fieldErrors(parsed.error), email };
+  if (!parsed.success) return { fieldErrors: fieldErrors(parsed.error), ...echo };
+  // A typed referral code is checked now and attached at the account's first activation (docs/REFERRALS.md 5.4, 5.5).
+  const referral = await checkReferralCode(rawCode);
+  if (referral.error) return { fieldErrors: { referral_code: referral.error }, ...echo };
 
   const next = safeNextPath(formData.get("next"));
   const supabase = await pkceClient();
   const origin = await requestOrigin();
   const { data, error } = await supabase.auth.signUp({
     ...parsed.data,
-    options: { emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}` },
+    options: {
+      emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}`,
+      ...(referral.code ? { data: { [METADATA_CODE_KEY]: referral.code, [METADATA_AT_KEY]: new Date().toISOString() } } : {}),
+    },
   });
   if (error) {
-    if (error.status === 429) return { error: "Too many sign-up attempts. Please wait a few minutes and try again.", email };
-    if (error.code === "weak_password") return { fieldErrors: { password: "Choose a stronger password." }, email };
-    return { error: "We could not create the account. Please check your details and try again.", email };
+    if (error.status === 429) return { error: "Too many sign-up attempts. Please wait a few minutes and try again.", ...echo };
+    if (error.code === "weak_password") return { fieldErrors: { password: "Choose a stronger password." }, ...echo };
+    return { error: "We could not create the account. Please check your details and try again.", ...echo };
   }
-  if (data.session) {
+  if (data.session && data.user) {
     // email confirmation disabled in Supabase: the sign-up created a session, so register it
     if (!(await registerWebSession(supabase))) {
       await supabase.auth.signOut({ scope: "local" }).catch(() => undefined);
-      return { error: "We could not complete sign-in. Please try again.", email };
+      return { error: "We could not complete sign-in. Please try again.", ...echo };
     }
-    await ensureAutoTrial(data.user);
-    redirect(next);
+    redirect(await afterSignIn(data.user, next));
   }
   // Supabase answers the same for an address that already has an account (no enumeration), so say what to do then.
   const existing = (await googleSignInAvailable())
@@ -105,8 +152,42 @@ export async function signupAction(_prev: AuthState, formData: FormData): Promis
  * password sign-in. prompt=select_account lets people pick which Google account to use.
  */
 export async function googleAction(formData: FormData): Promise<void> {
+  await startGoogleSignIn(formData);
+}
+
+/**
+ * The same as googleAction, shaped for useActionState: the /signup Google form posts the shared referral code box as a
+ * hidden `referral_code`, and a code that does not resolve comes back as a field error before Google opens.
+ */
+export async function googleSignUpAction(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  return startGoogleSignIn(formData);
+}
+
+/**
+ * The referral code field (only on /signup): empty deletes gx_ref; an accepted code sets it (the callback attaches it
+ * for a brand-new Google account); a code that does not resolve deletes gx_ref and returns the field error without
+ * starting OAuth; "unavailable" leaves the cookie alone. Without the field (/login) the cookie is left alone.
+ */
+async function startGoogleSignIn(formData: FormData): Promise<AuthState> {
   const next = safeNextPath(formData.get("next"));
   if (!isSupabaseConfigured() || !(await googleSignInAvailable())) redirect(loginErrorPath("google_unavailable", next));
+  if (formData.has("referral_code")) {
+    const raw = String(formData.get("referral_code") ?? "").trim();
+    const store = await cookies();
+    const secure = (await requestOrigin()).startsWith("https:");
+    if (!raw) {
+      store.delete(REFERRAL_COOKIE);
+    } else {
+      const code = normalizeReferralCode(raw);
+      const r = code ? await lookupReferralCode(code) : ({ status: "invalid" } as const);
+      if (r.status === "ok") {
+        store.set(REFERRAL_COOKIE, r.code, referralCookieOptions(secure));
+      } else if (r.status !== "unavailable") {
+        store.delete(REFERRAL_COOKIE);
+        return { fieldErrors: { referral_code: code ? REFERRAL_CODE_NOT_FOUND_ERROR : REFERRAL_CODE_FORMAT_ERROR }, referralCode: raw };
+      }
+    }
+  }
   const supabase = await pkceClient();
   const callback = new URL("/auth/callback", await requestOrigin());
   callback.searchParams.set("next", next);

@@ -23,9 +23,11 @@ export const migrationSql = () =>
     .sort()
     .map((f) => readFileSync(path.join(MIGRATIONS_DIR, f), "utf8"));
 
-export async function freshDb(): Promise<PGlite> {
+/** `beforeMigrations`: SQL run after the stubs and before the first migration (e.g. Supabase's default privileges). */
+export async function freshDb(opts: { beforeMigrations?: string } = {}): Promise<PGlite> {
   const db = new PGlite();
   await db.exec(SUPABASE_STUBS);
+  if (opts.beforeMigrations) await db.exec(opts.beforeMigrations);
   for (const sql of migrationSql()) await db.exec(sql);
   await db.exec("grant all on all tables in schema public to service_role; grant all on all sequences in schema public to service_role;");
   return db;

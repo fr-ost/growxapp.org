@@ -6,7 +6,7 @@ import { byCard } from "@/config/payment-copy";
 export const metadata = pageMetadata({
   title: "Refund Policy",
   description: byCard(
-    "How refunds, cancellations and chargebacks work for GrowX Premium plans, which are prepaid in crypto and never renew by themselves. Updated October 2026.",
+    "How refunds, cancellations and chargebacks work for GrowX Premium plans, which are prepaid in crypto and never renew by themselves. Updated December 2026.",
     "How refunds, cancellations and chargebacks work for GrowX Premium, paid by card through Freemius or prepaid in crypto. Updated December 2026.",
   ),
   path: "/refund-policy",
@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 
 export default function RefundPolicyPage() {
   return (
-    <LegalPage title="Refund Policy" path="/refund-policy" description={metadata.description as string} updated={byCard("October 2026", "December 2026")}>
+    <LegalPage title="Refund Policy" path="/refund-policy" description={metadata.description as string} updated="December 2026">
       <p>This policy explains how refunds and cancellations work for GrowX Premium.</p>
       <h2>1. Plans covered</h2>
       <p>Monthly ($2.99), yearly ($14.99), lifetime ($59.99, or $29.99 for the first 100 buyers). The free plan and the 14-day trial cost nothing and need no refund.</p>
@@ -47,7 +47,12 @@ export default function RefundPolicyPage() {
       <p>Please contact us before disputing a charge so we can fix it quickly. A chargeback revokes access for that purchase.</p>
       <h2>8. Lifetime plans</h2>
       <p>&quot;Lifetime&quot; means access to GrowX Premium for as long as GrowX Premium is offered. It is not a promise to support the product forever, and it covers the Premium features of the product as it exists over time. If we ever discontinue Premium, we will give reasonable notice.</p>
-      <h2>9. Contact</h2>
+      <h2>9. Referral commission and balance</h2>
+      <p>
+        A refund or chargeback reverses the referral commission earned on that purchase. Premium bought with referral balance is a one-time
+        purchase and final. See section 7 of the <a href="/terms">Terms of Service</a> for the referral program.
+      </p>
+      <h2>10. Contact</h2>
       <p><a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></p>
     </LegalPage>
   );

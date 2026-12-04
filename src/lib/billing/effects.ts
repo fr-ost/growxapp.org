@@ -21,6 +21,8 @@ export type BillingEffect =
       asset_received?: string;
       provider_status: string;
       order_status?: "expired" | "failed" | "canceled";
+      /** Test payment (NOWPayments sandbox deployment, Freemius sandbox license): stored in payments.sandbox (sticky), never earns commission. */
+      sandbox?: boolean;
     }
   | {
       kind: "subscription_sync";

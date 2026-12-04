@@ -1,0 +1,122 @@
+/**
+ * The referral program's numbers and fixed lists (docs/REFERRALS.md section 2). The database has its own copy in
+ * public.referral_settings() and public.referral_reserved_names(); tests/referrals-db.test.ts checks the two agree.
+ *
+ * No "server-only" here: the proxy, the /r/ route and client components import this file. It holds no secrets.
+ */
+
+export const REFERRAL = {
+  /** Premium days the referrer earns per verified referral. */
+  rewardDays: 7,
+  /** Most referral days one referrer can ever earn (counted from every grant ever made). */
+  capDays: 90,
+  /** The referred friend's trial length (instead of TRIAL_DAYS). */
+  friendTrialDays: 21,
+  /** Commission in basis points of what the friend paid before tax (1000 = 10%). */
+  commissionBps: 1000,
+  /** Commission is earned on purchases made within this many months of the friend's sign-up. */
+  commissionMonths: 12,
+  /** Days a commission stays pending (the refund window) before it becomes available. */
+  pendingDays: 14,
+  /** A code can be attached within this many days of the friend's sign-up. */
+  attachWindowDays: 7,
+  /** Smallest withdrawal, in US cents. */
+  minWithdrawalCents: 1000,
+  /** A payout to an address that was never paid before waits this long before an admin can start it. */
+  newAddressHoldHours: 24,
+  /** TS only: the gx_ref cookie lifetime. */
+  cookieDays: 60,
+  /** TS only: the gx_seen cookie lifetime. */
+  seenCookieDays: 365,
+  /** TS only: how many account tokens gx_seen keeps (newest first). */
+  seenMax: 5,
+  /** TS only: a code in the sign-up metadata is trusted only when written within this window of the account's creation. */
+  metadataWindowSeconds: 120,
+} as const;
+
+export type PayoutNetworkId = "tron_usdt" | "bsc_usdt" | "base_usdc" | "sol_usdt" | "eth_usdt";
+
+export interface PayoutNetworkInfo {
+  id: PayoutNetworkId;
+  label: string;
+  asset: "USDT" | "USDC";
+  family: "evm" | "tron" | "solana";
+  /** Block explorer prefix; append the transaction hash. */
+  explorerTx: string;
+}
+
+/** Networks a referral balance can be paid out on, in display order. We pay the network fee. */
+export const PAYOUT_NETWORKS: readonly PayoutNetworkInfo[] = [
+  { id: "tron_usdt", label: "USDT on TRON (TRC20)", asset: "USDT", family: "tron", explorerTx: "https://tronscan.org/#/transaction/" },
+  { id: "bsc_usdt", label: "USDT on BNB Smart Chain (BEP20)", asset: "USDT", family: "evm", explorerTx: "https://bscscan.com/tx/" },
+  { id: "base_usdc", label: "USDC on Base", asset: "USDC", family: "evm", explorerTx: "https://basescan.org/tx/" },
+  { id: "sol_usdt", label: "USDT on Solana", asset: "USDT", family: "solana", explorerTx: "https://solscan.io/tx/" },
+  { id: "eth_usdt", label: "USDT on Ethereum (ERC20)", asset: "USDT", family: "evm", explorerTx: "https://etherscan.io/tx/" },
+];
+
+export const PAYOUT_NETWORK_IDS = PAYOUT_NETWORKS.map((n) => n.id) as [PayoutNetworkId, ...PayoutNetworkId[]];
+
+export const isPayoutNetwork = (v: unknown): v is PayoutNetworkId => typeof v === "string" && (PAYOUT_NETWORK_IDS as string[]).includes(v);
+
+export const payoutNetwork = (id: string): PayoutNetworkInfo | undefined => PAYOUT_NETWORKS.find((n) => n.id === id);
+
+/** Plans a referral balance can buy, at the regular price from getBillable(). */
+export const BALANCE_PLANS = ["PRO_MONTHLY", "PRO_YEARLY"] as const;
+export type BalancePlan = (typeof BALANCE_PLANS)[number];
+/** Days each balance plan adds (mirrors referral_settings().plans). */
+export const BALANCE_PLAN_DAYS: Record<BalancePlan, number> = { PRO_MONTHLY: 30, PRO_YEARLY: 365 };
+
+/**
+ * Custom codes that are refused (and ?ref= values the proxy ignores): brands, staff words and the directories in
+ * src/data/badges.ts. The TS mirror of the SQL list in public.referral_reserved_names() (the offensive list and the
+ * automatic-code pattern live only in SQL). Upper case, 4 to 16 letters or digits.
+ */
+export const RESERVED_REFERRAL_NAMES: readonly string[] = [
+  "ADMIN",
+  "ADMINISTRATOR",
+  "SUPPORT",
+  "HELP",
+  "HELPDESK",
+  "STAFF",
+  "TEAM",
+  "OFFICIAL",
+  "MODERATOR",
+  "SYSTEM",
+  "ROOT",
+  "OWNER",
+  "FOUNDER",
+  "BILLING",
+  "PAYMENT",
+  "PAYMENTS",
+  "PAYOUT",
+  "REFUND",
+  "SECURITY",
+  "ABUSE",
+  "CONTACT",
+  "INFO",
+  "SALES",
+  "PRESS",
+  "NEWS",
+  "TEST",
+  "NULL",
+  "UNDEFINED",
+  "PREMIUM",
+  "TRIAL",
+  "FREE",
+  "TWITTER",
+  "XCOM",
+  "XCORP",
+  "ELONMUSK",
+  "CHROME",
+  "GOOGLE",
+  "FREEMIUS",
+  "NOWPAYMENTS",
+  "PRODUCTHUNT",
+];
+
+/** Any code containing one of these is refused. */
+export const RESERVED_REFERRAL_SUBSTRINGS: readonly string[] = ["GROWX", "XFOLLOW"];
+
+/** The Share on X draft (section 8.4). The link goes in the intent's `url` parameter, never in this text. */
+export const REFERRAL_SHARE_TEXT =
+  "I use GrowX, a Chrome extension for X (Twitter). Sign up with my link to get a longer Premium trial. I get a reward if you join.";

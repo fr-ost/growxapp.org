@@ -196,3 +196,47 @@ describe("gifts (admin-granted complimentary Premium) and overlap with paid acce
     expect(r([], [gift(7)], [trial])).toMatchObject({ plan: "TRIAL" });
   });
 });
+
+describe("bonus days (premium_extensions, docs/REFERRALS.md 5.9)", () => {
+  const ext = (startDays: number, endDays: number) => ({ starts_at: iso(startDays * DAY), expires_at: iso(endDays * DAY) });
+  const trialRow = { status: "active", started_at: iso(-DAY), expires_at: iso(13 * DAY) };
+
+  it("trial + bonus stays TRIAL with expiresAt at the bonus end", () => {
+    const e = resolveEntitlement({ trials: [trialRow], subscriptions: [], extensions: [ext(13, 20)] }, NOW);
+    expect(e).toMatchObject({ plan: "TRIAL", source: "trial", expiresAt: iso(20 * DAY), trial: { active: true, expiresAt: iso(13 * DAY) } });
+    expect(e.bonus).toEqual({ startsAt: iso(13 * DAY), expiresAt: iso(20 * DAY), effective: false });
+  });
+
+  it("yearly with 60 days left + 7 bonus days stays PRO_YEARLY", () => {
+    const e = resolveEntitlement({ trials: [], subscriptions: [{ plan: "PRO_YEARLY", status: "active", current_period_end: iso(60 * DAY) }], extensions: [ext(60, 67)] }, NOW);
+    expect(e).toMatchObject({ plan: "PRO_YEARLY", source: "subscription", expiresAt: iso(67 * DAY), bonus: { effective: false } });
+  });
+
+  it("FREE + an active bonus is PRO_MONTHLY (PRO_YEARLY with 90 days or more left)", () => {
+    const m = resolveEntitlement({ trials: [{ status: "active", started_at: iso(-20 * DAY), expires_at: iso(-DAY) }], subscriptions: [], extensions: [ext(-1, 6)] }, NOW);
+    expect(m).toMatchObject({ plan: "PRO_MONTHLY", isPremium: true, source: "subscription", expiresAt: iso(6 * DAY), bonus: { effective: true }, trial: { used: true, active: false } });
+    expect(resolveEntitlement({ trials: [], subscriptions: [], extensions: [ext(-1, 90)] }, NOW).plan).toBe("PRO_YEARLY");
+    expect(resolveEntitlement({ trials: [], subscriptions: [], extensions: [ext(-1, 89)] }, NOW).plan).toBe("PRO_MONTHLY");
+  });
+
+  it("past_due + bonus keeps the payment warning", () => {
+    const e = resolveEntitlement(
+      { trials: [], subscriptions: [{ plan: "PRO_MONTHLY", status: "past_due", provider: "paddle", past_due_since: iso(-DAY), current_period_end: iso(-DAY) }], extensions: [ext(2, 9)] },
+      NOW,
+    );
+    expect(e.plan).toBe("PRO_MONTHLY");
+    expect(e.paymentWarning).toEqual({ type: "past_due", graceEndsAt: iso(2 * DAY) });
+    expect(e.expiresAt).toBe(iso(9 * DAY));
+  });
+
+  it("a parked (future) bonus grants nothing while FREE; an expired one is ignored", () => {
+    const parked = resolveEntitlement({ trials: [], subscriptions: [], extensions: [ext(5, 12)] }, NOW);
+    expect(parked).toMatchObject({ plan: "FREE", isPremium: false, expiresAt: null, bonus: { effective: false } });
+    expect(resolveEntitlement({ trials: [], subscriptions: [], extensions: [ext(-10, -1)] }, NOW)).toMatchObject({ plan: "FREE", bonus: null });
+  });
+
+  it("never moves a lifetime plan's expiry and never relabels a paid plan", () => {
+    const e = resolveEntitlement({ trials: [], subscriptions: [{ plan: "PRO_LIFETIME", status: "active", current_period_end: null }], extensions: [ext(-1, 7)] }, NOW);
+    expect(e).toMatchObject({ plan: "PRO_LIFETIME", expiresAt: null, bonus: { effective: false } });
+  });
+});

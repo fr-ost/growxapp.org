@@ -106,6 +106,74 @@ with checks(item, ok) as (
   union all
   select 'trigger x_account_bindings_bind_trial', exists (select 1 from pg_trigger where tgname = 'x_account_bindings_bind_trial')
   union all
+  -- referral program (20261204150000_referrals.sql, docs/REFERRALS.md 9.2)
+  select 'column payments.sandbox', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'payments' and column_name = 'sandbox')
+  union all
+  select 'service_role (only) can execute public.' || f,
+         to_regprocedure('public.' || f) is not null
+         and has_function_privilege('service_role', to_regprocedure('public.' || f), 'EXECUTE')
+         and not has_function_privilege('authenticated', to_regprocedure('public.' || f), 'EXECUTE')
+         and not has_function_privilege('anon', to_regprocedure('public.' || f), 'EXECUTE')
+  from unnest(array['referral_settings()','referral_lookup(text)','referral_start_trial(uuid,integer,integer,text,text[])',
+                'referral_apply_code(uuid,text,text[])','referral_set_code(uuid,text)','referral_verify(uuid)',
+                'referral_freemius_charge(text,text,bigint,text,timestamptz)',
+                'referral_freemius_reversal(text,text,text,bigint,text)','referral_overview(uuid)',
+                'referral_request_withdrawal(uuid,bigint,text,text)','referral_cancel_withdrawal(uuid,uuid)',
+                'referral_buy_plan(uuid,text,bigint,uuid)','admin_list_withdrawals(uuid,text,integer,integer)',
+                'admin_start_withdrawal(uuid,uuid)','admin_release_withdrawal(uuid,uuid,text)',
+                'admin_approve_withdrawal(uuid,uuid,text)','admin_reject_withdrawal(uuid,uuid,text)',
+                'admin_correct_withdrawal(uuid,uuid,text,text)','admin_cancel_referral(uuid,uuid,text)',
+                'admin_referral_overview(uuid,text,text,integer,integer)','admin_user_referrals(uuid,uuid)']) f
+  union all
+  select 'no API role can execute public.' || f,
+         to_regprocedure('public.' || f) is not null
+         and not has_function_privilege('service_role', to_regprocedure('public.' || f), 'EXECUTE')
+         and not has_function_privilege('authenticated', to_regprocedure('public.' || f), 'EXECUTE')
+         and not has_function_privilege('anon', to_regprocedure('public.' || f), 'EXECUTE')
+  from unnest(array['referral_normalize_code(text)','referral_reserved_names()','referral_code_blocked(text)',
+                'referral_email_key(text)','referral_seen_token(uuid)','referral_log_issue(text,text,text,text)',
+                'referral_ensure_code(uuid)','referral_balance_of(uuid)','referral_referrer_flags(uuid)',
+                'referral_attach(uuid,text,text[],text)','premium_base_end(uuid)','premium_extend(uuid,integer,text,text)',
+                'premium_extension_rebase(uuid,text)','premium_clawback(uuid,integer,text)',
+                'referral_accrue(text,text,uuid,uuid,bigint,text,timestamptz)',
+                'referral_reverse(text,text,text,bigint,text)','referral_reverse_friend(uuid,text)',
+                'referral_payment_commission()','referral_adjustment_reversal()','premium_extension_rebase_trigger()']) f
+  union all
+  select 'table public.' || t || ' (RLS on, no anon or authenticated access, service_role read-only)',
+         to_regclass('public.' || t) is not null
+         and (select relrowsecurity from pg_class where oid = to_regclass('public.' || t))
+         and not has_any_column_privilege('anon', 'public.' || t, 'SELECT')
+         and not has_any_column_privilege('authenticated', 'public.' || t, 'SELECT')
+         and not (has_table_privilege('anon', 'public.' || t, 'INSERT') or has_table_privilege('anon', 'public.' || t, 'UPDATE') or has_table_privilege('anon', 'public.' || t, 'DELETE'))
+         and not (has_table_privilege('authenticated', 'public.' || t, 'INSERT') or has_table_privilege('authenticated', 'public.' || t, 'UPDATE') or has_table_privilege('authenticated', 'public.' || t, 'DELETE'))
+         and has_table_privilege('service_role', 'public.' || t, 'SELECT')
+  from unnest(array['referral_codes','referrals','referral_events','referral_commissions','referral_reversals','balance_ledger',
+                'withdrawal_requests','withdrawal_events','premium_extension_events','referral_issues']) t
+  union all
+  select 'table public.premium_extensions (RLS on, no anon, authenticated reads only user_id, starts_at, expires_at, updated_at of own row)',
+         to_regclass('public.premium_extensions') is not null
+         and (select relrowsecurity from pg_class where oid = to_regclass('public.premium_extensions'))
+         and not has_any_column_privilege('anon', 'public.premium_extensions', 'SELECT')
+         and not has_table_privilege('authenticated', 'public.premium_extensions', 'SELECT')
+         and (select bool_and(has_column_privilege('authenticated', 'public.premium_extensions', c, 'SELECT'))
+                from unnest(array['user_id','starts_at','expires_at','updated_at']) c)
+         and not (has_table_privilege('authenticated', 'public.premium_extensions', 'INSERT') or has_table_privilege('authenticated', 'public.premium_extensions', 'UPDATE') or has_table_privilege('authenticated', 'public.premium_extensions', 'DELETE'))
+         and exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'premium_extensions' and policyname = 'premium_extensions_select_own')
+  union all
+  select 'trigger ' || t, exists (select 1 from pg_trigger where tgname = t and not tgisinternal)
+  from unnest(array['payments_referral_commission','payment_adjustments_referral_reversal','subscriptions_premium_rebase','trials_premium_rebase',
+                    'premium_gifts_premium_rebase']) t
+  union all
+  select 'index on x_account_binding_events (normalized_username)',
+         exists (select 1 from pg_indexes where schemaname = 'public' and tablename = 'x_account_binding_events' and indexdef ilike '%(normalized_username)%')
+  union all
+  select 'index public.' || i, exists (select 1 from pg_indexes where schemaname = 'public' and indexname = i)
+  from unnest(array['referral_codes_auto_key','referral_codes_custom_key','referral_codes_user_idx','referrals_referrer_idx',
+                'referral_commissions_referrer_idx','referral_commissions_referred_idx','balance_ledger_user_idx',
+                'balance_ledger_available_idx','withdrawal_requests_open_key','withdrawal_requests_tx_key',
+                'withdrawal_requests_address_idx','withdrawal_requests_hold_idx','withdrawal_requests_status_idx',
+                'premium_extension_events_ref_key','premium_extension_events_user_idx']) i
+  union all
   select 'every auth user has a profile',
          to_regclass('public.profiles') is not null
          and not exists (select 1 from auth.users u where not exists (select 1 from public.profiles p where p.id = u.id))

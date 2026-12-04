@@ -324,7 +324,7 @@ ok("no data-error banner for a healthy account", !(await p.locator("text=could n
 ok("one page: no Account tab or link, no editable username form", (await p.locator('a[href="/account"]').count()) === 0 && (await p.locator("#x_username").count()) === 0 && !(await p.locator("button:has-text('Save username')").count()));
 {
   const h2 = await p.locator("main h2").allInnerTexts();
-  ok("one page: plan, X accounts, payments and account sections", ["Your plan", "X accounts", "Payments & invoices", "Account"].every((t) => h2.some((h) => h.trim() === t)), JSON.stringify(h2));
+  ok("one page: plan, X accounts, payments, referral and account sections", ["Your plan", "X accounts", "Payments & invoices", "Refer friends", "Balance", "Account"].every((t) => h2.some((h) => h.trim() === t)), JSON.stringify(h2));
 }
 ok("empty payments state", (await p.locator("main").innerText()).includes("No payments yet"));
 ok("old /account link lands on the dashboard", (await p.goto(BASE + "/account"), p.url().endsWith("/dashboard")), p.url());
@@ -909,7 +909,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   await ap.goto(BASE + "/admin");
   const at = await ap.locator("main").innerText();
   ok("admin overview: numbers, newest users and actions; gifts, invoices, X accounts and the early bird moved to their own pages",
-    /Newest users/.test(at) && !/Gift extra X account slots|Inventory history|Find a user's X accounts|GX-20261018/.test(at) && (await ap.locator("nav[aria-label='Admin sections'] a").count()) === 7, at.replace(/\s+/g, " ").slice(0, 200));
+    /Newest users/.test(at) && !/Gift extra X account slots|Inventory history|Find a user's X accounts|GX-20261018/.test(at) && (await ap.locator("nav[aria-label='Admin sections'] a").count()) === 9, at.replace(/\s+/g, " ").slice(0, 200));
   for (const [path, title] of [["/admin/gifts", "Gifts"], ["/admin/x-accounts", "X accounts"], ["/admin/early-bird", "Early bird"], ["/admin/payments", "Payments"]]) {
     await ap.goto(BASE + "/admin");
     await ap.locator(`nav[aria-label='Admin sections'] a:has-text('${title}')`).click();
@@ -1039,9 +1039,9 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("invoice: another (non-admin) user gets 404", other404.status() === 404, String(other404.status()));
   // ---- admin console: overview, users directory, user page, account controls, payments, audit log
   await ap.goto(BASE + "/admin");
-  ok("admin console: overview statistics and section tabs", /users/i.test(await ap.locator("[data-testid=admin-stats]").innerText()) && (await ap.locator("nav[aria-label='Admin sections'] a").count()) === 7);
+  ok("admin console: overview statistics and section tabs", /users/i.test(await ap.locator("[data-testid=admin-stats]").innerText()) && (await ap.locator("nav[aria-label='Admin sections'] a").count()) === 9);
   const consoleNo = [];
-  for (const path of ["/admin/users", "/admin/payments", "/admin/audit", "/admin/gifts", "/admin/gifts/history", "/admin/x-accounts", "/admin/early-bird", "/admin/users/00000000-0000-4000-8000-000000000001"]) consoleNo.push((await up.goto(BASE + path)).status());
+  for (const path of ["/admin/users", "/admin/payments", "/admin/audit", "/admin/gifts", "/admin/gifts/history", "/admin/x-accounts", "/admin/early-bird", "/admin/withdrawals", "/admin/referrals", "/admin/users/00000000-0000-4000-8000-000000000001"]) consoleNo.push((await up.goto(BASE + path)).status());
   consoleNo.push(await up.evaluate(async () => (await fetch("/api/admin/users/00000000-0000-4000-8000-000000000001/actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "suspend", reason: "not an admin" }) })).status));
   ok("non-admin: console pages and the account action API answer 404", consoleNo.every((x) => x === 404), JSON.stringify(consoleNo));
   await ap.goto(BASE + "/admin/users?q=support-target");
@@ -1056,7 +1056,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("admin console: the user page shows the country and when it was last seen", /country\s*.*Bangladesh/i.test(await ap.locator("main").innerText()) && /last seen Dec 1, 2026/.test(await ap.locator("main").innerText()));
   const userUrl = ap.url();
   const ud = await ap.locator("main").innerText();
-  ok("admin console: user page shows account, plan, gifts, payments, X accounts and history", ["Plan and access", "Premium gifts", "Payments and orders", "X accounts", "Admin history for this user", "Controls"].every((x) => ud.includes(x)));
+  ok("admin console: user page shows account, plan, gifts, payments, X accounts and history", ["Plan and access", "Premium gifts", "Payments and orders", "Referrals and balance", "X accounts", "Admin history for this user", "Controls"].every((x) => ud.includes(x)));
   const actions = ap.locator("[data-testid=user-actions]");
   const act = async (label, reason, confirm) => {
     await actions.getByRole("button", { name: label, exact: true }).click();
@@ -1095,6 +1095,180 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("admin console: payments page lists payments with buyers", /admin@example\.com/.test(await ap.locator("[data-testid=payments-table]").innerText()));
   ok("admin pages: no runtime errors", aerrs.length === 0, aerrs.join(" | "));
   await uctx.close(); await actx.close();
+}
+
+// ---------- referral program (docs/REFERRALS.md 9.4): capture, sign-up with a code, late entry, panels, payouts, admin
+{
+  const MOCK = "http://localhost:54321";
+  const TRON = "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"; // the referrer was paid to this address before (no new-address wait)
+  const rerrs = [];
+  const contexts = [];
+  const fresh = async () => { const c = await b.newContext({ viewport: { width: 1280, height: 900 } }); contexts.push(c); const pg = await c.newPage(); pg.on("pageerror", (e) => rerrs.push(String(e))); return pg; };
+  const signIn = async (email) => { const pg = await fresh(); await pg.goto(BASE + "/login"); await pg.fill("#email", email); await pg.fill("#password", "correct-horse-1"); await pg.click(SUBMIT); await pg.waitForURL("**/dashboard**", { timeout: 15000 }); return pg; };
+  const mainText = (pg) => pg.locator("main").innerText();
+  const ringDays = async (pg) => Number.parseInt((await pg.locator('[role=img][aria-label*="days of Premium left"]').getAttribute("aria-label")) ?? "", 10);
+  const gxRef = async (pg) => (await pg.context().cookies()).find((c) => c.name === "gx_ref");
+
+  // /r/CODE and ?ref: the last code that resolves wins; dead, reserved and malformed codes never replace it
+  const r1 = await fetch(BASE + "/r/gx7k2q", { redirect: "manual" });
+  const c1 = r1.headers.get("set-cookie") ?? "";
+  ok("/r/CODE: 307 to /signup?ref=CODE with gx_ref (60 days, HttpOnly), noindex, no-store",
+    r1.status === 307 && (r1.headers.get("location") ?? "").endsWith("/signup?ref=GX7K2Q") && /gx_ref=GX7K2Q/.test(c1) && /HttpOnly/i.test(c1) && /Max-Age=5184000/i.test(c1) && /noindex/.test(r1.headers.get("x-robots-tag") ?? "") && /no-store/.test(r1.headers.get("cache-control") ?? ""),
+    `${r1.status} ${r1.headers.get("location")} ${c1}`);
+  const r2 = await fetch(BASE + "/r/NOPE22", { redirect: "manual" });
+  ok("/r/ with an unknown code: 307 to /signup, no cookie", r2.status === 307 && (r2.headers.get("location") ?? "").endsWith("/signup") && !/gx_ref=/.test(r2.headers.get("set-cookie") ?? ""), `${r2.status} ${r2.headers.get("location")}`);
+  const r3 = await fetch(BASE + "/r/producthunt", { redirect: "manual" });
+  ok("/r/ with a reserved name: 307 to /signup, no cookie", r3.status === 307 && !/gx_ref=/.test(r3.headers.get("set-cookie") ?? ""), String(r3.status));
+  ok("robots.txt keeps /r/ out of the index", /Disallow: \/r\//.test(await (await fetch(BASE + "/robots.txt")).text()));
+
+  const sp = await fresh();
+  await sp.goto(BASE + "/r/GX7K2Q");
+  await sp.waitForURL("**/signup?ref=GX7K2Q");
+  ok("/r/ lands on /signup with the code filled in and the longer trial named",
+    (await sp.inputValue("#referral_code")) === "GX7K2Q" && (await sp.locator("[data-testid=referral-signup-note]").count()) === 1 && /21-day Premium trial/.test(await mainText(sp)) && /The person who invited you will see that you joined/.test(await mainText(sp)),
+    (await mainText(sp)).slice(0, 300).replace(/\s+/g, " "));
+  ok("the Google form on /signup carries the same code", (await sp.locator("form:has([data-testid=google-sign-in]) input[type=hidden][name=referral_code]").inputValue().catch(() => "")) === "GX7K2Q");
+  await sp.goto(BASE + "/?ref=producthunt");
+  await sp.goto(BASE + "/r/NOPE22");
+  await sp.goto(BASE + "/pricing?ref=n0!");
+  ok("gx_ref keeps GX7K2Q after ?ref=producthunt, /r/NOPE22 and a malformed ?ref", (await gxRef(sp))?.value === "GX7K2Q", JSON.stringify(await gxRef(sp)));
+  await sp.goto(BASE + "/signup?ref=NOPE22");
+  ok("/signup?ref=NOPE22 with gx_ref GX7K2Q pre-fills GX7K2Q", (await sp.inputValue("#referral_code")) === "GX7K2Q");
+  await sp.goto(BASE + "/signup");
+  await sp.fill("#referral_code", "NOPE22");
+  await sp.fill("#email", "instant-badcode@example.com"); await sp.fill("#password", "correct-horse-1");
+  await sp.click(SUBMIT);
+  await sp.waitForSelector("#referral_code-error", { timeout: 15000 });
+  ok("sign-up with an unknown code: field error, nothing created, code kept for correction",
+    /couldn't find that code/i.test(await sp.textContent("#referral_code-error")) && (await sp.inputValue("#referral_code")) === "NOPE22" && (await (await fetch(`${MOCK}/__users?email=instant-badcode@example.com`)).json()).count === 0);
+
+  // sign-up with an accepted code: a 21-day trial and the one-time notice
+  await sp.fill("#referral_code", "gx7k2q");
+  await sp.fill("#email", "instant-ref@example.com"); await sp.fill("#password", "correct-horse-1");
+  await sp.click(SUBMIT);
+  await sp.waitForURL("**/dashboard**", { timeout: 15000 });
+  ok("sign-up with a code: redirected with referral=attached", new URL(sp.url()).searchParams.get("referral") === "attached", sp.url());
+  await sp.locator("[data-testid=referral-notice]").waitFor({ timeout: 15000 }).catch(() => {});
+  ok("sign-up with a code: notice and a 21-day trial", /Code accepted: your Premium trial is 21 days\./.test(await mainText(sp)) && (await ringDays(sp)) === 21, String(await ringDays(sp).catch(() => NaN)));
+  ok("sign-up with a code: gx_ref is cleared once the trial started", !(await gxRef(sp)));
+  ok("referred account: no late-entry box, 'You joined with code' shown", (await sp.locator("[data-testid=late-entry]").count()) === 0 && /You joined with code GX7K2Q/.test(await mainText(sp)));
+
+  // late entry: a new account without a code enters one on its dashboard (trial extended to 21 days from its start)
+  const lp = await fresh();
+  await lp.goto(BASE + "/signup");
+  await lp.fill("#email", "instant-late@example.com"); await lp.fill("#password", "correct-horse-1");
+  await lp.click(SUBMIT);
+  await lp.waitForURL("**/dashboard**", { timeout: 15000 });
+  await lp.locator("[data-testid=late-entry]").waitFor({ timeout: 15000 });
+  ok("late entry: the box shows for a new account, with the deadline line", /Have a referral code\?/.test(await lp.locator("[data-testid=late-entry]").innerText()) && /before you link an X account or press Start in the extension/.test(await lp.locator("[data-testid=late-entry]").innerText()) && (await ringDays(lp)) === 14);
+  await lp.fill("[data-testid=late-entry] #referral_code", "NOPE22");
+  await lp.click("[data-testid=late-entry] button:has-text('Apply code')");
+  await lp.locator("[data-testid=late-entry] [role=alert], [data-testid=late-entry] [role=status]").first().waitFor({ timeout: 15000 });
+  ok("late entry: an unknown code is refused and stays in the box", /We couldn't find that code\./.test(await lp.locator("[data-testid=late-entry]").innerText()) && (await lp.inputValue("[data-testid=late-entry] #referral_code")) === "NOPE22");
+  await lp.fill("[data-testid=late-entry] #referral_code", "gx7k2q");
+  await lp.click("[data-testid=late-entry] button:has-text('Apply code')");
+  await lp.locator("text=Code accepted: your trial now runs until").waitFor({ timeout: 15000 }).catch(() => {});
+  ok("late entry: code accepted, trial runs until a date", /Code accepted: your trial now runs until/.test(await lp.locator("[data-testid=late-entry]").innerText()), (await lp.locator("main").innerText()).slice(0, 300).replace(/\s+/g, " "));
+  await lp.reload();
+  ok("late entry: the trial is now 21 days and the box is gone", (await ringDays(lp)) === 21 && (await lp.locator("[data-testid=late-entry] form").count()) === 0, String(await ringDays(lp).catch(() => NaN)));
+
+  // panels for demo@ (no error banner) and noref@ (migration missing: everything hidden)
+  const dp = await signIn("demo@example.com");
+  await dp.locator("[data-testid=refer-friends]").waitFor({ timeout: 15000 });
+  const link = await dp.locator("[data-testid=referral-link]").innerText();
+  const share = await dp.locator("a:has-text('Share on X')").getAttribute("href");
+  ok("demo@: Refer friends and Balance panels, link on www.growxapp.org/r/, no load error",
+    /^https:\/\/www\.growxapp\.org\/r\/GX[23456789A-HJ-NP-Z]{4}$/.test(link.trim()) && (await dp.locator("[data-testid=referral-balance]").count()) === 1 && !(await mainText(dp)).includes("could not be loaded"), link);
+  ok("Share on X is a draft (x.com/intent/post with text and url), never auto-posted", !!share && share.startsWith("https://x.com/intent/post?") && new URL(share).searchParams.get("url") === link.trim() && /longer\s+Premium trial/.test(new URL(share).searchParams.get("text") ?? ""), share ?? "");
+  const np = await signIn("noref@example.com");
+  await np.locator("h1", { hasText: "Welcome" }).waitFor();
+  await np.locator("[data-testid=sign-in-methods]").waitFor({ timeout: 15000 }).catch(() => {});
+  const nt = await mainText(np);
+  ok("noref@: referral panels and the late-entry box are hidden, no error shown", (await np.locator("[data-testid=refer-friends], [data-testid=referral-balance], [data-testid=late-entry]").count()) === 0 && !/Refer friends|could not be loaded/.test(nt), nt.slice(0, 200).replace(/\s+/g, " "));
+
+  // payouts: request, admin start (user cancel refused), mark paid; request again, admin reject
+  const rp = await signIn("referrer@example.com");
+  await rp.locator("[data-testid=referral-balance]").waitFor({ timeout: 15000 });
+  ok("referrer: available balance $25.00 and the paid payout in the history", (await rp.locator("[data-testid=balance-available]").innerText()).includes("$25.00") && /Paid/.test(await rp.locator("[data-testid=withdrawal-history]").innerText()));
+  const requestPayout = async (amount) => {
+    await rp.fill("#withdraw_amount", amount);
+    await rp.locator("[data-testid=withdraw-form] label", { hasText: "USDT on TRON (TRC20)" }).click();
+    await rp.fill("#withdraw_address", TRON);
+    await rp.click("button:has-text('Review payout')");
+    await rp.locator("[data-testid=withdraw-confirm]").waitFor({ timeout: 10000 });
+    const confirmText = await rp.locator("[data-testid=withdraw-confirm]").innerText();
+    await rp.click("[data-testid=withdraw-confirm] button:has-text('Request payout')");
+    await rp.locator("text=Request sent. We pay requests by hand.").waitFor({ timeout: 15000 });
+    await rp.locator("[data-testid=open-withdrawal]").waitFor({ timeout: 15000 });
+    return confirmText;
+  };
+  const confirmText = await requestPayout("12");
+  ok("payout confirm step repeats amount, network and the full address; fees on us; no wait for an address paid before",
+    /\$12\.00/.test(confirmText) && /USDT on TRON \(TRC20\)/.test(confirmText) && confirmText.includes(TRON) && /Network fees are on us\./.test(confirmText) && /cannot be reversed/.test(confirmText) && !/New addresses wait/.test(confirmText), confirmText.replace(/\s+/g, " "));
+  ok("open request: pending with Cancel", /Pending/.test(await rp.locator("[data-testid=open-withdrawal]").innerText()) && (await rp.locator("button:has-text('Cancel request')").count()) === 1);
+
+  const ap = await signIn("admin@example.com");
+  await ap.goto(BASE + "/admin/withdrawals");
+  ok("admin: the Withdrawals tab shows the open-request badge", (await ap.locator("[data-testid=open-withdrawals-badge]").innerText()).trim().startsWith("1"), await ap.locator("nav[aria-label='Admin sections']").innerText());
+  const pendingRow = ap.locator("[data-testid=withdrawal-row][data-status=pending]", { hasText: "referrer@example.com" });
+  ok("admin: the pending request is listed without the full address", (await pendingRow.count()) === 1 && !(await pendingRow.innerText()).includes(TRON));
+  await pendingRow.getByRole("button", { name: "Start payout", exact: true }).click();
+  await pendingRow.getByRole("button", { name: "Start payout…" }).click();
+  await pendingRow.getByRole("button", { name: "Confirm: Start payout" }).click();
+  const processingRow = ap.locator("[data-testid=withdrawal-row][data-status=processing]", { hasText: "referrer@example.com" });
+  await processingRow.waitFor({ timeout: 15000 });
+  ok("admin start payout: processing, now with the full address and amount to send", (await processingRow.locator("[data-testid=payout-address]").innerText()).trim() === TRON && /\$12\.00/.test(await processingRow.locator("[data-testid=payout-details]").innerText()));
+  await rp.click("button:has-text('Cancel request')");
+  await rp.locator("text=Being paid: it can no longer be canceled.").first().waitFor({ timeout: 15000 });
+  ok("user cancel refused while processing (Being paid)", true);
+  await processingRow.getByRole("button", { name: "Mark paid", exact: true }).click();
+  await processingRow.getByLabel("Transaction hash").fill("c".repeat(64));
+  await processingRow.getByRole("button", { name: "Mark paid…" }).click();
+  await processingRow.getByRole("button", { name: "Confirm: Mark paid" }).click();
+  await processingRow.waitFor({ state: "detached", timeout: 15000 });
+  await ap.goto(BASE + "/admin/withdrawals?status=paid");
+  ok("admin mark paid: listed as paid with the explorer link", (await ap.locator("[data-testid=withdrawal-row][data-status=paid]").count()) === 2 && (await ap.locator(`a[href="https://tronscan.org/#/transaction/${"c".repeat(64)}"]`).count()) >= 1);
+  await rp.reload();
+  await rp.locator("[data-testid=referral-balance]").waitFor({ timeout: 15000 });
+  ok("user: paid payout in the history with its explorer link, balance $13.00", (await rp.locator(`[data-testid=withdrawal-history] a[href="https://tronscan.org/#/transaction/${"c".repeat(64)}"]`).count()) === 1 && (await rp.locator("[data-testid=balance-available]").innerText()).includes("$13.00"));
+
+  await requestPayout("10");
+  await ap.goto(BASE + "/admin/withdrawals");
+  const rejectRow = ap.locator("[data-testid=withdrawal-row][data-status=pending]", { hasText: "referrer@example.com" });
+  await rejectRow.getByRole("button", { name: "Reject", exact: true }).click();
+  await rejectRow.getByLabel("Reason").fill("Address check failed in a test");
+  await rejectRow.getByRole("button", { name: "Reject…" }).click();
+  await rejectRow.getByRole("button", { name: "Confirm: Reject" }).click();
+  await rejectRow.waitFor({ state: "detached", timeout: 15000 });
+  ok("admin reject: no open requests left, the badge is gone", (await ap.locator("[data-testid=open-withdrawals-badge]").count()) === 0);
+  await rp.reload();
+  await rp.locator("[data-testid=referral-balance]").waitFor({ timeout: 15000 });
+  ok("user: rejected with the reason, the amount is back ($13.00)", /Rejected/.test(await rp.locator("[data-testid=withdrawal-history]").innerText()) && /Address check failed in a test/.test(await rp.locator("[data-testid=withdrawal-history]").innerText()) && (await rp.locator("[data-testid=balance-available]").innerText()).includes("$13.00"));
+
+  // admin referrals: list, cancel (reason required), user page panel, audit log
+  await ap.goto(BASE + "/admin/referrals");
+  ok("admin referrals: stats and the referrals list (sign-up, late entry, seeded friend)", (await ap.locator("[data-testid=referral-stats]").count()) === 1 && (await ap.locator("[data-testid=referral-row]").count()) === 3, String(await ap.locator("[data-testid=referral-row]").count()));
+  const friendRow = ap.locator("[data-testid=referral-row]", { hasText: "ref-friend@example.com" });
+  await friendRow.getByRole("button", { name: "Cancel referral", exact: true }).click();
+  ok("admin referral cancel: a reason is required", await friendRow.getByRole("button", { name: "Cancel referral…" }).isDisabled());
+  await friendRow.getByLabel("Reason").fill("Self-referral ring in a test");
+  await friendRow.getByRole("button", { name: "Cancel referral…" }).click();
+  await friendRow.getByRole("button", { name: "Confirm: Cancel referral" }).click();
+  await ap.locator("[data-testid=referral-row][data-status=canceled]", { hasText: "ref-friend@example.com" }).waitFor({ timeout: 15000 });
+  ok("admin referral cancel: the referral is canceled", true);
+  await ap.goto(BASE + "/admin/users?q=referrer@");
+  await ap.click("[data-testid=user-table] a:has-text('referrer@example.com')");
+  await ap.waitForURL("**/admin/users/*");
+  await ap.locator("[data-testid=user-referrals]").waitFor({ timeout: 15000 });
+  ok("admin user page: Referrals and balance panel with the code and friends", /GX7K2Q/.test(await ap.locator("[data-testid=user-referrals]").innerText()) && /ref-friend@example\.com/.test(await ap.locator("[data-testid=user-referrals]").innerText()));
+  await ap.goto(BASE + "/admin/audit");
+  const audit = await ap.locator("[aria-label='Audit log']").innerText();
+  ok("audit log: payout start, paid, reject and the referral cancellation", ["Started a payout", "Marked a payout as paid", "Rejected a withdrawal", "Canceled a referral"].every((x) => audit.includes(x)), audit.replace(/\s+/g, " ").slice(0, 300));
+  const apiNo = await rp.evaluate(async () => [(await fetch("/api/admin/withdrawals/cccccccc-0000-4000-8000-000000000001", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "start" }) })).status, (await fetch("/api/admin/referrals/00000000-0000-4000-8000-000000000001", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "cancel", reason: "not an admin" }) })).status]);
+  ok("non-admin: the withdrawal and referral admin APIs answer 404", apiNo.every((x) => x === 404), JSON.stringify(apiNo));
+
+  ok("referral flows: no runtime page errors", rerrs.length === 0, rerrs.join(" | ").slice(0, 300));
+  for (const c of contexts) await c.close();
 }
 
 // ---------- motion and redesign (LCP, reveals, reduced motion, keyboard menu, motion toggle)

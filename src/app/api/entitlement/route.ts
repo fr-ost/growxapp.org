@@ -5,6 +5,7 @@ import { apiError, bearerToken, corsHeaders, json } from "@/lib/api/http";
 import { EntitlementLoadError, loadEntitlement } from "@/lib/entitlement/load";
 import { getSupabasePublicConfig } from "@/lib/env";
 import { rememberCountry } from "@/lib/geo/record-country";
+import { scheduleReferralVerify } from "@/lib/referrals/verify";
 import { checkActiveSession, verifiedSessionId } from "@/lib/session/active";
 import { loadXAccounts, type XAccountSummary } from "@/lib/x-accounts";
 import { ensureAutoTrial, qualifiesForAutoTrial } from "@/lib/trial/auto";
@@ -75,10 +76,13 @@ export async function GET(request: NextRequest) {
       loadXAccounts(supabase, data.user.id).catch(() => null),
     ]);
     let entitlement = loaded;
-    // A new account that signed up in the extension and never opened the website: its trial starts here.
-    if (!entitlement.trial.used && qualifiesForAutoTrial(data.user) && (await ensureAutoTrial(data.user)) === "started") {
+    // A new account that signed up in the extension and never opened the website: its trial starts here. No referral
+    // code is attached on this path (no cookie store; late entry on the dashboard is the remedy).
+    if (!entitlement.trial.used && qualifiesForAutoTrial(data.user) && (await ensureAutoTrial(data.user, { attach: false })) === "started") {
       entitlement = await loadEntitlement(supabase, data.user.id);
     }
+    // Referral verification: Bearer (extension) calls of accounts with a linked X account, after the response.
+    if (token && (xAccounts?.linkedXAccounts.length ?? 0) > 0) scheduleReferralVerify(data.user.id);
     return json({ ...entitlement, ...xAccountFields(xAccounts) }, { origin });
   } catch (e) {
     // Never leak internals; never fall back to granting Premium. The cause is

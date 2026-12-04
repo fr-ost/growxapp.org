@@ -34,6 +34,7 @@ Returns the effective plan of the **authenticated caller**. There is no user-id 
 - `source`: `none | trial | subscription` (a gift reports `subscription`; `gift.effective` tells them apart).
 - `gift`: `null`, or `{ "lifetime": boolean, "expiresAt": ISO | null, "effective": boolean }` for the best currently valid gift (also when a paid plan is the effective source; `effective` is true when the gift is what `plan`/`expiresAt` describe). Overlap rule: paid/trial access is decided first exactly as before; a gift becomes the effective plan only when it keeps Premium longer (ties go to the paid plan). Revoking or expiring a gift never changes paid access. If gifts cannot be read, they grant nothing and the paid/trial answer is still returned.
 - `paymentWarning`: `null`, or `{ "type": "past_due", "graceEndsAt": ISO }` while Premium is retained only because of the grace period (default 3 days for card subscriptions; `expiresAt` equals `graceEndsAt` then). After it passes the plan becomes `FREE`.
+- `bonus` (referral program, docs/REFERRALS.md section 5.9): `null`, or `{ "startsAt": ISO, "expiresAt": ISO, "effective": boolean }` when the account has bonus days (referral rewards or Premium bought with referral balance) ending after now. Bonus days are used only when nothing else covers the account: while a plan, trial or gift is active they only move `expiresAt` to the bonus end (plan and source unchanged, `effective: false`); on an otherwise free account they report `PRO_YEARLY` (90 days or more left) or `PRO_MONTHLY`, source `subscription`, `effective: true`. A bonus segment that has not started yet grants nothing. The extension ignores unknown fields.
 - `checkedAt` is server time; clients must not use their own clock to decide expiry.
 - X account fields (added; every field above is unchanged). See [`X_ACCOUNTS.md`](X_ACCOUNTS.md).
   - `linkedXAccounts`: the X usernames this GrowX account has **permanently** linked (active bindings, oldest first). `username` keeps the case the user typed (without `@`); `normalizedUsername` is lower case, for comparisons.
@@ -52,6 +53,8 @@ Returns the effective plan of the **authenticated caller**. There is no user-id 
 - `canceled`, `expired`, `refunded`, unknown statuses/plans never grant.
 - Highest valid plan wins: lifetime > yearly > monthly > trial.
 - No rows (new user, missing profile) => `FREE`.
+
+**Referral verification:** a Bearer call (only) of an account with at least one linked X account schedules the referral check after the response (`scheduleReferralVerify`); it never changes or delays the answer. This is a timing rule, not proof that the extension made the call (docs/REFERRALS.md section 1.4).
 
 **CORS:** only exact origins in `ALLOWED_EXTENSION_ORIGINS` (`chrome-extension://<id>`) get `Access-Control-Allow-Origin`; no wildcard, no credentials. `OPTIONS` returns 204 for allowed origins and 403 otherwise.
 

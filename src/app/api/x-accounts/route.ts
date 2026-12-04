@@ -5,6 +5,7 @@ import { X_ACCOUNT_SLOT_PRICE_CENTS, X_ACCOUNT_SLOT_PRICE_LABEL } from "@/config
 import { MAX_PURCHASED_X_ACCOUNT_SLOTS } from "@/config/x-account-slots";
 import { requireCaller } from "@/lib/api/caller";
 import { apiError, corsHeaders, json } from "@/lib/api/http";
+import { scheduleReferralVerify } from "@/lib/referrals/verify";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { loadXAccounts, registerXAccount, X_USERNAME_TAKEN_MESSAGE, type XAccountSummary } from "@/lib/x-accounts";
 
@@ -88,6 +89,8 @@ export async function POST(request: NextRequest) {
   } catch {
     /* linked; the summary is optional in this response */
   }
+  // Referral verification runs only after Bearer (extension) calls, after the response; it never throws.
+  if (c.bearer) scheduleReferralVerify(c.user.id);
   return json(
     { status: r.status, normalizedUsername: r.normalizedUsername, ...(summary ? view(summary) : {}) },
     { status: r.status === "linked" ? 201 : 200, origin: c.origin },

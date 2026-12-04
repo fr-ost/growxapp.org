@@ -1,4 +1,5 @@
 import { TRIAL_DAYS } from "@/config/pricing";
+import { byCard } from "@/config/payment-copy";
 import { IconInfinity, IconStar } from "@/components/icons";
 import { Badge, Notice } from "@/components/ui/primitives";
 import type { Entitlement, Plan } from "@/lib/entitlement/types";
@@ -57,8 +58,23 @@ function trialLength(e: Entitlement): number {
   return Math.max(1, Math.round((Date.parse(expiresAt) - Date.parse(startedAt)) / 86_400_000));
 }
 
-export function PlanSummary({ e }: { e: Entitlement }) {
+/** Whole bonus days still to come (from now when the segment already started). */
+export function bonusDays(e: Entitlement): number {
+  if (!e.bonus) return 0;
+  const from = Math.max(Date.parse(e.bonus.startsAt), Date.parse(e.checkedAt));
+  return Math.max(0, Math.ceil((Date.parse(e.bonus.expiresAt) - from) / DAY));
+}
+
+/**
+ * The plan, its end date and the trial. Referral bonus days (docs/REFERRALS.md section 6) show as "+N bonus days"
+ * under the end date, with when they start; `bonusWaitsForCard` is set while a card subscription renews automatically.
+ */
+export function PlanSummary({ e, bonusWaitsForCard = false }: { e: Entitlement; bonusWaitsForCard?: boolean }) {
   const left = daysLeft(e);
+  const bonus = e.bonus && e.plan !== "PRO_LIFETIME" ? e.bonus : null;
+  const extra = bonus ? bonusDays(e) : 0;
+  const parked = !!bonus && Date.parse(bonus.startsAt) > Date.parse(e.checkedAt);
+  const cardWait = bonusWaitsForCard ? byCard<string | null>(null, "Your bonus days wait until your card subscription ends.") : null;
   const ringMax = e.plan === "TRIAL" ? trialLength(e) : e.plan === "PRO_YEARLY" ? 365 : e.plan === "PRO_MONTHLY" ? 31 : 14;
   return (
     <div className="space-y-5">
@@ -84,12 +100,17 @@ export function PlanSummary({ e }: { e: Entitlement }) {
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wider text-muted">Current plan</dt>
             <dd className="mt-1.5 flex flex-wrap items-center gap-2 text-lg font-bold">
-              {PLAN_LABEL[e.plan]}{e.gift?.effective ? " (gift)" : ""} <Badge tone={e.isPremium ? "solid" : "neutral"}>{e.isPremium ? "Premium" : "Free"}</Badge>
+              {PLAN_LABEL[e.plan]}{e.gift?.effective ? " (gift)" : bonus?.effective ? " (bonus days)" : ""} <Badge tone={e.isPremium ? "solid" : "neutral"}>{e.isPremium ? "Premium" : "Free"}</Badge>
             </dd>
           </div>
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{e.isPremium && !e.expiresAt ? "Access" : "Premium until"}</dt>
             <dd className="mt-1.5 text-base font-bold">{e.isPremium && !e.expiresAt ? "Never expires" : (formatDate(e.expiresAt) ?? "-")}</dd>
+            {bonus && extra > 0 ? (
+              <dd className="mt-0.5 text-sm font-semibold text-accent" data-testid="bonus-days">
+                +{extra} bonus days
+              </dd>
+            ) : null}
           </div>
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wider text-muted">Free trial</dt>
@@ -97,6 +118,19 @@ export function PlanSummary({ e }: { e: Entitlement }) {
           </div>
         </dl>
       </div>
+      {bonus && extra > 0 ? (
+        <div className="space-y-1 rounded-xl border border-border bg-surface-2 px-4 py-3 text-sm text-text-2" data-testid="bonus-note">
+          {e.trial.active && e.trial.expiresAt ? (
+            <p>
+              Your trial ends {formatDate(e.trial.expiresAt)}. Your bonus days follow: Premium until {formatDate(bonus.expiresAt)}.
+            </p>
+          ) : parked ? (
+            <p>Bonus days start on {formatDate(bonus.startsAt)}.</p>
+          ) : null}
+          {cardWait ? <p>{cardWait}</p> : null}
+          <p>Bonus days are used after your current paid plan, trial or gift ends.</p>
+        </div>
+      ) : null}
     </div>
   );
 }

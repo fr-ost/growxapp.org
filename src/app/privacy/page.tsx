@@ -2,6 +2,7 @@ import { site } from "@/config/site";
 import { LegalPage } from "@/components/legal";
 import { pageMetadata } from "@/lib/seo";
 import { byCard } from "@/config/payment-copy";
+import { REFERRAL } from "@/config/referrals";
 
 export const metadata = pageMetadata({
   title: "Privacy Policy",
@@ -31,7 +32,12 @@ export default function PrivacyPage() {
         </li>
         <li>An X username, only if you choose to enter it. It is self-reported and is not verified as belonging to you.</li>
         <li>Trial records: when a trial started and when it ends.</li>
-        <li>Subscription and payment records (plan, status, amount, currency, provider reference IDs). Wallet details and private keys are never requested or stored by GrowX; blockchain transactions are public by nature.</li>
+        <li>Subscription and payment records (plan, status, amount, currency, provider reference IDs). We never ask for private keys or seed phrases; for referral payouts we store only the receiving address you enter. Blockchain transactions are public by nature.</li>
+        <li>
+          Referral records, if you use the referral program: your referral code, who referred you and when, your referral status, the reward
+          days and commission you earned, your balance and its history, and your payout requests (amount, network, receiving address and
+          transaction hash).
+        </li>
         <li>Technical data such as IP address and request logs processed by the hosting provider.</li>
         <li>
           Your country: when you use the website or the extension while signed in, our hosting provider tells us which country
@@ -79,8 +85,24 @@ export default function PrivacyPage() {
       <ul>
         <li>To provide sign-in, your dashboard and plan information.</li>
         <li>To limit each account to one free trial and prevent abuse.</li>
+        <li>To run the referral program and to prevent referral abuse.</li>
         <li>To process purchases, issue access and handle refunds and support.</li>
       </ul>
+      <h2>Referral program</h2>
+      <p>
+        If you sign up with someone&apos;s referral link or code, the person who invited you can see a masked version of your email address, the
+        dates you joined and were verified, your referral status and the total commission they earned. They never see what you bought, amounts
+        per purchase, refunds or your X account. If they referred few people, that total can reveal that you made a purchase.
+      </p>
+      <p>
+        To prevent referral abuse we use the referral records, the gx_seen cookie (short one-way tokens of the accounts signed in on this browser,
+        kept one year), a comparison of normalized email addresses (for example, ignoring dots and +tags in Gmail addresses) and whether referred
+        accounts are active later. GrowX administrators can see the full referral records, including which X account verified a referral, to
+        review payouts and abuse.
+      </p>
+      <p>
+        For referral payouts we store the receiving address, the network and the transaction hash. We never ask for private keys or seed phrases.
+      </p>
       <h2>Service providers</h2>
       <p>
         Supabase (database and authentication), Vercel (hosting) and Cloudflare (the extension&apos;s telemetry server) process data on our behalf. Google receives the extension&apos;s feature-usage events only if you opted in, through Google Analytics. Google processes
@@ -93,7 +115,7 @@ export default function PrivacyPage() {
       </p>
       <h2>Retention and your rights</h2>
       <p>
-        We keep account data while your account exists. Trial and payment records are kept as long as needed for fraud prevention, accounting and legal obligations (typically up to 7 years for payment records). Depending on where you live you may have rights to access, correct or
+        We keep account data while your account exists. Trial and payment records are kept as long as needed for fraud prevention, accounting and legal obligations (typically up to 7 years for payment records). Referral balance history and payout records are kept for accounting after account deletion. Depending on where you live you may have rights to access, correct or
         delete your data. Account deletion is not yet self-service; contact us to request it. Trial and payment
         records may be retained where needed for fraud prevention and accounting. You can remove GrowX&apos;s access to your
         Google account at any time in your Google Account settings
@@ -104,7 +126,10 @@ export default function PrivacyPage() {
       <p>
         The website uses strictly necessary cookies to keep you signed in. After your first sign-in with Google it also
         sets one short-lived first-party cookie (gx_new_signup, no personal data, gone within 10 minutes) so the new
-        account can be counted like an email sign-up; it is deleted as soon as it has been read. It also uses the Google tag (Google Ads) to
+        account can be counted like an email sign-up; it is deleted as soon as it has been read. If you open a GrowX referral link (or a GrowX page with a ref code in its address), it sets
+        gx_ref, which holds only the referral code from that link, for {REFERRAL.cookieDays} days. When you are signed in it sets gx_seen, which holds
+        up to {REFERRAL.seenMax} short one-way tokens of the GrowX accounts signed in on this browser (never an email address), for one year, so
+        that people cannot refer themselves. It also uses the Google tag (Google Ads) to
         measure the results of our advertising, for example whether a visit from an ad led to a sign-up. Google may set
         advertising cookies and receive technical data such as your IP address, browser and the pages you visit; see{" "}
         <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.

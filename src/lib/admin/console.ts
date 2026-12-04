@@ -32,6 +32,13 @@ export const ADMIN_ACTION_LABELS: Record<string, string> = {
   confirm_email: "Confirmed email",
   send_password_reset: "Sent password reset",
   change_email: "Changed email",
+  // Referral program (docs/REFERRALS.md section 7)
+  withdrawal_start: "Started a payout",
+  withdrawal_release: "Released a payout",
+  withdrawal_paid: "Marked a payout as paid",
+  withdrawal_reject: "Rejected a withdrawal",
+  withdrawal_correct: "Recorded a rejected payout as paid",
+  referral_cancel: "Canceled a referral",
 };
 
 export const PAGE_SIZE = 25;

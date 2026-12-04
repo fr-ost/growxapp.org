@@ -143,7 +143,7 @@ export function nowEventId(p: NowPayment): string {
  * merchant. A `finished` payment that received less than requested is treated
  * as partially paid and is NOT fulfilled.
  */
-export function mapNowPayment(p: NowPayment, productHint?: string): BillingEffect {
+export function mapNowPayment(p: NowPayment, productHint?: string, opts: { sandbox?: boolean } = {}): BillingEffect {
   const status = String(p.payment_status ?? "").toLowerCase();
   const payment_id = p.payment_id === undefined ? "" : String(p.payment_id);
   if (!payment_id) return { kind: "noop" };
@@ -177,5 +177,7 @@ export function mapNowPayment(p: NowPayment, productHint?: string): BillingEffec
     asset_received: p.actually_paid === undefined ? undefined : String(p.actually_paid),
     provider_status: status,
     order_status: m.order,
+    // The environment of the deployment that received it (payments.sandbox). provider_status stays the raw status.
+    sandbox: opts.sandbox === true,
   };
 }

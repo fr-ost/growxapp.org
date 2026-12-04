@@ -146,6 +146,11 @@ describe("NOWPayments status mapping", () => {
     expect(m("refunded")).toMatchObject({ kind: "adjustment", adjustment_id: "refund:5077125051", action: "refund", adj_type: "full", status: "approved" });
     expect(m("mystery").kind).toBe("noop");
   });
+  it("marks the payment as sandbox only when the option says so (never earns referral commission)", () => {
+    expect(m("finished")).toMatchObject({ kind: "payment", sandbox: false });
+    expect(mapNowPayment(ipn({ payment_status: "finished" }) as never, "PRO_MONTHLY", { sandbox: true })).toMatchObject({ kind: "payment", status: "succeeded", sandbox: true });
+    expect(mapNowPayment(ipn({ payment_status: "waiting" }) as never, "PRO_MONTHLY", { sandbox: false })).toMatchObject({ kind: "payment", sandbox: false });
+  });
   it("a price that is not an exact 2-decimal amount cannot match any order", () => {
     expect(m("finished", { price_amount: 1.999 })).toMatchObject({ amount_minor: -1 });
     expect(m("finished", { price_amount: "abc" })).toMatchObject({ amount_minor: -1 });
@@ -243,6 +248,6 @@ describe("NOWPayments IPN handler", () => {
     await handleNowPaymentsIpn(raw, nsig(payload), { admin, env: ENV, fetchPayment: apiPayment });
     await handleNowPaymentsIpn(raw, nsig(payload), { admin, env: ENV, fetchPayment: apiPayment });
     expect(rpc.mock.calls[0][1].p_event_id).toBe(rpc.mock.calls[1][1].p_event_id);
-    expect(rpc.mock.calls[0][1]).toMatchObject({ p_provider: "nowpayments", p_effect: { kind: "payment", fulfill: true, product: "PRO_MONTHLY" } });
+    expect(rpc.mock.calls[0][1]).toMatchObject({ p_provider: "nowpayments", p_effect: { kind: "payment", fulfill: true, product: "PRO_MONTHLY", sandbox: true } });
   });
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { resolveEntitlement } from "@/lib/entitlement/resolve";
-import type { Entitlement, GiftRecord, SubscriptionRecord, TrialRecord } from "@/lib/entitlement/types";
+import type { Entitlement, ExtensionRecord, GiftRecord, SubscriptionRecord, TrialRecord } from "@/lib/entitlement/types";
 
 /**
  * The extension's validator for GET /api/entitlement (XFOLLOW shared/plan.js, parseEntitlement), reduced to the
@@ -29,7 +29,10 @@ const trial: TrialRecord = { status: "active", started_at: iso(-DAY), expires_at
 const monthly: SubscriptionRecord = { plan: "PRO_MONTHLY", status: "active", current_period_end: iso(10 * DAY) };
 const lifetime: SubscriptionRecord = { plan: "PRO_LIFETIME", status: "active", current_period_end: null };
 
-const cases: [string, { trials: TrialRecord[]; subscriptions: SubscriptionRecord[]; gifts?: GiftRecord[] }][] = [
+const bonus = (startDays: number, endDays: number): ExtensionRecord => ({ starts_at: iso(startDays * DAY), expires_at: iso(endDays * DAY) });
+const pastDue: SubscriptionRecord = { plan: "PRO_MONTHLY", status: "past_due", provider: "paddle", past_due_since: iso(-DAY), current_period_end: iso(-DAY) };
+
+const cases: [string, { trials: TrialRecord[]; subscriptions: SubscriptionRecord[]; gifts?: GiftRecord[]; extensions?: ExtensionRecord[] }][] = [
   ["nothing", { trials: [], subscriptions: [] }],
   ["trial", { trials: [trial], subscriptions: [] }],
   ["monthly", { trials: [], subscriptions: [monthly] }],
@@ -49,6 +52,14 @@ const cases: [string, { trials: TrialRecord[]; subscriptions: SubscriptionRecord
     [`gift ${d} + lifetime`, { trials: [], subscriptions: [lifetime], gifts: [gift(d, days)] }],
     [`revoked gift ${d}`, { trials: [], subscriptions: [], gifts: [gift(d, days, "revoked")] }],
   ]),
+  ["bonus alone (monthly label)", { trials: [], subscriptions: [], extensions: [bonus(-1, 7)] }],
+  ["bonus alone (yearly label)", { trials: [], subscriptions: [], extensions: [bonus(-1, 120)] }],
+  ["bonus + trial", { trials: [trial], subscriptions: [], extensions: [bonus(29, 36)] }],
+  ["bonus + monthly", { trials: [], subscriptions: [monthly], extensions: [bonus(10, 17)] }],
+  ["bonus + lifetime", { trials: [], subscriptions: [lifetime], extensions: [bonus(-1, 7)] }],
+  ["bonus + past_due", { trials: [], subscriptions: [pastDue], extensions: [bonus(2, 9)] }],
+  ["parked bonus", { trials: [], subscriptions: [], extensions: [bonus(5, 12)] }],
+  ["expired bonus", { trials: [], subscriptions: [], extensions: [bonus(-10, -1)] }],
   ["gift without a stored duration", { trials: [], subscriptions: [], gifts: [{ status: "active", starts_at: iso(-DAY), expires_at: iso(5 * DAY) }] }],
 ];
 

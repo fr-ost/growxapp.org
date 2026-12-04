@@ -9,6 +9,7 @@ export default function Loading() {
           <div className="skeleton h-56 rounded-2xl" />
           <div className="skeleton h-56 rounded-2xl" />
         </div>
+        <div className="skeleton h-56 rounded-2xl" />
       </div>
     </div>
   );

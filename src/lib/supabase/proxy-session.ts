@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabasePublicConfig } from "@/lib/env";
+import { SEEN_COOKIE, writeSeenCookie } from "@/lib/referrals/cookies";
 
 const PROTECTED_PREFIXES = ["/dashboard", "/account", "/admin", "/invoices"];
 
@@ -32,6 +33,9 @@ export async function updateSession(request: NextRequest) {
   });
 
   const { data } = await supabase.auth.getClaims();
+  // The same-browser referral rule: remember which accounts signed in on this browser (one-way tokens only).
+  const sub = typeof data?.claims?.sub === "string" ? data.claims.sub : null;
+  if (sub) writeSeenCookie(response.cookies, request.cookies.get(SEEN_COOKIE)?.value, sub, request.nextUrl.protocol === "https:");
   if (!data?.claims && isProtectedPath(request.nextUrl.pathname)) {
     const redirect = redirectToLogin(request);
     // Preserve any cookies Supabase just cleared/refreshed.

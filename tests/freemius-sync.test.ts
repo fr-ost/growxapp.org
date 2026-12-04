@@ -2,9 +2,16 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /** The Freemius sync service with a fake SDK and a recording admin client: which billing effects it applies, and when not. */
+/** Freemius payments of the user: served by the low-level client in pages (count/offset), like the real API. */
+let payments: Record<string, unknown>[] = [];
+let paymentsStatus = 200;
+const GET = vi.fn(async (_path: string, opts: { params: { query: { count: number; offset: number } } }) => {
+  const { count, offset } = opts.params.query;
+  return paymentsStatus === 200 ? { response: { status: 200 }, data: { payments: payments.slice(offset, offset + count) } } : { response: { status: paymentsStatus }, data: undefined };
+});
 const sdk = {
   purchase: { retrievePurchase: vi.fn(), retrievePurchasesByEmail: vi.fn() },
-  api: { license: { retrieve: vi.fn() }, user: { retrievePayments: vi.fn() } },
+  api: { productId: "21000", license: { retrieve: vi.fn() }, __unstable_ApiClient: { GET } },
 };
 let sandbox = false;
 vi.mock("@/lib/billing/freemius/client", () => ({ getFreemius: () => sdk, freemiusSandbox: () => sandbox }));
@@ -25,7 +32,7 @@ function fakeAdmin(bind: Record<string, unknown> = { status: "ok", order_id: "or
 }
 
 const purchase = (o: Record<string, unknown> = {}) => ({
-  email: "buyer@example.com", userId: "fs-7", planId: "83158", pricingId: "125960", licenseId: "900", expiration: null, canceled: false,
+  email: "buyer@example.com", userId: "7", planId: "83158", pricingId: "125960", licenseId: "900", expiration: null, canceled: false,
   subscriptionId: null, initialAmount: 59.99, currency: "usd", created: new Date("2026-12-02T10:00:00Z"), ...o,
 });
 
@@ -34,7 +41,8 @@ beforeEach(() => {
   sandbox = false;
   sdk.purchase.retrievePurchase.mockResolvedValue(purchase());
   sdk.api.license.retrieve.mockResolvedValue({ id: "900", environment: 0 });
-  sdk.api.user.retrievePayments.mockResolvedValue([]);
+  payments = [];
+  paymentsStatus = 200;
 });
 
 describe("plan map", () => {
@@ -57,7 +65,7 @@ describe("syncFreemiusLicense", () => {
     expect(effects()).toEqual([
       expect.objectContaining({
         p_provider: "freemius", p_event_id: "fs:900:payment", p_event_type: "freemius.purchase", p_occurred_at: "2026-12-02T10:00:00.000Z",
-        p_effect: expect.objectContaining({ kind: "payment", order_id: "ord-1", provider_payment_id: "900", product: "PRO_LIFETIME", price_product: "PRO_LIFETIME", amount_minor: 5999, currency: "USD", status: "succeeded", fulfill: true, customer_ref: "fs-7", provider_status: "freemius:live", subscription_ref: undefined }),
+        p_effect: expect.objectContaining({ kind: "payment", order_id: "ord-1", provider_payment_id: "900", product: "PRO_LIFETIME", price_product: "PRO_LIFETIME", amount_minor: 5999, currency: "USD", status: "succeeded", fulfill: true, customer_ref: "7", provider_status: "freemius:live", subscription_ref: undefined }),
       }),
     ]);
   });
@@ -79,7 +87,7 @@ describe("syncFreemiusLicense", () => {
     const [pay, sub] = effects();
     expect(pay.p_effect).toMatchObject({ kind: "payment", product: "PRO_MONTHLY", amount_minor: 299, subscription_ref: "900" });
     expect(sub.p_event_id).toMatch(/^fs:900:sub:[0-9a-f]{16}$/);
-    expect(sub.p_effect).toEqual({ kind: "subscription_sync", provider_subscription_id: "900", order_id: "ord-1", customer_ref: "fs-7", plan: "PRO_MONTHLY", status: "active", period_end: end.toISOString(), cancel_at_period_end: true });
+    expect(sub.p_effect).toEqual({ kind: "subscription_sync", provider_subscription_id: "900", order_id: "ord-1", customer_ref: "7", plan: "PRO_MONTHLY", status: "active", period_end: end.toISOString(), cancel_at_period_end: true });
     expect(Date.parse(String(sub.p_occurred_at))).toBeGreaterThan(Date.now() - 5000);
   });
 
@@ -97,14 +105,14 @@ describe("syncFreemiusLicense", () => {
   });
 
   it("refunds and chargebacks of THIS license become adjustments (full or partial); other licenses' payments are ignored", async () => {
-    sdk.api.user.retrievePayments.mockResolvedValue([
+    payments = [
       { id: "p1", license_id: "900", type: "payment", gross: 59.99 },
       { id: "r1", license_id: "900", type: "refund", gross: -59.99, bound_payment_id: "p1", created: "2026-12-03 10:00:00" },
       { id: "r2", license_id: "900", type: "refund", gross: -10, bound_payment_id: "p1" },
       { id: "c1", license_id: "900", type: "lost_dispute", gross: -59.99, bound_payment_id: "p1" },
       { id: "d1", license_id: "900", type: "disputed", gross: -59.99, bound_payment_id: "p1" },
       { id: "x1", license_id: "901", type: "refund", gross: -59.99 },
-    ]);
+    ];
     const { admin, effects } = fakeAdmin();
     const r = await syncFreemiusLicense(admin, "900");
     const adj = effects().filter((e) => (e.p_effect as { kind: string }).kind === "adjustment");
@@ -148,6 +156,81 @@ describe("syncFreemiusLicense", () => {
   });
 });
 
+describe("Freemius payments: paging, errors and referral commission", () => {
+  const referralCalls = (calls: Call[]) => calls.filter((c) => c[0].startsWith("referral_"));
+
+  it("fails the sync when Freemius does not answer 200 (no silent 'no refunds'), so the webhook is retried", async () => {
+    paymentsStatus = 500;
+    const { admin } = fakeAdmin();
+    await expect(syncFreemiusLicense(admin, "900")).rejects.toThrow(/freemius_payments_failed/);
+    expect(GET).toHaveBeenCalledWith("/products/{product_id}/users/{user_id}/payments.json", { params: { path: { product_id: 21000, user_id: 7 }, query: { count: 50, offset: 0 } } });
+  });
+
+  it("pages until a short page (50 per page) and uses every page", async () => {
+    payments = Array.from({ length: 53 }, (_, i) => ({ id: `p${i}`, license_id: "900", type: "payment", gross: 2.99, environment: 0, currency: "usd", created: "2026-12-02T10:00:00Z" }));
+    const { admin, calls } = fakeAdmin();
+    expect((await syncFreemiusLicense(admin, "900")).status).toBe("ok");
+    expect(GET.mock.calls.map((c) => c[1].params.query.offset)).toEqual([0, 50]);
+    expect(referralCalls(calls).filter((c) => c[0] === "referral_freemius_charge")).toHaveLength(53);
+  });
+
+  it("stops after 10 full pages (logged) and goes on with what it has", async () => {
+    payments = Array.from({ length: 600 }, (_, i) => ({ id: `q${i}`, license_id: "901", type: "payment", gross: 1 }));
+    const { admin } = fakeAdmin();
+    expect((await syncFreemiusLicense(admin, "900")).status).toBe("ok");
+    expect(GET).toHaveBeenCalledTimes(10);
+  });
+
+  it("records live charges (pre-tax gross) before reversals, and each refund or chargeback of a bound charge", async () => {
+    payments = [
+      { id: "p1", license_id: "900", type: "payment", gross: 2.99, vat: 0.6, environment: 0, currency: "usd", created: "2026-12-02T10:00:00Z" },
+      { id: "p2", license_id: "900", type: "payment", gross: 2.99, environment: 1, currency: "usd", created: "2026-12-03T10:00:00Z" }, // sandbox
+      { id: "p3", license_id: "900", type: "payment", gross: 0, environment: 0, created: "2026-12-03T10:00:00Z" }, // nothing paid
+      { id: "r1", license_id: "900", type: "refund", gross: -1, bound_payment_id: "p1", created: "2026-12-04T10:00:00Z" },
+      { id: "c1", license_id: "900", type: "chargeback", gross: -2.99, bound_payment_id: "p1" },
+      { id: "r9", license_id: "900", type: "refund", gross: -1 }, // no bound payment: adjustment only
+      { id: "w1", license_id: "900", type: "won_dispute", gross: 2.99, bound_payment_id: "p1" },
+    ];
+    const { admin, calls } = fakeAdmin();
+    await syncFreemiusLicense(admin, "900");
+    expect(referralCalls(calls)).toEqual([
+      ["referral_freemius_charge", { p_license: "900", p_charge_ref: "fs:p1", p_base_minor: 299, p_currency: "USD", p_charged_at: "2026-12-02T10:00:00.000Z" }],
+      ["referral_freemius_reversal", { p_license: "900", p_reversal_ref: "fs:r1", p_charge_ref: "fs:p1", p_amount_minor: 100, p_kind: "refund" }],
+      ["referral_freemius_reversal", { p_license: "900", p_reversal_ref: "fs:c1", p_charge_ref: "fs:p1", p_amount_minor: 299, p_kind: "chargeback" }],
+    ]);
+    const firstReferral = calls.findIndex((c) => c[0].startsWith("referral_"));
+    const firstAdjustment = calls.findIndex((c) => c[0] === "billing_apply" && (c[1].p_effect as { kind: string }).kind === "adjustment");
+    expect(firstReferral).toBeLessThan(firstAdjustment);
+  });
+
+  it("a referral database error is logged and never fails the sync", async () => {
+    payments = [{ id: "p1", license_id: "900", type: "payment", gross: 2.99, created: "2026-12-02T10:00:00Z" }];
+    const calls: Call[] = [];
+    const rpc = vi.fn(async (fn: string, args: Record<string, unknown>) => {
+      calls.push([fn, args]);
+      if (fn === "freemius_bind_order") return { data: { status: "ok", order_id: "ord-1", user_id: "user-1" }, error: null };
+      if (fn === "billing_apply") return { data: { result: "applied" }, error: null };
+      return { data: null, error: { code: "57014", message: "timeout" } };
+    });
+    const err = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const r = await syncFreemiusLicense({ rpc } as unknown as SupabaseClient, "900");
+    expect(r).toMatchObject({ status: "ok", results: { "referral:charge:p1": "unavailable" } });
+    expect(err.mock.calls.map((c) => String(c[0])).join("\n")).toContain("referral_freemius_charge_failed");
+    err.mockRestore();
+  });
+
+  it("marks the payment effect with the license environment (payments.sandbox)", async () => {
+    const live = fakeAdmin();
+    await syncFreemiusLicense(live.admin, "900");
+    expect(live.effects()[0].p_effect).toMatchObject({ sandbox: false });
+    sandbox = true;
+    sdk.api.license.retrieve.mockResolvedValue({ id: "900", environment: 1 });
+    const test = fakeAdmin();
+    await syncFreemiusLicense(test.admin, "900");
+    expect(test.effects()[0].p_effect).toMatchObject({ sandbox: true, provider_status: "freemius:sandbox" });
+  });
+});
+
 describe("reconcileFreemiusOrder", () => {
   it("a bound order re-syncs its license; an unbound one syncs the buyer's matching purchases made after the order", async () => {
     const a = fakeAdmin();
@@ -158,7 +241,7 @@ describe("reconcileFreemiusOrder", () => {
     vi.clearAllMocks();
     sdk.purchase.retrievePurchase.mockResolvedValue(purchase());
     sdk.api.license.retrieve.mockResolvedValue({ id: "900", environment: 0 });
-    sdk.api.user.retrievePayments.mockResolvedValue([]);
+    payments = [];
     sdk.purchase.retrievePurchasesByEmail.mockResolvedValue([
       purchase({ licenseId: "900", created: new Date("2026-12-02T10:00:00Z") }),
       purchase({ licenseId: "800", created: new Date("2026-11-01T10:00:00Z") }), // older than the order

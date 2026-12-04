@@ -39,4 +39,4 @@ export const AI_CRAWLERS: readonly AiCrawler[] = [
 export const AI_CRAWLER_UA = /OAI-SearchBot|ChatGPT-User|GPTBot|Claude-SearchBot|Claude-User|ClaudeBot|PerplexityBot|Perplexity-User|Applebot|bingbot|DuckAssistBot|Amazonbot|meta-externalagent|MistralAI-User/;
 
 /** Paths no crawler needs: the app, the API and the sign-in pages (the same list in every robots.txt group). */
-export const PRIVATE_PATHS = ["/api/", "/dashboard", "/account", "/admin", "/invoices", "/checkout", "/auth/", "/reset-password", "/forgot-password", "/login", "/signup"];
+export const PRIVATE_PATHS = ["/api/", "/r/", "/dashboard", "/account", "/admin", "/invoices", "/checkout", "/auth/", "/reset-password", "/forgot-password", "/login", "/signup"];

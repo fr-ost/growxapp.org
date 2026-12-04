@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdminHeader, fmtDate } from "@/components/admin/admin-nav";
+import { isReferralAdminAction, referralActionText } from "@/components/admin/referral-view";
 import { AppShell, Panel } from "@/components/app-shell";
 import { IconShield } from "@/components/icons";
 import { Notice } from "@/components/ui/primitives";
@@ -18,7 +19,7 @@ export const dynamic = "force-dynamic";
 interface Entry {
   key: string;
   at: string;
-  kind: "Account" | "Gift" | "Slot gift" | "X account" | "Early bird";
+  kind: "Account" | "Gift" | "Slot gift" | "X account" | "Early bird" | "Withdrawal" | "Referral";
   admin: string;
   what: string;
   userId: string | null;
@@ -26,7 +27,10 @@ interface Entry {
   reason: string | null;
 }
 
-/** One timeline of every administrator change: account controls, gifts, slot gifts, X-account corrections and early-bird edits. */
+/**
+ * One timeline of every administrator change: account controls, gifts, slot gifts, X-account corrections, early-bird
+ * edits, and the payout and referral decisions (logged to admin_actions by the referral database functions).
+ */
 export default async function AdminAuditPage() {
   const user = await requireUser("/admin/audit");
   if (!(await isAdmin(user.id))) notFound();
@@ -41,7 +45,11 @@ export default async function AdminAuditPage() {
   const failed = [actions, gifts, slotGifts, xev, eb].some((x) => x === null);
 
   const entries: Entry[] = [
-    ...(actions ?? []).map<Entry>((a) => ({ key: `a${a.id}`, at: a.createdAt, kind: "Account", admin: a.admin, what: a.label + (a.action === "change_email" && a.details.to ? ` to ${String(a.details.to)}` : ""), userId: a.targetUserId, user: a.target, reason: a.reason })),
+    ...(actions ?? []).map<Entry>((a) =>
+      isReferralAdminAction(a.action)
+        ? { key: `a${a.id}`, at: a.createdAt, kind: a.action === "referral_cancel" ? "Referral" : "Withdrawal", admin: a.admin, what: referralActionText(a.action, a.details, a.label), userId: a.targetUserId, user: a.target, reason: a.reason }
+        : { key: `a${a.id}`, at: a.createdAt, kind: "Account", admin: a.admin, what: a.label + (a.action === "change_email" && a.details.to ? ` to ${String(a.details.to)}` : ""), userId: a.targetUserId, user: a.target, reason: a.reason },
+    ),
     ...(gifts?.audit ?? []).map<Entry>((g) => ({ key: `g${g.id}`, at: g.createdAt, kind: "Gift", admin: g.admin ?? "?", what: `${g.action} ${g.duration ? durationLabel(g.duration) : ""}`.trim(), userId: null, user: g.recipient, reason: g.reason })),
     ...(slotGifts?.audit ?? []).map<Entry>((g) => ({ key: `s${g.id}`, at: g.createdAt, kind: "Slot gift", admin: g.admin ?? "?", what: `${g.action} ${slotsLabel(g.slots)}`, userId: null, user: g.recipient, reason: g.reason })),
     ...(xev ?? []).map<Entry>((x) => ({ key: `x${x.id}`, at: x.createdAt, kind: "X account", admin: x.admin, what: `${x.action} @${x.username}`, userId: x.userId, user: x.user, reason: x.reason })),

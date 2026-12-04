@@ -20,6 +20,12 @@ export interface GiftRecord {
   expires_at: string | null;
 }
 
+/** Banked bonus days (public.premium_extensions): used only while starts_at <= now < expires_at. */
+export interface ExtensionRecord {
+  starts_at: string;
+  expires_at: string;
+}
+
 export interface SubscriptionRecord {
   plan: string;
   status: string;
@@ -59,6 +65,12 @@ export interface Entitlement {
   };
   /** The best currently valid gift, whether or not it is the effective source (null when none). */
   gift: { lifetime: boolean; expiresAt: string | null; effective: boolean } | null;
+  /**
+   * Referral bonus days (and Premium bought with referral balance), present while a segment ends after now. `effective`
+   * is true only when the bonus alone provides Premium right now (reported as PRO_MONTHLY or PRO_YEARLY, source
+   * "subscription"); otherwise it only extends expiresAt after the current plan. Never relabels a trial or a plan.
+   */
+  bonus: { startsAt: string; expiresAt: string; effective: boolean } | null;
   /** Server time used for the decision. Clients must not use their own clock. */
   checkedAt: string;
 }

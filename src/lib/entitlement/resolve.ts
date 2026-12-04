@@ -1,4 +1,4 @@
-import type { Entitlement, GiftRecord, GracePolicy, Plan, SubscriptionRecord, TrialRecord } from "./types";
+import type { Entitlement, ExtensionRecord, GiftRecord, GracePolicy, Plan, SubscriptionRecord, TrialRecord } from "./types";
 
 const DAY_MS = 86_400_000;
 
@@ -29,6 +29,18 @@ function bestGift(gifts: GiftRecord[], now: number): { expiresAt: number | null;
     const end = ts(g.expires_at);
     if (end === null || end <= now) continue;
     if (!best || (best.expiresAt !== null && end > best.expiresAt)) best = { expiresAt: end, duration: g.duration };
+  }
+  return best;
+}
+
+/** The bonus segment that ends last, if it ends after now (one row per user in practice). */
+function latestExtension(rows: ExtensionRecord[], now: number): { start: number; end: number } | null {
+  let best: { start: number; end: number } | null = null;
+  for (const r of rows) {
+    const start = ts(r.starts_at);
+    const end = ts(r.expires_at);
+    if (start === null || end === null || end <= now || end < start) continue;
+    if (!best || end > best.end) best = { start, end };
   }
   return best;
 }
@@ -84,7 +96,7 @@ function subscriptionGrant(
  * server-side reads, never from the browser.
  */
 export function resolveEntitlement(
-  input: { trials: TrialRecord[]; subscriptions: SubscriptionRecord[]; gifts?: GiftRecord[] },
+  input: { trials: TrialRecord[]; subscriptions: SubscriptionRecord[]; gifts?: GiftRecord[]; extensions?: ExtensionRecord[] },
   nowDate: Date = new Date(),
   grace: GracePolicy = DEFAULT_GRACE,
 ): Entitlement {
@@ -135,6 +147,24 @@ export function resolveEntitlement(
     }
   }
 
+  // Bonus days (docs/REFERRALS.md 5.9): one banked segment that starts where the other coverage ended. While something
+  // else gives Premium it only moves a finite expiresAt to the segment's end (coverage is continuous) and never changes
+  // the plan, source, trial or payment warning. Alone, and only inside [starts_at, expires_at), it is reported as
+  // PRO_YEARLY with 90 days or more left, else PRO_MONTHLY. A parked (future) segment grants nothing.
+  const ext = latestExtension(input.extensions ?? [], now);
+  let bonusEffective = false;
+  if (ext) {
+    if (plan !== "FREE") {
+      if (expiresAt !== null && ext.end > expiresAt) expiresAt = ext.end;
+    } else if (ext.start <= now && ext.end > now) {
+      plan = ext.end - now >= 90 * DAY_MS ? "PRO_YEARLY" : "PRO_MONTHLY";
+      expiresAt = ext.end;
+      source = "subscription";
+      graceEndsAt = null;
+      bonusEffective = true;
+    }
+  }
+
   return {
     plan,
     isPremium: plan !== "FREE",
@@ -148,6 +178,7 @@ export function resolveEntitlement(
       expiresAt: latestTrial ? new Date(ts(latestTrial.expires_at) ?? 0).toISOString() : null,
     },
     gift: gift ? { lifetime: gift.expiresAt === null, expiresAt: gift.expiresAt === null ? null : new Date(gift.expiresAt).toISOString(), effective: giftEffective } : null,
+    bonus: ext ? { startsAt: new Date(ext.start).toISOString(), expiresAt: new Date(ext.end).toISOString(), effective: bonusEffective } : null,
     checkedAt: nowDate.toISOString(),
   };
 }

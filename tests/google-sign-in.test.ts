@@ -20,7 +20,7 @@ vi.mock("next/navigation", () => ({ redirect: (u: string) => redirect(u) }));
 let requestHost = "www.growxapp.org";
 vi.mock("next/headers", () => ({
   headers: async () => new Headers({ host: requestHost, "x-forwarded-proto": "https" }),
-  cookies: async () => ({ getAll: () => [], get: () => undefined, set: () => undefined }),
+  cookies: async () => ({ getAll: () => [], get: () => undefined, set: () => undefined, delete: () => undefined }),
 }));
 let currentUser: unknown = null;
 vi.mock("@/lib/supabase/user", () => ({

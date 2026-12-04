@@ -243,6 +243,16 @@ describe("app queries match the migrated schema", () => {
     });
   });
 
+  it("no language sql function reads auth.users columns beyond id and email (they must be plpgsql)", async () => {
+    // This file's auth.users stub has only (id, email); production has more. A language sql body is checked when it
+    // is created, so such a function must be plpgsql (docs/REFERRALS.md 4.1).
+    const r = await db.query<{ proname: string }>(
+      `select p.proname from pg_proc p join pg_language l on l.oid = p.prolang
+        where p.pronamespace = 'public'::regnamespace and l.lanname = 'sql' and p.prosrc ~* 'auth\\.users'
+          and p.prosrc ~* '(created_at|email_confirmed_at|last_sign_in_at|banned_until|raw_app_meta_data|raw_user_meta_data|confirmation_sent_at)'`);
+    expect(r.rows).toEqual([]);
+  });
+
   it("supabase/verify.sql reports every check ok", async () => {
     const sql = readFileSync(path.resolve(import.meta.dirname, "../supabase/verify.sql"), "utf8");
     const r = await db.query<{ item: string; ok: boolean }>(sql);
