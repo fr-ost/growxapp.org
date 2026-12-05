@@ -324,7 +324,7 @@ ok("no data-error banner for a healthy account", !(await p.locator("text=could n
 ok("one page: no Account tab or link, no editable username form", (await p.locator('a[href="/account"]').count()) === 0 && (await p.locator("#x_username").count()) === 0 && !(await p.locator("button:has-text('Save username')").count()));
 {
   const h2 = await p.locator("main h2").allInnerTexts();
-  ok("one page: plan, X accounts, payments, referral and account sections", ["Your plan", "X accounts", "Payments & invoices", "Refer friends", "Balance", "Account"].every((t) => h2.some((h) => h.trim() === t)), JSON.stringify(h2));
+  ok("one page: plan, X accounts, payments, Earn summary and account sections (the referral panels live on /earn)", ["Your plan", "X accounts", "Payments & invoices", "Earn", "Account"].every((t) => h2.some((h) => h.trim() === t)) && !h2.some((h) => ["Refer friends", "Balance"].includes(h.trim())), JSON.stringify(h2));
 }
 ok("empty payments state", (await p.locator("main").innerText()).includes("No payments yet"));
 ok("old /account link lands on the dashboard", (await p.goto(BASE + "/account"), p.url().endsWith("/dashboard")), p.url());
