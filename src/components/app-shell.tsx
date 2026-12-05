@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { IconLayout, IconLock, IconLogOut } from "@/components/icons";
+import { IconGift, IconLayout, IconLock, IconLogOut } from "@/components/icons";
 import { Container } from "@/components/ui/primitives";
 
-/** Signed-in layout. There is one signed-in page: the dashboard. */
-export function AppShell({ email, children, admin = false, active = "/dashboard" }: { email: string | undefined; children: ReactNode; admin?: boolean; active?: "/dashboard" | "/admin" }) {
+/** Signed-in layout: the dashboard, Earn (the referral program) and, for admins, the admin console. */
+export function AppShell({ email, children, admin = false, active = "/dashboard" }: { email: string | undefined; children: ReactNode; admin?: boolean; active?: "/dashboard" | "/earn" | "/admin" }) {
   const tab = (on: boolean) => `inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold ${on ? "bg-accent-soft text-accent-ink ring-1 ring-inset ring-accent/15" : "text-text-2 hover:bg-surface-2 hover:text-text"}`;
   return (
     <div className="relative flex-1 bg-surface-2">
@@ -13,6 +13,9 @@ export function AppShell({ email, children, admin = false, active = "/dashboard"
           <nav aria-label="Account" className="flex gap-1">
             <Link href="/dashboard" className={tab(active === "/dashboard")} aria-current={active === "/dashboard" ? "page" : undefined}>
               <IconLayout size={17} /> Dashboard
+            </Link>
+            <Link href="/earn" className={tab(active === "/earn")} aria-current={active === "/earn" ? "page" : undefined}>
+              <IconGift size={17} /> Earn
             </Link>
             {admin ? (
               <Link href="/admin" className={tab(active === "/admin")} aria-current={active === "/admin" ? "page" : undefined}>

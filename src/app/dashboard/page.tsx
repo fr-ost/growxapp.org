@@ -4,12 +4,12 @@ import { AppShell, Panel } from "@/components/app-shell";
 import { CardBilling } from "@/components/billing/card-billing";
 import { StartTrialForm } from "@/components/dashboard-forms";
 import { DataIssue } from "@/components/data-issue";
-import { IconAt, IconCheck, IconChart, IconChrome, IconGift, IconMail, IconStar, IconUser } from "@/components/icons";
+import { IconAt, IconCheck, IconChrome, IconGift, IconMail, IconStar, IconUser } from "@/components/icons";
 import { PlanSummary, formatDate } from "@/components/plan-summary";
 import { CwsButton } from "@/components/cws-link";
-import { activationNotice, lateEntryLine } from "@/components/referrals/format";
+import { activationNotice, lateEntryLine, usdMinor } from "@/components/referrals/format";
 import { LateEntryBox } from "@/components/referrals/late-entry";
-import { BalancePanel, REFERRAL_LOAD_ERROR, ReferFriends } from "@/components/referrals/panels";
+import { REFERRAL_LOAD_ERROR } from "@/components/referrals/panels";
 import { LinkButton } from "@/components/ui/button";
 import { Badge, Notice } from "@/components/ui/primitives";
 import { XAccountsManager } from "@/components/x-accounts-manager";
@@ -331,14 +331,29 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       ) : null}
 
       {referralShown ? (
-        <>
-          <Panel title="Refer friends" icon={<IconGift size={17} />} id="refer-friends">
-            {overview ? <ReferFriends o={overview} /> : <p className="text-sm text-text-2">{REFERRAL_LOAD_ERROR}</p>}
-          </Panel>
-          <Panel title="Balance" icon={<IconChart size={17} />} id="balance">
-            {overview ? <BalancePanel o={overview} now={now} /> : <p className="text-sm text-text-2">{REFERRAL_LOAD_ERROR}</p>}
-          </Panel>
-        </>
+        // The referral link, friends, balance, buying with the balance and payouts all live on /earn.
+        <Panel title="Earn" icon={<IconGift size={17} />} id="earn" action={<LinkButton href="/earn" size="sm">Open Earn</LinkButton>}>
+          {overview ? (
+            <div data-testid="earn-summary">
+              <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {[
+                  ["Your code", overview.code],
+                  ["Verified friends", String(overview.stats.verified)],
+                  ["Days earned", `${overview.stats.daysEarned} of ${overview.stats.daysCap}`],
+                  ["Available", usdMinor(overview.balance.availableMinor)],
+                ].map(([k, v]) => (
+                  <div key={k} className="rounded-xl border border-border px-4 py-3">
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{k}</dt>
+                    <dd className="mt-1 break-all text-lg font-bold">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-4 text-sm text-text-2">Share your link, see your friends and balance, buy Premium with your balance or withdraw on the Earn page.</p>
+            </div>
+          ) : (
+            <p className="text-sm text-text-2">{REFERRAL_LOAD_ERROR}</p>
+          )}
+        </Panel>
       ) : null}
 
       <Panel title="Account" icon={<IconUser size={17} />}>

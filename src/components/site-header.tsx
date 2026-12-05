@@ -18,6 +18,7 @@ const links = [
   { href: "/pricing", label: "Pricing" },
   { href: "/tools", label: "Free tools" },
   { href: "/blog", label: "Blog" },
+  { href: "/earn", label: "Earn" },
   { href: "/faq", label: "FAQ" },
 ];
 

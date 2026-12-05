@@ -36,6 +36,7 @@ const cols = [
       { href: "/pricing", label: "Pricing" },
       { href: "/tools", label: "Free tools" },
       { href: "/blog", label: "Blog" },
+      { href: "/earn", label: "Earn (referrals)" },
       { href: "/whats-new", label: "What's new" },
       { href: "/alternatives", label: "Compare tools" },
       { href: "/faq", label: "FAQ" },

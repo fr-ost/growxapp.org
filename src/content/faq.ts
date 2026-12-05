@@ -304,7 +304,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "How does the GrowX referral program work?",
-        a: `Every GrowX account has a referral link and code on its dashboard. Friends who sign up with it get a longer Premium trial. You get ${REFERRAL.rewardDays} days of Premium for each friend who starts using the extension (up to ${REFERRAL.capDays} days in total) and ${referralPct}% of what they pay for ${REFERRAL.commissionMonths} months. Sharing your link never posts anything by itself.`,
+        a: `Every GrowX account has a referral link and code on its Earn page (growxapp.org/earn). Friends who sign up with it get a longer Premium trial. You get ${REFERRAL.rewardDays} days of Premium for each friend who starts using the extension (up to ${REFERRAL.capDays} days in total) and ${referralPct}% of what they pay for ${REFERRAL.commissionMonths} months. Sharing your link never posts anything by itself.`,
         more: { href: "/terms", label: "Referral terms (section 7)" },
       },
       {
@@ -330,7 +330,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "How do referral withdrawals work?",
-        a: `From your dashboard, request a payout of at least ${minWithdrawal} from your available balance, on ${payoutNetworks}. You can have one open request at a time. We pay the network fee, so you receive the full amount. Payouts are sent by hand, and the first payout to a new address waits ${REFERRAL.newAddressHoldHours} hours. You can cancel a request until it shows "Being paid"; after that it can no longer be canceled. Blockchain transfers cannot be reversed, so check the address and network.`,
+        a: `On the Earn page, request a payout of at least ${minWithdrawal} from your available balance, on ${payoutNetworks}. You can have one open request at a time. We pay the network fee, so you receive the full amount. Payouts are sent by hand, and the first payout to a new address waits ${REFERRAL.newAddressHoldHours} hours. You can cancel a request until it shows "Being paid"; after that it can no longer be canceled. Blockchain transfers cannot be reversed, so check the address and network.`,
       },
       {
         q: "I signed up in the extension. Can I still use a referral code?",

@@ -35,6 +35,7 @@ const day = (iso: string | null | undefined): string | null => {
 
 const done = (status: string, message: string, ok = false): ReferralFormState => {
   revalidatePath("/dashboard");
+  revalidatePath("/earn");
   return ok ? { ok: true, status, message } : { status, message };
 };
 

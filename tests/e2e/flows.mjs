@@ -61,7 +61,7 @@ const invisibleText = (page) =>
   });
 
 // ---------- public crawl, desktop + mobile
-const pages = ["/", "/alternatives", "/alternatives/tweet-hunter", "/alternatives/hypefury", "/alternatives/typefully", "/alternatives/circleboom", "/use-cases", "/use-cases/crypto-twitter", "/featured", "/features", "/features/twitter-auto-follow", "/features/twitter-post-scheduler", "/features/ai-tweet-writer", "/features/twitter-analytics", "/features/twitter-unfollower-tracker", "/features/twitter-unfollow-tool", "/features/twitter-reply-targets", "/features/twitter-list-follow", "/tools", "/tools/tweet-character-counter", "/tools/twitter-thread-maker", "/tools/twitter-engagement-rate-calculator", "/tools/twitter-follower-ratio-calculator", "/tools/twitter-bold-text-generator", "/tools/tweet-templates", "/tools/twitter-bio-generator", "/tools/twitter-shadowban-checker", "/press", "/how-it-works", "/pricing", "/about", "/blog", "/blog/mass-follow-twitter-limits", "/blog/how-to-get-more-followers-on-twitter", "/blog/how-to-schedule-tweets", "/blog/who-unfollowed-me-on-twitter", "/blog/twitter-algorithm-explained", "/blog/twitter-bio-ideas", "/faq", "/whats-new", "/contact", "/privacy", "/terms", "/refund-policy", "/login", "/signup", "/forgot-password", "/does-not-exist"];
+const pages = ["/", "/alternatives", "/alternatives/tweet-hunter", "/alternatives/hypefury", "/alternatives/typefully", "/alternatives/circleboom", "/use-cases", "/use-cases/crypto-twitter", "/featured", "/features", "/features/twitter-auto-follow", "/features/twitter-post-scheduler", "/features/ai-tweet-writer", "/features/twitter-analytics", "/features/twitter-unfollower-tracker", "/features/twitter-unfollow-tool", "/features/twitter-reply-targets", "/features/twitter-list-follow", "/tools", "/tools/tweet-character-counter", "/tools/twitter-thread-maker", "/tools/twitter-engagement-rate-calculator", "/tools/twitter-follower-ratio-calculator", "/tools/twitter-bold-text-generator", "/tools/tweet-templates", "/tools/twitter-bio-generator", "/tools/twitter-shadowban-checker", "/press", "/how-it-works", "/pricing", "/about", "/blog", "/blog/mass-follow-twitter-limits", "/blog/how-to-get-more-followers-on-twitter", "/blog/how-to-schedule-tweets", "/blog/who-unfollowed-me-on-twitter", "/blog/twitter-algorithm-explained", "/blog/twitter-bio-ideas", "/faq", "/earn", "/whats-new", "/contact", "/privacy", "/terms", "/refund-policy", "/login", "/signup", "/forgot-password", "/does-not-exist"];
 const links = new Set();
 for (const [label, vp] of [["desktop", { width: 1366, height: 900 }], ["mobile", { width: 375, height: 780 }]]) {
   const ctx = await b.newContext({ viewport: vp });
@@ -1155,7 +1155,12 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   await sp.locator("[data-testid=referral-notice]").waitFor({ timeout: 15000 }).catch(() => {});
   ok("sign-up with a code: notice and a 21-day trial", /Code accepted: your Premium trial is 21 days\./.test(await mainText(sp)) && (await ringDays(sp)) === 21, String(await ringDays(sp).catch(() => NaN)));
   ok("sign-up with a code: gx_ref is cleared once the trial started", !(await gxRef(sp)));
-  ok("referred account: no late-entry box, 'You joined with code' shown", (await sp.locator("[data-testid=late-entry]").count()) === 0 && /You joined with code GX7K2Q/.test(await mainText(sp)));
+  const spLate = await sp.locator("[data-testid=late-entry]").count();
+  ok("dashboard: an Earn summary links to /earn instead of the full referral panels", (await sp.locator("[data-testid=earn-summary]").count()) === 1 && (await sp.locator("[data-testid=refer-friends], [data-testid=referral-balance]").count()) === 0 && (await sp.locator("a[href='/earn']:has-text('Open Earn')").count()) === 1);
+  await sp.goto(BASE + "/earn");
+  await sp.locator("[data-testid=refer-friends]").waitFor({ timeout: 15000 });
+  ok("referred account: no late-entry box, 'You joined with code' shown on Earn", spLate === 0 && (await sp.locator("[data-testid=late-entry]").count()) === 0 && /You joined with code GX7K2Q/.test(await mainText(sp)));
+  ok("Earn: the account tab is current and the main nav links to /earn", (await sp.locator("nav[aria-label=Account] a[href='/earn'][aria-current=page]").count()) === 1 && (await sp.locator("nav[aria-label=Main] a[href='/earn']").count()) === 1);
 
   // late entry: a new account without a code enters one on its dashboard (trial extended to 21 days from its start)
   const lp = await fresh();
@@ -1177,11 +1182,12 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("late entry: the trial is now 21 days and the box is gone", (await ringDays(lp)) === 21 && (await lp.locator("[data-testid=late-entry] form").count()) === 0, String(await ringDays(lp).catch(() => NaN)));
   // a warning from the first activation (?referral=not_found) is no longer true once a late code was accepted
   await lp.goto(BASE + "/dashboard?referral=not_found");
-  await lp.locator("[data-testid=refer-friends]").waitFor({ timeout: 15000 }).catch(() => {});
+  await lp.locator("[data-testid=earn-summary]").waitFor({ timeout: 15000 }).catch(() => {});
   ok("late entry: a stale 'couldn't find that code, 14 days' notice is not shown once referred", (await lp.locator("[data-testid=referral-notice]").count()) === 0 && !/so your trial is 14 days/.test(await mainText(lp)));
 
   // panels for demo@ (no error banner) and noref@ (migration missing: everything hidden)
   const dp = await signIn("demo@example.com");
+  await dp.goto(BASE + "/earn");
   await dp.locator("[data-testid=refer-friends]").waitFor({ timeout: 15000 });
   const link = await dp.locator("[data-testid=referral-link]").innerText();
   const share = await dp.locator("a:has-text('Share on X')").getAttribute("href");
@@ -1192,10 +1198,18 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   await np.locator("h1", { hasText: "Welcome" }).waitFor();
   await np.locator("[data-testid=sign-in-methods]").waitFor({ timeout: 15000 }).catch(() => {});
   const nt = await mainText(np);
-  ok("noref@: referral panels and the late-entry box are hidden, no error shown", (await np.locator("[data-testid=refer-friends], [data-testid=referral-balance], [data-testid=late-entry]").count()) === 0 && !/Refer friends|could not be loaded/.test(nt), nt.slice(0, 200).replace(/\s+/g, " "));
+  ok("noref@: referral panels and the late-entry box are hidden, no error shown", (await np.locator("[data-testid=refer-friends], [data-testid=referral-balance], [data-testid=late-entry], [data-testid=earn-summary]").count()) === 0 && !/Refer friends|could not be loaded/.test(nt), nt.slice(0, 200).replace(/\s+/g, " "));
+  await np.goto(BASE + "/earn");
+  const ne = await mainText(np);
+  ok("noref@: Earn says the program is not available yet, with no panels and no error", /not available yet/.test(ne) && (await np.locator("[data-testid=refer-friends], [data-testid=referral-balance]").count()) === 0 && !/could not be loaded/.test(ne), ne.slice(0, 200).replace(/\s+/g, " "));
+  const op = await fresh();
+  await op.goto(BASE + "/earn");
+  const ot = await mainText(op);
+  ok("signed out: Earn explains the program with sign-up and log-in links back to /earn", /Earn with GrowX/.test(ot) && /21 days of Premium/.test(ot) && (await op.locator("a[href='/signup?next=/earn']").count()) === 1 && (await op.locator("a[href='/login?next=/earn']").count()) === 1 && (await op.locator("[data-testid=refer-friends]").count()) === 0, ot.slice(0, 200).replace(/\s+/g, " "));
 
   // payouts: request, admin start (user cancel refused), mark paid; request again, admin reject
   const rp = await signIn("referrer@example.com");
+  await rp.goto(BASE + "/earn");
   await rp.locator("[data-testid=referral-balance]").waitFor({ timeout: 15000 });
   ok("referrer: available balance $25.00 and the paid payout in the history", (await rp.locator("[data-testid=balance-available]").innerText()).includes("$25.00") && /Paid/.test(await rp.locator("[data-testid=withdrawal-history]").innerText()));
   const focusedId = () => rp.evaluate(() => document.activeElement?.id || document.activeElement?.tagName || "");

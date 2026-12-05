@@ -945,6 +945,14 @@ trial is {TRIAL_DAYS} days. You can enter a code below until {date}."; error: "W
 You can enter it below until {date}.". Every text but attached is hidden once the overview has `referred` set (a
 late-entry code accepted after the notice, or a reload of the same URL afterwards).
 
+**Where the panels live** (owner request, 2026-12-05): the **Refer friends** and **Balance** panels, and a copy of the
+late-entry box, are on the **Earn** page (`/earn`, `src/app/earn/page.tsx`), linked from the main site nav beside Blog,
+the footer and the account tabs (Dashboard, Earn, Admin). Signed out, `/earn` explains the program with the numbers
+from `src/config/referrals.ts` and links to sign-up and log-in with `next=/earn`; without the migration it shows "not
+available yet". The dashboard keeps the activation notice, the late-entry box and its hints (they belong to
+onboarding) and shows a short **Earn** summary (code, verified friends, days earned, available balance) with an Open
+Earn button. Every referral action revalidates both `/dashboard` and `/earn`.
+
 **Refer friends**: one-line explainer (section 8.4); link `site.url/r/CODE` with Copy link and Share on X (an
 `https://x.com/intent/post?text=<REFERRAL_SHARE_TEXT>&url=<link>` draft, never auto-posted); the code with Copy and
 "Change code" (once, confirm dialog); stats (signed up, verified, days earned of {capDays}, commission earned total);
