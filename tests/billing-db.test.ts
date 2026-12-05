@@ -434,6 +434,58 @@ describe("NOWPayments (prepaid crypto periods)", () => {
     expect((await order(u2, "paddle", "PRO_YEARLY")).code).toBe("already_owned");
   });
 
+  it("a second paid crypto lifetime order is recorded, never fails the IPN: re-buy after a refund re-activates, a double payment is flagged for refund", async () => {
+    const life = (orderId: string, id: string) => cryptoPay(orderId, id, "PRO_LIFETIME", "succeeded", true, { amount_minor: 2999 });
+    const orderStatus = async (id: string) => (await row<{ status: string }>("select status from public.checkout_orders where id = $1", [id]))[0].status;
+    const lifetimeRows = (u: string) => count("select 1 from public.subscriptions where user_id = $1 and provider = 'nowpayments' and plan = 'PRO_LIFETIME'", [u]);
+
+    // Two lifetime orders opened before either is paid, then both paid.
+    const u = await addUser(db);
+    const a = await order(u, "nowpayments", "PRO_LIFETIME", { asset: "usdttrc20", ref: "np_dl1" });
+    const b = await order(u, "nowpayments", "PRO_LIFETIME", { asset: "usdttrc20", ref: "np_dl2" });
+    expect(await apply("nowpayments", life(a.order_id!, "np_dl1"))).toBe("applied");
+    expect(await apply("nowpayments", life(b.order_id!, "np_dl2"))).toBe("refund_required:already_owned");
+    expect(await orderStatus(b.order_id!)).toBe("refund_required");
+    expect(await count("select 1 from public.payments where user_id = $1 and status = 'succeeded'", [u])).toBe(2); // both payments recorded
+    expect(await lifetimeRows(u)).toBe(1);
+    expect(await planAt(u, new Date("2099-01-01"))).toBe("PRO_LIFETIME");
+    // Replays of either IPN change nothing and never throw.
+    expect(await apply("nowpayments", life(a.order_id!, "np_dl1"))).toBe("duplicate_fulfillment");
+    expect(await apply("nowpayments", life(b.order_id!, "np_dl2"))).toBe("rejected:refund_required");
+
+    // Refunded lifetime, then bought again: the same row is re-activated by the new payment.
+    const r = await addUser(db);
+    const r1 = await order(r, "nowpayments", "PRO_LIFETIME", { asset: "usdttrc20", ref: "np_rl1" });
+    await apply("nowpayments", life(r1.order_id!, "np_rl1"));
+    await apply("nowpayments", { kind: "adjustment", provider_payment_id: "np_rl1", action: "refund", adj_type: "full", status: "approved", amount_minor: 2999 });
+    expect(await planAt(r)).toBe("FREE");
+    const r2 = await order(r, "nowpayments", "PRO_LIFETIME", { asset: "usdttrc20", ref: "np_rl2" });
+    expect(r2.status).toBe("ok");
+    expect(await apply("nowpayments", life(r2.order_id!, "np_rl2"))).toBe("applied");
+    expect(await orderStatus(r2.order_id!)).toBe("fulfilled");
+    expect(await lifetimeRows(r)).toBe(1);
+    expect(await planAt(r, new Date("2099-01-01"))).toBe("PRO_LIFETIME");
+    const [sub] = await row<{ source_payment_id: string; access_revoked_at: string | null }>(
+      "select s.source_payment_id, s.access_revoked_at from public.subscriptions s where s.user_id = $1 and s.plan = 'PRO_LIFETIME'", [r]);
+    const [pay2] = await row<{ id: string }>("select id from public.payments where provider_payment_id = 'np_rl2'");
+    expect(sub.source_payment_id).toBe(pay2.id);
+    expect(sub.access_revoked_at).toBeNull();
+    // The refunded first payment keeps its refund.
+    expect((await row<{ status: string }>("select status from public.payments where provider_payment_id = 'np_rl1'"))[0].status).toBe("refunded");
+
+    // Charged back lifetime: a new paid order is recorded and flagged, access stays blocked.
+    const c = await addUser(db);
+    const c1 = await order(c, "nowpayments", "PRO_LIFETIME", { asset: "usdttrc20", ref: "np_cl1" });
+    await apply("nowpayments", life(c1.order_id!, "np_cl1"));
+    await apply("nowpayments", { kind: "adjustment", provider_payment_id: "np_cl1", action: "chargeback", adj_type: "full", status: "approved", amount_minor: 2999 });
+    const c2 = await order(c, "nowpayments", "PRO_LIFETIME", { asset: "usdttrc20", ref: "np_cl2" });
+    if (c2.status === "ok") {
+      expect(await apply("nowpayments", life(c2.order_id!, "np_cl2"))).toBe("refund_required:chargeback_block");
+      expect(await orderStatus(c2.order_id!)).toBe("refund_required");
+    }
+    expect(await planAt(c, new Date("2099-01-01"))).toBe("FREE");
+  });
+
   it("refund revokes; a legitimate repurchase after a refund restarts access; a chargeback blocks crypto access", async () => {
     const u = await addUser(db);
     const o1 = await monthly(u, "np_x1");

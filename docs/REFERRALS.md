@@ -531,6 +531,14 @@ must not be prefixed). The marker is the new `payments.sandbox` column:
   coalesce((p_effect->>'sandbox')::boolean, false)`; on conflict `sandbox = public.payments.sandbox or
   excluded.sandbox` (sticky: a later effect without the field never clears it). Revoke and grant restated (verify.sql
   row for `billing_apply(text,text,text,timestamptz,jsonb)` keeps passing).
+- Also fixed in the same re-creation (an existing billing bug, owner-approved 2026-12-05): the crypto lifetime
+  fulfilment. `subscriptions_crypto_user_plan_key` allows one NOWPayments PRO_LIFETIME row per user, and the old
+  insert failed on it for a second paid lifetime order (two open orders both paid, or a re-buy after a refund): the
+  whole call rolled back, the payment was never recorded and every IPN retry failed. Now, like
+  `grant_crypto_period`, the payment is always recorded; no row: insert; the same payment (replay): fulfilled; a
+  chargeback block: order `refund_required`, result `refund_required:chargeback_block`; an active lifetime already
+  owned: order `refund_required`, result `refund_required:already_owned` (refund by hand, nothing granted twice);
+  a refunded or revoked row: re-activated by the new payment and the order fulfilled. Card lifetime is unchanged.
 - The effect field: `mapNowPayment` sets `sandbox: environment === 'sandbox'` (section 5.8); the Freemius payment
   effect sets `sandbox: sandboxLicense`. `BillingEffect` in src/lib/billing/effects.ts gains optional `sandbox?:
   boolean` on the payment kind. billing_apply ignores unknown keys, so code may ship before the migration.

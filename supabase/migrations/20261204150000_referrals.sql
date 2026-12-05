@@ -8,7 +8,10 @@
 --   * admin_actions_action_check and admin_log_action's allowlist gain the six withdrawal/referral actions
 --     (admin_log_action re-created with the SAME signature; body from 20261121052111_admin_console.sql).
 --   * billing_apply re-created with the SAME signature and the full body of 20261202073931_freemius_provider.sql,
---     changed only in the payments upsert (stores the sticky payments.sandbox marker).
+--     changed only in the payments upsert (stores the sticky payments.sandbox marker) and in the crypto lifetime
+--     fulfilment (a second paid crypto lifetime order no longer fails on the one-row-per-user index: the payment is
+--     recorded and the order is fulfilled by re-activating a refunded row, or flagged refund_required when the user
+--     already owns lifetime or is chargeback-blocked).
 --   * start_account_trial re-created with the SAME signature and body of 20261127185031_auto_trial.sql, plus the
 --     growx.x_accounts:<u> advisory lock taken before growx.trial:<u> (lock order 4.2). It runs on every new
 --     account's first activation.
@@ -2297,7 +2300,8 @@ $$;
 
 -- ================================================================ 9. billing_apply (sandbox marker, 4.8)
 -- SAME signature and the full body of 20261202073931_freemius_provider.sql; changed only in the payments upsert:
--- payments.sandbox is set from the effect's optional 'sandbox' field and is sticky (never cleared by a later effect).
+-- payments.sandbox is set from the effect's optional 'sandbox' field and is sticky (never cleared by a later effect);
+-- and in the crypto lifetime fulfilment (see the comment there and docs/REFERRALS.md 4.8).
 create or replace function public.billing_apply(
   p_provider text, p_event_id text, p_event_type text, p_occurred_at timestamptz, p_effect jsonb
 ) returns jsonb
@@ -2463,6 +2467,36 @@ begin
               values (v_user, v_order.id, v_pay.id)
               on conflict do nothing;
               update public.checkout_orders set status = 'fulfilled', fulfilled_at = now() where id = v_order.id;
+            elsif v_order.plan = 'PRO_LIFETIME' and p_provider = 'nowpayments' then
+              -- One crypto lifetime row per user (subscriptions_crypto_user_plan_key). A second paid lifetime order
+              -- used to hit that unique index, roll back the whole call and fail every IPN retry, leaving a paid
+              -- payment unrecorded. Mirrors grant_crypto_period: the payment above is always recorded; a refunded or
+              -- revoked row is re-activated by the new payment; an active one or a chargeback block flags the order
+              -- for a manual refund instead of granting twice.
+              select * into v_sub from public.subscriptions
+               where user_id = v_user and provider = 'nowpayments' and plan = 'PRO_LIFETIME' for update;
+              if not found then
+                insert into public.subscriptions (user_id, provider, plan, status, current_period_end, source_payment_id,
+                                                  provider_customer_id, provider_updated_at)
+                values (v_user, p_provider, 'PRO_LIFETIME', 'active', null, v_pay.id,
+                        nullif(p_effect->>'customer_ref', ''), p_occurred_at);
+                update public.checkout_orders set status = 'fulfilled', fulfilled_at = now() where id = v_order.id;
+              elsif v_sub.source_payment_id = v_pay.id then
+                update public.checkout_orders set status = 'fulfilled', fulfilled_at = now() where id = v_order.id;
+              elsif v_sub.revoked_reason = 'chargeback' then
+                update public.checkout_orders set status = 'refund_required' where id = v_order.id;
+                v_result := 'refund_required:chargeback_block';
+              elsif v_sub.status = 'active' and v_sub.access_revoked_at is null then
+                update public.checkout_orders set status = 'refund_required' where id = v_order.id;
+                v_result := 'refund_required:already_owned';
+              else
+                update public.subscriptions
+                   set status = 'active', current_period_end = null, source_payment_id = v_pay.id,
+                       past_due_since = null, cancel_at_period_end = false, access_revoked_at = null,
+                       revoked_reason = null, provider_updated_at = p_occurred_at
+                 where id = v_sub.id;
+                update public.checkout_orders set status = 'fulfilled', fulfilled_at = now() where id = v_order.id;
+              end if;
             elsif v_order.plan = 'PRO_LIFETIME' then
               insert into public.subscriptions (user_id, provider, plan, status, current_period_end, source_payment_id,
                                                 provider_customer_id, provider_updated_at)
