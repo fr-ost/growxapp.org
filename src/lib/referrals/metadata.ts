@@ -70,15 +70,18 @@ export function metadataTrusted(user: ReferralUserLike, windowSeconds: number = 
 /**
  * The code to attach at the first activation, whether it is the code the user typed at sign-up (`typed`: the trusted
  * metadata) rather than the caller's code, and whether a metadata code was ignored (for one log line).
- * `fallback` is the caller's code (opts.referralCode: the gx_ref cookie, which nobody typed).
+ * `fallback` is the caller's code (opts.referralCode: the gx_ref cookie, which nobody typed unless `fallbackTyped`:
+ * /auth/callback says so when the person typed that exact code in the /signup box before Continue with Google).
  */
 export function referralCodeForActivation(
   user: ReferralUserLike,
   fallback?: string | null,
+  fallbackTyped = false,
 ): { code: string | null; typed: boolean; metadataIgnored: boolean } {
   const hasEmailIdentity = (user.identities ?? []).some((i) => i?.provider === "email");
   const raw = user.user_metadata?.[METADATA_CODE_KEY];
   const metaCode = typeof raw === "string" ? normalizeReferralCode(raw) : null;
   if (metaCode && hasEmailIdentity && metadataTrusted(user)) return { code: metaCode, typed: true, metadataIgnored: false };
-  return { code: normalizeReferralCode(fallback ?? null), typed: false, metadataIgnored: metaCode !== null };
+  const code = normalizeReferralCode(fallback ?? null);
+  return { code, typed: fallbackTyped && code !== null, metadataIgnored: metaCode !== null };
 }

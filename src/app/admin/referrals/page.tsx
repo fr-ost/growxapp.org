@@ -6,7 +6,7 @@ import { CancelReferral } from "@/components/admin/referrals-admin";
 import { AppShell, Panel } from "@/components/app-shell";
 import { IconAlert, IconChart, IconStar, IconUsers } from "@/components/icons";
 import { Badge, Notice } from "@/components/ui/primitives";
-import { REFERRAL } from "@/config/referrals";
+import { REFERRAL, REFERRAL_MIGRATION } from "@/config/referrals";
 import { isAdmin } from "@/lib/admin/auth";
 import {
   AdminRpcError,
@@ -26,7 +26,6 @@ export const metadata = pageMetadata({ title: "Admin: referrals", description: "
 export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 50;
-const MIGRATION = "supabase/migrations/20261204150000_referrals.sql";
 
 const FILTER_LABELS: Record<ReferralFilter, string> = { all: "All", pending: "Pending", verified: "Verified", rejected: "Not counted", canceled: "Canceled" };
 
@@ -79,7 +78,7 @@ export default async function AdminReferralsPage({ searchParams }: { searchParam
 
       {!loaded.ok ? (
         loaded.notInstalled ? (
-          <Notice tone="warn">The referral program is not available yet: apply the migration {MIGRATION} first.</Notice>
+          <Notice tone="warn">The referral program is not available yet: apply {REFERRAL_MIGRATION} first.</Notice>
         ) : (
           <Notice tone="error">Referral details could not be loaded.</Notice>
         )

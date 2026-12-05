@@ -8,7 +8,7 @@ import { googleSignInAvailable } from "@/lib/auth/google";
 import { isSupabaseConfigured } from "@/lib/env";
 import { requestOrigin } from "@/lib/origin";
 import { normalizeReferralCode } from "@/lib/referrals/code";
-import { REFERRAL_COOKIE, referralCookieOptions, SEEN_COOKIE, writeSeenCookie } from "@/lib/referrals/cookies";
+import { REFERRAL_COOKIE, referralCookieOptions, SEEN_COOKIE, TYPED_REF_PARAM, writeSeenCookie } from "@/lib/referrals/cookies";
 import { lookupReferralCode } from "@/lib/referrals/lookup";
 import { METADATA_AT_KEY, METADATA_CODE_KEY } from "@/lib/referrals/metadata";
 import { withReferralNotice } from "@/lib/referrals/notice";
@@ -68,14 +68,18 @@ async function afterSignIn(user: User, next: string): Promise<string> {
   return withReferralNotice(next, activation.trial, activation.referral);
 }
 
-/** Checks a typed referral code: the normalized code to send, a field error, or null (sign up without a code). */
+/**
+ * Checks a typed referral code: the normalized code to send, a field error, or null (sign up without a code). When the
+ * check is unavailable the well-formed code is still sent: referral_start_trial checks it again at the first
+ * activation, and a code that fails then gets the "couldn't find that code" notice that points to late entry.
+ */
 async function checkReferralCode(raw: string): Promise<{ code: string | null; error?: string }> {
   if (!raw) return { code: null };
   const code = normalizeReferralCode(raw);
   if (!code) return { code: null, error: REFERRAL_CODE_FORMAT_ERROR };
   const r = await lookupReferralCode(code);
   if (r.status === "ok") return { code: r.code };
-  if (r.status === "unavailable") return { code: null }; // the program cannot be checked right now: sign up without it
+  if (r.status === "unavailable") return { code }; // cannot be checked right now: keep it, the attach checks it again
   return { code: null, error: REFERRAL_CODE_NOT_FOUND_ERROR };
 }
 
@@ -168,12 +172,15 @@ export async function googleSignUpAction(_prev: AuthState, formData: FormData): 
  * `referral_prefill` non-empty) deletes gx_ref; empty with no pre-fill (none resolved, or the pre-fill check was
  * unavailable) leaves the cookie alone, so the callback still attaches it and referral_start_trial checks it again;
  * an accepted code sets it (the callback attaches it for a brand-new Google account); a code that does not resolve
- * deletes gx_ref and returns the field error without starting OAuth; "unavailable" leaves the cookie alone. Without
+ * deletes gx_ref and returns the field error without starting OAuth; "unavailable" sets gx_ref to the typed code too
+ * (never an older cookie's code the person replaced; referral_start_trial checks it again). A typed code also goes on
+ * the callback URL as `typed_ref`, so one that fails at activation gets the "couldn't find that code" notice. Without
  * the field (/login) the cookie is left alone.
  */
 async function startGoogleSignIn(formData: FormData): Promise<AuthState> {
   const next = safeNextPath(formData.get("next"));
   if (!isSupabaseConfigured() || !(await googleSignInAvailable())) redirect(loginErrorPath("google_unavailable", next));
+  let typedRef: string | null = null;
   if (formData.has("referral_code")) {
     const raw = String(formData.get("referral_code") ?? "").trim();
     const store = await cookies();
@@ -183,9 +190,11 @@ async function startGoogleSignIn(formData: FormData): Promise<AuthState> {
     } else {
       const code = normalizeReferralCode(raw);
       const r = code ? await lookupReferralCode(code) : ({ status: "invalid" } as const);
-      if (r.status === "ok") {
-        store.set(REFERRAL_COOKIE, r.code, referralCookieOptions(secure));
-      } else if (r.status !== "unavailable") {
+      const keep = r.status === "ok" ? r.code : r.status === "unavailable" ? code : null;
+      if (keep) {
+        typedRef = keep;
+        store.set(REFERRAL_COOKIE, keep, referralCookieOptions(secure));
+      } else {
         store.delete(REFERRAL_COOKIE);
         return { fieldErrors: { referral_code: code ? REFERRAL_CODE_NOT_FOUND_ERROR : REFERRAL_CODE_FORMAT_ERROR }, referralCode: raw };
       }
@@ -195,6 +204,7 @@ async function startGoogleSignIn(formData: FormData): Promise<AuthState> {
   const callback = new URL("/auth/callback", await requestOrigin());
   callback.searchParams.set("next", next);
   callback.searchParams.set("flow", GOOGLE_FLOW);
+  if (typedRef) callback.searchParams.set(TYPED_REF_PARAM, typedRef);
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
     options: { redirectTo: callback.toString(), queryParams: { prompt: "select_account" } },

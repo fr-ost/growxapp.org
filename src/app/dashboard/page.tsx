@@ -149,7 +149,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const overview = referral.status === "ok" ? referral.overview : null;
   const lateOpen = !!overview?.lateEntry.open;
   const lateLine = overview ? lateEntryLine(overview.lateEntry.until) : "";
-  const notice = referralShown ? activationNotice(sp.referral ?? safetyNetReferral, lateOpen ? (overview?.lateEntry.until ?? null) : null) : null;
+  const notice = referralShown ? activationNotice(sp.referral ?? safetyNetReferral, lateOpen ? (overview?.lateEntry.until ?? null) : null, !!overview?.referred) : null;
 
   return (
     <AppShell email={user.email} admin={admin}>

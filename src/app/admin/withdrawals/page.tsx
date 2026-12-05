@@ -2,11 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdminHeader, fmtDate } from "@/components/admin/admin-nav";
 import { FlagBadges, WITHDRAWAL_STATUS_LABELS, explorerUrl, networkLabel, shortAddress, usd, withdrawalTone } from "@/components/admin/referral-view";
-import { WithdrawalActions, type WithdrawalActionView } from "@/components/admin/referrals-admin";
+import { WithdrawalActions, WithdrawalFlash, type WithdrawalActionView } from "@/components/admin/referrals-admin";
 import { AppShell, Panel } from "@/components/app-shell";
 import { IconSend } from "@/components/icons";
 import { Badge, Notice } from "@/components/ui/primitives";
-import { REFERRAL } from "@/config/referrals";
+import { REFERRAL, REFERRAL_MIGRATION } from "@/config/referrals";
 import { isAdmin } from "@/lib/admin/auth";
 import { AdminRpcError, adminListWithdrawals, parseWithdrawalFilter, WITHDRAWAL_FILTERS, type AdminWithdrawalList, type AdminWithdrawalRow, type WithdrawalFilter } from "@/lib/admin/referrals";
 import { pageMetadata } from "@/lib/seo";
@@ -17,7 +17,6 @@ export const metadata = pageMetadata({ title: "Admin: withdrawals", description:
 export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 50;
-const MIGRATION = "supabase/migrations/20261204150000_referrals.sql";
 
 const FILTER_LABELS: Record<WithdrawalFilter, string> = {
   all: "All",
@@ -39,8 +38,8 @@ type Loaded = { ok: true; list: AdminWithdrawalList } | { ok: false; notInstalle
 /**
  * Referral balance withdrawals, paid by hand (docs/REFERRALS.md sections 1.8 and 7). Pending: Start payout (after the
  * new-address wait) or Reject. Processing: only now the full address and amount appear, then Mark paid with the
- * transaction hash, Release (no funds sent) or Reject. A request rejected after its payout started can be recorded as
- * paid when funds were sent after all. Every action is checked again and audited in the database.
+ * transaction hash, Release (no funds sent) or Reject. A request rejected or canceled after its payout started can be
+ * recorded as paid when funds were sent after all. Every action is checked again and audited in the database.
  */
 export default async function AdminWithdrawalsPage({ searchParams }: { searchParams: Promise<{ status?: string; page?: string }> }) {
   const user = await requireUser("/admin/withdrawals");
@@ -71,12 +70,14 @@ export default async function AdminWithdrawalsPage({ searchParams }: { searchPar
       <Panel title="Payout requests" icon={<IconSend size={17} />}>
         {!loaded.ok ? (
           loaded.notInstalled ? (
-            <Notice tone="warn">Withdrawals are not available yet: apply the migration {MIGRATION} first.</Notice>
+            <Notice tone="warn">Withdrawals are not available yet: apply {REFERRAL_MIGRATION} first.</Notice>
           ) : (
             <Notice tone="error">Withdrawals could not be loaded.</Notice>
           )
         ) : (
-          <WithdrawalList list={loaded.list} status={status} page={page} link={link} viewerId={user.id} />
+          <WithdrawalFlash>
+            <WithdrawalList list={loaded.list} status={status} page={page} link={link} viewerId={user.id} />
+          </WithdrawalFlash>
         )}
       </Panel>
     </AppShell>

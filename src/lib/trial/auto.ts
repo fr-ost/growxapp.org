@@ -78,6 +78,11 @@ export function qualifiesForAutoTrial(user: UserLike | null | undefined): boolea
 export interface AutoTrialOptions {
   /** The caller's referral code (the gx_ref cookie, passed by /auth/callback only for a brand-new Google account). */
   referralCode?: string | null;
+  /**
+   * The person typed referralCode in the /signup box (Continue with Google), so a code that does not resolve gets the
+   * "couldn't find that code" notice like a typed email sign-up code. Default false: a cookie code nobody typed.
+   */
+  referralCodeTyped?: boolean;
   /** gx_seen tokens; read from this request's cookies when undefined (the same-browser rule is never skipped). */
   device?: string[];
   /** false: start the trial without any referral code (GET /api/entitlement). Default true. */
@@ -125,7 +130,7 @@ export async function activateAccount(
   try {
     const admin = createAdminClient();
     let result: { trial: AccountTrialStatus; referral: ReferralAttachStatus | null };
-    const source = opts.attach === false ? { code: null, typed: false, metadataIgnored: false } : referralCodeForActivation(user, opts.referralCode);
+    const source = opts.attach === false ? { code: null, typed: false, metadataIgnored: false } : referralCodeForActivation(user, opts.referralCode, opts.referralCodeTyped === true);
     if (source.metadataIgnored) log("referral_metadata_ignored", {});
     if (source.code) {
       const device = opts.device ?? (await readSeenTokens());

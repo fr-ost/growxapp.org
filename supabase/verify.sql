@@ -155,10 +155,12 @@ with checks(item, ok) as (
          and not (has_table_privilege('anon', 'public.' || t, 'INSERT') or has_table_privilege('anon', 'public.' || t, 'UPDATE') or has_table_privilege('anon', 'public.' || t, 'DELETE'))
          and not (has_table_privilege('authenticated', 'public.' || t, 'INSERT') or has_table_privilege('authenticated', 'public.' || t, 'UPDATE') or has_table_privilege('authenticated', 'public.' || t, 'DELETE'))
          and has_table_privilege('service_role', 'public.' || t, 'SELECT')
+         and not (has_table_privilege('service_role', 'public.' || t, 'INSERT') or has_table_privilege('service_role', 'public.' || t, 'UPDATE')
+                  or has_table_privilege('service_role', 'public.' || t, 'DELETE') or has_table_privilege('service_role', 'public.' || t, 'TRUNCATE'))
   from unnest(array['referral_codes','referrals','referral_events','referral_commissions','referral_reversals','balance_ledger',
                 'withdrawal_requests','withdrawal_events','premium_extension_events','referral_issues']) t
   union all
-  select 'table public.premium_extensions (RLS on, no anon, authenticated reads only user_id, starts_at, expires_at, updated_at of own row)',
+  select 'table public.premium_extensions (RLS on, no anon, authenticated reads only user_id, starts_at, expires_at, updated_at of own row, service_role read-only)',
          to_regclass('public.premium_extensions') is not null
          and (select relrowsecurity from pg_class where oid = to_regclass('public.premium_extensions'))
          and not has_any_column_privilege('anon', 'public.premium_extensions', 'SELECT')
@@ -166,6 +168,9 @@ with checks(item, ok) as (
          and (select bool_and(has_column_privilege('authenticated', 'public.premium_extensions', c, 'SELECT'))
                 from unnest(array['user_id','starts_at','expires_at','updated_at']) c)
          and not (has_table_privilege('authenticated', 'public.premium_extensions', 'INSERT') or has_table_privilege('authenticated', 'public.premium_extensions', 'UPDATE') or has_table_privilege('authenticated', 'public.premium_extensions', 'DELETE'))
+         and has_table_privilege('service_role', 'public.premium_extensions', 'SELECT')
+         and not (has_table_privilege('service_role', 'public.premium_extensions', 'INSERT') or has_table_privilege('service_role', 'public.premium_extensions', 'UPDATE')
+                  or has_table_privilege('service_role', 'public.premium_extensions', 'DELETE') or has_table_privilege('service_role', 'public.premium_extensions', 'TRUNCATE'))
          and exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'premium_extensions' and policyname = 'premium_extensions_select_own')
   union all
   select 'column public.premium_extensions.paused_unused (bonus banked under lifetime; not readable by authenticated)',

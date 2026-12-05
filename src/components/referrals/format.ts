@@ -46,9 +46,14 @@ export const lateEntryLine = (until: string | null): string => {
   return `Enter it ${by ? `by ${by}` : `within ${REFERRAL.attachWindowDays} days of signing up`} and before you link an X account or press Start in the extension.`;
 };
 
-/** The one-time notice after the first activation (`?referral=<status>`); null for anything else. */
-export function activationNotice(status: unknown, lateEntryUntil: string | null): { tone: "success" | "warn"; text: string } | null {
+/**
+ * The one-time notice after the first activation (`?referral=<status>`); null for anything else. `referredNow` is the
+ * current overview's `referred`: once the account has a referrer (a code accepted in the late-entry box after the
+ * notice, or any other way), a warning that the trial is TRIAL_DAYS long is no longer true and is not shown.
+ */
+export function activationNotice(status: unknown, lateEntryUntil: string | null, referredNow = false): { tone: "success" | "warn"; text: string } | null {
   if (!isReferralNoticeStatus(status)) return null;
+  if (status !== "attached" && referredNow) return null;
   const until = formatDeadline(lateEntryUntil);
   switch (status) {
     case "attached":

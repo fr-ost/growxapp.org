@@ -2,7 +2,7 @@ import type { PGlite } from "@electric-sql/pglite";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { freshDb, uid } from "./helpers/pg";
+import { SUPABASE_DEFAULT_PRIVILEGES, freshDb, uid } from "./helpers/pg";
 
 /**
  * The TS <-> SQL contract (docs/REFERRALS.md sections 4, 5.1 and 9).
@@ -162,8 +162,9 @@ interface ProcRow {
 }
 
 beforeAll(async () => {
-  // The project's real default privileges (advisor_followups.sql:3-5), so revokes are tested for real.
-  db = await freshDb({ beforeMigrations: "alter default privileges in schema public grant execute on functions to anon, authenticated;" });
+  // Supabase's default privileges (tables, sequences and functions; see also advisor_followups.sql:3-5) and no blanket
+  // service_role grant afterwards, so every revoke in the migrations is tested as production has it.
+  db = await freshDb({ beforeMigrations: SUPABASE_DEFAULT_PRIVILEGES, grantAllToServiceRole: false });
 });
 afterAll(async () => db?.close());
 

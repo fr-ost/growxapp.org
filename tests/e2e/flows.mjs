@@ -1173,6 +1173,10 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("late entry: code accepted, trial runs until a date", /Code accepted: your trial now runs until/.test(await lp.locator("[data-testid=late-entry]").innerText()), (await lp.locator("main").innerText()).slice(0, 300).replace(/\s+/g, " "));
   await lp.reload();
   ok("late entry: the trial is now 21 days and the box is gone", (await ringDays(lp)) === 21 && (await lp.locator("[data-testid=late-entry] form").count()) === 0, String(await ringDays(lp).catch(() => NaN)));
+  // a warning from the first activation (?referral=not_found) is no longer true once a late code was accepted
+  await lp.goto(BASE + "/dashboard?referral=not_found");
+  await lp.locator("[data-testid=refer-friends]").waitFor({ timeout: 15000 }).catch(() => {});
+  ok("late entry: a stale 'couldn't find that code, 14 days' notice is not shown once referred", (await lp.locator("[data-testid=referral-notice]").count()) === 0 && !/so your trial is 14 days/.test(await mainText(lp)));
 
   // panels for demo@ (no error banner) and noref@ (migration missing: everything hidden)
   const dp = await signIn("demo@example.com");

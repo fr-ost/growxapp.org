@@ -9,7 +9,8 @@ import {
   type AuthErrorCode,
 } from "@/lib/auth/flow";
 import { isSupabaseConfigured } from "@/lib/env";
-import { REFERRAL_COOKIE, SEEN_COOKIE, writeSeenCookie } from "@/lib/referrals/cookies";
+import { normalizeReferralCode } from "@/lib/referrals/code";
+import { REFERRAL_COOKIE, SEEN_COOKIE, TYPED_REF_PARAM, writeSeenCookie } from "@/lib/referrals/cookies";
 import { withReferralNotice } from "@/lib/referrals/notice";
 import { registerWebSession } from "@/lib/session/web";
 import { activateAccount } from "@/lib/trial/auto";
@@ -71,8 +72,15 @@ export async function GET(request: NextRequest) {
   // A new account's Premium trial starts now (email confirmed or Google-verified); never blocks the sign-in. An email
   // sign-up brings its referral code in the sign-up metadata; a brand-new Google account brings it in gx_ref (only
   // then: a returning user or a takeover of an unconfirmed account never attaches the cookie's code).
+  // `typed_ref` (set by the /signup Google form) says the person typed this exact code, so a code that does not resolve
+  // gets the same "couldn't find that code" notice as on the email form. It only changes that notice, never the attach.
   const isNew = google && isNewOAuthUser(data.user);
-  const activation = await activateAccount(data.user, isNew ? { referralCode: request.cookies.get(REFERRAL_COOKIE)?.value ?? null } : {});
+  const refCookie = request.cookies.get(REFERRAL_COOKIE)?.value ?? null;
+  const typedRef = normalizeReferralCode(params.get(TYPED_REF_PARAM));
+  const activation = await activateAccount(
+    data.user,
+    isNew ? { referralCode: refCookie, referralCodeTyped: typedRef !== null && typedRef === normalizeReferralCode(refCookie) } : {},
+  );
 
   const res = NextResponse.redirect(new URL(withReferralNotice(next, activation.trial, activation.referral), url.origin));
   const secure = url.protocol === "https:";

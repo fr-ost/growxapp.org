@@ -111,6 +111,15 @@ describe("POST /api/admin/withdrawals/:id", () => {
     expect(await (await withdrawal({ action: "start" })).json()).toMatchObject({ holdUntil: "2026-12-05T10:00:00Z" });
   });
 
+  it("not_correctable names both correctable states (rejected or canceled after a start) and the likely cause", async () => {
+    answer({ status: "not_correctable" });
+    const msg = (await (await withdrawal({ action: "correct", txHash: "0x" + "a".repeat(64), reason: "sent after all" })).json()).error.message as string;
+    expect(msg).toContain("may already be recorded as paid");
+    expect(msg).toContain("rejected or canceled after its payout started");
+    answer({ status: "not_processing" });
+    expect((await (await withdrawal({ action: "approve", txHash: "0x" + "a".repeat(64) })).json()).error.message).toMatch(/released, rejected or paid/);
+  });
+
   it("a reject must say which status the admin acted on; a stale view gets 409 state_changed and nothing is applied", async () => {
     rpc.mockClear();
     for (const bad of [{ action: "reject", reason: "abuse" }, { action: "reject", reason: "abuse", expected: "paid" }]) expect((await withdrawal(bad)).status).toBe(400);

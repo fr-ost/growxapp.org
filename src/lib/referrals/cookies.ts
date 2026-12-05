@@ -11,6 +11,11 @@ import { REFERRAL } from "@/config/referrals";
 
 export const REFERRAL_COOKIE = "gx_ref";
 export const SEEN_COOKIE = "gx_seen";
+/**
+ * Query parameter on the Google callback URL: the code the person typed in the /signup box (also written to gx_ref).
+ * Not a cookie; it only tells /auth/callback that the gx_ref code was typed (docs/REFERRALS.md section 5.4).
+ */
+export const TYPED_REF_PARAM = "typed_ref";
 
 const DAY_S = 24 * 60 * 60;
 const TOKEN_RE = /^[0-9a-f]{16}$/;

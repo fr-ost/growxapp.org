@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { Client, type ClientConfig } from "pg";
 import { MIGRATIONS_DIR, SUPABASE_STUBS } from "./helpers/pg";
-import { findPostgresBin, startRealPg, type RealPg } from "./helpers/realpg";
+import { execPipeline, findPostgresBin, splitSqlStatements, startRealPg, type RealPg } from "./helpers/realpg";
 
 /**
  * The referral program under TRUE concurrency (a real PostgreSQL server, many connections): docs/REFERRALS.md 9.3.
@@ -268,7 +268,7 @@ describe.skipIf(!available)("referrals under real concurrency (PostgreSQL)", () 
 });
 
 /**
- * Applying 20261204150000_referrals.sql to a live database (review round 4, #5). The migration must take every lock it
+ * Applying the referral migration (<version>_referrals.sql) to a live database (review round 4, #5). The migration must take every lock it
  * needs on an existing table up front (section 0) with a lock_timeout, so that a busy table makes the apply fail
  * within seconds while readers of payments and admin_actions keep running, instead of the apply sitting on ACCESS
  * EXCLUSIVE payments while it queues for another table. Runs in a second database of the same server holding every
@@ -276,10 +276,12 @@ describe.skipIf(!available)("referrals under real concurrency (PostgreSQL)", () 
  */
 describe.skipIf(!available)("applying the referral migration to a live database (PostgreSQL)", () => {
   const files = readdirSync(MIGRATIONS_DIR).filter((f) => f.endsWith(".sql")).sort();
-  const REFERRALS = "20261204150000_referrals.sql";
-  const referralSql = readFileSync(path.join(MIGRATIONS_DIR, REFERRALS), "utf8");
+  // Found by suffix, not by version (the file is renamed to the version apply_migration records, review round 4, #3),
+  // and read in beforeAll so a skipped suite never touches it.
+  const REFERRALS = files.find((f) => /^\d{14}_referrals\.sql$/.test(f)) ?? "";
+  let referralSql = "";
   // The statements of section 0 that only take locks (everything before the first change to an existing table).
-  const preamble = referralSql.slice(0, referralSql.indexOf("alter table public.payments add column"));
+  let preamble = "";
   let cfg: ClientConfig;
   const client = async () => {
     const c = new Client(cfg);
@@ -301,18 +303,35 @@ describe.skipIf(!available)("applying the referral migration to a live database 
     return out;
   };
   let existing: Set<string>;
+  let paymentId: string;
+  /** A new database of the same server holding every migration before this one. */
+  const earlierDb = async (database: string) => {
+    const opts = pg.pool.options;
+    await q(`create database ${database}`);
+    const dbCfg: ClientConfig = { host: opts.host, port: opts.port, user: opts.user, database };
+    const c = new Client(dbCfg);
+    await c.connect();
+    // Roles are per cluster and already exist; the rest of the stubs is per database.
+    await c.query(SUPABASE_STUBS.replace(/create role [^;]*;/g, ""));
+    for (const f of files.slice(0, files.indexOf(REFERRALS))) await c.query(readFileSync(path.join(MIGRATIONS_DIR, f), "utf8"));
+    return { dbCfg, c };
+  };
 
   beforeAll(async () => {
-    const opts = pg.pool.options;
-    await q("create database referral_apply");
-    cfg = { host: opts.host, port: opts.port, user: opts.user, database: "referral_apply" };
-    const c = await client();
+    expect(files.filter((f) => f.endsWith("_referrals.sql"))).toHaveLength(1);
+    referralSql = readFileSync(path.join(MIGRATIONS_DIR, REFERRALS), "utf8");
+    preamble = referralSql.slice(0, referralSql.indexOf("alter table public.payments add column"));
+    expect(preamble).toMatch(/lock table public\.payments in exclusive mode/);
+    const { dbCfg, c } = await earlierDb("referral_apply");
+    cfg = dbCfg;
     try {
-      // Roles are per cluster and already exist; the rest of the stubs is per database.
-      await c.query(SUPABASE_STUBS.replace(/create role [^;]*;/g, ""));
-      for (const f of files.slice(0, files.indexOf(REFERRALS))) await c.query(readFileSync(path.join(MIGRATIONS_DIR, f), "utf8"));
       existing = new Set((await c.query(
         "select n.nspname || '.' || r.relname as rel from pg_class r join pg_namespace n on n.oid = r.relnamespace where r.relkind in ('r', 'p')")).rows.map((r) => r.rel));
+      const u = uuid();
+      await c.query("insert into auth.users (id, email, email_confirmed_at) values ($1, $2, now())", [u, `${u}@c.com`]);
+      paymentId = (await c.query(
+        "insert into public.payments (user_id, provider, provider_payment_id, product, amount_minor, currency, status) values ($1, 'nowpayments', 'apply_dl', 'PRO_MONTHLY', 199, 'USD', 'succeeded') returning id",
+        [u])).rows[0].id;
     } finally {
       await c.end();
     }
@@ -364,6 +383,52 @@ describe.skipIf(!available)("applying the referral migration to a live database 
       await Promise.all([slow.end(), m.end(), reader.end()]);
     }
   }, 60_000);
+
+  it("an in-flight refund (payments FOR UPDATE, then a payment_adjustments insert) makes the apply wait, not deadlock", async () => {
+    // billing_apply's refund/chargeback path, split at the point where section 0 can start between its two statements.
+    const t = await client();
+    const m = await client();
+    try {
+      await t.query("begin");
+      await t.query("select id from public.payments where id = $1 for update", [paymentId]);
+      await m.query("begin");
+      const applying = m.query(referralSql).then(() => "applied", (e: Error) => e.message);
+      await sleep(300); // the apply is now in section 0, waiting on payments
+      const insert = await t.query(
+        "insert into public.payment_adjustments (provider, adjustment_id, payment_id, action, amount_minor) values ('nowpayments', $1, $2, 'refund', 199)",
+        [`apply_dl_${Date.now()}`, paymentId]).then(() => "inserted", (e: Error) => e.message);
+      expect(insert).toBe("inserted");
+      await t.query("commit");
+      expect(await applying).toBe("applied");
+      await m.query("rollback");
+    } finally {
+      await Promise.all([t.end(), m.end()]);
+    }
+  }, 60_000);
+
+  it("applies through the Supabase CLI route: one extended-protocol batch, no BEGIN, a single Sync", async () => {
+    // `supabase db push` / `migration up` / `db reset` send the file as Parse/Bind/Execute per statement and one Sync
+    // (pgconn ExecBatch). That is an implicit transaction but not a transaction block: before PostgreSQL 18 a top-level
+    // LOCK TABLE or SET LOCAL is refused there (25P01), and pool.query (one simple Query) cannot show it.
+    const { dbCfg, c } = await earlierDb("referral_apply_cli");
+    try {
+      const probe = await execPipeline(dbCfg, ["lock table public.payments in share mode", "select 1"]);
+      if (Number((await c.query("show server_version_num")).rows[0].server_version_num) < 180000) {
+        expect(probe.error?.code).toBe("25P01"); // the helper really sends a pipeline outside a transaction block
+      }
+      const statements = splitSqlStatements(referralSql);
+      expect(statements.length).toBeGreaterThan(100);
+      const r = await execPipeline(dbCfg, [...statements, "show lock_timeout"]);
+      expect(r.error).toBeNull();
+      expect(r.notices.filter((n) => n.code === "25P01")).toEqual([]);
+      expect(r.rows.at(-1)).toBe("3s"); // the lock_timeout of section 0 lasted to the end of the batch
+      const col = await c.query("select 1 from information_schema.columns where table_schema = 'public' and table_name = 'payments' and column_name = 'sandbox'");
+      expect(col.rowCount).toBe(1);
+      expect((await c.query("select to_regclass('public.referrals') as r")).rows[0].r).toBe("referrals");
+    } finally {
+      await c.end();
+    }
+  }, 120_000);
 
   it("on a quiet database the migration applies in one transaction", async () => {
     const c = await client();

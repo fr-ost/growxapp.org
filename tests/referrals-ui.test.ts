@@ -152,6 +152,14 @@ describe("dashboard wording", () => {
     expect(activationNotice(undefined, until)).toBeNull();
   });
 
+  it("a warning disappears once the account is referred (a late-entry code was accepted after it)", () => {
+    // /dashboard?referral=not_found, then a valid code in the late-entry box: the page re-renders at the same URL.
+    for (const s of ["not_found", "invalid_code", "error", "self", "same_email", "same_device", "cycle", "not_new", "already_referred"])
+      expect(activationNotice(s, null, true)).toBeNull();
+    expect(activationNotice("attached", null, true)?.tone).toBe("success");
+    expect(activationNotice("not_found", null, false)?.text).toBe(`We couldn't find that code, so your trial is ${TRIAL_DAYS} days.`);
+  });
+
   it("friend labels per status and note", () => {
     const f = (status: "pending" | "verified" | "rejected" | "canceled", rewardNote: Parameters<typeof friendStatusLabel>[0]["rewardNote"], rewardDays = 7) => friendStatusLabel({ status, rewardNote, rewardDays }, 90);
     expect(f("pending", null)).toBe("Signed up: waiting for them to link an X account in the GrowX extension");

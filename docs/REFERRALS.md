@@ -10,11 +10,14 @@ Numbers live in one place per side (`public.referral_settings()` in SQL, `REFERR
 
 Migration: `supabase/migrations/20261204150000_referrals.sql` (new tables and functions plus listed changes to
 existing objects, see its header; needs review and approval before it is applied to production, like every migration;
-apply it in one transaction, it takes its locks up front with a 3s lock_timeout, and after a lock-timeout failure
-confirm with list_migrations that it is not recorded, then retry). Production route: Supabase MCP `apply_migration` (name `referrals`) or
+apply it in one transaction, it takes its locks up front with a 3s lock_timeout, and after a lock-timeout (55P03) or
+deadlock (40P01) failure, which rolls back cleanly, confirm with list_migrations that it is not recorded, then retry;
+by hand the only safe command is `psql -v ON_ERROR_STOP=1 --single-transaction -f <file>`, never plain `psql -f`). Production route: Supabase MCP `apply_migration` (name `referrals`) or
 the SQL Editor, never `supabase db push` (the production history has drifted, docs/SUPABASE_PRODUCTION.md "Production
 migration history"); `apply_migration` records the call time as the version, so rename the file to that version
-afterwards. Ship order: code first, migration after approval. Until the migration
+afterwards (`git mv`). The tests and the admin notices find it by its `_referrals.sql` suffix; in the same commit
+update the literal references `grep -rn 20261204150000 docs src supabase tests` still finds (these docs, docs/ADMIN.md,
+docs/SUPABASE_PRODUCTION.md, comments in supabase/verify.sql and tests/e2e/mock-supabase.mjs), then run `npm test`. Ship order: code first, migration after approval. Until the migration
 is applied every referral surface hides itself or falls back (PostgREST `PGRST202` / `PGRST205`), and `/api/health`
 returns 503 listing `premium_extensions` as missing, exactly as docs/ADMIN.md:5 describes for earlier migrations. That
 is expected, not a broken deploy.
@@ -240,10 +243,15 @@ Also in the migration:
 - `start_account_trial` (re-created with the same signature and body from 20261127185031_auto_trial.sql) takes the
   account's `growx.x_accounts:<u>` lock before `growx.trial:<u>` (section 4.2). It runs on every new account's first
   activation.
-- Section 0 of the migration takes every lock it needs on existing tables up front: `set local lock_timeout = '3s'`,
-  then SHARE ROW EXCLUSIVE on payment_adjustments, payments, subscriptions, trials, premium_gifts, profiles,
-  x_account_binding_events and admin_actions, then ACCESS EXCLUSIVE on payments and admin_actions.
-  tests/referrals-concurrency.test.ts checks that no later statement needs more.
+- Section 0 of the migration takes every lock it needs on existing tables up front:
+  `select set_config('lock_timeout', '3s', true)`, then inside one DO block: EXCLUSIVE on payments (waits for an
+  in-flight billing_apply, which always locks or writes its payments row first), SHARE ROW EXCLUSIVE on
+  payment_adjustments, payments, subscriptions, trials, premium_gifts, profiles, x_account_binding_events and
+  admin_actions, then ACCESS EXCLUSIVE on payments and admin_actions. It uses a DO block and set_config instead of
+  top-level LOCK TABLE / SET LOCAL so the file also applies through the Supabase CLI's single-Sync batch
+  (`db push` / `migration up` / `db reset`) on PostgreSQL 15-17. tests/referrals-concurrency.test.ts checks that no
+  later statement needs more, that an in-flight refund makes the apply wait instead of deadlocking, and that the file
+  applies as one extended-protocol batch.
 
 Ledger `ref` per kind (unique `(kind, ref)`):
 
@@ -622,7 +630,10 @@ action of section 3.
   `wdr:<id>`; event `rejected` (reason = the admin's reason). The UI requires "No funds were sent" for a processing
   request and sends `expected: 'processing'` only with that tick, so a reject from a stale 'pending' view of a request
   another admin has started is refused (409 state_changed; the UI reloads and shows the processing controls with the
-  checkbox). The old 3-argument function is dropped.
+  checkbox). The UI reloads the same way on every 409 that means its view is stale (not_pending, not_processing,
+  not_correctable, account_deleted, on_hold, state_changed) and keeps the message above the list, since the reload can
+  take the row off a filtered tab. A Mark paid refused with not_processing adds: if the funds were already sent and the
+  request is now rejected or canceled, record them with Record as paid on that request (All tab). The old 3-argument function is dropped.
 - `admin_correct_withdrawal(p_admin uuid, p_id uuid, p_tx_hash text, p_reason text)` -> corrected | not_found |
   not_correctable | self | invalid_tx_hash | tx_hash_used | reason_required. Accepts a `rejected` or `canceled`
   request that was ever started (`started_at` not null, or a `started` row in the append-only `withdrawal_events`,
@@ -743,7 +754,8 @@ export async function ensureAutoTrial(user: UserLike | null | undefined, opts?: 
   `/api/entitlement` never write cookies; a leftover `gx_ref` only pre-fills the late-entry box. `gx_ref` is deleted
   by: /auth/callback and /auth/confirm on the redirect response when the trial status is `started`; loginAction and
   signupAction (`cookies().delete`) when their activation returns `started`; googleAction when the field was emptied
-  after a pre-fill or the code is invalid; applyReferralCodeAction on `attached`.
+  after a pre-fill or the code is invalid; applyReferralCodeAction on `attached`. googleAction sets it to the typed code
+  when the code is accepted or its check is unavailable (section 5.4).
 
 ### 5.3 Capture
 - `src/app/r/[code]/route.ts` (GET, dynamic, `Cache-Control: no-store`, `X-Robots-Tag: noindex`): `code =
@@ -772,7 +784,8 @@ export async function ensureAutoTrial(user: UserLike | null | undefined, opts?: 
   none).
 - `signupAction`: a non-empty code: `normalizeReferralCode` null -> field error "Check the code: 4 to 16 letters or
   digits."; `lookupReferralCode` `not_found` or `invalid` -> "We couldn't find that code. Check it, or leave the box
-  empty."; `unavailable` -> sign up without the code. The code goes to `signUp({ options: { data: {
+  empty."; `unavailable` -> sign up with the normalized code anyway (`referral_start_trial` checks it again at the first
+  activation; a code that fails then gets the "couldn't find that code" notice, which points to late entry). The code goes to `signUp({ options: { data: {
   growx_referral_code: code, growx_referral_at: new Date().toISOString() } } })`. It is attached later, at the first
   activation.
 - `googleAction`, when the form has a `referral_code` field: empty after a pre-fill (`referral_prefill` non-empty,
@@ -780,7 +793,11 @@ export async function ensureAutoTrial(user: UserLike | null | undefined, opts?: 
   `unavailable`) -> leave the cookie (the callback attaches it and `referral_start_trial` checks it again; an
   unresolved tag only costs a failed attach with no notice, section 5.3); accepted -> set `gx_ref`;
   `not_found`/`invalid`/bad format -> delete `gx_ref` and return the field error without starting OAuth;
-  `unavailable` -> leave the cookie, continue. Without the field (/login) the cookie is left alone.
+  `unavailable` -> set `gx_ref` to the normalized typed code (overwriting an older cookie the person replaced, so its
+  owner never gets the referral) and continue. A typed code (accepted or unavailable) also goes on the callback URL as
+  `typed_ref=<code>`; /auth/callback passes `referralCodeTyped: true` to `activateAccount` when it equals the `gx_ref`
+  it reads, so a typed code that fails at activation gets the same notice as on the email form. `typed_ref` only
+  changes that notice, never what is attached. Without the field (/login) the cookie is left alone.
 
 ### 5.5 First activation (`activateAccount` / `ensureAutoTrial`)
 - `attach === false` -> plain `start_account_trial` (no code).
@@ -810,10 +827,12 @@ export async function ensureAutoTrial(user: UserLike | null | undefined, opts?: 
   only when the trial status is `started` (this activation created the trial; loginAction activates on EVERY
   password sign-in and returns `already_used` after the first, so no notice then), the target path is `/dashboard`,
   and the status is attached, self, same_email, same_device, cycle, not_new, already_referred, invalid_code,
-  not_found or error. A code nobody typed (`opts.referralCode`, the `gx_ref` cookie, which may hold an unchecked
+  not_found or error. A code nobody typed (`opts.referralCode` without `referralCodeTyped`, the `gx_ref` cookie, which may hold an unchecked
   directory or campaign `?ref` tag) that comes back `not_found` or `invalid_code` gives referral null, so no notice:
   the trial starts as usual and `gx_ref` is still deleted. The dashboard shows the matching one-time notice (section 6);
-  nothing is stored. The dashboard safety net (below) shows the same notice from its own activation result when the
+  nothing is stored. A warning notice (anything but `attached`) is not shown once the overview has `referred` set (for
+  example after a code was accepted in the late-entry box at the same URL), since its "{TRIAL_DAYS} days" is no longer
+  true. The dashboard safety net (below) shows the same notice from its own activation result when the
   URL has no `referral=` and it started the trial.
 - `ensureAutoTrial(user, opts)` = `(await activateAccount(user, opts)).trial`, so its callers and
   tests/auto-trial.test.ts keep their types. Callers: /auth/callback, /auth/confirm, loginAction, signupAction use
@@ -915,7 +934,8 @@ be entered before an X account is linked."; already_referred: "Your account alre
 {friendTrialDays} days."; self, same_email, same_device, cycle, not_new, already_referred: "Your code could not be used
 for this account, so your trial is {TRIAL_DAYS} days."; invalid_code, not_found: "We couldn't find that code, so your
 trial is {TRIAL_DAYS} days. You can enter a code below until {date}."; error: "We couldn't apply the code right now.
-You can enter it below until {date}.".
+You can enter it below until {date}.". Every text but attached is hidden once the overview has `referred` set (a
+late-entry code accepted after the notice, or a reload of the same URL afterwards).
 
 **Refer friends**: one-line explainer (section 8.4); link `site.url/r/CODE` with Copy link and Share on X (an
 `https://x.com/intent/post?text=<REFERRAL_SHARE_TEXT>&url=<link>` draft, never auto-posted); the code with Copy and

@@ -19,7 +19,7 @@ vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ rpc: (fn: s
 
 const { AdminNav } = await import("@/components/admin/admin-nav");
 const view = await import("@/components/admin/referral-view");
-const { WithdrawalActions } = await import("@/components/admin/referrals-admin");
+const { WithdrawalActions, WithdrawalFlash, withdrawalActionOutcome } = await import("@/components/admin/referrals-admin");
 const { UserReferralsPanel } = await import("@/components/admin/user-referrals");
 const badge = await vi.importActual<typeof import("@/components/admin/open-withdrawals")>("@/components/admin/open-withdrawals");
 
@@ -136,6 +136,42 @@ describe("withdrawal controls", () => {
   });
 });
 
+describe("withdrawal action results", () => {
+  const fail = (status: string, message = `server text for ${status}`) => ({ ok: false, json: { status, error: { message } } });
+
+  it("a stale view (another admin acted, the user canceled) reloads the page and closes the controls", () => {
+    for (const [mode, status] of [["start", "not_pending"], ["reject", "not_pending"], ["approve", "not_processing"], ["release", "not_processing"], ["correct", "not_correctable"], ["reject", "state_changed"], ["start", "account_deleted"], ["start", "on_hold"]] as const) {
+      const out = withdrawalActionOutcome(mode, fail(status));
+      expect(out, `${mode}/${status}`).toMatchObject({ tone: "error", refresh: true, close: true });
+      expect(out.text).toContain(`server text for ${status}`);
+      expect(out.text).toContain("The list now shows its current status.");
+    }
+  });
+
+  it("Mark paid on a request that is no longer being paid says how to book funds already sent", () => {
+    expect(withdrawalActionOutcome("approve", fail("not_processing")).text).toContain("record them with Record as paid");
+    expect(withdrawalActionOutcome("release", fail("not_processing")).text).not.toContain("Record as paid");
+    expect(withdrawalActionOutcome("start", fail("not_pending")).text).not.toContain("Record as paid");
+  });
+
+  it("input errors keep the form open without a reload; success reloads", () => {
+    for (const status of ["invalid_tx_hash", "reason_required", "tx_hash_used", "self", "unavailable"])
+      expect(withdrawalActionOutcome("approve", fail(status)), status).toMatchObject({ refresh: false, close: false });
+    expect(withdrawalActionOutcome("approve", { ok: false, json: {} })).toMatchObject({ text: "The change was not saved.", refresh: false });
+    expect(withdrawalActionOutcome("approve", { ok: true, json: { status: "paid" } })).toMatchObject({ tone: "success", refresh: true, close: true });
+  });
+
+  it("the flash area renders its children and nothing else until a message arrives", () => {
+    const out = html(createElement(WithdrawalFlash, null, createElement("p", null, "rows")));
+    expect(out).toBe("<p>rows</p>");
+  });
+
+  it("result copy has no em or en dashes", () => {
+    for (const mode of ["start", "approve", "release", "reject", "correct"] as const)
+      for (const status of ["not_pending", "not_processing", "not_correctable", "state_changed"]) expect(withdrawalActionOutcome(mode, fail(status, "x")).text).not.toMatch(/[\u2013\u2014]/);
+  });
+});
+
 describe("referral view helpers", () => {
   it("formats dollars, addresses and explorer links", () => {
     expect(view.usd(1234)).toBe("$12.34");
@@ -199,7 +235,10 @@ describe("user page referral panel", () => {
 
   it("a failure or a missing migration stays inside the panel", () => {
     expect(panel({ status: "error" })).toContain("Referral details could not be loaded.");
-    expect(panel({ status: "not_installed" })).toContain("20261204150000_referrals.sql");
+    const notInstalled = panel({ status: "not_installed" });
+    expect(notInstalled).toContain("_referrals.sql");
+    // No version in the notice: the file is renamed to the version apply_migration records (docs/SUPABASE_PRODUCTION.md).
+    expect(notInstalled).not.toMatch(/\d{14}_referrals\.sql/);
   });
 
   it("shows codes, referrer, friends, balance, ledger, withdrawals and bonus days", () => {

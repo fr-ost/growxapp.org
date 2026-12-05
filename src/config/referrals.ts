@@ -34,6 +34,13 @@ export const REFERRAL = {
   metadataWindowSeconds: 120,
 } as const;
 
+/**
+ * How admin notices name the referral migration while it is not installed. No version in it: apply_migration records the
+ * call time as the version and the file is renamed to it afterwards (docs/SUPABASE_PRODUCTION.md), so a rename must not
+ * leave a stale path on screen.
+ */
+export const REFERRAL_MIGRATION = "the referral migration (supabase/migrations/*_referrals.sql, docs/REFERRALS.md section 1)";
+
 export type PayoutNetworkId = "tron_usdt" | "bsc_usdt" | "base_usdc" | "sol_usdt" | "eth_usdt";
 
 export interface PayoutNetworkInfo {

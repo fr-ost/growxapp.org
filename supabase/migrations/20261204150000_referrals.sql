@@ -23,26 +23,43 @@
 -- or gift function is re-created, and start_account_trial is the only trial function re-created (see above). Money
 -- and history tables have no foreign keys to profiles, so deleting an account never deletes financial records.
 --
--- Apply: in ONE transaction (Supabase apply_migration and `supabase db push` do; by hand: psql --single-transaction
--- or begin/commit). Section 0 takes every lock this file needs on existing tables up front, with a lock_timeout, so
--- a busy table makes the apply fail within seconds and roll back cleanly instead of queueing traffic behind it.
--- After such a failure check that the migration is not recorded (list_migrations), then retry in a quiet moment.
+-- Apply: in ONE transaction. `supabase db push` / `migration up` / `db reset` send the file as one implicit
+-- transaction (an extended-protocol batch with a single Sync), which is why section 0 uses set_config and a DO block
+-- instead of top-level SET LOCAL / LOCK TABLE (those are refused there before PostgreSQL 18). By hand:
+-- `psql -v ON_ERROR_STOP=1 --single-transaction -f <file>`, never plain `psql -f`, which keeps going after an error
+-- in autocommit. Section 0 takes every lock this file needs on existing tables up front, with a lock_timeout, so a
+-- busy table makes the apply fail within seconds and roll back cleanly instead of queueing traffic behind it. After
+-- such a failure ('lock timeout' 55P03, or 'deadlock detected' 40P01 with a transaction that touched the tables in
+-- another order) nothing changed: check that the migration is not recorded (list_migrations), then retry in a quiet
+-- moment.
 --
 -- Locks (one order everywhere, section 4.2): growx.early_adopter, growx.x_accounts:<u>, growx.trial:<u>,
 -- growx.gift:<u>, growx.referral_pair:<a>:<b>, growx.referral:<u> (always last).
 
 -- ================================================================ 0. existing tables
 -- Every lock on an existing table, taken here before any change (tests/referrals-concurrency.test.ts checks that no
--- later statement needs more). First SHARE ROW EXCLUSIVE, which stops writers but not readers, in billing_apply's
--- write order (payment_adjustments, payments, subscriptions) so it waits for an in-flight billing_apply instead of
--- deadlocking with it; any wait for a busy table therefore happens while every reader still runs. Only then ACCESS
--- EXCLUSIVE on payments and admin_actions (the column add and the constraint swap), which waits only for in-flight
--- reads. lock_timeout bounds each wait: a blocked apply fails fast and rolls back, and nothing is changed.
--- (LOCK TABLE refuses to run outside a transaction block, so an autocommit apply stops here before changing anything.)
-set local lock_timeout = '3s';
-lock table public.payment_adjustments, public.payments, public.subscriptions, public.trials, public.premium_gifts,
-  public.profiles, public.x_account_binding_events, public.admin_actions in share row exclusive mode;
-lock table public.payments, public.admin_actions in access exclusive mode;
+-- later statement needs more). First EXCLUSIVE on payments, which stops FOR UPDATE and writes there but not plain
+-- reads: billing_apply locks (refund, chargeback) or writes (payment) its payments row before it writes
+-- payment_adjustments or subscriptions, so the apply waits for an in-flight billing_apply while holding nothing that
+-- billing_apply still needs (its subscription path never touches payments). Then SHARE ROW
+-- EXCLUSIVE on the other tables, which stops writers but not readers, so any wait for a busy table happens while every
+-- reader still runs. Only then ACCESS EXCLUSIVE on payments and admin_actions (the column add and the constraint
+-- swap), which waits only for in-flight reads. A deadlock is left only with a transaction that takes conflicting
+-- locks on these tables in another order (for example reads payments or admin_actions, then writes another table
+-- here); no code path found does that, and the apply would then fail with 40P01 and roll back. lock_timeout bounds
+-- each wait: a blocked apply fails fast and rolls back, and nothing is changed.
+-- set_config(..., true) and the locks taken inside DO last until the enclosing transaction ends. Unlike top-level SET
+-- LOCAL and LOCK TABLE they also run in the Supabase CLI's implicit batch transaction. In a true autocommit apply
+-- they protect nothing and nothing stops the rest of the file: always apply it in one transaction (see the header).
+select pg_catalog.set_config('lock_timeout', '3s', true);
+do $lock$
+begin
+  lock table public.payments in exclusive mode;
+  lock table public.payment_adjustments, public.payments, public.subscriptions, public.trials, public.premium_gifts,
+    public.profiles, public.x_account_binding_events, public.admin_actions in share row exclusive mode;
+  lock table public.payments, public.admin_actions in access exclusive mode;
+end
+$lock$;
 
 alter table public.payments add column if not exists sandbox boolean not null default false;
 update public.payments set sandbox = true where provider_status = 'freemius:sandbox' and not sandbox;

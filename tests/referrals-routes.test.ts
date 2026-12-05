@@ -32,9 +32,10 @@ vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ rpc: (...a:
 const exchangeCodeForSession = vi.fn();
 const signInWithPassword = vi.fn();
 const getUser = vi.fn();
+const signUp = vi.fn(async () => ({ data: { session: null, user: null }, error: null }));
 const signInWithOAuth = vi.fn(async () => ({ data: { url: "https://x.supabase.co/auth/v1/authorize?provider=google" }, error: null }));
 vi.mock("@/lib/supabase/server", () => ({
-  createClient: async () => ({ auth: { exchangeCodeForSession, signInWithPassword, getUser, signInWithOAuth, signOut: async () => ({ error: null }), initialize: async () => ({ error: null }) } }),
+  createClient: async () => ({ auth: { exchangeCodeForSession, signInWithPassword, getUser, signInWithOAuth, signUp, signOut: async () => ({ error: null }), initialize: async () => ({ error: null }) } }),
 }));
 vi.mock("@/lib/session/web", () => ({ registerWebSession: async () => true }));
 vi.mock("@/lib/session/active", () => ({ verifiedSessionId: async () => "55555555-5555-4555-8555-555555555555", checkActiveSession: async () => "active" }));
@@ -50,7 +51,7 @@ const { GET: referralLink } = await import("@/app/r/[code]/route");
 const { proxy } = await import("@/proxy");
 const { GET: callback } = await import("@/app/auth/callback/route");
 const { GET: entitlement } = await import("@/app/api/entitlement/route");
-const { loginAction, googleSignUpAction } = await import("@/app/login/actions");
+const { loginAction, googleSignUpAction, signupAction } = await import("@/app/login/actions");
 const { applyReferralCodeAction } = await import("@/app/dashboard/referral-actions");
 const { signupReferralPrefill } = await import("@/lib/referrals/prefill");
 const { seenToken } = await import("@/lib/referrals/cookies");
@@ -175,6 +176,39 @@ describe("/signup pre-fill", () => {
   });
 });
 
+describe("email sign-up with a typed code", () => {
+  const form = (code: string) => {
+    const f = new FormData();
+    f.set("email", "friend@example.com");
+    f.set("password", "correct-horse-1");
+    f.set("referral_code", code);
+    return f;
+  };
+  beforeEach(() => {
+    signUp.mockClear();
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ external: { google: false } }), { status: 200 })));
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+  const sentData = () => (signUp.mock.calls[0] as unknown as [{ options: { data?: Record<string, unknown> } }])[0].options.data;
+
+  it("keeps a well-formed code in the sign-up metadata when the check is unavailable (the attach checks it again)", async () => {
+    lookup.mockResolvedValueOnce({ status: "unavailable" } as never);
+    const r = await signupAction({}, form(" bob222 "));
+    expect(r.success).toBeTruthy();
+    expect(sentData()).toMatchObject({ growx_referral_code: "BOB222" });
+  });
+
+  it("an accepted code goes in the metadata; no code sends no referral data", async () => {
+    await signupAction({}, form("gx7k2q"));
+    expect(sentData()).toMatchObject({ growx_referral_code: "GX7K2Q" });
+    signUp.mockClear();
+    await signupAction({}, form(""));
+    expect(sentData()).toBeUndefined();
+  });
+});
+
 describe("Continue with Google on /signup: the referral box and gx_ref", () => {
   const AUTHORIZE = "REDIRECT:https://x.supabase.co/auth/v1/authorize?provider=google";
   const settings = async () => new Response(JSON.stringify({ external: { google: true } }), { status: 200 });
@@ -202,6 +236,25 @@ describe("Continue with Google on /signup: the referral box and gx_ref", () => {
     jar.set("gx_ref", "GX7K2Q");
     await expect(googleSignUpAction({}, form(" ", "GX7K2Q"))).rejects.toThrow(AUTHORIZE);
     expect(jar.has("gx_ref")).toBe(false);
+  });
+
+  it("a typed code whose check is unavailable replaces an older gx_ref and goes on the callback URL as typed_ref", async () => {
+    // weeks ago /r/ALICE1 stored ALICE1; the person replaced it with a friend's code and the check timed out
+    jar.set("gx_ref", "ALICE1");
+    lookup.mockResolvedValueOnce({ status: "unavailable" } as never);
+    signInWithOAuth.mockClear();
+    await expect(googleSignUpAction({}, form(" bob222 ", "ALICE1"))).rejects.toThrow(AUTHORIZE);
+    expect(jar.get("gx_ref")).toBe("BOB222");
+    const redirectTo = new URL((signInWithOAuth.mock.calls[0] as unknown as [{ options: { redirectTo: string } }])[0].options.redirectTo);
+    expect(redirectTo.searchParams.get("typed_ref")).toBe("BOB222");
+  });
+
+  it("no typed code, no typed_ref on the callback URL", async () => {
+    signInWithOAuth.mockClear();
+    jar.set("gx_ref", "GX7K2Q");
+    await expect(googleSignUpAction({}, form("", ""))).rejects.toThrow(AUTHORIZE);
+    const redirectTo = new URL((signInWithOAuth.mock.calls[0] as unknown as [{ options: { redirectTo: string } }])[0].options.redirectTo);
+    expect(redirectTo.searchParams.has("typed_ref")).toBe(false);
   });
 
   it("an accepted code sets gx_ref; a code that does not resolve deletes it and returns the field error", async () => {
@@ -343,6 +396,17 @@ describe("codes nobody typed and codes nobody can prove", () => {
     rpc.mockResolvedValue({ data: { status: "started", referral: "attached" }, error: null });
     const ok = await callback(new NextRequest(`${ORIGIN}/auth/callback?code=c&flow=google&next=%2Fdashboard`, { headers: { cookie: "gx_ref=GX7K2Q" } }));
     expect(location(ok)).toBe(`${ORIGIN}/dashboard?referral=attached`);
+  });
+
+  it("a code typed in the /signup box before Continue with Google gets the notice when it is not found", async () => {
+    exchangeCodeForSession.mockResolvedValue({ data: { session: { access_token: "a" }, user: newGoogleUser() }, error: null });
+    rpc.mockResolvedValue({ data: { status: "started", referral: "not_found" }, error: null });
+    const res = await callback(new NextRequest(`${ORIGIN}/auth/callback?code=c&flow=google&next=%2Fdashboard&typed_ref=NOPE22`, { headers: { cookie: "gx_ref=NOPE22" } }));
+    expect(rpc).toHaveBeenCalledWith("referral_start_trial", expect.objectContaining({ p_code: "NOPE22" }));
+    expect(location(res)).toBe(`${ORIGIN}/dashboard?referral=not_found`);
+    // typed_ref that does not match the cookie (another /r/ link opened since) does not make the cookie typed
+    const other = await callback(new NextRequest(`${ORIGIN}/auth/callback?code=c&flow=google&next=%2Fdashboard&typed_ref=NOPE22`, { headers: { cookie: "gx_ref=AITOOLSHUB" } }));
+    expect(location(other)).toBe(`${ORIGIN}/dashboard`);
   });
 
   it("a typed sign-up code that is not found still shows the notice", async () => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 import { Spinner } from "@/components/auth-form";
 import { CopyButton } from "@/components/tools/ui";
 import { Button } from "@/components/ui/button";
@@ -57,6 +57,50 @@ const SUCCESS: Record<Mode, string> = {
   correct: "Recorded as paid. The amount was debited from the user's balance again.",
 };
 
+/**
+ * Statuses that mean the server's request is no longer what this page rendered (another administrator acted, the user
+ * canceled, the account was deleted or the hold is still running): the page reloads so the row shows its real status and
+ * controls (for example Record as paid on a request rejected or canceled after its payout started), and stale controls go away.
+ */
+const STALE_VIEW = new Set(["state_changed", "not_pending", "not_processing", "not_correctable", "account_deleted", "on_hold"]);
+
+/**
+ * What one action's response means for the controls: the message, whether the page reloads and whether the controls
+ * close. Pure, so it can be tested without a browser.
+ */
+export function withdrawalActionOutcome(mode: Mode, r: { ok: boolean; json: Json }): { tone: "success" | "error"; text: string; refresh: boolean; close: boolean } {
+  if (r.ok) return { tone: "success", text: `${SUCCESS[mode]} Recorded in the audit log.`, refresh: true, close: true };
+  const status = typeof r.json.status === "string" ? r.json.status : "";
+  const server = r.json.error?.message;
+  if (!STALE_VIEW.has(status)) return { tone: "error", text: server ?? "The change was not saved.", refresh: false, close: false };
+  let text = `${server ?? "This request changed. Review it again."} The list now shows its current status.`;
+  // Funds may already be on their way: say how to book them if the request ended up rejected or canceled.
+  if (mode === "approve" && status === "not_processing")
+    text += " If you already sent the funds and the request is now rejected or canceled, record them with Record as paid on that request (All tab).";
+  return { tone: "error", text, refresh: true, close: true };
+}
+
+/**
+ * Keeps the last stale-view message above the list: the reload can remove the row from a filtered tab (Pending,
+ * Processing, Open), which would unmount its controls and lose a message kept there.
+ */
+const FlashContext = createContext<((f: { id: string; text: string } | null) => void) | null>(null);
+
+export function WithdrawalFlash({ children }: { children: ReactNode }) {
+  const [flash, setFlash] = useState<{ id: string; text: string } | null>(null);
+  const show = useCallback((f: { id: string; text: string } | null) => setFlash(f), []);
+  return (
+    <FlashContext.Provider value={show}>
+      {flash ? (
+        <div data-testid="withdrawal-flash" role="alert" className="mb-4">
+          <Notice tone="warn">{flash.text}</Notice>
+        </div>
+      ) : null}
+      {children}
+    </FlashContext.Provider>
+  );
+}
+
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block text-sm">
@@ -69,10 +113,11 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 /**
  * The payout controls of one withdrawal request (docs/REFERRALS.md section 7): Start payout and Reject while pending;
  * the address and amount with Copy buttons, Mark paid, Release and Reject while processing; Record as paid for a request
- * rejected after its payout started. Every action asks for an explicit confirmation; the server checks everything again.
+ * rejected or canceled after its payout started. Every action asks for an explicit confirmation; the server checks everything again.
  */
 export function WithdrawalActions({ w }: { w: WithdrawalActionView }) {
   const router = useRouter();
+  const flash = useContext(FlashContext);
   const [mode, setMode] = useState<Mode | null>(null);
   const [reason, setReason] = useState("");
   const [txHash, setTxHash] = useState("");
@@ -115,20 +160,18 @@ export function WithdrawalActions({ w }: { w: WithdrawalActionView }) {
                 { action: "reject", reason: reason.trim(), expected: w.status === "processing" ? "processing" : "pending" }
               : { action: mode, reason: reason.trim() };
     const r = await post(`/api/admin/withdrawals/${w.id}`, body);
-    if (r.ok) {
-      setMsg({ tone: "success", text: `${SUCCESS[mode]} Recorded in the audit log.` });
-      reset();
-      router.refresh();
-    } else if (r.json.status === "state_changed") {
-      // another administrator started (or settled) it since this page loaded: reload so the right controls show
-      // (for a started payout, the "No funds were sent" confirmation)
-      setMsg({ tone: "error", text: r.json.error?.message ?? "This request changed. Review it again." });
-      reset();
-      router.refresh();
+    const out = withdrawalActionOutcome(mode, r);
+    if (out.refresh && !r.ok && flash) {
+      // the view was stale: the message goes above the list, since the reload can take this row off a filtered tab
+      flash({ id: w.id, text: `${amount} on ${network}: ${out.text}` });
+      setMsg(null);
     } else {
-      setMsg({ tone: "error", text: r.json.error?.message ?? "The change was not saved." });
-      setConfirming(false);
+      if (r.ok) flash?.(null); // a later success clears an older stale-view message
+      setMsg({ tone: out.tone, text: out.text });
     }
+    if (out.close) reset();
+    else setConfirming(false);
+    if (out.refresh) router.refresh();
     setBusy(false);
   };
 

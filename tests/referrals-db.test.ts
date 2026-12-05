@@ -2,17 +2,19 @@ import type { PGlite } from "@electric-sql/pglite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { MIGRATIONS_DIR, asRole, freshDb, uid } from "./helpers/pg";
+import { MIGRATIONS_DIR, SUPABASE_DEFAULT_PRIVILEGES, asRole, freshDb, uid } from "./helpers/pg";
 
 /**
  * The referral program on the REAL migrations (PGlite): docs/REFERRALS.md sections 3, 4 and 9.1.
  * Codes, sign-up and late attach, verification and the referrer's bonus days (the nine worked examples of 4.4),
  * commission and reversals, the balance ledger, withdrawals, buying Premium with balance, admin functions, and the
- * privilege rules of 4.1 under Supabase's default privileges (EXECUTE granted to anon/authenticated on new functions).
+ * privilege rules of 4.1 and section 3 under Supabase's default privileges (ALL on new tables and sequences and EXECUTE
+ * on new functions for anon, authenticated and service_role, with no blanket service_role grant afterwards), so every
+ * closed table or function is closed by the migration's own revokes.
  */
 let db: PGlite;
 beforeAll(async () => {
-  db = await freshDb({ beforeMigrations: "alter default privileges in schema public grant execute on functions to anon, authenticated;" });
+  db = await freshDb({ beforeMigrations: SUPABASE_DEFAULT_PRIVILEGES, grantAllToServiceRole: false });
 });
 afterAll(async () => db.close());
 
@@ -185,10 +187,18 @@ const TABLES = ["referral_codes", "referrals", "referral_events", "referral_comm
 const canRun = async (role: string, sig: string) => (await rpc<boolean>("has_function_privilege($1, $2::regprocedure, 'EXECUTE')", [role, `public.${sig}`]));
 
 describe("privileges under Supabase's default privileges", () => {
-  it("the default privileges are really in effect for new functions (sanity)", async () => {
+  it("the default privileges are really in effect for new functions and tables (sanity)", async () => {
     await db.exec("create function public.zz_default_priv_probe() returns int language sql as $$ select 1 $$");
     expect(await canRun("anon", "zz_default_priv_probe()")).toBe(true);
+    expect(await canRun("service_role", "zz_default_priv_probe()")).toBe(true);
     await db.exec("drop function public.zz_default_priv_probe()");
+    await db.exec("create table public.zz_default_priv_probe (id int)");
+    for (const role of ["anon", "authenticated", "service_role"]) {
+      for (const priv of ["SELECT", "INSERT", "UPDATE", "DELETE", "TRUNCATE"]) {
+        expect(await rpc<boolean>("has_table_privilege($1, 'public.zz_default_priv_probe', $2)", [role, priv]), `${role} ${priv}`).toBe(true);
+      }
+    }
+    await db.exec("drop table public.zz_default_priv_probe");
   });
 
   it("anon and authenticated can execute no referral function; service_role exactly the API ones", async () => {
@@ -224,11 +234,19 @@ describe("privileges under Supabase's default privileges", () => {
   });
 
   it("RLS on every table; browser roles read nothing except their own premium_extensions row", async () => {
+    const has = (role: string, t: string, priv: string) => rpc<boolean>("has_table_privilege($1, $2, $3)", [role, `public.${t}`, priv]);
     for (const t of TABLES) {
       expect((await rows<{ r: boolean }>("select relrowsecurity as r from pg_class where oid = $1::regclass", [`public.${t}`]))[0].r, t).toBe(true);
-      expect(await rpc<boolean>("has_table_privilege('anon', $1, 'SELECT')", [`public.${t}`]), t).toBe(false);
-      expect(await rpc<boolean>("has_table_privilege('authenticated', $1, 'SELECT')", [`public.${t}`]), t).toBe(false);
-      expect(await rpc<boolean>("has_table_privilege('service_role', $1, 'SELECT')", [`public.${t}`]), t).toBe(true);
+      expect(await rpc<boolean>("has_any_column_privilege('anon', $1, 'SELECT')", [`public.${t}`]), t).toBe(false);
+      expect(await has("authenticated", t, "SELECT"), t).toBe(false);
+      if (t !== "premium_extensions") expect(await rpc<boolean>("has_any_column_privilege('authenticated', $1, 'SELECT')", [`public.${t}`]), t).toBe(false);
+      for (const priv of ["INSERT", "UPDATE", "DELETE", "TRUNCATE"]) {
+        expect(await has("anon", t, priv), `anon ${priv} ${t}`).toBe(false);
+        expect(await has("authenticated", t, priv), `authenticated ${priv} ${t}`).toBe(false);
+        // section 3: service_role reads only; every write goes through the SECURITY DEFINER functions
+        expect(await has("service_role", t, priv), `service_role ${priv} ${t}`).toBe(false);
+      }
+      expect(await has("service_role", t, "SELECT"), t).toBe(true);
     }
     const a = await user();
     const b = await user();
@@ -240,6 +258,17 @@ describe("privileges under Supabase's default privileges", () => {
     await expect(asRole(db, "authenticated", a, () => db.query("select * from public.balance_ledger"))).rejects.toThrow(/permission denied/);
     await expect(asRole(db, "anon", null, () => db.query("select user_id from public.premium_extensions"))).rejects.toThrow(/permission denied/);
     await expect(asRole(db, "authenticated", a, () => db.query("update public.premium_extensions set expires_at = now() + interval '1 year'"))).rejects.toThrow(/permission denied/);
+  });
+
+  it("as service_role, the money tables can be read but not written", async () => {
+    const u = await user();
+    await fund(u, 500);
+    expect(await asRole(db, "service_role", null, () => num("select count(*) from public.balance_ledger where user_id = $1", [u]))).toBe(1);
+    await expect(asRole(db, "service_role", null, () => db.query(
+      "insert into public.balance_ledger (user_id, kind, amount_minor, available_at, ref) values ($1, 'commission', 100000, now(), 'com:fake')", [u])))
+      .rejects.toThrow(/permission denied/);
+    await expect(asRole(db, "service_role", null, () => db.query("update public.withdrawal_requests set status = 'paid'"))).rejects.toThrow(/permission denied/);
+    await expect(asRole(db, "service_role", null, () => db.query("delete from public.referrals"))).rejects.toThrow(/permission denied/);
   });
 
   it("history tables are append-only", async () => {
@@ -256,12 +285,20 @@ describe("privileges under Supabase's default privileges", () => {
 describe("the migration header (what the owner approves)", () => {
   // Review round 4, #4: the header must name every EXISTING function this file re-creates, so approving the header
   // covers every changed production path (start_account_trial runs on every new account's first activation).
-  const REFERRALS = "20261204150000_referrals.sql";
+  // Found by suffix, not by version: docs/REFERRALS.md section 1 renames the file to the version apply_migration
+  // records (review round 4, #3), and that rename must not break the suite.
   const files = readdirSync(MIGRATIONS_DIR).filter((f) => f.endsWith(".sql")).sort();
+  const referralFiles = files.filter((f) => f.endsWith("_referrals.sql"));
+  const REFERRALS = referralFiles.find((f) => /^\d{14}_referrals\.sql$/.test(f)) ?? "";
   const read = (f: string) => readFileSync(path.join(MIGRATIONS_DIR, f), "utf8");
   const defined = (sql: string) => new Set([...sql.matchAll(/create\s+(?:or\s+replace\s+)?function\s+public\.(\w+)/gi)].map((m) => m[1].toLowerCase()));
-  const sql = read(REFERRALS);
+  const sql = REFERRALS ? read(REFERRALS) : "";
   const header = sql.slice(0, sql.indexOf("-- ================================================================ 0."));
+
+  it("finds exactly one <version>_referrals.sql migration", () => {
+    expect(referralFiles).toHaveLength(1);
+    expect(REFERRALS).toMatch(/^\d{14}_referrals\.sql$/);
+  });
 
   it("lists every re-created existing function and claims no trial function is untouched only when true", () => {
     const earlier = new Set(files.slice(0, files.indexOf(REFERRALS)).flatMap((f) => [...defined(read(f))]));

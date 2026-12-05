@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { COLUMNS } from "@/lib/db/queries";
+import { SUPABASE_DEFAULT_PRIVILEGES } from "./helpers/pg";
 
 /**
  * Runs the REAL migration against an in-process Postgres (PGlite) with minimal
@@ -35,10 +36,12 @@ beforeAll(async () => {
     grant usage on schema auth to anon, authenticated, service_role;
     grant usage on schema public to anon, authenticated, service_role;
   `);
+  // Supabase's default privileges (ALL on new tables and sequences, EXECUTE on new functions, for every API role),
+  // set BEFORE the migrations and with no blanket grant afterwards, so each revoke in a migration takes effect as on
+  // Supabase and verify.sql below checks the privileges production really has.
+  await db.exec(SUPABASE_DEFAULT_PRIVILEGES);
   const dir = path.resolve(import.meta.dirname, "../supabase/migrations");
   for (const f of readdirSync(dir).sort()) await db.exec(readFileSync(path.join(dir, f), "utf8"));
-  // service_role is granted table privileges by Supabase defaults.
-  await db.exec("grant all on all tables in schema public to service_role; grant all on all sequences in schema public to service_role;");
   await db.exec(`insert into auth.users (id, email) values ('${A}','a@example.com'), ('${B}','b@example.com'), ('${C}','c@example.com');`);
 });
 

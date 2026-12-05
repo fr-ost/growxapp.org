@@ -23,13 +23,30 @@ export const migrationSql = () =>
     .sort()
     .map((f) => readFileSync(path.join(MIGRATIONS_DIR, f), "utf8"));
 
-/** `beforeMigrations`: SQL run after the stubs and before the first migration (e.g. Supabase's default privileges). */
-export async function freshDb(opts: { beforeMigrations?: string } = {}): Promise<PGlite> {
+/**
+ * Supabase's default privileges for objects the migrations create in public: every API role gets ALL on new tables
+ * and sequences and EXECUTE on new functions, so a migration's own revokes are what keeps a table or function closed.
+ * Pass as `beforeMigrations` (with `grantAllToServiceRole: false`) to test privileges as production has them.
+ */
+export const SUPABASE_DEFAULT_PRIVILEGES = `
+  alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+  alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+  alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
+`;
+
+/**
+ * `beforeMigrations`: SQL run after the stubs and before the first migration (e.g. SUPABASE_DEFAULT_PRIVILEGES).
+ * `grantAllToServiceRole` (default true): after the migrations, grant service_role ALL on every public table and
+ * sequence. That overrides every revoke from service_role in the migrations; turn it off to test those.
+ */
+export async function freshDb(opts: { beforeMigrations?: string; grantAllToServiceRole?: boolean } = {}): Promise<PGlite> {
   const db = new PGlite();
   await db.exec(SUPABASE_STUBS);
   if (opts.beforeMigrations) await db.exec(opts.beforeMigrations);
   for (const sql of migrationSql()) await db.exec(sql);
-  await db.exec("grant all on all tables in schema public to service_role; grant all on all sequences in schema public to service_role;");
+  if (opts.grantAllToServiceRole ?? true) {
+    await db.exec("grant all on all tables in schema public to service_role; grant all on all sequences in schema public to service_role;");
+  }
   return db;
 }
 

@@ -210,6 +210,9 @@ describe("trusted sign-up metadata", () => {
   it("uses the caller's code when there is no metadata code", () => {
     expect(referralCodeForActivation({ created_at: created, identities: [{ provider: "google" }], user_metadata: {} }, " gx7k2q")).toEqual({ code: "GX7K2Q", typed: false, metadataIgnored: false });
     expect(referralCodeForActivation({ created_at: created }, "bad!")).toEqual({ code: null, typed: false, metadataIgnored: false });
+    // the callback says the person typed the gx_ref code in the /signup box (typed_ref)
+    expect(referralCodeForActivation({ created_at: created, identities: [{ provider: "google" }], user_metadata: {} }, "nope22", true)).toEqual({ code: "NOPE22", typed: true, metadataIgnored: false });
+    expect(referralCodeForActivation({ created_at: created }, "bad!", true)).toEqual({ code: null, typed: false, metadataIgnored: false });
   });
 });
 

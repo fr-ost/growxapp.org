@@ -17,6 +17,7 @@ import {
 } from "./referral-view";
 import { CancelReferral } from "./referrals-admin";
 import { Badge, Notice } from "@/components/ui/primitives";
+import { REFERRAL_MIGRATION } from "@/config/referrals";
 import type { AdminUserReferrals } from "@/lib/admin/referrals";
 
 /** What the user page loaded for the panel: loaded outside loadUserDetail so a failure never hides the page. */
@@ -48,7 +49,7 @@ function Facts({ rows }: { rows: [string, ReactNode][] }) {
  * detail; none of this reaches a referrer.
  */
 export function UserReferralsPanel({ load, userId, viewerId }: { load: UserReferralsLoad; userId: string; viewerId: string }) {
-  if (load.status === "not_installed") return <Notice tone="warn">The referral program is not available yet: apply the migration supabase/migrations/20261204150000_referrals.sql first.</Notice>;
+  if (load.status === "not_installed") return <Notice tone="warn">The referral program is not available yet: apply {REFERRAL_MIGRATION} first.</Notice>;
   if (load.status === "error") return <Notice tone="error">Referral details could not be loaded.</Notice>;
   const r = load.data;
   if (!r) return <Empty>No referral details for this account.</Empty>;
