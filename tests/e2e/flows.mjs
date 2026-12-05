@@ -993,7 +993,9 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   await ap.fill("[data-testid=admin-binding] [aria-label='Reason']", "Ticket 42: spelling fix");
   await ap.click("button:has-text('Confirm: change to @Demo_Fixed')");
   await ap.locator("text=@Demo_User was changed to @Demo_Fixed").waitFor({ timeout: 10000 });
-  const xh = await ap.locator("[aria-label='X account history']").innerText();
+  // The history panel refreshes after the success message: wait for the new row instead of reading it at once.
+  await ap.locator("[aria-label='X account history']", { hasText: "linked @Demo_Fixed by support:" }).waitFor({ timeout: 10000 }).catch(() => {});
+  const xh =await ap.locator("[aria-label='X account history']").innerText();
   ok("x accounts admin: change saved and audited with the admin and reason", /linked @Demo_Fixed by support:admin@example\.com/.test(xh) && /released @Demo_User by support:admin@example\.com/.test(xh) && /Ticket 42/.test(xh), xh.slice(0, 200));
   const entX = await up.evaluate(async () => (await fetch("/api/entitlement")).json());
   ok("x accounts admin: the user's entitlement shows the corrected username", JSON.stringify(entX.linkedXAccounts).includes("demo_fixed") && !JSON.stringify(entX.linkedXAccounts).includes("\"demo_user\""), JSON.stringify(entX.linkedXAccounts));
