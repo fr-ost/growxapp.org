@@ -106,7 +106,7 @@ with checks(item, ok) as (
   union all
   select 'trigger x_account_bindings_bind_trial', exists (select 1 from pg_trigger where tgname = 'x_account_bindings_bind_trial')
   union all
-  -- referral program (20261204150000_referrals.sql, docs/REFERRALS.md 9.2)
+  -- referral program (20261205072121_referrals.sql, docs/REFERRALS.md 9.2)
   select 'column payments.sandbox', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'payments' and column_name = 'sandbox')
   union all
   select 'admin_list_users counts bonus days (bonus_active)',

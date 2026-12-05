@@ -8,19 +8,19 @@ invent it.
 Numbers live in one place per side (`public.referral_settings()` in SQL, `REFERRAL` in `src/config/referrals.ts`);
 `tests/referrals-db.test.ts` checks the two agree.
 
-Migration: `supabase/migrations/20261204150000_referrals.sql` (new tables and functions plus listed changes to
-existing objects, see its header; needs review and approval before it is applied to production, like every migration;
-apply it in one transaction, it takes its locks up front with a 3s lock_timeout, and after a lock-timeout (55P03) or
-deadlock (40P01) failure, which rolls back cleanly, confirm with list_migrations that it is not recorded, then retry;
-by hand the only safe command is `psql -v ON_ERROR_STOP=1 --single-transaction -f <file>`, never plain `psql -f`). Production route: Supabase MCP `apply_migration` (name `referrals`) or
-the SQL Editor, never `supabase db push` (the production history has drifted, docs/SUPABASE_PRODUCTION.md "Production
-migration history"); `apply_migration` records the call time as the version, so rename the file to that version
-afterwards (`git mv`). The tests and the admin notices find it by its `_referrals.sql` suffix; in the same commit
-update the literal references `grep -rn 20261204150000 docs src supabase tests` still finds (these docs, docs/ADMIN.md,
-docs/SUPABASE_PRODUCTION.md, comments in supabase/verify.sql and tests/e2e/mock-supabase.mjs), then run `npm test`. Ship order: code first, migration after approval. Until the migration
-is applied every referral surface hides itself or falls back (PostgREST `PGRST202` / `PGRST205`), and `/api/health`
-returns 503 listing `premium_extensions` as missing, exactly as docs/ADMIN.md:5 describes for earlier migrations. That
-is expected, not a broken deploy.
+Migration: `supabase/migrations/20261205072121_referrals.sql` (new tables and functions plus listed changes to
+existing objects, see its header). **Applied to production on 2026-12-05** with the owner's approval, through Supabase
+MCP `apply_migration` (name `referrals`), recorded as version `20261205072121` (the file was written as
+`20261204150000_referrals.sql` and renamed to the recorded version). The SQL stored in
+`supabase_migrations.schema_migrations` is byte-identical to the file (same md5), and `supabase/verify.sql` passed
+165 of 165 checks on production right after. It takes its locks up front with a 3s lock_timeout; on a database
+without it (a fresh project or a new branch), apply it in one transaction (by hand only with
+`psql -v ON_ERROR_STOP=1 --single-transaction -f <file>`, never plain `psql -f`; after a lock-timeout (55P03) or
+deadlock (40P01) failure, which rolls back cleanly, confirm it is not recorded, then retry); against production
+never `supabase db push` (the history has drifted, docs/SUPABASE_PRODUCTION.md "Production migration
+history"). The tests and the admin notices find it by its `_referrals.sql` suffix. On a database without the migration
+every referral surface hides itself or falls back (PostgREST `PGRST202` / `PGRST205`), and `/api/health` returns 503
+listing `premium_extensions` as missing, as docs/ADMIN.md:5 describes for earlier migrations.
 
 Ownership (who builds what): DB = sections 3 and 4 plus `supabase/verify.sql`; lib/server = section 5; UI = section 6;
 admin = section 7; copy = section 8; everyone = their tests in section 9; E2E agent = section 9.4.

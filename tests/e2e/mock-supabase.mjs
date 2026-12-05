@@ -225,7 +225,7 @@ function startAccountTrial({ p_user, p_days }) {
   return { status: "started", started_at: row.started_at, expires_at: row.expires_at, x_username: norm };
 }
 
-// ---- Referral program (supabase/migrations/20261204150000_referrals.sql), in memory. Same names, params and statuses.
+// ---- Referral program (supabase/migrations/20261205072121_referrals.sql), in memory. Same names, params and statuses.
 const REF = { reward_days: 7, cap_days: 90, friend_trial_days: 21, commission_bps: 1000, commission_months: 12, pending_days: 14, attach_window_days: 7,
   min_withdrawal_minor: 1000, new_address_hold_hours: 24, networks: ["tron_usdt", "bsc_usdt", "base_usdc", "sol_usdt", "eth_usdt"], plans: { PRO_MONTHLY: 30, PRO_YEARLY: 365 } };
 const DAY = 864e5;
