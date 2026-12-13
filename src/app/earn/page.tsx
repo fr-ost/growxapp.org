@@ -7,6 +7,11 @@ import { LateEntryBox } from "@/components/referrals/late-entry";
 import { BalancePanel, REFERRAL_LOAD_ERROR, ReferFriends } from "@/components/referrals/panels";
 import { LinkButton } from "@/components/ui/button";
 import { Card, Container, Notice, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
+import { Faq } from "@/components/home/faq";
+import { JsonLd, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
+import { faqGroups } from "@/content/faq";
+import { lastModifiedFor } from "@/app/sitemap";
+import { TRIAL_DAYS } from "@/config/pricing";
 import { formatUsd } from "@/config/pricing";
 import { PAYOUT_NETWORKS, REFERRAL } from "@/config/referrals";
 import { isAdmin } from "@/lib/admin/auth";
@@ -18,9 +23,13 @@ import { getCurrentUser } from "@/lib/supabase/user";
 
 const pct = REFERRAL.commissionBps / 100;
 
+/** The meta description: at most 160 characters (tests/seo.test.ts). */
+export const EARN_DESCRIPTION = `Invite friends to GrowX. They get a ${REFERRAL.friendTrialDays}-day Premium trial. You get ${REFERRAL.rewardDays} Premium days per friend and ${pct}% of what they pay for ${REFERRAL.commissionMonths} months, paid in USDT or USDC.`;
+const EARN_TITLE = "Earn with GrowX: Refer Friends, Get Premium Days and Commission";
+
 export const metadata = pageMetadata({
-  title: "Earn with GrowX: Refer Friends, Get Premium Days and Commission",
-  description: `Invite friends to GrowX. They get a ${REFERRAL.friendTrialDays}-day Premium trial; you get ${REFERRAL.rewardDays} Premium days per friend (up to ${REFERRAL.capDays}) and ${pct}% of what they pay for ${REFERRAL.commissionMonths} months, paid out in USDT or USDC.`,
+  title: EARN_TITLE,
+  description: EARN_DESCRIPTION,
   path: "/earn",
   keywords: ["GrowX referral program", "GrowX affiliate", "refer a friend GrowX", "earn with GrowX"],
 });
@@ -104,6 +113,9 @@ const steps = [
   },
 ] as const;
 
+/** The referral questions from /faq, shown on the signed-out page and marked up as FAQPage. */
+const EARN_FAQ = faqGroups.find((g) => g.id === "referrals")?.items.slice(0, 6) ?? [];
+
 /** Signed-out view: what the program is, with the real numbers, and how to start. */
 function EarnIntro() {
   const facts: [string, string][] = [
@@ -112,8 +124,19 @@ function EarnIntro() {
     ["Your commission", `${pct}% for ${REFERRAL.commissionMonths} months`],
     ["Payouts from", formatUsd(REFERRAL.minWithdrawalCents)],
   ];
+  const updated = lastModifiedFor("/earn");
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Earn", path: "/earn" },
+          ]),
+          webPageLd({ path: "/earn", name: "Earn with GrowX", description: EARN_DESCRIPTION, extra: updated ? { dateModified: updated } : {} }),
+          faqLd(EARN_FAQ),
+        ]}
+      />
       <PageHero
         eyebrow="Referral program"
         title="Earn with GrowX"
@@ -174,6 +197,75 @@ function EarnIntro() {
                 {PAYOUT_NETWORKS.map((n) => n.label).join(", ")}. We pay the network fee.
               </p>
             </Card>
+          </div>
+
+          <div className="mx-auto mt-14 max-w-[68ch] space-y-10 text-[1.05rem] leading-8 text-text-2">
+            <section aria-labelledby="earn-what">
+              <h2 id="earn-what" className="font-display text-2xl font-extrabold text-text">What the GrowX referral program is</h2>
+              <p className="mt-3">
+                GrowX is a Chrome extension that helps you grow an X (Twitter) account. The referral program pays you for bringing new people to it. Every GrowX account, free or
+                paid, gets its own referral link and code on this page as soon as you sign up. There is nothing to apply for and no minimum number of followers.
+              </p>
+              <p className="mt-3">
+                It is built for people who already use GrowX and talk about growing on X: creators, founders, coaches and anyone who gets asked which tools they use. You share the
+                link where it fits, for example in a post, a newsletter or a message to a friend.
+              </p>
+            </section>
+
+            <section aria-labelledby="earn-how">
+              <h2 id="earn-how" className="font-display text-2xl font-extrabold text-text">How the program works</h2>
+              <ol className="mt-3 list-decimal space-y-2 pl-6 marker:text-accent">
+                <li>Sign up for a free GrowX account and open this page to copy your link or code.</li>
+                <li>
+                  Your friend opens the link and signs up. They get a {REFERRAL.friendTrialDays}-day Premium trial instead of the usual {TRIAL_DAYS} days. No card is needed.
+                </li>
+                <li>
+                  The referral counts once your friend has confirmed their email and links an X account that was never used with GrowX before. GrowX checks this the first time the
+                  extension reports that X account.
+                </li>
+                <li>
+                  You get {REFERRAL.rewardDays} days of Premium for that friend. You can earn up to {REFERRAL.capDays} days in total. The days start after any Premium time you already have.
+                </li>
+                <li>
+                  For {REFERRAL.commissionMonths} months after your friend signs up, you earn {pct}% of what they pay for GrowX, before tax.
+                </li>
+              </ol>
+              <p className="mt-3">
+                Friends who signed up inside the extension can still enter your code on their dashboard within {REFERRAL.attachWindowDays} days, before they link an X account.
+              </p>
+            </section>
+
+            <section aria-labelledby="earn-payouts">
+              <h2 id="earn-payouts" className="font-display text-2xl font-extrabold text-text">How payouts work</h2>
+              <p className="mt-3">
+                Commission is pending for {REFERRAL.pendingDays} days, which is the refund window. After that it moves to your available balance. You can spend the balance on
+                Premium Monthly or Yearly at the regular price, or withdraw it once it reaches {formatUsd(REFERRAL.minWithdrawalCents)}.
+              </p>
+              <p className="mt-3">
+                Withdrawals are paid in {PAYOUT_NETWORKS.map((n) => n.label).join(", ")}. We pay the network fee, so you receive the full amount. Payouts are sent by hand. The first
+                payout to a new address waits {REFERRAL.newAddressHoldHours} hours as a safety check. You can have one open request at a time and cancel it until it shows
+                &ldquo;Being paid&rdquo;.
+              </p>
+            </section>
+
+            <section aria-labelledby="earn-rules">
+              <h2 id="earn-rules" className="font-display text-2xl font-extrabold text-text">The main rules</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-6 marker:text-accent">
+                <li>Referring yourself, or an X account that was already used with GrowX, does not count.</li>
+                <li>A refund takes back the commission in proportion. A chargeback takes it back in full.</li>
+                <li>Gifts, test payments and Premium bought with your balance earn no commission.</li>
+                <li>Purchases your friend made before your code was added to their account earn nothing.</li>
+                <li>Lifetime accounts earn commission but no Premium days.</li>
+                <li>Sharing your link never posts anything by itself. You decide what to post and where.</li>
+              </ul>
+            </section>
+          </div>
+
+          <div className="mx-auto mt-14 max-w-3xl">
+            <SectionHeading eyebrow="Questions" title="Referral program FAQ" center />
+            <div className="mt-8">
+              <Faq items={EARN_FAQ} />
+            </div>
           </div>
 
           <p className="mt-8 text-center text-sm text-muted">

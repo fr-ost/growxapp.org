@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_LANGUAGE_COUNT, PRICES } from "@/config/site-facts";
 import Link from "next/link";
 import { IntentLink } from "@/components/ui/intent-link";
 import type { ComponentType, ReactNode } from "react";
@@ -100,7 +101,7 @@ const moreInGrowX = [
   "Auto-plug (Premium)",
   "Weekly report (Premium)",
   "VIP alerts (Premium)",
-  "21 languages",
+  `Extension in ${APP_LANGUAGE_COUNT} languages`,
   "AI reply buttons on X (Premium)",
   "One device per X account slot",
   "List follow (CSV or TXT)",
@@ -411,7 +412,7 @@ export function HomeView({ posts, release, definition }: { posts: PostSummary[];
                 <p className="mt-3">
                   <span className="font-display text-5xl font-extrabold tabular-nums">{yearly.priceLabel}</span> <span className="text-muted">/ year</span>
                 </p>
-                <p className="mt-1 text-sm text-muted tabular-nums">save 58% vs $2.99 / 30 days · lifetime $59.99 ($29.99 early bird)</p>
+                <p className="mt-1 text-sm text-muted tabular-nums">save {PRICES.yearlySavingPct} vs {PRICES.monthly} / 30 days · lifetime {PRICES.lifetime} ({PRICES.earlyBird} early bird)</p>
                 <ul className="mt-6 space-y-3 text-sm text-text-2">
                   {["Everything in Free", "Balanced, Turbo & X Premium paces", "GrowX AI writer, AI replies, unlimited scheduling", "Full analytics, weekly report, follower quality", "Bulk unfollow and automatic cleanup"].map((t, i) => (
                     <li key={t} className="reveal flex gap-2" style={stagger(i)}>

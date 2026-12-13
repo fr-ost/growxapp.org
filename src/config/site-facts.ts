@@ -1,0 +1,114 @@
+import { BASE_X_ACCOUNT_SLOTS, TRIAL_DAYS, X_ACCOUNT_SLOT_PRICE_LABEL, formatUsd, getTier, yearlySavings } from "@/config/pricing";
+import { MAX_PURCHASED_X_ACCOUNT_SLOTS } from "@/config/x-account-slots";
+
+/**
+ * Site facts: the one place for the facts that pages, the JSON-LD and /llms.txt repeat. Change a fact here (or in the
+ * file named next to it) and every page follows. Prices and plan limits stay in src/config/pricing.ts (the billing
+ * catalog reads them too) and the slot purchase limit in src/config/x-account-slots.ts (the database repeats it); this
+ * file re-exports them and builds the sentences that say them.
+ *
+ * Plain English only, and never the em dash or en dash characters.
+ */
+
+/** The extension version on the stores (the extension's manifest.json). /whats-new keeps the history in releases.ts. */
+export const CURRENT_VERSION = "2.6.0";
+
+/** The store listing name. It must not change. */
+export const STORE_NAME = "GrowX: The Ultimate X (Twitter) Growth Tool";
+
+/** Oldest desktop Chrome the extension supports (manifest minimum_chrome_version). */
+export const MIN_CHROME_VERSION = 116;
+
+/** The Chrome Web Store listing URL and every UTM link are built in src/lib/cws.ts (CWS_URL, cwsUrl). */
+export { CWS_URL } from "@/lib/cws";
+
+/**
+ * The Microsoft Edge Add-ons listing. Empty until the owner pastes the live URL here (or sets
+ * NEXT_PUBLIC_EDGE_STORE_URL). While it is empty the site says "Chrome" only and shows no Edge button; once it is set,
+ * every "Add to Chrome" button gets an "Add to Edge" button, the copy says "Chrome and Microsoft Edge", and the JSON-LD
+ * and /llms.txt list Edge too.
+ */
+const EDGE_STORE_URL_DEFAULT = "";
+export const EDGE_STORE_URL = ((process.env.NEXT_PUBLIC_EDGE_STORE_URL ?? "").trim() || EDGE_STORE_URL_DEFAULT).replace(/\/$/, "");
+export const HAS_EDGE = EDGE_STORE_URL.length > 0;
+
+/** "Chrome" or "Chrome and Microsoft Edge", for copy. */
+export const BROWSERS = HAS_EDGE ? "Chrome and Microsoft Edge" : "Chrome";
+/** schema.org operatingSystem. */
+export const OPERATING_SYSTEM = HAS_EDGE ? "Chrome, Microsoft Edge" : "Chrome";
+/** schema.org softwareRequirements and the short requirement line in copy. */
+export const SOFTWARE_REQUIREMENTS = HAS_EDGE
+  ? `Chrome ${MIN_CHROME_VERSION} or newer, or Microsoft Edge, on desktop`
+  : `Chrome ${MIN_CHROME_VERSION} or newer on desktop`;
+
+/** The answer to "Which browsers does GrowX work on?" (FAQ, /features). */
+export const BROWSER_SUPPORT_ANSWER = HAS_EDGE
+  ? `GrowX works in desktop Chrome ${MIN_CHROME_VERSION} or newer and in Microsoft Edge on Windows, macOS and Linux (Chrome also on ChromeOS). Install it from the Chrome Web Store or from Microsoft Edge Add-ons. There is no mobile app, although the website dashboard has phone and tablet layouts.`
+  : `GrowX is an extension for desktop Chrome ${MIN_CHROME_VERSION} or newer on Windows, macOS, Linux and ChromeOS. Other Chromium browsers may install Chrome extensions, but only Chrome is supported. There is no mobile app, although the website dashboard has phone and tablet layouts.`;
+
+/** GrowX's SourceForge listing (Organization sameAs). */
+export const SOURCEFORGE_URL = "https://sourceforge.net/software/product/GrowX/";
+
+/** The extension's interface languages (shared/i18n.js LANGS): BCP 47 code, native name, English name. */
+export const LANGUAGES: { code: string; native: string; english: string }[] = [
+  { code: "en", native: "English", english: "English" },
+  { code: "es", native: "Español", english: "Spanish" },
+  { code: "pt-BR", native: "Português (Brasil)", english: "Portuguese (Brazil)" },
+  { code: "fr", native: "Français", english: "French" },
+  { code: "de", native: "Deutsch", english: "German" },
+  { code: "it", native: "Italiano", english: "Italian" },
+  { code: "nl", native: "Nederlands", english: "Dutch" },
+  { code: "pl", native: "Polski", english: "Polish" },
+  { code: "tr", native: "Türkçe", english: "Turkish" },
+  { code: "ru", native: "Русский", english: "Russian" },
+  { code: "uk", native: "Українська", english: "Ukrainian" },
+  { code: "ar", native: "العربية", english: "Arabic" },
+  { code: "hi", native: "हिन्दी", english: "Hindi" },
+  { code: "id", native: "Bahasa Indonesia", english: "Indonesian" },
+  { code: "fil", native: "Filipino", english: "Filipino" },
+  { code: "vi", native: "Tiếng Việt", english: "Vietnamese" },
+  { code: "th", native: "ไทย", english: "Thai" },
+  { code: "ja", native: "日本語", english: "Japanese" },
+  { code: "ko", native: "한국어", english: "Korean" },
+  { code: "zh-CN", native: "简体中文", english: "Chinese (Simplified)" },
+  { code: "zh-TW", native: "繁體中文", english: "Chinese (Traditional)" },
+];
+
+
+/** How many languages the extension interface is available in. Say it as "The extension is available in 21 languages". */
+export const APP_LANGUAGE_COUNT = LANGUAGES.length;
+export const APP_LANGUAGES_LINE = `The extension is available in ${APP_LANGUAGE_COUNT} languages`;
+
+/* Prices, trial and X account slots (values in pricing.ts and x-account-slots.ts). */
+export { BASE_X_ACCOUNT_SLOTS, MAX_PURCHASED_X_ACCOUNT_SLOTS, TRIAL_DAYS, X_ACCOUNT_SLOT_PRICE_LABEL };
+
+/** Most X accounts one GrowX account can link with paid slots: the free ones plus the most that can be bought (12). */
+export const MAX_X_ACCOUNTS = BASE_X_ACCOUNT_SLOTS + MAX_PURCHASED_X_ACCOUNT_SLOTS;
+
+/** The X account slot facts, said the same way everywhere. */
+export const SLOT_FACTS = {
+  /** "Every GrowX account links 2 X accounts for free. Extra slots cost $0.99 each, one time, up to 10 extra slots (12 X accounts in total)." */
+  short: `Every GrowX account links ${BASE_X_ACCOUNT_SLOTS} X accounts for free. Extra slots cost ${X_ACCOUNT_SLOT_PRICE_LABEL} each, one time, up to ${MAX_PURCHASED_X_ACCOUNT_SLOTS} extra slots (${MAX_X_ACCOUNTS} X accounts in total).`,
+  /** For a table cell. */
+  cell: `${BASE_X_ACCOUNT_SLOTS} free, plus up to ${MAX_PURCHASED_X_ACCOUNT_SLOTS} extra slots at ${X_ACCOUNT_SLOT_PRICE_LABEL} each, one time (${MAX_X_ACCOUNTS} in total)`,
+  /** The free move. Linked accounts are permanent; support moves a slot by hand (docs/X_ACCOUNTS.md). */
+  swap: "If a linked X account is suspended, contact support and we move its slot to another X account for free.",
+} as const;
+
+/** The plan prices, for sentences ("Premium costs $14.99 a year"). */
+export const PRICES = {
+  free: "$0",
+  monthly: getTier("PRO_MONTHLY").priceLabel,
+  yearly: getTier("PRO_YEARLY").priceLabel,
+  lifetime: getTier("PRO_LIFETIME").priceLabel,
+  earlyBird: getTier("PRO_LIFETIME").earlyBird?.priceLabel ?? "",
+  earlyBirdLimit: getTier("PRO_LIFETIME").earlyBird?.limit ?? 0,
+  trialDays: TRIAL_DAYS,
+  /** Yearly divided by 12, rounded to the cent ("$1.25"). */
+  yearlyPerMonth: formatUsd(Math.round((getTier("PRO_YEARLY").priceCents ?? 0) / 12)),
+  /** How much less Yearly costs than 12 Monthly payments, rounded down ("58%"). */
+  yearlySavingPct: `${yearlySavings().pct}%`,
+} as const;
+
+/** One line with every price and the trial. */
+export const PRICES_LINE = `Free costs ${PRICES.free}. Premium costs ${PRICES.monthly} for 30 days, ${PRICES.yearly} a year or ${PRICES.lifetime} once for lifetime (${PRICES.earlyBird} for the first ${PRICES.earlyBirdLimit} lifetime buyers). Every Premium feature can be tried free for ${TRIAL_DAYS} days, no card needed.`;

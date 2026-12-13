@@ -1,5 +1,6 @@
 import type { FeatureSlug } from "./feature-slugs";
 import { byCard } from "@/config/payment-copy";
+import { PRICES, SLOT_FACTS } from "@/config/site-facts";
 
 /**
  * Use-case pages (/use-cases/<slug>): how one kind of account grows on X with GrowX. Real and specific, 900 to 1,400
@@ -176,7 +177,7 @@ export const useCases: UseCase[] = [
       },
       {
         q: "Can I pay for GrowX Premium in crypto?",
-        a: byCard("Yes. Premium is prepaid in crypto through NOWPayments: $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime ($29.99 for the first 100 lifetime buyers). Nothing renews by itself.", "Yes. Premium can be prepaid in crypto through NOWPayments: $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime ($29.99 for the first 100 lifetime buyers), and nothing renews by itself. It can also be paid by card through Freemius, where monthly and yearly renew until you cancel."),
+        a: byCard(`Yes. Premium is prepaid in crypto through NOWPayments: ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime (${PRICES.earlyBird} for the first ${PRICES.earlyBirdLimit} lifetime buyers). Nothing renews by itself.`, `Yes. Premium can be prepaid in crypto through NOWPayments: ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime (${PRICES.earlyBird} for the first ${PRICES.earlyBirdLimit} lifetime buyers), and nothing renews by itself. It can also be paid by card through Freemius, where monthly and yearly renew until you cancel.`),
       },
     ],
     dateModified: "2026-12-03",
@@ -429,7 +430,7 @@ export const useCases: UseCase[] = [
       },
       {
         q: "Can I manage my personal and company X accounts in GrowX?",
-        a: "Yes. Every GrowX account links 2 X usernames for free, and extra slots cost $0.99 each, one-time, up to 10 per account. A separate workspace per X account is a Premium feature, and each post is published only as the X account it was written for.",
+        a: `Yes. ${SLOT_FACTS.short} A separate workspace per X account is a Premium feature, and each post is published only as the X account it was written for.`,
       },
       {
         q: "Does GrowX AI send my drafts anywhere?",

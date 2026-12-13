@@ -6,6 +6,7 @@ import { FeatureLinkCard } from "@/components/features/feature-card";
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
 import { IconArrowRight, IconChrome } from "@/components/icons";
+import { dateOfUseCase } from "@/app/sitemap";
 import { JsonLd, breadcrumbLd, faqLd, softwareLdFor, webPageLd } from "@/components/json-ld";
 import { stagger } from "@/components/motion/stagger";
 import { RichText } from "@/components/rich-text";
@@ -38,6 +39,7 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
   const u = getUseCase((await params).slug);
   if (!u) notFound();
   const path = `/use-cases/${u.slug}`;
+  const updated = dateOfUseCase(u);
   const campaign = `use-case-${u.slug}`;
   const features = u.features.map((s) => featurePages.find((f) => f.slug === s)).filter((f): f is NonNullable<typeof f> => !!f);
   const tools = u.tools.map((href) => toolNav.find((t) => t.href === href)).filter((t): t is NonNullable<typeof t> => !!t);
@@ -51,7 +53,7 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
             { name: "Use cases", path: "/use-cases" },
             { name: u.nav, path },
           ]),
-          webPageLd({ path, name: u.h1, description: u.description, extra: { dateModified: u.dateModified } }),
+          webPageLd({ path, name: u.h1, description: u.description, extra: { dateModified: updated } }),
           faqLd(u.faq),
           // The trust strip shows the rating; the line under it shows the free plan and Premium from the monthly price.
           softwareLdFor(["FREE", "PRO_MONTHLY"]),
@@ -76,8 +78,8 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
         </p>
         <TrustStrip campaign={campaign} className="mt-4" />
         <p className="mt-2 text-sm text-muted">
-          Free plan forever · Premium from {getTier("PRO_MONTHLY").priceLabel} for 30 days · Updated{" "}
-          <time dateTime={u.dateModified}>{formatPostDate(u.dateModified)}</time>
+          Free plan forever · Premium from {getTier("PRO_MONTHLY").priceLabel} for 30 days · Last updated{" "}
+          <time dateTime={updated}>{formatPostDate(updated)}</time>
         </p>
       </PageHero>
 

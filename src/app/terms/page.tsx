@@ -6,7 +6,7 @@ import { TRIAL_DAYS } from "@/config/pricing";
 import { PAYOUT_NETWORKS, REFERRAL } from "@/config/referrals";
 
 export const metadata = pageMetadata({
-  title: "Terms of Service",
+  title: "Terms of Service | GrowX for X (Twitter)",
   description: byCard(
     "Terms of service for GrowX: accounts, the free plan and trial, prepaid Premium plans and payments, the referral program, acceptable use, liability and contact.",
     "Terms of service for GrowX: accounts, the free plan and trial, Premium plans and payments by card or crypto, the referral program, acceptable use and liability.",

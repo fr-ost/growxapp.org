@@ -1,3 +1,5 @@
+import { BROWSERS } from "@/config/site-facts";
+
 const trim = (v: string | undefined) => (v ?? "").trim();
 
 export const PRODUCTION_URL = "https://www.growxapp.org";
@@ -25,18 +27,18 @@ export const site = {
   author: "Shahriar Ahmed",
   authorUrl: "https://www.shahriarahmed.net",
   description:
-    "GrowX is the all-in-one X (Twitter) growth tool for Chrome: smart auto follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker and cleanup.",
+    `GrowX is the all-in-one X (Twitter) growth tool for ${BROWSERS}: smart auto follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker and cleanup.`,
   /**
    * The one canonical definition of GrowX, said the same way everywhere: the home page intro, /about, /press, the
    * footer, the Organization and SoftwareApplication descriptions and llms.txt. Change it here only.
    */
   definition:
-    "GrowX is a Chrome extension for X (Twitter) that grows your account with safe auto follow, a post scheduler, on-device AI writing and replies, analytics, and an unfollower tracker. It is free to start.",
+    `GrowX is a ${BROWSERS} extension for X (Twitter) that grows your account with safe auto follow, a post scheduler, on-device AI writing and replies, analytics, and an unfollower tracker. It is free to start.`,
   /** Other names GrowX is known by (the Chrome Web Store name must not change). */
   alternateNames: ["GrowX App", "growxapp", "GrowX: The Ultimate X (Twitter) Growth Tool"],
   /** One factual line that tells GrowX apart from other products called GrowX (on /about and /press). */
   disambiguation:
-    "GrowX (growxapp.org) is the Chrome extension for X made by Shahriar Ahmed. It is not connected to other products or companies named GrowX.",
+    `GrowX (growxapp.org) is the ${BROWSERS} extension for X made by Shahriar Ahmed. It is not connected to other products or companies named GrowX.`,
   /** When GrowX first launched (YYYY-MM-DD). TODO: fill in; the fact sheet row stays hidden while it is empty. */
   launchDate: "" as string,
   /** The founder's own public profiles (Person sameAs). */

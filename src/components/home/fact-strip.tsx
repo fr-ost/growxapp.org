@@ -18,11 +18,11 @@ const facts: { value: ReactNode; label: string }[] = [
 /** "What's inside": a hairline grid of counted product facts under the hero. */
 export function FactStrip() {
   return (
-    <section aria-label="What's inside GrowX" className="relative pb-6 pt-4 sm:pb-10">
+    <section aria-labelledby="whats-inside" className="relative pb-6 pt-4 sm:pb-10">
       <Container>
-        <div className="reveal flex justify-center" style={stagger(0)}>
+        <h2 id="whats-inside" className="reveal flex justify-center text-base" style={stagger(0)}>
           <Eyebrow>What&apos;s inside</Eyebrow>
-        </div>
+        </h2>
         <dl className="mt-6 grid grid-cols-2 overflow-clip rounded-3xl border border-hairline bg-white shadow-[var(--shadow-hair)] lg:grid-cols-5">
           {facts.map((f, i) => (
             // A <dl> may group each dt/dd pair in one <div>, but no deeper: the reveal sits on the pair's own elements.

@@ -24,7 +24,8 @@ export interface CwsLinkSpec {
   content: CwsContent;
 }
 
-function withUtm(base: string, { campaign, content }: CwsLinkSpec): string {
+/** A store URL with the site's UTM tags (also used for the Edge Add-ons listing, src/lib/edge-store.ts). */
+export function withUtm(base: string, { campaign, content }: CwsLinkSpec): string {
   const url = new URL(base);
   url.searchParams.set("utm_source", "growxapp.org");
   url.searchParams.set("utm_medium", "website");

@@ -122,6 +122,14 @@ export const IconChrome = make(
   </>,
   "chrome",
 );
+/** A plain browser mark for the Edge button (outline, not the Microsoft logo). */
+export const IconEdge = make(
+  <>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M4 14c1-4 4.5-6 8-6 4 0 7 2.5 7 6 0 2-1.5 3-3.5 3H11" />
+    <path d="M11 17c-2 0-3-1.2-3-3s1.4-3 3.5-3" />
+  </>,
+);
 export const IconHand = make(
   <>
     <path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8" />

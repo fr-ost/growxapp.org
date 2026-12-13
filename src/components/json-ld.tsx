@@ -2,7 +2,7 @@ import { planSummary, pricingTiers, type PricingTier } from "@/config/pricing";
 import { site } from "@/config/site";
 import { CURRENT_VERSION, LANGUAGES } from "@/content/releases";
 import { CWS_URL } from "@/lib/cws";
-import { hasRatings, socialProof } from "@/config/social-proof";
+import { BROWSERS, EDGE_STORE_URL, HAS_EDGE, OPERATING_SYSTEM, SOFTWARE_REQUIREMENTS, SOURCEFORGE_URL } from "@/config/site-facts";
 
 /** Serialises structured data safely for an inline <script> (escapes "<" so content can't close the tag). */
 export function serializeJsonLd(data: unknown): string {
@@ -100,14 +100,26 @@ export const profileLinks: { label: string; url: string }[] = (Object.keys(site.
 export const orgProfiles = profileLinks.map((p) => p.url);
 
 /** Every page that says who GrowX is elsewhere: the Organization's sameAs, and the "Find GrowX on" block on /press. */
-export const sameAsLinks: { label: string; url: string }[] = [{ label: "Chrome Web Store", url: CWS_URL }, ...profileLinks];
+export const sameAsLinks: { label: string; url: string }[] = [
+  { label: "Chrome Web Store", url: CWS_URL },
+  ...(HAS_EDGE ? [{ label: "Microsoft Edge Add-ons", url: EDGE_STORE_URL }] : []),
+  ...profileLinks,
+  { label: "SourceForge", url: SOURCEFORGE_URL },
+];
+
+/** Names people and other sites use for GrowX, so search and AI engines join them to this entity. */
+const ORG_ALTERNATE_NAMES = [...new Set([...site.alternateNames, "GrowX for X", "GrowX X (Twitter) growth tool", "GrowX Chrome extension"])];
+
+/** Tells GrowX apart from other products with the same name. */
+export const DISAMBIGUATING_DESCRIPTION = `GrowX is a ${BROWSERS} extension for growing an X (Twitter) account. It is not related to other products named GrowX.`;
 
 export const organizationLd = {
   "@type": "Organization",
   "@id": ORG_ID,
   name: site.name,
-  alternateName: [...site.alternateNames],
+  alternateName: ORG_ALTERNATE_NAMES,
   description: site.definition,
+  disambiguatingDescription: DISAMBIGUATING_DESCRIPTION,
   url: site.url,
   logo: { "@type": "ImageObject", "@id": `${site.url}/#logo`, url: LOGO_URL, contentUrl: LOGO_URL, width: 512, height: 512, caption: site.name },
   image: { "@id": `${site.url}/#logo` },
@@ -144,19 +156,15 @@ const offerFor = (t: PricingTier) => ({
 });
 export const softwareOffers = pricingTiers.map(offerFor);
 
-/**
- * The Chrome Web Store rating as schema.org AggregateRating, only when socialProof.markUpRating is on. It goes on the
- * software node of every page that shows the trust strip, which shows the same rating and count (see
- * src/config/social-proof.ts for the Google guideline this weighs against).
+/*
+ * No aggregateRating: the rating shown on the site ("Rated 5.0 on the Chrome Web Store", linked to the reviews) comes
+ * from the Chrome Web Store, and Google's review snippet guidelines ask sites not to mark up ratings collected on
+ * another website. The visible line stays; the structured data leaves it out.
  */
-export const ratingLd =
-  socialProof.markUpRating && hasRatings
-    ? { "@type": "AggregateRating", ratingValue: socialProof.cwsRating.toFixed(1), ratingCount: socialProof.cwsRatingCount, bestRating: 5, worstRating: 1 }
-    : null;
 
 /**
  * The GrowX extension. Defined in full on the pages that show the trust strip (home, pricing, feature and use-case
- * pages, see softwareLdFor); every other page refers to it by SOFTWARE_ID. No reviews or user counts.
+ * pages, see softwareLdFor); every other page refers to it by SOFTWARE_ID. No ratings, reviews or user counts.
  */
 export const softwareLd = {
   "@type": "SoftwareApplication",
@@ -169,35 +177,27 @@ export const softwareLd = {
   softwareVersion: CURRENT_VERSION,
   releaseNotes: abs("/whats-new"),
   inLanguage: LANGUAGES.map((l) => l.code),
-  operatingSystem: "Chrome",
-  browserRequirements: "Requires Google Chrome 116 or newer on a desktop computer",
+  operatingSystem: OPERATING_SYSTEM,
+  softwareRequirements: SOFTWARE_REQUIREMENTS,
+  browserRequirements: `Requires ${SOFTWARE_REQUIREMENTS}`,
   url: site.url,
   image: abs("/opengraph-image"),
   screenshot: abs("/screens/overview-251.webp"),
-  downloadUrl: CWS_URL,
-  installUrl: CWS_URL,
+  downloadUrl: HAS_EDGE ? [CWS_URL, EDGE_STORE_URL] : CWS_URL,
+  installUrl: HAS_EDGE ? [CWS_URL, EDGE_STORE_URL] : CWS_URL,
   author: { "@id": PERSON_ID },
   publisher: { "@id": ORG_ID },
   offers: softwareOffers,
-  ...(ratingLd ? { aggregateRating: ratingLd } : {}),
   featureList: [
-    "Smart auto follow from source profiles with a follow-back score from 1 to 99",
-    "Human-like pacing with hourly and daily caps, warm-up and automatic slow-down",
-    "Post and thread scheduler with queue slots and best time to post",
-    "GrowX AI writer that runs on your computer",
-    "Post analytics, topics and formats that work",
-    "Who followed back, a Growth Score and an AI Growth Coach from your own numbers",
-    "Unfollower tracker: who followed and who unfollowed you",
-    "AI Reply Assistant: fresh posts in your niche, ranked to reply early, with AI-drafted replies you approve",
-    "AI reply buttons beside X's reply box",
-    "Cleanup of non-followers and inactive accounts",
-    "Audience analytics: where followers are and how real they look, worked out on your computer",
-    "CSV bulk scheduling and polls",
-    "All Tools: eleven tools in one place, ten of them free with limits",
-    "Account watcher and mention and keyword monitor, checked in the background while Chrome is open",
-    "Followers cleanup: remove, block or mute bot and inactive followers at a careful pace",
-    "Delete old posts, replies, reposts and likes with a backup first, or from your X archive",
-    "Export center, giveaway picker, My X Circle, X List manager and bookmarks manager",
+    "Auto follow: follows the newest followers of accounts in your niche, with a follow-back score from 1 to 99 and a human pace",
+    "Unfollow tool: unfollows people who do not follow back or no longer post, at a careful pace",
+    "Unfollower tracker: shows who followed and who unfollowed you, day by day",
+    "Tweet scheduler: posts, threads and polls with queue slots, a calendar, CSV bulk import and the best time to post",
+    "Analytics: post numbers, who followed back, a Growth Score, an AI Growth Coach and Audience quality",
+    "AI replies: the AI Reply Assistant finds fresh posts to reply to early and drafts replies you approve, plus AI reply buttons on X",
+    "AI writer: GrowX AI writes posts and threads on your computer with the AI model built into Chrome",
+    "All Tools: eleven tools in one place, including an account watcher, a mention monitor, followers cleanup, delete old posts, an export center and a giveaway picker",
+    "Safety: random delays, breaks, hourly and daily caps and a stop on any warning from X",
   ],
 };
 
@@ -208,7 +208,7 @@ export const softwareLd = {
 export function softwareLdFor(ids?: readonly PricingTier["id"][]) {
   if (!ids) return softwareLd;
   // A lean node (the full one, with featureList and plan descriptions, is on home and /pricing): what a
-  // SoftwareApplication result needs, the rating and the offers this page shows.
+  // SoftwareApplication result needs and the offers this page shows.
   const { featureList: _f, inLanguage: _l, releaseNotes: _r, screenshot: _s, ...lean } = softwareLd;
   void _f;
   void _l;

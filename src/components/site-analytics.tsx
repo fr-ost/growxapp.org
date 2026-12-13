@@ -3,6 +3,7 @@
 import { track } from "@vercel/analytics";
 import { useEffect } from "react";
 import { isCwsUrl } from "@/lib/cws";
+import { isEdgeStoreUrl } from "@/lib/edge-store";
 
 declare global {
   interface Window {
@@ -61,9 +62,11 @@ export function SiteAnalytics() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const a = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>("a[href]") : null;
-      if (!a || !isCwsUrl(a.href)) return;
+      if (!a) return;
+      const store = isCwsUrl(a.href) ? "chrome" : isEdgeStoreUrl(a.href) ? "edge" : null;
+      if (!store) return;
       const url = new URL(a.href);
-      send("add_to_chrome_click", {
+      send(store === "chrome" ? "add_to_chrome_click" : "add_to_edge_click", {
         campaign: url.searchParams.get("utm_campaign") ?? "untagged",
         content: url.searchParams.get("utm_content") ?? "untagged",
         path: location.pathname,

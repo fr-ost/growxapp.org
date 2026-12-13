@@ -14,32 +14,8 @@ export interface Release {
   groups: { title: string; items: string[] }[];
 }
 
-export const CURRENT_VERSION = "2.6.0";
-
-/** The extension's interface languages (shared/i18n.js LANGS): BCP 47 code, native name, English name. */
-export const LANGUAGES: { code: string; native: string; english: string }[] = [
-  { code: "en", native: "English", english: "English" },
-  { code: "es", native: "Español", english: "Spanish" },
-  { code: "pt-BR", native: "Português (Brasil)", english: "Portuguese (Brazil)" },
-  { code: "fr", native: "Français", english: "French" },
-  { code: "de", native: "Deutsch", english: "German" },
-  { code: "it", native: "Italiano", english: "Italian" },
-  { code: "nl", native: "Nederlands", english: "Dutch" },
-  { code: "pl", native: "Polski", english: "Polish" },
-  { code: "tr", native: "Türkçe", english: "Turkish" },
-  { code: "ru", native: "Русский", english: "Russian" },
-  { code: "uk", native: "Українська", english: "Ukrainian" },
-  { code: "ar", native: "العربية", english: "Arabic" },
-  { code: "hi", native: "हिन्दी", english: "Hindi" },
-  { code: "id", native: "Bahasa Indonesia", english: "Indonesian" },
-  { code: "fil", native: "Filipino", english: "Filipino" },
-  { code: "vi", native: "Tiếng Việt", english: "Vietnamese" },
-  { code: "th", native: "ไทย", english: "Thai" },
-  { code: "ja", native: "日本語", english: "Japanese" },
-  { code: "ko", native: "한국어", english: "Korean" },
-  { code: "zh-CN", native: "简体中文", english: "Chinese (Simplified)" },
-  { code: "zh-TW", native: "繁體中文", english: "Chinese (Traditional)" },
-];
+/** The version and the interface languages live in src/config/site-facts.ts (one source of truth). */
+export { CURRENT_VERSION, LANGUAGES } from "@/config/site-facts";
 
 export const releases: Release[] = [
   {

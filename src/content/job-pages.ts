@@ -2,6 +2,7 @@ import type { JobGroup, JobPage } from "./feature-types";
 import type { JobSlug, LandingSlug } from "./feature-slugs";
 import { featureMenu } from "@/config/nav";
 import { toolPages } from "./job-pages-tools";
+import { SLOT_FACTS, X_ACCOUNT_SLOT_PRICE_LABEL as SLOT, MAX_PURCHASED_X_ACCOUNT_SLOTS as MAX_SLOTS, MAX_X_ACCOUNTS } from "@/config/site-facts";
 
 /**
  * Job pages (/features/<slug>): one page per job a person searches for, on the feature page template (SEO gap fix,
@@ -1742,12 +1743,12 @@ const corePages: JobPage[] = [
     group: "analytics",
     parent: "twitter-post-scheduler",
     nav: "Multiple X accounts",
-    blurb: "Manage multiple X accounts: two free per GrowX account, more for $0.99 each, a workspace each.",
+    blurb: `Manage multiple X accounts: two free per GrowX account, up to ${MAX_X_ACCOUNTS} with extra slots at ${SLOT} each.`,
     icon: "users",
     primaryKeyword: "manage multiple X accounts",
     seoTitle: "Manage Multiple X Accounts in One Extension",
     description:
-      "Manage multiple X accounts in GrowX: link 2 Twitter accounts free, add more for $0.99 each, once, and give each its own workspace on Premium. Try it free.",
+      `Manage multiple X accounts in GrowX: link 2 accounts free, add up to ${MAX_SLOTS} more for ${SLOT} each, once, with a workspace each on Premium. Try it free.`,
     keywords: [
       "manage multiple X accounts",
       "manage multiple Twitter accounts",
@@ -1759,7 +1760,7 @@ const corePages: JobPage[] = [
     eyebrow: "X accounts",
     h1: "Manage multiple X accounts in one extension",
     lead:
-      "To manage multiple X accounts with GrowX, link them to your GrowX account: every account links 2 X usernames for free, and each extra slot costs $0.99, once. On Premium, each X account gets its own workspace with its own sources, queue and posts, and GrowX posts only as the account a post was written for.",
+      `To manage multiple X accounts with GrowX, link them to your GrowX account: every account links 2 X usernames for free, and each extra slot costs ${SLOT}, once, up to ${MAX_SLOTS} extra slots (${MAX_X_ACCOUNTS} X accounts in total). On Premium, each X account gets its own workspace with its own sources, queue and posts, and GrowX posts only as the account a post was written for.`,
     // TODO: a screenshot of the X accounts section of the dashboard (demo data); this one shows the GrowX Home dashboard.
     image: {
       src: "/screens/overview-251.webp",
@@ -1768,7 +1769,7 @@ const corePages: JobPage[] = [
     xHeading: "Several X accounts, kept cleanly apart",
     highlights: [
       { title: "2 X accounts, free", text: "Every GrowX account links 2 X usernames on any plan." },
-      { title: "$0.99 per extra slot", text: "One-time, never renews. Add one when you need it, up to 10 per account." },
+      { title: `${SLOT} per extra slot`, text: `One time, never renews. Add one when you need it, up to ${MAX_SLOTS} extra slots (${MAX_X_ACCOUNTS} X accounts in total).` },
       { title: "A workspace per account", text: "Each X account gets its own sources, queue and posts.", premium: true },
       { title: "Posts never cross over", text: "Every post goes out only as the X account it was written for." },
       { title: "Replies stay with their account", text: "Approved replies only go out from the account they were approved on." },
@@ -1783,7 +1784,7 @@ const corePages: JobPage[] = [
       {
         heading: "How X accounts work in GrowX",
         paragraphs: [
-          "GrowX never asks for an X password. It works inside the x.com session you are signed in to in Chrome, so it acts as whichever X account is signed in there. Your GrowX account keeps a list of the X usernames you use it with: 2 for free, plus one more for every extra slot ($0.99, one-time, up to 10 extra slots).",
+          `GrowX never asks for an X password. It works inside the x.com session you are signed in to in Chrome, so it acts as whichever X account is signed in there. Your GrowX account keeps a list of the X usernames you use it with: 2 for free, plus one more for every extra slot (${SLOT}, one time, up to ${MAX_SLOTS} extra slots, so ${MAX_X_ACCOUNTS} X accounts in total). ${SLOT_FACTS.swap}`,
           "Linking is deliberate: you confirm each username, and a linked username is permanent, so it cannot be changed without contacting support. A username can be linked to only one GrowX account. The free 14-day Premium trial is once per GrowX account and once per X account.",
         ],
       },
@@ -1834,7 +1835,7 @@ const corePages: JobPage[] = [
       ],
     },
     limits: [
-      { label: "X accounts per GrowX account", free: "2, plus up to 10 extra slots at $0.99 each", premium: "2, plus up to 10 extra slots at $0.99 each" },
+      { label: "X accounts per GrowX account", free: SLOT_FACTS.cell, premium: SLOT_FACTS.cell },
       { label: "A workspace per X account", free: "-", premium: "Included" },
       { label: "Devices or Chrome profiles", free: "One per X account slot", premium: "One per X account slot" },
       { label: "Posts and replies only as their own account", free: "Included", premium: "Included" },
@@ -1842,15 +1843,15 @@ const corePages: JobPage[] = [
     faq: [
       {
         q: "Can I use GrowX with more than one X account?",
-        a: "Yes. Every GrowX account links 2 X usernames for free, and extra slots cost $0.99 each, one time, up to 10 per account. On Premium, each X account gets its own workspace with its own sources, queue and posts.",
+        a: `Yes. ${SLOT_FACTS.short} On Premium, each X account gets its own workspace with its own sources, queue and posts.`,
       },
       {
         q: "How much does an extra X account cost?",
-        a: "$0.99 per extra slot, paid once. It never renews. Each GrowX account can buy up to 10 extra slots.",
+        a: `${SLOT} per extra slot, paid once. It never renews. Each GrowX account can buy up to ${MAX_SLOTS} extra slots, so it can link up to ${MAX_X_ACCOUNTS} X accounts in total. ${SLOT_FACTS.swap}`,
       },
       {
         q: "Can I change a linked X username later?",
-        a: "Not by yourself. A linked username is permanent, so it can only be changed by contacting support.",
+        a: `Not by yourself. A linked username is permanent, so it can only be changed by contacting support. ${SLOT_FACTS.swap}`,
       },
       {
         q: "Will a post ever go out from the wrong account?",

@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { ratingLd, softwareLd, softwareLdFor } from "@/components/json-ld";
+import { serializeJsonLd, softwareLd, softwareLdFor } from "@/components/json-ld";
 import { Testimonials } from "@/components/testimonials";
 import { FEATURE_TRUST_TEXT, RATING_TEXT, TRUST_TEXT, TrustStrip } from "@/components/trust-strip";
 import { socialProof } from "@/config/social-proof";
@@ -18,12 +18,9 @@ describe("social proof (real numbers only)", () => {
     expect(html).toMatch(/rel="noopener[^"]*"/);
   });
 
-  it("aggregateRating carries exactly the numbers the trust strip shows", () => {
-    expect(socialProof.markUpRating).toBe(true);
-    expect(ratingLd).toEqual({ "@type": "AggregateRating", ratingValue: socialProof.cwsRating.toFixed(1), ratingCount: socialProof.cwsRatingCount, bestRating: 5, worstRating: 1 });
-    expect(softwareLd).toHaveProperty("aggregateRating", ratingLd);
-    expect(RATING_TEXT).toContain(`Rated ${ratingLd?.ratingValue} (${ratingLd?.ratingCount} ratings)`);
-    for (const ids of [undefined, ["FREE", "PRO_MONTHLY"] as const]) expect(softwareLdFor(ids)).toHaveProperty("aggregateRating", ratingLd);
+  it("the store rating is shown as text but never marked up as aggregateRating", () => {
+    expect(RATING_TEXT).toContain(`Rated ${socialProof.cwsRating.toFixed(1)} (${socialProof.cwsRatingCount} ratings)`);
+    for (const node of [softwareLd, softwareLdFor(["FREE", "PRO_MONTHLY"])]) expect(serializeJsonLd(node)).not.toMatch(/aggregateRating|ratingValue/);
     expect(softwareLdFor(["FREE", "PRO_MONTHLY"]).offers.map((o) => o.price)).toEqual(["0", "2.99"]);
   });
 

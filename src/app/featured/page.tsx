@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { DIRECTORY_REL, OfficialBadge } from "@/components/featured-on";
 import { IconArrowRight, IconChrome } from "@/components/icons";
-import { JsonLd, breadcrumbLd, webPageLd } from "@/components/json-ld";
+import { JsonLd, breadcrumbLd, sameAsLinks, webPageLd } from "@/components/json-ld";
+import { APP_LANGUAGES_LINE, BROWSERS, CURRENT_VERSION, PRICES_LINE, SLOT_FACTS, SOFTWARE_REQUIREMENTS, STORE_NAME } from "@/config/site-facts";
 import { stagger } from "@/components/motion/stagger";
 import { CwsButton } from "@/components/cws-link";
 import { LinkButton } from "@/components/ui/button";
@@ -59,7 +60,7 @@ export default function FeaturedPage() {
       <Section className="pb-0 pt-10 sm:pt-12">
         <Container className="max-w-[68ch] space-y-4 text-[1.05rem] leading-8 text-text-2 [text-wrap:pretty]">
           <p>
-            GrowX is a Chrome extension for growing on X (Twitter). Besides its page on the{" "}
+            GrowX is a {BROWSERS} extension for growing on X (Twitter). Besides its page on the{" "}
             <CwsLink campaign="featured" content="inline-cta" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
               Chrome Web Store
             </CwsLink>
@@ -67,7 +68,7 @@ export default function FeaturedPage() {
             is not an endorsement or a rating, and Product Hunt is not connected to X Corp.
           </p>
           <p>
-            Wherever you found GrowX, the facts are the same: it works inside the x.com tab you are already signed in to in desktop Chrome, never asks
+            Wherever you found GrowX, the facts are the same: it works inside the x.com tab you are already signed in to, never asks
             for your X password, has a free plan forever and a {TRIAL_DAYS}-day Premium trial with no credit card. See every{" "}
             <Link href="/features" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
               feature
@@ -101,6 +102,50 @@ export default function FeaturedPage() {
               );
             })}
           </ul>
+          <div className="mx-auto mt-14 max-w-[68ch] space-y-10 text-[1.05rem] leading-8 text-text-2 [text-wrap:pretty]">
+            <section aria-labelledby="listed-on">
+              <h2 id="listed-on" className="text-2xl font-extrabold tracking-tight text-text">Where GrowX is listed</h2>
+              <p className="mt-3">
+                These are the official GrowX pages on other sites. Each one is about the same product, the {BROWSERS} extension made by the founder of growxapp.org. Other
+                products called GrowX are not related to it.
+              </p>
+              <ul className="mt-3 list-disc space-y-2 pl-6 marker:text-accent">
+                {sameAsLinks.map((l) => (
+                  <li key={l.url}>
+                    <a href={l.url} rel={DIRECTORY_REL} className="font-semibold text-accent-ink underline-offset-4 hover:underline">
+                      GrowX on {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section aria-labelledby="at-a-glance">
+              <h2 id="at-a-glance" className="text-2xl font-extrabold tracking-tight text-text">GrowX at a glance</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-6 marker:text-accent">
+                <li>
+                  Store name: &ldquo;{STORE_NAME}&rdquo;. Current version {CURRENT_VERSION}.
+                </li>
+                <li>Runs in {SOFTWARE_REQUIREMENTS}. {APP_LANGUAGES_LINE}.</li>
+                <li>{PRICES_LINE}</li>
+                <li>
+                  {SLOT_FACTS.short} {SLOT_FACTS.swap}
+                </li>
+                <li>It works inside the x.com tab you are already signed in to, never asks for your X password, and keeps your queue, history and analytics in your browser.</li>
+                <li>It is independent and not affiliated with X Corp. No tool can promise zero risk on X.</li>
+              </ul>
+            </section>
+
+            <section aria-labelledby="what-it-does">
+              <h2 id="what-it-does" className="text-2xl font-extrabold tracking-tight text-text">What GrowX does</h2>
+              <p className="mt-3">
+                GrowX follows the newest followers of accounts in your niche at a human pace, schedules posts and threads for your best times, writes drafts with AI that runs on
+                your computer, finds fresh posts to reply to, shows who followed you back and who unfollowed you, and cleans up accounts that never followed back. All Tools adds
+                eleven more tools, such as an account watcher, a mention monitor and an export center.
+              </p>
+            </section>
+          </div>
+
           <p className="mt-10 text-center text-sm text-text-2">
             Want to know what GrowX does first? See{" "}
             <Link href="/features" className="font-semibold text-accent-ink underline-offset-4 hover:underline">

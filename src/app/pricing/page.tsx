@@ -1,3 +1,4 @@
+import { PRICES } from "@/config/site-facts";
 import Link from "next/link";
 import { TierBadge } from "@/components/feature-lists";
 import { CtaBand } from "@/components/home/cta-band";
@@ -38,7 +39,7 @@ const faqs = [
     q: "Why is Yearly so much cheaper than Monthly?",
     a: `Yearly is ${yearly.priceLabel} for 365 days, about $1.25 a month. Twelve Monthly payments of ${monthly.priceLabel} cost ${formatUsd(save.yearOfMonthlyCents)}, so Yearly keeps ${formatUsd(save.savedCents)} in your pocket (${save.pct}% less). ${byCard("Both are prepaid and never renew by themselves.", "By card, both renew until you cancel; in crypto, both are prepaid and never renew by themselves.")}`,
   },
-  { q: "What is the early-bird lifetime price?", a: "Lifetime Premium is $59.99, but the first 100 people who buy it pay only $29.99. The counter on the Lifetime card shows how many early-bird spots are left; a spot is used only when a payment is fully confirmed. After the 100 spots are taken, the regular $59.99 applies." },
+  { q: "What is the early-bird lifetime price?", a: `Lifetime Premium is ${PRICES.lifetime}, but the first ${PRICES.earlyBirdLimit} people who buy it pay only ${PRICES.earlyBird}. The counter on the Lifetime card shows how many early-bird spots are left; a spot is used only when a payment is fully confirmed. After the ${PRICES.earlyBirdLimit} spots are taken, the regular ${PRICES.lifetime} applies.` },
   {
     q: byCard("What happens when my prepaid period ends?", "What happens when my Premium period ends?"),
     a: byCard(

@@ -2,6 +2,7 @@
  * Features of GrowX extension v2.6.0 and the Free / Premium split (from the extension's shared/plan.js,
  * shared/toolkit-limits.js and docs/PRODUCT_FACTS.md). Used by /features and the pricing comparison.
  */
+import { APP_LANGUAGE_COUNT } from "@/config/site-facts";
 import type { FeatureSlug } from "@/content/feature-slugs";
 
 export type Tier = "free" | "premium";
@@ -174,11 +175,11 @@ export const featureGroups: readonly FeatureGroup[] = [
     title: "Everything else",
     summary: "The little things that make GrowX pleasant to use every day.",
     detail: [
-      "GrowX speaks 21 languages and picks your browser's language by itself. A setup wizard, 8 colour themes and dark mode, a command palette (Ctrl+K), phone and tablet layouts, a quick post box in the popup, backup and restore, and optional sync of your settings through Chrome.",
+      `The extension is available in ${APP_LANGUAGE_COUNT} languages and picks your browser's language by itself. A setup wizard, 8 colour themes and dark mode, a command palette (Ctrl+K), phone and tablet layouts, a quick post box in the popup, backup and restore, and optional sync of your settings through Chrome.`,
       "Your GrowX account stays signed in on one device or Chrome profile per X account slot (2 for everyone, one more for every extra slot), and Settings, Accounts & sync lists them so you can sign any of them out.",
     ],
     features: [
-      { id: "languages", title: "21 languages", description: "English, Español, Português, Français, Deutsch, 日本語, 한국어, 中文, हिन्दी, العربية, Türkçe and more; Arabic reads right to left.", tier: "free" },
+      { id: "languages", title: `${APP_LANGUAGE_COUNT} languages`, description: "English, Español, Português, Français, Deutsch, 日本語, 한국어, 中文, हिन्दी, العربية, Türkçe and more; Arabic reads right to left.", tier: "free" },
       { id: "ux", title: "Themes, dark mode and Ctrl+K", description: "8 colour themes, dark mode, density and font options and a command palette.", tier: "free" },
       { id: "sync", title: "Backup, restore and Chrome sync", description: "Export a backup file, now with your tools' settings, or sync settings, sources and templates through Chrome.", tier: "free" },
       { id: "devices", title: "Your devices", description: "Signed in on one device per X account slot (2 for everyone); see them all and sign any of them out.", tier: "free" },

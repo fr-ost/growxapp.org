@@ -1,3 +1,4 @@
+import { CURRENT_VERSION } from "@/config/site-facts";
 import type { FeaturePage } from "./feature-types";
 
 /**
@@ -1218,7 +1219,7 @@ export const featurePages: FeaturePage[] = [
       "mass follow from a list",
       "GrowX",
     ],
-    eyebrow: "New in version 2.4.6",
+    eyebrow: `List follow · In All Tools, version ${CURRENT_VERSION}`,
     h1: "Follow a list of Twitter accounts, exactly as you wrote it",
     lead:
       "List follow follows exactly the accounts on your own list: paste usernames, @mentions or profile links, or bring a CSV or TXT file. GrowX works through it at your pace, with the same safety as the autopilot, and shows what happened to every account.",

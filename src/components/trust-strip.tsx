@@ -8,7 +8,7 @@ const users = socialProof.cwsUsers.toLocaleString("en-US");
 const ratingCount: number = socialProof.cwsRatingCount;
 const count = `${ratingCount} rating${ratingCount === 1 ? "" : "s"}`;
 
-/** The rating as shown, with its count: the same values the aggregateRating markup carries (src/components/json-ld.tsx). */
+/** The rating as shown, with its count. Text only: it is not marked up as aggregateRating (see src/config/social-proof.ts). */
 export const RATING_TEXT = `Rated ${rating} (${count}) on the Chrome Web Store`;
 
 /** The trust line's text, as shown (also used by tests). */

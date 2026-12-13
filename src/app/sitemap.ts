@@ -13,7 +13,9 @@ import pageDates from "@/content/page-dates.json";
  */
 const DATES: Record<string, string> = pageDates;
 const newestPost = posts.map((p) => p.dateModified).sort().at(-1)!;
-const newestUseCase = useCases.map((u) => u.dateModified).sort().at(-1);
+/** A use case page's date: its own lines in use-cases.ts from git (page-dates.json), else the dateModified it carries. */
+export const dateOfUseCase = (u: { slug: string; dateModified: string }): string => DATES[`/use-cases/${u.slug}`] ?? u.dateModified;
+const newestUseCase = useCases.map(dateOfUseCase).sort().at(-1);
 export const lastModifiedFor = (path: string): string | undefined =>
   path === "/blog" ? newestPost : path === "/use-cases" ? (newestUseCase ?? DATES[path]) : DATES[path];
 
@@ -62,7 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...useCases.map((u) => ({
       url: `${site.url}/use-cases/${u.slug}`,
-      lastModified: u.dateModified,
+      lastModified: dateOfUseCase(u),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

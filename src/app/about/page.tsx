@@ -9,6 +9,7 @@ import { stagger } from "@/components/motion/stagger";
 import { ExternalButton, LinkButton } from "@/components/ui/button";
 import { Container, IconBubble, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { site } from "@/config/site";
+import { CURRENT_VERSION, TRIAL_DAYS } from "@/config/site-facts";
 import { pageMetadata } from "@/lib/seo";
 import { CwsLink } from "@/components/cws-link";
 
@@ -53,13 +54,14 @@ export default function AboutPage() {
               <mark className={`marker-sweep ${styles.marker}`}>one simple extension that acts like a careful person, measures results and stops when X says stop</mark>.
             </p>
             <p>
-              It started as an auto follow engine with source targeting, a follow-back score and cleanup tools. Version 2.4.4 turned it
-              into a complete growth tool: a post and thread scheduler, the GrowX AI writer that runs on your computer, post analytics, an
-              unfollower tracker and reply targets. Version 2.4.6 added List follow, for following exactly the accounts on your own list, and version 2.5.0 the
-              AI Reply Assistant, which drafts replies in your tone that you approve. Version 2.5.1 brought AI Creator Studio and Analytics, with who followed you back,
-              a Growth Score and an AI Growth Coach. Version 2.6.0 added All Tools: eleven tools in one place to watch accounts, monitor mentions,
-              clean up followers, delete old posts, export lists and pick giveaway winners, each going through the same safety engine. This website
-              adds free accounts, a 14-day Premium trial and paid plans, while a useful free plan stays free.
+              It started as an auto follow engine with source targeting, a follow-back score and cleanup tools. Over time it became a
+              complete growth tool: a post and thread scheduler, the GrowX AI writer that runs on your computer, post analytics, an
+              unfollower tracker, List follow for following exactly the accounts on your own list, and the AI Reply Assistant, which
+              drafts replies in your tone that you approve. Today, in version {CURRENT_VERSION}, it also has AI Creator Studio, Analytics with who
+              followed you back, a Growth Score and an AI Growth Coach, and All Tools: eleven tools in one place to watch accounts, monitor
+              mentions, clean up followers, delete old posts, export lists and pick giveaway winners, each going through the same safety
+              engine. This website adds free accounts, a {TRIAL_DAYS}-day Premium trial and paid plans, while a useful free plan stays free. The
+              full history is on <Link href="/whats-new">What&apos;s new</Link>.
             </p>
             <p className="rounded-2xl border border-hairline bg-white px-5 py-4 text-base leading-7 shadow-[inset_3px_0_0_var(--accent)]">
               GrowX is <strong className="text-text">not affiliated with, endorsed by or sponsored by X Corp</strong>. It acts on your
@@ -86,7 +88,7 @@ export default function AboutPage() {
             <div className="flex items-center gap-3 sm:justify-end">
               <span className="size-3.5 shrink-0 rounded-full bg-accent-deep ring-4 ring-accent-soft sm:order-last" />
               <span className="text-sm font-semibold text-text sm:text-right">
-                <span className="font-mono text-accent-ink">Version 2.4.4</span>: a complete growth tool
+                <span className="font-mono text-accent-ink">Version {CURRENT_VERSION}</span>: a complete growth tool
               </span>
             </div>
           </div>

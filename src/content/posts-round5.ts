@@ -1,3 +1,4 @@
+import { PRICES } from "@/config/site-facts";
 import type { Block, Post } from "./posts";
 import { byCard } from "@/config/payment-copy";
 
@@ -607,7 +608,7 @@ export const round5Posts: Post[] = [
             "**Analytics**: who followed back, a Growth Score, post analytics, what works, top fans and a daily [unfollower tracker](/features/twitter-unfollower-tracker).",
             "**Cleanup**: find accounts that don't follow back or are inactive and unfollow them at a safe pace.",
           ),
-          p("GrowX has a free plan forever. Premium costs $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, " + byCard("prepaid with no automatic renewal", "by card (renewing until you cancel) or prepaid in crypto") + ", and every Premium feature can be tried free for 14 days without a card. See [pricing](/pricing)."),
+          p(`GrowX has a free plan forever. Premium costs ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime, ` + byCard("prepaid with no automatic renewal", "by card (renewing until you cancel) or prepaid in crypto") + ", and every Premium feature can be tried free for 14 days without a card. See [pricing](/pricing)."),
           note("Honest limits: because GrowX works in your browser, scheduled posts and auto follow need the computer on with Chrome open. GrowX is built only for X, so it won't post to other networks. And no tool can promise zero risk on X; GrowX slows down by itself after any warning and stops if your account needs attention."),
         ],
       },
@@ -694,7 +695,7 @@ export const round5Posts: Post[] = [
         id: "setup",
         heading: "Setting up GrowX in Chrome",
         blocks: [
-          p("GrowX needs desktop Chrome 116 or later on Windows, macOS, Linux or ChromeOS; it isn't a mobile app. It works inside your signed-in x.com session, never asks for your X password and doesn't use X's OAuth app access. Your settings, queue, history and analytics stay in Chrome's storage on your computer, and optional anonymous usage statistics can be switched off. The interface is available in 21 languages."),
+          p("GrowX needs desktop Chrome 116 or later on Windows, macOS, Linux or ChromeOS; it isn't a mobile app. It works inside your signed-in x.com session, never asks for your X password and doesn't use X's OAuth app access. Your settings, queue, history and analytics stay in Chrome's storage on your computer, and optional anonymous usage statistics can be switched off. The extension is available in 21 languages."),
           p("After installing, open x.com in the same Chrome profile and finish the setup wizard. Then add a few source accounts in your niche, set your queue slots and choose a pace. " + TRY),
         ],
       },

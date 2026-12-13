@@ -1,10 +1,11 @@
+import { PRICES } from "@/config/site-facts";
 import { site } from "@/config/site";
 import { LegalPage } from "@/components/legal";
 import { pageMetadata } from "@/lib/seo";
 import { byCard } from "@/config/payment-copy";
 
 export const metadata = pageMetadata({
-  title: "Refund Policy",
+  title: "Refund Policy | GrowX for X (Twitter)",
   description: byCard(
     "How refunds, cancellations and chargebacks work for GrowX Premium plans, which are prepaid in crypto and never renew by themselves. Updated December 2026.",
     "How refunds, cancellations and chargebacks work for GrowX Premium, paid by card through Freemius or prepaid in crypto. Updated December 2026.",
@@ -18,7 +19,10 @@ export default function RefundPolicyPage() {
     <LegalPage title="Refund Policy" path="/refund-policy" description={metadata.description as string} updated="December 2026">
       <p>This policy explains how refunds and cancellations work for GrowX Premium.</p>
       <h2>1. Plans covered</h2>
-      <p>Monthly ($2.99), yearly ($14.99), lifetime ($59.99, or $29.99 for the first 100 buyers). The free plan and the 14-day trial cost nothing and need no refund.</p>
+      <p>
+        Monthly ({PRICES.monthly}), yearly ({PRICES.yearly}), lifetime ({PRICES.lifetime}, or {PRICES.earlyBird} for the first {PRICES.earlyBirdLimit} buyers). The free plan and the {PRICES.trialDays}-day trial cost
+        nothing and need no refund.
+      </p>
       <h2>2. Cancelling</h2>
       {byCard(
         <p>Monthly and yearly plans are prepaid and never renew automatically, so there is nothing to cancel: Premium simply ends when the period you paid for ends.</p>,

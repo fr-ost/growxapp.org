@@ -8,6 +8,7 @@ import { PageHero } from "@/components/ui/primitives";
 import { featureMenu } from "@/config/nav";
 import { landingCard } from "@/content/landing";
 import { CURRENT_VERSION } from "@/content/releases";
+import { BROWSER_SUPPORT_ANSWER } from "@/config/site-facts";
 import { TRIAL_DAYS } from "@/config/pricing";
 import { pageMetadata } from "@/lib/seo";
 
@@ -24,7 +25,7 @@ const faqs = [
   { q: "Which GrowX features are free?", a: "The free plan includes auto follow at the Slow pace (about 100 a day, free forever), sources and core filters, scheduling with up to 10 posts waiting, best time to post, 52 templates, fresh posts to reply to, analytics for your latest 30 posts, who followed back, your Growth Score and the AI Growth Coach, 7 days of follower history, goals, List follow (50 at a time) and the cleanup scan with up to 200 unfollows per run." },
   { q: "What does Premium add?", a: "The Balanced, Turbo and X Premium paces, GrowX AI, unlimited scheduling, evergreen recycling and auto-plug, the smart score, more source types, advanced filters and list import, lists of up to 5,000 for List follow, full analytics with the weekly report, full follower history and quality, VIP alerts, bulk unfollow, automatic cleanup and a workspace per X account." },
   { q: `Can I try Premium before paying?`, a: `Yes. Every new GrowX account gets a free ${TRIAL_DAYS}-day trial of all Premium features as soon as it is created. No credit card is needed and nothing renews.` },
-  { q: "Does GrowX work on Firefox, Edge or mobile?", a: "GrowX is a Chrome extension for desktop Chrome 116 or newer on Windows, macOS, Linux and ChromeOS. Other Chromium browsers may install Chrome extensions, but only Chrome is supported, and there is no mobile app." },
+  { q: "Which browsers does GrowX work on?", a: BROWSER_SUPPORT_ANSWER },
   { q: "Does GrowX post or reply by itself?", a: "Only what you schedule. Scheduled posts go out at the time you chose. Replies and likes from AI Creator Studio are only sent when you press the button, and GrowX never sends direct messages." },
 ];
 

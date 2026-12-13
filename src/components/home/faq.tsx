@@ -15,7 +15,7 @@ export function Faq({ items }: { items: readonly { q: string; a: string; more?: 
           className="group faq-item"
         >
           <summary className="faq-q">
-            <span>{f.q}</span>
+            <h3 className="font-sans text-base font-semibold tracking-normal">{f.q}</h3>
             <span aria-hidden="true" className="faq-icon">
               <IconChevronDown size={18} className="faq-chevron" />
             </span>

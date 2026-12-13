@@ -2,6 +2,7 @@ import { TRIAL_DAYS } from "@/config/pricing";
 import { CURRENT_VERSION } from "@/content/releases";
 import { byCard } from "@/config/payment-copy";
 import { PAYOUT_NETWORKS, REFERRAL } from "@/config/referrals";
+import { APP_LANGUAGE_COUNT, BROWSER_SUPPORT_ANSWER, PRICES, SLOT_FACTS } from "@/config/site-facts";
 
 /**
  * The /faq page: every common question in one place, grouped by topic. Answers are plain text (they are also
@@ -41,8 +42,8 @@ export const faqGroups: FaqGroup[] = [
         more: { href: "/how-it-works", label: "How it works, step by step" },
       },
       {
-        q: "Which browsers and devices does GrowX support?",
-        a: "GrowX is an extension for desktop Chrome 116 or newer on Windows, macOS, Linux and ChromeOS. Other Chromium browsers may install Chrome extensions, but only Chrome is supported. There is no mobile app, although the dashboard has phone and tablet layouts.",
+        q: "Which browsers does GrowX work on?",
+        a: BROWSER_SUPPORT_ANSWER,
       },
       {
         q: "Do I need a GrowX account?",
@@ -51,7 +52,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "What languages is GrowX available in?",
-        a: "21 languages: English, Spanish, Portuguese (Brazil), French, German, Italian, Dutch, Polish, Turkish, Russian, Ukrainian, Arabic, Hindi, Indonesian, Filipino, Vietnamese, Thai, Japanese, Korean and Chinese (Simplified and Traditional). GrowX uses your browser's language by itself, and you can pick another one in Settings, Appearance. Your own posts are never translated.",
+        a: `The extension is available in ${APP_LANGUAGE_COUNT} languages: English, Spanish, Portuguese (Brazil), French, German, Italian, Dutch, Polish, Turkish, Russian, Ukrainian, Arabic, Hindi, Indonesian, Filipino, Vietnamese, Thai, Japanese, Korean and Chinese (Simplified and Traditional). GrowX uses your browser's language by itself, and you can pick another one in Settings, Appearance. Your own posts are never translated.`,
         more: { href: "/whats-new", label: `What's new in ${CURRENT_VERSION}` },
       },
       {
@@ -72,8 +73,8 @@ export const faqGroups: FaqGroup[] = [
       {
         q: "How much does GrowX Premium cost?",
         a: byCard(
-          "Premium costs $2.99 for 30 days, $14.99 for 365 days (58% less than 12 monthly payments) or $59.99 for lifetime access. The first 100 lifetime buyers pay $29.99. Every plan is prepaid.",
-          "Premium costs $2.99 a month, $14.99 a year (58% less than 12 monthly payments) or $59.99 for lifetime access. The first 100 lifetime buyers pay $29.99. Pay by card (monthly and yearly renew until you cancel) or prepay in crypto (30 or 365 days, never renews).",
+          `Premium costs ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days (${PRICES.yearlySavingPct} less than 12 monthly payments) or ${PRICES.lifetime} for lifetime access. The first ${PRICES.earlyBirdLimit} lifetime buyers pay ${PRICES.earlyBird}. Every plan is prepaid.`,
+          `Premium costs ${PRICES.monthly} a month, ${PRICES.yearly} a year (${PRICES.yearlySavingPct} less than 12 monthly payments) or ${PRICES.lifetime} for lifetime access. The first ${PRICES.earlyBirdLimit} lifetime buyers pay ${PRICES.earlyBird}. Pay by card (monthly and yearly renew until you cancel) or prepay in crypto (30 or 365 days, never renews).`,
         ),
         more: { href: "/pricing", label: "Compare plans" },
       },
@@ -121,7 +122,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Can I use GrowX with more than one X account?",
-        a: "Yes. Every GrowX account links 2 X usernames for free, and extra slots cost $0.99 each, one time, up to 10 per account. On Premium, each X account gets its own workspace with its own settings, queue and history.",
+        a: `Yes. ${SLOT_FACTS.short} ${SLOT_FACTS.swap} On Premium, each X account gets its own workspace with its own settings, queue and history.`,
       },
       {
         q: "On how many devices can I use GrowX?",
@@ -149,7 +150,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Can GrowX follow a list of accounts I already have?",
-        a: "Yes. List follow, new in version 2.4.6, follows exactly the accounts on your own list. Paste usernames, @mentions or profile links, or upload a CSV or TXT file, and press Start. It uses the same pace and safety as the autopilot. Free: 50 accounts at a time; Premium: lists of up to 5,000.",
+        a: "Yes. List follow, the first tile in All Tools, follows exactly the accounts on your own list. Paste usernames, @mentions or profile links, or upload a CSV or TXT file, and press Start. It uses the same pace and safety as the autopilot. Free: 50 accounts at a time; Premium: lists of up to 5,000.",
         more: { href: "/features/twitter-list-follow", label: "List follow" },
       },
       {
@@ -359,7 +360,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Does GrowX collect usage data?",
-        a: "Only if you allow it. Anonymous usage counts (a random install id, the version and coarse counts) are on by default and can be switched off. Since version 2.4.7, GrowX also asks once whether you want to share which features you use; nothing is sent unless you say yes. Neither ever includes your X account, posts, AI prompts, email or lists, and both can be turned off in settings.",
+        a: "Only if you allow it. Anonymous usage counts (a random install id, the version and coarse counts) are on by default and can be switched off. GrowX also asks once whether you want to share which features you use; nothing is sent unless you say yes. Neither ever includes your X account, posts, AI prompts, email or lists, and both can be turned off in settings.",
         more: { href: "/privacy", label: "Privacy policy" },
       },
       {

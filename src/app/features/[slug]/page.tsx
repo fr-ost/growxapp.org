@@ -146,7 +146,7 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
               <p className="hero-settle mt-3 text-sm text-muted" style={stagger(6)}>
                 {updated ? (
                   <>
-                    Updated <time dateTime={updated}>{formatPostDate(updated)}</time>
+                    Last updated <time dateTime={updated}>{formatPostDate(updated)}</time>
                   </>
                 ) : null}
                 {updated && parent ? <span aria-hidden="true"> · </span> : null}

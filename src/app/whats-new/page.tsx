@@ -12,7 +12,7 @@ import { formatPostDate } from "@/components/blog/format-date";
 /** Title, description and H1 come from the latest release entry, so they follow every release by themselves. */
 const latestRelease = releases[0];
 const fullTitle = `What's New in GrowX ${latestRelease.version}: ${latestRelease.title}`;
-export const whatsNewTitle = fullTitle.length <= 60 ? fullTitle : `What's New in GrowX ${latestRelease.version}`;
+export const whatsNewTitle = fullTitle.length <= 60 ? fullTitle : `What's New in ${latestRelease.version} | GrowX for X (Twitter)`;
 export const whatsNewDescription = `GrowX ${latestRelease.version} release notes: ${latestRelease.title}. Every version of the Chrome extension, newest first, with its date and a short summary.`;
 
 export const metadata = pageMetadata({

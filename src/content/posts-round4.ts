@@ -1,3 +1,4 @@
+import { APP_LANGUAGE_COUNT, PRICES } from "@/config/site-facts";
 import type { Block, Post } from "./posts";
 import { byCard } from "@/config/payment-copy";
 
@@ -97,7 +98,7 @@ export const round4Posts: Post[] = [
             "**Is your main problem writing or reach?** If you struggle to write, a writing-first app helps. If you write fine but nobody sees it, you need growth tools: following the right people, replying early and posting at your best times.",
             "**Do you post to several networks?** Typefully supports networks besides X. GrowX is built only for X. The [Typefully vs GrowX table](/alternatives/typefully) shows the other differences.",
             "**Do you want an inspiration library?** Tweet Hunter is known for one. GrowX offers 52 templates and an AI writer that works from your own niche and voice instead. See the [Tweet Hunter vs GrowX table](/alternatives/tweet-hunter) for the rest.",
-            "**How much do you want to spend?** Compare a full year, not one month. GrowX's free plan covers a lot, and yearly Premium is $14.99. For the others, check their current pricing pages.",
+            `**How much do you want to spend?** Compare a full year, not one month. GrowX's free plan covers a lot, and yearly Premium is ${PRICES.yearly}. For the others, check their current pricing pages.`,
           ),
         ],
       },
@@ -109,7 +110,7 @@ export const round4Posts: Post[] = [
             "**Typefully and Tweet Hunter** are web apps that connect to your X account and post from their servers, so posts go out while your computer is off.",
             "**GrowX** works inside the x.com tab you are already signed in to, never asks for your X password and keeps your data in your browser. Scheduled posts need Chrome running at the time.",
           ),
-          p("GrowX has a free plan forever, and Premium costs $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, " + byCard("prepaid with no automatic renewal", "by card (renewing until you cancel) or prepaid in crypto") + ". Typefully and Tweet Hunter sell subscription plans; check their pricing pages for current prices."),
+          p(`GrowX has a free plan forever, and Premium costs ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime, ` + byCard("prepaid with no automatic renewal", "by card (renewing until you cancel) or prepaid in crypto") + ". Typefully and Tweet Hunter sell subscription plans; check their pricing pages for current prices."),
           p("Coming from another tool? We also compare GrowX with [Hypefury](/alternatives/hypefury), which no longer supports X, with [Circleboom](/alternatives/circleboom), an X account manager, with [PhantomBuster](/alternatives/phantombuster), a cloud automation platform, and with [Fedica](/alternatives/fedica) and [SocialDog](/alternatives/socialdog), two social media management suites. Every side-by-side table is on the [comparisons page](/alternatives)."),
           p("Many creators combine tools: a writing app for drafting and GrowX for growth and daily X work. " + TRY),
         ],
@@ -548,7 +549,7 @@ export const round4Posts: Post[] = [
         id: "growx",
         heading: "Follow your list with GrowX List follow",
         blocks: [
-          p("[List follow](/features/twitter-list-follow), new in GrowX 2.4.6, follows exactly the accounts on your list. Open List follow in the dashboard, paste the names or upload or drop a CSV or TXT file, and press Start."),
+          p("[List follow](/features/twitter-list-follow), the first tile in GrowX All Tools, follows exactly the accounts on your list. Open List follow in All Tools, paste the names or upload or drop a CSV or TXT file, and press Start."),
           ul(
             "Same pace presets and safety as the autopilot, and only one of the two runs at a time.",
             "Every account is marked followed, requested (protected accounts), skipped with the reason, or failed. Retry and export any time.",
@@ -669,7 +670,7 @@ export const round4Posts: Post[] = [
         id: "growx",
         heading: "GrowX speaks your language too",
         blocks: [
-          p("Since version 2.4.7, GrowX itself is available in 21 languages, including Español, Português (Brasil), Français, Deutsch, Türkçe, Русский, العربية, हिन्दी, Bahasa Indonesia, Filipino, Tiếng Việt, ไทย, 日本語, 한국어 and Chinese. It picks your browser's language by itself, Arabic reads right to left, and your own posts are never translated. See the full list in [what's new](/whats-new)."),
+          p(`The extension is available in ${APP_LANGUAGE_COUNT} languages, including Español, Português (Brasil), Français, Deutsch, Türkçe, Русский, العربية, हिन्दी, Bahasa Indonesia, Filipino, Tiếng Việt, ไทย, 日本語, 한국어 and Chinese. It picks your browser's language by itself, Arabic reads right to left, and your own posts are never translated. See the full list in [what's new](/whats-new).`),
           p("Add accounts that post in your language as **sources**, and [smart auto follow](/features/twitter-auto-follow) follows their newest followers: people who read your language and care about your topic. **Best time to post** learns from your own posts and followers, wherever they live. " + TRY),
         ],
       },

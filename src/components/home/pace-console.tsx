@@ -13,7 +13,7 @@ export function PaceConsole() {
   return (
     <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-5 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.6)] sm:p-7">
       <div className="flex items-center justify-between gap-3">
-        <p className="font-display text-lg font-bold text-white">Pace presets</p>
+        <h3 className="font-display text-lg font-bold text-white">Pace presets</h3>
         <span className="rounded-full border border-white/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-white/70 tabular-nums">v{CURRENT_VERSION}</span>
       </div>
       <dl className="mt-5 divide-y divide-white/10">

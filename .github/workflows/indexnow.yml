@@ -1,0 +1,39 @@
+name: IndexNow
+# After every successful Vercel production deploy (Vercel reports GitHub deployment statuses), tell IndexNow (Bing,
+# Yandex, Seznam, Naver and others) which sitemap URLs changed. scripts/indexnow.ts reads the live sitemap, keeps the
+# URLs whose <lastmod> is today or yesterday, posts them to https://api.indexnow.org/indexnow and logs the HTTP status.
+# The key is public by design (it is served at https://www.growxapp.org/<key>.txt): the INDEXNOW_KEY secret or variable
+# wins, otherwise the key file in public/ is used.
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every URL in the sitemap"
+        type: boolean
+        default: false
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Submit changed URLs
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || vars.INDEXNOW_KEY }}
+          ALL: ${{ inputs.all }}
+        run: |
+          if [ -z "$INDEXNOW_KEY" ]; then
+            f=$(ls public/*.txt 2>/dev/null | grep -E '/[A-Za-z0-9-]{8,128}\.txt$' | while read -r p; do n=$(basename "$p" .txt); [ "$(tr -d '[:space:]' < "$p")" = "$n" ] && echo "$n"; done | head -1)
+            export INDEXNOW_KEY="$f"
+          fi
+          if [ "$ALL" = "true" ]; then
+            node scripts/indexnow.ts --all
+          else
+            node scripts/indexnow.ts --since "$(date -u -d '1 day ago' +%F)"
+          fi

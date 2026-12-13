@@ -6,7 +6,7 @@ import { site } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "GrowX Support & Contact",
+  title: "Contact and Support | GrowX for X (Twitter)",
   description: "Get help with GrowX, the X (Twitter) growth extension for Chrome: email support@growxapp.org or message the developer on Telegram for setup or billing.",
   path: "/contact",
   defaultImage: false,

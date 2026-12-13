@@ -1,5 +1,6 @@
 import { TWITTER_HANDLES } from "@/lib/seo";
 import { describe, expect, it } from "vitest";
+import { BROWSERS, HAS_EDGE, SOURCEFORGE_URL } from "@/config/site-facts";
 import { founderLd, organizationLd, ORG_ID, PERSON_ID, softwareLd, softwareOffers, sameAsLinks } from "@/components/json-ld";
 import { pricingTiers } from "@/config/pricing";
 import { site } from "@/config/site";
@@ -17,7 +18,22 @@ describe("one GrowX entity, described the same way everywhere", () => {
 
   it("Organization: names, logo, founder and only real profiles in sameAs", () => {
     expect(organizationLd.name).toBe("GrowX");
-    expect(organizationLd.alternateName).toEqual(["GrowX App", "growxapp", "GrowX: The Ultimate X (Twitter) Growth Tool"]);
+    expect(organizationLd.alternateName).toEqual([
+      "GrowX App",
+      "growxapp",
+      "GrowX: The Ultimate X (Twitter) Growth Tool",
+      "GrowX for X",
+      "GrowX X (Twitter) growth tool",
+      "GrowX Chrome extension",
+    ]);
+    expect(organizationLd.disambiguatingDescription).toBe(`GrowX is a ${BROWSERS} extension for growing an X (Twitter) account. It is not related to other products named GrowX.`);
+    expect(organizationLd.founder).toEqual({ "@id": PERSON_ID });
+    expect(organizationLd.sameAs).toContain(SOURCEFORGE_URL);
+    expect(organizationLd.sameAs.some((u) => u.includes("producthunt.com"))).toBe(true);
+    expect(softwareLd.operatingSystem).toBe(HAS_EDGE ? "Chrome, Microsoft Edge" : "Chrome");
+    expect(softwareLd.softwareRequirements).toBe(HAS_EDGE ? "Chrome 116 or newer, or Microsoft Edge, on desktop" : "Chrome 116 or newer on desktop");
+    for (const tool of ["Auto follow", "Unfollow tool", "Unfollower tracker", "Tweet scheduler", "Analytics", "AI replies", "All Tools"])
+      expect(softwareLd.featureList.some((f) => f.startsWith(`${tool}:`))).toBe(true);
     expect(organizationLd.founder).toEqual({ "@id": PERSON_ID });
     expect(organizationLd.sameAs[0]).toBe(CWS_URL);
     expect(organizationLd.sameAs.every((u) => typeof u === "string" && u.startsWith("https://"))).toBe(true);
@@ -53,7 +69,8 @@ describe("brand signals (SEO gap fix, Task 5)", () => {
   });
   it("sameAs carries the store listing plus only the profile slots that are filled", () => {
     const filled = Object.values(site.profiles).filter((v) => v.trim()).length;
-    expect(organizationLd.sameAs).toHaveLength(1 + filled);
+    // The Chrome Web Store, the Edge listing once set, the filled profile slots and SourceForge.
+    expect(organizationLd.sameAs).toHaveLength(1 + (HAS_EDGE ? 1 : 0) + filled + 1);
     expect(sameAsLinks.map((l) => l.url)).toEqual(organizationLd.sameAs);
     for (const k of ["x", "productHunt", "g2", "capterra", "alternativeTo", "crunchbase", "youtube"] as const) expect(site.profiles).toHaveProperty(k);
   });

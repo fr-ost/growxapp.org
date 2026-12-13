@@ -5,7 +5,7 @@ import { byCard } from "@/config/payment-copy";
 import { REFERRAL } from "@/config/referrals";
 
 export const metadata = pageMetadata({
-  title: "Privacy Policy",
+  title: "Privacy Policy | GrowX for X (Twitter)",
   description: "How the GrowX website handles personal data: what it collects and what it doesn't, the providers it uses, how long data is kept and your rights.",
   path: "/privacy",
   defaultImage: false,
@@ -62,7 +62,7 @@ export default function PrivacyPage() {
           id and version once.
         </li>
         <li>
-          <strong>Feature usage, only if you say yes</strong> (since version 2.4.7): the extension asks once. Only if you answer &ldquo;Share
+          <strong>Feature usage, only if you say yes</strong>: the extension asks once. Only if you answer &ldquo;Share
           feature usage&rdquo;, and only while anonymous usage stats are also on, it sends events such as a page being opened, the autopilot
           starting or stopping, a post being scheduled or the AI writer being used. Our server checks each event against a fixed list and
           passes it to GrowX&apos;s Google Analytics 4 property. Events carry only the event name and fixed categories or rounded numbers (version,

@@ -117,6 +117,9 @@ if (existsSync(`${root}src/content/job-pages.ts`)) {
 for (const f of filesIn("src/content/tool-pages").filter((f) => f.endsWith(".ts"))) {
   dates[`/features/${f.split("/").pop().replace(/\.ts$/, "")}`] = fileDate(f);
 }
+if (existsSync(`${root}src/content/use-cases.ts`)) {
+  for (const slug of slugsIn("src/content/use-cases.ts")) dates[`/use-cases/${slug}`] = entryDate("src/content/use-cases.ts", slug);
+}
 if (existsSync(`${root}src/content/alternatives.ts`)) {
   for (const slug of slugsIn("src/content/alternatives.ts")) dates[`/alternatives/${slug}`] = entryDate("src/content/alternatives.ts", slug);
 }

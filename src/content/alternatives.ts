@@ -1,3 +1,4 @@
+import { MAX_PURCHASED_X_ACCOUNT_SLOTS, PRICES, X_ACCOUNT_SLOT_PRICE_LABEL } from "@/config/site-facts";
 import { TRIAL_DAYS, getTier, type PaidPlanId } from "@/config/pricing";
 import type { FeatureSlug } from "./feature-slugs";
 import { CHECK_THEIR_SITE } from "./compare-shared";
@@ -636,10 +637,10 @@ export const alternativePages: AlternativePage[] = [
         bullets: [
           "**Free plan, forever:** auto follow at the Slow pace (about 100 a day), the scheduler with up to 10 posts waiting, analytics for your latest 30 posts, 7 days of unfollower history, fresh posts to reply to and cleanup runs of up to 200 accounts.",
           "**14-day Premium trial:** every Premium feature free for 14 days, no credit card, once per account. It starts by itself when a new account is ready.",
-          "**Premium, 30 days:** $2.99.",
-          "**Premium, 365 days:** $14.99, about $1.25 a month.",
-          "**Premium, lifetime:** $59.99 once. An early-bird price of $29.99 applies to the first 100 lifetime buyers while it lasts.",
-          "**More X accounts:** every GrowX account links 2 X usernames for free. Extra slots are $0.99 each, one time, up to 10 per account.",
+          `**Premium, 30 days:** ${PRICES.monthly}.`,
+          `**Premium, 365 days:** ${PRICES.yearly}, about ${PRICES.yearlyPerMonth} a month.`,
+          `**Premium, lifetime:** ${PRICES.lifetime} once. An early-bird price of ${PRICES.earlyBird} applies to the first ${PRICES.earlyBirdLimit} lifetime buyers while it lasts.`,
+          `**More X accounts:** every GrowX account links 2 X usernames for free. Extra slots are ${X_ACCOUNT_SLOT_PRICE_LABEL} each, one time, up to ${MAX_PURCHASED_X_ACCOUNT_SLOTS} extra slots per account.`,
         ],
       },
       {
@@ -658,8 +659,8 @@ export const alternativePages: AlternativePage[] = [
         heading: "Three common cases",
         paragraphs: [
           "**The new creator.** You post a few times a week and want your first 1,000 followers. The free plan covers auto follow at the Slow pace, up to 10 queued posts and basic analytics, so the cost can be $0. Add the 14-day trial when you want to try the AI writer and full analytics. See [how to get your first 1,000 followers](/blog/first-1000-followers-on-x).",
-          "**The consistent poster.** You post daily and want unlimited scheduling, evergreen posts and the weekly report. Yearly Premium at $14.99 covers all of it, about $1.25 a month.",
-          "**The long-term user.** You plan to use X seriously for years. Lifetime Premium is $59.99 once, about the same as four years of the yearly plan, with no renewals after that. The early-bird price of $29.99, while it lasts, equals two years.",
+          `**The consistent poster.** You post daily and want unlimited scheduling, evergreen posts and the weekly report. Yearly Premium at ${PRICES.yearly} covers all of it, about ${PRICES.yearlyPerMonth} a month.`,
+          `**The long-term user.** You plan to use X seriously for years. Lifetime Premium is ${PRICES.lifetime} once, about the same as four years of the yearly plan, with no renewals after that. The early-bird price of ${PRICES.earlyBird}, while it lasts, equals two years.`,
         ],
       },
       {
@@ -720,13 +721,13 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "Is GrowX cheaper than Circleboom?",
-        a: "Compare a full year for the plans you would really use. GrowX has a free plan forever, and yearly Premium is $14.99 with growth, cleanup, scheduling, analytics and AI in one plan. Circleboom sells subscription plans and prices its X tool and Publish separately, so take its current prices from its own site and follow the steps on this page.",
+        a: `Compare a full year for the plans you would really use. GrowX has a free plan forever, and yearly Premium is ${PRICES.yearly} with growth, cleanup, scheduling, analytics and AI in one plan. Circleboom sells subscription plans and prices its X tool and Publish separately, so take its current prices from its own site and follow the steps on this page.`,
       },
       {
         q: "How much does GrowX cost, and does it renew?",
         a: byCard(
-          "GrowX has a free plan forever. Premium is $2.99 for 30 days, $14.99 for 365 days or $59.99 for lifetime access. Every plan is prepaid and never renews by itself: when it ends you move back to the free plan, and nothing is charged unless you buy again.",
-          "GrowX has a free plan forever. Premium is $2.99 a month, $14.99 a year or $59.99 for lifetime access. By card, monthly and yearly renew until you cancel, which you can do any time from your dashboard. In crypto, every plan is prepaid and never renews by itself: when it ends you move back to the free plan.",
+          `GrowX has a free plan forever. Premium is ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} for lifetime access. Every plan is prepaid and never renews by itself: when it ends you move back to the free plan, and nothing is charged unless you buy again.`,
+          `GrowX has a free plan forever. Premium is ${PRICES.monthly} a month, ${PRICES.yearly} a year or ${PRICES.lifetime} for lifetime access. By card, monthly and yearly renew until you cancel, which you can do any time from your dashboard. In crypto, every plan is prepaid and never renews by itself: when it ends you move back to the free plan.`,
         ),
       },
       {
@@ -858,7 +859,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Price: execution time vs. a growth plan",
         paragraphs: [
           "PhantomBuster's paid plans start at $69 a month (or $56 a month billed yearly) for Start, with Grow at $159 and Scale at $439 a month, each with a set amount of execution time, slots and credits. Its 14-day trial needs no card and moves to a Free plan afterwards. Prices checked on its pricing and help pages on 28 Nov 2026.",
-          "GrowX has a free plan forever and a free 14-day Premium trial, then Premium for $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, " + byCard("prepaid in crypto", "by card or prepaid in crypto") + ". See [pricing](/pricing) for what each plan includes.",
+          `GrowX has a free plan forever and a free ${TRIAL_DAYS}-day Premium trial, then Premium for ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime, ` + byCard("prepaid in crypto", "by card or prepaid in crypto") + ". See [pricing](/pricing) for what each plan includes.",
         ],
       },
     ],
@@ -983,7 +984,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Price",
         paragraphs: [
           "Fedica's free plan schedules up to 10 posts at a time. Publish is $10 a month billed yearly or $15 month to month, Grow (which adds follower tracking) $19 or $29, and Research $79 or $129. Prices checked on its pricing page on 28 Nov 2026.",
-          "GrowX has a free plan forever and a free 14-day Premium trial, then Premium for $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, " + byCard("prepaid in crypto", "by card or prepaid in crypto") + ". See [pricing](/pricing).",
+          `GrowX has a free plan forever and a free ${TRIAL_DAYS}-day Premium trial, then Premium for ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime, ` + byCard("prepaid in crypto", "by card or prepaid in crypto") + ". See [pricing](/pricing).",
         ],
       },
     ],
@@ -1061,7 +1062,7 @@ export const alternativePages: AlternativePage[] = [
         them: "Lists accounts that don't follow back or are inactive, and you unfollow from the list",
         growx: "Cleanup: not following back, or no post for 30, 90, 180 or 365 days. Up to 30 an hour and 200 a day, each account re-checked first. 200 per run free, up to 5,000 at once on Premium",
       },
-      { label: "X accounts", them: "Up to 1 X account on the Free, Personal and Professional plans; Business and Enterprise allow 5 and 10 accounts in total", growx: "2 X accounts free per GrowX account, up to 10 extra slots at $0.99 each, a workspace per account on Premium" },
+      { label: "X accounts", them: "Up to 1 X account on the Free, Personal and Professional plans; Business and Enterprise allow 5 and 10 accounts in total", growx: `2 X accounts free per GrowX account, up to ${MAX_PURCHASED_X_ACCOUNT_SLOTS} extra slots at ${X_ACCOUNT_SLOT_PRICE_LABEL} each, a workspace per account on Premium` },
       { label: "Posts while your computer is off", them: "Yes: SocialDog publishes your scheduled posts", growx: GROWX.offline },
       { label: "Billing", them: "Monthly or yearly plans, prices exclude tax", growx: GROWX.billing },
     ],
@@ -1075,7 +1076,7 @@ export const alternativePages: AlternativePage[] = [
     pickGrowx: [
       "You want to grow an X account and want the following done for you, at a careful pace.",
       "You want auto follow, cleanup, scheduling, AI writing and analytics in one plan.",
-      "You want more than one X account without a business plan: 2 are free, and extra slots cost $0.99 once.",
+      `You want more than one X account without a business plan: 2 are free, and extra slots cost ${X_ACCOUNT_SLOT_PRICE_LABEL} once.`,
       "You would rather not connect an X app, and you work from desktop Chrome.",
       byCard("You prefer prepaid plans that never renew by themselves.", "You want to pay by card or prepay in crypto (crypto plans never renew)."),
     ],
@@ -1108,7 +1109,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Price",
         paragraphs: [
           "SocialDog's Free plan is free forever. Personal is $9 a month billed yearly or $14 month to month, Professional $49 or $64, Business $149 or $199 and Enterprise $299 or $399, all excluding tax, with a 7-day free trial on paid plans. Prices checked on its English pricing page on 28 Nov 2026.",
-          "GrowX has a free plan forever and a free 14-day Premium trial, then Premium for $2.99 for 30 days, $14.99 for 365 days or $59.99 lifetime, " + byCard("prepaid in crypto", "by card or prepaid in crypto") + ". See [pricing](/pricing).",
+          `GrowX has a free plan forever and a free ${TRIAL_DAYS}-day Premium trial, then Premium for ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime, ` + byCard("prepaid in crypto", "by card or prepaid in crypto") + ". See [pricing](/pricing).",
         ],
       },
     ],
@@ -1127,7 +1128,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "Can I manage more than one X account?",
-        a: "SocialDog's Free, Personal and Professional plans include up to 1 X account. GrowX links 2 X accounts free per GrowX account, with up to 10 extra slots at $0.99 each, one time, and a workspace per account on Premium.",
+        a: `SocialDog's Free, Personal and Professional plans include up to 1 X account. GrowX links 2 X accounts free per GrowX account, with up to ${MAX_PURCHASED_X_ACCOUNT_SLOTS} extra slots at ${X_ACCOUNT_SLOT_PRICE_LABEL} each, one time, and a workspace per account on Premium.`,
       },
       {
         q: "Can I use GrowX and SocialDog together?",
