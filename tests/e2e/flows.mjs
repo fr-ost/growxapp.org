@@ -3,7 +3,7 @@
 import { chromium } from "playwright-core";
 import { createHash, randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-const CURRENT_VERSION = readFileSync(new URL("../../src/content/releases.ts", import.meta.url), "utf8").match(/CURRENT_VERSION = "([^"]+)"/)[1];
+const CURRENT_VERSION = readFileSync(new URL("../../src/config/site-facts.ts", import.meta.url), "utf8").match(/CURRENT_VERSION = "([^"]+)"/)[1];
 const BASE = process.env.E2E_BASE_URL || "http://localhost:3113";
 const OUT = new URL("./.output/", import.meta.url).pathname;
 mkdirSync(OUT, { recursive: true });
