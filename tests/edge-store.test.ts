@@ -25,7 +25,7 @@ describe("Microsoft Edge support", () => {
     expect(facts.HAS_EDGE).toBe(false);
     expect(facts.BROWSERS).toBe("Chrome");
     const { CwsButton } = await import("@/components/cws-link");
-    const html = renderToStaticMarkup(createElement(CwsButton, { campaign: "home", content: "hero", children: "Add to Chrome" }));
+    const html = renderToStaticMarkup(createElement(CwsButton, { campaign: "home", content: "hero" }, "Add to Chrome"));
     expect(html).not.toContain("Add to Edge");
     const { organizationLd } = await import("@/components/json-ld");
     expect(organizationLd.sameAs.some((u: string) => u.includes("microsoftedge"))).toBe(false);
@@ -37,7 +37,7 @@ describe("Microsoft Edge support", () => {
     expect(facts.HAS_EDGE).toBe(true);
     expect(facts.BROWSERS).toBe("Chrome and Microsoft Edge");
     const { CwsButton } = await import("@/components/cws-link");
-    const html = renderToStaticMarkup(createElement(CwsButton, { campaign: "feature-x", content: "hero", children: "Add to Chrome" }));
+    const html = renderToStaticMarkup(createElement(CwsButton, { campaign: "feature-x", content: "hero" }, "Add to Chrome"));
     expect(html).toContain("Add to Edge");
     expect(html).toContain(`href="${EDGE}?utm_source=growxapp.org&amp;utm_medium=website&amp;utm_campaign=feature-x&amp;utm_content=hero"`);
     // Server render: Chrome first and main; Edge visitors get Edge first after hydration.

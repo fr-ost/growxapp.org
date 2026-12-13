@@ -90,6 +90,8 @@ const pages = {
   "/terms": ["src/app/terms/page.tsx"],
   "/refund-policy": ["src/app/refund-policy/page.tsx"],
   "/alternatives": ["src/app/alternatives/page.tsx", "src/content/alternatives.ts"],
+  "/earn": ["src/app/earn/page.tsx"],
+  "/use-cases": ["src/app/use-cases/page.tsx"],
 };
 for (const dir of readdirSync(`${root}src/app/tools`, { withFileTypes: true }).filter((d) => d.isDirectory())) {
   const slug = dir.name;

@@ -1,32 +1,26 @@
 import { MAX_PURCHASED_X_ACCOUNT_SLOTS, PRICES, X_ACCOUNT_SLOT_PRICE_LABEL } from "@/config/site-facts";
 import { TRIAL_DAYS, getTier, type PaidPlanId } from "@/config/pricing";
 import type { FeatureSlug } from "./feature-slugs";
-import { CHECK_THEIR_SITE } from "./compare-shared";
 import { byCard } from "@/config/payment-copy";
 
 /**
  * Comparison pages (/alternatives/<slug>) for people searching "[tool] alternative".
  *
- * Fairness rules: every claim about another product comes from GrowX copy that already covered it, checked on CHECKED
- * below. Sources: /blog/typefully-vs-tweet-hunter, /blog/twitter-analytics-tools (BlackMagic) and the posts merged into
- * these pages on 27 Nov 2026: hypefury-alternatives into /alternatives/hypefury, and circleboom-alternatives,
- * circleboom-vs-growx and growx-vs-circleboom-cost into /alternatives/circleboom (their old URLs redirect, see
- * redirects.ts). Where that copy does not say, the cell is CHECK_THEIR_SITE ("Check") with a TODO naming the page to
- * verify it on. No competitor prices, ratings, reviews or user counts. GrowX facts follow docs/PRODUCT_FACTS.md and the
- * prices in src/config/pricing.ts.
+ * Fairness rules: every fact about another product was read on that product's own site on the page's factsChecked date
+ * (pricingUrl is the main source and is linked on the page). When its site does not say, the cell reads
+ * "Not listed on <domain>" (see notListed in compare-shared.ts); we never guess. No competitor ratings, reviews or
+ * user counts. GrowX facts come from src/config/site-facts.ts and src/config/pricing.ts.
  *
  * Inline text supports **bold** and [label](/path) in summary, theyDoWell, growxDiffers, sections and GrowX table cells.
- * The lead, the other tool's table cells, the pick lists and FAQ answers are shown as plain text.
+ * The lead, the answer, the other tool's table cells, the pick lists and FAQ answers are shown as plain text.
  */
 
-/** When the competitor details on these pages were last checked (the date of the posts they come from). */
-export const CHECKED = "2026-11-07";
+/** The day the competitor facts on every comparison page were last read on their own sites (YYYY-MM-DD). */
+export const FACTS_CHECKED = "2026-12-13";
 
-/** When GrowX's own prices in the tables were checked against src/config/pricing.ts. */
-export const GROWX_PRICES_CHECKED = "2026-11-27";
-
-/** Table text for a detail about the other tool that our own copy does not confirm. Shown muted; never a guess. */
-export { CHECK_THEIR_SITE };
+/** "GrowX is a cheaper <name> alternative for X: ..." with GrowX's prices from the facts config. */
+const cheaperAnswer = (name: string) =>
+  `GrowX is a cheaper ${name} alternative for X: the Free plan costs ${PRICES.free} and Premium costs ${PRICES.yearly} a year.`;
 
 export type AlternativeSlug = "tweet-hunter" | "hypefury" | "typefully" | "circleboom" | "phantombuster" | "fedica" | "socialdog";
 
@@ -40,20 +34,14 @@ export interface AlternativePage {
   slug: AlternativeSlug;
   /** The other product. */
   name: string;
-  /** Its own site, for "check their site". */
+  /** Its own domain, as used in "Not listed on <site>". */
   site: string;
-  /** Its own pricing page, linked next to the table (nofollow). The homepage, with a TODO, where the path is not confirmed. */
+  /** Its own pricing page: the main source for the facts on the page, linked next to the facts line (nofollow). */
   pricingUrl: string;
-  /**
-   * The day someone read their pricing page and filled in the Free plan and Starting price rows (YYYY-MM-DD).
-   * Empty until then: the page then says only when GrowX's own prices were checked, never that theirs were.
-   */
-  theirPricesChecked: string;
-  /**
-   * When the details about the other tool were read on its own pages (YYYY-MM-DD). Defaults to CHECKED, the date of the
-   * GrowX posts the older pages come from.
-   */
-  detailsChecked?: string;
+  /** When the facts about the other tool were read on its own site (YYYY-MM-DD). One date per page. */
+  factsChecked: string;
+  /** One plain, true sentence shown at the top of the page. */
+  answer: string;
   /** <title>, at most 60 characters with the brand suffix. */
   seoTitle: string;
   /** Meta description, 140-155 characters (scripts/seo-check.mjs wants 140-160, tests/seo.test.ts at most 155). */
@@ -117,7 +105,8 @@ export const alternativePages: AlternativePage[] = [
     name: "Tweet Hunter",
     site: "tweethunter.io",
     pricingUrl: "https://tweethunter.io/pricing",
-    theirPricesChecked: "", // TODO: set after checking their pricing page and filling the price rows
+    factsChecked: FACTS_CHECKED,
+    answer: cheaperAnswer("Tweet Hunter"),
     seoTitle: "Tweet Hunter Alternative for X: GrowX Compared",
     description:
       "Looking for a Tweet Hunter alternative? Compare GrowX on scheduling, AI, growth and price, see what each does well and who should pick which. Try it free.",
@@ -127,29 +116,29 @@ export const alternativePages: AlternativePage[] = [
     blurb: "An X content suite with an inspiration library, compared with a growth extension.",
     keywords: ["Tweet Hunter alternative", "Tweet Hunter alternatives", "Tweet Hunter vs GrowX", "Twitter growth tool", "X scheduler", "GrowX"],
     summary: [
-      "**Tweet Hunter** is an X content suite. It is known for a large library of popular posts to borrow structures from, AI writing, scheduling and automation, all in a web app that connects to your X account and posts from its servers.",
+      "**Tweet Hunter** is an X content suite. It is known for a large library of popular posts to borrow structures from, AI writing, scheduling and automation, all in a web app that connects to your X account and posts for you.",
       "**GrowX** is a Chrome extension for growing on X. It schedules posts and threads, writes with AI on your own computer, and adds what a content suite is not built for: smart auto follow, an AI Reply Assistant, an unfollower tracker and cleanup.",
       "If your main problem is what to write, Tweet Hunter's library is a real strength. If you write fine but too few people see it, GrowX covers more of the daily work that brings new followers.",
     ],
     theyDoWell: [
       "**An inspiration library.** A large collection of popular posts helps when you are stuck for ideas or formats.",
-      "**Writing and scheduling in one web app,** with AI writing help (check which plan includes what).",
-      "**Posting from their servers,** so scheduled posts go out while your computer is off.",
+      "**Writing and scheduling in one web app,** with AI writing help on the Grow and Enterprise plans.",
+      "**Posting through its X app connection,** so scheduled posts go out while your computer is off.",
     ],
     growxDiffers: sharedDiffers,
     table: [
-      { label: "Free plan", them: CHECK_THEIR_SITE, growx: GROWX.free }, // TODO: verify on https://tweethunter.io/pricing
-      { label: "Starting price", them: CHECK_THEIR_SITE, growx: GROWX.price }, // TODO: verify on https://tweethunter.io/pricing
-      { label: "Platform", them: "Web app: an X content suite", growx: GROWX.platform },
-      { label: "Auto follow", them: CHECK_THEIR_SITE, growx: GROWX.follow }, // TODO: verify on https://tweethunter.io/pricing
-      { label: "Scheduler", them: "Yes, posts and threads", growx: GROWX.schedule },
-      { label: "AI writing", them: "Yes; check which plan includes it", growx: GROWX.ai },
-      { label: "Analytics", them: "Yes, post performance", growx: GROWX.analytics },
-      { label: "Unfollower tracking", them: CHECK_THEIR_SITE, growx: GROWX.unfollowers }, // TODO: verify on https://tweethunter.io/pricing
-      { label: "Inspiration library of popular posts", them: "Yes, its best-known feature", growx: "No. 52 templates and an AI writer that works from your niche and voice" },
-      { label: "How it reaches X", them: "Connects to your X account", growx: GROWX.connect },
-      { label: "Posts while your computer is off", them: "Yes, from their servers", growx: GROWX.offline },
-      { label: "Billing", them: "Subscription plans", growx: GROWX.billing },
+      { label: "Free plan", them: "No free plan. Every plan starts with a 7-day free trial", growx: GROWX.free },
+      { label: "Starting price", them: "Discover: $29 a month, or $23 a month billed yearly (Grow $49 or $36, Enterprise $200 or $167)", growx: GROWX.price },
+      { label: "Platform", them: "Web app for X, plus a free sidebar extension for X (Tweet Hunter X)", growx: GROWX.platform },
+      { label: "Auto follow", them: "Not listed on tweethunter.io", growx: GROWX.follow },
+      { label: "Scheduler", them: "Yes, on every plan: posts and threads, plus evergreen tweets", growx: GROWX.schedule },
+      { label: "AI writing", them: "AI Writer on Grow and Enterprise only, not on Discover", growx: GROWX.ai },
+      { label: "Analytics", them: "Yes, on every plan: follower growth, impressions, profile visits and engagement per post", growx: GROWX.analytics },
+      { label: "Unfollower tracking", them: "Not listed on tweethunter.io", growx: GROWX.unfollowers },
+      { label: "Inspiration library of popular posts", them: "Yes, on every plan: its pricing page lists a library of over 12 million viral tweets", growx: "No. 52 templates and an AI writer that works from your niche and voice" },
+      { label: "How it reaches X", them: "You sign in with X and allow its app to post, follow and send DMs for you", growx: GROWX.connect },
+      { label: "Posts while your computer is off", them: "Yes: it posts for you through its X app connection, and evergreen tweets go out while you sleep", growx: GROWX.offline },
+      { label: "Billing", them: "Monthly or yearly plans, with a 30-day refund policy", growx: GROWX.billing },
     ],
     pickThem: [
       "You want a big library of popular posts to borrow ideas and structures from.",
@@ -160,7 +149,7 @@ export const alternativePages: AlternativePage[] = [
     pickGrowx: [
       "Reach is your problem: you want to follow the right people, reply early and see who unfollows.",
       "You would rather keep drafts on your computer and never hand over your X password.",
-      "You want to pay once for a period you choose, with no subscription renewing in the background.",
+      byCard("You want to pay once for a period you choose, with no subscription renewing in the background.", "You want a free plan forever and Premium from a few dollars, by card or prepaid in crypto (crypto plans never renew)."),
       "You work on X from desktop Chrome most days anyway.",
     ],
     sections: [
@@ -180,9 +169,9 @@ export const alternativePages: AlternativePage[] = [
         bullets: ["No tool can promise zero risk on X. Start with the free Slow pace and let GrowX slow down by itself when X shows a warning."],
       },
       {
-        heading: "Scheduling: servers versus your own Chrome",
+        heading: "Scheduling: an X app connection versus your own Chrome",
         paragraphs: [
-          "Tweet Hunter posts from its servers, so a post scheduled for 3 a.m. goes out even with your laptop closed. GrowX posts through your signed-in x.com tab, which keeps your X login on your computer but means Chrome has to be running at the scheduled time.",
+          "Tweet Hunter posts for you through its X app connection, so a post scheduled for 3 a.m. goes out even with your laptop closed. GrowX posts through your signed-in x.com tab, which keeps your X login on your computer but means Chrome has to be running at the scheduled time.",
           "GrowX makes up for it with posting safety and planning: queue slots (09:00, 13:00 and 18:30 by default), a best time to post heat map built from your own posts, a calendar, drafts, a daily cap (20 by default), a 5-minute minimum gap and a pause on any X warning. The free plan keeps up to 10 posts waiting; Premium removes the limit. See the [X post scheduler](/features/twitter-post-scheduler).",
         ],
       },
@@ -230,41 +219,42 @@ export const alternativePages: AlternativePage[] = [
     name: "Hypefury",
     site: "hypefury.com",
     pricingUrl: "https://hypefury.com/pricing",
-    theirPricesChecked: "", // TODO: set after checking their pricing page and filling the price rows
+    factsChecked: FACTS_CHECKED,
+    answer: `Hypefury's pricing page no longer lists X, so for X GrowX is the simpler choice: the Free plan costs ${PRICES.free} and Premium costs ${PRICES.yearly} a year.`,
     seoTitle: "Hypefury Alternative for X (Twitter): GrowX",
     description:
-      "Hypefury no longer supports X. See how GrowX covers its X jobs (queue, evergreen posts, auto-plug) and adds growth tools, with a fair comparison table.",
+      "Hypefury no longer lists X. See how GrowX covers its X jobs (queue, evergreen posts, auto-plug) and adds growth tools, with a fair comparison table.",
     h1: "A Hypefury alternative for X, with growth built in",
     lead:
-      "For X (Twitter), the best Hypefury alternative is GrowX. Hypefury's pricing page says it no longer supports X. GrowX is a Chrome extension that covers its X jobs: a posting queue, evergreen recycling and auto-plug (the last two on Premium). It also adds smart auto follow, analytics and an unfollower tracker, with a free plan forever.",
+      "For X (Twitter), the best Hypefury alternative is GrowX. Hypefury's pricing page no longer lists X among the networks it posts to. GrowX is a Chrome extension that covers its X jobs: a posting queue, evergreen recycling and auto-plug (the last two on Premium). It also adds smart auto follow, analytics and an unfollower tracker, with a free plan forever.",
     blurb: "Hypefury left X. Where your queue, evergreen posts and auto-plugs can go.",
     keywords: ["Hypefury alternative", "Hypefury alternatives", "Hypefury for X", "Hypefury replacement", "evergreen tweets", "auto plug Twitter", "GrowX"],
     summary: [
-      "For years **Hypefury** was a favourite of X creators: it scheduled posts and threads, re-shared your best posts on an evergreen loop and added an auto-plug, a reply with your offer, under posts that took off.",
-      "In 2026 that changed. Hypefury's pricing page now says it no longer supports X, and the networks it lists are Bluesky, Threads, LinkedIn, Instagram and TikTok. The change was noticed in mid-2026, but Hypefury has not published a single cutoff date, so check its site for its current position.",
+      "For years **Hypefury** was a well-known X tool: it scheduled posts and threads, re-shared your best posts on an evergreen loop and added an auto-plug, a reply with your offer, under posts that took off.",
+      "In 2026 that changed. Hypefury's pricing page now lists Instagram, Facebook, Threads, LinkedIn, TikTok and Bluesky, and X appears only as a source for its Sonar listening tool.",
       "If your X routine was built on Hypefury, you need a new home for three jobs: your **posting queue**, your **evergreen posts** and your **auto-plugs**. **GrowX** covers all three (evergreen recycling and auto-plug are on Premium) and adds the growth side Hypefury never had.",
     ],
     theyDoWell: [
-      "**Evergreen posting and auto-plugs** made it a favourite of X creators for years.",
+      "**Evergreen posting and auto-plugs** made it well known on X for years.",
       "**Scheduling posts and threads,** with a queue many people built their whole routine around.",
-      "**Several networks.** Its pricing page lists Bluesky, Threads, LinkedIn, Instagram and TikTok, so it can still fit if you post there.",
+      "**Several networks.** Its pricing page lists Instagram, Facebook, Threads, LinkedIn, TikTok and Bluesky, so it can still fit if you post there.",
     ],
     growxDiffers: sharedDiffers,
     table: [
-      { label: "Free plan", them: CHECK_THEIR_SITE, growx: GROWX.free }, // TODO: verify on https://hypefury.com/pricing
-      { label: "Starting price", them: CHECK_THEIR_SITE, growx: GROWX.price }, // TODO: verify on https://hypefury.com/pricing
-      { label: "Platform", them: "A scheduling tool for Bluesky, Threads, LinkedIn, Instagram and TikTok", growx: GROWX.platform },
-      { label: "Auto follow", them: CHECK_THEIR_SITE, growx: GROWX.follow }, // TODO: verify on https://hypefury.com/pricing
+      { label: "Free plan", them: "No free plan. A 7-day free trial of Creator, no card needed", growx: GROWX.free },
+      { label: "Starting price", them: "Flexible: $6 a month per platform, or $60 a year per platform (Creator $19 a month or $190 a year)", growx: GROWX.price },
+      { label: "Platform", them: "A scheduling tool for Instagram, Facebook, Threads, LinkedIn, TikTok and Bluesky", growx: GROWX.platform },
+      { label: "Auto follow", them: "Not listed on hypefury.com", growx: GROWX.follow },
       { label: "Scheduler", them: "Yes, for the networks it supports; not X", growx: GROWX.schedule },
-      { label: "AI writing", them: CHECK_THEIR_SITE, growx: GROWX.ai }, // TODO: verify on https://hypefury.com/pricing
-      { label: "Analytics", them: "Not for X. BlackMagic, an X analytics tool owned by Hypefury, shut down in July 2026", growx: GROWX.analytics },
-      { label: "Unfollower tracking", them: CHECK_THEIR_SITE, growx: GROWX.unfollowers }, // TODO: verify on https://hypefury.com/pricing
-      { label: "Supports X today", them: "No, per its pricing page", growx: "Yes, X only" },
-      { label: "Evergreen recycling", them: "Known for it on X before; check their site for other networks", growx: "Premium: best posts again every N days (30 by default) with rotating variants, or reposted" },
-      { label: "Auto-plug", them: "Known for it on X before; check their site for other networks", growx: "Premium: a reply with your call to action once a post takes off (50 likes by default)" },
+      { label: "AI writing", them: "Yes: 20 AI posts a month on Flexible, 300 on Creator, 1,000 on Pro", growx: GROWX.ai },
+      { label: "Analytics", them: "For Instagram, Threads and LinkedIn only, not X", growx: GROWX.analytics },
+      { label: "Unfollower tracking", them: "Not listed on hypefury.com", growx: GROWX.unfollowers },
+      { label: "Supports X today", them: "No: X is not among the 6 networks on its pricing page", growx: "Yes, X only" },
+      { label: "Evergreen recycling", them: "Not listed on hypefury.com", growx: "Premium: best posts again every N days (30 by default) with rotating variants, or reposted" },
+      { label: "Auto-plug", them: "Yes, on every plan, for the networks it supports (not X)", growx: "Premium: a reply with your call to action once a post takes off (50 likes by default)" },
     ],
     pickThem: [
-      "You have moved to Bluesky, Threads, LinkedIn, Instagram or TikTok and X is no longer your main network.",
+      "You have moved to Instagram, Facebook, Threads, LinkedIn, TikTok or Bluesky and X is no longer your main network.",
       "You want one scheduler for those networks rather than a tool built only for X.",
       "You already use Hypefury on those networks. Keep it there and use a separate tool, such as GrowX, for X.",
     ],
@@ -319,7 +309,7 @@ export const alternativePages: AlternativePage[] = [
       {
         heading: "If your X analytics went too",
         paragraphs: [
-          "X tools come and go. In July 2026 **BlackMagic**, an X analytics tool owned by Hypefury, shut down as well. Before you move, write down your baseline (followers, typical views and engagement rate, best topics) and list the jobs the old tools did for you.",
+          "X tools come and go. On July 1, 2026, **BlackMagic**, an X analytics tool that had joined Hypefury, shut down as well. Before you move, write down your baseline (followers, typical views and engagement rate, best topics) and list the jobs the old tools did for you.",
           "GrowX Analytics covers post stats, best times, follow-backs and unfollower tracking, and keeps your numbers in Chrome's storage on your computer. Our guide to [Twitter analytics tools](/blog/twitter-analytics-tools) has the full checklist for moving.",
         ],
       },
@@ -348,7 +338,7 @@ export const alternativePages: AlternativePage[] = [
     faq: [
       {
         q: "Does Hypefury still work with X?",
-        a: "Hypefury's pricing page says it no longer supports X and lists Bluesky, Threads, LinkedIn, Instagram and TikTok instead. Check hypefury.com for its current position.",
+        a: "Hypefury's pricing page does not list X. It lists Instagram, Facebook, Threads, LinkedIn, TikTok and Bluesky, and X appears only in its Sonar listening tool.",
       },
       {
         q: "What is the best Hypefury alternative for X?",
@@ -375,7 +365,8 @@ export const alternativePages: AlternativePage[] = [
     name: "Typefully",
     site: "typefully.com",
     pricingUrl: "https://typefully.com/pricing",
-    theirPricesChecked: "", // TODO: set after checking their pricing page and filling the price rows
+    factsChecked: FACTS_CHECKED,
+    answer: cheaperAnswer("Typefully"),
     seoTitle: "Typefully Alternative for X Growth: GrowX Compared",
     description:
       byCard(
@@ -388,28 +379,29 @@ export const alternativePages: AlternativePage[] = [
     blurb: "A writing-first editor for several networks, compared with an X growth extension.",
     keywords: ["Typefully alternative", "Typefully alternatives", "Typefully vs GrowX", "thread writer", "X scheduler", "GrowX"],
     summary: [
-      "**Typefully** is a writing and scheduling app. Its strength is a calm editor built around threads and long posts, with drafts, scheduling and support for several networks besides X. It is a web app that posts from its servers.",
+      "**Typefully** is a writing and scheduling app. Its strength is a calm editor built around threads and long posts, with drafts, scheduling and support for several networks besides X. It is a web app that publishes your scheduled posts for you.",
       "**GrowX** is a Chrome extension built only for X. It has a composer with threads, queue slots and a best time to post, an AI writer that runs on your computer, and growth tools a writing app is not built for: smart auto follow, an AI Reply Assistant, an unfollower tracker and cleanup.",
       "If drafting is the job you want to enjoy, Typefully is a good home for it. If your posts are fine but your audience isn't growing, GrowX covers the work around them.",
     ],
     theyDoWell: [
       "**A writing-first editor** for posts and threads, popular with writers who care about drafting itself.",
       "**Several networks,** so one draft can go to X and other networks.",
-      "**Server-side posting,** so scheduled posts go out while your computer is off.",
+      "**Auto-publishing,** so scheduled drafts go out while your computer is off.",
+      "**Auto-plug, scheduled retweets and replies** on every plan, including Free.",
     ],
     growxDiffers: sharedDiffers,
     table: [
-      { label: "Free plan", them: CHECK_THEIR_SITE, growx: GROWX.free }, // TODO: verify on https://typefully.com/pricing
-      { label: "Starting price", them: CHECK_THEIR_SITE, growx: GROWX.price }, // TODO: verify on https://typefully.com/pricing
-      { label: "Platform", them: "Web app for writing and scheduling, for X and several other networks", growx: GROWX.platform },
-      { label: "Auto follow", them: CHECK_THEIR_SITE, growx: GROWX.follow }, // TODO: verify on https://typefully.com/pricing
-      { label: "Scheduler", them: "Yes, its core: posts and threads", growx: GROWX.schedule },
-      { label: "AI writing", them: "Yes; check which plan includes it", growx: GROWX.ai },
-      { label: "Analytics", them: "Yes, post performance", growx: GROWX.analytics },
-      { label: "Unfollower tracking", them: CHECK_THEIR_SITE, growx: GROWX.unfollowers }, // TODO: verify on https://typefully.com/pricing
-      { label: "How it reaches X", them: "Connects to your X account", growx: GROWX.connect },
-      { label: "Posts while your computer is off", them: "Yes, from their servers", growx: GROWX.offline },
-      { label: "Billing", them: "Subscription plans", growx: GROWX.billing },
+      { label: "Free plan", them: "Yes, $0: 10 posts a month, 1 social set, 1 user, limited media uploads; no AI or X analytics", growx: GROWX.free },
+      { label: "Starting price", them: "Creator: $99 a year (annual billing only). Business: $18 a month per social set, billed yearly", growx: GROWX.price },
+      { label: "Platform", them: "Web app (and a Mac app) for X, Bluesky, LinkedIn, Threads, Mastodon and Substack", growx: GROWX.platform },
+      { label: "Auto follow", them: "Not listed on typefully.com", growx: GROWX.follow },
+      { label: "Scheduler", them: "Yes, on every plan: posts, threads, calendar and queue; 10 posts a month free, 1,000 on Creator, 1,500 on Business", growx: GROWX.schedule },
+      { label: "AI writing", them: "Writing Assistant and Rewrite & Improve on Creator and Business, not on Free", growx: GROWX.ai },
+      { label: "Analytics", them: "X analytics on Creator and Business: detailed metrics, followers per day, profile conversion rate, CSV download", growx: GROWX.analytics },
+      { label: "Unfollower tracking", them: "Not listed on typefully.com", growx: GROWX.unfollowers },
+      { label: "How it reaches X", them: "You connect your X account to Typefully", growx: GROWX.connect },
+      { label: "Posts while your computer is off", them: "Yes: scheduled drafts auto-publish at their scheduled time", growx: GROWX.offline },
+      { label: "Billing", them: "Free plan, or yearly billing (Creator is annual billing only)", growx: GROWX.billing },
     ],
     pickThem: [
       "Writing is the part you want to get better at, and you care about the editor itself.",
@@ -441,7 +433,7 @@ export const alternativePages: AlternativePage[] = [
       {
         heading: "Scheduling and when posts go out",
         paragraphs: [
-          "Typefully posts from its servers, so your computer can be off. GrowX posts through your signed-in x.com tab, so Chrome has to be running at the scheduled time; a post more than 6 hours late is never posted by itself and waits as missed.",
+          "Typefully publishes scheduled drafts for you, so your computer can be off. GrowX posts through your signed-in x.com tab, so Chrome has to be running at the scheduled time; a post more than 6 hours late is never posted by itself and waits as missed.",
           "In return your X login never leaves your computer, and GrowX plans your week from your own numbers: queue slots, a best time to post heat map from your posts and your followers' activity, a calendar, a daily cap and a minimum gap between posts. See the [X post scheduler](/features/twitter-post-scheduler).",
         ],
       },
@@ -481,9 +473,9 @@ export const alternativePages: AlternativePage[] = [
     slug: "circleboom",
     name: "Circleboom",
     site: "circleboom.com",
-    // TODO: confirm the exact pricing page path on circleboom.com; the merged posts only said "see circleboom.com".
-    pricingUrl: "https://circleboom.com",
-    theirPricesChecked: "", // TODO: set after checking their pricing page and filling the price rows
+    pricingUrl: "https://circleboom.com/twitter-management-tool/plans-and-pricing",
+    factsChecked: FACTS_CHECKED,
+    answer: cheaperAnswer("Circleboom"),
     seoTitle: "Circleboom Alternative for X (Twitter): GrowX Compared",
     description:
       "Need a Circleboom alternative? Compare GrowX on auto follow, cleanup, scheduling, analytics and price, and see when Circleboom fits better. Try it free.",
@@ -502,14 +494,14 @@ export const alternativePages: AlternativePage[] = [
       "GrowX",
     ],
     summary: [
-      "**Circleboom** is one of the best-known tools for managing an X (Twitter) account. Its X product is a web app that connects to your account. It helps you search and filter your followers and the accounts you follow, find accounts that don't follow back or look inactive, unfollow them in bulk, see audience analytics and delete old posts. Scheduling is a separate product, Circleboom Publish, which covers several social networks.",
+      "**Circleboom** is one of the best-known tools for managing an X (Twitter) account. Its X product is a web app that connects to your account. It helps you search and filter your followers and the accounts you follow, find accounts that don't follow back or look inactive, unfollow them in bulk, see audience analytics and delete old posts. For scheduling, its X tool has an X Post Planner, and Circleboom Publish is a separate scheduler for several social networks.",
       "**GrowX** is a Chrome extension built around **growing** an X account. Smart auto follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker, an AI Reply Assistant and cleanup sit in one dashboard and one plan, with a free plan forever.",
       "Choose GrowX if you want growth and daily X work in one inexpensive tool on your desktop. Choose Circleboom if you need to work from any device, publish to several networks or manage client accounts as a team.",
     ],
     theyDoWell: [
       "**Cleanup, its best-known feature.** It finds accounts that don't follow back or look fake, inactive or spammy, and unfollows them in bulk. It can also delete old posts.",
       "**Audience search and analytics.** You can find accounts by keywords, location and other criteria, and see breakdowns of your followers and the accounts you follow.",
-      "**Any device.** It is a web app that works in any browser, including on a phone, and it posts from its servers, so your computer can be off.",
+      "**Any device.** It is a web app that works in any browser, including on a phone, with an iPhone app, and scheduled posts go out from your Circleboom outbox, so your computer can be off.",
       "**Several networks and teams.** Circleboom Publish schedules for networks such as Facebook, Instagram and LinkedIn, and Circleboom suits agencies that manage client accounts as a team.",
     ],
     growxDiffers: [
@@ -520,30 +512,30 @@ export const alternativePages: AlternativePage[] = [
       byCard("**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.", "**Simple pricing.** A free plan forever, then Premium monthly, yearly or lifetime: by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews)."),
     ],
     table: [
-      { label: "Free plan", them: CHECK_THEIR_SITE, growx: GROWX.free }, // TODO: verify on Circleboom's pricing page (exact path not confirmed, see pricingUrl)
-      { label: "Starting price", them: CHECK_THEIR_SITE, growx: GROWX.price }, // TODO: verify on Circleboom's pricing page (exact path not confirmed, see pricingUrl)
-      { label: "Platform", them: "Web app that works in any browser, including on a phone", growx: GROWX.platform },
+      { label: "Free plan", them: "Yes: a free plan to try its features on 1 X profile, without Analytics, and lists capped at 20 results", growx: GROWX.free },
+      { label: "Starting price", them: "Limited Plan (deleting posts, plus post planner and AI writer): $12.99 a month billed yearly or $29.99 monthly. Pro (up to 25,000 followers): $23.99 a month billed yearly or $35.99 monthly", growx: GROWX.price },
+      { label: "Platform", them: "Web app that also works in a phone browser, plus an iPhone app (no Android app)", growx: GROWX.platform },
       {
         label: "Auto follow",
-        them: "Search and filters to find accounts by keywords, location and more; the following itself is largely up to you",
+        them: "Yes, on Pro and higher: auto-follows accounts behind new tweets that match your keyword and filters",
         growx: GROWX.follow,
       },
-      { label: "Scheduler", them: "In Circleboom Publish, a separate product for several networks", growx: GROWX.schedule },
-      { label: "AI writing", them: "AI help in its products; check which plan includes it", growx: GROWX.ai },
+      { label: "Scheduler", them: "X Post Planner (queue, bulk scheduling, auto RT) in the Limited plan or as a Pro add-on; Circleboom Publish is a separate scheduler for 10 networks", growx: GROWX.schedule },
+      { label: "AI writing", them: "AI Writer in its X Post Planner (Limited plan, add-on on Pro); unlimited AI Writer on Publish", growx: GROWX.ai },
       {
         label: "Analytics",
-        them: "Audience analytics (breakdowns of your followers and the accounts you follow) and tools to look at your posts",
+        them: "Audience analytics (breakdowns of your followers and the accounts you follow), plus post and video engagement (impressions, likes, reposts, clicks) on Pro and higher",
         growx: GROWX.analytics,
       },
-      { label: "Unfollower tracking", them: CHECK_THEIR_SITE, growx: GROWX.unfollowers }, // TODO: verify on Circleboom's pricing page (exact path not confirmed, see pricingUrl)
+      { label: "Unfollower tracking", them: "Yes, on Pro: Who Unfollowed Me and unfollower alerts, only for accounts with up to 25,000 followers", growx: GROWX.unfollowers },
       {
         label: "Unfollow non-followers and inactive accounts",
-        them: "Yes, its best-known feature, with filters for accounts that look fake, inactive or spammy, and bulk unfollow",
+        them: "Yes, its best-known feature, with filters for accounts that look fake, inactive or spammy, and bulk unfollow (Not Following Back works for accounts up to 300,000 followers)",
         growx: "Cleanup: not following back, or no post for 30, 90, 180 or 365 days. Up to 30 an hour and 200 a day, each account re-checked first. 200 per run free, up to 5,000 at once on Premium",
       },
-      { label: "How it reaches X", them: "Connects to your X account through an app permission (X's official interface for apps)", growx: GROWX.connect },
-      { label: "Posts while your computer is off", them: "Yes, from its servers", growx: GROWX.offline },
-      { label: "Billing", them: "Subscription plans; the X tool and Publish are priced separately", growx: GROWX.billing },
+      { label: "How it reaches X", them: "Connects to your X account; it says it is an official X Enterprise Developer", growx: GROWX.connect },
+      { label: "Posts while your computer is off", them: "Yes: scheduled posts wait in your Circleboom outbox, and RSS auto-posts are checked every 5 minutes", growx: GROWX.offline },
+      { label: "Billing", them: "Monthly or yearly (Elite is yearly only); the X tool and Publish are priced separately", growx: GROWX.billing },
     ],
     pickThem: [
       "You manage X from a phone or tablet most of the time, or on a computer where you can't install Chrome extensions.",
@@ -551,7 +543,7 @@ export const alternativePages: AlternativePage[] = [
       "You need to schedule for several networks, such as Facebook, Instagram or LinkedIn, from one place.",
       "You manage accounts for clients as a team or agency.",
       ...byCard(["You need to pay by card rather than crypto."], []),
-      "You mainly want to search, filter and study your audience, and you prefer to do the following yourself.",
+      "You mainly want to search, filter and study your audience.",
     ],
     pickGrowx: [
       "You want to grow an X account, not only manage it: follow the right people, reply early and see who unfollows.",
@@ -589,7 +581,7 @@ export const alternativePages: AlternativePage[] = [
         paragraphs: [
           "This is the biggest difference. GrowX's [smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, because people who just followed a similar account are active and interested in your topic. Everyone else is ranked by a follow-back score from 1 to 99. On Premium, a **smart score** learns from your own follow-backs. A source leaderboard shows which sources bring followers who stay.",
           "It runs at a human pace. The Slow pace (about 100 follows a day) is free forever; Balanced (about 280 a day), Turbo and X Premium are part of Premium. Random delays, breaks and hourly and daily caps are always on.",
-          "Circleboom's strength is search and filtering: finding accounts by keywords, location and other criteria in its interface. That is useful for research, but the following itself is largely up to you.",
+          "Circleboom's strength is search and filtering: finding accounts by keywords, location and other criteria in its interface. Its Pro plan can also auto-follow the accounts behind new tweets that match your keywords.",
         ],
         bullets: [
           "Any tool that follows accounts for you carries some risk on X, and no tool can promise zero risk. GrowX is built to behave like a careful person: optional warm-up and active hours, a slow-down after any X warning and an emergency stop (Alt+Shift+S).",
@@ -621,16 +613,16 @@ export const alternativePages: AlternativePage[] = [
       {
         heading: "Access, privacy and where it runs",
         paragraphs: [
-          "**Connection.** Circleboom connects to your X account through an app permission and works through X's official interface for apps. GrowX works inside the x.com tab you are already signed in to and never asks for your password.",
+          "**Connection.** Circleboom connects to your X account and says it is an official X Enterprise Developer. GrowX works inside the x.com tab you are already signed in to and never asks for your password.",
           "**Data.** GrowX keeps your settings, queue, history and analytics in your browser's storage, with optional Chrome sync and export. Circleboom, as a web service, stores what it needs on its servers.",
-          "**Devices and accounts.** Circleboom works in any browser, including on a phone. GrowX needs desktop Chrome on Windows, macOS, Linux or ChromeOS. GrowX links 2 X usernames free per account, with a workspace per X account on Premium; Circleboom's plans set how many accounts you can manage.",
+          "**Devices and accounts.** Circleboom works in any browser, including on a phone. GrowX needs desktop Chrome on Windows, macOS, Linux or ChromeOS. GrowX links 2 X usernames free per account, with a workspace per X account on Premium; each Circleboom paid plan covers one X account, and more cost extra as add-ons.",
           "Circleboom is a trademark of its owner. GrowX is an independent product and is not affiliated with or endorsed by Circleboom or X Corp.",
         ],
       },
       {
         heading: "What GrowX costs, in plain numbers",
         paragraphs: [
-          "We don't quote Circleboom's prices here, because they change and differ between plans and products. Circleboom sells subscription plans, and its X tool and Publish are priced separately, so take current prices from its own site.",
+          "On 13 Dec 2026 Circleboom's X tool cost $12.99 a month billed yearly for its Limited Plan and $23.99 a month billed yearly for Pro (accounts up to 25,000 followers), with Publish priced separately from $24.99 a month billed yearly.",
           byCard("Every GrowX Premium plan is **prepaid and does not renew by itself**. When your days run out, you go back to the free plan, and nothing is charged unless you buy again. Payment is in crypto through NOWPayments. Full details are on the [pricing page](/pricing).", "With crypto, every GrowX Premium plan is **prepaid and does not renew by itself**: when your days run out, you go back to the free plan. By card (through Freemius, our reseller), monthly and yearly renew until you cancel, which you can do any time from your dashboard. Full details are on the [pricing page](/pricing)."),
           "Premium includes everything: the Balanced, Turbo and X Premium paces, the smart score, unlimited scheduling, evergreen recycling, GrowX AI, full analytics with the weekly report, follower quality, bulk unfollow and automatic cleanup.",
         ],
@@ -684,7 +676,7 @@ export const alternativePages: AlternativePage[] = [
           "**Buffer:** a scheduler for many social networks with a free plan. A good fit if X is just one of several channels you post to and you mainly need a calendar.",
           "**Typefully:** a writing and scheduling app built around threads and long posts, popular with writers who care about drafting. See [Typefully vs GrowX](/alternatives/typefully).",
           "**Tweet Hunter:** an X content suite known for a large library of popular posts, AI writing, scheduling and automation. See [Tweet Hunter vs GrowX](/alternatives/tweet-hunter).",
-          "**Hypefury** was long known for evergreen reposting and auto-plugs on X, but its pricing page now says it no longer supports X. See [Hypefury vs GrowX](/alternatives/hypefury).",
+          "**Hypefury** was long known for evergreen reposting and auto-plugs on X, but its pricing page no longer lists X. See [Hypefury vs GrowX](/alternatives/hypefury).",
           "**X Pro:** X's own multi-column dashboard (formerly TweetDeck), included with some X Premium tiers. Useful for watching lists and searches and for scheduling from X itself.",
           "**X's built-in tools:** the native composer can schedule posts, and X Premium includes analytics. Fine for occasional use.",
         ],
@@ -721,7 +713,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "Is GrowX cheaper than Circleboom?",
-        a: `Compare a full year for the plans you would really use. GrowX has a free plan forever, and yearly Premium is ${PRICES.yearly} with growth, cleanup, scheduling, analytics and AI in one plan. Circleboom sells subscription plans and prices its X tool and Publish separately, so take its current prices from its own site and follow the steps on this page.`,
+        a: `Yes. GrowX has a free plan forever, and yearly Premium is ${PRICES.yearly} with growth, cleanup, scheduling, analytics and AI in one plan. Circleboom's cheapest paid X plan, Limited, is $12.99 a month billed yearly, and Pro is $23.99 a month billed yearly (prices on its site on 13 Dec 2026).`,
       },
       {
         q: "How much does GrowX cost, and does it renew?",
@@ -750,17 +742,17 @@ export const alternativePages: AlternativePage[] = [
     relatedPosts: ["unfollow-inactive-accounts-twitter", "who-unfollowed-me-on-twitter", "best-twitter-growth-tools"],
     relatedFeatures: ["twitter-auto-follow", "twitter-unfollow-tool", "twitter-post-scheduler"],
   },
-  // PhantomBuster: every detail read on its own pages on 28 Nov 2026 (SEO_CHANGES.md lists the URLs):
+  // PhantomBuster: every detail read on its own pages on 13 Dec 2026 (SEO_CHANGES.md lists the URLs):
   // phantombuster.com/pricing, support.phantombuster.com "What Each PhantomBuster Plan Includes" (updated 23 Oct 2026),
   // "How to Make the Most of Your PhantomBuster Free Trial" (18 May 2026) and "How to Use the Twitter/X Auto Follow"
-  // (3 Jun 2026). Anything those pages do not say is CHECK_THEIR_SITE.
+  // (3 Jun 2026). Anything those pages do not say is "Not listed on phantombuster.com".
   {
     slug: "phantombuster",
     name: "PhantomBuster",
     site: "phantombuster.com",
     pricingUrl: "https://phantombuster.com/pricing",
-    theirPricesChecked: "2026-11-28",
-    detailsChecked: "2026-11-28",
+    factsChecked: FACTS_CHECKED,
+    answer: cheaperAnswer("PhantomBuster"),
     seoTitle: "PhantomBuster Alternative for X Auto Follow: GrowX",
     description:
       "Looking for a PhantomBuster alternative for X? Compare GrowX on auto follow, unfollow, safety and price, and see when PhantomBuster fits better. Try free.",
@@ -785,7 +777,7 @@ export const alternativePages: AlternativePage[] = [
       "**Many platforms in one place.** More than 15 platforms and over 100 automations and workflows, including LinkedIn and Sales Navigator automation.",
       "**Runs in the cloud.** Once a Phantom is launched, it keeps running with your browser closed.",
       "**Chains and schedules.** Launch a Phantom once, on a schedule or right after another one finishes, such as a follower collector feeding Auto Follow.",
-      "**Data out.** Results download as CSV or JSON on paid plans, and integrations include HubSpot and other CRMs, Zapier, Make, n8n and an API.",
+      "**Data out.** Results go to a spreadsheet or a CRM, and integrations include HubSpot and other CRMs, Zapier, Make, n8n and an MCP server.",
     ],
     growxDiffers: [
       "**It picks who to follow.** PhantomBuster's Auto Follow follows the list you bring. GrowX finds the people: the newest followers of accounts in your niche, ranked by a follow-back score, with filters and a source leaderboard. [Auto follow](/features/twitter-auto-follow) explains how.",
@@ -795,18 +787,18 @@ export const alternativePages: AlternativePage[] = [
       byCard("**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.", "**Simple pricing.** A free plan forever, then Premium monthly, yearly or lifetime: by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews)."),
     ],
     table: [
-      { label: "Free plan", them: "A 14-day free trial with no card, then a Free plan: 30 minutes of execution time a month, 1 slot, result files capped at 10 rows", growx: GROWX.free },
-      { label: "Starting price", them: "Start: $69 a month, or $56 a month billed yearly (Grow $159, Scale $439 a month)", growx: GROWX.price },
+      { label: "Free plan", them: "A 14-day free trial with no card (5 slots, 2 hours of execution time), then a Free plan: 30 minutes of execution time a month, 1 slot, exports capped at 10 rows", growx: GROWX.free },
+      { label: "Starting price", them: "Start: $69 a month, or $56 a month billed yearly (Grow $159 or $128, Scale $439 or $352)", growx: GROWX.price },
       { label: "Platform", them: "Cloud automation platform for more than 15 networks, with a browser extension to connect accounts", growx: GROWX.platform },
       {
         label: "Auto follow",
         them: "Auto Follow Phantom: follows the X profile URLs you provide (one link, a Google Sheet, or a CSV on paid plans); its own guide suggests 50 to 80 follows or unfollows a day",
         growx: GROWX.follow,
       },
-      { label: "Scheduler", them: "Schedules when automations run (once, repeatedly or after another Phantom). For posting to X, check its automations list", growx: GROWX.schedule },
-      { label: "AI writing", them: "AI filtering and writing with monthly AI credits on paid plans", growx: GROWX.ai },
-      { label: "Analytics", them: "Extracts data such as profiles and engagement to CSV, JSON or a CRM. For X post analytics, check its site", growx: GROWX.analytics },
-      { label: "Unfollower tracking", them: CHECK_THEIR_SITE, growx: GROWX.unfollowers }, // TODO: confirm on phantombuster.com whether a Phantom tracks unfollowers on X
+      { label: "Scheduler", them: "Twitter Auto Poster schedules and posts your pre-written tweets; any Phantom can run on a schedule", growx: GROWX.schedule },
+      { label: "AI writing", them: "AI filtering and writing on every plan, using AI credits (1k on the trial, 10k a month on Start)", growx: GROWX.ai },
+      { label: "Analytics", them: "Data extraction only (such as Tweet Extractor and Profile Scraper) to a spreadsheet or CRM. An X analytics dashboard is not listed on phantombuster.com", growx: GROWX.analytics },
+      { label: "Unfollower tracking", them: "Not listed on phantombuster.com", growx: GROWX.unfollowers },
       {
         label: "Unfollow non-followers",
         them: "Auto Follow can unfollow, or unfollow only if they don't follow you, for the profile URLs you give it",
@@ -858,7 +850,7 @@ export const alternativePages: AlternativePage[] = [
       {
         heading: "Price: execution time vs. a growth plan",
         paragraphs: [
-          "PhantomBuster's paid plans start at $69 a month (or $56 a month billed yearly) for Start, with Grow at $159 and Scale at $439 a month, each with a set amount of execution time, slots and credits. Its 14-day trial needs no card and moves to a Free plan afterwards. Prices checked on its pricing and help pages on 28 Nov 2026.",
+          "PhantomBuster's paid plans start at $69 a month (or $56 a month billed yearly) for Start, with Grow at $159 ($128 billed yearly) and Scale at $439 ($352 billed yearly), each with a set amount of execution time, slots and credits. Its 14-day trial needs no card and moves to a Free plan afterwards. Prices checked on its pricing and help pages on 13 Dec 2026.",
           `GrowX has a free plan forever and a free ${TRIAL_DAYS}-day Premium trial, then Premium for ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime, ` + byCard("prepaid in crypto", "by card or prepaid in crypto") + ". See [pricing](/pricing) for what each plan includes.",
         ],
       },
@@ -870,7 +862,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "Does PhantomBuster have a free plan?",
-        a: "It has a 14-day free trial with no card, after which the workspace moves to a Free plan with 30 minutes of execution time a month, 1 slot and result files capped at 10 rows, according to its help center on 28 Nov 2026.",
+        a: "It has a 14-day free trial with no card, after which the workspace moves to a Free plan with 30 minutes of execution time a month, 1 slot and result files capped at 10 rows, according to its help center on 13 Dec 2026.",
       },
       {
         q: "How many people does PhantomBuster recommend following per day on X?",
@@ -888,15 +880,15 @@ export const alternativePages: AlternativePage[] = [
     relatedPosts: ["mass-follow-twitter-limits", "best-twitter-growth-tools", "best-chrome-extensions-for-twitter"],
     relatedFeatures: ["twitter-auto-follow", "twitter-list-follow", "twitter-unfollow-tool"],
   },
-  // Fedica: every detail read on its own pages on 28 Nov 2026: fedica.com/signup/ (where fedica.com/pricing redirects),
-  // fedica.com/twitter/who-unfollowed and fedica.com/twitter/tweet-scheduler. Anything else is CHECK_THEIR_SITE.
+  // Fedica: every detail read on its own pages on 13 Dec 2026: fedica.com/signup/ (where fedica.com/pricing redirects),
+  // fedica.com/twitter/who-unfollowed and fedica.com/twitter/tweet-scheduler. Anything else is "Not listed on <domain>".
   {
     slug: "fedica",
     name: "Fedica",
     site: "fedica.com",
-    pricingUrl: "https://fedica.com/pricing",
-    theirPricesChecked: "2026-11-28",
-    detailsChecked: "2026-11-28",
+    pricingUrl: "https://fedica.com/signup/",
+    factsChecked: FACTS_CHECKED,
+    answer: cheaperAnswer("Fedica"),
     seoTitle: "Fedica Alternative for X (Twitter): GrowX Compared",
     description:
       "Need a Fedica alternative? Compare GrowX on auto follow, unfollow tracking, scheduling, analytics and price, and see when Fedica fits better. Try it free.",
@@ -927,10 +919,10 @@ export const alternativePages: AlternativePage[] = [
       { label: "Free plan", them: "Yes: 12 accounts (1 per network), up to 10 scheduled posts at a time, threads, polls and reposts, unlimited drafts", growx: GROWX.free },
       { label: "Starting price", them: "Publish: $10 a month billed yearly, or $15 month to month (Grow $19 or $29, Research $79 or $129)", growx: GROWX.price },
       { label: "Platform", them: "Web platform for 15 networks, including X, Bluesky, Instagram, LinkedIn, Threads and YouTube", growx: GROWX.platform },
-      { label: "Auto follow", them: "Not among the features on its pricing page; Grow helps you find accounts relevant to your community", growx: GROWX.follow },
-      { label: "Scheduler", them: "Free on every plan: posts, threads, polls, replies and reposts, best time to post by region, RSS and API automation", growx: GROWX.schedule },
+      { label: "Auto follow", them: "Not listed on fedica.com", growx: GROWX.follow },
+      { label: "Scheduler", them: "On every plan, free included: posts, threads, polls, replies and reposts; up to 10 waiting free, 100 on Publish, 2,000 on Grow", growx: GROWX.schedule },
       { label: "AI writing", them: "AI to improve your messaging and an AI Optimizer in its publishing tools", growx: GROWX.ai },
-      { label: "Analytics", them: "Engagement metrics, best times to post, follower demographics and, on higher plans, research and listening", growx: GROWX.analytics },
+      { label: "Analytics", them: "Engagement metrics on Publish; follower growth, demographics and best times to post on Grow; research and listening on higher plans", growx: GROWX.analytics },
       { label: "Unfollower tracking", them: "Yes, on the Grow plan or higher: who unfollowed, why (unfollow, deactivation or suspension), dated history and email briefs", growx: GROWX.unfollowers },
       {
         label: "Unfollow non-followers",
@@ -939,7 +931,7 @@ export const alternativePages: AlternativePage[] = [
       },
       { label: "How it reaches X", them: "You connect your X account to Fedica", growx: GROWX.connect },
       { label: "Posts while your computer is off", them: "Yes: Fedica publishes your scheduled posts", growx: GROWX.offline },
-      { label: "Billing", them: "Monthly or yearly plans", growx: GROWX.billing },
+      { label: "Billing", them: "Monthly or yearly plans, minimum one month", growx: GROWX.billing },
     ],
     pickThem: [
       "You publish to several networks, such as Bluesky, LinkedIn or Instagram, not only X.",
@@ -983,7 +975,7 @@ export const alternativePages: AlternativePage[] = [
       {
         heading: "Price",
         paragraphs: [
-          "Fedica's free plan schedules up to 10 posts at a time. Publish is $10 a month billed yearly or $15 month to month, Grow (which adds follower tracking) $19 or $29, and Research $79 or $129. Prices checked on its pricing page on 28 Nov 2026.",
+          "Fedica's free plan schedules up to 10 posts at a time. Publish is $10 a month billed yearly or $15 month to month, Grow (which adds follower tracking) $19 or $29, and Research $79 or $129. Prices checked on its pricing page on 13 Dec 2026.",
           `GrowX has a free plan forever and a free ${TRIAL_DAYS}-day Premium trial, then Premium for ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime, ` + byCard("prepaid in crypto", "by card or prepaid in crypto") + ". See [pricing](/pricing).",
         ],
       },
@@ -999,7 +991,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "Does Fedica have auto follow?",
-        a: "Auto follow was not among the features on Fedica's pricing page when we checked on 28 Nov 2026. Its Grow plan helps you find accounts relevant to your community. GrowX follows people likely to follow you back, at a human pace.",
+        a: "Auto follow is not listed on fedica.com (checked on 13 Dec 2026). Its Grow plan helps you find accounts relevant to your community. GrowX follows people likely to follow you back, at a human pace.",
       },
       {
         q: "Does GrowX post while my computer is off?",
@@ -1013,15 +1005,15 @@ export const alternativePages: AlternativePage[] = [
     relatedPosts: ["who-unfollowed-me-on-twitter", "twitter-analytics-tools", "best-twitter-growth-tools"],
     relatedFeatures: ["twitter-unfollower-tracker", "twitter-analytics", "twitter-auto-follow"],
   },
-  // SocialDog: every detail read on its own pages on 28 Nov 2026: social-dog.net/en/pricing/, help.social-dog.net (Free
-  // Plan overview, plan features, security). Prices are in US dollars and exclude tax. Anything else is CHECK_THEIR_SITE.
+  // SocialDog: every detail read on its own pages on 13 Dec 2026: social-dog.net/en/pricing/, help.social-dog.net (Free
+  // Plan overview, plan features, security). Prices are in US dollars and exclude tax. Anything else is "Not listed on <domain>".
   {
     slug: "socialdog",
     name: "SocialDog",
     site: "social-dog.net",
     pricingUrl: "https://social-dog.net/en/pricing/",
-    theirPricesChecked: "2026-11-28",
-    detailsChecked: "2026-11-28",
+    factsChecked: FACTS_CHECKED,
+    answer: cheaperAnswer("SocialDog"),
     seoTitle: "SocialDog Alternative for X (Twitter): GrowX Compared",
     description:
       "Looking for a SocialDog alternative? Compare GrowX on auto follow, follower management, scheduling, AI and price, and see when SocialDog fits better.",
@@ -1051,9 +1043,9 @@ export const alternativePages: AlternativePage[] = [
     table: [
       { label: "Free plan", them: "Yes, forever: 2 accounts (1 X account), 10 scheduled posts, 2 weeks of analysis, Writing Assist AI, basic follower management; 25 follows and 100 unfollows a day", growx: GROWX.free },
       { label: "Starting price", them: "Personal: $9 a month billed yearly, or $14 month to month, plus tax (7-day free trial on paid plans)", growx: GROWX.price },
-      { label: "Platform", them: "Web service for X, Instagram, Threads, Facebook, YouTube, TikTok and LinkedIn", growx: GROWX.platform },
-      { label: "Auto follow", them: "Follow and unfollow from its follower lists yourself; the Free plan allows 25 follows and 100 unfollows a day", growx: GROWX.follow },
-      { label: "Scheduler", them: "Posts with images and videos, bulk scheduling by CSV on higher plans; 10 scheduled posts free, 30 on Personal, unlimited on Professional", growx: GROWX.schedule },
+      { label: "Platform", them: "Web service with iPhone and Android apps, for X, Instagram, Threads, Facebook, YouTube, TikTok and LinkedIn", growx: GROWX.platform },
+      { label: "Auto follow", them: "You follow and unfollow from its lists yourself: 25 follows and 100 unfollows a day free, 250 and 1,000 on Personal", growx: GROWX.follow },
+      { label: "Scheduler", them: "Posts with images and videos, bulk scheduling by CSV on higher plans; 10 scheduled posts free (1 scheduled thread per account), 30 on Personal, unlimited on Professional", growx: GROWX.schedule },
       { label: "AI writing", them: "Writing Assist AI: text check and post text generation, on every plan", growx: GROWX.ai },
       { label: "Analytics", them: "Post engagement and follower growth, with longer analysis periods and reports on higher plans", growx: GROWX.analytics },
       { label: "Unfollower tracking", them: "Yes: daily follower data showing who followed or unfollowed you and when", growx: GROWX.unfollowers },
@@ -1063,8 +1055,8 @@ export const alternativePages: AlternativePage[] = [
         growx: "Cleanup: not following back, or no post for 30, 90, 180 or 365 days. Up to 30 an hour and 200 a day, each account re-checked first. 200 per run free, up to 5,000 at once on Premium",
       },
       { label: "X accounts", them: "Up to 1 X account on the Free, Personal and Professional plans; Business and Enterprise allow 5 and 10 accounts in total", growx: `2 X accounts free per GrowX account, up to ${MAX_PURCHASED_X_ACCOUNT_SLOTS} extra slots at ${X_ACCOUNT_SLOT_PRICE_LABEL} each, a workspace per account on Premium` },
-      { label: "Posts while your computer is off", them: "Yes: SocialDog publishes your scheduled posts", growx: GROWX.offline },
-      { label: "Billing", them: "Monthly or yearly plans, prices exclude tax", growx: GROWX.billing },
+      { label: "Posts while your computer is off", them: "Yes: SocialDog publishes your scheduled posts and RSS auto-posts", growx: GROWX.offline },
+      { label: "Billing", them: "Monthly or yearly plans, prices exclude tax; pay with a card or by invoice", growx: GROWX.billing },
     ],
     pickThem: [
       "You manage several networks, such as Instagram, TikTok or LinkedIn, next to X.",
@@ -1108,7 +1100,7 @@ export const alternativePages: AlternativePage[] = [
       {
         heading: "Price",
         paragraphs: [
-          "SocialDog's Free plan is free forever. Personal is $9 a month billed yearly or $14 month to month, Professional $49 or $64, Business $149 or $199 and Enterprise $299 or $399, all excluding tax, with a 7-day free trial on paid plans. Prices checked on its English pricing page on 28 Nov 2026.",
+          "SocialDog's Free plan is free forever. Personal is $9 a month billed yearly or $14 month to month, Professional $49 or $64, Business $149 or $199 and Enterprise $299 or $399, all excluding tax, with a 7-day free trial on paid plans. Prices checked on its English pricing page on 13 Dec 2026.",
           `GrowX has a free plan forever and a free ${TRIAL_DAYS}-day Premium trial, then Premium for ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime, ` + byCard("prepaid in crypto", "by card or prepaid in crypto") + ". See [pricing](/pricing).",
         ],
       },
@@ -1124,7 +1116,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "Does SocialDog follow people automatically?",
-        a: "Its follower management lets you follow and unfollow from its lists. Automatic following was not among the features we read on its pricing and help pages on 28 Nov 2026. GrowX finds and follows people for you at a careful pace.",
+        a: "Its follower management lets you follow and unfollow from its lists. Automatic following is not listed on its pricing and help pages (checked on 13 Dec 2026). GrowX finds and follows people for you at a careful pace.",
       },
       {
         q: "Can I manage more than one X account?",

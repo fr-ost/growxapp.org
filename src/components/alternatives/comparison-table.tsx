@@ -1,6 +1,6 @@
 import { RichText } from "@/components/rich-text";
 import type { ComparisonRow } from "@/content/alternatives";
-import { CHECK_THEIR_SITE } from "@/content/compare-shared";
+import { isNotListed } from "@/content/compare-shared";
 
 /**
  * A side-by-side table: the other tool (or doing it by hand) and GrowX. "Check their site" cells are muted, never guessed.
@@ -52,7 +52,7 @@ export function ComparisonTable({
                 {r.label}
               </th>
               <td
-                className={`px-5 py-4 leading-relaxed ${r.them === CHECK_THEIR_SITE ? "italic text-muted" : "text-text-2"} ${s(
+                className={`px-5 py-4 leading-relaxed ${isNotListed(r.them) ? "italic text-muted" : "text-text-2"} ${s(
                   "max-md:block max-md:px-0 max-md:pb-0 max-md:pt-2",
                 )}`}
               >

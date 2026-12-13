@@ -25,7 +25,7 @@ const pct = REFERRAL.commissionBps / 100;
 
 /** The meta description: at most 160 characters (tests/seo.test.ts). */
 export const EARN_DESCRIPTION = `Invite friends to GrowX. They get a ${REFERRAL.friendTrialDays}-day Premium trial. You get ${REFERRAL.rewardDays} Premium days per friend and ${pct}% of what they pay for ${REFERRAL.commissionMonths} months, paid in USDT or USDC.`;
-const EARN_TITLE = "Earn with GrowX: Refer Friends, Get Premium Days and Commission";
+const EARN_TITLE = "Earn with GrowX: Refer Friends for Premium and Commission";
 
 export const metadata = pageMetadata({
   title: EARN_TITLE,

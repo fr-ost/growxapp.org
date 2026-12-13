@@ -14,7 +14,8 @@ import { CwsButton } from "@/components/cws-link";
 import { LinkButton } from "@/components/ui/button";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { TRIAL_DAYS } from "@/config/pricing";
-import { CHECKED, CHECK_THEIR_SITE, GROWX_PRICES_CHECKED, alternativePages, getAlternative } from "@/content/alternatives";
+import { alternativePages, getAlternative } from "@/content/alternatives";
+import { lastModifiedFor } from "@/app/sitemap";
 import { getFeaturePage } from "@/content/feature-pages";
 import { getPost } from "@/content/posts";
 import { pageMetadata } from "@/lib/seo";
@@ -47,6 +48,7 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
   const posts = page.relatedPosts.map((s) => getPost(s)).filter((p): p is NonNullable<typeof p> => !!p);
   const features = page.relatedFeatures.map((s) => getFeaturePage(s)).filter((f): f is NonNullable<typeof f> => !!f);
   const others = alternativePages.filter((a) => a.slug !== page.slug);
+  const updated = lastModifiedFor(path);
 
   return (
     <>
@@ -57,7 +59,7 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
             { name: "Alternatives", path: "/alternatives" },
             { name: `${page.name} alternative`, path },
           ]),
-          webPageLd({ path, name: page.h1, description: page.description, extra: { mentions: { "@type": "Thing", name: page.name } } }),
+          webPageLd({ path, name: page.h1, description: page.description, extra: { mentions: { "@type": "Thing", name: page.name }, ...(updated ? { dateModified: updated } : {}) } }),
           faqLd(page.faq),
         ]}
       />
@@ -76,12 +78,23 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
           </>
         }
       >
-        <p>{page.lead}</p>
+        <p className="font-semibold text-text">{page.answer}</p>
+        <p className="mt-4">{page.lead}</p>
         <p className="mt-4 text-sm text-muted">
           <Link href="/alternatives" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
             All comparisons
           </Link>{" "}
-          · Details about {page.name} last checked {formatPostDate(page.detailsChecked || CHECKED)}. Products change, so check {page.site} too.
+          · {page.name} facts checked on <time dateTime={page.factsChecked}>{formatPostDate(page.factsChecked)}</time> on{" "}
+          <a href={page.pricingUrl} target="_blank" rel="nofollow noopener" className="underline-offset-2 hover:underline">
+            {page.site}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          {updated ? (
+            <>
+              {" "}
+              · Last updated <time dateTime={updated}>{formatPostDate(updated)}</time>
+            </>
+          ) : null}
         </p>
       </PageHero>
 
@@ -119,23 +132,14 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
       <Section className="border-y border-hairline bg-surface-2">
         <Container className="max-w-5xl">
           <SectionHeading eyebrow="Side by side" title={`${page.name} vs GrowX`} center>
-            Where our guides could not confirm a detail, the table says &ldquo;{CHECK_THEIR_SITE}&rdquo; rather than guess. Their own site has
-            the current answer.
+            Every {page.name} fact below comes from {page.site}. Where its site does not say, the table says &ldquo;Not listed on{" "}
+            {page.site}&rdquo; rather than guess.
           </SectionHeading>
           <div className="reveal mt-10">
             <ComparisonTable name={page.name} rows={page.table} caption={`${page.name} and GrowX compared`} />
           </div>
           <p className="mt-4 text-center text-sm text-muted">
-            {page.theirPricesChecked ? (
-              <>
-                Prices checked on <time dateTime={page.theirPricesChecked}>{formatPostDate(page.theirPricesChecked)}</time> ·{" "}
-              </>
-            ) : (
-              <>
-                GrowX prices checked on <time dateTime={GROWX_PRICES_CHECKED}>{formatPostDate(GROWX_PRICES_CHECKED)}</time>. For{" "}
-                {page.name}&apos;s current prices, see{" "}
-              </>
-            )}
+            {page.name} facts checked on <time dateTime={page.factsChecked}>{formatPostDate(page.factsChecked)}</time> · Source:{" "}
             <a
               href={page.pricingUrl}
               target="_blank"
@@ -144,7 +148,7 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
             >
               {page.name} pricing<span className="sr-only"> (opens in a new tab)</span>
             </a>
-            {page.theirPricesChecked ? " · " : ". "}
+            {" · "}
             GrowX details from our{" "}
             <Link href="/whats-new" className="underline-offset-2 hover:underline">
               release notes

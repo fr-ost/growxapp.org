@@ -11,9 +11,9 @@ import { CwsButton } from "@/components/cws-link";
 import { LinkButton } from "@/components/ui/button";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { TRIAL_DAYS, getTier } from "@/config/pricing";
-import { CHECKED, alternativePages } from "@/content/alternatives";
+import { alternativePages } from "@/content/alternatives";
 
-const checkedDates = alternativePages.map((a) => a.detailsChecked || CHECKED).sort();
+const checkedDates = alternativePages.map((a) => a.factsChecked).sort();
 import { getPost } from "@/content/posts";
 import { pageMetadata } from "@/lib/seo";
 import { byCard } from "@/config/payment-copy";
@@ -129,7 +129,9 @@ export default function AlternativesPage() {
       <Section className="pt-12 sm:pt-16">
         <Container>
           <SectionHeading eyebrow="Comparisons" title="Pick the tool you are comparing" center>
-            Details about other tools last checked between {formatPostDate(checkedDates[0])} and {formatPostDate(checkedDates[checkedDates.length - 1])}; each page shows its own date. Products change, so confirm on their own sites.
+            {checkedDates[0] === checkedDates[checkedDates.length - 1]
+              ? `Facts about every other tool were checked on its own site on ${formatPostDate(checkedDates[0])}. Each page links its source.`
+              : `Facts about other tools were checked on their own sites between ${formatPostDate(checkedDates[0])} and ${formatPostDate(checkedDates[checkedDates.length - 1])}. Each page shows its own date and source.`}
           </SectionHeading>
           <ul data-spotlight-group="" className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {alternativePages.map((a, i) => (

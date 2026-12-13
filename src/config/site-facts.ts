@@ -1,3 +1,4 @@
+import { BROWSERS, EDGE_STORE_URL, HAS_EDGE } from "@/config/browsers";
 import { BASE_X_ACCOUNT_SLOTS, TRIAL_DAYS, X_ACCOUNT_SLOT_PRICE_LABEL, formatUsd, getTier, yearlySavings } from "@/config/pricing";
 import { MAX_PURCHASED_X_ACCOUNT_SLOTS } from "@/config/x-account-slots";
 
@@ -22,18 +23,9 @@ export const MIN_CHROME_VERSION = 116;
 /** The Chrome Web Store listing URL and every UTM link are built in src/lib/cws.ts (CWS_URL, cwsUrl). */
 export { CWS_URL } from "@/lib/cws";
 
-/**
- * The Microsoft Edge Add-ons listing. Empty until the owner pastes the live URL here (or sets
- * NEXT_PUBLIC_EDGE_STORE_URL). While it is empty the site says "Chrome" only and shows no Edge button; once it is set,
- * every "Add to Chrome" button gets an "Add to Edge" button, the copy says "Chrome and Microsoft Edge", and the JSON-LD
- * and /llms.txt list Edge too.
- */
-const EDGE_STORE_URL_DEFAULT = "";
-export const EDGE_STORE_URL = ((process.env.NEXT_PUBLIC_EDGE_STORE_URL ?? "").trim() || EDGE_STORE_URL_DEFAULT).replace(/\/$/, "");
-export const HAS_EDGE = EDGE_STORE_URL.length > 0;
+/** The Edge Add-ons listing (empty until it is live) and "Chrome" or "Chrome and Microsoft Edge": see browsers.ts. */
+export { BROWSERS, EDGE_STORE_URL, HAS_EDGE };
 
-/** "Chrome" or "Chrome and Microsoft Edge", for copy. */
-export const BROWSERS = HAS_EDGE ? "Chrome and Microsoft Edge" : "Chrome";
 /** schema.org operatingSystem. */
 export const OPERATING_SYSTEM = HAS_EDGE ? "Chrome, Microsoft Edge" : "Chrome";
 /** schema.org softwareRequirements and the short requirement line in copy. */

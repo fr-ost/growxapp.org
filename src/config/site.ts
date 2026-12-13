@@ -1,4 +1,4 @@
-import { BROWSERS } from "@/config/site-facts";
+import { BROWSERS } from "./browsers";
 
 const trim = (v: string | undefined) => (v ?? "").trim();
 

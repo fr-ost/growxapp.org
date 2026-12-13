@@ -8,7 +8,8 @@
  * Fails (exit 1) on any indexable page with: a missing or duplicate title or description, a title over 60
  * characters, a description outside 140-160 characters, an <img> without descriptive alt text, not exactly one <h1>, a skipped heading level, a missing or wrong canonical, invalid JSON-LD,
  * review/rating markup, an FAQPage whose questions are not visible on the page, or an @id reference that resolves to
- * nothing. Also fails when a sitemap URL has no prerendered page, or the 404 page has the wrong title.
+ * nothing. Also fails when a sitemap URL has no page, or the 404 page has the wrong title. Sitemap pages that render per
+ * request (no prerendered HTML) are fetched from a running `next start` (BASE_URL, default http://localhost:3000).
  */
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -181,9 +182,26 @@ const descriptions = new Map();
 const indexable = new Set();
 let softwareDefinedOnAnyPage = false;
 
-for (const file of files) {
-  const route = routeOf(file);
-  const html = readFileSync(file, "utf8");
+const pages = files.map((file) => ({ route: routeOf(file), html: readFileSync(file, "utf8") }));
+
+// Sitemap pages that render per request (force-dynamic, such as /earn) have no prerendered HTML. Fetch them from a
+// running server (`next start`, BASE_URL or http://localhost:3000) so they get the same checks.
+const sitemapPath = join(APP, "sitemap.xml.body");
+if (existsSync(sitemapPath)) {
+  const prerendered = new Set(pages.map((p) => p.route));
+  const missing = [...readFileSync(sitemapPath, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(SITE, "") || "/").filter((r) => !prerendered.has(r));
+  const base = process.env.BASE_URL ?? "http://localhost:3000";
+  for (const route of missing) {
+    try {
+      const res = await fetch(base + route);
+      if (res.ok) pages.push({ route, html: await res.text() });
+    } catch {
+      warn(route, `server-rendered page not checked: start the server (next start) or set BASE_URL`);
+    }
+  }
+}
+
+for (const { route, html } of pages) {
   const robots = meta(html, "name", "robots") ?? "";
   const title = decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "").trim();
 
@@ -248,7 +266,7 @@ if (existsSync(sitemapFile)) {
   const urls = [...readFileSync(sitemapFile, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   for (const u of urls) {
     const route = u.replace(SITE, "") || "/";
-    if (!indexable.has(route)) fail(route, "in the sitemap but not a prerendered indexable page");
+    if (!indexable.has(route)) fail(route, "in the sitemap but not an indexable page (server-rendered pages need next start running)");
   }
   for (const r of indexable) if (!urls.includes(`${SITE}${r === "/" ? "" : r}`)) warn(r, "indexable page missing from the sitemap");
   const lastmods = [...readFileSync(sitemapFile, "utf8").matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);

@@ -144,6 +144,31 @@ export default function FeaturedPage() {
                 eleven more tools, such as an account watcher, a mention monitor and an export center.
               </p>
             </section>
+
+            <section aria-labelledby="how-to-try">
+              <h2 id="how-to-try" className="text-2xl font-extrabold tracking-tight text-text">How to try GrowX</h2>
+              <p className="mt-3">
+                Install the extension from the store, open x.com in the same browser profile and finish the short setup wizard. The free plan works right away and never
+                expires. Create a free account on this site and every Premium feature unlocks for {TRIAL_DAYS} days, with no credit card. When the trial ends you simply go back
+                to the free plan.
+              </p>
+            </section>
+
+            <section aria-labelledby="for-editors">
+              <h2 id="for-editors" className="text-2xl font-extrabold tracking-tight text-text">For editors and directories</h2>
+              <p className="mt-3">
+                If you list or review tools for X, the{" "}
+                <Link href="/press" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
+                  fact sheet
+                </Link>{" "}
+                has the short description, logos and the facts above in one place. Please describe GrowX as a {BROWSERS} extension for growing an X (Twitter) account, and
+                use the store name exactly as written. For anything else, use the{" "}
+                <Link href="/contact" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
+                  contact page
+                </Link>
+                .
+              </p>
+            </section>
           </div>
 
           <p className="mt-10 text-center text-sm text-text-2">

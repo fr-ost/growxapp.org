@@ -128,6 +128,20 @@ export default function UseCasesPage() {
             </IntentLink>{" "}
             covers the basics for every account.
           </p>
+          <h2 className="pt-4 text-2xl font-extrabold tracking-tight text-text sm:text-3xl">The routine every plan shares</h2>
+          <p>
+            The plans differ in their sources, their pace and what to post, but the weekly routine is the same. It takes a few minutes a day once it is set up.
+          </p>
+          <ol className="list-decimal space-y-2 pl-6 marker:font-semibold marker:text-accent">
+            <li>Pick three to five source accounts in your niche, or press Find sources for me, and let auto follow work through their newest followers at a careful pace.</li>
+            <li>Fill your queue slots for the week in one sitting, so a post goes out at your best times even on busy days.</li>
+            <li>Reply early to a few fresh posts from bigger accounts in your niche each day. Good replies bring profile visits.</li>
+            <li>Once a week, read your analytics and the follower tracker. Keep the sources and post types that bring followers who stay.</li>
+          </ol>
+          <p>
+            Start on the free Slow pace, raise it only after a few clean days and stop for the day if X shows a warning. The plans never promise a follower count, because no
+            tool can.
+          </p>
         </Container>
       </Section>
       <Section className="bg-surface-2">
