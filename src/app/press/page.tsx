@@ -89,7 +89,7 @@ export default function PressPage() {
     { label: "Launched", value: site.launchDate ? formatPostDate(site.launchDate) : "", show: !!site.launchDate },
     { label: "Platforms", value: "Desktop Chrome 116 or newer, on Windows, macOS, Linux and ChromeOS. Chrome must be running for scheduled posts and the autopilot." },
     { label: "Languages", value: `${LANGUAGES.length} languages in the extension: ${LANGUAGES.map((l) => l.english).join(", ")}. It picks the browser's language.` },
-    { label: "Main features", value: "Smart auto follow, List follow, a post and thread scheduler, the GrowX AI writer, the AI Reply Assistant, analytics with a Growth Score and Audience, an unfollower tracker and cleanup, plus All Tools: eleven tools for watching accounts, mentions, exports, follower cleanup, deleting old posts, X Lists, bookmarks and giveaways." },
+    { label: "Main features", value: "Smart auto follow, List follow, Auto follow back, New follower DM, a post and thread scheduler, the GrowX AI writer, the AI Reply Assistant, analytics with a Growth Score and Audience, an unfollower tracker and cleanup, plus All Tools: eleven tools for watching accounts, mentions, exports, follower cleanup, deleting old posts, X Lists, bookmarks and giveaways." },
     { label: "Free plan", value: PLAN_SUMMARY.FREE },
     {
       label: "Premium",
@@ -99,7 +99,7 @@ export default function PressPage() {
         </>
       ),
     },
-    { label: "How the AI works", value: "GrowX AI (Premium) runs on your computer with the AI model built into Chrome. There is no API key, and drafts are not sent to GrowX." },
+    { label: "How the AI works", value: "GrowX AI (Premium) runs on your computer with the AI model built into Chrome by default, with no API key. You can pick OpenAI with your own API key instead. Drafts are never sent to GrowX." },
     { label: "Privacy", value: <>GrowX works inside the x.com tab you are already signed in to and never asks for your X password. Your queue, history and analytics stay in your browser. <Link href="/privacy" className={linkCls}>Privacy policy</Link></> },
     { label: "Safety", value: "A human pace: random delays, breaks, hourly and daily caps, a slow-down after any warning from X and an emergency stop. Safety is never paywalled. No tool can promise zero risk." },
     { label: "Support", value: <a href={`mailto:${site.supportEmail}`} className={linkCls}>{site.supportEmail}</a> },

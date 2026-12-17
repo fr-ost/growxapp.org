@@ -76,6 +76,20 @@ export default function PrivacyPage() {
         your email or password, tokens, cookies, links or the pages you visit. Until you answer, feature-usage events wait on your computer only
         (at most 3 days); &ldquo;No thanks&rdquo; deletes them unsent. Turning either setting off stops sending and deletes anything waiting.
       </p>
+      <h2>GrowX AI with OpenAI (optional, since version 2.6.1)</h2>
+      <p>
+        By default GrowX AI uses the AI model built into the browser, on your computer, and sends nothing anywhere. If you choose OpenAI in the
+        extension&apos;s Settings and add your own OpenAI API key, each request you start goes from the extension straight to OpenAI
+        (api.openai.com) with your key: the topic or text you asked about, the post you are replying to, and your niche and voice settings.
+        OpenAI handles it under its own terms and privacy policy and bills your OpenAI account. None of it goes to GrowX or this website. Your key
+        stays in the extension&apos;s own storage on your computer, is only sent to OpenAI, and is never synced or included in a backup.
+      </p>
+      <h2>New follower DM and Auto follow back (since versions 2.6.2 and 2.6.3)</h2>
+      <p>
+        These are off until you turn them on in the extension. Your welcome message, the people GrowX messaged or followed back, and these
+        settings stay in your browser. Messages and follow-backs go from your own X account through x.com in your browser. Nothing about them
+        is sent to GrowX or this website.
+      </p>
       <h2>TwitterScore (removed in version 2.5.2)</h2>
       <p>
         Version 2.5.1 of the extension could show your own account&apos;s TwitterScore (from twitterscore.io) on its Home page, sending only your

@@ -309,7 +309,7 @@ export const profilePosts: Post[] = [
             "**Posting safety**: a daily post cap (20 by default), a minimum gap of 5 minutes between posts and a pause on any X warning.",
             "**Emergency stop**: press **Alt+Shift+S** to stop everything at once.",
           ),
-          p("GrowX never sends DMs, and it never replies to or likes other people's posts by itself. The [Twitter auto follow](/features/twitter-auto-follow) page lists every safety setting, and the guides to [X follow limits](/blog/mass-follow-twitter-limits) and [bulk following safely](/blog/mass-follow-twitter-limits) explain the paces in detail."),
+          p("GrowX never replies to or likes other people's posts by itself, and the only direct message GrowX sends is your own welcome to new followers, if you turn on [New follower DM](/features/twitter-auto-dm). The [Twitter auto follow](/features/twitter-auto-follow) page lists every safety setting, and the guides to [X follow limits](/blog/mass-follow-twitter-limits) and [bulk following safely](/blog/mass-follow-twitter-limits) explain the paces in detail."),
           note("No tool can promise zero risk on X. GrowX lowers the chance of tripping limits, but you remain responsible for following X's rules."),
         ],
       },

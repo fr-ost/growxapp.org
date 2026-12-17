@@ -48,6 +48,9 @@ export const JOB_SLUGS = [
   "twitter-bookmarks-manager",
   "twitter-giveaway-picker",
   "twitter-circle-generator",
+  // New follower DM (2.6.2) and Auto follow back (2.6.3): content in job-pages-tools.ts.
+  "twitter-auto-follow-back",
+  "twitter-auto-dm",
 ] as const;
 export type JobSlug = (typeof JOB_SLUGS)[number];
 

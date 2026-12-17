@@ -698,11 +698,11 @@ export const strategyPosts: Post[] = [
           p("GrowX keeps your ideas next to the tools that publish them, in the **AI Creator Studio** of its dashboard:"),
           ul(
             "**52 built-in templates** for hooks, threads, lists, stories and more, plus your own templates for structures you reuse.",
-            "**GrowX AI** (Premium) drafts a post from a topic, suggests alternative hooks, improves a draft and shapes long drafts into threads. It runs on your computer with the AI model built into Chrome, nothing is sent to GrowX, and it uses {placeholders} instead of inventing facts. See the [AI tweet writer](/features/ai-tweet-writer) page.",
+            "**GrowX AI** (Premium) drafts a post from a topic, suggests alternative hooks, improves a draft and shapes long drafts into threads. It runs on your computer with the AI model built into Chrome (or with OpenAI and your own API key, if you pick it), nothing is sent to GrowX, and it uses {placeholders} instead of inventing facts. See the [AI tweet writer](/features/ai-tweet-writer) page.",
             "**Drafts** for half-finished ideas, and a **calendar** to see the week at a glance.",
             "**Queue slots** in the [post scheduler](/features/twitter-post-scheduler): add a post and it goes out in the next free slot. The free plan keeps up to 10 posts waiting at once; Premium is unlimited.",
           ),
-          p("If Chrome's built-in model is not available on your computer, the AI buttons fall back to templates. For more on writing with AI, read about the [AI tweet writer](/features/ai-tweet-writer)."),
+          p("If Chrome's built-in model is not available on your computer and you haven't added an OpenAI key, the AI buttons fall back to templates. For more on writing with AI, read about the [AI tweet writer](/features/ai-tweet-writer)."),
         ],
       },
       {

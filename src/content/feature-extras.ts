@@ -55,7 +55,7 @@ export const MANUAL_COMPARISONS: Record<FeatureSlug, ManualComparisonRow[]> = {
     { task: "Find fresh posts to reply to", byHand: "Refresh timelines and hope you are early.", growx: "Posts younger than 120 minutes from your sources, VIPs and accounts you add, ranked by freshness." },
     { task: "Write the reply", byHand: "Write each one from scratch.", growx: "GrowX AI drafts a reply in your tone and length (Premium). You approve every one." },
     { task: "Avoid weak replies", byHand: "Check each reply yourself.", growx: "No repeat of a reply from the last 14 days, no placeholders, nothing over 280 characters, a warning on generic text." },
-    { task: "Stay in control", byHand: "You press Reply.", growx: "Nothing goes out until you press the button. GrowX never replies by itself and never sends DMs." },
+    { task: "Stay in control", byHand: "You press Reply.", growx: "Nothing goes out until you press the button. GrowX never replies by itself." },
   ],
   "twitter-list-follow": [
     { task: "Follow a list of accounts", byHand: "Open each profile and press Follow.", growx: "Paste names, @mentions or x.com links, or drop a CSV or TXT file; GrowX follows them in order." },
@@ -140,7 +140,7 @@ export const SAFETY: Record<FeatureSlug, SafetyBlock> = {
   "twitter-reply-targets": {
     question: "Is the GrowX AI Reply Assistant safe to use?",
     points: [
-      "You approve every reply. GrowX never replies by itself and never sends DMs.",
+      "You approve every reply. GrowX never replies by itself.",
       "Approved replies go out one at a time, 45 to 90 seconds apart, up to 10 at once and 80 a day. GrowX stops by itself when X asks for a break.",
       "Each reply is checked first: no repeat of a reply from the last 14 days, no placeholders left, nothing over 280 characters, and a warning on generic text.",
       "AI drafts (Premium) are written on your computer with the AI model built into Chrome.",

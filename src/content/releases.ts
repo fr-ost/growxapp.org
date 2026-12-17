@@ -19,6 +19,72 @@ export { CURRENT_VERSION, LANGUAGES } from "@/config/site-facts";
 
 export const releases: Release[] = [
   {
+    version: "2.6.3",
+    date: "2026-12-17",
+    title: "Follow back new followers automatically",
+    intro: "Turn on Auto follow back in Settings and GrowX follows back people who follow you, one at a time, at a safe pace.",
+    groups: [
+      {
+        title: "New",
+        items: [
+          "Auto follow back: GrowX follows back people who follow you, from your X account, turned on in Settings. [See auto follow back](/features/twitter-auto-follow-back)",
+          "Safe by default: one at a time, 1 to 3 minutes apart, at most 15 an hour and your daily number (50 unless you change it), and every follow-back counts toward your daily follow limit",
+          "Your never-follow list, accounts you already follow and accounts that look like bots are skipped, nobody is followed back twice, and any warning from X stops it until you resume",
+          "With New follower DM on too, one check for new followers feeds both: the follow-back first, then your message",
+        ],
+      },
+    ],
+  },
+  {
+    version: "2.6.2",
+    date: "2026-12-13",
+    title: "A welcome message for new followers",
+    intro: "Write your own welcome message and GrowX sends it to people who follow you, one at a time, a few minutes after each follow.",
+    groups: [
+      {
+        title: "New",
+        items: [
+          "New follower DM: your own welcome message to people who follow you, from your X account, turned on in Settings. [See New follower DM](/features/twitter-auto-dm)",
+          "Up to 3 versions take turns, with each person's name filled in, a preview and an example to start from",
+          "Safe by default: one message at a time, at most 6 an hour and your daily number (20 unless you change it), never next to a follow, and nobody gets two",
+          "People you already talk to, closed messages and accounts that look like bots are skipped, and any warning from X stops it until you resume",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "Switching to another X account on x.com is picked up right away",
+          "Number fields no longer cover their unit in right-to-left languages",
+        ],
+      },
+    ],
+  },
+  {
+    version: "2.6.1",
+    date: "2026-12-05",
+    title: "OpenAI as an AI engine, and one x.com tab",
+    intro: "GrowX AI can now write with OpenAI and your own API key, and x.com tabs no longer pile up while the autopilot runs.",
+    groups: [
+      {
+        title: "New",
+        items: [
+          "AI engine: GrowX AI writes with the browser's on-device model or with OpenAI and your own API key, on Write, AI Reply Assistant and Settings. [See GrowX AI](/features/ai-tweet-writer)",
+          "Your OpenAI key stays in this browser, is only sent to OpenAI, and is checked before it's saved",
+          "Refer and earn: invite people to GrowX from the sidebar, the page footer or the popup. [See how to earn](/earn)",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "x.com tabs no longer pile up while the autopilot runs: GrowX keeps one tab of its own and wakes it up instead of opening more",
+          "A banner offers to close extra pinned x.com tabs left from before",
+          "The free Premium trial shows as 14 days everywhere, as on growxapp.org",
+          "In some languages the popup's buttons and tiles no longer cut off their words",
+        ],
+      },
+    ],
+  },
+  {
     version: "2.6.0",
     date: "2026-12-03",
     title: "Eleven tools in one place with All Tools",

@@ -180,6 +180,16 @@ export const faqGroups: FaqGroup[] = [
         a: "Common reasons: you reached the daily or hourly cap, you are outside your active hours, X refused a follow (GrowX then rests and tries again a few hours later), X showed a warning, or you were signed out. The popup shows the current state and when it will continue.",
         more: { href: "/tools/twitter-follower-ratio-calculator", label: "Check your following limit" },
       },
+      {
+        q: "Can GrowX follow back my new followers automatically?",
+        a: "Yes, since version 2.6.3, for free. Turn on Auto follow back in Settings and GrowX follows back people who follow you from then on, one at a time, 1 to 3 minutes apart, at most 15 an hour and 50 a day unless you change it. Every follow-back counts toward your daily follow limit, and bots and your never-follow list are skipped.",
+        more: { href: "/features/twitter-auto-follow-back", label: "Auto follow back" },
+      },
+      {
+        q: "Can GrowX send a welcome DM to new followers?",
+        a: "Yes, since version 2.6.2, for free. Write your own message in Settings > New follower DM and turn it on. GrowX sends it from your X account to people who follow you from then on, one at a time, at most 6 an hour and 20 a day unless you change it. Nobody gets two, and GrowX never messages people who don't follow you.",
+        more: { href: "/features/twitter-auto-dm", label: "New follower DM" },
+      },
     ],
   },
   {
@@ -201,12 +211,12 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Where does GrowX AI run?",
-        a: "On your own computer, using the AI model built into Chrome. Your drafts are not sent to GrowX and there is no API key. GrowX AI is a Premium feature.",
+        a: "On your own computer by default, using the AI model built into Chrome, with no API key. Since version 2.6.1 you can pick OpenAI in Settings > AI writer instead, with your own API key; then your request goes to OpenAI and OpenAI bills you. Your drafts are never sent to GrowX. GrowX AI is a Premium feature.",
         more: { href: "/features/ai-tweet-writer", label: "GrowX AI writer" },
       },
       {
         q: "Why are the GrowX AI buttons not working?",
-        a: "GrowX AI needs a recent desktop Chrome with enough memory and disk space, and Chrome downloads its built-in model once. Until the model is available, the AI buttons fall back to templates and the plain thread splitter.",
+        a: "GrowX AI needs a recent desktop Chrome with enough memory and disk space, and Chrome downloads its built-in model once. Until the model is available, the AI buttons fall back to templates and the plain thread splitter. You can also pick OpenAI with your own API key in Settings > AI writer.",
       },
       {
         q: "What is the AI Reply Assistant?",
@@ -215,7 +225,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Does GrowX post, reply or send messages by itself?",
-        a: "No. Only what you schedule goes out at the time you chose. You read and approve every reply: you send it yourself, or approve several and press Send approved, and GrowX sends them one at a time, 45 to 90 seconds apart. With the reply buttons on X, you press X's own Reply button. Likes are only sent when you press the button, and GrowX never sends direct messages.",
+        a: "Only what you set up. Posts go out at the time you schedule. You read and approve every reply: you send it yourself, or approve several and press Send approved, and GrowX sends them one at a time, 45 to 90 seconds apart. With the reply buttons on X, you press X's own Reply button. Likes are only sent when you press the button. The only direct message GrowX sends is your own welcome to people who newly follow you, if you turn on New follower DM in Settings: one at a time, at most 6 an hour.",
       },
     ],
   },
@@ -351,11 +361,11 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "Do I need to give GrowX my X password?",
-        a: "No. GrowX works through the x.com session that is already signed in to your Chrome browser. It never asks for, sees or stores your X password, and it does not use X OAuth or API keys.",
+        a: "No. GrowX works through the x.com session that is already signed in to your Chrome browser. It never asks for, sees or stores your X password, and it does not use X OAuth or X API keys.",
       },
       {
         q: "Where is my data stored?",
-        a: "Your settings, sources, queue, posts, history and analytics are stored in your browser. GrowX does not upload your X data, and the tools in All Tools (watch lists, the mention inbox, exports) keep what they find in your browser too. Optional Chrome sync uses Chrome's own sync storage, and you can export a backup file at any time.",
+        a: "Your settings, sources, queue, posts, history and analytics are stored in your browser. GrowX does not upload your X data, and the tools in All Tools (watch lists, the mention inbox, exports) keep what they find in your browser too. Optional Chrome sync uses Chrome's own sync storage, and you can export a backup file at any time. If you pick OpenAI for GrowX AI, the text you ask about goes to OpenAI with your own key, never to GrowX.",
         more: { href: "/privacy", label: "Privacy policy" },
       },
       {

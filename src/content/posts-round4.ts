@@ -321,7 +321,7 @@ export const round4Posts: Post[] = [
       { q: "Do Twitter engagement groups work?", a: "They can make a post look busier for a short time, but the engagement comes from the wrong people, X's rules on platform manipulation cover coordinated engagement, and your analytics stop reflecting your real audience." },
       { q: "Are engagement pods against X's rules?", a: "X's platform manipulation and spam policy covers coordinated activity meant to artificially inflate engagement. Groups built around trading likes and replies fall into that area, and accounts involved risk limits." },
       { q: "What is the fastest real way to get engagement on X?", a: "Reply early and thoughtfully to popular posts in your niche, post when your followers are online, and write posts that invite a response." },
-      { q: "Does GrowX like or reply automatically?", a: "No. Replies and likes from GrowX's AI Creator Studio are only sent when you press the button, and GrowX never sends direct messages." },
+      { q: "Does GrowX like or reply automatically?", a: "No. Replies and likes from GrowX's AI Creator Studio are only sent when you press the button, and the only direct message GrowX sends is your own welcome to new followers, if you turn on New follower DM." },
     ],
   },
   {

@@ -1,4 +1,5 @@
 import { featurePages } from "@/content/feature-pages";
+import { jobPages } from "@/content/job-pages";
 import { releases } from "@/content/releases";
 import { getPost } from "@/content/posts";
 import { PLAN_SUMMARY } from "@/config/pricing";
@@ -34,6 +35,9 @@ const TOP_GUIDES = [
   "twitter-algorithm-explained",
   "twitter-analytics-guide",
 ];
+
+/** Job pages for features new since 2.6.0 that have no pillar page of their own, listed under Features. */
+const NEW_FEATURE_PAGES = ["twitter-auto-follow-back", "twitter-auto-dm"];
 
 /** The 10 most useful pages, in order. */
 const KEY_PAGES: [string, string][] = [
@@ -84,13 +88,15 @@ export function GET() {
     "",
     "## Safety and privacy",
     "- Runs in your own signed-in x.com tab. It never asks for your X password and does not use X OAuth.",
-    "- Your queue, history and analytics stay in your browser. GrowX AI runs on your computer with the AI model built into Chrome: no API key, drafts are not sent to GrowX.",
+    "- Your queue, history and analytics stay in your browser. GrowX AI runs on your computer with the AI model built into Chrome by default (no API key). You can pick OpenAI with your own API key instead; then your request goes to OpenAI. Drafts are never sent to GrowX.",
     "- Human pace: random delays, breaks, hourly and daily caps, a slow-down after any X warning and an emergency stop. Safety is never paywalled.",
+    "- Replies and likes are only sent when you press the button. The only direct message GrowX sends is your own welcome to people who follow you, and only if you turn on New follower DM.",
     "- Background jobs run only while the browser is open and you are signed in to x.com; any warning from X pauses them all.",
     "- GrowX is independent and not affiliated with or endorsed by X Corp. No tool can promise zero risk.",
     "",
     "## Features",
     ...featurePages.map((f) => `- [${f.nav}](${site.url}/features/${f.slug}): ${f.blurb}`),
+    ...jobPages.filter((j) => NEW_FEATURE_PAGES.includes(j.slug)).map((j) => `- [${j.nav}](${site.url}/features/${j.slug}): ${j.blurb}`),
     "",
     "## Key pages",
     ...KEY_PAGES.map(([label, path]) => `- [${label}](${site.url}${path === "/" ? "/" : path})`),

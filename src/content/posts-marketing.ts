@@ -867,7 +867,7 @@ export const marketingPosts: Post[] = [
             "**People:** tag members with the Community's name, add notes about what you talked about, and use VIP and watch flags. With **VIP alerts** (Premium), you get a notification when a VIP posts.",
             "**X Lists and source profiles:** put members you like in an X List, as explained in our [Twitter Lists guide](/blog/twitter-lists-guide). On Premium, [smart auto follow](/features/twitter-auto-follow) can use X Lists as a source, and any account in your niche can be a source profile whose newest followers GrowX follows at a paced, human speed.",
           ),
-          note("GrowX never sends DMs. " + SAFETY_NOTE),
+          note("The only direct message GrowX sends is your own welcome to new followers, if you turn on New follower DM. " + SAFETY_NOTE),
         ],
       },
       {

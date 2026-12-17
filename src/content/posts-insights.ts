@@ -455,8 +455,8 @@ export const insightPosts: Post[] = [
           ul(
             "It collects **fresh posts**, by default younger than 120 minutes, from your source profiles, your VIPs and any accounts you add.",
             "It ranks them by **freshness and how fast they are taking off**, so posts picking up speed rise to the top while there is still time to reply early.",
-            "You can **reply and like from GrowX**, but only when you press the button. GrowX never replies by itself: you approve every reply, and GrowX does not send DMs.",
-            "**AI reply drafts (Premium)** come from GrowX AI in the tone, length and approach you pick, using the AI model built into Chrome on your own computer. Treat them as a starting point and make the final reply your own.",
+            "You can **reply and like from GrowX**, but only when you press the button. GrowX never replies by itself: you approve every reply, and the only direct message GrowX sends is your own welcome to new followers, if you turn on [New follower DM](/features/twitter-auto-dm).",
+            "**AI reply drafts (Premium)** come from GrowX AI in the tone, length and approach you pick, using the AI model built into Chrome on your own computer, or OpenAI with your own API key if you pick it. Treat them as a starting point and make the final reply your own.",
           ),
           p("Read more about the [AI Twitter reply generator](/features/twitter-reply-targets) and the [AI tweet generator](/features/ai-tweet-writer)."),
         ],

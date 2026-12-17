@@ -604,7 +604,7 @@ export const round5Posts: Post[] = [
             "**Grow**: [smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche and ranks everyone else by a follow-back score from 1 to 99, with the Slow pace (about 100 a day) on the free plan. [List follow](/features/twitter-list-follow) follows exactly the accounts on your own list.",
             "**AI Creator Studio**: a [post scheduler](/features/twitter-post-scheduler) for posts and threads with queue slots, a best-time-to-post heat map, a calendar, drafts and 52 templates.",
             "**GrowX AI (Premium)**: Write, Improve, Hooks, Thread it and AI replies, on your own computer with Chrome's built-in AI model.",
-            "**AI Reply Assistant** (in AI Creator Studio): [fresh posts](/features/twitter-reply-targets) so you can reply early. Likes and replies are only sent when you press the button, and GrowX never sends DMs.",
+            "**AI Reply Assistant** (in AI Creator Studio): [fresh posts](/features/twitter-reply-targets) so you can reply early. Likes and replies are only sent when you press the button, and the only direct message GrowX sends is your own welcome to new followers, if you turn on [New follower DM](/features/twitter-auto-dm).",
             "**Analytics**: who followed back, a Growth Score, post analytics, what works, top fans and a daily [unfollower tracker](/features/twitter-unfollower-tracker).",
             "**Cleanup**: find accounts that don't follow back or are inactive and unfollow them at a safe pace.",
           ),

@@ -9,7 +9,7 @@ followers", "Twitter?" matches "twitter"), and the small words "on", "for" and "
 in the title, the H1, the first paragraph and the meta description; its second row's keyword sits in an H2 (and, where
 the action says so, in the title as a variant or in an FAQ).
 
-Created 29 Nov 2026 (branch `seo-keywords`). Current title = the live title before this change. Rows 26 to 36: the All Tools pages added for extension 2.6.0 (3 Dec 2026).
+Created 29 Nov 2026 (branch `seo-keywords`). Current title = the live title before this change. Rows 26 to 36: the All Tools pages added for extension 2.6.0 (3 Dec 2026). Rows 37 and 38: Auto follow back (2.6.3) and New follower DM (2.6.2), added 17 Dec 2026.
 
 | # | Primary keyword | Secondary keywords | Owner page | Action | Current title | New title |
 |---|---|---|---|---|---|---|
@@ -49,6 +49,8 @@ Created 29 Nov 2026 (branch `seo-keywords`). Current title = the live title befo
 | 34 | twitter bookmarks manager | export twitter bookmarks, search x bookmarks | /features/twitter-bookmarks-manager | New page (2.6.0) | (new) | Twitter Bookmarks Manager: Search and Export \| GrowX |
 | 35 | twitter giveaway picker | twitter giveaway winner picker, random winner picker for x | /features/twitter-giveaway-picker | New page (2.6.0) | (new) | Twitter Giveaway Picker: Random Winners, Your Rules \| GrowX |
 | 36 | twitter circle generator | x circle generator, twitter interaction circle | /features/twitter-circle-generator | New page (2.6.0) | (new) | Twitter Circle Generator: Your Top Interactions \| GrowX |
+| 37 | twitter auto follow back | auto follow back on x, follow back new followers automatically | /features/twitter-auto-follow-back | New page (2.6.3) | (new) | Twitter Auto Follow Back: Follow Back New Followers \| GrowX |
+| 38 | twitter auto dm | auto dm new followers on x, twitter welcome message for new followers | /features/twitter-auto-dm | New page (2.6.2) | (new) | Twitter Auto DM for New Followers: Welcome Messages \| GrowX |
 
 ## Other owners kept on purpose
 
@@ -100,3 +102,5 @@ position here. "-" means not in the data yet.
 | 34 | twitter bookmarks manager | - | - | - | - |
 | 35 | twitter giveaway picker | - | - | - | - |
 | 36 | twitter circle generator | - | - | - | - |
+| 37 | twitter auto follow back | - | - | - | - |
+| 38 | twitter auto dm | - | - | - | - |

@@ -74,7 +74,7 @@ const safety: { icon: Icon; t: string }[] = [
 const privacy: { id: "session" | "storage" | "ai"; micro: string; icon: Icon; t: string; b: string }[] = [
   { id: "session", micro: "x.com session", icon: IconLock, t: "No X password", b: "GrowX works in the x.com session already signed in to Chrome. No password, no X OAuth." },
   { id: "storage", micro: "chrome.storage", icon: IconShield, t: "Stored in your browser", b: "Your queue, history, posts and analytics live in Chrome's storage on your computer. Export a backup any time." },
-  { id: "ai", micro: "Chrome's built-in AI", icon: IconSparkles, t: "AI on your computer", b: "GrowX AI uses the model built into Chrome. Your drafts are never sent to GrowX, and there is no API key." },
+  { id: "ai", micro: "Chrome's built-in AI", icon: IconSparkles, t: "AI on your computer", b: "GrowX AI uses the model built into Chrome by default, with no API key. Prefer OpenAI? Add your own key. Your drafts are never sent to GrowX." },
 ];
 
 const moreInGrowX = [

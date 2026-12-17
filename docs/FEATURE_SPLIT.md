@@ -11,7 +11,7 @@
 4. Manual, user-driven actions stay free at a reasonable volume; Premium gates volume and automation, not access to your own data.
 5. Never delete or silently discard a user's saved settings when they lose Premium; preserve them and clamp at runtime.
 
-## Inventory (from extension v2.3.0 source, updated for 2.6.0) and placement
+## Inventory (from extension v2.3.0 source, updated for 2.6.3) and placement
 
 | Area | Feature | Source | Tier |
 |---|---|---|---|
@@ -48,6 +48,9 @@
 | All Tools (2.6.0) | X List manager | `shared/xlists.js` | Free: 2 lists, 100 adds per run; Premium: any number, 1,000 per run |
 | All Tools (2.6.0) | Bookmarks manager | `shared/bookmarks.js` | Free: reads 200; Premium: 20,000, bulk remove, folders |
 | All Tools (2.6.0) | Safety engine for every write, background jobs page, pause all | `shared/safety.js`, `shared/jobs.js` | Free (safety is never paywalled) |
+| Grow (2.6.3) | Auto follow back (new followers only, inside the daily follow limit) | `shared/dm.js`, `background-followback.js` | Free (50 a day by default, up to 200, 15 an hour) |
+| Grow (2.6.2) | New follower DM (your welcome message to new followers) | `shared/dm.js`, `background-newdm.js` | Free (20 a day by default, up to 50, 6 an hour) |
+| GrowX AI (2.6.1) | AI engine: on-device (default) or OpenAI with your own API key | `background-aiengine.js`, `ui/aiengine.js` | The AI features stay Premium with either engine |
 
 ## Open numbers (need your decision, not invented here)
 - Free daily manual-unfollow allowance (suggested: keep it near the Safe unfollow pace's hourly cap so it feels usable; Safe is 200/day in the extension, so a lower free cap such as 50-100/day is one option).

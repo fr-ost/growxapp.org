@@ -26,7 +26,7 @@ const faqs = [
   { q: "What does Premium add?", a: "The Balanced, Turbo and X Premium paces, GrowX AI, unlimited scheduling, evergreen recycling and auto-plug, the smart score, more source types, advanced filters and list import, lists of up to 5,000 for List follow, full analytics with the weekly report, full follower history and quality, VIP alerts, bulk unfollow, automatic cleanup and a workspace per X account." },
   { q: `Can I try Premium before paying?`, a: `Yes. Every new GrowX account gets a free ${TRIAL_DAYS}-day trial of all Premium features as soon as it is created. No credit card is needed and nothing renews.` },
   { q: "Which browsers does GrowX work on?", a: BROWSER_SUPPORT_ANSWER },
-  { q: "Does GrowX post or reply by itself?", a: "Only what you schedule. Scheduled posts go out at the time you chose. Replies and likes from AI Creator Studio are only sent when you press the button, and GrowX never sends direct messages." },
+  { q: "Does GrowX post or reply by itself?", a: "Only what you schedule. Scheduled posts go out at the time you chose. Replies and likes from AI Creator Studio are only sent when you press the button, and the only direct message GrowX sends is your own welcome to new followers, if you turn on New follower DM." },
 ];
 
 export default function FeaturesPage() {

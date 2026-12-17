@@ -144,6 +144,7 @@ export const featurePages: FeaturePage[] = [
         paragraphs: [
           "Following is only half of the job. Every follow that never turns into a follow-back stays in your following list until someone removes it, so GrowX handles both sides. The autopilot follows; **automatic cleanup** (Premium) unfollows the accounts GrowX followed for you that did not follow back after 2, 5 or 7 days. It runs only during autopilot breaks, 40 to 90 seconds apart, within 30 unfollows an hour and 200 a day, and it never touches accounts you followed yourself or imported. Read more about [Twitter auto unfollow for non-followers](/features/auto-unfollow-non-followers).",
           "Everything else goes through the Cleanup scan: it lists who does not follow you back or has gone quiet, you choose who goes, and it unfollows up to 200 per run on the free plan. That is the honest version of what people mean by a \"Twitter auto follow bot\": GrowX is not a bot account or a script on a server. It is a Chrome extension that works in your own signed-in browser, at a pace you choose, and it stops the moment you press Alt+Shift+S.",
+          "The other side is the people who follow you. Since version 2.6.3, free [auto follow back](/features/twitter-auto-follow-back) follows them back one at a time, and every follow-back counts toward the same daily follow limit as the autopilot. Since 2.6.2, [New follower DM](/features/twitter-auto-dm) can send them your own welcome message. Both are off until you turn them on in Settings.",
         ],
       },
     ],
@@ -154,6 +155,7 @@ export const featurePages: FeaturePage[] = [
         "The Slow pace (~100/day), free forever",
         "Every safety control: warm-up, active hours, slow-down, follow verification, Alt+Shift+S",
         "Source leaderboard with follow-back rate and retention",
+        "Auto follow back and New follower DM for your new followers",
       ],
       premium: [
         "Smart score trained on your own follow-backs",
@@ -373,7 +375,7 @@ export const featurePages: FeaturePage[] = [
     eyebrow: "GrowX AI",
     h1: "An AI tweet generator that runs privately on your own computer",
     lead:
-      "GrowX AI is an AI tweet generator that writes, improves and threads your X posts with the AI model built into Chrome. It runs on your computer, uses your niche and voice settings, needs no API key and does not invent facts: anything it cannot know becomes a `{placeholder}`.",
+      "GrowX AI is an AI tweet generator that writes, improves and threads your X posts with the AI model built into Chrome. It runs on your computer by default, uses your niche and voice settings, needs no API key and does not invent facts: anything it cannot know becomes a `{placeholder}`. OpenAI with your own key is optional.",
     image: { src: "/screens/studio-251.webp", alt: "GrowX AI tweet generator in AI Creator Studio: the composer with the Write, Improve, Thread it and Hooks buttons and AI ideas written on the computer (demo data)" },
     highlights: [
       {
@@ -393,7 +395,7 @@ export const featurePages: FeaturePage[] = [
       },
       {
         title: "On-device and private",
-        text: "Runs on your computer with the model built into Chrome. No API key, no per-use fees and nothing sent to GrowX.",
+        text: "By default it runs on your computer with the model built into Chrome. No API key, no per-use fees and nothing sent to GrowX.",
         premium: true,
       },
       {
@@ -424,15 +426,22 @@ export const featurePages: FeaturePage[] = [
       {
         heading: "How an on-device AI tweet writer works",
         paragraphs: [
-          "Most AI tweet generators send your text to a cloud model and charge per use or per month, sometimes through an API key you have to manage. GrowX AI uses the AI model that is built into recent versions of desktop Chrome. The model runs on your own computer, so your drafts are not sent to GrowX and there is no API key to set up or pay for.",
+          "Most AI tweet generators send your text to a cloud model and charge per use or per month, sometimes through an API key you have to manage. GrowX AI uses the AI model that is built into recent versions of desktop Chrome. The model runs on your own computer, so your drafts are not sent anywhere and there is no API key to set up or pay for. This on-device engine is the default.",
           "Chrome downloads the model once, the first time it is needed. After that, GrowX AI calls it directly from the extension. Because it runs locally, GrowX gives it short, focused jobs: a post, a set of hooks, a rewrite, a thread outline or a reply idea. That is the kind of writing help most people actually want while composing on X, and it keeps you in charge of the final words.",
+        ],
+      },
+      {
+        heading: "Prefer OpenAI? Use your own API key",
+        paragraphs: [
+          "Since version 2.6.1 you can pick the engine in **Settings > AI writer**. On-device AI stays the default: private, free to run and no API key. If you would rather write with OpenAI, choose **OpenAI**, paste your own API key and pick a model (gpt-4.1-mini unless you change it). GrowX checks the key with OpenAI before it saves it.",
+          "With OpenAI, each time you ask GrowX AI to write, that one request goes from the extension straight to OpenAI with your key: the topic or text you asked about, the post you are replying to, and your niche and voice from Settings. OpenAI bills your OpenAI account under its own terms. Your key stays in the extension's own storage on your computer, is only ever sent to OpenAI, and is never synced or put in a backup. Nothing goes to GrowX with either engine, and GrowX AI is part of Premium with either one.",
         ],
       },
       {
         heading: "What GrowX AI can do",
         paragraphs: [
           "GrowX AI is part of GrowX Premium and appears as buttons where you already write, so you never copy text between tabs. Every suggestion uses the niche and voice settings you chose, which keeps the output closer to how you actually write than a blank prompt in a general chatbot.",
-          "None of these actions post anything. GrowX AI fills the composer or shows suggestions; you decide what to keep, edit it and then post, schedule or queue it yourself. Replies drafted in the [AI Reply Assistant](/features/twitter-reply-targets) go out only after you approve them, and with the reply buttons on X you press X's own Reply button. GrowX never replies by itself and never sends DMs.",
+          "None of these actions post anything. GrowX AI fills the composer or shows suggestions; you decide what to keep, edit it and then post, schedule or queue it yourself. Replies drafted in the [AI Reply Assistant](/features/twitter-reply-targets) go out only after you approve them, and with the reply buttons on X you press X's own Reply button. GrowX never replies by itself.",
         ],
         bullets: [
           "**Write**: a post from a topic or a rough idea",
@@ -510,18 +519,18 @@ export const featurePages: FeaturePage[] = [
         "GrowX AI: Write, Improve, Hooks and Thread it",
         "AI Reply Assistant and AI reply buttons on X",
         "Weekly AI summary",
-        "Runs on your computer: no API key, no per-use fees",
+        "On-device by default: no API key, no per-use fees",
         "All included in the free 14-day Premium trial, no credit card",
       ],
     },
     faq: [
       {
         q: "Is there an AI tweet writer that needs no API key?",
-        a: "GrowX AI needs no API key and has no per-use fees, because it runs on the AI model built into Chrome. It is part of GrowX Premium, which you can try free for 14 days without a credit card.",
+        a: "GrowX AI needs no API key and has no per-use fees by default, because it runs on the AI model built into Chrome. If you prefer, you can switch it to OpenAI with your own API key, and OpenAI bills you. GrowX AI is part of GrowX Premium, which you can try free for 14 days without a credit card.",
       },
       {
         q: "Does GrowX AI send my drafts to a server?",
-        a: "No. It runs on your computer using Chrome's built-in AI model, and nothing is sent to GrowX.",
+        a: "Not by default. The on-device engine runs on your computer with Chrome's built-in AI model and sends nothing anywhere. If you pick OpenAI in Settings, the text you ask about plus your niche and voice go to OpenAI with your own key. Nothing is ever sent to GrowX.",
       },
       {
         q: "Why do the AI buttons show templates instead of AI text?",
@@ -1070,7 +1079,7 @@ export const featurePages: FeaturePage[] = [
       },
       {
         title: "Reply and like by hand",
-        text: "Reply and like from GrowX without switching tabs. Nothing goes out until you press the button, and GrowX never sends DMs.",
+        text: "Reply and like from GrowX without switching tabs. Nothing goes out until you press the button, and GrowX never replies by itself.",
       },
       {
         title: "AI drafts in your tone",
@@ -1119,7 +1128,7 @@ export const featurePages: FeaturePage[] = [
         heading: "How the AI reply assistant drafts on X",
         paragraphs: [
           "With **Premium**, **GrowX AI** drafts a reply under each fresh post, using your niche and voice from Settings and the options you pick: the **tone** (insightful, friendly, witty, supportive, curious or professional), the **length** (short, medium or detailed), the **approach** (add a point, ask a question, share an experience, or agree and build on it) and whether to use emojis. Your choice is saved. Press **Draft with AI** on one post, or **Draft replies for all** to draft the 10 highest-ranked posts one by one, with a Stop button.",
-          "GrowX AI runs **on your computer**, using the AI model built into Chrome, the same as the [GrowX AI writer](/features/ai-tweet-writer): your drafts are not sent to GrowX and there is no API key. It never invents facts; where a number or name is needed it leaves a {placeholder} for you, and a draft with a placeholder left in cannot be sent.",
+          "GrowX AI runs **on your computer** by default, using the AI model built into Chrome, the same as the [GrowX AI writer](/features/ai-tweet-writer): no API key, and your drafts are not sent anywhere. You can pick OpenAI with your own API key instead; then the post you reply to and your niche and voice go to OpenAI. Nothing is sent to GrowX either way. It never invents facts; where a number or name is needed it leaves a {placeholder} for you, and a draft with a placeholder left in cannot be sent.",
         ],
         bullets: [
           "**New draft** and **Shorter** on every draft; your edits are kept as you type",
@@ -1131,7 +1140,7 @@ export const featurePages: FeaturePage[] = [
         heading: "You approve every reply",
         paragraphs: [
           "GrowX **never replies by itself**. You can send one reply, or approve several and press **Send approved**: they go out one at a time, 45 to 90 seconds apart, up to 10 at once and within an 80-a-day cap. Stop at any time. GrowX stops by itself when X asks for a break, when Premium ends or when another X account is signed in, and approved replies only go out from the account they were approved on.",
-          "Replying and liking by hand from the list of fresh posts **stays free**, and GrowX only sends a reply or a like when you press the button. Everything happens in your own signed-in x.com session; GrowX never asks for your X password and never sends DMs. No tool can promise zero risk on X, so keep replies specific and spread them out.",
+          "Replying and liking by hand from the list of fresh posts **stays free**, and GrowX only sends a reply or a like when you press the button. Everything happens in your own signed-in x.com session; GrowX never asks for your X password. No tool can promise zero risk on X, so keep replies specific and spread them out.",
         ],
       },
       {
@@ -1166,7 +1175,7 @@ export const featurePages: FeaturePage[] = [
     faq: [
       {
         q: "Does GrowX reply to tweets automatically?",
-        a: "No. GrowX AI drafts replies, but you read and approve every one. You send a reply yourself, or approve several and press Send approved, and GrowX sends them one at a time, 45 to 90 seconds apart. GrowX never replies by itself and never sends DMs.",
+        a: "No. GrowX AI drafts replies, but you read and approve every one. You send a reply yourself, or approve several and press Send approved, and GrowX sends them one at a time, 45 to 90 seconds apart. GrowX never replies by itself.",
       },
       {
         q: "What is the GrowX AI Reply Assistant?",
@@ -1174,7 +1183,7 @@ export const featurePages: FeaturePage[] = [
       },
       {
         q: "Where does GrowX AI write my replies?",
-        a: "On your own computer, using the AI model built into Chrome. Your drafts are not sent to GrowX and there is no API key.",
+        a: "On your own computer by default, using the AI model built into Chrome, with no API key. If you pick OpenAI in Settings, OpenAI writes them with your own API key. Your drafts are never sent to GrowX.",
       },
       {
         q: "Can GrowX write a reply right inside X?",

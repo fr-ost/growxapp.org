@@ -20,7 +20,7 @@ export const featureMenu: readonly { id: JobGroup; label: string; summary: strin
   {
     id: "follow",
     label: "Follow",
-    summary: "Find the right people and follow them at a human pace.",
+    summary: "Find the right people, follow them at a human pace, and welcome the people who follow you.",
     items: [
       { slug: "twitter-auto-follow", label: "Smart auto follow" },
       { slug: "twitter-list-follow", label: "List follow" },
@@ -28,6 +28,8 @@ export const featureMenu: readonly { id: JobGroup; label: string; summary: strin
       { slug: "follow-from-post-likes-and-replies", label: "Post likers and repliers" },
       { slug: "follow-from-hashtags-and-search", label: "Hashtag and search" },
       { slug: "bulk-follow-twitter", label: "Bulk follow" },
+      { slug: "twitter-auto-follow-back", label: "Auto follow back" },
+      { slug: "twitter-auto-dm", label: "New follower DM" },
     ],
   },
   {

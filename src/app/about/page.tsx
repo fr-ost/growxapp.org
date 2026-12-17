@@ -23,7 +23,7 @@ export const metadata = pageMetadata({
 
 const principles = [
   { icon: IconShield, title: "Safety first", text: "Random delays, breaks, rolling caps, a posting cap and automatic slow-down are built in. When X shows a warning, GrowX backs off instead of pushing through." },
-  { icon: IconLock, title: "Private by design", text: "Your settings, queue, posts and analytics live in your browser, and GrowX AI runs on your computer. GrowX uses your own x.com session, never asks for your X password and does not upload your X data." },
+  { icon: IconLock, title: "Private by design", text: "Your settings, queue, posts and analytics live in your browser, and GrowX AI runs on your computer unless you choose OpenAI with your own key. GrowX uses your own x.com session, never asks for your X password and does not upload your X data." },
   { icon: IconTarget, title: "Quality over volume", text: "Source targeting, hard filters and a 1-99 follow-back score aim your effort at relevant, active people rather than at the biggest possible number." },
   { icon: IconStar, title: "Honest claims", text: "No fake testimonials, user counts or guaranteed results. Prices, trial length and payment methods are stated plainly on the pricing page." },
 ];

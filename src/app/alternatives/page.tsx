@@ -44,7 +44,7 @@ const differences: { title: string; text: string }[] = [
   },
   {
     title: "AI that runs on your computer",
-    text: "GrowX AI (Premium) uses the AI model built into Chrome. Your drafts are not sent to GrowX, there is no API key and no per-use fee. When the model isn't available, the buttons fall back to templates.",
+    text: "GrowX AI (Premium) uses the AI model built into Chrome by default: no API key, no per-use fee, and your drafts are not sent to GrowX. If you prefer, pick OpenAI with your own API key. Without either, the buttons fall back to templates.",
   },
   {
     title: "Smart auto follow",

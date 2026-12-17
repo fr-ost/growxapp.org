@@ -12,7 +12,7 @@ import { MAX_PURCHASED_X_ACCOUNT_SLOTS } from "@/config/x-account-slots";
  */
 
 /** The extension version on the stores (the extension's manifest.json). /whats-new keeps the history in releases.ts. */
-export const CURRENT_VERSION = "2.6.0";
+export const CURRENT_VERSION = "2.6.3";
 
 /** The store listing name. It must not change. */
 export const STORE_NAME = "GrowX: The Ultimate X (Twitter) Growth Tool";

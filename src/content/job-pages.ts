@@ -192,7 +192,7 @@ const corePages: JobPage[] = [
       question: "Is it safe to follow people from a post's likes and replies?",
       points: [
         "The same safety as every GrowX follow: one account at a time, random delays, breaks and rolling hourly and daily caps.",
-        "Following is all the autopilot does. Replies and likes in GrowX only go out when you press the button, and GrowX never sends direct messages.",
+        "Following is all the autopilot does. Replies and likes in GrowX only go out when you press the button, and the only direct message GrowX sends is your own welcome to new followers, if you turn on [New follower DM](/features/twitter-auto-dm).",
         "GrowX slows down by itself after any warning from X and stops when your account needs attention.",
         "If X refuses follows for the day, GrowX holds just under the number X allowed for 24 hours, then returns to your pace.",
       ],
@@ -222,7 +222,7 @@ const corePages: JobPage[] = [
       },
       {
         q: "Does GrowX like or reply to the post for me?",
-        a: "No. The autopilot only follows. Replies and likes in GrowX go out only when you press the button, and GrowX never sends direct messages.",
+        a: "No. The autopilot only follows. Replies and likes in GrowX go out only when you press the button, and the only direct message GrowX sends is your own welcome to new followers, if you turn on New follower DM.",
       },
       {
         q: "How is this different from following an account's followers?",
@@ -347,7 +347,7 @@ const corePages: JobPage[] = [
       },
       {
         q: "Does GrowX post with the hashtag for me?",
-        a: "No. A hashtag source only finds people to follow. GrowX posts only what you write and schedule, and never sends direct messages.",
+        a: "No. A hashtag source only finds people to follow. GrowX posts only what you write and schedule, and the only direct message it sends is your own welcome to new followers, if you turn on New follower DM.",
       },
       {
         q: "How many hashtag or search sources should I use?",
@@ -1177,7 +1177,7 @@ const corePages: JobPage[] = [
       {
         heading: "Writing threads with GrowX AI",
         paragraphs: [
-          "With Premium, **GrowX AI** can turn notes into a thread, suggest hooks and improve a draft in the voice and niche you set. It runs on your computer with the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key. See the [AI tweet writer](/features/ai-tweet-writer) for what it can and cannot do.",
+          "With Premium, **GrowX AI** can turn notes into a thread, suggest hooks and improve a draft in the voice and niche you set. By default it runs on your computer with the AI model built into Chrome, so there is no API key and drafts are not sent anywhere; OpenAI with your own key is an option. See the [AI tweet writer](/features/ai-tweet-writer) for what it can and cannot do.",
         ],
       },
       {
@@ -1389,7 +1389,7 @@ const corePages: JobPage[] = [
       { title: "Seven buttons", text: "AI Reply in your usual tone, plus Insightful, Friendly, Witty, Supportive, Curious and Professional.", premium: true },
       { title: "More options", text: "Three replies to pick from, with tone, length and approach.", premium: true },
       { title: "You press Reply", text: "GrowX writes into X's box and stops. You edit and send; GrowX never presses Reply." },
-      { title: "Written on your computer", text: "GrowX AI uses the model built into Chrome: no API key, nothing sent to GrowX." },
+      { title: "Written on your computer", text: "By default GrowX AI uses the model built into Chrome: no API key, nothing sent to GrowX." },
       { title: "Fits X's look", text: "Follows X's light, Dim and Lights out themes, and never appears in the new-post box." },
       { title: "Easy to turn off", text: "Switch the buttons off on the AI Reply Assistant page whenever you like." },
     ],
@@ -1443,8 +1443,8 @@ const corePages: JobPage[] = [
       question: "Is it safe to use AI reply buttons on X?",
       points: [
         "Nothing is sent until you press X's Reply button yourself; GrowX never presses it.",
-        "Drafts are written on your computer by the AI built into Chrome and are not sent to GrowX.",
-        "GrowX never sends direct messages, and it never replies by itself.",
+        "Drafts are written on your computer by the AI built into Chrome, or by OpenAI with your own API key if you pick it, and are never sent to GrowX.",
+        "GrowX never replies by itself, and the only direct message it sends is your own welcome to new followers, if you turn on New follower DM.",
         "You can turn the buttons off at any time on the AI Reply Assistant page.",
       ],
     },
@@ -1469,7 +1469,7 @@ const corePages: JobPage[] = [
       },
       {
         q: "Is my text sent to a server?",
-        a: "No. GrowX AI runs on your computer with the AI model built into Chrome, so your drafts are not sent to GrowX and there is no API key.",
+        a: "Not by default. GrowX AI runs on your computer with the AI model built into Chrome, so nothing is sent and there is no API key. If you pick OpenAI in Settings, the post and your niche and voice go to OpenAI with your own key. Nothing is sent to GrowX.",
       },
       {
         q: "Are the reply buttons free?",
@@ -1670,7 +1670,7 @@ const corePages: JobPage[] = [
         heading: "Keep track with People",
         paragraphs: [
           "**People** is GrowX's light address book for X. Add tags and notes, mark someone as a VIP or watch them, see who is a mutual and find the fans you don't follow back yet. On Premium, **VIP alerts** send you a notification when a VIP posts, so you never miss a chance to reply early.",
-          "Your top fans and People stay in your browser, and GrowX never contacts anyone for you: it never sends direct messages, and replies and likes only go out when you press the button.",
+          "Your top fans and People stay in your browser, and GrowX never contacts them for you: replies and likes only go out when you press the button, and the only direct message GrowX sends is your own welcome to new followers, if you turn on [New follower DM](/features/twitter-auto-dm).",
         ],
       },
       {
@@ -1696,7 +1696,7 @@ const corePages: JobPage[] = [
     safety: {
       question: "Does GrowX contact my fans for me?",
       points: [
-        "No. GrowX never sends direct messages.",
+        "No. Top fans never triggers a message. The only direct message GrowX sends is your own welcome to people who newly follow you, if you turn on New follower DM.",
         "Replies and likes from GrowX only go out when you press the button.",
         "Your top fans list, tags and notes stay in your browser.",
         "GrowX reads your numbers through an x.com tab you already have open, one small step per minute at most.",
@@ -1723,7 +1723,7 @@ const corePages: JobPage[] = [
       },
       {
         q: "Does GrowX message my fans?",
-        a: "No. GrowX never sends direct messages. Replies and likes only go out when you press the button.",
+        a: "No. Being a top fan never triggers a message. Replies and likes only go out when you press the button, and the only direct message GrowX sends is your own welcome to people who newly follow you, if you turn on New follower DM.",
       },
       {
         q: "What is a VIP in GrowX?",

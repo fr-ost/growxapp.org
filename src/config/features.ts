@@ -1,5 +1,5 @@
 /**
- * Features of GrowX extension v2.6.0 and the Free / Premium split (from the extension's shared/plan.js,
+ * Features of GrowX extension v2.6.3 and the Free / Premium split (from the extension's shared/plan.js,
  * shared/toolkit-limits.js and docs/PRODUCT_FACTS.md). Used by /features and the pricing comparison.
  */
 import { APP_LANGUAGE_COUNT } from "@/config/site-facts";
@@ -35,6 +35,7 @@ export const featureGroups: readonly FeatureGroup[] = [
       "Add source profiles, or press Find sources for me. GrowX reads each source's newest followers every hour and follows the most recent ones first. Everyone else is ranked by a follow-back score from 1 to 99 and must pass your filters.",
       "It runs in the background with random delays, breaks and rolling hourly and daily caps, slows down by itself after any warning from X, and stops when your account needs attention. If X limits follows for the day, GrowX waits just under the number X allowed, then returns to your full pace by itself.",
       "List follow (in All Tools since 2.6.0) follows exactly the accounts on your own list, pasted or from a CSV or TXT file, with the same pace and safety, and the autopilot can take over when the list is done. GrowX no longer stops at 5,000 following by itself: X decides.",
+      "New in 2.6.2 and 2.6.3, both free and turned on in Settings: New follower DM sends your own welcome message to people who follow you, and Auto follow back follows them back. Both only act on people who follow you after you turn them on, one at a time, and every follow-back counts toward your daily follow limit.",
     ],
     page: "twitter-auto-follow",
     features: [
@@ -44,6 +45,8 @@ export const featureGroups: readonly FeatureGroup[] = [
       { id: "safety", title: "Safety controls", description: "Active hours, warm-up, adaptive slow-down, follow verification, a rest whenever X refuses a follow and Alt+Shift+S stop.", tier: "free" },
       { id: "leaderboard", title: "Source leaderboard", description: "Follow-back rate, retention and cost of every source.", tier: "free" },
       { id: "list-follow", title: "List follow", description: "Follow exactly the accounts on your own list: paste names or links, or bring a CSV or TXT file. Up to 50 at a time, then the autopilot can take over.", tier: "free" },
+      { id: "auto-follow-back", title: "Auto follow back", description: "Follow back people who follow you, one at a time, at most 15 an hour and 50 a day unless you change it, inside your daily follow limit.", tier: "free" },
+      { id: "new-follower-dm", title: "New follower DM", description: "Your own welcome message to people who follow you, up to 3 versions, at most 6 an hour and 20 a day unless you change it.", tier: "free" },
       { id: "fast-pace", title: "Balanced, Turbo and X Premium paces", description: "About 280 a day (Balanced), 390 (Turbo) or 800 on accounts with X Premium; custom limits faster than Slow.", tier: "premium" },
       { id: "smart-score", title: "Smart score", description: "The follow-back score learns from your own results.", tier: "premium" },
       { id: "more-sources", title: "More source types", description: "A post's reposts, replies and likes, searches and #hashtags, and X Lists.", tier: "premium" },
@@ -78,15 +81,16 @@ export const featureGroups: readonly FeatureGroup[] = [
   {
     id: "ai",
     title: "GrowX AI writer",
-    summary: "Ideas, rewrites, hooks, threads and replies, written by AI that runs on your computer.",
+    summary: "Ideas, rewrites, hooks, threads and replies, written by AI on your computer or by OpenAI with your own key.",
     detail: [
-      "GrowX AI uses the AI model built into Chrome. It is private, free to run and needs no API key: your drafts are never sent to GrowX. It writes in your voice and niche from Settings, and uses {placeholders} instead of inventing facts.",
-      "When the model isn't available on a computer, the AI buttons fall back to templates and the plain thread splitter, so GrowX never depends on it.",
+      "By default GrowX AI uses the AI model built into Chrome: private, free to run and no API key. Since 2.6.1 you can pick OpenAI instead, with your own API key, which OpenAI bills you for. Your drafts are never sent to GrowX. It writes in your voice and niche from Settings, and uses {placeholders} instead of inventing facts.",
+      "When the model isn't available on a computer and no OpenAI key is set, the AI buttons fall back to templates and the plain thread splitter, so GrowX never depends on it.",
     ],
     page: "ai-tweet-writer",
     features: [
       { id: "ai-write", title: "Write, Improve, Hooks and Thread it", description: "Turn an idea or notes into posts and threads, sharpen a draft or get stronger openings.", tier: "premium" },
       { id: "ai-summary", title: "Weekly summary", description: "A written summary of your week from GrowX AI.", tier: "premium" },
+      { id: "ai-engine", title: "On-device AI or OpenAI", description: "On-device AI by default, with no API key, or OpenAI with your own API key, billed by OpenAI.", tier: "premium" },
     ],
   },
   {
@@ -94,7 +98,7 @@ export const featureGroups: readonly FeatureGroup[] = [
     title: "AI Creator Studio: AI Reply Assistant and people",
     summary: "Fresh posts from the accounts you care about, ranked so you can reply early, with GrowX AI drafting replies you approve.",
     detail: [
-      "The AI Reply Assistant collects new posts from your sources, VIPs and anyone you add, ranked by how fresh they are and how fast they take off. Reply and like by hand for free; with Premium, GrowX AI drafts a reply to each post in your tone, on your computer.",
+      "The AI Reply Assistant collects new posts from your sources, VIPs and anyone you add, ranked by how fresh they are and how fast they take off. Reply and like by hand for free; with Premium, GrowX AI drafts a reply to each post in your tone, on your computer or with OpenAI and your own key.",
       "New in 2.5.0: AI reply buttons right beside X's own reply box. You read and approve every reply; GrowX never replies by itself. Since 2.5.1 the AI Reply Assistant and People live in AI Creator Studio, next to the composer and the queue.",
     ],
     page: "twitter-reply-targets",
