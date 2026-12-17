@@ -157,7 +157,7 @@ const offerFor = (t: PricingTier) => ({
 export const softwareOffers = pricingTiers.map(offerFor);
 
 /*
- * No aggregateRating: the rating shown on the site ("Rated 5.0 on the Chrome Web Store", linked to the reviews) comes
+ * No aggregateRating: the rating shown on the site ("Rated 4.9 on the Chrome Web Store", linked to the reviews) comes
  * from the Chrome Web Store, and Google's review snippet guidelines ask sites not to mark up ratings collected on
  * another website. The visible line stays; the structured data leaves it out.
  */

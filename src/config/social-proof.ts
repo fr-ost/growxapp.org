@@ -6,10 +6,10 @@
  * collected on another website: https://developers.google.com/search/docs/appearance/structured-data/review-snippet).
  */
 export const socialProof = {
-  cwsRating: 5.0,
-  cwsRatingCount: 12,
-  cwsUsers: 242,
-  updatedAt: "2026-11-27",
+  cwsRating: 4.9,
+  cwsRatingCount: 36,
+  cwsUsers: 427,
+  updatedAt: "2026-12-17",
 } as const;
 
 export const hasRatings = socialProof.cwsRatingCount > 0 && socialProof.cwsRating > 0;

@@ -18,7 +18,7 @@ export const TRUST_TEXT = `${RATING_TEXT} · ${users} users`;
 export const FEATURE_TRUST_TEXT = `${RATING_TEXT} · No X password · Your data stays in your browser`;
 
 /**
- * "Rated 5.0 (12 ratings) on the Chrome Web Store · 242 users", from src/config/social-proof.ts (real numbers from the
+ * "Rated 4.9 (36 ratings) on the Chrome Web Store · 427 users", from src/config/social-proof.ts (real numbers from the
  * listing), linking to the listing's reviews tab. The feature variant swaps the user count for "No X password · Your
  * data stays in your browser". Renders nothing when there are no ratings.
  */
