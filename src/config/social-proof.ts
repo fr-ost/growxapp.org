@@ -7,9 +7,9 @@
  */
 export const socialProof = {
   cwsRating: 4.9,
-  cwsRatingCount: 36,
-  cwsUsers: 427,
-  updatedAt: "2026-12-17",
+  cwsRatingCount: 38,
+  cwsUsers: 412,
+  updatedAt: "2026-12-19",
 } as const;
 
 export const hasRatings = socialProof.cwsRatingCount > 0 && socialProof.cwsRating > 0;
