@@ -1279,7 +1279,115 @@ const followerRatio: Motif = () => ({
 });
 
 /** The illustrated posts, by slug. */
+/* Round 6 (20 Dec 2026) */
+
+const autoDm: Motif = () => ({
+  back: (
+    <>
+      <Rings x={70} y={72} rs={[40, 56]} />
+      <path d={bubbleD(150, 42, 146, 52, 24, -1)} fill={WHITE} fillOpacity={0.1} transform="translate(12 10)" />
+      <Dots pts={[[22, 124, 2.5], [300, 120, 2], [196, 12, 2], [130, 126, 1.5]]} o={0.3} />
+    </>
+  ),
+  front: (
+    <>
+      <Avatar x={70} y={72} r={28} tone="pink" ring={WHITE} />
+      <Badge x={92} y={48} r={11} glyph="plus" />
+      <Strokes w={4.5}>
+        <path d="M108 72H128" />
+        <path d={tipD(131, 72, 0, 9)} />
+      </Strokes>
+      <path d={bubbleD(142, 36, 150, 56, 24, -1)} fill={WHITE} />
+      <circle cx={162} cy={56} r={7} fill={INK} fillOpacity={0.18} />
+      <Bar x={176} y={52} w={92} o={0.16} />
+      <Bar x={160} y={72} w={76} o={0.1} />
+      <Badge x={288} y={38} r={12}>
+        <path d={heartD(288, 38, 5)} fill={WHITE} />
+      </Badge>
+    </>
+  ),
+});
+
+const autoFollowBack: Motif = () => ({
+  back: (
+    <>
+      <Rings x={80} y={70} rs={[42, 58]} />
+      <Avatar x={286} y={30} r={9} o={0.18} />
+      <Dots pts={[[24, 118, 2.5], [150, 128, 2], [300, 82, 2], [160, 14, 1.5]]} o={0.3} />
+    </>
+  ),
+  front: (
+    <>
+      <Avatar x={80} y={70} r={32} tone="pink" ring={WHITE} />
+      <Strokes w={4.5}>
+        <path d="M118 56Q156 30 188 42" />
+        <path d={tipD(191, 43, 20, 10)} />
+      </Strokes>
+      <Strokes w={3} o={0.5} dash="5 7">
+        <path d="M118 86Q150 108 186 104" />
+      </Strokes>
+      <Avatar x={218} y={46} r={24} />
+      <Badge x={238} y={28} r={11} glyph="check" />
+      <Avatar x={214} y={106} r={18} tone="dim" o={0.6} />
+      <Badge x={232} y={94} r={9} glyph="minus" fill={INK} />
+    </>
+  ),
+});
+
+const toolsBroke: Motif = () => ({
+  back: (
+    <>
+      <rect x={18} y={30} width={86} height={64} rx={14} fill={WHITE} fillOpacity={0.1} />
+      <Rings x={176} y={70} rs={[44, 64]} />
+      <Dots pts={[[290, 24, 2.5], [302, 60, 2], [24, 120, 2], [128, 16, 1.5]]} o={0.3} />
+    </>
+  ),
+  front: (
+    <>
+      <rect x={30} y={40} width={86} height={62} rx={14} fill={WHITE} fillOpacity={0.3} stroke={WHITE} strokeOpacity={0.8} strokeWidth={2} />
+      <Bar x={56} y={58} w={8} h={12} fill={INK} o={0.3} />
+      <Bar x={82} y={58} w={8} h={12} fill={INK} o={0.3} />
+      <Bar x={150} y={58} w={22} h={7} fill={WHITE} o={0.9} />
+      <Bar x={150} y={78} w={22} h={7} fill={WHITE} o={0.9} />
+      <rect x={170} y={46} width={54} height={50} rx={12} fill={WHITE} />
+      <Strokes w={4.5}>
+        <path d="M224 71Q256 71 266 94T304 112" />
+      </Strokes>
+      <Strokes c={PINK} w={3.5}>
+        <path d="M128 50L138 62L126 72L140 84" />
+      </Strokes>
+      <Badge x={204} y={40} r={11} glyph="minus" fill={INK} />
+    </>
+  ),
+});
+
+const circleboomPricing: Motif = () => ({
+  back: (
+    <>
+      <path d="M40 50L80 24H170Q178 24 178 32V108Q178 116 170 116H80L40 90Z" fill={WHITE} fillOpacity={0.1} transform="translate(-14 8)" />
+      <Dots pts={[[298, 20, 2.5], [196, 16, 2], [24, 124, 2], [300, 128, 1.5]]} o={0.3} />
+    </>
+  ),
+  front: (
+    <>
+      <path d="M40 50L80 24H170Q178 24 178 32V108Q178 116 170 116H80L40 90Z" fill={WHITE} />
+      <circle cx={70} cy={70} r={7} fill={PINK} />
+      <Bar x={96} y={54} w={62} h={10} o={0.2} />
+      <Bar x={96} y={74} w={46} o={0.12} />
+      <Bar x={96} y={90} w={34} o={0.1} />
+      <rect x={206} y={88} width={20} height={30} rx={5} fill={WHITE} fillOpacity={0.75} />
+      <rect x={236} y={68} width={20} height={50} rx={5} fill={WHITE} fillOpacity={0.9} />
+      <rect x={266} y={44} width={20} height={74} rx={5} fill={PINK} stroke={WHITE} strokeWidth={2.5} />
+      <Badge x={276} y={28} r={11} glyph="check" />
+    </>
+  ),
+});
+
 export const POST_MOTIFS: Record<string, Motif> = {
+  "auto-dm-new-followers-twitter": autoDm,
+  "auto-follow-back-twitter": autoFollowBack,
+  "why-twitter-auto-follow-tools-broke": toolsBroke,
+  "circleboom-pricing": circleboomPricing,
   "how-to-get-more-followers-on-twitter": moreFollowers,
   "unfollow-inactive-accounts-twitter": inactiveAccounts,
   "best-chrome-extensions-for-twitter": chromeExtensions,

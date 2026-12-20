@@ -206,16 +206,22 @@ export const profilePosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-12-20",
     readMinutes: 7,
     related: ["mass-follow-twitter-limits", "twitter-algorithm-explained", "follow-for-follow-twitter"],
+    takeaways: [
+      "X calls it limiting visibility rather than a shadowban, and it can apply it to an account or a post: in search suggestions, search results, reply ranking and recommended timelines.",
+      "Check from an account that doesn't follow you and compare whole weeks, not single posts. If your settings show X's **Under the Hood** page (a test since August 2026), its report lists labels that limit visibility.",
+      "Common causes are follow and unfollow churn, repeated posts or replies, mass tagging, automation that ignores X's warnings and content that breaks X's rules.",
+      "To recover, pause automation, follow any notice from X, post normally, wait and restart slowly. No tool can promise zero risk.",
+    ],
     sections: [
       {
         id: "what-is",
         heading: "What people mean by a Twitter shadowban",
         blocks: [
           p("A **Twitter shadowban** is the sense that X is hiding your account or your posts without telling you. You keep posting and everything looks normal on your screen, but views drop, replies dry up and friends say they cannot find you in search. Searches for **am I shadowbanned on X** usually start right there."),
-          p("X does not use the word shadowban officially. It has, however, described limiting the visibility of some posts and accounts as part of how it enforces its rules: leaving accounts out of search suggestions, excluding posts from search results, ranking replies lower in a conversation and showing posts to fewer people. These measures are sometimes called **visibility filtering**. So in everyday use, a shadowban is a catch-all name for several real mechanisms that X can apply without always sending a notice."),
+          p("X's rules talk about limiting visibility or reach rather than about shadowbans, and it has described limiting the visibility of some posts and accounts as part of how it enforces its rules: leaving accounts out of search suggestions, excluding posts from search results, ranking replies lower in a conversation and showing posts to fewer people. These measures are sometimes called **visibility filtering**. So in everyday use, a shadowban is a catch-all name for several real mechanisms that X can apply without always sending a notice."),
           p("Keep one more thing in mind before you worry: reach on X also moves for ordinary reasons. A weaker week of posts, a change of topic, a holiday or a shift in what the timeline favours can all cut your views. Treat \"shadowban\" as a theory to test, not as the first explanation."),
         ],
       },
@@ -253,7 +259,7 @@ export const profilePosts: Post[] = [
         id: "check",
         heading: "How can you check for a shadowban yourself?",
         blocks: [
-          p("No website can see how X treats your account internally, and X only shows search and search suggestions to people who are signed in. So the most reliable test is to look at X the way a stranger does. Our free [Twitter shadowban checker](/tools/twitter-shadowban-checker) builds these checks for your username and turns your answers into a result, with no login and no sign-up. You can also run them by hand:"),
+          p("No website can see how X treats your account internally, and X only shows search and search suggestions to people who are signed in. So, apart from X's own report (see the next section), the most reliable test is to look at X the way a stranger does. Our free [Twitter shadowban checker](/tools/twitter-shadowban-checker) builds these checks for your username and turns your answers into a result, with no login and no sign-up. You can also run them by hand:"),
           ol(
             "Ask a friend who does **not** follow you, or use a second account, so you see what strangers see.",
             "From that account, type your name and handle into the search box and check whether you appear in the suggestions.",
@@ -263,6 +269,19 @@ export const profilePosts: Post[] = [
             "Look at your numbers over the last few weeks, not the last few days.",
           ),
           p("If everything looks normal from the outside, the drop is most likely about content, timing or audience, and the fix is in your posts rather than your settings."),
+        ],
+      },
+      {
+        id: "under-the-hood",
+        heading: "Does X tell you if your reach is limited?",
+        blocks: [
+          p("Partly, and more than it used to. X can send a notice when it limits an account or a post, and some posts that break its rules carry a label saying their visibility is limited. In August 2026 X also started testing **Under the Hood**, a transparency tool that shows statistics about the labels that can limit the visibility of your account and posts. X calls it a pilot that is open to some accounts first, with availability [expanding over time](https://github.com/xai-org/x-algorithm)."),
+          ul(
+            "**What it shows:** statistics about labels that can limit visibility on your account or your posts. Since September 2026 it also says when a post or an account was limited because a law required it, for example a post withheld in one country after a legal demand.",
+            "**What it does not show:** a simple yes or no, or exactly what you did wrong. It shows statistics about labels, which you read next to X's rules.",
+            "**If you do not see it:** your account is not in the test yet. The manual checks above still work.",
+          ),
+          p("If the report shows a label, read X's rules on that topic and follow the steps below. If it shows nothing and the outside checks look normal, look at your content, timing and audience first."),
         ],
       },
       {
@@ -309,7 +328,7 @@ export const profilePosts: Post[] = [
             "**Posting safety**: a daily post cap (20 by default), a minimum gap of 5 minutes between posts and a pause on any X warning.",
             "**Emergency stop**: press **Alt+Shift+S** to stop everything at once.",
           ),
-          p("GrowX never replies to or likes other people's posts by itself, and the only direct message GrowX sends is your own welcome to new followers, if you turn on [New follower DM](/features/twitter-auto-dm). The [Twitter auto follow](/features/twitter-auto-follow) page lists every safety setting, and the guides to [X follow limits](/blog/mass-follow-twitter-limits) and [bulk following safely](/blog/mass-follow-twitter-limits) explain the paces in detail."),
+          p("GrowX never replies to or likes other people's posts by itself, and the only direct message GrowX sends is your own welcome to new followers, if you turn on [New follower DM](/features/twitter-auto-dm). The [Twitter auto follow](/features/twitter-auto-follow) page lists every safety setting, and the guide to [X follow limits and bulk following safely](/blog/mass-follow-twitter-limits) explains the paces in detail."),
           note("No tool can promise zero risk on X. GrowX lowers the chance of tripping limits, but you remain responsible for following X's rules."),
         ],
       },
@@ -339,7 +358,7 @@ export const profilePosts: Post[] = [
     faq: [
       {
         q: "Does X (Twitter) actually shadowban accounts?",
-        a: "X does not use the word, but it has described limiting the visibility of some posts and accounts, for example in search suggestions, search results and reply ranking. Many people call that a shadowban.",
+        a: "X's rules talk about limiting visibility rather than shadowbans. X has described limiting the visibility of some posts and accounts, for example in search suggestions, search results and reply ranking, and many people call that a shadowban. Since August 2026, X has been testing an Under the Hood report that shows some accounts which visibility labels were applied.",
       },
       {
         q: "How long does a Twitter shadowban last?",
@@ -347,7 +366,7 @@ export const profilePosts: Post[] = [
       },
       {
         q: "Can a shadowban checker tell me for sure?",
-        a: "No. Only X knows how it treats your account, and checkers see the same public views you do. A manual check from an account that does not follow you is just as informative.",
+        a: "No outside checker can. Only X knows how it treats your account, and checkers see the same public views you do. If your settings show X's Under the Hood report, that is the most direct answer; otherwise a manual check from an account that does not follow you is just as informative.",
       },
       {
         q: "Can an auto follow tool get me shadowbanned?",
@@ -378,7 +397,7 @@ export const profilePosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-20",
     readMinutes: 5,
     related: ["mass-follow-twitter-limits", "unfollow-inactive-accounts-twitter", "twitter-follower-ratio"],
     sections: [
@@ -457,6 +476,7 @@ export const profilePosts: Post[] = [
             "**Automatic cleanup (Premium)**: GrowX unfollows its own follows that did not follow back after 2, 5 or 7 days, only during autopilot breaks and 40 to 90 seconds apart, within the same caps. It never touches accounts you followed yourself or imported.",
           ),
           p("Give people a few days before you unfollow. Following and unfollowing within hours is exactly the churn X frowns on. And keep the accounts you follow for their content, whether or not they follow you back. The [Twitter follow back checker](/features/twitter-follow-back-checker) shows who is on that list, and the [Twitter unfollow tool](/features/twitter-unfollow-tool) page has the details."),
+          p("The other half of F4F is following back the people who follow you. You don't need to check by hand: GrowX can [auto follow back new followers](/features/twitter-auto-follow-back) one at a time, skipping accounts that look like bots and anyone on your never-follow list. Every follow-back counts toward your daily follow limit, so it never adds risk on top of your pace. It is free and off until you turn it on in Settings, and our [guide to auto follow back on X](/blog/auto-follow-back-twitter) walks through the setup."),
         ],
       },
       {

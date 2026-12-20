@@ -3,7 +3,8 @@ import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
 import { PaceCards } from "@/components/conversion/pace-cards";
 import { IconArrowRight, IconBroom, IconChart, IconChrome, IconMessage, IconPen, IconShield, IconSparkles, IconTarget } from "@/components/icons";
-import { JsonLd, abs, breadcrumbLd, faqLd } from "@/components/json-ld";
+import { JsonLd, abs, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
+import { LastUpdated, dateModifiedFor } from "@/components/last-updated";
 import { LinkButton } from "@/components/ui/button";
 import { stagger } from "@/components/motion/stagger";
 import { StepRail } from "@/components/motion/step-rail";
@@ -65,6 +66,7 @@ export default function HowItWorksPage() {
       <JsonLd
         data={[
           breadcrumbLd([{ name: "Home", path: "/" }, { name: "How it works", path: "/how-it-works" }]),
+          webPageLd({ path: "/how-it-works", name: "How GrowX works", description: metadata.description as string, extra: dateModifiedFor("/how-it-works") }),
           {
             "@context": "https://schema.org",
             "@type": "HowTo",
@@ -79,6 +81,7 @@ export default function HowItWorksPage() {
       />
       <PageHero eyebrow="How it works" title={<>Grow on X with GrowX, <span className="text-gradient">step by step.</span></>}>
         <p>From install to your weekly check-in: what the GrowX Chrome extension does for you, and the few minutes a day it leaves to you.</p>
+        <LastUpdated path="/how-it-works" />
       </PageHero>
 
       <Section>

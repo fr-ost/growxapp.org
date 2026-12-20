@@ -1,7 +1,8 @@
 import { FaqBrowser } from "@/components/faq-browser";
 import { CtaBand } from "@/components/home/cta-band";
 import { IconArrowRight, IconMail } from "@/components/icons";
-import { JsonLd, breadcrumbLd, faqLd } from "@/components/json-ld";
+import { JsonLd, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
+import { LastUpdated, dateModifiedFor } from "@/components/last-updated";
 import { LinkButton, buttonClasses } from "@/components/ui/button";
 import { Container, PageHero, Section } from "@/components/ui/primitives";
 import { TRIAL_DAYS } from "@/config/pricing";
@@ -20,10 +21,19 @@ export const metadata = pageMetadata({
 export default function FaqPage() {
   return (
     <>
-      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "FAQ", path: "/faq" }]), faqLd(allFaqs)]} />
+      <JsonLd
+        data={[
+          breadcrumbLd([{ name: "Home", path: "/" }, { name: "FAQ", path: "/faq" }]),
+          webPageLd({ path: "/faq", name: "GrowX FAQ", description: metadata.description as string, extra: dateModifiedFor("/faq") }),
+          faqLd(allFaqs),
+        ]}
+      />
       <PageHero eyebrow="FAQ" title={<>Frequently asked <span className="text-gradient">questions</span></>}>
-        Everything about GrowX in one place: plans and payments, the {TRIAL_DAYS}-day free trial, auto follow and safety, the scheduler, GrowX AI,
-        analytics and your data. Search below or jump to a topic.
+        <p>
+          Everything about GrowX in one place: plans and payments, the {TRIAL_DAYS}-day free trial, auto follow and safety, the scheduler, GrowX AI,
+          analytics and your data. Search below or jump to a topic.
+        </p>
+        <LastUpdated path="/faq" />
       </PageHero>
       <Section className="pt-4 sm:pt-6 lg:pt-8">
         <Container>

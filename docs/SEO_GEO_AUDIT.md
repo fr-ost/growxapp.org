@@ -35,9 +35,11 @@ the cell reads "Not listed on <domain>". Each page starts with one plain answer 
 
 ## IndexNow
 
-`.github/workflows/indexnow.yml` runs after each successful Vercel Production deployment and submits the sitemap URLs
-changed in the last day. Its log shows `IndexNow: HTTP <status>`. Run it by hand from the Actions tab (input "all") to
-submit every URL.
+`.github/workflows/indexnow.yml` runs after each successful Vercel Production deployment. It compares the live sitemap
+with the one saved by the last successful run (the `indexnow-sitemap` artifact) and submits every URL that is new or
+whose `<lastmod>` changed, so pages whose commits are older than the deploy are not missed. Without a saved sitemap it
+falls back to the last 7 days. Its log lists the URLs and shows `IndexNow: HTTP <status>`. Run it by hand from the
+Actions tab (input "all") to submit every URL.
 
 ## Bot access: check Vercel, not the code
 

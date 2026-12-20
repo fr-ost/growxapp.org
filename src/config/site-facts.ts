@@ -1,4 +1,5 @@
 import { BROWSERS, EDGE_STORE_URL, HAS_EDGE } from "@/config/browsers";
+import { CWS_URL } from "@/lib/cws";
 import { BASE_X_ACCOUNT_SLOTS, TRIAL_DAYS, X_ACCOUNT_SLOT_PRICE_LABEL, formatUsd, getTier, yearlySavings } from "@/config/pricing";
 import { MAX_PURCHASED_X_ACCOUNT_SLOTS } from "@/config/x-account-slots";
 
@@ -21,7 +22,7 @@ export const STORE_NAME = "GrowX: The Ultimate X (Twitter) Growth Tool";
 export const MIN_CHROME_VERSION = 116;
 
 /** The Chrome Web Store listing URL and every UTM link are built in src/lib/cws.ts (CWS_URL, cwsUrl). */
-export { CWS_URL } from "@/lib/cws";
+export { CWS_URL };
 
 /** The Edge Add-ons listing (empty until it is live) and "Chrome" or "Chrome and Microsoft Edge": see browsers.ts. */
 export { BROWSERS, EDGE_STORE_URL, HAS_EDGE };
@@ -33,10 +34,24 @@ export const SOFTWARE_REQUIREMENTS = HAS_EDGE
   ? `Chrome ${MIN_CHROME_VERSION} or newer, or Microsoft Edge, on desktop`
   : `Chrome ${MIN_CHROME_VERSION} or newer on desktop`;
 
-/** The answer to "Which browsers does GrowX work on?" (FAQ, /features). */
+/** The answer to "Which browsers does GrowX work on?" (FAQ, /features). Inline links render on the page; JSON-LD gets plain text. */
 export const BROWSER_SUPPORT_ANSWER = HAS_EDGE
-  ? `GrowX works in desktop Chrome ${MIN_CHROME_VERSION} or newer and in Microsoft Edge on Windows, macOS and Linux (Chrome also on ChromeOS). Install it from the Chrome Web Store or from Microsoft Edge Add-ons. There is no mobile app, although the website dashboard has phone and tablet layouts.`
+  ? `GrowX works in desktop Chrome ${MIN_CHROME_VERSION} or newer and in Microsoft Edge. It runs on Windows, macOS and Linux, and Chrome also on ChromeOS. Install it from the [Chrome Web Store](${CWS_URL}) or from [Microsoft Edge Add-ons](${EDGE_STORE_URL}). There is no mobile app, although the website dashboard has phone and tablet layouts.`
   : `GrowX is an extension for desktop Chrome ${MIN_CHROME_VERSION} or newer on Windows, macOS, Linux and ChromeOS. Other Chromium browsers may install Chrome extensions, but only Chrome is supported. There is no mobile app, although the website dashboard has phone and tablet layouts.`;
+
+/** The short browser badge in the site footer, next to the version. */
+export const BROWSER_BADGE = HAS_EDGE ? `Chrome ${MIN_CHROME_VERSION}+ · Edge` : `Chrome ${MIN_CHROME_VERSION}+`;
+
+/** The requirement line in the home page facts strip. */
+export const BROWSER_REQUIREMENT_LINE = HAS_EDGE ? `Chrome ${MIN_CHROME_VERSION}+ or Edge · desktop` : `Chrome ${MIN_CHROME_VERSION}+ · desktop`;
+
+/** Where the extension runs, for the press sheet and the comparison tables. */
+export const PLATFORM_LINE = HAS_EDGE
+  ? `Desktop Chrome ${MIN_CHROME_VERSION} or newer and Microsoft Edge, on Windows, macOS and Linux (Chrome also on ChromeOS)`
+  : `Desktop Chrome ${MIN_CHROME_VERSION} or newer, on Windows, macOS, Linux and ChromeOS`;
+
+/** "Chrome extension" or "browser extension", for sentences that name the extension. */
+export const EXTENSION_KIND = HAS_EDGE ? "browser extension" : "Chrome extension";
 
 /** GrowX's SourceForge listing (Organization sameAs). */
 export const SOURCEFORGE_URL = "https://sourceforge.net/software/product/GrowX/";

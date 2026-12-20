@@ -38,11 +38,29 @@ function LearnMore({ label = "Learn more", tone = "light" }: { label?: string; t
   );
 }
 
+/** Features new in 2.6.2 and 2.6.3 that have their own job page but no pillar tile: two wide tiles after the bento. */
+const NEW_TILES = [
+  {
+    href: "/features/twitter-auto-follow-back",
+    icon: "users",
+    badge: "New in 2.6.3 · Free",
+    title: "Auto follow back",
+    text: "Follows back the people who follow you, one at a time, inside your daily follow limit. Bots and your never-follow list are skipped.",
+  },
+  {
+    href: "/features/twitter-auto-dm",
+    icon: "message",
+    badge: "New in 2.6.2 · Free",
+    title: "New follower DM",
+    text: "Sends your own welcome message to new followers, at most 6 an hour and 20 a day by default. Nobody gets two.",
+  },
+] as const;
+
 /** A few of the tools on the All Tools tile (decorative: the sentence above names them). */
 const TOOL_CHIPS = ["Account watcher", "Mention monitor", "Followers cleanup", "Delete history", "Export center", "Giveaway picker"] as const;
 
 /**
- * The seven pillars + the All Tools tile (new in 2.6.0) as a bento. Each tile is ONE link (label, sentence, "Learn more"
+ * The seven pillars + the All Tools tile (new in 2.6.0) as a bento, then two wide tiles for Auto follow back and New follower DM. Each tile is ONE link (label, sentence, "Learn more"
  * and an aria-hidden demo). Demos in tiles A-D only below 640px.
  */
 export function Bento() {
@@ -98,6 +116,21 @@ export function Bento() {
           <LearnMore label="See All Tools" tone="ink" />
         </IntentLink>
       </li>
+      {NEW_TILES.map((t, i) => (
+        <li key={t.href} className="reveal md:col-span-2" style={stagger(i)}>
+          <IntentLink href={t.href} className={`${tile} border-hairline bg-white shadow-[var(--shadow-hair)] sm:flex-row sm:items-start sm:gap-5`}>
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent-ink ring-1 ring-accent/15">
+              <FeatureIcon name={t.icon} size={21} />
+            </span>
+            <span className="mt-5 flex flex-col sm:mt-0">
+              <span className="text-xs font-semibold uppercase tracking-wide text-accent-ink">{t.badge}</span>
+              <h3 className="mt-1 font-display text-lg font-bold tracking-tight">{t.title}</h3>
+              <span className="mt-2 text-sm leading-relaxed text-text-2 [text-wrap:pretty]">{t.text}</span>
+              <LearnMore />
+            </span>
+          </IntentLink>
+        </li>
+      ))}
     </ul>
   );
 }

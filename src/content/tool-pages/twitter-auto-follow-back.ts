@@ -130,6 +130,6 @@ export const page: JobPage = {
     },
   ],
   tools: ["/tools/twitter-follower-ratio-calculator"],
-  relatedPosts: ["follow-for-follow-twitter", "mass-follow-twitter-limits", "twitter-follower-ratio"],
+  relatedPosts: ["auto-follow-back-twitter", "follow-for-follow-twitter", "mass-follow-twitter-limits"],
   related: ["twitter-auto-dm", "twitter-auto-follow", "twitter-follow-back-checker", "remove-twitter-followers"],
 };

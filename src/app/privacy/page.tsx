@@ -3,6 +3,7 @@ import { LegalPage } from "@/components/legal";
 import { pageMetadata } from "@/lib/seo";
 import { byCard } from "@/config/payment-copy";
 import { REFERRAL } from "@/config/referrals";
+import { EXTENSION_KIND } from "@/config/site-facts";
 
 export const metadata = pageMetadata({
   title: "Privacy Policy | GrowX for X (Twitter)",
@@ -15,7 +16,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy Policy" path="/privacy" description={metadata.description as string} updated="December 2026">
       <p>
-        This policy describes how the GrowX website handles personal data. The GrowX Chrome extension has its own
+        This policy describes how the GrowX website handles personal data. The GrowX {EXTENSION_KIND} has its own
         privacy policy inside the extension; this page covers the website, the optional account system and the
         extension&apos;s optional usage data summarised below.
       </p>

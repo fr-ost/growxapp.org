@@ -1,6 +1,6 @@
 "use client";
 
-import { APP_LANGUAGE_COUNT, PRICES } from "@/config/site-facts";
+import { APP_LANGUAGE_COUNT, BROWSER_REQUIREMENT_LINE, PRICES } from "@/config/site-facts";
 import Link from "next/link";
 import { IntentLink } from "@/components/ui/intent-link";
 import type { ComponentType, ReactNode } from "react";
@@ -107,7 +107,7 @@ const moreInGrowX = [
   "List follow (CSV or TXT)",
   "List import (Premium)",
   "Emergency stop · Alt+Shift+S",
-  "Chrome 116+ · desktop",
+  BROWSER_REQUIREMENT_LINE,
 ] as const;
 
 

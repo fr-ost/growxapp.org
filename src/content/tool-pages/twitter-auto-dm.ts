@@ -133,6 +133,6 @@ export const page: JobPage = {
     },
   ],
   tools: ["/tools/tweet-templates"],
-  relatedPosts: ["twitter-reply-strategy", "how-to-increase-twitter-engagement", "first-1000-followers-on-x"],
+  relatedPosts: ["auto-dm-new-followers-twitter", "twitter-reply-strategy", "how-to-increase-twitter-engagement"],
   related: ["twitter-auto-follow-back", "twitter-auto-follow", "twitter-top-fans", "twitter-reply-targets"],
 };

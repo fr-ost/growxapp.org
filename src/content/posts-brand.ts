@@ -34,9 +34,15 @@ export const brandPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-12-20",
     readMinutes: 7,
     related: ["how-to-schedule-tweets", "best-time-to-post-on-twitter", "how-often-to-post-on-twitter"],
+    takeaways: [
+      "A Twitter content calendar is a weekly plan of what you post on X, on which day and in which format, built from three to five content pillars.",
+      "Write the whole week in one 60 to 90 minute session, then let recurring queue slots decide when each post goes out.",
+      "Leave room for timely posts, bring back evergreen posts with a new hook and review the calendar once a month against your numbers.",
+      "GrowX's [post scheduler](/features/twitter-post-scheduler) has a calendar, drafts, 52 templates, queue slots and CSV import. The free plan keeps up to 10 posts waiting at once.",
+    ],
     sections: [
       {
         id: "why",
@@ -71,13 +77,14 @@ export const brandPosts: Post[] = [
             "Tuesday | Show | Image or screenshot | {slot 2} | What I worked on: {project}, what changed, what is next",
             "Wednesday | Teach | Thread (5 to 8 parts) | {slot 1} | How to {result} in {number} steps",
             "Thursday | Tell | Single post | {slot 2} | A lesson from {experience}: what happened and what I learned",
-            "Friday | Discuss | Question | {slot 3} | {A question your audience has an opinion on}",
+            "Friday | Discuss | Question or poll | {slot 3} | {A question your audience has an opinion on}",
             "Saturday | Share | Single post | {slot 1} | The best {resource} I found this week and why it helps",
             "Sunday | Recycle | Evergreen post | {slot 2} | My best post from {month}, rewritten with a new hook",
             "Every day | Engage | Replies | 15 to 30 minutes | Reply early to {number} fresh posts from accounts in my niche",
           ),
           p("Read it as one post a day plus replies. To post more, add a second row per day from your strongest pillar. The right volume depends on your time and audience; the guide on [how often to post on Twitter](/blog/how-often-to-post-on-twitter) helps you choose an amount you can keep up for months."),
           note("Leave one or two open slots each week for timely posts: news in your niche, a reply that deserves to become a post, or something you just shipped. A calendar with no room for the moment quickly feels stiff."),
+          p("Prefer a spreadsheet? GrowX's **Bulk import (CSV)**, on the Queue & calendar page, takes a template with columns for the text, date, time, time zone, threads, images and polls. Fill it in Excel, Google Sheets or Numbers: rows without a date go into your next free queue slots, and every row is checked before anything is added. The free plan imports 10 rows at a time and Premium up to 1,000. The [bulk scheduling](/features/bulk-schedule-tweets) page explains the columns."),
         ],
       },
       {
@@ -132,6 +139,7 @@ export const brandPosts: Post[] = [
             "**Queue**: **Add to queue** drops a post into the next free slot. Slots start at 09:00, 13:00 and 18:30 every day, and you can change them.",
             "**Best time to post**: a week by 24-hour heat map built from your own posts' engagement and when your followers are active, so you can move your slots to hours that suit your audience.",
             "**Threads and images**: threads of up to 25 parts and up to 4 images per post, scheduled like any other post.",
+            "**Polls**: 2 to 4 choices, open from 5 minutes to 7 days, for the slots where you want a quick vote from your audience.",
           ),
           p("On the free plan, up to **10 posts or threads can wait in the queue at once**, which covers a week of daily posts with a few to spare. **Unlimited scheduling** is part of Premium."),
           note("GrowX posts from your own Chrome, so your computer needs to be on with Chrome open around the scheduled time. A post that would go out more than 6 hours late is never posted by itself; it waits as \"missed\" so you can decide what to do. GrowX also keeps a daily cap (20 posts by default), a minimum gap of 5 minutes between posts, and pauses on any X warning."),
@@ -170,7 +178,7 @@ export const brandPosts: Post[] = [
       },
       {
         q: "Is a spreadsheet good enough as a Twitter content calendar?",
-        a: "For planning, yes. A spreadsheet or note works well for pillars and ideas, but you still need a scheduler or queue to publish the posts at the right times.",
+        a: "For planning, yes. A spreadsheet or note works well for pillars and ideas, but you still need a scheduler or queue to publish the posts at the right times. GrowX can import a CSV file straight into its queue: 10 rows at a time on the free plan, up to 1,000 on Premium.",
       },
       {
         q: "What is the difference between a content calendar and a posting queue?",
@@ -201,9 +209,15 @@ export const brandPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-12-20",
     readMinutes: 7,
     related: ["how-to-write-a-twitter-thread", "tweet-ideas", "twitter-content-calendar"],
+    takeaways: [
+      "Repurposing means rewriting what you already made, such as articles, videos, podcasts and newsletters, into posts that stand on their own on X (Twitter), not pasting paragraphs.",
+      "To turn a blog post into a thread: find the one promise, list the key points, write the hook, give each point its own post, add proof and end with a recap.",
+      "One article can also feed a week or two of single posts: a takeaway, a tip, a mistake, a list, a quote, a question and a story.",
+      "Spread the posts out with a queue. GrowX's **Thread it** button splits long drafts, and its [post scheduler](/features/twitter-post-scheduler) drops each post into the next free slot.",
+    ],
     sections: [
       {
         id: "why",
@@ -298,9 +312,9 @@ export const brandPosts: Post[] = [
           ul(
             "**A thread splitter.** The free [Twitter thread maker](/tools/twitter-thread-maker) takes pasted text and splits it into numbered posts that each fit 280 characters, cutting at natural breaks. Add a line with just `---` wherever you want a new post to start. No sign-up needed.",
             "**Thread it in GrowX.** The GrowX composer has a **Thread it** button that splits a long draft into parts that fit X's character counting, right where you schedule the thread.",
-            "**GrowX AI (Premium).** With the [AI writer](/features/ai-tweet-writer), Thread it can also help shape a long draft into a thread, and Write, Improve and Hooks help you rework a paragraph into a post. It runs on your own computer using the AI model built into Chrome, so nothing is sent to GrowX and no API key is needed. It uses your niche and voice settings, and leaves {placeholders} instead of inventing facts.",
+            "**GrowX AI (Premium).** With the [AI writer](/features/ai-tweet-writer), Thread it can also help shape a long draft into a thread, and Write, Improve and Hooks help you rework a paragraph into a post. By default it runs on your own computer with the AI model built into Chrome, so no API key is needed; you can also pick OpenAI with your own API key. Nothing is sent to GrowX either way. It uses your niche and voice settings, and leaves {placeholders} instead of inventing facts.",
           ),
-          note("Whatever tool you use, read every part before it goes out. A splitter cuts text to fit the limit, but only you can tell whether each part reads well on its own. If Chrome's built-in model is not available on your computer, GrowX's AI buttons fall back to templates and the plain thread splitter; the [AI tweet writer page](/features/ai-tweet-writer) explains the requirements."),
+          note("Whatever tool you use, read every part before it goes out. A splitter cuts text to fit the limit, but only you can tell whether each part reads well on its own. If Chrome's built-in model is not available on your computer and you have not added an OpenAI key, GrowX's AI buttons fall back to templates and the plain thread splitter; the [AI tweet writer page](/features/ai-tweet-writer) explains the requirements."),
         ],
       },
       {
@@ -340,7 +354,7 @@ export const brandPosts: Post[] = [
       },
       {
         q: "Can AI turn a blog post into a Twitter thread?",
-        a: "It can help with a first draft. GrowX AI (Premium) can shape a long draft into a thread on your own computer, but you should still edit every part and add the real details yourself.",
+        a: "It can help with a first draft. GrowX AI (Premium) can shape a long draft into a thread, on your own computer by default or with OpenAI and your own API key, but you should still edit every part and add the real details yourself.",
       },
       {
         q: "How long should a thread made from a blog post be?",
@@ -698,9 +712,15 @@ export const brandPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-12-20",
     readMinutes: 6,
     related: ["personal-branding-on-twitter", "how-to-write-a-twitter-thread", "first-1000-followers-on-x"],
+    takeaways: [
+      "To build in public on X (Twitter) is to share the process: progress, numbers you are comfortable with, lessons, decisions and milestones.",
+      "Keep customer data, other people's information, security details, confidential deals and numbers you might regret private, and check every screenshot.",
+      "Regularity beats volume: a weekly update on a fixed day, small progress posts in between and a monthly numbers post or thread.",
+      "GrowX has four build in public templates, and its [post scheduler](/features/twitter-post-scheduler) queues your weekly update for a time your audience is around.",
+    ],
     sections: [
       {
         id: "what",
@@ -721,7 +741,7 @@ export const brandPosts: Post[] = [
             "**Decisions**: why you chose a price, a tool, a feature or a direction. People like seeing the reasoning, and you get feedback before it is too late to change course.",
             "**Launches and milestones**: the first user, the first sale, a new version, a round number. Celebrate them and thank the people who helped.",
             "**Behind the scenes**: your setup, your routine, a screenshot of the messy first version.",
-            "**Questions**: ask your audience to vote on a name, react to a landing page or describe their problem. It turns followers into participants.",
+            "**Questions**: ask your audience to vote on a name, react to a landing page or describe their problem. A poll works well for a quick vote. It turns followers into participants.",
           ),
         ],
       },
@@ -784,7 +804,7 @@ export const brandPosts: Post[] = [
             "Next week: {next}",
           ),
           p("You fill in the {placeholders}, and you can save your own variations as templates so a weekly update takes minutes. The same 52 templates are free to browse in the [tweet templates](/tools/tweet-templates) library on this site."),
-          p("If you use GrowX AI (Premium), it can turn rough notes into a draft update in your voice, on your own computer. It leaves {placeholders} for numbers instead of inventing them, which matters when the whole point of building in public is honesty."),
+          p("If you use GrowX AI (Premium), it can turn rough notes into a draft update in your voice, on your own computer by default or with OpenAI and your own API key. It leaves {placeholders} for numbers instead of inventing them, which matters when the whole point of building in public is honesty."),
         ],
       },
       {

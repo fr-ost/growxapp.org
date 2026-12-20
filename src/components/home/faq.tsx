@@ -1,5 +1,6 @@
 import { IntentLink } from "@/components/ui/intent-link";
 import { IconArrowRight, IconChevronDown } from "@/components/icons";
+import { RichText } from "@/components/rich-text";
 
 /**
  * Native <details>/<summary> accordion (works without JS). Colour changes are instant; the only
@@ -21,7 +22,7 @@ export function Faq({ items }: { items: readonly { q: string; a: string; more?: 
             </span>
           </summary>
           <div className="faq-body px-5 pb-5 text-text-2 sm:px-6">
-            <p className="max-w-[66ch] leading-relaxed [text-wrap:pretty]">{f.a}</p>
+            <p className="max-w-[66ch] leading-relaxed [text-wrap:pretty]"><RichText text={f.a} /></p>
             {f.more ? (
               <IntentLink href={f.more.href} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent-ink hover:underline">
                 {f.more.label} <IconArrowRight size={15} className="nudge" />

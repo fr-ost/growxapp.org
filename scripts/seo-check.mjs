@@ -55,6 +55,8 @@ const visibleText = (html) =>
       .replace(/<script[\s\S]*?<\/script>/gi, " ")
       .replace(/<style[\s\S]*?<\/style>/gi, " ")
       .replace(/<!--[\s\S]*?-->/g, "")
+      // Inline tags (links, bold, code) sit inside a sentence: drop them without adding a space, so "**Free**:" reads "Free:".
+      .replace(/<\/?(?:a|strong|b|em|i|code|span|time|abbr|small|mark)\b[^>]*>/gi, "")
       .replace(/<[^>]+>/g, " "),
   )
     .replace(/\s+/g, " ")

@@ -29,6 +29,13 @@ describe("Microsoft Edge support", () => {
     expect(html).not.toContain("Add to Edge");
     const { organizationLd } = await import("@/components/json-ld");
     expect(organizationLd.sameAs.some((u: string) => u.includes("microsoftedge"))).toBe(false);
+    expect(facts.BROWSER_SUPPORT_ANSWER).toContain("only Chrome is supported");
+    expect(facts.BROWSER_SUPPORT_ANSWER).not.toContain("Edge");
+    expect(facts.BROWSER_BADGE).toBe("Chrome 116+");
+    expect(facts.BROWSER_REQUIREMENT_LINE).toBe("Chrome 116+ · desktop");
+    expect(facts.EXTENSION_KIND).toBe("Chrome extension");
+    const { GET } = await import("@/app/llms.txt/route");
+    expect(await GET().text()).not.toContain("Edge");
   });
 
   it("once the Edge URL is set: an Edge button with the same UTM pattern, Edge in the copy, schema and llms.txt", async () => {
@@ -48,6 +55,17 @@ describe("Microsoft Edge support", () => {
     const { GET } = await import("@/app/llms.txt/route");
     expect(await GET().text()).toContain(`(${EDGE})`);
     const { allFaqs } = await import("@/content/faq");
-    expect(allFaqs.find((f) => f.q === "Which browsers does GrowX work on?")?.a).toContain("Microsoft Edge");
+    const answer = allFaqs.find((f) => f.q === "Which browsers does GrowX work on?")?.a ?? "";
+    expect(answer).toContain("GrowX works in desktop Chrome 116 or newer and in Microsoft Edge");
+    expect(answer).toContain(`[Microsoft Edge Add-ons](${EDGE})`);
+    expect(answer).toContain(`[Chrome Web Store](${facts.CWS_URL})`);
+    // JSON-LD gets the plain text: no markdown link syntax in the Answer.
+    const { faqLd } = await import("@/components/json-ld");
+    const ld = JSON.stringify(faqLd(allFaqs));
+    expect(ld).toContain("Install it from the Chrome Web Store or from Microsoft Edge Add-ons.");
+    expect(ld).not.toContain("](");
+    expect(facts.BROWSER_BADGE).toBe("Chrome 116+ · Edge");
+    expect(facts.BROWSER_REQUIREMENT_LINE).toBe("Chrome 116+ or Edge · desktop");
+    expect(facts.EXTENSION_KIND).toBe("browser extension");
   });
 });

@@ -1,4 +1,4 @@
-import { PRICES } from "@/config/site-facts";
+import { MIN_CHROME_VERSION, PRICES } from "@/config/site-facts";
 import type { Block, Post } from "./posts";
 import { byCard } from "@/config/payment-copy";
 
@@ -695,7 +695,7 @@ export const round5Posts: Post[] = [
         id: "setup",
         heading: "Setting up GrowX in Chrome",
         blocks: [
-          p("GrowX needs desktop Chrome 116 or later on Windows, macOS, Linux or ChromeOS; it isn't a mobile app. It works inside your signed-in x.com session, never asks for your X password and doesn't use X's OAuth app access. Your settings, queue, history and analytics stay in Chrome's storage on your computer, and optional anonymous usage statistics can be switched off. The extension is available in 21 languages."),
+          p(`GrowX needs desktop Chrome ${MIN_CHROME_VERSION} or later on Windows, macOS, Linux or ChromeOS; it isn't a mobile app. It works inside your signed-in x.com session, never asks for your X password and doesn't use X's OAuth app access. Your settings, queue, history and analytics stay in Chrome's storage on your computer, and optional anonymous usage statistics can be switched off. The extension is available in 21 languages.`),
           p("After installing, open x.com in the same Chrome profile and finish the setup wizard. Then add a few source accounts in your niche, set your queue slots and choose a pace. " + TRY),
         ],
       },
@@ -703,7 +703,7 @@ export const round5Posts: Post[] = [
     faq: [
       { q: "What is the best Chrome extension for growing on Twitter?", a: "It depends on the job. For growth, look for paced following with good targeting, scheduling, analytics and cleanup in one place. That is what GrowX does, and since we make it, judge it with the same checks as any other tool. For writing help or focus, pick a tool built for that job." },
       { q: "Are Twitter Chrome extensions safe?", a: "Many are, but check the permissions, the developer, the update history and where data is stored, and never type your X password into an extension. No tool can promise zero risk on X." },
-      { q: "Does GrowX work on the X mobile app?", a: "No. GrowX is a Chrome extension for desktop Chrome 116 or later on Windows, macOS, Linux and ChromeOS." },
+      { q: "Does GrowX work on the X mobile app?", a: `No. GrowX is a Chrome extension for desktop Chrome ${MIN_CHROME_VERSION} or later on Windows, macOS, Linux and ChromeOS.` },
       { q: "Can I use GrowX with other X extensions?", a: "Yes, but don't run two tools that follow or unfollow automatically at the same time, and let only one tool publish a given post." },
     ],
   },
@@ -896,7 +896,7 @@ export const round5Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-27",
+    dateModified: "2026-12-20",
     readMinutes: 9,
     related: ["twitter-analytics-guide", "who-unfollowed-me-on-twitter", "best-chrome-extensions-for-twitter"],
     sections: [
@@ -967,7 +967,7 @@ export const round5Posts: Post[] = [
         id: "closed",
         heading: "If your analytics tool closed or left X",
         blocks: [
-          p("X tools come and go. In July 2026 **BlackMagic**, an X analytics tool owned by Hypefury, shut down, and Hypefury itself says it no longer supports X. If your routine depended on a tool like that, a short checklist helps:"),
+          p("X tools come and go. In July 2026 **BlackMagic**, an X analytics tool owned by Hypefury, shut down. If your routine depended on a tool like that, a short checklist helps:"),
           ol(
             "**Save what you still can**: any exports, screenshots of your best posts and your follower numbers.",
             "**Write down your baseline**: followers, typical views and engagement rate, best topics. That is what you will compare the new tool against.",

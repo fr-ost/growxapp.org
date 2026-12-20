@@ -2,6 +2,7 @@ import { planSummary, pricingTiers, type PricingTier } from "@/config/pricing";
 import { site } from "@/config/site";
 import { CURRENT_VERSION, LANGUAGES } from "@/content/releases";
 import { CWS_URL } from "@/lib/cws";
+import { plainText } from "@/lib/plain-text";
 import { BROWSERS, EDGE_STORE_URL, HAS_EDGE, OPERATING_SYSTEM, SOFTWARE_REQUIREMENTS, SOURCEFORGE_URL } from "@/config/site-facts";
 
 /** Serialises structured data safely for an inline <script> (escapes "<" so content can't close the tag). */
@@ -55,7 +56,7 @@ export function faqLd(items: readonly { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    mainEntity: items.map((f) => ({ "@type": "Question", name: plainText(f.q), acceptedAnswer: { "@type": "Answer", text: plainText(f.a) } })),
   };
 }
 

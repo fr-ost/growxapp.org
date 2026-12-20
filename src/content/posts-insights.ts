@@ -363,7 +363,7 @@ export const insightPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-20",
     readMinutes: 6,
     related: ["how-to-increase-twitter-engagement", "first-1000-followers-on-x", "how-to-get-more-followers-on-twitter"],
     sections: [
@@ -467,6 +467,7 @@ export const insightPosts: Post[] = [
         blocks: [
           p("Replying builds relationships, and relationships need memory. The **People** list in GrowX lets you tag accounts, add notes such as what you last talked about, mark VIPs and accounts to watch, and see your mutuals and the fans you don't follow back yet. With **VIP alerts (Premium)** you get a notification when a VIP posts, so you can be among the first replies on the accounts that matter most to you."),
           p("The **Top fans** view in Analytics shows who likes and replies to you most. Those people deserve replies too: answering your own audience is the easiest engagement you will ever get."),
+          p("New followers are a good moment to start a conversation as well. GrowX can [send a welcome DM to new followers](/features/twitter-auto-dm) in your own words, one at a time and a few minutes after each follow. Keep it short, ask one question and leave links out of the first message. When they answer, reply yourself. Our guide to [auto DMs for new followers](/blog/auto-dm-new-followers-twitter) has example messages and the limits."),
         ],
       },
       {
@@ -533,7 +534,7 @@ export const insightPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-28",
+    dateModified: "2026-12-20",
     readMinutes: 7,
     related: ["twitter-reply-strategy", "twitter-analytics-guide", "how-to-get-more-followers-on-twitter"],
     sections: [
@@ -580,6 +581,7 @@ export const insightPosts: Post[] = [
           p("Replies are the most valuable engagement because they start conversations, and conversations keep a post alive. When people reply to you, answer, especially in the first hour. Ask a follow-up question, thank someone for a good point or add a detail. Every reply you write gives them, and everyone reading along, another reason to come back."),
           p("Ending a post with a genuine question helps, as long as it is one you actually want answered. \"Agree?\" at the end of every post quickly reads as filler."),
           p("The same goes for quote posts. When someone quotes you with a real comment, reply there too. That conversation happens in front of their followers, not only yours."),
+          p("You can start conversations in private too. A short thank you to each new follower, with one simple question, often gets an answer and a more engaged follower. GrowX can [send a welcome DM to new followers](/features/twitter-auto-dm) for you, written by you, at most 6 an hour. Leave links out of that first message, since that is what X's spam checks look at hardest. The guide on [how to auto DM new followers on X](/blog/auto-dm-new-followers-twitter) shows what to write."),
         ],
       },
       {

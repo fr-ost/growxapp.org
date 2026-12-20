@@ -5,6 +5,7 @@ import { useId, useMemo, useState } from "react";
 import { Faq } from "@/components/home/faq";
 import { IconSearch, IconX } from "@/components/icons";
 import type { FaqGroup } from "@/content/faq";
+import { plainText } from "@/lib/plain-text";
 
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
 
@@ -19,7 +20,7 @@ export function FaqBrowser({ groups, supportEmail }: { groups: FaqGroup[]; suppo
   const shown = useMemo(() => {
     const words = norm(query).split(/\s+/).filter(Boolean);
     return groups
-      .map((g) => ({ ...g, items: words.length ? g.items.filter((f) => words.every((w) => norm(`${f.q} ${f.a}`).includes(w))) : g.items }))
+      .map((g) => ({ ...g, items: words.length ? g.items.filter((f) => words.every((w) => norm(plainText(`${f.q} ${f.a}`)).includes(w))) : g.items }))
       .filter((g) => g.items.length);
   }, [groups, query]);
   const count = shown.reduce((n, g) => n + g.items.length, 0);

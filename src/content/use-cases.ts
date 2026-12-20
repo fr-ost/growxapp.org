@@ -387,6 +387,7 @@ export const useCases: UseCase[] = [
         paragraphs: [
           "Your updates reach your followers; replies reach everyone else. Early, specific replies under posts from other builders, creators and the accounts your customers read put your name in front of new readers. The [AI Reply Assistant](/features/twitter-reply-targets) lists fresh posts from the accounts you watch, ranked by how fast they take off. Replying by hand is free; AI drafts you approve are Premium, and GrowX never replies by itself.",
           "Use **People** to tag and add notes on early supporters, beta users and peers, and mark VIPs whose posts you never want to miss. **Top fans** shows who likes and replies to you most. Those are the people to thank, ask for feedback and tell first when you ship.",
+          "Thank new followers as they arrive. GrowX can [send a welcome DM to new followers](/features/twitter-auto-dm) in your own words, one at a time and a few minutes after each follow, free. Ask one simple question, such as what they are building, and leave links out of the first message.",
         ],
       },
       {

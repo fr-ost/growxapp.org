@@ -7,6 +7,7 @@ import { TrialTicket } from "@/components/conversion/trial-ticket";
 import { IconCheck, IconInfo, IconSend } from "@/components/icons";
 import { PricingCards } from "@/components/pricing-cards";
 import { JsonLd, breadcrumbLd, faqLd, softwareLdFor, webPageLd } from "@/components/json-ld";
+import { LastUpdated, dateModifiedFor } from "@/components/last-updated";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { featureGroups } from "@/config/features";
 import { TRIAL_DAYS, formatUsd, getTier, monthsOfMonthly, yearlySavings } from "@/config/pricing";
@@ -55,7 +56,7 @@ export default function PricingPage() {
       <JsonLd
         data={[
           breadcrumbLd([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }]),
-          webPageLd({ path: "/pricing", name: "GrowX pricing", description: byCard("The GrowX Free plan and Premium for 30 days, 365 days or lifetime, paid in crypto, with a free 14-day trial.", "The GrowX Free plan and Premium monthly, yearly or lifetime, paid by card or in crypto, with a free 14-day trial.") }),
+          webPageLd({ path: "/pricing", name: "GrowX pricing", description: byCard("The GrowX Free plan and Premium for 30 days, 365 days or lifetime, paid in crypto, with a free 14-day trial.", "The GrowX Free plan and Premium monthly, yearly or lifetime, paid by card or in crypto, with a free 14-day trial."), extra: dateModifiedFor("/pricing") }),
           faqLd(faqs),
           // Every plan and the trust strip's rating are on this page.
           softwareLdFor(),
@@ -68,6 +69,7 @@ export default function PricingPage() {
           When you upgrade, Yearly costs <strong className="text-accent-ink">{save.pct}% less</strong> than paying month by month.
         </span>
         <TrustStrip campaign="pricing" className="mt-4" />
+        <LastUpdated path="/pricing" />
       </PageHero>
 
       <Section className="pt-14 sm:pt-16">

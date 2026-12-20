@@ -1,5 +1,5 @@
 import { featurePages } from "@/content/feature-pages";
-import { jobPages } from "@/content/job-pages";
+import { JOB_GROUPS, jobPages } from "@/content/job-pages";
 import { releases } from "@/content/releases";
 import { getPost } from "@/content/posts";
 import { PLAN_SUMMARY } from "@/config/pricing";
@@ -26,18 +26,23 @@ export const dynamic = "force-static";
 const TOP_GUIDES = [
   "how-to-grow-on-x",
   "how-to-get-more-followers-on-twitter",
-  "first-1000-followers-on-x",
-  "twitter-growth-plan",
-  "mass-follow-twitter-limits",
-  "who-unfollowed-me-on-twitter",
   "how-to-schedule-tweets",
-  "best-time-to-post-on-twitter",
+  "mass-follow-twitter-limits",
+  "auto-follow-back-twitter",
+  "auto-dm-new-followers-twitter",
+  "why-twitter-auto-follow-tools-broke",
+  "who-unfollowed-me-on-twitter",
   "twitter-algorithm-explained",
-  "twitter-analytics-guide",
+  "circleboom-pricing",
 ];
 
-/** Job pages for features new since 2.6.0 that have no pillar page of their own, listed under Features. */
-const NEW_FEATURE_PAGES = ["twitter-auto-follow-back", "twitter-auto-dm"];
+/** "Jobs GrowX does": every job page (the landing pages that are not one of the feature pages above), in menu order. */
+const featureSlugs = new Set(featurePages.map((f) => f.slug as string));
+const jobBySlug = new Map(jobPages.map((j) => [j.slug as string, j]));
+const JOBS = JOB_GROUPS.map((g) => ({
+  label: g.label,
+  pages: g.pages.filter((s) => !featureSlugs.has(s)).flatMap((s) => (jobBySlug.has(s) ? [jobBySlug.get(s)!] : [])),
+})).filter((g) => g.pages.length);
 
 /** The 10 most useful pages, in order. */
 const KEY_PAGES: [string, string][] = [
@@ -96,7 +101,9 @@ export function GET() {
     "",
     "## Features",
     ...featurePages.map((f) => `- [${f.nav}](${site.url}/features/${f.slug}): ${f.blurb}`),
-    ...jobPages.filter((j) => NEW_FEATURE_PAGES.includes(j.slug)).map((j) => `- [${j.nav}](${site.url}/features/${j.slug}): ${j.blurb}`),
+    "",
+    "## Jobs GrowX does",
+    ...JOBS.flatMap((g) => [`### ${g.label}`, ...g.pages.map((j) => `- [${j.nav}](${site.url}/features/${j.slug}): ${j.blurb}`)]),
     "",
     "## Key pages",
     ...KEY_PAGES.map(([label, path]) => `- [${label}](${site.url}${path === "/" ? "/" : path})`),

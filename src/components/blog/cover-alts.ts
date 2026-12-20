@@ -9,6 +9,10 @@ type Category = Post["category"];
 
 /** By slug: the illustration drawn for that post in cover-motifs.tsx. */
 export const COVER_DESCRIPTIONS: Record<string, string> = {
+  "auto-dm-new-followers-twitter": "a new follower avatar with a plus badge, an arrow to a welcome message bubble and a heart badge",
+  "auto-follow-back-twitter": "an avatar following back a real follower marked with a check, while a faded bot avatar is skipped with a minus badge",
+  "why-twitter-auto-follow-tools-broke": "a plug pulled out of its socket with a spark in the gap and a minus badge",
+  "circleboom-pricing": "a price tag next to three bars of rising height, like plan tiers, with a check badge",
   "how-to-get-more-followers-on-twitter": "three overlapping avatars with a plus badge in front of a trend line rising to an arrow",
   "unfollow-inactive-accounts-twitter": "a faded profile card with a dashed outline and a crescent moon badge, as if the account is asleep",
   "best-chrome-extensions-for-twitter": "a browser window with a large puzzle piece extension plugged into its corner",

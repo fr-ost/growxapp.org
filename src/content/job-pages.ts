@@ -920,6 +920,7 @@ const corePages: JobPage[] = [
         paragraphs: [
           "The two lists answer different questions. **Not following back** (Cleanup) covers everyone you follow, however you followed them. **Who followed back** (Analytics, free, the first Analytics page) covers the follows GrowX made for you: everyone who followed back afterwards, newest first, with when you followed, when they followed back, how long it took and the source they came from.",
           "On top of that list, GrowX shows how many followed back, the rate among follows old enough to judge, the typical wait and the best source. Pick the last 7, 30 or 90 days or all time, filter by source, search, or export it as CSV. It is the quickest way to see whether your [Twitter auto follow extension](/features/twitter-auto-follow) settings are working.",
+          "The checker works the other way round too: it shows people who follow you that you don't follow yet. To stop that list from growing, GrowX can [auto follow back new followers](/features/twitter-auto-follow-back) from the day you turn it on, one at a time and inside your daily follow limit. It skips accounts that look like bots and anyone on your never-follow list.",
         ],
       },
       {

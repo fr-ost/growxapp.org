@@ -16,6 +16,7 @@ import { featureMenu, featureNav, toolNav } from "@/config/nav";
 import { FEATURE_SLUGS } from "@/content/feature-slugs";
 import { site } from "@/config/site";
 import { CURRENT_VERSION } from "@/content/releases";
+import { BROWSER_BADGE } from "@/config/site-facts";
 import { FooterStoreLink } from "@/components/footer-store-link";
 import { byCard } from "@/config/payment-copy";
 
@@ -131,7 +132,7 @@ export function SiteFooter() {
           <p suppressHydrationWarning>&copy; {new Date().getFullYear()} GrowX · {site.author}</p>
           <p>Free plan forever · 14-day Premium trial, no credit card · {byCard("Premium paid in crypto via NOWPayments", "Premium paid by card or crypto")}</p>
           <div className="flex items-center gap-2">
-            <span className="rounded-full border border-white/15 px-2.5 py-1 font-mono text-[11px] text-white/70">v{CURRENT_VERSION} · Chrome 116+</span>
+            <span className="rounded-full border border-white/15 px-2.5 py-1 font-mono text-[11px] text-white/70">v{CURRENT_VERSION} · {BROWSER_BADGE}</span>
             <MotionToggle />
           </div>
         </Container>

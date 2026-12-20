@@ -6,6 +6,7 @@ import { PostCover } from "@/components/blog/post-cover";
 import { FeatureLinkCard } from "@/components/features/feature-card";
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
+import { RichText } from "@/components/rich-text";
 import { IconArrowRight, IconChrome, IconClock } from "@/components/icons";
 import { JsonLd, ORG_ID, WEBSITE_ID, abs, authorLd, breadcrumbLd, faqLd } from "@/components/json-ld";
 import { Backdrop } from "@/components/motion/backdrop";
@@ -135,6 +136,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <Container className="grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_17rem]">
             <div className="mx-auto w-full max-w-3xl">
               <div className="mb-12 lg:hidden"><TableOfContents post={post} id="toc-mobile" /></div>
+              {post.takeaways?.length ? (
+                <aside aria-labelledby="key-takeaways" className="mb-10 rounded-3xl border border-hairline bg-white p-5 shadow-hair sm:p-6">
+                  <h2 id="key-takeaways" className="font-display text-lg font-extrabold tracking-tight">Key takeaways</h2>
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-pretty leading-relaxed text-text-2 marker:text-accent">
+                    {post.takeaways.map((t) => <li key={t}><RichText text={t} /></li>)}
+                  </ul>
+                </aside>
+              ) : null}
               <PostBody
                 post={linkedPost}
                 afterIntro={<ExtensionCta feature={mainFeature} campaign={campaign} placement="inline-cta" tool={tool} />}

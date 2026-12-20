@@ -32,16 +32,22 @@ export const strategyPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-12-20",
     readMinutes: 7,
     related: ["how-to-increase-twitter-engagement", "twitter-reply-strategy", "best-time-to-post-on-twitter"],
+    takeaways: [
+      "The **For you** feed gathers recent posts from accounts you follow and accounts you don't, filters them, then ranks them by how likely you are to engage with each one.",
+      "In the ranking weights X published in August 2026, replies, quotes, shares and follows count for more than likes, and mutes, blocks, reports and \"not interested\" count against a post.",
+      "The weights apply to each reader's predicted chance of acting, not to raw counts, and X keeps testing changes. No tool or trick can change how X ranks your posts.",
+      "What helps: post at your best times, write posts people want to answer, reply early to fresh posts in your niche, avoid spammy patterns and measure your own results.",
+    ],
     sections: [
       {
         id: "intro",
         heading: "What people mean by \"the Twitter algorithm\"",
         blocks: [
           p("When people talk about **the Twitter algorithm**, they usually mean the system that decides which posts appear in the **For you** feed on X, and in what order. It is not one formula. It is a set of systems that collect candidate posts, predict how likely you are to engage with each one, filter out what you should not see, and blend the result into a feed."),
-          p("The details change often, and X does not publish all of them. This guide sticks to what is publicly known, avoids made-up numbers and turns it into habits you can act on this week, with notes on where **GrowX**, a Chrome extension for X (Twitter), can help. If someone quotes you an exact multiplier for a like or a reply, be sceptical: X has not published its current weights, and any precise figure you see online is at best a snapshot of an older version."),
+          p("The details change often. X now publishes much of the code behind the For you feed, but it also tests changes on part of its traffic and reads many settings from a live configuration. This guide sticks to what X has published, avoids made-up numbers and turns it into habits you can act on this week, with notes on where **GrowX**, a Chrome extension for X (Twitter), can help. If someone tells you one reply is worth exactly so many likes, be careful: X's own notes say its weights apply to each reader's predicted chance of acting, not to raw counts."),
         ],
       },
       {
@@ -52,6 +58,7 @@ export const strategyPosts: Post[] = [
           ul(
             "**For you** is the recommended feed. It mixes posts from accounts you follow with posts from accounts you do not follow, chosen because the system predicts you will find them interesting. This is the feed people mean when they talk about the X algorithm.",
             "**Following** shows posts from the accounts you follow. It is much closer to a plain timeline, although X has changed how it can be sorted over the years, so check what your app currently offers.",
+            "**Custom Timelines** arrived in April 2026 as a paid feature for X Premium subscribers: topic feeds, sorted with the help of Grok, that you can pin next to For you and Following. Check the app for who has them today.",
           ),
           p("For growth, the For you feed is where new readers come from. Your followers can see you in Following, but people who have never heard of you mostly find you when the system recommends your post to them, or when someone they follow reposts or replies to you."),
         ],
@@ -60,26 +67,26 @@ export const strategyPosts: Post[] = [
         id: "what-is-public",
         heading: "What X has published about its recommendation system",
         blocks: [
-          p("In 2023, X (then still called Twitter) published parts of its recommendation code, together with a write-up of how the For you feed is built. At a high level, the pipeline it described has three stages:"),
+          p("X (then still called Twitter) first published parts of its recommendation code in 2023. In 2026 it published the code of its current For you system on GitHub, in a repository called [xai-org/x-algorithm](https://github.com/xai-org/x-algorithm), and it keeps adding to it. In August 2026 it added the weights used to combine predictions into one score, and the code that decides whether a post can be shown at all. The pipeline it describes has three main stages:"),
           ol(
-            "**Candidate sourcing.** Gather a large pool of recent posts that might interest you, both from accounts you follow and from accounts you do not, based on things like who you interact with and which topics and communities you engage with.",
-            "**Ranking.** A machine learning model scores each candidate by predicting how likely you are to engage with it in different ways, such as liking, replying, reposting or spending time on it.",
-            "**Filtering and mixing.** Remove posts from accounts you blocked or muted and content that breaks the rules, keep the feed varied so one author does not dominate, and blend in other items such as ads and suggestions.",
+            "**Candidate sourcing.** Gather recent posts that might interest you: posts from accounts you follow, posts from accounts you do not follow that a retrieval model matches to your interests, and a shared list of popular recent posts.",
+            "**Filtering.** Remove duplicates, posts you have already seen, your own posts, posts from accounts you block or mute and posts that match your muted words. In the published code, posts older than 48 hours are dropped from the For you candidates, and a separate visibility filtering system can drop a post or show it behind a warning.",
+            "**Ranking.** A machine learning model reads your recent activity and predicts, for each post, how likely you are to like, reply, repost, quote, share, click, spend time on it or follow the author, and also how likely you are to mark it as not interesting, mute or block the author, or report it. The predictions are combined into one score with weights, then adjusted so one author does not dominate and posts from accounts you do not follow score a bit lower.",
           ),
-          p("Two caveats matter. First, not everything was published, and what was published was a snapshot: X has changed the system since and keeps adjusting it. Second, code shows how signals are combined, not what the live model has learned from data. So the useful lessons are about the general shape of the system, not specific numbers."),
+          p("Two caveats matter. First, X says many settings come from a live configuration system, that it copies the main live values into the public code, and that it runs experiments on a small share of traffic, so the code is a close guide, not an exact copy of what you see today. Second, code shows how signals are combined, not what the live model has learned from data. So the useful lessons are about the shape of the system, not exact numbers."),
         ],
       },
       {
         id: "signals",
         heading: "What does ranking generally reward?",
         blocks: [
-          p("Putting the public material together with how recommendation systems usually work, a few principles hold up well. None of them comes with a published weight, and X can change any of them:"),
+          p("The published code and weights make a few principles clear. X can change any of them at any time, so read them as a direction, not a scoring sheet:"),
           ul(
-            "**Engagement from interested people.** Replies, reposts, likes, bookmarks and time spent reading all suggest a post was worth showing. Engagement from people likely to care about the topic matters more than random attention, because the system is trying to predict what each reader will value.",
+            "**Engagement from interested people.** In the published weights, a predicted reply, quote, share or follow counts for much more than a predicted like, and time spent reading counts too. Because each weight multiplies one reader's predicted chance of acting, engagement from people likely to care about the topic matters more than random attention.",
             "**Conversation.** Replies, especially when the author answers back, show that a post started a real discussion rather than collecting a passive tap.",
             "**Relevance.** Posts tend to reach people who already engage with similar topics and accounts. A clear niche makes it easier for the system to find your readers.",
-            "**Recency.** The For you feed favours fresh posts, so the first hours after posting are when a post has its best chance to be picked up.",
-            "**Good standing.** Accounts that follow X's rules, look authentic and are not flagged for spam tend to do better. X's enforcement approach, which it describes as \"freedom of speech, not freedom of reach\", can limit the visibility of posts that break certain rules.",
+            "**Recency.** The For you feed favours fresh posts. In the published code, posts older than 48 hours are not even candidates, so the first hours after posting are when a post has its best chance to be picked up.",
+            "**Good standing.** Accounts that follow X's rules, look authentic and are not flagged for spam tend to do better. X's enforcement approach, which it describes as \"freedom of speech, not freedom of reach\", can limit the visibility of posts that break certain rules. Since August 2026, X has been testing an **Under the Hood** report that shows some accounts whether such labels were applied; our [Twitter shadowban](/blog/twitter-shadowban) guide explains it.",
           ),
         ],
       },
@@ -87,7 +94,7 @@ export const strategyPosts: Post[] = [
         id: "negative",
         heading: "What hurts: negative feedback and spammy patterns",
         blocks: [
-          p("The flip side of engagement is negative feedback. When people mute or block you, mark a post as not interesting, report it or unfollow you after seeing it, that tells the system your content was not welcome. X has not published how much each signal counts, but it is safe to assume a pattern of negative feedback works against you."),
+          p("The flip side of engagement is negative feedback. When people mark a post as not interesting, mute or block you, or report it, that tells the system your content was not welcome. In the published weights these predictions count strongly against a post, so a pattern of negative feedback works against you."),
           p("Behaviour that looks automated or manipulative is risky too, both for reach and for your account. X's rules on platform manipulation and spam cover patterns like these:"),
           ul(
             "Following and unfollowing large numbers of accounts in bursts.",
@@ -106,7 +113,8 @@ export const strategyPosts: Post[] = [
             "**\"There is a perfect posting hour.\"** Timing helps, but only relative to when your audience is online. See [the best time to post on Twitter](/blog/best-time-to-post-on-twitter) for how to find yours.",
             "**\"Hashtags boost reach.\"** One or two relevant tags can help people find a post about an event or community. Piling them on mostly makes a post harder to read.",
             "**\"Every dip means a shadowban.\"** Reach rises and falls with topics, timing and whatever else is happening on X. Look at several weeks of data before concluding something is wrong.",
-            "**\"Links get zero reach.\"** Many creators believe posts with external links reach fewer people, but there is no published rule you can rely on. If it matters to you, test a link in the post against a link in a reply on your own account.",
+            "**\"Links get zero reach.\"** Zero is an exaggeration: the published weights even give a predicted link click a small positive value. But the system also values time spent reading on X, and many creators see link posts reach fewer people. If it matters to you, test a link in the post against a link in a reply on your own account.",
+            "**\"One report cancels out hundreds of likes.\"** X's own notes call this a misreading. The weights multiply each reader's predicted chance of acting, not the raw number of likes or reports a post has.",
           ),
         ],
       },
@@ -129,7 +137,7 @@ export const strategyPosts: Post[] = [
         id: "measure",
         heading: "Measure instead of guessing",
         blocks: [
-          p("Because the details are not public, your own data is the most reliable guide you have. Track a few numbers for each post: views, replies, reposts, likes, bookmarks and the **engagement rate**, which is engagements divided by views. Engagement rate adjusts for reach, so you can fairly compare a post seen by a few hundred people with one seen by thousands. The free [engagement rate calculator](/tools/twitter-engagement-rate-calculator) does the arithmetic."),
+          p("Even with the code public, your own data is the most reliable guide you have, because the model's predictions depend on who your readers are and how they behave. Track a few numbers for each post: views, replies, reposts, likes, bookmarks and the **engagement rate**, which is engagements divided by views. Engagement rate adjusts for reach, so you can fairly compare a post seen by a few hundred people with one seen by thousands. The free [engagement rate calculator](/tools/twitter-engagement-rate-calculator) does the arithmetic."),
           p("Look for patterns over weeks, not single posts. If questions keep earning more replies than links, or evening posts keep beating morning ones, that is a signal worth acting on. One viral post is a nice surprise, not a strategy."),
         ],
       },
@@ -158,11 +166,11 @@ export const strategyPosts: Post[] = [
     faq: [
       {
         q: "Is the Twitter algorithm open source?",
-        a: "Partly. In 2023 X published parts of its recommendation code and a description of how the For you feed is built, but not everything, and the live system has changed since, so treat the public code as a snapshot.",
+        a: "Mostly. X published parts of its recommendation code in 2023, published the code of its current For you system on GitHub (xai-org/x-algorithm) in 2026, and added the ranking weights and visibility filtering code in August 2026. A few files, such as some spam rules, stay private, and X tests changes on live traffic, so treat the code as a close guide.",
       },
       {
         q: "What does the X algorithm value most?",
-        a: "X does not publish its current weights. In general, ranking favours posts that earn replies, reposts, likes, bookmarks and time spent from people likely to be interested, while mutes, blocks, reports and similar negative feedback work against a post.",
+        a: "In the weights X has published, predicted replies, quotes, shares and follows count for more than likes, time spent reading counts too, and \"not interested\", mutes, blocks and reports count against a post. The weights apply to each reader's predicted chance of acting, not to raw counts, and X can change them at any time.",
       },
       {
         q: "Does the Following feed on X use the algorithm?",
@@ -170,7 +178,7 @@ export const strategyPosts: Post[] = [
       },
       {
         q: "How can I tell if my reach is limited on X?",
-        a: "Reach naturally rises and falls, so compare several weeks of views and engagement rate before drawing conclusions. If a drop is sudden and lasting, check your account for notices and review X's rules.",
+        a: "Reach naturally rises and falls, so compare several weeks of views and engagement rate before drawing conclusions. If a drop is sudden and lasting, check your account for notices, look for X's Under the Hood report in settings if your account has it, and review X's rules.",
       },
       {
         q: "Can a tool beat the X algorithm?",
@@ -197,15 +205,21 @@ export const strategyPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-12-20",
     readMinutes: 6,
     related: ["how-to-write-a-twitter-thread", "how-to-increase-twitter-engagement", "twitter-algorithm-explained"],
+    takeaways: [
+      "Nobody can force a post to go viral on X (Twitter). You can only raise your odds.",
+      "Strong first lines, shareable formats such as threads, lists, opinions, stories and images, and posting when your audience is online give every post a fair start.",
+      "The first hours matter most: the For you feed favours fresh posts, so stay around and answer early replies.",
+      "Early, useful replies on fresh posts from bigger accounts can reach more people than your own posts, and a ready profile turns that attention into followers.",
+    ],
     sections: [
       {
         id: "intro",
         heading: "Can you make a tweet go viral?",
         blocks: [
-          p("Search **how to go viral on Twitter** and you will find plenty of people selling a formula. Here is the honest version: nobody can guarantee or force a viral post on X, not you, not a course and not a tool. Whether a post takes off depends on timing, luck, what else is happening that day and whether the right people happen to see it early."),
+          p("Search **how to go viral on Twitter** and you will find plenty of people selling a formula. Here is the honest version: nobody can promise or force a viral post on X, not you, not a course and not a tool. Whether a post takes off depends on timing, luck, what else is happening that day and whether the right people happen to see it early."),
           p("What you can do is raise your odds. Accounts that seem to go viral regularly are usually doing a few unglamorous things well: strong first lines, formats people like to share, posting when their audience is awake, replying fast and reusing ideas that already worked. This guide covers each of them, plus how to make sure a post that does take off actually brings you followers."),
         ],
       },
@@ -252,7 +266,7 @@ export const strategyPosts: Post[] = [
         id: "timing",
         heading: "Timing and the first hour",
         blocks: [
-          p("Early engagement matters because the For you feed favours fresh posts that people are responding to. Give every post a fair start:"),
+          p("Early engagement matters because the For you feed favours fresh posts that people are responding to. In the code X has published for For you, posts older than 48 hours are not even considered. Give every post a fair start:"),
           ol(
             "**Post when your audience is online**, not when a generic chart says. Our guide to [the best time to post on Twitter](/blog/best-time-to-post-on-twitter) shows how to find your own hours.",
             "**Stay around after posting.** Plan to be available for the first stretch after a post goes out, rather than publishing it and disappearing.",
@@ -266,7 +280,7 @@ export const strategyPosts: Post[] = [
         heading: "Replies: the overlooked route to going viral",
         blocks: [
           p("Your own posts are not the only way to get seen. A sharp, useful reply on a fresh post from a bigger account in your niche can reach more people than anything on your profile, because it appears in front of that account's audience while the post is still climbing."),
-          p("The key word is fresh. A reply posted in the first minutes sits near the top of the conversation; one posted hours later is easily buried. GrowX's [AI Reply Assistant](/features/twitter-reply-targets) collects fresh posts from your sources, VIPs and anyone you add, ranked by freshness and how fast they are taking off, so you can spot them early. You still write every reply yourself, and nothing is sent until you press the button."),
+          p("The key word is fresh. X does not list replies by time: it ranks them, and says it looks at things like whether the author replied, whether the reader follows the person replying and whether that person subscribes to X Premium. Still, a useful reply posted in the first minutes has the most time to collect likes and answers while the conversation is small; one posted hours later is easily buried. GrowX's [AI Reply Assistant](/features/twitter-reply-targets) collects fresh posts from your sources, VIPs and anyone you add, ranked by freshness and how fast they are taking off, so you can spot them early. You still write every reply yourself, and nothing is sent until you press the button."),
         ],
       },
       {
@@ -319,8 +333,8 @@ export const strategyPosts: Post[] = [
     ],
     faq: [
       {
-        q: "Can you guarantee a tweet will go viral?",
-        a: "No. Nobody can guarantee or force a viral post on X. You can raise your odds with strong hooks, shareable formats, good timing and fast replies.",
+        q: "Can anyone make a tweet go viral on purpose?",
+        a: "No. Nobody can promise or force a viral post on X. You can raise your odds with strong hooks, shareable formats, good timing and fast replies.",
       },
       {
         q: "How many views does a tweet need to count as viral?",
@@ -523,9 +537,15 @@ export const strategyPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-12-20",
     readMinutes: 6,
     related: ["how-to-write-a-twitter-thread", "twitter-hooks", "how-often-to-post-on-twitter"],
+    takeaways: [
+      "When you don't know what to tweet, work from a list: the 60 ideas below cover hooks, lessons, lists, stories, opinions, questions, behind the scenes, threads and curation.",
+      "Fill every {placeholder} with a real detail and rewrite the template in your own words. Skip any template you have no real story or number for.",
+      "Pick ideas from five different groups each week and compare engagement to learn which formats your audience likes.",
+      "GrowX keeps 52 templates, drafts and a posting queue in one place, and GrowX AI (Premium) drafts from a topic, on your computer by default or with OpenAI and your own API key.",
+    ],
     sections: [
       {
         id: "intro",
@@ -626,7 +646,7 @@ export const strategyPosts: Post[] = [
             "**Fill in the blank:** \"The most underrated skill in {niche} is ____.\"",
             "**Hindsight:** \"What is one thing you wish you had known before {milestone}?\"",
             "**Advice request:** \"I am about to {action}. What should I know first?\"",
-            "**Poll-style:** \"How do you {task}? A) {option} B) {option} C) something else.\"",
+            "**Poll:** \"How do you {task}?\" with 2 to 4 short options of up to 25 characters each. Use X's own poll, or schedule it like any other post in GrowX.",
             "**Reflection:** \"What is one thing you stopped doing this year that made {area} better?\"",
           ),
         ],
@@ -698,7 +718,7 @@ export const strategyPosts: Post[] = [
           p("GrowX keeps your ideas next to the tools that publish them, in the **AI Creator Studio** of its dashboard:"),
           ul(
             "**52 built-in templates** for hooks, threads, lists, stories and more, plus your own templates for structures you reuse.",
-            "**GrowX AI** (Premium) drafts a post from a topic, suggests alternative hooks, improves a draft and shapes long drafts into threads. It runs on your computer with the AI model built into Chrome (or with OpenAI and your own API key, if you pick it), nothing is sent to GrowX, and it uses {placeholders} instead of inventing facts. See the [AI tweet writer](/features/ai-tweet-writer) page.",
+            "**GrowX AI** (Premium) drafts a post from a topic, suggests alternative hooks, improves a draft and shapes long drafts into threads. By default it runs on your computer with the AI model built into Chrome; you can also pick OpenAI with your own API key. Nothing is sent to GrowX either way, and it uses {placeholders} instead of inventing facts. See the [AI tweet writer](/features/ai-tweet-writer) page.",
             "**Drafts** for half-finished ideas, and a **calendar** to see the week at a glance.",
             "**Queue slots** in the [post scheduler](/features/twitter-post-scheduler): add a post and it goes out in the next free slot. The free plan keeps up to 10 posts waiting at once; Premium is unlimited.",
           ),
@@ -728,7 +748,7 @@ export const strategyPosts: Post[] = [
       },
       {
         q: "Can AI give me tweet ideas?",
-        a: "Yes. GrowX AI (Premium) can draft posts, suggest hooks and turn notes into threads on your own computer, using placeholders instead of inventing facts. Edit every draft before you post it.",
+        a: "Yes. GrowX AI (Premium) can draft posts, suggest hooks and turn notes into threads, on your own computer by default or with OpenAI and your own API key, using placeholders instead of inventing facts. Edit every draft before you post it.",
       },
       {
         q: "Which type of tweet gets the most engagement?",

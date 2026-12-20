@@ -38,6 +38,8 @@ export interface Post {
   related: string[];
   /** Optional questions and answers, rendered after the sections and as FAQPage structured data. */
   faq?: { q: string; a: string }[];
+  /** Optional "Key takeaways" box (3 or 4 short bullets) shown above the first section. Inline syntax as in text. */
+  takeaways?: string[];
 }
 
 import { brandPosts } from "./posts-brand";
@@ -45,6 +47,7 @@ import { comparePosts } from "./posts-compare";
 import { round4Posts } from "./posts-round4";
 import { round5Posts } from "./posts-round5";
 import { pillarPosts } from "./posts-pillar";
+import { round6Posts } from "./posts-round6";
 import { createPosts } from "./posts-create";
 import { growthPosts } from "./posts-growth";
 import { insightPosts } from "./posts-insights";
@@ -55,7 +58,7 @@ import { strategyPosts } from "./posts-strategy";
 /** Product documentation posts moved to the feature pages and /how-it-works (see src/content/redirects.ts). */
 const corePosts: Post[] = [];
 
-export const posts: Post[] = [...corePosts, ...growthPosts, ...createPosts, ...insightPosts, ...strategyPosts, ...profilePosts, ...marketingPosts, ...brandPosts, ...comparePosts, ...round4Posts, ...round5Posts, ...pillarPosts];
+export const posts: Post[] = [...corePosts, ...growthPosts, ...createPosts, ...insightPosts, ...strategyPosts, ...profilePosts, ...marketingPosts, ...brandPosts, ...comparePosts, ...round4Posts, ...round5Posts, ...pillarPosts, ...round6Posts];
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 export const latestFirst = () => [...posts].sort((a, b) => b.datePublished.localeCompare(a.datePublished));

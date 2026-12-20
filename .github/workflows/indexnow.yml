@@ -1,7 +1,12 @@
 name: IndexNow
 # After every successful Vercel production deploy (Vercel reports GitHub deployment statuses), tell IndexNow (Bing,
-# Yandex, Seznam, Naver and others) which sitemap URLs changed. scripts/indexnow.ts reads the live sitemap, keeps the
-# URLs whose <lastmod> is today or yesterday, posts them to https://api.indexnow.org/indexnow and logs the HTTP status.
+# Yandex, Seznam, Naver and others) which sitemap URLs are new or changed, and log the HTTP status.
+# scripts/indexnow.ts reads the live sitemap and compares it with the sitemap saved by the last successful run (the
+# "indexnow-sitemap" artifact): every URL that is new or whose <lastmod> changed is posted to
+# https://api.indexnow.org/indexnow. This also catches pages whose <lastmod> is days older than the deploy (commits
+# merged later). Without a saved sitemap (first run, or the artifact expired after 90 days) it falls back to URLs whose
+# <lastmod> is in the last 7 days. The sitemap is saved again only after IndexNow accepts the URLs, so a failed run is
+# retried on the next deploy.
 # The key is public by design (it is served at https://www.growxapp.org/<key>.txt): the INDEXNOW_KEY secret or variable
 # wins, otherwise the key file in public/ is used.
 on:
@@ -12,6 +17,12 @@ on:
         description: "Submit every URL in the sitemap"
         type: boolean
         default: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
 jobs:
   submit:
     if: >-
@@ -23,6 +34,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Find the sitemap saved by the last run
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=indexnow-sitemap&per_page=20" \
+            --jq '[.artifacts[] | select(.expired | not)] | sort_by(.created_at) | last | .workflow_run.id // empty' || true)
+          echo "Last saved sitemap: ${run:-none}"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        if: steps.previous.outputs.run != ''
+        continue-on-error: true
+        with:
+          name: indexnow-sitemap
+          path: indexnow-state
+          run-id: ${{ steps.previous.outputs.run }}
+          github-token: ${{ github.token }}
       - name: Submit changed URLs
         env:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || vars.INDEXNOW_KEY }}
@@ -33,7 +61,13 @@ jobs:
             export INDEXNOW_KEY="$f"
           fi
           if [ "$ALL" = "true" ]; then
-            node scripts/indexnow.ts --all
+            node scripts/indexnow.ts --all --save indexnow-state/lastmod.json
           else
-            node scripts/indexnow.ts --since "$(date -u -d '1 day ago' +%F)"
+            node scripts/indexnow.ts --previous indexnow-state/lastmod.json --save indexnow-state/lastmod.json \
+              --since "$(date -u -d '7 days ago' +%F)"
           fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-sitemap
+          path: indexnow-state/lastmod.json
+          retention-days: 90

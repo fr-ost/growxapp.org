@@ -1,3 +1,4 @@
+import { MIN_CHROME_VERSION } from "@/config/site-facts";
 import type { Block, Post } from "./posts";
 import { byCard } from "@/config/payment-copy";
 
@@ -32,7 +33,7 @@ export const growthPosts: Post[] = [
     category: "Guides",
     keywords: ["first 1000 followers on Twitter", "first 1,000 followers on X", "get 1000 followers on X", "grow a new Twitter account", "new X account followers", "Twitter follow back", "GrowX"],
     datePublished: DATE,
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-20",
     readMinutes: 8,
     related: ["how-to-get-more-followers-on-twitter", "twitter-growth-plan", "mass-follow-twitter-limits"],
     sections: [
@@ -69,6 +70,7 @@ export const growthPosts: Post[] = [
             "Keep posting daily. Try one thread or one \"how I did it\" post this week; the free [thread maker](/tools/twitter-thread-maker) helps you split a long draft into posts.",
             "Use the **AI Reply Assistant** to find fresh posts from your sources and reply within their first hour, when replies are most visible. See the [AI Reply Assistant](/features/twitter-reply-targets).",
             "Reply to the accounts your new followers engage with, since their audience overlaps with yours.",
+            "Follow back the real people who follow you. GrowX can [auto follow back new followers](/features/twitter-auto-follow-back) for free, one at a time and inside your daily follow limit, and skip accounts that look like bots. See [how auto follow back works](/blog/auto-follow-back-twitter).",
           ),
         ],
       },
@@ -401,7 +403,7 @@ export const growthPosts: Post[] = [
         heading: "8. Honest limits",
         blocks: [
           ul(
-            "GrowX is a **Chrome extension** for desktop Chrome (version 116 or later); it is not a mobile app.",
+            `GrowX is a **Chrome extension** for desktop Chrome (version ${MIN_CHROME_VERSION} or later); it is not a mobile app.`,
             "It works while Chrome is running and you are signed in to X. A scheduled post that is more than 6 hours late because your computer was off is not posted by itself; it waits as \"missed\".",
             "GrowX AI needs a recent desktop Chrome with enough memory and disk space. Without it, the AI buttons fall back to templates and the plain thread splitter.",
             "It helps you write, but it does not replace having something worth saying.",
@@ -454,7 +456,7 @@ export const growthPosts: Post[] = [
     faq: [
       qa("Is GrowX free?", "Yes. The free plan includes the Slow pace (about 100 follows a day), core filters, the scheduler with up to 10 queued posts, analytics for your latest 30 posts, 7 days of follower history and cleanup of up to 200 per run. You can try every Premium feature free for 14 days without a credit card."),
       qa("Does GrowX need my X password?", "No. It works in your own signed-in x.com session and does not use X OAuth or store your X login."),
-      qa("Does GrowX work on mobile?", "No. It is an extension for desktop Chrome (version 116 or later) on Windows, macOS, Linux and ChromeOS."),
+      qa("Does GrowX work on mobile?", `No. It is an extension for desktop Chrome (version ${MIN_CHROME_VERSION} or later) on Windows, macOS, Linux and ChromeOS.`),
       qa("How is GrowX different from a simple auto follow script?", "A simple script usually only follows. GrowX is a full X growth tool: its smart auto follow chooses who to follow with sources, filters and a follow-back score and follows at a human pace with caps and stops, and it also includes a post scheduler, an on-device AI writer (Premium), post analytics, an unfollower tracker, an AI Reply Assistant and cleanup tools."),
       qa("Does the AI writer send my drafts to a server?", "No. GrowX AI (Premium) runs on your computer using the AI model built into Chrome, with no API key and nothing sent to GrowX. If your Chrome cannot run the model, the AI buttons fall back to templates and the plain thread splitter."),
     ],

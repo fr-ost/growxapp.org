@@ -39,6 +39,12 @@ export const marketingPosts: Post[] = [
     dateModified: DATE,
     readMinutes: 7,
     related: ["how-to-get-more-followers-on-twitter", "twitter-analytics-guide", "how-often-to-post-on-twitter"],
+    takeaways: [
+      "A Twitter marketing strategy is a short written plan: one business goal, a specific audience, clear positioning, three to five content pillars and a posting routine you can keep.",
+      "Be useful in conversations on X: reply early to fresh posts in your niche and answer every genuine question, instead of only broadcasting offers.",
+      "Measure engagement rate, replies, follower growth and clicks against your goal over weeks, and give the plan about 90 days before you judge it.",
+      "GrowX can take on the routine work: the [post scheduler](/features/twitter-post-scheduler) for queue slots and best times, post analytics, and paced auto follow of a niche audience.",
+    ],
     sections: [
       {
         id: "intro",
@@ -226,9 +232,15 @@ export const marketingPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-12-20",
     readMinutes: 6,
     related: ["how-to-increase-twitter-engagement", "twitter-reply-strategy", "how-to-get-more-reposts-on-twitter"],
+    takeaways: [
+      "There is no shortcut to more likes on X (Twitter): clear first lines, useful or relatable formats, images that add something and posting when your readers are around earn them.",
+      "Reply more than you post: useful early replies on fresh posts in your niche collect likes of their own and send people to your profile.",
+      "Bought likes and engagement pods break X's rules on platform manipulation, spoil your data and never turn into readers.",
+      "Judge likes against views or engagement rate, not raw counts. Since June 2024 likes are private: you see who liked your posts, others don't.",
+    ],
     sections: [
       {
         id: "intro",
@@ -262,7 +274,7 @@ export const marketingPosts: Post[] = [
             "**Practical tips** someone can use today, in one or two lines.",
             "**Small wins and honest updates.** People enjoy cheering for someone who shares progress, including what went wrong.",
             "**Lists** of tools, lessons or mistakes, easy to skim and easy to appreciate.",
-            "**Threads** for deeper ideas. Readers who make it to the end often like the first post on the way back.",
+            "**Threads** for deeper ideas. Readers who get value from the whole thread may come back to like the first post.",
           ),
           p("If you are short on ideas, the free library of [52 tweet templates](/tools/tweet-templates) gives you fill-in structures for hooks, lists, stories and threads."),
         ],
@@ -333,6 +345,7 @@ export const marketingPosts: Post[] = [
         id: "measure",
         heading: "Measure likes the right way",
         blocks: [
+          p("First, a note on what you can see. Since June 2024, likes on X are private: you can still see who liked your own posts, and everyone can still see the like count, but other people can no longer see which posts you liked. In the ranking weights X published in 2026, a predicted like also counts for less than a predicted reply, repost or quote, so a like is a good sign but not the strongest one."),
           p("Raw like counts mostly reflect how many people saw a post. To compare posts fairly, look at likes relative to views, or at **engagement rate**: likes, replies, reposts and other engagements divided by views. The free [engagement rate calculator](/tools/twitter-engagement-rate-calculator) does the arithmetic."),
           p("A post with fewer likes but a higher engagement rate may be the better idea to repeat. Compare formats over a few weeks rather than judging single posts. For more on engagement in general, see [how to increase Twitter engagement](/blog/how-to-increase-twitter-engagement)."),
         ],
@@ -400,9 +413,15 @@ export const marketingPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-12-20",
     readMinutes: 6,
     related: ["twitter-algorithm-explained", "twitter-analytics-guide", "how-to-go-viral-on-twitter"],
+    takeaways: [
+      "Views on X (Twitter) count how many times a post was seen, not how many people saw it, and your own views count too. Older Twitter analytics called them impressions.",
+      "Reach grows when interested people respond early: write for a clear niche, invite replies, post when your followers are online and post on a steady rhythm.",
+      "While your account is small, early and useful replies on bigger accounts can earn more views than your own posts.",
+      "Judge views together with engagement rate, over weeks. GrowX's [Twitter analytics](/features/twitter-analytics) show both for your recent posts.",
+    ],
     sections: [
       {
         id: "intro",
@@ -416,11 +435,12 @@ export const marketingPosts: Post[] = [
         id: "what-views-are",
         heading: "What are views and impressions on X?",
         blocks: [
-          p("X added a view count to posts in late 2022 and, at the time of writing, shows it under most posts. X describes it as the number of times a post has been seen. Older Twitter analytics called the same idea **impressions**, and you will still see both words, often used interchangeably. Exactly how a view is counted is X's decision, and it may change."),
+          p("X added a view count to posts in late 2022 and still shows it under most posts. X's help page describes it as the total number of times a post has been viewed. Older Twitter analytics called the same idea **impressions**, and you will still see both words, often used interchangeably. Exactly how a view is counted is X's decision, and it may change."),
           p("Two things are worth keeping in mind:"),
           ul(
-            "**Views are not people.** Someone who sees a post twice can count twice, so views measure exposure, not unique readers.",
+            "**Views are not people.** X says one person can add several views, for example by seeing a post on the web and again on a phone, and your own views of your post count too. Views measure exposure, not unique readers.",
             "**Views are not interest.** A post someone scrolls past can still count. That is why views only make sense next to engagement.",
+            "**Not every view is counted.** X says views of a post embedded on another website are not added to its count.",
           ),
         ],
       },
@@ -464,7 +484,7 @@ export const marketingPosts: Post[] = [
         id: "replies",
         heading: "Replies on bigger accounts",
         blocks: [
-          p("While your account is small, your replies can earn more views than your own posts. A useful reply on a fresh post from a bigger account in your niche shows up in front of an audience that already cares about the topic. Early replies sit near the top while the conversation is small; replies posted hours later are easily buried."),
+          p("While your account is small, your replies can earn more views than your own posts. A useful reply on a fresh post from a bigger account in your niche shows up in front of an audience that already cares about the topic. X ranks replies rather than listing them by time, but an early, useful reply has the most time to collect likes and answers while the conversation is small; replies posted hours later are easily buried."),
           ul(
             "Reply within the first stretch after a post goes out.",
             "Add a specific example, a resource or a respectful counterpoint, not \"great post\".",
@@ -490,7 +510,7 @@ export const marketingPosts: Post[] = [
         id: "for-you",
         heading: "Earning a place in the For you feed",
         blocks: [
-          p("The For you feed is where most new views come from. It mixes posts from accounts people follow with recommendations from accounts they do not, chosen because the system predicts they will find them interesting. X has published parts of how it works, but not its current weights, so be sceptical of anyone selling exact rules."),
+          p("The For you feed is where most new views come from. It mixes posts from accounts people follow with recommendations from accounts they do not, chosen because the system predicts they will find them interesting. X publishes the code behind it on GitHub, and since August 2026 that includes the weights it uses to combine predicted actions, but it also tests changes on live traffic, so be sceptical of anyone selling exact rules."),
           p("The practical takeaway: relevance to a clear niche, early engagement, real conversation and an account in good standing all help. Our guide to [the Twitter algorithm explained](/blog/twitter-algorithm-explained) covers what is publicly known and what is guesswork."),
         ],
       },
@@ -578,9 +598,15 @@ export const marketingPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-12-20",
     readMinutes: 6,
     related: ["how-to-write-a-twitter-thread", "how-to-go-viral-on-twitter", "how-to-get-more-likes-on-twitter"],
+    takeaways: [
+      "A retweet is now called a repost on X (Twitter), and reposts carry your post into timelines you can't reach yourself.",
+      "People repost what helps their followers or says what they think: useful lists, frameworks, checklists, threads, quotable lines and data only you have.",
+      "Ask for reposts rarely and with a reason, such as a launch, a job post or a free resource, and use quote posts to add something new.",
+      "Buying reposts breaks X's rules on platform manipulation. Track reposts relative to views with GrowX's [Twitter analytics](/features/twitter-analytics) and repeat what gets shared.",
+    ],
     sections: [
       {
         id: "intro",
@@ -672,7 +698,7 @@ export const marketingPosts: Post[] = [
         id: "quote-posts",
         heading: "Quote posts: yours and other people's",
         blocks: [
-          p("A quote post shares a post with your own comment on top. Used well, it is one of the best tools for reach on X:"),
+          p("A quote post shares a post with your own comment on top. Used well, it is one of the best tools for reach on X, and in the ranking weights X published in 2026, a predicted quote counts for more than a predicted like or repost:"),
           ul(
             "**Quote your own older posts** with a new insight, an update or a result. It brings a good idea back into the feed with fresh context, and newer followers see it for the first time.",
             "**Quote others to add something:** a counterpoint, an example or a summary. Credit generously; authors often repost a thoughtful quote.",
@@ -704,7 +730,7 @@ export const marketingPosts: Post[] = [
             "**Composer and templates:** write posts and threads of up to 25 parts with up to 4 images per post, start from 52 built-in templates, and let **Thread it** split a long draft.",
             "**Scheduler:** the [post scheduler](/features/twitter-post-scheduler) puts posts into queue slots at your best times. Chrome needs to be running for scheduled posts to go out.",
             "**Evergreen recycling** (Premium): your best posts go out again every so many days (30 by default) with rotating variants, or are reposted, so shareable posts reach followers who missed them.",
-            "**GrowX AI** (Premium): suggests alternative hooks and improves drafts on your own computer, using the AI model built into Chrome.",
+            "**GrowX AI** (Premium): suggests alternative hooks and improves drafts, on your own computer with the AI model built into Chrome by default, or with OpenAI and your own API key.",
           ),
         ],
       },
@@ -741,131 +767,115 @@ export const marketingPosts: Post[] = [
   },
   {
     slug: "x-communities-guide",
-    seoTitle: "X Communities Guide: How to Use Twitter Communities",
-    title: "X Communities Guide: How to Find, Join and Use Twitter Communities to Meet Your Niche",
+    seoTitle: "X Communities Guide: What Replaced Twitter Communities",
+    title: "X Communities Guide: What Happened to Twitter Communities and Where to Meet Your Niche Now",
     description:
-      "How to use X Communities (Twitter Communities): finding and joining, posting, rules and moderation, meeting your niche, and how GrowX helps you reply.",
+      "X Communities (Twitter Communities) closed in May 2026. What happened, what replaced them, and how to meet your niche on X now with chats, Lists and replies.",
     excerpt:
-      "X Communities are focused spaces where your niche already gathers. Here is how to find good ones, post well, respect the rules and turn conversations into relationships.",
+      "X shut down Communities in May 2026. Here is what happened, what replaced them and how to keep meeting your niche on X with group chats, Lists, topic feeds and replies.",
     category: "Engage",
     keywords: [
       "X Communities",
       "Twitter Communities",
-      "how to use X Communities",
-      "join X Communities",
-      "X Community rules",
+      "X Communities shut down",
+      "what replaced X Communities",
+      "XChat group chats",
       "Twitter niche community",
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-12-20",
     readMinutes: 6,
     related: ["twitter-lists-guide", "twitter-reply-strategy", "how-to-increase-twitter-engagement"],
+    takeaways: [
+      "X closed **Communities** in 2026: it announced the closure on 23 April, first set 6 May as the end date and then gave admins until 30 May, saying few people used them and they drew most of its spam reports.",
+      "The closest replacements are group chats with public join links, Custom Timelines (topic feeds for X Premium subscribers) and X Lists.",
+      "Keep your niche circle by following the regulars, putting them in an X List, joining or starting a group chat and replying to their posts on the main timeline.",
+      "GrowX's [AI Reply Assistant](/features/twitter-reply-targets) collects fresh posts from the people you add, so you can keep replying early. You press every button yourself.",
+    ],
     sections: [
       {
         id: "intro",
-        heading: "What X Communities are",
+        heading: "What happened to X Communities?",
         blocks: [
-          p("**X Communities** are groups on X built around a shared interest, from programming languages and design to gardening, local cities and specific games. Twitter introduced Communities in 2021, and they still work as small, focused spaces inside the wider platform: each Community has its own feed, its own rules and a team of admins and moderators."),
-          p("If you are trying to meet your niche, **Twitter Communities** can be a direct route to people who care about the same things you do. This guide covers **how to use X Communities**: finding and joining them, posting, following the rules and turning conversations into relationships. X changes its features often, so treat the details here as accurate at the time of writing and check the app for what it currently offers."),
+          p("**X Communities**, the topic groups Twitter launched in 2021, are gone. X announced their closure in April 2026, first set 6 May as the end date and then gave admins until 30 May to move members to group chats. If you used **Twitter Communities** to meet your niche, the people are still on X: you now reach them through group chats, Lists, topic feeds and replies."),
+          p("Communities had their own feeds, rules, admins and moderators, and for some niches they worked well. But X said fewer than 0.4% of users engaged with them, and that they were behind 80% of spam reports, financial scams and malware on X. This guide explains what replaced them, how to rebuild a niche circle on X without them and where **GrowX**, a Chrome extension for X (Twitter), helps. X changes its features often, so check the app for what it offers today."),
         ],
       },
       {
-        id: "find",
-        heading: "Finding Communities worth joining",
+        id: "timeline",
+        heading: "The shutdown, step by step",
         blocks: [
-          p("Depending on your app version, you will usually find Communities in X's main menu, with a way to search them by keyword. X may move or rename that entry, so look around if it is not where you expect."),
           ul(
-            "**Search by topic** using the words your niche actually uses, not just the broad category.",
-            "**Watch for Community labels** on posts in your feed. Posts shared in a Community usually show its name, and a Community where people you respect post is a good lead.",
-            "**Check the people you follow.** Peers in your niche may already be members.",
-            "**Look before you join.** Read recent posts. You want a Community that is active, on topic and moderated, not one that is empty or full of spam.",
+            "**23 April 2026:** Nikita Bier, X's head of product, announced that Communities would close, saying they were used by less than 0.4% of users but drew 80% of spam reports, financial scams and malware on X.",
+            "**6 May 2026:** the date X gave for shutting Communities down. Admins could move their members to the new group chats.",
+            "**30 May 2026:** X pushed the end date back to 30 May, to give admins more time to move members.",
           ),
-          p("Size is not the main thing. A smaller Community where people actually talk can be more useful than a huge one where posts disappear in minutes."),
+          p("Reports at the time did not say what would happen to old Community posts. If you ran a Community, don't count on its archive, and keep anything you need, such as the rules you wrote or your most useful threads, somewhere of your own."),
         ],
       },
       {
-        id: "join",
-        heading: "Joining a Community",
+        id: "replacements",
+        heading: "What replaced Communities?",
         blocks: [
-          p("Some Communities let anyone join with a tap; others ask you to request to join and wait for approval, depending on how the admins set them up and what X currently allows. Either way, before you join:"),
+          p("The closest replacements are two newer places and one old one. None is an exact copy of a Community, so it helps to know what each is good for:"),
+          ul(
+            "**Group chats in XChat.** A group chat can now have a public link that anyone can use to join, and you can share that link in a post or pin it. Reports at the time put the size limit at a few hundred people, and X said it planned to raise it to 1,000. A chat is a group conversation, not a public feed: good for regulars, less good for being discovered.",
+            "**Custom Timelines.** Launched in April 2026 for X Premium subscribers, these are topic feeds you pin to your Home tab next to For you and Following. They help you read a topic, but nobody posts into them the way members posted into a Community.",
+            "**X Lists.** Lists are not new, but they still do much of what people used Communities for: a feed of the accounts in your niche, chosen by you. Our [Twitter Lists guide](/blog/twitter-lists-guide) shows how to build and use them.",
+          ),
+        ],
+      },
+      {
+        id: "rebuild",
+        heading: "How to keep meeting your niche without Communities",
+        blocks: [
+          p("The real value of a Community was never the feed; it was the people you met there. You can keep that circle with a few habits:"),
           ol(
-            "Read the Community's rules, which are usually shown on the Community page.",
-            "Read a week or so of recent posts to understand the tone and what gets a good response.",
-            "Make sure your profile explains who you are, since members often check before they reply. Our [Twitter bio ideas](/blog/twitter-bio-ideas) and the free [Twitter bio generator](/tools/twitter-bio-generator) can help.",
+            "**Save your circle.** Write down the members you talked with most and follow the ones whose posts you would read anyway.",
+            "**Put them in an X List.** A List of your niche gives you a focused feed, much like a Community feed, but chosen by you.",
+            "**Join or start a group chat.** If your old Community moved to a group chat, join through its link. If you start one, put a few clear rules in the first message and keep the group on topic.",
+            "**Continue on the main timeline.** Reply to their regular posts, quote them when you have something to add and credit them when you share their work, so the relationship does not live in one place.",
+            "**Post for your niche in public.** Questions, work in progress and topic discussion that used to go into a Community can go on your own timeline, where the For you feed can show them to people who care about the topic.",
           ),
-          p("Assume your membership may be visible to others, and join Communities you are comfortable being associated with."),
+          p("Our [Twitter reply strategy](/blog/twitter-reply-strategy) covers how to reply well, and the guide on [how to find your niche on Twitter](/blog/how-to-find-your-niche-on-twitter) helps if you are still working out who your circle is."),
         ],
       },
       {
-        id: "posting",
-        heading: "Posting to a Community vs your timeline",
+        id: "chats",
+        heading: "Group chats vs Communities: what changes",
         blocks: [
-          p("At the time of writing, the X composer lets you choose where a post goes: your own timeline or a Community you belong to. The difference matters:"),
           ul(
-            "**Your timeline** reaches your followers and anyone the For you feed recommends it to. It is your public body of work.",
-            "**A Community** puts the post in front of members who chose that topic. Community posts can generally be read by people outside the Community, while replying is usually limited to members, and X has at times offered a way to also show a Community post to your followers. These details may change.",
+            "**Discovery.** Community posts could show up for people outside the group. A group chat is mostly seen by its members, so new people find it through the link you share.",
+            "**Size.** A large Community may not fit into one chat, and X said that some well-run Communities would have to move elsewhere.",
+            "**Moderation.** In a chat, the people who run it decide who stays. Keep the rules short and easy to find, and remove spam quickly.",
+            "**Tone.** Chats feel more private and casual. Treat them as conversations, not as an ad channel.",
           ),
-          p("A simple rule: post niche questions, work in progress and topic-specific discussion to the Community, and keep posts meant for your broader audience on your timeline. Do not paste the same post into several Communities at once; repeated identical posts look like spam to members and to X."),
-        ],
-      },
-      {
-        id: "rules",
-        heading: "Rules and moderation",
-        blocks: [
-          p("Every Community has its own rules on top of X's rules. Admins write them, and admins and moderators enforce them. Typical rules include staying on topic, limiting self-promotion, no spam and treating members with respect."),
-          ul(
-            "**Moderators can remove posts and members**, and admins can change the rules or the Community's settings.",
-            "**Members can usually report posts** that break a Community's rules, so moderators can act on them.",
-            "**Breaking a Community's rules can get you removed**, and breaking X's rules can affect your account, whatever a Community allows.",
-          ),
-          p("If you are unsure whether a post fits, ask a moderator or skip it. Being known as a helpful member is worth more than one promotional post."),
-        ],
-      },
-      {
-        id: "meet-your-niche",
-        heading: "Using Communities to meet your niche",
-        blocks: [
-          p("The real value of a Community is not the post you publish; it is the people you meet. Treat it like a room full of potential peers:"),
-          ul(
-            "**Answer questions.** Helpful answers are the fastest way to become known in a Community.",
-            "**Share work in progress** and ask for specific feedback.",
-            "**Notice the regulars.** The same people tend to show up and help. Follow the ones whose posts you would read anyway.",
-            "**Continue on the main timeline.** Reply to their regular posts too, so the relationship does not live in one place.",
-          ),
-          p("Over time, the members you meet can become the core of your audience: people who reply, share and introduce you to others. Our [Twitter reply strategy](/blog/twitter-reply-strategy) covers how to reply well wherever you are."),
-        ],
-      },
-      {
-        id: "start-your-own",
-        heading: "Should you start your own Community?",
-        blocks: [
-          p("Running a Community takes real time: writing rules, approving members, removing spam and keeping conversations alive. It can be worth it if you already have an audience around a clear topic and want a dedicated space for them. X has at times limited who can create a Community, for example to X Premium subscribers, so check X's help pages for the current requirements before you plan around it."),
-          p("If you are just starting out, joining and contributing to existing Communities is usually the better use of your time."),
+          p("Some admins of big Communities moved their members to other platforms, such as Discord. Wherever your group goes, say so in a post your followers can find, so nobody is left behind."),
         ],
       },
       {
         id: "mistakes",
-        heading: "Mistakes to avoid in X Communities",
+        heading: "Mistakes to avoid after the change",
         blocks: [
           ul(
-            "Joining dozens of Communities and posting the same link in each.",
-            "Treating a Community as an ad channel instead of a conversation.",
-            "Ignoring the rules because a similar post did well somewhere else.",
-            "Arguing with moderators in public instead of contacting them or moving on.",
+            "Dropping a link to your group chat under strangers' posts. Share it on your own profile and in your own posts instead.",
+            "Pasting the same message into many group chats. Repeated identical messages look like spam to people and to X.",
+            "Treating a chat or a List as an ad channel instead of a conversation.",
+            "Waiting for Communities to come back. Build your circle with the tools X offers now.",
             "Only posting and never replying to anyone else.",
           ),
         ],
       },
       {
         id: "growx",
-        heading: "How GrowX complements Communities",
+        heading: "How GrowX helps you keep in touch with your niche",
         blocks: [
-          p("GrowX does not read or post to X Communities. It works with your own timeline and the accounts you choose, which makes it a useful complement to the relationships you start in a Community:"),
+          p("GrowX never worked with X Communities, and it does not read or post in group chats. It works with your own timeline and the accounts you choose, which is where a niche circle lives now:"),
           ul(
-            "**AI Reply Assistant:** add the members you want to keep talking with, and the [AI Reply Assistant](/features/twitter-reply-targets) collects their fresh posts (younger than 120 minutes by default), together with posts from your sources and VIPs, ranked by freshness and how fast they take off. You write every reply, and nothing is sent until you press the button.",
-            "**People:** tag members with the Community's name, add notes about what you talked about, and use VIP and watch flags. With **VIP alerts** (Premium), you get a notification when a VIP posts.",
-            "**X Lists and source profiles:** put members you like in an X List, as explained in our [Twitter Lists guide](/blog/twitter-lists-guide). On Premium, [smart auto follow](/features/twitter-auto-follow) can use X Lists as a source, and any account in your niche can be a source profile whose newest followers GrowX follows at a paced, human speed.",
+            "**AI Reply Assistant:** add the people you want to keep talking with, and the [AI Reply Assistant](/features/twitter-reply-targets) collects their fresh posts (younger than 120 minutes by default), together with posts from your sources and VIPs, ranked by freshness and how fast they take off. You write every reply, and nothing is sent until you press the button.",
+            "**People:** tag the people you met in a Community or a chat, add notes about what you talked about, and use VIP and watch flags. With **VIP alerts** (Premium), you get a notification when a VIP posts.",
+            "**X Lists and source profiles:** the [X List manager](/features/twitter-list-manager) in All Tools adds members to your Lists in bulk, within X's own limits. On Premium, [smart auto follow](/features/twitter-auto-follow) can use an X List as a source, and any account in your niche can be a source profile whose newest followers GrowX follows at a paced, human speed.",
           ),
           note("The only direct message GrowX sends is your own welcome to new followers, if you turn on New follower DM. " + SAFETY_NOTE),
         ],
@@ -880,24 +890,24 @@ export const marketingPosts: Post[] = [
     ],
     faq: [
       {
-        q: "What is the difference between X Communities and X Lists?",
-        a: "A Community is a shared group with its own feed, rules and moderators that members post into. A List is a personal feed of accounts you choose to read, and those accounts do not post into it.",
+        q: "Are X Communities gone?",
+        a: "Yes. X announced on 23 April 2026 that it would close Communities and first set 6 May 2026 as the end date, then gave admins until 30 May to move members to group chats. X said they were used by less than 0.4% of users and drew 80% of its spam reports.",
       },
       {
-        q: "Can people outside a Community see my Community posts?",
-        a: "At the time of writing, Community posts can generally be read by people outside the Community, while replying is usually limited to members. X may change this, so check the app before posting anything you want kept within the group.",
+        q: "What replaced Twitter Communities?",
+        a: "X pointed people to group chats with public join links, Custom Timelines (topic feeds for X Premium subscribers) and X Lists. None is an exact copy: chats are for conversation, while Custom Timelines and Lists are for reading.",
       },
       {
-        q: "How do I find X Communities in my niche?",
-        a: "Open Communities from X's main menu and search with the words your niche actually uses. You can also watch for Community labels on posts from people you follow.",
+        q: "What is the difference between X Lists and the old Communities?",
+        a: "A Community was a shared group with its own feed, rules and moderators that members posted into. A List is a feed of accounts you choose to read, and those accounts do not post into it.",
       },
       {
-        q: "Can I leave an X Community after joining?",
-        a: "Yes. You can leave a Community from its page at any time, and you can join others whenever you like, subject to each Community's join settings.",
+        q: "How do I find my niche on X without Communities?",
+        a: "Search with the words your niche actually uses and open the Latest results, look at who replies under the leading accounts in your topic, put the people you like in a List and reply to their posts regularly.",
       },
       {
-        q: "Does GrowX work with X Communities?",
-        a: "GrowX does not read or post to Communities. It complements them with the AI Reply Assistant, the People list and, on Premium, X Lists as an auto follow source for the members you meet.",
+        q: "Does GrowX work with X Communities or group chats?",
+        a: "No. GrowX never worked with Communities and does not read or post in group chats. It helps around them with the AI Reply Assistant, the People list and, on Premium, X Lists as an auto follow source.",
       },
     ],
   },

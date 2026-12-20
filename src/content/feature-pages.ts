@@ -200,7 +200,7 @@ export const featurePages: FeaturePage[] = [
       { label: "Safety controls", free: "All: warm-up, active hours, slow-down, follow verification, Alt+Shift+S", premium: "All" },
     ],
     tools: ["/tools/twitter-follower-ratio-calculator", "/tools/twitter-shadowban-checker"],
-    relatedPosts: ["mass-follow-twitter-limits", "follow-for-follow-twitter", "twitter-follower-ratio", "how-to-get-more-followers-on-twitter", "first-1000-followers-on-x", "how-to-find-your-niche-on-twitter"],
+    relatedPosts: ["mass-follow-twitter-limits", "why-twitter-auto-follow-tools-broke", "auto-follow-back-twitter", "follow-for-follow-twitter", "how-to-get-more-followers-on-twitter", "first-1000-followers-on-x"],
     related: ["twitter-list-follow", "twitter-unfollow-tool", "twitter-unfollower-tracker"],
   },
   {

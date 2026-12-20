@@ -39,7 +39,7 @@ export const round4Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-20",
     readMinutes: 8,
     related: ["best-twitter-growth-tools", "how-to-write-a-twitter-thread", "how-to-schedule-tweets"],
     sections: [
@@ -111,7 +111,7 @@ export const round4Posts: Post[] = [
             "**GrowX** works inside the x.com tab you are already signed in to, never asks for your X password and keeps your data in your browser. Scheduled posts need Chrome running at the time.",
           ),
           p(`GrowX has a free plan forever, and Premium costs ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime, ` + byCard("prepaid with no automatic renewal", "by card (renewing until you cancel) or prepaid in crypto") + ". Typefully and Tweet Hunter sell subscription plans; check their pricing pages for current prices."),
-          p("Coming from another tool? We also compare GrowX with [Hypefury](/alternatives/hypefury), which no longer supports X, with [Circleboom](/alternatives/circleboom), an X account manager, with [PhantomBuster](/alternatives/phantombuster), a cloud automation platform, and with [Fedica](/alternatives/fedica) and [SocialDog](/alternatives/socialdog), two social media management suites. Every side-by-side table is on the [comparisons page](/alternatives)."),
+          p("Coming from another tool? We also compare GrowX with [Hypefury](/alternatives/hypefury), which now posts to X through your own X developer app, with [Circleboom](/alternatives/circleboom), an X account manager (see [what Circleboom costs](/blog/circleboom-pricing)), with [PhantomBuster](/alternatives/phantombuster), a cloud automation platform, and with [Fedica](/alternatives/fedica) and [SocialDog](/alternatives/socialdog), two social media management suites. Every side-by-side table is on the [comparisons page](/alternatives)."),
           p("Many creators combine tools: a writing app for drafting and GrowX for growth and daily X work. " + TRY),
         ],
       },

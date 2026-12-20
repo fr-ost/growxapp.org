@@ -10,7 +10,7 @@ import { Card, Container, Notice, PageHero, Section, SectionHeading } from "@/co
 import { Faq } from "@/components/home/faq";
 import { JsonLd, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
 import { faqGroups } from "@/content/faq";
-import { lastModifiedFor } from "@/app/sitemap";
+import { LastUpdated, dateModifiedFor } from "@/components/last-updated";
 import { TRIAL_DAYS } from "@/config/pricing";
 import { formatUsd } from "@/config/pricing";
 import { PAYOUT_NETWORKS, REFERRAL } from "@/config/referrals";
@@ -124,7 +124,6 @@ function EarnIntro() {
     ["Your commission", `${pct}% for ${REFERRAL.commissionMonths} months`],
     ["Payouts from", formatUsd(REFERRAL.minWithdrawalCents)],
   ];
-  const updated = lastModifiedFor("/earn");
   return (
     <>
       <JsonLd
@@ -133,7 +132,7 @@ function EarnIntro() {
             { name: "Home", path: "/" },
             { name: "Earn", path: "/earn" },
           ]),
-          webPageLd({ path: "/earn", name: "Earn with GrowX", description: EARN_DESCRIPTION, extra: updated ? { dateModified: updated } : {} }),
+          webPageLd({ path: "/earn", name: "Earn with GrowX", description: EARN_DESCRIPTION, extra: dateModifiedFor("/earn") }),
           faqLd(EARN_FAQ),
         ]}
       />
@@ -151,7 +150,8 @@ function EarnIntro() {
           </>
         }
       >
-        Invite friends to GrowX. They get a longer Premium trial, and you earn Premium days and {pct}% commission on what they pay.
+        <p>Invite friends to GrowX. They get a longer Premium trial, and you earn Premium days and {pct}% commission on what they pay.</p>
+        <LastUpdated path="/earn" />
       </PageHero>
 
       <Section>
