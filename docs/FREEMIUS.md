@@ -48,7 +48,12 @@ pricing id in `FREEMIUS_PLANS` (no database change).
    - `freemius_bind_order()` ties the license to the buyer's order: an order already carrying it, else the buyer's
      oldest open card order for that product, else a new order (so a paid purchase is never lost). The buyer is found
      by the license's payment, else by the email the checkout was locked to.
-   - `billing_apply('payment')` once per license: fulfils lifetime and the early bird (claims a spot).
+   - `billing_apply('payment')` once per license: fulfils lifetime and the early bird (claims a spot). The amount is the
+     subscription's initial amount for monthly and yearly. A lifetime license has no subscription, so the SDK's
+     `initialAmount` is null: its amount is the license's first live charge in payments.json (pre-tax `gross`). Until
+     21 Dec 2026 lifetime payments were stored as $0 (and the admin revenue left them out); every sync of a lifetime
+     license now fills a 0 through `freemius_fill_payment_amount()` (only ever fills a 0, never overwrites). An admin can
+     run that sync for one payment with **Re-sync from Freemius** on /admin/payments (audited as `freemius_resync`).
    - `billing_apply('subscription_sync')` for monthly/yearly: active until the license expiration,
      `cancel_at_period_end` from the cancel flag, canceled once expired, monthly/yearly plan changes follow.
    - one `billing_apply('adjustment')` per refund or chargeback Freemius recorded on the license: a full refund or a
@@ -57,6 +62,7 @@ pricing id in `FREEMIUS_PLANS` (no database change).
    always counts.
 
 Database: migration `20261202073931_freemius_provider.sql` (applied to production on 2026-12-02, verified
+byte-for-byte), plus `20261221180820_freemius_lifetime_amount.sql` (lifetime amounts, applied 2026-12-21, verified
 byte-for-byte; tests in `tests/freemius-db.test.ts` and `tests/billing-concurrency.test.ts`).
 
 ## Environment variables (Vercel)

@@ -6,7 +6,7 @@ import { getBillable, type BillableId } from "@/lib/billing/catalog";
 import { applyBillingEffect } from "@/lib/billing/service";
 import { recordFreemiusCharge, recordFreemiusReversal } from "@/lib/referrals/freemius";
 import { freemiusSandbox, getFreemius } from "./client";
-import { fetchFreemiusPayments, freemiusTime } from "./payments";
+import { fetchFreemiusPayments, freemiusTime, type FreemiusPayment } from "./payments";
 
 /** What syncing one Freemius license did. Never contains keys or personal data beyond ids. */
 export type LicenseSync =
@@ -20,11 +20,32 @@ const stateId = (o: unknown) => createHash("sha256").update(JSON.stringify(o)).d
 const log = (event: string, data: Record<string, unknown>) => console.log(JSON.stringify({ event, ...data }));
 
 /**
+ * The purchase itself: the earliest charge (type payment, gross above 0) Freemius recorded for this license, in the
+ * order's currency. Live charges only, unless the license itself is a sandbox one. Null when there is none.
+ */
+export function firstLicenseCharge(payments: FreemiusPayment[], licenseId: string, opts: { sandbox: boolean; currency: string }): FreemiusPayment | null {
+  const at = (p: FreemiusPayment) => freemiusTime(p.created)?.getTime() ?? Number.POSITIVE_INFINITY;
+  const charges = payments.filter(
+    (p) =>
+      String(p.license_id ?? "") === licenseId &&
+      p.type === "payment" &&
+      typeof p.gross === "number" &&
+      p.gross > 0 &&
+      (opts.sandbox || p.environment !== 1) &&
+      String(p.currency ?? opts.currency).toUpperCase() === opts.currency,
+  );
+  return charges.sort((a, b) => at(a) - at(b))[0] ?? null;
+}
+
+/**
  * The one sync path for a Freemius purchase, used by the checkout confirmation, the checkout redirect, the order status
  * poll and every webhook. Freemius is the source of truth: the purchase and the license are re-fetched by license id
  * (never taken from a request body), then applied idempotently through billing_apply():
  *   1. bind the license to the buyer's order (freemius_bind_order: by license, else the email the checkout was locked to);
- *   2. 'payment' once per license (fulfils lifetime, early bird and slots);
+ *   2. 'payment' once per license (fulfils lifetime, early bird and slots). Its amount is the subscription's initial
+ *      amount for monthly and yearly; a lifetime license has no subscription (the SDK's initialAmount is null), so its
+ *      amount is the license's first charge in payments.json. A lifetime payment recorded as 0 before that (or while
+ *      payments.json was unavailable) is filled in by freemius_fill_payment_amount on the next sync;
  *   3. 'subscription_sync' for monthly and yearly (active until the license expiration, cancel_at_period_end);
  *   4. one 'adjustment' per refund or chargeback Freemius recorded on the license (revokes access);
  *   5. referral commission: every live charge (type payment) and every refund or chargeback of one is recorded
@@ -81,7 +102,20 @@ export async function syncFreemiusLicense(admin: SupabaseClient, licenseIdIn: st
 
   const recurring = RECURRING.has(product);
   const providerStatus = `freemius:${sandboxLicense ? "sandbox" : "live"}`;
+  const currency = (purchase.currency ?? "usd").toUpperCase();
   const results: Record<string, string> = {};
+
+  // Every payment Freemius recorded for this license's buyer: one fetch (paged; throws on a bad answer), used for the
+  // lifetime amount, commission and reversals. A failure is handled after the payment is applied, as before.
+  let payments: FreemiusPayment[] | null = null;
+  let paymentsError: unknown = null;
+  try {
+    payments = await fetchFreemiusPayments(purchase.userId);
+  } catch (e) {
+    paymentsError = e;
+  }
+  const charge = !recurring && payments ? firstLicenseCharge(payments, licenseId, { sandbox: sandboxLicense, currency }) : null;
+  const amountMinor = charge ? toMinor(charge.gross) : toMinor(purchase.initialAmount);
 
   results.payment = await applyBillingEffect(admin, "freemius", `fs:${licenseId}:payment`, "freemius.purchase", purchase.created.toISOString(), {
     kind: "payment",
@@ -89,8 +123,8 @@ export async function syncFreemiusLicense(admin: SupabaseClient, licenseIdIn: st
     provider_payment_id: licenseId,
     product,
     price_product: product,
-    amount_minor: toMinor(purchase.initialAmount),
-    currency: (purchase.currency ?? "usd").toUpperCase(),
+    amount_minor: amountMinor,
+    currency,
     status: "succeeded",
     fulfill: true,
     customer_ref: purchase.userId,
@@ -120,17 +154,18 @@ export async function syncFreemiusLicense(admin: SupabaseClient, licenseIdIn: st
     }
   }
 
-  // Every payment Freemius recorded for this license: one fetch (paged; throws on a bad answer), used for both loops.
-  let payments: Awaited<ReturnType<typeof fetchFreemiusPayments>>;
-  try {
-    payments = await fetchFreemiusPayments(purchase.userId);
-  } catch (e) {
-    if (strictPayments) throw e;
+  if (!payments) {
+    if (strictPayments) throw paymentsError;
     // The purchase is applied; refunds and commission wait for the webhook retry. Only the license id is logged.
     log("freemius_payments_unavailable", { license_id: licenseId });
     results.payments = "unavailable";
     return { status: "ok", licenseId, orderId: b.order_id, userId: b.user_id, product, results };
   }
+
+  // A lifetime payment recorded as 0 (before this was fixed, or while payments.json was down) gets its real amount.
+  // Only fills a 0: never lowers or overwrites an amount. Never fails the sync.
+  if (charge) results.amount = await fillPaymentAmount(admin, licenseId, toMinor(charge.gross), currency);
+
   const ofLicense = payments.filter((p) => String(p.license_id ?? "") === licenseId);
 
   // Referral commission on every live charge (first payment, renewals, upgrades). Charges before reversals.
@@ -178,6 +213,15 @@ export async function syncFreemiusLicense(admin: SupabaseClient, licenseIdIn: st
 
   log("freemius_license_synced", { license_id: licenseId, product, order_id: b.order_id, results });
   return { status: "ok", licenseId, orderId: b.order_id, userId: b.user_id, product, results };
+}
+
+async function fillPaymentAmount(admin: SupabaseClient, licenseId: string, amountMinor: number, currency: string): Promise<string> {
+  const { data, error } = await admin.rpc("freemius_fill_payment_amount", { p_license: licenseId, p_amount_minor: amountMinor, p_currency: currency });
+  if (error) {
+    console.error(JSON.stringify({ event: "freemius_fill_amount_failed", license_id: licenseId, code: error.code ?? "unknown" }));
+    return "unavailable";
+  }
+  return String((data as { status?: string } | null)?.status ?? "unknown");
 }
 
 /**

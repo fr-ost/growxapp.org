@@ -238,3 +238,59 @@ describe("refunds and chargebacks", () => {
     expect((await rows<{ status: string }>("select status from public.payments where provider = 'freemius' and provider_payment_id = 'lic_r3'"))[0].status).toBe("disputed");
   });
 });
+
+describe("freemius_fill_payment_amount (lifetime payments recorded as 0)", () => {
+  const fill = async (license: string, amount: number, currency = "USD") =>
+    (await db.query<{ r: { status: string; payment_id?: string } }>("select public.freemius_fill_payment_amount($1, $2, $3) as r", [license, amount, currency])).rows[0].r;
+  const amountOf = async (license: string) =>
+    (await rows<{ amount_minor: number; status: string }>("select amount_minor, status from public.payments where provider = 'freemius' and provider_payment_id = $1", [license]))[0];
+
+  it("fills a 0 with Freemius's amount once; never overwrites, lowers or touches the status", async () => {
+    const u = await addUser(db);
+    const o = await order(u, "PRO_LIFETIME");
+    await bind("7700001", await emailOf(u), "PRO_LIFETIME");
+    expect(await apply(paid(o.order_id!, "7700001", "PRO_LIFETIME", { amount_minor: 0 }))).toBe("applied");
+    expect(await amountOf("7700001")).toEqual({ amount_minor: 0, status: "succeeded" });
+
+    expect(await fill("7700001", 5999)).toMatchObject({ status: "filled" });
+    expect(await amountOf("7700001")).toEqual({ amount_minor: 5999, status: "succeeded" });
+    expect(await fill("7700001", 1)).toEqual({ status: "unchanged" });
+    expect(await fill("7700001", 99999)).toEqual({ status: "unchanged" });
+    expect((await amountOf("7700001")).amount_minor).toBe(5999);
+  });
+
+  it("refuses bad input and another currency; never creates a payment or touches crypto payments", async () => {
+    const u = await addUser(db);
+    const o = await order(u, "PRO_LIFETIME");
+    await bind("7700002", await emailOf(u), "PRO_LIFETIME");
+    await apply(paid(o.order_id!, "7700002", "PRO_LIFETIME", { amount_minor: 0 }));
+    expect(await fill("7700002", 0)).toEqual({ status: "invalid_request" });
+    expect(await fill("7700002", -5)).toEqual({ status: "invalid_request" });
+    expect(await fill("lic_x", 5999)).toEqual({ status: "invalid_request" });
+    expect(await fill("7700002", 5999, "US")).toEqual({ status: "invalid_request" });
+    expect(await fill("7700002", 5999, "EUR")).toEqual({ status: "unchanged" });
+    expect(await fill("7799999", 5999)).toEqual({ status: "unchanged" });
+    expect((await rows("select 1 from public.payments where provider_payment_id = '7799999'"))).toHaveLength(0);
+    await db.query("update public.payments set provider = 'nowpayments' where provider_payment_id = '7700002'");
+    expect(await fill("7700002", 5999)).toEqual({ status: "unchanged" });
+  });
+
+  it("only the server (service_role) may call it", async () => {
+    const u = await addUser(db);
+    for (const role of ["anon", "authenticated"] as const) {
+      await expect(asRole(db, role, u, () => db.query("select public.freemius_fill_payment_amount('7700003', 5999, 'USD')"))).rejects.toThrow(/permission denied/);
+    }
+  });
+});
+
+describe("admin_log_action: freemius_resync", () => {
+  it("accepts the new action for an admin and still refuses unknown actions", async () => {
+    const admin = await addUser(db);
+    const target = await addUser(db);
+    await db.query("insert into public.admins (user_id) values ($1)", [admin]);
+    const log = async (action: string) =>
+      (await db.query<{ r: { status: string } }>("select public.admin_log_action($1, $2, $3, 'Re-sync from Freemius', '{\"license_id\":\"1\"}') as r", [admin, target, action])).rows[0].r;
+    expect(await log("freemius_resync")).toMatchObject({ status: "ok" });
+    await expect(log("freemius_refund")).rejects.toThrow(/invalid_action/);
+  });
+});

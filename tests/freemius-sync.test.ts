@@ -33,7 +33,9 @@ function fakeAdmin(bind: Record<string, unknown> = { status: "ok", order_id: "or
 
 const purchase = (o: Record<string, unknown> = {}) => ({
   email: "buyer@example.com", userId: "7", planId: "83158", pricingId: "125960", licenseId: "900", expiration: null, canceled: false,
-  subscriptionId: null, initialAmount: 59.99, currency: "usd", created: new Date("2026-12-02T10:00:00Z"), ...o,
+  // A lifetime license has no subscription: the real SDK sets initialAmount and currency to null (they come from the
+  // subscription), which is why a lifetime amount is read from payments.json.
+  subscriptionId: null, initialAmount: null, currency: null, created: new Date("2026-12-02T10:00:00Z"), ...o,
 });
 
 beforeEach(() => {
@@ -58,6 +60,7 @@ describe("plan map", () => {
 
 describe("syncFreemiusLicense", () => {
   it("lifetime: binds by the checkout email, then one payment effect that fulfils (no subscription, no adjustment)", async () => {
+    payments = [{ id: "p1", license_id: "900", type: "payment", gross: 59.99, currency: "usd", created: "2026-12-02 10:00:05" }];
     const { admin, calls, effects } = fakeAdmin();
     const r = await syncFreemiusLicense(admin, "900");
     expect(r).toMatchObject({ status: "ok", orderId: "ord-1", userId: "user-1", product: "PRO_LIFETIME" });
@@ -71,12 +74,83 @@ describe("syncFreemiusLicense", () => {
   });
 
   it("early bird: binds and pays as PRO_LIFETIME_EARLY at the server's $29.99 (the database claims the shared spot)", async () => {
-    sdk.purchase.retrievePurchase.mockResolvedValue(purchase({ planId: "83174", pricingId: "125980", initialAmount: 29.99 }));
+    sdk.purchase.retrievePurchase.mockResolvedValue(purchase({ planId: "83174", pricingId: "125980" }));
+    payments = [{ id: "p1", license_id: "900", type: "payment", gross: 29.99, currency: "usd" }];
     const { admin, calls, effects } = fakeAdmin();
     expect((await syncFreemiusLicense(admin, "900")).status).toBe("ok");
     expect(calls[0][1]).toMatchObject({ p_product: "PRO_LIFETIME_EARLY", p_amount_minor: 2999 });
     expect(effects()).toHaveLength(1);
     expect(effects()[0].p_effect).toMatchObject({ product: "PRO_LIFETIME_EARLY", price_product: "PRO_LIFETIME_EARLY", amount_minor: 2999, fulfill: true });
+  });
+
+  it("lifetime amount: the license's first live charge in payments.json (the SDK's initialAmount is null), then fills a 0", async () => {
+    payments = [
+      { id: "p9", license_id: "900", type: "payment", gross: 70, currency: "usd", created: "2026-12-09 10:00:00" },
+      { id: "p0", license_id: "900", type: "payment", gross: 59.99, currency: "usd", created: "2026-12-02 10:00:05" },
+      { id: "s1", license_id: "900", type: "payment", gross: 1, currency: "usd", environment: 1, created: "2026-12-01 10:00:00" },
+      { id: "e1", license_id: "900", type: "payment", gross: 55, currency: "eur", created: "2026-12-01 09:00:00" },
+      { id: "o1", license_id: "901", type: "payment", gross: 5, currency: "usd", created: "2026-11-01 10:00:00" },
+      { id: "r1", license_id: "900", type: "refund", gross: -59.99, bound_payment_id: "p0", created: "2026-12-10 10:00:00" },
+    ];
+    const { admin, calls, effects } = fakeAdmin();
+    const r = await syncFreemiusLicense(admin, "900");
+    expect(effects()[0].p_effect).toMatchObject({ kind: "payment", amount_minor: 5999, currency: "USD" });
+    // A payment written as 0 before the fix is filled in from the same charge; the database only ever fills a 0.
+    expect(calls.filter((c) => c[0] === "freemius_fill_payment_amount")).toEqual([["freemius_fill_payment_amount", { p_license: "900", p_amount_minor: 5999, p_currency: "USD" }]]);
+    expect(r.status === "ok" && r.results.amount).toBeDefined();
+  });
+
+  it("lifetime with no charge listed yet: amount 0 and nothing is filled (a later sync fills it)", async () => {
+    payments = [{ id: "o1", license_id: "901", type: "payment", gross: 5, currency: "usd" }];
+    const { admin, calls, effects } = fakeAdmin();
+    await syncFreemiusLicense(admin, "900");
+    expect(effects()[0].p_effect).toMatchObject({ amount_minor: 0 });
+    expect(calls.some((c) => c[0] === "freemius_fill_payment_amount")).toBe(false);
+  });
+
+  it("lifetime while payments.json is down (buyer-facing caller): the purchase still applies; no fill until the next sync", async () => {
+    paymentsStatus = 503;
+    const { admin, calls, effects } = fakeAdmin();
+    const r = await syncFreemiusLicense(admin, "900", { strictPayments: false });
+    expect(r).toMatchObject({ status: "ok", results: { payments: "unavailable" } });
+    expect(effects()[0].p_effect).toMatchObject({ kind: "payment", amount_minor: 0, fulfill: true });
+    expect(calls.some((c) => c[0] === "freemius_fill_payment_amount")).toBe(false);
+  });
+
+  it("a sandbox license in sandbox mode counts its own sandbox charge", async () => {
+    sandbox = true;
+    sdk.api.license.retrieve.mockResolvedValue({ id: "900", environment: 1 });
+    payments = [{ id: "s1", license_id: "900", type: "payment", gross: 59.99, currency: "usd", environment: 1 }];
+    const { admin, effects } = fakeAdmin();
+    await syncFreemiusLicense(admin, "900");
+    expect(effects()[0].p_effect).toMatchObject({ amount_minor: 5999, sandbox: true });
+  });
+
+  it("monthly and yearly keep the subscription's initial amount and never call the fill", async () => {
+    const end = new Date(Date.now() + 30 * 86_400_000);
+    sdk.purchase.retrievePurchase.mockResolvedValue(purchase({ planId: "83154", pricingId: "125956", initialAmount: 11.24, currency: "usd", expiration: end, subscriptionId: "s1" }));
+    payments = [{ id: "p1", license_id: "900", type: "payment", gross: 14.99, currency: "usd" }];
+    const { admin, calls, effects } = fakeAdmin();
+    await syncFreemiusLicense(admin, "900");
+    expect(effects()[0].p_effect).toMatchObject({ product: "PRO_YEARLY", amount_minor: 1124 });
+    expect(calls.some((c) => c[0] === "freemius_fill_payment_amount")).toBe(false);
+  });
+
+  it("a fill error is logged and never fails the sync", async () => {
+    payments = [{ id: "p1", license_id: "900", type: "payment", gross: 59.99, currency: "usd" }];
+    const { admin, calls } = fakeAdmin();
+    type Rpc = (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: unknown }>;
+    const rpc = (admin as unknown as { rpc: ReturnType<typeof vi.fn<Rpc>> }).rpc;
+    const base = rpc.getMockImplementation()!;
+    rpc.mockImplementation(async (fn, args) =>
+      fn === "freemius_fill_payment_amount" ? (calls.push([fn, args]), { data: null, error: { code: "57014" } }) : base(fn, args),
+    );
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const r = await syncFreemiusLicense(admin, "900");
+    expect(r).toMatchObject({ status: "ok", results: { amount: "unavailable" } });
+    expect(spy.mock.calls.flat().join(" ")).toContain("freemius_fill_amount_failed");
+    expect(spy.mock.calls.flat().join(" ")).not.toContain("buyer@example.com");
+    spy.mockRestore();
   });
 
   it("monthly: the payment carries the subscription reference, then the license state is synced (active until expiration)", async () => {

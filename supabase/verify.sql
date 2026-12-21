@@ -117,6 +117,11 @@ with checks(item, ok) as (
          position('withdrawal_correct'')' in pg_get_functiondef(to_regprocedure('public.admin_log_action(uuid,uuid,text,text,jsonb)'))) > 0
          and position('account_deleted' in pg_get_functiondef(to_regprocedure('public.admin_start_withdrawal(uuid,uuid)'))) > 0
   union all
+  select 'admin_log_action and admin_actions allow freemius_resync (admin re-sync of a card payment)',
+         position('freemius_resync' in pg_get_functiondef(to_regprocedure('public.admin_log_action(uuid,uuid,text,text,jsonb)'))) > 0
+         and exists (select 1 from pg_constraint where conname = 'admin_actions_action_check'
+                       and conrelid = 'public.admin_actions'::regclass and position('freemius_resync' in pg_get_constraintdef(oid)) > 0)
+  union all
   select 'service_role (only) can execute public.' || f,
          to_regprocedure('public.' || f) is not null
          and has_function_privilege('service_role', to_regprocedure('public.' || f), 'EXECUTE')
@@ -131,7 +136,8 @@ with checks(item, ok) as (
                 'admin_start_withdrawal(uuid,uuid)','admin_release_withdrawal(uuid,uuid,text)',
                 'admin_approve_withdrawal(uuid,uuid,text)','admin_reject_withdrawal(uuid,uuid,text,text)',
                 'admin_correct_withdrawal(uuid,uuid,text,text)','admin_cancel_referral(uuid,uuid,text)',
-                'admin_referral_overview(uuid,text,text,integer,integer)','admin_user_referrals(uuid,uuid)']) f
+                'admin_referral_overview(uuid,text,text,integer,integer)','admin_user_referrals(uuid,uuid)',
+                'freemius_fill_payment_amount(text,bigint,text)']) f
   union all
   select 'no API role can execute public.' || f,
          to_regprocedure('public.' || f) is not null

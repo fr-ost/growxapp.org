@@ -27,6 +27,7 @@ export const USER_FILTER_LABELS: Record<UserFilter, string> = {
 
 export const ADMIN_ACTION_LABELS: Record<string, string> = {
   revoke_sessions: "Signed out everywhere",
+  freemius_resync: "Re-synced a card payment from Freemius",
   suspend: "Suspended",
   unsuspend: "Unsuspended",
   confirm_email: "Confirmed email",

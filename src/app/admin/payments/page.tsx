@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdminHeader, fmtDate, fmtMoney } from "@/components/admin/admin-nav";
+import { FreemiusResyncButton } from "@/components/admin/freemius-resync-button";
 import { AppShell, Panel } from "@/components/app-shell";
 import { IconAlert, IconList, IconMail } from "@/components/icons";
 import { Badge, Notice } from "@/components/ui/primitives";
@@ -85,7 +86,10 @@ export default async function AdminPaymentsPage({ searchParams }: { searchParams
                         <td className="py-2.5 pr-3">
                           {p.status === "succeeded" || p.status === "refunded" ? <a href={`/invoices/${p.id}`} className="hover:underline">{p.product}</a> : p.product}
                         </td>
-                        <td className="py-2.5 pr-3">{fmtMoney(p.amountMinor, p.currency)}{p.refundedMinor ? <span className="text-text-2"> (refunded {fmtMoney(p.refundedMinor, p.currency)})</span> : null}</td>
+                        <td className="py-2.5 pr-3">
+                          {fmtMoney(p.amountMinor, p.currency)}{p.refundedMinor ? <span className="text-text-2"> (refunded {fmtMoney(p.refundedMinor, p.currency)})</span> : null}
+                          {p.provider === "freemius" && !p.amountMinor ? <FreemiusResyncButton paymentId={p.id} /> : null}
+                        </td>
                         <td className="py-2.5 pr-3"><Badge tone={p.status === "succeeded" ? "ok" : p.status === "refunded" || p.status === "disputed" ? "warn" : "neutral"}>{p.status.replace("_", " ")}</Badge></td>
                         <td className="py-2.5 text-text-2">{fmtDate(p.createdAt)}</td>
                       </tr>
@@ -96,7 +100,7 @@ export default async function AdminPaymentsPage({ searchParams }: { searchParams
             ) : (
               <p className="text-sm text-muted">No payments{status !== "all" ? ` with status "${status}"` : ""}.</p>
             )}
-            <p className="mt-4 text-xs text-muted">Payments come only from verified provider events (NOWPayments for crypto, Freemius for card). They cannot be created or marked as paid here; use a gift to give Premium manually.</p>
+            <p className="mt-4 text-xs text-muted">Payments come only from verified provider events (NOWPayments for crypto, Freemius for card). They cannot be created or marked as paid here; use a gift to give Premium manually. Re-sync from Freemius only re-reads a card payment from Freemius (its amount and refunds).</p>
           </Panel>
 
           <Panel title="Invoices" icon={<IconList size={17} />}>
