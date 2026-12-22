@@ -4,7 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { Logo } from "@/components/logo";
-import { IconArrowRight, IconChevronDown, IconTool } from "@/components/icons";
+import { IconArrowRight, IconChevronDown, IconChrome, IconTool } from "@/components/icons";
+import { CwsButton } from "@/components/cws-link";
+import { AD_LANDING_PATH } from "@/config/nav";
 import { GrowthLine } from "@/components/motion/growth-line";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { stagger } from "@/components/motion/stagger";
@@ -166,6 +168,22 @@ export function SiteHeader() {
       if (!menuRef.current?.contains(document.activeElement)) setMenu(false);
     }, 120);
   };
+
+  // The ad landing page has one job: the logo and the install button, no menu.
+  if (pathname === AD_LANDING_PATH) {
+    return (
+      <header className="sticky top-0 z-50 border-b border-hairline bg-white/95">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <Logo />
+          <span className="flex items-center gap-2 pointer-coarse:hidden">
+            <CwsButton campaign="get" content="nav" size="sm">
+              <IconChrome size={16} /> Add to Chrome, free
+            </CwsButton>
+          </span>
+        </div>
+      </header>
+    );
+  }
 
   const solid = scrolled || open || menu;
 

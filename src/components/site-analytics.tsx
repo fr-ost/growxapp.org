@@ -3,7 +3,10 @@
 import { track } from "@vercel/analytics";
 import { useEffect } from "react";
 import { isCwsUrl } from "@/lib/cws";
+import { currentAdVisit, rememberAdVisit, withAd } from "@/lib/ad-visit";
+import { isMobileDevice } from "@/lib/device";
 import { isEdgeStoreUrl } from "@/lib/edge-store";
+import { trackConversion } from "@/lib/google-conversions";
 
 declare global {
   interface Window {
@@ -51,6 +54,10 @@ function send(name: string, props: Props) {
  * click (and middle click) on a Chrome Web Store link and reports add_to_chrome_click with the link's own UTM tags
  * (src/lib/cws.ts), so the page and the placement come from the link itself. It also reports visits that arrive from
  * an AI answer engine (ai_search_visit, below).
+ *
+ * A click on an install link also reports the Google Ads "install" conversion (once its label is set in site.ts). The
+ * store never tells the website that an install finished, so this counts the click, not the install. Links to the
+ * reviews tab and clicks on phones and tablets, where GrowX cannot be installed, do not count.
  */
 export function SiteAnalytics() {
   // A visit from an AI answer engine (ChatGPT, Perplexity, Gemini, Copilot, Claude) is reported once, on the page it
@@ -60,7 +67,10 @@ export function SiteAnalytics() {
     if (source) send("ai_search_visit", { channel: "AI search", ai_source: source, path: location.pathname });
   }, []);
   useEffect(() => {
+    rememberAdVisit(location.search);
     const onClick = (e: MouseEvent) => {
+      // auxclick also fires for the right button, which only opens a menu.
+      if (e.type === "auxclick" && e.button !== 1) return;
       const a = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>("a[href]") : null;
       if (!a) return;
       const store = isCwsUrl(a.href) ? "chrome" : isEdgeStoreUrl(a.href) ? "edge" : null;
@@ -71,6 +81,15 @@ export function SiteAnalytics() {
         content: url.searchParams.get("utm_content") ?? "untagged",
         path: location.pathname,
       });
+      if (!url.pathname.endsWith("/reviews") && !isMobileDevice()) trackConversion("install");
+      const ad = currentAdVisit();
+      if (!ad) return;
+      // The browser follows the address the link has when this click ends; the page's own tags come back right after.
+      const own = a.href;
+      a.href = withAd(own, ad);
+      window.setTimeout(() => {
+        a.href = own;
+      }, 0);
     };
     document.addEventListener("click", onClick, { capture: true });
     document.addEventListener("auxclick", onClick, { capture: true });

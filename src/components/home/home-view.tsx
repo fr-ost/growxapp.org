@@ -42,6 +42,7 @@ import { cssVars, stagger } from "@/components/motion/stagger";
 import { StepRail } from "@/components/motion/step-rail";
 import { ToolGlyph, toolKey } from "@/components/motion/tool-glyph";
 import { WordRoll } from "@/components/motion/word-roll";
+import { PhoneHandoff } from "@/components/phone-handoff";
 import { CwsButton } from "@/components/cws-link";
 import { LinkButton } from "@/components/ui/button";
 import { Container, Eyebrow, IconBubble, Section, SectionHeading } from "@/components/ui/primitives";
@@ -201,6 +202,7 @@ export function HomeView({ posts, release, definition }: { posts: PostSummary[];
               Create free account <IconArrowRight size={18} className="nudge" />
             </LinkButton>
           </div>
+          <PhoneHandoff className="mt-6" />
           <TrustStrip campaign="home" className="hero-settle mt-6 flex justify-center" style={stagger(5)} />
           <ul className="hero-settle mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-text-2" style={stagger(5)}>
             {["Free plan forever", `${TRIAL_DAYS}-day Premium trial, no credit card`, "Never asks for your X password"].map((t) => (

@@ -5,6 +5,8 @@
  * source), but the page's RSC payload carries a reference instead of a second copy of the footer. Directory badges are
  * not in the footer: they are listed only on /featured (linked as "Featured on" in the Company column).
  */
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { IntentLink } from "@/components/ui/intent-link";
 import { Logo } from "@/components/logo";
 import { IconChrome, IconMail } from "@/components/icons";
@@ -12,7 +14,7 @@ import { Aurora } from "@/components/motion/aurora";
 import { MotionToggle } from "@/components/motion/motion-toggle";
 import { Wordmark } from "@/components/motion/wordmark";
 import { Container } from "@/components/ui/primitives";
-import { featureMenu, featureNav, toolNav } from "@/config/nav";
+import { AD_LANDING_PATH, featureMenu, featureNav, toolNav } from "@/config/nav";
 import { FEATURE_SLUGS } from "@/content/feature-slugs";
 import { site } from "@/config/site";
 import { CURRENT_VERSION } from "@/content/releases";
@@ -83,7 +85,34 @@ const cols = [
   },
 ];
 
+/** The ad landing page keeps who is behind GrowX, the policies and support, without 80 links away from the page. */
+function SlimFooter() {
+  return (
+    <footer className="on-ink mt-auto bg-ink py-8 text-sm text-white/70">
+      <Container className="flex flex-col items-center justify-between gap-4 text-center lg:flex-row lg:text-left">
+        <p suppressHydrationWarning>
+          &copy; {new Date().getFullYear()} GrowX · {site.author} · Independent, not affiliated with or endorsed by X Corp.
+        </p>
+        <nav aria-label="Policies and support" className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+          {[
+            { href: "/pricing", label: "Pricing" },
+            { href: "/privacy", label: "Privacy policy" },
+            { href: "/terms", label: "Terms of service" },
+            { href: "/refund-policy", label: "Refund policy" },
+            { href: "/contact", label: "Support" },
+          ].map((l) => (
+            <Link key={l.href} href={l.href} className="ft-link underline-offset-4 hover:underline">
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+      </Container>
+    </footer>
+  );
+}
+
 export function SiteFooter() {
+  if (usePathname() === AD_LANDING_PATH) return <SlimFooter />;
   return (
     <footer className="relative mt-auto overflow-clip bg-ink text-white/70 on-ink">
       <Aurora tone="ink" />
