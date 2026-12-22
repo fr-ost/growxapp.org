@@ -1,6 +1,6 @@
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
-import { IconCalendar, IconChart, IconCheck, IconChrome, IconTarget } from "@/components/icons";
+import { IconCalendar, IconChart, IconCheck, IconChrome, IconSparkles, IconTarget } from "@/components/icons";
 import { Screenshot } from "@/components/marketing/screenshot";
 import { CwsButton } from "@/components/cws-link";
 import { PhoneHandoff } from "@/components/phone-handoff";
@@ -15,15 +15,16 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Add GrowX to Chrome: Grow Your X (Twitter) Account",
   description:
-    "GrowX is a free Chrome extension for X (Twitter): follow people in your niche at a careful pace, schedule posts and see what brings you followers.",
+    "GrowX is a free Chrome extension for X (Twitter): schedule posts, write with AI, see what works and follow people in your niche.",
   path: AD_LANDING_PATH,
   noindex: true,
 });
 
 const jobs = [
-  { icon: IconTarget, title: "Find and follow your niche", text: "Name a few accounts your audience follows. GrowX follows people from there one at a time, at a careful pace you choose." },
   { icon: IconCalendar, title: "Schedule posts and threads", text: "Write when you have time and queue posts for your best hours. The free plan holds 10 waiting posts." },
+  { icon: IconSparkles, title: "Write with AI", text: `Draft posts, hooks and threads in your own voice with GrowX AI. Part of Premium, free to try for ${TRIAL_DAYS} days.` },
   { icon: IconChart, title: "See what works", text: "Who followed back, who unfollowed you, and which posts did best, in one dashboard." },
+  { icon: IconTarget, title: "Follow people in your niche", text: "Name a few accounts your audience follows. GrowX follows people from there one at a time, at a careful pace you choose." },
 ];
 
 const steps = [
@@ -48,7 +49,7 @@ export default function GetPage() {
           </div>
         }
       >
-        <p>Follow the right people at a careful pace, schedule your posts and see who follows back. All from one extension in your own browser.</p>
+        <p>Schedule posts and threads, write with AI, see what works and follow people in your niche at a careful pace. All from one extension in your own browser.</p>
       </PageHero>
 
       <Section className="pt-8 sm:pt-10">
@@ -70,7 +71,7 @@ export default function GetPage() {
             sizes="(min-width: 1280px) 1024px, 100vw"
           />
           <p className="mt-3 text-center text-xs text-muted">Screenshot shows demo data.</p>
-          <ul className="mt-14 grid gap-5 md:grid-cols-3">
+          <ul className="mt-14 grid gap-5 md:grid-cols-2">
             {jobs.map((j) => (
               <li key={j.title} className="rounded-3xl border border-hairline bg-white p-7 shadow-[var(--shadow-hair)]">
                 <IconBubble>
