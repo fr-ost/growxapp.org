@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { IconAlert, IconCheck, IconInfo, IconX } from "@/components/icons";
 import { Backdrop } from "@/components/motion/backdrop";
 import { stagger } from "@/components/motion/stagger";
@@ -9,8 +9,19 @@ export function Container({ className = "", ...props }: ComponentProps<"div">) {
   return <div className={`wrap-x ${width} ${className}`} {...props} />;
 }
 
-export function Section({ className = "", ...props }: ComponentProps<"section">) {
-  return <section className={`sec ${className}`} {...props} />;
+/** An element's usual content height in px on a phone, a tablet and a desktop. About right is enough. */
+export type FarHeight = [phone: number, tablet: number, desktop: number];
+
+/**
+ * For an element far down a long page, together with the class `cv-auto`: the browser skips it until it comes near, and
+ * these heights stand in for it. Never on something visible on arrival, or whose shadows reach outside its own box.
+ */
+export const farHeight = ([phone, tablet, desktop]: FarHeight) =>
+  ({ "--far": `${phone}px`, "--far-md": `${tablet}px`, "--far-lg": `${desktop}px` }) as CSSProperties;
+
+/** A full-width page section. `far` skips it until the reader comes near (see farHeight). */
+export function Section({ className = "", far, ...props }: Omit<ComponentProps<"section">, "style"> & { far?: FarHeight }) {
+  return <section className={`sec ${far ? "cv-auto " : ""}${className}`} style={far && farHeight(far)} {...props} />;
 }
 
 export function Card({ className = "", ...props }: ComponentProps<"div">) {

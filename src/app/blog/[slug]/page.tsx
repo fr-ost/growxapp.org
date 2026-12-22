@@ -160,31 +160,35 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 {post.keywords.map((k) => <Badge key={k}>{k}</Badge>)}
               </div>
             </div>
-            <aside className="hidden lg:block">
-              <div className="sticky top-24 space-y-5">
-                <TableOfContents post={post} id="toc" />
-                <div data-spotlight="ink" className="on-ink relative rounded-3xl bg-ink p-5 text-white">
-                  <BorderBeam mode="scroll" tone="white" />
-                  <p className="font-display text-lg font-extrabold leading-snug">Grow on X with GrowX</p>
-                  <p className="mt-2 text-sm text-white/70">Auto follow, scheduler, AI writer and analytics in one free Chrome extension.</p>
-                  <div className="mt-4 grid gap-2">
-                    <CwsButton campaign={`blog-${post.slug}`} content="inline-cta" size="sm">
-                      <IconChrome size={16} /> Add to Chrome
-                    </CwsButton>
-                    <LinkButton href="/signup" variant="white" size="sm">Start free</LinkButton>
+            {/* The contents and the GrowX card stay on screen together: a long list scrolls inside its own card. The free
+                tools come after them, beside the end of the article. */}
+            <aside className="hidden gap-5 lg:flex lg:flex-col">
+              <div className="grow">
+                <div className="sticky top-24 flex max-h-[calc(100vh-7.5rem)] flex-col gap-5">
+                  <TableOfContents post={post} id="toc" className="min-h-40 overflow-y-auto [scrollbar-width:thin]" />
+                  <div data-spotlight="ink" className="on-ink relative shrink-0 rounded-3xl bg-ink p-5 text-white">
+                    <BorderBeam mode="scroll" tone="white" />
+                    <p className="font-display text-lg font-extrabold leading-snug">Grow on X with GrowX</p>
+                    <p className="mt-2 text-sm text-white/70">Auto follow, scheduler, AI writer and analytics in one free Chrome extension.</p>
+                    <div className="mt-4 grid gap-2">
+                      <CwsButton campaign={`blog-${post.slug}`} content="inline-cta" size="sm">
+                        <IconChrome size={16} /> Add to Chrome
+                      </CwsButton>
+                      <LinkButton href="/signup" variant="white" size="sm">Start free</LinkButton>
+                    </div>
                   </div>
                 </div>
-                <nav aria-label="Free tools" className="rounded-3xl border border-hairline bg-white p-5 shadow-hair">
-                  <p className="text-sm font-bold">Free X tools</p>
-                  <ul className="mt-3 space-y-2 text-sm">
-                    {toolNav.map((t) => (
-                      <li key={t.href}>
-                        <IntentLink href={t.href} className="link-draw text-text-2 hover:text-accent-ink">{t.label}</IntentLink>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
               </div>
+              <nav aria-label="Free tools" className="rounded-3xl border border-hairline bg-white p-5 shadow-hair">
+                <p className="text-sm font-bold">Free X tools</p>
+                <ul className="mt-3 space-y-2 text-sm">
+                  {toolNav.map((t) => (
+                    <li key={t.href}>
+                      <IntentLink href={t.href} className="link-draw text-text-2 hover:text-accent-ink">{t.label}</IntentLink>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             </aside>
           </Container>
         </Section>

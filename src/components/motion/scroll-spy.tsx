@@ -5,8 +5,9 @@ import { useEffect } from "react";
 /**
  * Marks the link to the top-most visible section in a server-rendered in-page nav with
  * aria-current ("true" for chip bars, "location" for tables of contents). Keeps the last
- * active link between sections, and scrolls a horizontal chip bar (x-axis only) so the active
- * chip is visible. DOM writes only; without JS the anchors still work.
+ * active link between sections, and scrolls a nav with its own scrollbar (a chip bar sideways, a
+ * long table of contents up and down) so the active link is visible. DOM writes only; without JS
+ * the anchors still work.
  */
 export function ScrollSpy({
   navId,
@@ -35,12 +36,15 @@ export function ScrollSpy({
       active?.removeAttribute("aria-current");
       a.setAttribute("aria-current", current);
       active = a;
-      if (nav.scrollWidth > nav.clientWidth + 1) {
+      if (nav.scrollWidth > nav.clientWidth + 1 || nav.scrollHeight > nav.clientHeight + 1) {
         const n = nav.getBoundingClientRect();
         const r = a.getBoundingClientRect();
-        const left = nav.scrollLeft + (r.left - n.left) - (n.width - r.width) / 2;
         const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches && document.documentElement.dataset.motion !== "reduce";
-        nav.scrollTo({ left: Math.max(0, left), behavior: smooth ? "smooth" : "auto" });
+        nav.scrollTo({
+          left: nav.scrollLeft + (r.left - n.left) - (n.width - r.width) / 2,
+          top: nav.scrollTop + (r.top - n.top) - (n.height - r.height) / 2,
+          behavior: smooth ? "smooth" : "auto",
+        });
       }
     };
     const io = new IntersectionObserver(

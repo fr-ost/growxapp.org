@@ -90,9 +90,9 @@ export function FeaturesHubView({ groups, faqs }: { groups: HubGroup[]; faqs: { 
         <ScrollSpy navId="feature-sections" />
 
         <Section className="pt-14 sm:pt-20 lg:pt-24">
+          <FeatureGroups demos={groupDemos} />
           <Container>
-            <FeatureGroups demos={groupDemos} />
-            <p className="mt-20 text-center text-text-2">
+            <p className="text-center text-text-2 lg:-mt-8">
               New here? See <Link href="/how-it-works" className="link-draw font-semibold text-accent-ink">how it works</Link>, read our{" "}
               <Link href="/blog" className="link-draw font-semibold text-accent-ink">growth guides</Link>, or compare{" "}
               <Link href="/pricing" className="link-draw font-semibold text-accent-ink">Free vs Premium</Link>.

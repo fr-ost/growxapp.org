@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { IntentLink } from "@/components/ui/intent-link";
 
 type Variant = "primary" | "secondary" | "ghost" | "white" | "dark";
 type Size = "sm" | "md" | "lg";
@@ -35,15 +36,25 @@ export function Button({
   return <button className={buttonClasses(variant, size, className)} {...props} />;
 }
 
+/** Made on request, so a plain <Link> has nothing to prefetch and every click had to wait for the server. */
+const ACCOUNT_PAGE = /^\/(login|signup)(\?|$)/;
+
+/** A link styled as a button. Log in and sign up are fetched on intent, so the click finds them ready. */
 export function LinkButton({
   variant = "primary",
   size = "md",
   className = "",
+  href,
   children,
   ...props
-}: ComponentProps<typeof Link> & { variant?: Variant; size?: Size; children: ReactNode }) {
-  return (
-    <Link className={buttonClasses(variant, size, className)} {...props}>
+}: Omit<ComponentProps<typeof Link>, "href" | "prefetch"> & { href: string; variant?: Variant; size?: Size; children: ReactNode }) {
+  const cls = buttonClasses(variant, size, className);
+  return ACCOUNT_PAGE.test(href) ? (
+    <IntentLink full href={href} className={cls} {...props}>
+      {children}
+    </IntentLink>
+  ) : (
+    <Link href={href} className={cls} {...props}>
       {children}
     </Link>
   );

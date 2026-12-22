@@ -63,7 +63,8 @@ const invisibleText = (page) =>
 // ---------- public crawl, desktop + mobile
 const pages = ["/", "/alternatives", "/alternatives/tweet-hunter", "/alternatives/hypefury", "/alternatives/typefully", "/alternatives/circleboom", "/use-cases", "/use-cases/crypto-twitter", "/featured", "/features", "/features/twitter-auto-follow", "/features/twitter-post-scheduler", "/features/ai-tweet-writer", "/features/twitter-analytics", "/features/twitter-unfollower-tracker", "/features/twitter-unfollow-tool", "/features/twitter-reply-targets", "/features/twitter-list-follow", "/tools", "/tools/tweet-character-counter", "/tools/twitter-thread-maker", "/tools/twitter-engagement-rate-calculator", "/tools/twitter-follower-ratio-calculator", "/tools/twitter-bold-text-generator", "/tools/tweet-templates", "/tools/twitter-bio-generator", "/tools/twitter-shadowban-checker", "/press", "/how-it-works", "/pricing", "/about", "/blog", "/blog/mass-follow-twitter-limits", "/blog/how-to-get-more-followers-on-twitter", "/blog/how-to-schedule-tweets", "/blog/who-unfollowed-me-on-twitter", "/blog/twitter-algorithm-explained", "/blog/twitter-bio-ideas", "/faq", "/earn", "/whats-new", "/contact", "/privacy", "/terms", "/refund-policy", "/login", "/signup", "/forgot-password", "/does-not-exist"];
 const links = new Set();
-for (const [label, vp] of [["desktop", { width: 1366, height: 900 }], ["mobile", { width: 375, height: 780 }]]) {
+// Both sizes at the same time: this is the longest part of the run
+await Promise.all([["desktop", { width: 1366, height: 900 }], ["mobile", { width: 375, height: 780 }]].map(async ([label, vp]) => {
   const ctx = await b.newContext({ viewport: vp });
   // Third-party images (the directory badges on /featured) are stubbed, so this check covers the site's own errors
   // and does not depend on other sites being reachable from the test machine.
@@ -91,10 +92,13 @@ for (const [label, vp] of [["desktop", { width: 1366, height: 900 }], ["mobile",
     await p.waitForTimeout(800);
     const invisible = await invisibleText(p);
     ok(`${label} ${path} no text left invisible after scrolling`, invisible.length === 0, invisible.slice(0, 4).join(" | "));
+    // the same for decorations: a line that starts as nothing and the wordmark on the last strip of the page were never seen
+    const waiting = await p.evaluate(() => [...document.querySelectorAll(".reveal-pending:not(.reveal-in), .inview-pending:not(.inview)")].filter((e) => e.getClientRects().length).map((e) => String(e.className.baseVal ?? e.className).slice(0, 40)));
+    ok(`${label} ${path} nothing still waits to be shown at the end of the page`, waiting.length === 0, waiting.slice(0, 4).join(" | "));
   }
   ok(`${label} no console errors on public pages`, errs.filter((e) => !e.includes("404")).length === 0, errs.join(" | ").slice(0, 300));
   await ctx.close();
-}
+}));
 // broken internal links
 for (const l of links) {
   const r = await fetch(BASE + l, { redirect: "manual" });
@@ -109,6 +113,8 @@ for (const l of links) {
   const sp = await b.newPage();
   for (const path of SEO_PAGES) {
     await sp.goto(BASE + path, { waitUntil: "networkidle" });
+    // Far-away sections are laid out just after loading; innerText leaves out the ones that are not (motion/far-sections.ts)
+    await sp.waitForFunction(() => [...document.querySelectorAll(".cv-auto")].every((e) => e.innerText.trim()), null, { timeout: 9000 }).catch(() => {});
     const m = await sp.evaluate(() => {
       const q = (s, a) => document.querySelector(s)?.getAttribute(a) ?? null;
       const ld = [...document.querySelectorAll('script[type="application/ld+json"]')].map((n) => { try { return JSON.parse(n.textContent); } catch { return null; } });
@@ -1481,6 +1487,192 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
     await p.click('footer a[href="/press"]');
     await p.waitForURL(/\/press$/, { timeout: 10000 }).catch(() => {});
     ok("smooth /pricing: the footer link still navigates", new URL(p.url()).pathname === "/press", p.url());
+    await p.close();
+  }
+  // 3c. page changes: a new page starts at its top at once, Back returns to the same content, a link inside a page lands on
+  // its section, a page that is still on its way says so, and what is pinned beside the text fits the screen
+  {
+    const p = await b.newPage({ viewport: { width: 1366, height: 700 } });
+    const fetched = [];
+    let hold = null; // [path, ms]: answers for that page wait this long
+    await p.route("**/*", async (r) => {
+      const { pathname } = new URL(r.request().url());
+      if (r.request().headers()["rsc"]) {
+        fetched.push(pathname);
+        if (hold?.[0] === pathname) await new Promise((f) => setTimeout(f, hold[1]));
+      }
+      await r.continue().catch(() => {});
+    });
+    const jump = (y) => p.evaluate((to) => window.scrollTo({ top: to, behavior: "instant" }), y);
+    /** Clicks through the DOM: no pointer passes over the link first, so nothing is fetched ahead. */
+    const click = (sel) => p.evaluate((s) => document.querySelector(s).click(), sel);
+    const arrive = (path) => p.waitForFunction((to) => location.pathname === to, path, { timeout: 10000 });
+    const line = () => p.evaluate(() => { const l = document.querySelector(".wait-line"); return l ? getComputedStyle(l).visibility : "none"; });
+
+    await p.goto(BASE + "/", { waitUntil: "networkidle" });
+    await jump(6000);
+    await p.waitForTimeout(500);
+    await click("header a[href='/pricing']");
+    await arrive("/pricing");
+    await p.waitForTimeout(60);
+    const top = await p.evaluate(() => scrollY);
+    ok("page change: the new page starts at its top at once, without sliding there", top === 0, `scrollY ${top}`);
+
+    // Back, on a phone (long pages, sections the browser skipped): the same element at the same height as before
+    for (const path of ["/", "/features"]) {
+      await p.setViewportSize({ width: 390, height: 844 });
+      await p.goto(BASE + path, { waitUntil: "networkidle" });
+      for (let y = 0; y < 16000; y += 1600) {
+        await jump(y);
+        await p.waitForTimeout(40);
+      }
+      await p.waitForTimeout(400);
+      const mark = await p.evaluate(() => {
+        const all = [...document.querySelectorAll("main :is(h2, h3, p, li)")];
+        const i = all.findIndex((e) => { const r = e.getBoundingClientRect(); return r.height > 0 && r.top > 100 && r.top < innerHeight - 80; });
+        return { i, top: all[i].getBoundingClientRect().top };
+      });
+      await click("footer a[href='/terms']");
+      await arrive("/terms");
+      await p.waitForTimeout(300);
+      await p.goBack();
+      await arrive(path);
+      await p.waitForTimeout(400);
+      const now = await p.evaluate((i) => [...document.querySelectorAll("main :is(h2, h3, p, li)")][i]?.getBoundingClientRect().top ?? null, mark.i);
+      ok(`page change ${path}: Back returns to the same place`, now !== null && Math.abs(now - mark.top) <= 2, `off by ${now === null ? "?" : Math.round(now - mark.top)}px`);
+    }
+
+    // A long jump inside the page, over sections that were never shown: glides and lands on the section
+    await p.setViewportSize({ width: 1366, height: 700 });
+    await p.goto(BASE + "/features", { waitUntil: "networkidle" });
+    await click("#feature-sections li:last-child a");
+    const glide = await p.evaluate(() => new Promise((done) => {
+      const seen = new Set();
+      let still = 0;
+      const f = () => {
+        still = seen.has(scrollY) ? still + 1 : 0;
+        seen.add(scrollY);
+        if (still < 20) return requestAnimationFrame(f);
+        const target = document.querySelector(location.hash);
+        done({ steps: seen.size, off: Math.round(target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop)) });
+      };
+      requestAnimationFrame(f);
+    }));
+    ok("page change /features: a link inside the page glides and lands on its section", glide.steps > 5 && Math.abs(glide.off) <= 2, JSON.stringify(glide));
+
+    // Sections skipped while loading are laid out once the browser is idle: a reader of the visible text gets the whole page
+    await p.goto(BASE + "/features", { waitUntil: "load" });
+    const unread = () => [...document.querySelectorAll(".cv-auto")].filter((e) => !e.innerText.trim()).length;
+    await p.waitForFunction(() => [...document.querySelectorAll(".cv-auto")].every((e) => e.innerText.trim()), null, { timeout: 9000 }).catch(() => {}); // looks on every frame, so the browser is never idle for long: the slow case
+    const sections = await p.locator(".cv-auto").count();
+    ok("page change /features: once loaded, the text of every section can be read", sections > 5 && (await p.evaluate(unread)) === 0, `${sections} sections, ${await p.evaluate(unread)} unread`);
+    // Straight to a place far down (a shared link), in a browser that does not make up for changing heights (Safari)
+    {
+      const q = await b.newPage({ viewport: { width: 1366, height: 700 } });
+      await q.addInitScript(() => {
+        const supports = CSS.supports.bind(CSS);
+        CSS.supports = (...args) => args[0] !== "overflow-anchor" && supports(...args);
+        addEventListener("DOMContentLoaded", () => {
+          const style = document.createElement("style");
+          style.textContent = "* { overflow-anchor: none !important }";
+          document.head.append(style);
+        });
+      });
+      await q.goto(BASE + "/features#engage", { waitUntil: "networkidle" });
+      const off = await q.evaluate(() => { const e = document.querySelector("#engage"); return Math.round(e.getBoundingClientRect().top - parseFloat(getComputedStyle(e).scrollMarginTop)); });
+      ok("page change /features#engage: a link to a place far down the page opens exactly there", Math.abs(off) <= 2, `off by ${off}px`);
+      await q.close();
+    }
+
+    // Pinned columns: their end is on screen once they stop, also on a laptop
+    const pinned = await p.evaluate(() => [...document.querySelectorAll("[style*='--col-h']")].map((e) => Math.round(innerHeight - parseFloat(getComputedStyle(e).top) - e.offsetHeight)));
+    ok("page change /features: every pinned column shows its end", pinned.length > 0 && pinned.every((left) => left >= 0), pinned.join(","));
+    await p.goto(BASE + "/blog/twitter-algorithm-explained", { waitUntil: "networkidle" });
+    const aside = await p.evaluate(() => { const e = document.querySelector("aside .sticky"); return Math.round(innerHeight - parseFloat(getComputedStyle(e).top) - e.offsetHeight); });
+    ok("page change /blog/...: the pinned contents list and GrowX card fit the screen", aside >= 0, `${aside}px left`);
+    fetched.length = 0;
+
+    // The Features menu: pointing at it opens it, the click that follows must not close it again (it did, so a tap never
+    // opened it either). Opening it does not fetch the dozens of pages it lists; pointing at one of them does.
+    const features = 'nav[aria-label="Main"] button';
+    const expanded = () => p.getAttribute(features, "aria-expanded");
+    await p.click(features);
+    await p.waitForTimeout(700);
+    const first = await expanded();
+    const opened = fetched.filter((u) => u.startsWith("/features/")).length;
+    const items = p.locator("nav[aria-label='Main'] a[href^='/features/']");
+    const listed = await items.count();
+    const slug = listed > 2 ? await items.nth(2).getAttribute("href") : "";
+    if (slug) await items.nth(2).hover();
+    await p.waitForTimeout(700);
+    ok("header: opening Features fetches none of the pages it lists, pointing at one does", listed > 20 && opened === 0 && fetched.includes(slug), `${listed} listed, ${opened} fetched on open, ${slug} on hover: ${fetched.includes(slug)}`);
+    await p.click(features);
+    const second = await expanded();
+    ok("header: a click on Features opens the menu, the next one closes it", first === "true" && second === "false", `${first} ${second}`);
+
+    // A page that takes a while: the line under the header shows after a moment and goes on arrival; Log in is fetched on hover
+    await p.goto(BASE + "/", { waitUntil: "networkidle" });
+    hold = ["/login", 1200];
+    await click("header a[href='/login']");
+    const early = await line();
+    await p.waitForTimeout(500);
+    const waiting = await line();
+    await arrive("/login");
+    await p.waitForTimeout(100);
+    ok("page change: a slow page shows the waiting line until it is there", early !== "visible" && waiting === "visible" && (await line()) === "none", `${early} ${waiting}`);
+    hold = null;
+    await p.goto(BASE + "/", { waitUntil: "networkidle" });
+    fetched.length = 0;
+    await p.hover("header a[href='/login']");
+    await p.waitForTimeout(900);
+    const ahead = fetched.filter((u) => u === "/login").length;
+    fetched.length = 0;
+    await p.click("header a[href='/login']");
+    await arrive("/login");
+    ok("header: Log in is fetched when pointed at, so the click waits for nothing", ahead > 0 && !fetched.includes("/login"), `${ahead} ahead, ${fetched.length} on click`);
+
+    // The phone menu: Back leaves no menu over the page it returns to, and turning a tablet with it open unlocks the page
+    const sheet = () => p.evaluate(() => `${document.querySelector("[data-menu-toggle]").getAttribute("aria-expanded")} ${getComputedStyle(document.documentElement).overflowY}`);
+    await p.setViewportSize({ width: 820, height: 1180 });
+    await p.goto(BASE + "/terms", { waitUntil: "networkidle" });
+    await click("footer a[href='/privacy']");
+    await arrive("/privacy");
+    await p.click("[data-menu-toggle]");
+    const inUse = await sheet();
+    await p.goBack();
+    await arrive("/terms");
+    await p.waitForTimeout(300);
+    const back = await sheet();
+    await p.click("[data-menu-toggle]");
+    await p.setViewportSize({ width: 1180, height: 820 });
+    await p.waitForTimeout(300);
+    const turned = await sheet();
+    ok("phone menu: Back and turning the tablet close it and free the page", inUse === "true hidden" && back === "false visible" && turned === "false visible", [inUse, back, turned].join(" | "));
+
+    // The demos arrive as their own chunks, after the motion code has started: each one still plays once it is on screen
+    await p.goto(BASE + "/", { waitUntil: "networkidle" });
+    const demos = await p.locator("[data-demo]").count();
+    let played = 0;
+    for (let i = 0; i < demos; i++) {
+      await p.evaluate((n) => document.querySelectorAll("[data-demo]")[n].scrollIntoView({ block: "center", behavior: "instant" }), i);
+      played += await p.waitForFunction((n) => document.querySelectorAll("[data-demo]")[n].hasAttribute("data-demo-play"), i, { timeout: 2000 }).then(() => 1, () => 0);
+    }
+    ok("motion /: every demo plays once it is on screen", demos > 0 && played === demos, `${played} of ${demos}`);
+
+    // A line is drawn over time (it popped in: a browser cannot animate from an inset to none), also on a phone, where it
+    // starts outside the banner it is drawn in
+    await p.setViewportSize({ width: 390, height: 844 });
+    await p.goto(BASE + "/", { waitUntil: "networkidle" });
+    const states = await p.evaluate(async () => {
+      const line = document.querySelector("main svg.draw-x");
+      scrollTo({ top: line.parentElement.getBoundingClientRect().top + scrollY - innerHeight - 40, behavior: "instant" });
+      await new Promise((r) => setTimeout(r, 700));
+      scrollBy({ top: 300, behavior: "instant" });
+      const seen = new Set();
+      for (const end = performance.now() + 1300; performance.now() < end; await new Promise(requestAnimationFrame)) seen.add(getComputedStyle(line).clipPath);
+      return seen.size;
+    });
+    ok("motion /: the line in the red banner is drawn step by step", states > 10, `${states} steps`);
     await p.close();
   }
   // 4. keyboard-operable features menu

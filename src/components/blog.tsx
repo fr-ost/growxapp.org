@@ -95,10 +95,10 @@ export function PostBody({ post, afterIntro, end }: { post: Post; afterIntro?: R
  * In-article navigation. ScrollSpy marks the section being read with aria-current="location":
  * the link turns accent-ink and semibold, and a 2px indicator scales in on the rail.
  */
-export function TableOfContents({ post, id }: { post: Post; id: string }) {
+export function TableOfContents({ post, id, className = "" }: { post: Post; id: string; className?: string }) {
   return (
     <>
-      <nav id={id} aria-label="Table of contents" className="rounded-3xl border border-hairline bg-white p-5 shadow-hair">
+      <nav id={id} aria-label="Table of contents" className={`rounded-3xl border border-hairline bg-white p-5 shadow-hair ${className}`}>
         <p className="text-sm font-bold">In this article</p>
         <ol className="mt-3 space-y-0.5 border-l border-hairline text-sm">
           {post.sections.map((s, i) => (

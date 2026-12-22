@@ -12,11 +12,12 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
 ];
 
-// Hosts the Google tag (gtag.js, Google Ads) and Tag Manager (gtm.js) load from and report to, per Google's CSP guides.
+// Hosts the Google tag (gtag.js, Google Ads) and Tag Manager (gtm.js) load from and report to, per Google's CSP guide:
+// https://developers.google.com/tag-platform/security/guides/csp
 const google = {
   script: "https://www.googletagmanager.com https://*.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com",
-  img: "https://*.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.com.bd https://td.doubleclick.net",
-  connect: "https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.com.bd https://td.doubleclick.net",
+  img: "https://*.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.google.com https://www.google.com.bd https://td.doubleclick.net",
+  connect: "https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com https://www.googleadservices.com https://www.google.com https://www.google.com.bd https://td.doubleclick.net",
   frame: "https://td.doubleclick.net https://www.googletagmanager.com",
   // Tag Manager's Preview and debug mode (Google's CSP guide for Tag Manager).
   previewScript: "https://tagmanager.google.com",

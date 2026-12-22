@@ -14,7 +14,7 @@ import { StepRail } from "@/components/motion/step-rail";
 import { stagger } from "@/components/motion/stagger";
 import { RichText } from "@/components/rich-text";
 import { LinkButton } from "@/components/ui/button";
-import { Badge, Container, Section, SectionHeading } from "@/components/ui/primitives";
+import { Badge, Container, Section, SectionHeading, type FarHeight } from "@/components/ui/primitives";
 import { UseCaseLinks } from "@/components/use-case-links";
 import type { FeatureIcon } from "@/content/feature-types";
 import type { UseCase } from "@/content/use-cases";
@@ -41,6 +41,15 @@ export interface FeatureBodyData {
   cases: Pick<UseCase, "slug" | "nav" | "blurb">[];
   tools: { href: string; label: string; blurb: string }[];
   posts: PostSummary[];
+}
+
+/** The usual height of the long text, from its length (within 7% on every feature page when this was written). */
+function textHeight(sections: FeatureBodyData["sections"]): FarHeight {
+  const blocks = sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])]);
+  const chars = blocks.join("").length;
+  const gaps = 110 * sections.length + 25 * blocks.length;
+  const wide = Math.round(0.45 * chars + gaps);
+  return [Math.round(0.78 * chars + gaps), wide, wide];
 }
 
 /**
@@ -81,7 +90,7 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
       </Section>
 
       {/* STEPS */}
-      <Section className="border-y border-hairline bg-surface-2">
+      <Section far={[595, 403, 357]} className="border-y border-hairline bg-surface-2">
         <Container>
           <SectionHeading eyebrow="How it works" title="Three steps." center />
           <StepRail
@@ -105,7 +114,7 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
 
       {/* GROWX VS DOING IT BY HAND (feature pages) */}
       {d.comparison ? (
-        <Section>
+        <Section far={[1080, 636, 628]}>
           <Container className="max-w-5xl">
             <SectionHeading eyebrow="Compared" title={`${d.nav} or doing it by hand?`} center>
               What changes when GrowX does the repetitive part. You still decide what to keep, post and follow.
@@ -118,7 +127,7 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
       ) : null}
 
       {/* DEEP DIVE (long-form copy: static) */}
-      <Section>
+      <Section far={textHeight(d.sections)}>
         <Container className="max-w-[68ch]">
           <div className="space-y-14">
             {d.sections.map((s) => (
@@ -147,7 +156,7 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
       </Section>
 
       {/* SAFETY AND LIMITS */}
-      <Section className="border-t border-hairline">
+      <Section far={[718, 525, 553]} className="border-t border-hairline">
         <Container className="max-w-3xl">
           <SectionHeading eyebrow="Safety and limits" title={d.safety.question} center />
           <ul className="reveal mx-auto mt-10 space-y-3 text-[1.05rem] leading-relaxed text-text-2">
@@ -171,7 +180,7 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
       </Section>
 
       {/* PLANS (prices never move: only the bullet lists reveal) */}
-      <Section className="border-y border-hairline bg-surface-2">
+      <Section far={[774, 631, 634]} className="border-y border-hairline bg-surface-2">
         <Container className="max-w-4xl">
           <SectionHeading eyebrow="Plans" title="What's free, what's Premium" center>
             Every Premium feature is included in the free {d.trialDays}-day trial. No credit card.
@@ -233,7 +242,7 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
       </Section>
 
       {/* FAQ */}
-      <Section>
+      <Section far={[622, 536, 382]}>
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading eyebrow="FAQ" title={`${d.nav}: your questions`} />
@@ -245,7 +254,7 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
       </Section>
 
       {/* MORE */}
-      <Section className="border-t border-hairline bg-surface-2">
+      <Section far={[2250, 1290, 1110]} className="border-t border-hairline bg-surface-2">
         <Container>
           {d.jobs.length ? (
             <>

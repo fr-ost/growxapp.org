@@ -227,7 +227,7 @@ export function HomeView({ posts, release, definition }: { posts: PostSummary[];
       <FactStrip />
 
       {/* PILLARS */}
-      <Section className="cv-auto">
+      <Section far={[4996, 3476, 2101]}>
         <Container>
           <SectionHeading eyebrow="Everything in one extension" title="Seven growth tools. One simple dashboard." center>
             Stop juggling a follow tool, a scheduler, an analytics app and a tweet deleter. GrowX does the daily work of growing on X in one place.
@@ -256,7 +256,7 @@ export function HomeView({ posts, release, definition }: { posts: PostSummary[];
       </Section>
 
       {/* HOW IT WORKS */}
-      <Section className="cv-auto">
+      <Section far={[1080, 614, 605]}>
         <Container>
           <SectionHeading eyebrow="How it works" title="Set up in five minutes." center>
             A setup wizard walks you through it. After that, GrowX works in the background.
@@ -348,7 +348,7 @@ export function HomeView({ posts, release, definition }: { posts: PostSummary[];
       </InkStage>
 
       {/* PRIVATE BY DESIGN */}
-      <Section className="cv-auto">
+      <Section far={[1488, 969, 857]}>
         <Container>
           <SectionHeading eyebrow="Private by design" title="Your data stays with you." center />
           <div className="mt-12">
@@ -379,7 +379,7 @@ export function HomeView({ posts, release, definition }: { posts: PostSummary[];
       </Section>
 
       {/* PRICING TEASER: prices never move */}
-      <Section className="cv-auto bg-surface-2">
+      <Section far={[1145, 681, 687]} className="bg-surface-2">
         <Container>
           <SectionHeading eyebrow="Pricing" title="Free forever. Premium when you want more." center>
             Start free and try every Premium feature for {TRIAL_DAYS} days. No credit card needed.
@@ -432,7 +432,7 @@ export function HomeView({ posts, release, definition }: { posts: PostSummary[];
       </Section>
 
       {/* FREE TOOLS */}
-      <Section className="cv-auto">
+      <Section far={[1871, 1350, 692]}>
         <Container>
           <SectionHeading eyebrow="Free tools" title="Free X (Twitter) tools, right in your browser." center>
             No sign-up, nothing to install, nothing you type leaves your computer.
@@ -472,7 +472,7 @@ export function HomeView({ posts, release, definition }: { posts: PostSummary[];
       </Section>
 
       {/* BLOG */}
-      <Section className="cv-auto bg-surface-2">
+      <Section far={[1684, 863, 633]} className="bg-surface-2">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading eyebrow="Guides" title="Learn to grow on X" />
@@ -491,7 +491,7 @@ export function HomeView({ posts, release, definition }: { posts: PostSummary[];
       </Section>
 
       {/* FAQ */}
-      <Section className="cv-auto">
+      <Section far={[825, 893, 585]}>
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.5fr]">
           <div className="lg:sticky lg:top-24 lg:self-start">
             <SectionHeading eyebrow="FAQ" title="Questions, answered.">

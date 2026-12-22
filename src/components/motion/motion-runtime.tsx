@@ -1,7 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
+import { lookAfterFarSections } from "./far-sections";
 import { applyStoredMotionPref, initMotion } from "./runtime";
 
 /**
@@ -11,6 +12,8 @@ import { applyStoredMotionPref, initMotion } from "./runtime";
  */
 export function MotionRuntime(): null {
   const pathname = usePathname();
+  // A layout effect, so that after Back the heights are there before the browser puts the scroll position back.
+  useLayoutEffect(() => lookAfterFarSections(pathname), [pathname]);
   useEffect(() => {
     applyStoredMotionPref();
     let stop = initMotion();
