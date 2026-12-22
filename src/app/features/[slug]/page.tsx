@@ -102,7 +102,7 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
             extra: { primaryImageOfPage: abs(page.image.src), ...(updated ? { dateModified: updated } : {}) },
           }),
           faqLd(page.faq),
-          // The trust strip shows the rating; the plan cards show $0 and "$14.99 a year" (job pages list every price).
+          // The trust strip shows the rating; the plan cards show $0 and "$19.99 a year" (job pages list every price).
           softwareLdFor(["FREE", "PRO_YEARLY"]),
         ]}
       />

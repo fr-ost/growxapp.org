@@ -669,7 +669,7 @@ export const alternativePages: AlternativePage[] = [
         paragraphs: [
           "**The new creator.** You post a few times a week and want your first 1,000 followers. The free plan covers auto follow at the Slow pace, up to 10 queued posts and basic analytics, so the cost can be $0. Add the 14-day trial when you want to try the AI writer and full analytics. See [how to get your first 1,000 followers](/blog/first-1000-followers-on-x).",
           `**The consistent poster.** You post daily and want unlimited scheduling, evergreen posts and the weekly report. Yearly Premium at ${PRICES.yearly} covers all of it, about ${PRICES.yearlyPerMonth} a month.`,
-          `**The long-term user.** You plan to use X seriously for years. Lifetime Premium is ${PRICES.lifetime} once, about the same as four years of the yearly plan, with no renewals after that. The early-bird price of ${PRICES.earlyBird}, while it lasts, equals two years.`,
+          `**The long-term user.** You plan to use X seriously for years. Lifetime Premium is ${PRICES.lifetime} once, about the same as three years of the yearly plan, with no renewals after that. The early-bird price of ${PRICES.earlyBird}, while it lasts, equals a year and a half.`,
         ],
       },
       {

@@ -7,7 +7,7 @@ console work the same whatever the payment method.
 
 | | Card (Freemius) | Crypto (NOWPayments) |
 |---|---|---|
-| Monthly $2.99 / Yearly $14.99 | Renews automatically until canceled | Prepaid 30 / 365 days, never renews |
+| Monthly $2.99 / Yearly $19.99 | Renews automatically until canceled | Prepaid 30 / 365 days, never renews |
 | Lifetime $59.99 (early bird $29.99, first 100) | One-time | One-time |
 | Extra X account slot $0.99 (max 10 per account) | Not sold by card (Freemius's minimum order is $2.99) | One-time |
 | Invoice | Issued by Freemius (Card billing on the dashboard) | Issued by GrowX (`/invoices/...`) |
@@ -21,7 +21,7 @@ Product **GrowX, id 46819** (SaaS). Plan ids are public identifiers, the same in
 | GrowX product | Freemius plan | Plan id | Pricing id | Price |
 |---|---|---|---|---|
 | `PRO_MONTHLY` | Premium Monthly | 83159 | 125961 | $2.99 / month |
-| `PRO_YEARLY` | Premium Yearly | 83154 | 125956 | $14.99 / year |
+| `PRO_YEARLY` | Premium Yearly | 83154 | 125956 | $19.99 / year |
 | `PRO_LIFETIME` | Premium Lifetime | 83158 | 125960 | $59.99 once |
 | `PRO_LIFETIME_EARLY` | Premium Lifetime Early Bird | 83174 | 125980 | $29.99 once |
 | `X_ACCOUNT_SLOT` | (not sold by card) | | | crypto only: Freemius's minimum order is $2.99 |
@@ -31,6 +31,24 @@ is the early-bird plan, so card and crypto buyers pay the same $29.99 and share 
 "Extra X Account Slot" (83175, $2.99) exists but is deliberately not used: a purchase of it would be logged as
 `freemius_unmapped_plan` and grant nothing, so delete or hide it in Freemius. To add a plan later, put its plan and
 pricing id in `FREEMIUS_PLANS` (no database change).
+
+## Changing a price
+
+The website shows the prices in [`src/config/pricing.ts`](../src/config/pricing.ts) and charges them for crypto and for
+Premium bought with a referral balance. Freemius charges cards at the price set on its own plan, so a price change is
+always two steps:
+
+1. **Website:** change the price in `src/config/pricing.ts`, deploy, and check /pricing.
+2. **Freemius dashboard** (GrowX, Plans): edit the price of the **existing** plan. Do not make a new plan: a purchase is
+   recognised by its plan id, and an unknown plan grants nothing (`freemius_unmapped_plan`).
+3. Check the public checkout, `https://checkout.freemius.com/product/46819/plan/<plan id>/`, shows the new price.
+
+For a higher price do the website first, for a lower price do Freemius first: then nobody is charged more than the page
+they came from showed. Purchases made in between still work, because card payments are matched by plan, not by amount,
+and are stored with what Freemius charged. A crypto order keeps the price it was created with.
+
+People who already pay yearly by card: GrowX's terms at Freemius promise at least 30 days' notice before a renewal price
+goes up. Keep their renewals at the old price unless that notice is sent.
 
 ## How a card purchase works
 

@@ -765,7 +765,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("pricing: paid plans show disabled 'Currently unavailable' while unconfigured", soon >= 3 && (await bp.locator("a:has-text('Pay with crypto')").count()) === 0, String(soon));
   ok("pricing: 'Currently unavailable' buttons are disabled", await bp.locator("button:has-text('Currently unavailable')").evaluateAll((els) => els.every((e) => e.disabled)));
   const priceText = await bp.locator("main").innerText();
-  ok("pricing shows fixed prices", ["$2.99", "$14.99", "$59.99"].every((x) => priceText.includes(x)) && !priceText.includes("$0.99"));
+  ok("pricing shows fixed prices", ["$2.99", "$19.99", "$59.99"].every((x) => priceText.includes(x)) && !priceText.includes("$0.99"));
   ok("pricing never shows a remaining-slots number", !/\b\d+\s*(slots?|spots?|left|remaining)\b/i.test(priceText));
   await bp.close();
 

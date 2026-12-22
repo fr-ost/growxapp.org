@@ -10,7 +10,7 @@ import { JsonLd, breadcrumbLd, faqLd, softwareLdFor, webPageLd } from "@/compone
 import { LastUpdated, dateModifiedFor } from "@/components/last-updated";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { featureGroups } from "@/config/features";
-import { TRIAL_DAYS, formatUsd, getTier, monthsOfMonthly, yearlySavings } from "@/config/pricing";
+import { TRIAL_DAYS, YEARLY_PER_MONTH, formatUsd, getTier, monthsOfMonthly, yearlySavings } from "@/config/pricing";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/config/site";
 import { TrustStrip } from "@/components/trust-strip";
@@ -38,7 +38,7 @@ const faqs = [
   { q: "What do I get with Premium?", a: "GrowX AI, the AI Reply Assistant and AI reply buttons on X, unlimited scheduling, evergreen recycling and auto-plug, the Balanced, Turbo and X Premium paces, the smart score and more source types, advanced filters and list import, lists of up to 5,000 for List follow, full analytics with the weekly report, full follower history and quality, VIP alerts, bulk unfollow, automatic cleanup and a workspace per X account." },
   {
     q: "Why is Yearly so much cheaper than Monthly?",
-    a: `Yearly is ${yearly.priceLabel} for 365 days, about $1.25 a month. Twelve Monthly payments of ${monthly.priceLabel} cost ${formatUsd(save.yearOfMonthlyCents)}, so Yearly keeps ${formatUsd(save.savedCents)} in your pocket (${save.pct}% less). ${byCard("Both are prepaid and never renew by themselves.", "By card, both renew until you cancel; in crypto, both are prepaid and never renew by themselves.")}`,
+    a: `Yearly is ${yearly.priceLabel} for 365 days, about ${YEARLY_PER_MONTH} a month. Twelve Monthly payments of ${monthly.priceLabel} cost ${formatUsd(save.yearOfMonthlyCents)}, so Yearly keeps ${formatUsd(save.savedCents)} in your pocket (${save.pct}% less). ${byCard("Both are prepaid and never renew by themselves.", "By card, both renew until you cancel; in crypto, both are prepaid and never renew by themselves.")}`,
   },
   { q: "What is the early-bird lifetime price?", a: `Lifetime Premium is ${PRICES.lifetime}, but the first ${PRICES.earlyBirdLimit} people who buy it pay only ${PRICES.earlyBird}. The counter on the Lifetime card shows how many early-bird spots are left; a spot is used only when a payment is fully confirmed. After the ${PRICES.earlyBirdLimit} spots are taken, the regular ${PRICES.lifetime} applies.` },
   {

@@ -143,16 +143,16 @@ Use the closest match a directory offers. Where only one category is allowed, pi
 | Free plan | Free forever |
 | Free trial | 14-day Premium trial: free, no credit card, once per account, started from the website dashboard |
 | Premium, 30 days | $2.99 |
-| Premium, 365 days | $14.99 |
+| Premium, 365 days | $19.99 |
 | Premium, lifetime | $59.99 ($29.99 for the first 100 lifetime buyers; check whether this offer is still open) |
 | Billing | Prepaid, no auto-renew |
 | Payment | Crypto, via NOWPayments |
 | Extra X accounts | Every GrowX account links 2 X usernames free; extra slots $0.99 each, one-time, up to 10 per account. A separate workspace per X account is Premium. |
 
-**Pricing line for a single field** (94 characters; limit 100)
+**Pricing line for a single field** (87 characters; limit 100)
 
 ```text
-Free plan. Premium from $2.99 per 30 days or $14.99 a year, prepaid, no auto-renew. 30-day free trial, no card.
+Free plan. Premium from $2.99 per 30 days or $19.99 a year. 14-day free trial, no card.
 ```
 
 **Free plan includes:** smart auto follow from source profiles (Safe and Balanced paces, core filters, never-follow list), posts and
@@ -191,7 +191,7 @@ For directories that allow a FAQ. Answer lengths are given in characters.
 **Q: Is GrowX free?** (14 characters)
 
 ```text
-Yes. GrowX has a free plan with no time limit. Every Premium feature can be tried free for 14 days, with no credit card. Premium is prepaid from $2.99 per 30 days ($14.99 a year) and never renews automatically.
+Yes. GrowX has a free plan with no time limit. Every Premium feature can be tried free for 14 days, with no credit card. Premium is prepaid from $2.99 per 30 days ($19.99 a year) and never renews automatically.
 ```
 (194 characters)
 

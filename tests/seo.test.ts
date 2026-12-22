@@ -143,7 +143,7 @@ describe("structured data", () => {
     expect(softwareLd.offers.map((o) => [o.name, o.price, o.priceCurrency])).toEqual([
       ["Free", "0", "USD"],
       ["Premium Monthly", "2.99", "USD"],
-      ["Premium Yearly", "14.99", "USD"],
+      ["Premium Yearly", "19.99", "USD"],
       ["Premium Lifetime", "59.99", "USD"],
     ]);
     expect(softwareLd.offers.map((o) => o.price)).toEqual(pricingTiers.map((t) => (t.priceCents ? (t.priceCents / 100).toFixed(2) : "0")));

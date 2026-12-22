@@ -147,7 +147,7 @@ describe("lifetime price and the early bird (server decides)", () => {
   it("monthly and yearly never become early-bird orders, and the browser cannot ask for the early product", async () => {
     createNowInvoice.mockResolvedValue(good);
     await buy("PRO_YEARLY");
-    expect(orderCall()).toMatchObject({ p_product: "PRO_YEARLY", p_amount_minor: 1499 });
+    expect(orderCall()).toMatchObject({ p_product: "PRO_YEARLY", p_amount_minor: 1999 });
     expect((await buy("PRO_LIFETIME_EARLY")).status).toBe(400);
   });
   it("an invoice that does not match the early-bird price is refused", async () => {

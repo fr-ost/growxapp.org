@@ -1,6 +1,6 @@
 import { BROWSERS, EDGE_STORE_URL, HAS_EDGE } from "@/config/browsers";
 import { CWS_URL } from "@/lib/cws";
-import { BASE_X_ACCOUNT_SLOTS, TRIAL_DAYS, X_ACCOUNT_SLOT_PRICE_LABEL, formatUsd, getTier, yearlySavings } from "@/config/pricing";
+import { BASE_X_ACCOUNT_SLOTS, TRIAL_DAYS, X_ACCOUNT_SLOT_PRICE_LABEL, YEARLY_PER_MONTH, getTier, yearlySavings } from "@/config/pricing";
 import { MAX_PURCHASED_X_ACCOUNT_SLOTS } from "@/config/x-account-slots";
 
 /**
@@ -102,7 +102,7 @@ export const SLOT_FACTS = {
   swap: "If a linked X account is suspended, contact support and we move its slot to another X account for free.",
 } as const;
 
-/** The plan prices, for sentences ("Premium costs $14.99 a year"). */
+/** The plan prices, for sentences ("Premium costs $19.99 a year"). */
 export const PRICES = {
   free: "$0",
   monthly: getTier("PRO_MONTHLY").priceLabel,
@@ -111,9 +111,9 @@ export const PRICES = {
   earlyBird: getTier("PRO_LIFETIME").earlyBird?.priceLabel ?? "",
   earlyBirdLimit: getTier("PRO_LIFETIME").earlyBird?.limit ?? 0,
   trialDays: TRIAL_DAYS,
-  /** Yearly divided by 12, rounded to the cent ("$1.25"). */
-  yearlyPerMonth: formatUsd(Math.round((getTier("PRO_YEARLY").priceCents ?? 0) / 12)),
-  /** How much less Yearly costs than 12 Monthly payments, rounded down ("58%"). */
+  /** Yearly divided by 12, rounded to the cent ("$1.67"). */
+  yearlyPerMonth: YEARLY_PER_MONTH,
+  /** How much less Yearly costs than 12 Monthly payments, rounded down ("44%"). */
   yearlySavingPct: `${yearlySavings().pct}%`,
 } as const;
 

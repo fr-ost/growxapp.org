@@ -90,7 +90,7 @@ const overview = (over: Partial<ReferralOverview> = {}): ReferralOverview => ({
   withdrawals: [],
   openWithdrawalId: null,
   settings,
-  prices: { PRO_MONTHLY: 299, PRO_YEARLY: 1499 },
+  prices: { PRO_MONTHLY: 299, PRO_YEARLY: 1999 },
   ...over,
 });
 const NOW = Date.parse("2026-12-04T12:00:00Z");
@@ -224,7 +224,7 @@ describe("Balance panel", () => {
     expect(out).toContain("Next amount becomes available Dec 15, 2026");
     expect(out).toMatch(/<button[^>]*>Buy Monthly with balance \(\$2\.99\)<\/button>/);
     expect(out).not.toMatch(/<button[^>]*disabled[^>]*>Buy Monthly/);
-    expect(out).toMatch(/<button[^>]*disabled[^>]*>Buy Yearly with balance \(\$14\.99\)<\/button>/);
+    expect(out).toMatch(/<button[^>]*disabled[^>]*>Buy Yearly with balance \(\$19\.99\)<\/button>/);
     expect(out).toContain('data-testid="withdraw-form"');
     for (const n of ["USDT on TRON (TRC20)", "USDT on BNB Smart Chain (BEP20)", "USDC on Base", "USDT on Solana", "USDT on Ethereum (ERC20)"]) expect(out).toContain(n);
     expect(out).toContain("+$1.49");

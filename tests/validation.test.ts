@@ -39,7 +39,7 @@ describe("pricing config", () => {
     expect(pricingTiers.map((t) => [t.id, t.priceCents])).toEqual([
       ["FREE", 0],
       ["PRO_MONTHLY", 299],
-      ["PRO_YEARLY", 1499],
+      ["PRO_YEARLY", 1999],
       ["PRO_LIFETIME", 5999],
     ]);
     expect(getTier("PRO_LIFETIME").earlyBird).toEqual({ priceCents: 2999, priceLabel: "$29.99", limit: 100 });

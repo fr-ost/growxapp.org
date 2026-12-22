@@ -1,4 +1,17 @@
 import { byCard } from "@/config/payment-copy";
+
+/** "$15.89" from cents. */
+export const formatUsd = (cents: number) => `$${(cents / 100).toFixed(2)}`;
+
+/**
+ * Premium Yearly, in cents ($14.99 until 22 Dec 2026). The label, the price per month and the saving are all computed
+ * from it. Card payments are charged by Freemius at the price set there, so change it in the Freemius dashboard too
+ * (docs/FREEMIUS.md, "Changing a price").
+ */
+const YEARLY_CENTS = 1999;
+/** Yearly divided by 12, rounded to the cent ("$1.67"). */
+export const YEARLY_PER_MONTH = formatUsd(Math.round(YEARLY_CENTS / 12));
+
 /**
  * Single source of truth for pricing (display + the trusted server catalog in
  * src/lib/billing/catalog.ts). Whether checkout is actually available is a
@@ -51,12 +64,15 @@ export const pricingTiers: readonly PricingTier[] = [
     id: "PRO_YEARLY",
     entitlementPlan: "PRO_YEARLY",
     name: "Premium Yearly",
-    priceCents: 1499,
+    priceCents: YEARLY_CENTS,
     currency: "USD",
     interval: "year",
-    priceLabel: "$14.99",
+    priceLabel: formatUsd(YEARLY_CENTS),
     cadence: "for 365 days",
-    blurb: byCard("365 days of Premium for about $1.25 a month, prepaid. No automatic renewal.", "Yearly Premium for about $1.25 a month: renews by card until you cancel, or 365 days prepaid in crypto."),
+    blurb: byCard(
+      `365 days of Premium for about ${YEARLY_PER_MONTH} a month, prepaid. No automatic renewal.`,
+      `Yearly Premium for about ${YEARLY_PER_MONTH} a month: renews by card until you cancel, or 365 days prepaid in crypto.`,
+    ),
     highlight: true,
   },
   {
@@ -119,9 +135,6 @@ export function getTier(id: PricingTierId): PricingTier {
   if (!tier) throw new Error(`Unknown pricing tier: ${id}`);
   return tier;
 }
-
-/** "$20.89" from cents. */
-export const formatUsd = (cents: number) => `$${(cents / 100).toFixed(2)}`;
 
 /**
  * What a year of Monthly costs (12 payments) and what Yearly saves against it, from the prices above. The percentage is
