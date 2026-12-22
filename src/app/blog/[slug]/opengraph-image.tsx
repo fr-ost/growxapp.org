@@ -1,3 +1,4 @@
+import { coverSvg } from "@/components/blog/cover-art";
 import { getPost, posts } from "@/content/posts";
 import { OG_SIZE, OG_TYPE, ogImage } from "@/lib/og";
 
@@ -12,5 +13,5 @@ export async function generateImageMetadata({ params }: { params: Promise<{ slug
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const post = getPost((await params).slug);
-  return ogImage({ kicker: post?.category ?? "Blog", title: post?.title ?? "GrowX Blog" });
+  return ogImage({ kicker: post?.category ?? "Blog", title: post?.title ?? "GrowX Blog", art: post ? coverSvg(post.slug, true) : undefined });
 }

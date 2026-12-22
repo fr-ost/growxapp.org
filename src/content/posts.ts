@@ -30,7 +30,9 @@ export interface Post {
   excerpt: string;
   category: "How it works" | "Features" | "Roadmap" | "Guides" | "Create" | "Insights" | "Engage";
   keywords: string[];
+  /** The day the post went live (UTC). Never moved. */
   datePublished: string;
+  /** The day its text last really changed: new facts or advice, not a new cover or a reworded link. */
   dateModified: string;
   readMinutes: number;
   sections: PostSection[];

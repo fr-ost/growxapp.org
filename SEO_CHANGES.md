@@ -797,3 +797,24 @@ scope and still weigh 130 to 205 KB; the same change would roughly halve their p
    publish an exact number".
 6. **IndexNow.** After the deploy, run `INDEXNOW_KEY=<key> node scripts/indexnow.ts --since 2026-11-29` (the same key as
    in Vercel) to send the changed URLs to Bing and the other IndexNow engines.
+
+# Blog covers and dates (owner request, 22 Dec 2026)
+
+**Why some posts still seemed to share a picture.** Two reasons. Every cover used the same red background and the same
+white and pink shapes, so at card size they looked alike. And until 29 Nov 2026 the posts of one category really did share
+one picture: the new files kept the old addresses, which browsers may keep for a week and show for up to a month more.
+
+**Covers.** All 47 posts have a new illustration, one scene per post with its own subject and background colour
+(src/components/blog/covers/). Neighbouring cards on /blog never share a background colour. A cover is one file instead of
+two, and its address carries a fingerprint of the drawing, so a redrawn cover shows up at once. A post without a drawing
+stops the build. The old image addresses redirect to the new ones. A post's social card shows its cover too.
+
+**Dates.** Checked against the production deployments:
+
+- `datePublished` was one day late on 20 posts. Ten went live on 29 Oct (not 30 Oct) and ten on 30 Oct (not 31 Oct).
+- `dateModified` was older than the last real edit on 5 posts: twitter-marketing-strategy (20 Dec), twitter-engagement-groups
+  and best-chrome-extensions-for-twitter (17 Dec), mass-follow-twitter-limits and twitter-follower-ratio (3 Dec).
+- The dates are still close together because the posts went live in batches: 25 Oct (3), 29 Oct (17), 30 Oct (10), 7 Nov (6),
+  18 Nov (6), 29 Nov (1) and 20 Dec (4). They were not spread out by hand: readers and Google take them as fact. Cards no
+  longer show a date; the newest guide on /blog, every post page, the RSS feed, the sitemap and the structured data do.
+- To get a natural spread from now on, publish new posts on different days.

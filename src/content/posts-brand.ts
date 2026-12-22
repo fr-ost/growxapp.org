@@ -10,7 +10,7 @@ const ul = (...items: string[]): Block => ({ type: "ul", items });
 const ol = (...items: string[]): Block => ({ type: "ol", items });
 const note = (text: string): Block => ({ type: "note", text });
 
-const DATE = "2026-10-31";
+const DATE = "2026-10-30";
 const TRY =
   "GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature free for 14 days, no credit card needed.";
 

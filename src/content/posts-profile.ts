@@ -10,7 +10,7 @@ const ul = (...items: string[]): Block => ({ type: "ul", items });
 const ol = (...items: string[]): Block => ({ type: "ol", items });
 const note = (text: string): Block => ({ type: "note", text });
 
-const DATE = "2026-10-30";
+const DATE = "2026-10-29";
 const TRY =
   "GrowX is free to install from the Chrome Web Store, and you can [create a free account](/signup) to try every Premium feature free for 14 days, no credit card needed.";
 
@@ -538,7 +538,7 @@ export const profilePosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-03",
     readMinutes: 5,
     related: ["unfollow-inactive-accounts-twitter", "mass-follow-twitter-limits", "follow-for-follow-twitter"],
     sections: [

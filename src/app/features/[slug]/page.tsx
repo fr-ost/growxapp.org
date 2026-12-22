@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IntentLink } from "@/components/ui/intent-link";
 import { formatPostDate } from "@/components/blog";
+import { postSummary } from "@/components/blog/post-summary";
 import { FeatureBody, type FeatureBodyData } from "@/components/features/feature-body";
 import { notFound } from "next/navigation";
 import { FeatureIcon } from "@/components/feature-icon";
@@ -82,7 +83,7 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
     related,
     cases: cases.map((u) => ({ slug: u.slug, nav: u.nav, blurb: u.blurb })),
     tools: tools.map((t) => ({ href: t.href, label: t.label, blurb: t.blurb })),
-    posts: posts.map(({ slug, title, excerpt, category, readMinutes, datePublished }) => ({ slug, title, excerpt, category, readMinutes, datePublished })),
+    posts: posts.map(postSummary),
   };
 
   return (

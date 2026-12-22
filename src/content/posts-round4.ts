@@ -238,7 +238,7 @@ export const round4Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-12-17",
     readMinutes: 6,
     related: ["how-to-increase-twitter-engagement", "twitter-reply-strategy", "follow-for-follow-twitter"],
     sections: [

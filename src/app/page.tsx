@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { postSummary } from "@/components/blog/post-summary";
 import { JsonLd, faqLd, softwareLd, webPageLd } from "@/components/json-ld";
 import { HomeView } from "@/components/home/home-view";
 import { faqs } from "@/content/home-faqs";
@@ -33,9 +34,7 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const posts = latestFirst()
-    .slice(0, 3)
-    .map(({ slug, title, excerpt, category, readMinutes, datePublished }) => ({ slug, title, excerpt, category, readMinutes, datePublished }));
+  const posts = latestFirst().slice(0, 3).map(postSummary);
   return (
     <>
       <JsonLd data={[webPageLd({ path: "/", name: metadataTitle, description: metadataDescription }), softwareLd, faqLd(faqs)]} />

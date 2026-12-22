@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IntentLink } from "@/components/ui/intent-link";
 import { notFound } from "next/navigation";
 import { PostBody, PostCard, TableOfContents, formatPostDate } from "@/components/blog";
+import { postCover } from "@/components/blog/cover-art";
 import { PostCover } from "@/components/blog/post-cover";
 import { FeatureLinkCard } from "@/components/features/feature-card";
 import { CtaBand } from "@/components/home/cta-band";
@@ -127,7 +128,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               </p>
             </div>
             <div className="hidden lg:block">
-              <PostCover slug={post.slug} title={post.title} category={post.category} className="aspect-square rounded-3xl shadow-float ring-1 ring-hairline" />
+              <PostCover cover={postCover(post)} className="aspect-square rounded-3xl shadow-float ring-1 ring-hairline" />
             </div>
           </Container>
         </header>

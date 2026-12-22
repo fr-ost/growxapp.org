@@ -582,7 +582,7 @@ export const round5Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-17",
     readMinutes: 8,
     related: ["best-twitter-growth-tools", "twitter-analytics-tools", "typefully-vs-tweet-hunter"],
     sections: [

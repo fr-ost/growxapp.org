@@ -11,7 +11,7 @@ const ul = (...items: string[]): Block => ({ type: "ul", items });
 const ol = (...items: string[]): Block => ({ type: "ol", items });
 const note = (text: string): Block => ({ type: "note", text });
 
-const DATE = "2026-10-31";
+const DATE = "2026-10-30";
 
 const SAFETY_NOTE =
   "No tool can promise zero risk on X. GrowX is designed to respect the limits X signals, but you remain responsible for following X's rules.";
@@ -36,7 +36,7 @@ export const marketingPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-12-20",
     readMinutes: 7,
     related: ["how-to-get-more-followers-on-twitter", "twitter-analytics-guide", "how-often-to-post-on-twitter"],
     takeaways: [

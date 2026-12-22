@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import { PostCardView } from "@/components/blog/post-card";
+import { postSummary } from "@/components/blog/post-summary";
 import { IconInfo } from "@/components/icons";
 import { ScrollSpy } from "@/components/motion/scroll-spy";
 import { RichText } from "@/components/rich-text";
@@ -9,8 +10,7 @@ export { formatPostDate } from "@/components/blog/format-date";
 
 /** A post teaser card (see PostCardView). Pass a full Post; only the summary fields reach the browser. */
 export function PostCard({ post, headingLevel = "h2", reveal = true }: { post: Post; headingLevel?: "h2" | "h3"; reveal?: boolean }) {
-  const { slug, title, excerpt, category, readMinutes, datePublished } = post;
-  return <PostCardView post={{ slug, title, excerpt, category, readMinutes, datePublished }} headingLevel={headingLevel} reveal={reveal} />;
+  return <PostCardView post={postSummary(post)} headingLevel={headingLevel} reveal={reveal} />;
 }
 
 function BlockView({ block }: { block: Block }) {

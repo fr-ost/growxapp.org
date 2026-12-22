@@ -19,11 +19,19 @@ export interface OgCard {
   title: string;
   subtitle?: string;
   chips?: readonly string[];
+  /** An SVG picture shown as a square on the right, beside the title. */
+  art?: string;
 }
 
-/** The site's social card: the Ember gradient, the white logo with a label, a large title, an optional subtitle and chips. */
-export function ogImage({ kicker, title, subtitle, chips }: OgCard) {
-  const titleSize = title.length > 70 ? 54 : title.length > 44 ? 64 : 80;
+/** Side of the square picture on a card that has one. */
+const ART = 400;
+
+/**
+ * The site's social card: the Ember gradient, the white logo with a label, a large title, an optional subtitle and
+ * chips, and for a blog post its own cover picture.
+ */
+export function ogImage({ kicker, title, subtitle, chips, art }: OgCard) {
+  const titleSize = art ? (title.length > 70 ? 50 : 58) : title.length > 70 ? 54 : title.length > 44 ? 64 : 80;
   return new ImageResponse(
     (
       <div
@@ -45,7 +53,7 @@ export function ogImage({ kicker, title, subtitle, chips }: OgCard) {
           {kicker ? <div style={{ display: "flex", fontSize: 32, fontWeight: 700, letterSpacing: -0.5 }}>{kicker}</div> : null}
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: titleSize, fontWeight: 800, lineHeight: 1.06, letterSpacing: -2, maxWidth: 1040 }}>{title}</div>
+          <div style={{ display: "flex", fontSize: titleSize, fontWeight: 800, lineHeight: 1.06, letterSpacing: -2, maxWidth: art ? 1056 - ART - 48 : 1040 }}>{title}</div>
           {subtitle ? <div style={{ display: "flex", fontSize: 30, marginTop: 22, opacity: 0.92, maxWidth: 1040 }}>{subtitle}</div> : null}
         </div>
         {chips?.length ? (
@@ -62,6 +70,12 @@ export function ogImage({ kicker, title, subtitle, chips }: OgCard) {
         ) : (
           <div style={{ display: "flex", fontSize: 26, opacity: 0.92 }}>growxapp.org · The Ultimate X (Twitter) Growth Tool</div>
         )}
+        {art ? (
+          <div style={{ position: "absolute", right: 72, top: (OG_SIZE.height - ART) / 2, display: "flex", borderRadius: 48, border: "10px solid white", overflow: "hidden" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- next/og renders plain img elements into the PNG */}
+            <img src={`data:image/svg+xml;base64,${btoa(art)}`} width={ART - 20} height={ART - 20} />
+          </div>
+        ) : null}
       </div>
     ),
     OG_SIZE,

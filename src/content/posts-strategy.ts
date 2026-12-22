@@ -10,7 +10,7 @@ const ul = (...items: string[]): Block => ({ type: "ul", items });
 const ol = (...items: string[]): Block => ({ type: "ol", items });
 const note = (text: string): Block => ({ type: "note", text });
 
-const DATE = "2026-10-30";
+const DATE = "2026-10-29";
 
 export const strategyPosts: Post[] = [
   {

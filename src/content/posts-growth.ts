@@ -150,7 +150,7 @@ export const growthPosts: Post[] = [
     category: "Guides",
     keywords: ["Twitter follow limit per day", "does Twitter have a follow limit", "Twitter follow limit reached", "Twitter follow limit 7500", "X follow limit per day", "mass follow Twitter", "bulk follow Twitter", "GrowX"],
     datePublished: DATE,
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-03",
     readMinutes: 11,
     related: ["twitter-follower-ratio", "first-1000-followers-on-x", "how-to-build-a-twitter-follow-list"],
     sections: [
