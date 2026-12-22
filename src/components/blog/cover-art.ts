@@ -15,13 +15,12 @@ function coverOf(slug: string) {
 }
 
 /**
- * The cover file: a square scene that fills its frame, so cards crop it to the middle band. On the page the background
- * colour is the frame's own; `solid` paints it into the picture, for places without a frame (the social card).
+ * The cover file: a square scene that fills its frame, so cards crop it to the middle band. The background colour is part
+ * of the picture: Google Images, a reader view or a saved copy show the file without the frame that has the same colour.
  */
-export function coverSvg(slug: string, solid = false): string {
+export function coverSvg(slug: string): string {
   const { bg, art } = coverOf(slug);
-  const paint = solid ? `<rect y="-90" width="320" height="320" fill="${bg}"/>` : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -90 320 320" preserveAspectRatio="xMidYMid slice">${paint}${svgMarkup(art)}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -90 320 320" preserveAspectRatio="xMidYMid slice"><rect y="-90" width="320" height="320" fill="${bg}"/>${svgMarkup(art)}</svg>`;
 }
 
 /**

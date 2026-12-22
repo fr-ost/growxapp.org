@@ -53,7 +53,9 @@ describe("post cover files", () => {
   it.each(posts.map((p) => [p.slug] as const))("%s: a small, valid SVG without words", (slug) => {
     const file = coverSvg(slug);
     const react = normal(renderToStaticMarkup(createElement(Fragment, null, COVERS[slug].art)));
-    expect(file, "the file draws exactly what React would").toBe(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -90 320 320" preserveAspectRatio="xMidYMid slice">${react}</svg>`);
+    // the background is in the file: without it Google Images and reader views show white shapes on white
+    const background = `<rect y="-90" width="320" height="320" fill="${COVERS[slug].bg}"/>`;
+    expect(file, "the background, then exactly what React would draw").toBe(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -90 320 320" preserveAspectRatio="xMidYMid slice">${background}${react}</svg>`);
     expect(file, "no camelCase attributes besides viewBox/preserveAspectRatio").not.toMatch(/\s(?!viewBox|preserveAspectRatio)[a-z]+[A-Z]\w*=/);
     expect(file, "every number is a number").not.toMatch(/NaN|undefined|Infinity/);
     expect(file, "no words, letters or numbers").not.toMatch(/<(text|tspan)\b/);
