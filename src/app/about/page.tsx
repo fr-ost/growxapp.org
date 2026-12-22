@@ -57,9 +57,9 @@ export default function AboutPage() {
             </p>
             <p>
               It started as an auto follow engine with source targeting, a follow-back score and cleanup tools. Over time it became a
-              complete growth tool: a post and thread scheduler, the GrowX AI writer that runs on your computer, post analytics, an
-              unfollower tracker, List follow for following exactly the accounts on your own list, and the AI Reply Assistant, which
-              drafts replies in your tone that you approve. Today, in version {CURRENT_VERSION}, it also has AI Creator Studio, Analytics with who
+              complete growth tool: a post and thread scheduler, the GrowX AI writer that runs on your computer by default and writes in
+              your own voice and language, post analytics, an unfollower tracker, List follow for following exactly the accounts on your own
+              list, and the AI Reply Assistant, which drafts replies in your tone that you approve. Today, in version {CURRENT_VERSION}, it also has AI Creator Studio, Analytics with who
               followed you back, a Growth Score and an AI Growth Coach, and All Tools: eleven tools in one place to watch accounts, monitor
               mentions, clean up followers, delete old posts, export lists and pick giveaway winners, each going through the same safety
               engine. This website adds free accounts, a {TRIAL_DAYS}-day Premium trial and paid plans, while a useful free plan stays free. The

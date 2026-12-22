@@ -8,7 +8,7 @@ line break counts as one character. All text is plain ASCII, so the counts match
 
 - Use the **same name and primary short description everywhere**. Consistent details help search engines connect the listings.
 - Check prices on https://www.growxapp.org/pricing before you submit; the website is the source of truth.
-- Facts match extension v2.4.7 (`docs/PRODUCT_FACTS.md`). If the extension changes, update that file first, then this one.
+- Facts match extension v2.4.7, the lines about GrowX AI and the templates v2.6.4 (`docs/PRODUCT_FACTS.md`). If the extension changes, update that file first, then this one.
 - No ratings, user counts, testimonials or promised results in any field, even when a form asks for "traction".
 - Logos, screenshots and a badge are on https://www.growxapp.org/press.
 
@@ -76,21 +76,21 @@ GrowX is a Chrome extension for growing on X (Twitter). It follows relevant peop
 
 ## Long description
 
-**Long description** (990 characters; limit 1000)
+**Long description** (981 characters; limit 1000)
 
 ```text
 GrowX is an all-in-one Chrome extension for growing on X (Twitter). It works inside your own signed-in x.com session, never asks for your X password and keeps your data in your browser.
 
 - Grow: smart auto follow finds the newest followers of accounts in your niche, scores them for follow-back and follows at a human pace with breaks and caps, slowing down or stopping when X warns.
 - Create: posts and threads, post now, schedule or add to queue slots, and your best time to post from your own data.
-- GrowX AI (Premium): write, improve and find hooks with the AI built into Chrome. It runs on your computer; no API key.
+- GrowX AI (Premium): write, improve and find hooks with the AI built into Chrome, on your computer by default.
 - Insights: views, engagement rate, what topics and formats work, and who followed or unfollowed you.
 - Engage and Cleanup: reply targets for fresh posts, and a safe-paced cleanup of accounts that don't follow back.
 
 Free forever, with a 14-day Premium trial and no card needed. No tool can promise zero risk on X. GrowX is independent and not affiliated with X Corp.
 ```
 
-The long description has 8 line breaks. Forms that count a line break as two characters (CRLF) will see 998 characters, still within 1,000. If a form strips line breaks, each line still reads as a complete sentence or list item.
+The long description has 8 line breaks. Forms that count a line break as two characters (CRLF) will see 989 characters, still within 1,000. If a form strips line breaks, each line still reads as a complete sentence or list item.
 
 ## Feature bullets (8)
 
@@ -100,7 +100,7 @@ The long description has 8 line breaks. Forms that count a line break as two cha
 | 2 | Follow-back score from 1 to 99, plus a Premium model that learns from your own follow-backs | 91 |
 | 3 | Post scheduler: post now, schedule or add to queue slots; threads up to 25 parts and up to 4 images per post | 108 |
 | 4 | Best time to post: a week by 24-hour heat map built from your own posts and followers | 85 |
-| 5 | GrowX AI (Premium): write, improve, hooks and thread drafts with Chrome's built-in AI, on your computer, no API key | 115 |
+| 5 | GrowX AI (Premium): write, improve, hooks and thread drafts in 54 languages, on your computer by default | 104 |
 | 6 | Analytics: views, likes, reposts, replies, bookmarks and engagement rate per post, plus which topics and formats work | 117 |
 | 7 | Unfollower tracker and reply targets: see who followed or unfollowed you, and find fresh posts to reply to early | 112 |
 | 8 | Private by design: works in your signed-in x.com session, never asks for your X password, data stays in your browser | 116 |
@@ -156,7 +156,7 @@ Free plan. Premium from $2.99 per 30 days or $19.99 a year. 14-day free trial, n
 ```
 
 **Free plan includes:** smart auto follow from source profiles (Safe and Balanced paces, core filters, never-follow list), posts and
-threads with scheduling (up to 10 waiting in the queue at once), best time to post, calendar, drafts and 52 templates, post analytics for
+threads with scheduling (up to 10 waiting in the queue at once), best time to post, calendar, drafts and 52 templates (in 22 languages), post analytics for
 your latest 30 posts, What works, the follower tracker with 7 days of history, reply targets, People, and cleanup of up to 200 accounts per
 run.
 
@@ -219,9 +219,9 @@ In your browser. Settings, queue, history, posts and analytics stay in Chrome's 
 **Q: Does the AI writer need an API key?** (35 characters)
 
 ```text
-No. GrowX AI (Premium) uses the AI model built into Chrome and runs on your computer, so drafts are not sent to GrowX. It needs a recent desktop Chrome with enough memory; otherwise it falls back to templates.
+Not by default. GrowX AI (Premium) uses the AI model built into Chrome, on your computer. You can also pick OpenAI with your own API key. Drafts are never sent to GrowX. Without either, the AI buttons use templates.
 ```
-(209 characters)
+(215 characters)
 
 ## Other fields forms often ask for
 

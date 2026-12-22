@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 const SIZES: Record<string, [number, number]> = {
   "/screens/overview-251.webp": [1280, 614],
   "/screens/promo-260.webp": [1400, 560],
+  "/screens/ai-writer-264.webp": [1280, 707],
 };
 
 /** Shots whose right-hand callout column (incl. "Always safe") is cropped away. */

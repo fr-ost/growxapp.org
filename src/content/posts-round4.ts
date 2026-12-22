@@ -1,4 +1,4 @@
-import { APP_LANGUAGE_COUNT, PRICES } from "@/config/site-facts";
+import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, PRICES, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
 import type { Block, Post } from "./posts";
 import { byCard } from "@/config/payment-copy";
 
@@ -39,7 +39,7 @@ export const round4Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-20",
+    dateModified: "2026-12-22",
     readMinutes: 8,
     related: ["best-twitter-growth-tools", "how-to-write-a-twitter-thread", "how-to-schedule-tweets"],
     sections: [
@@ -62,7 +62,7 @@ export const round4Posts: Post[] = [
         heading: "Writing and scheduling",
         blocks: [
           p("All three let you write posts and threads and schedule them. Typefully is the most writing-focused, which suits people who draft long threads and care about the editor itself. Tweet Hunter pairs its editor with a library of popular posts to borrow structures from."),
-          p("GrowX's composer counts characters the way X does, splits threads up to 25 parts, adds up to 4 images, and posts now, at a time you pick, or into queue slots. It suggests your **best time to post** from your own numbers and includes 52 templates. Premium adds unlimited scheduling, evergreen recycling and auto-plug. See the [post scheduler](/features/twitter-post-scheduler)."),
+          p("GrowX's composer counts characters the way X does, splits threads up to 25 parts, adds up to 4 images, and posts now, at a time you pick, or into queue slots. It suggests your **best time to post** from your own numbers and includes 52 templates in 22 languages. Premium adds unlimited scheduling, evergreen recycling and auto-plug. See the [post scheduler](/features/twitter-post-scheduler)."),
         ],
       },
       {
@@ -70,7 +70,7 @@ export const round4Posts: Post[] = [
         heading: "AI writing and privacy",
         blocks: [
           p("Typefully and Tweet Hunter offer AI writing help in their web apps; check each for what is included in which plan."),
-          p("**GrowX AI** (Premium) works differently: it runs on your own computer using the AI model built into Chrome. Your drafts are not sent to GrowX, there is no API key, and when the model isn't available the buttons fall back to templates. It writes, improves, finds hooks, turns notes into threads and suggests replies. See the [GrowX AI writer](/features/ai-tweet-writer)."),
+          p("**GrowX AI** (Premium) works differently: by default it runs on your own computer using the AI model built into Chrome, with no API key, and you can pick OpenAI with your own key instead. Your drafts are not sent to GrowX either way, and when no AI is available the buttons fall back to templates. It writes, improves, finds hooks, turns notes into threads and suggests replies, in the style of your own posts and in 54 languages. See the [GrowX AI writer](/features/ai-tweet-writer)."),
         ],
       },
       {
@@ -587,8 +587,8 @@ export const round4Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-29",
-    readMinutes: 7,
+    dateModified: "2026-12-22",
+    readMinutes: 8,
     related: ["how-to-get-more-followers-on-twitter", "best-time-to-post-on-twitter", "how-to-find-your-niche-on-twitter"],
     sections: [
       {
@@ -671,7 +671,21 @@ export const round4Posts: Post[] = [
         heading: "GrowX speaks your language too",
         blocks: [
           p(`The extension is available in ${APP_LANGUAGE_COUNT} languages, including Español, Português (Brasil), Français, Deutsch, Türkçe, Русский, العربية, हिन्दी, Bahasa Indonesia, Filipino, Tiếng Việt, ไทย, 日本語, 한국어 and Chinese. It picks your browser's language by itself, Arabic reads right to left, and your own posts are never translated. See the full list in [what's new](/whats-new).`),
-          p("Add accounts that post in your language as **sources**, and [smart auto follow](/features/twitter-auto-follow) follows their newest followers: people who read your language and care about your topic. **Best time to post** learns from your own posts and followers, wherever they live. " + TRY),
+          p("Add accounts that post in your language as **sources**, and [smart auto follow](/features/twitter-auto-follow) follows their newest followers: people who read your language and care about your topic. **Best time to post** learns from your own posts and followers, wherever they live."),
+        ],
+      },
+      {
+        id: "ai",
+        heading: "AI that writes in your language",
+        blocks: [
+          p(`Since version 2.6.4, [GrowX AI](/features/ai-tweet-writer) (Premium) writes posts and replies in ${AI_LANGUAGE_COUNT} languages. It follows the language of your topic, and it answers a post in the language of that post. You can also pick one language for your posts and another for your replies, which helps when you run one account for two audiences.`),
+          p("How it writes depends on the engine you choose:"),
+          ul(
+            "**On-device AI**, the default, writes English, Spanish, Japanese, German and French itself. For other languages Chrome's own translator helps, on your computer. Read those drafts with extra care, because a translated sentence can sound stiff.",
+            "**OpenAI**, with your own API key, writes all of them directly and sounds more natural outside those five.",
+          ),
+          p("With **Write like me** switched on, GrowX AI also looks at posts you wrote yourself in that language and follows their rhythm and words. That matters more than grammar: slang, short forms and the way your readers joke are hard to guess from the outside."),
+          p(`If you would rather write by hand, the 52 free post templates come in ${TEMPLATE_LANGUAGE_COUNT} languages. ` + TRY),
         ],
       },
     ],
@@ -679,6 +693,7 @@ export const round4Posts: Post[] = [
       { q: "Can I grow on Twitter without posting in English?", a: "Yes. Posting in your own language often means less competition in your niche and a closer connection with readers. The growth basics, a clear niche, early replies and good timing, work in any language." },
       { q: "Should I post in two languages on one account?", a: "Usually it is better to pick one main language and add occasional posts in a second one, or to run two accounts for two audiences." },
       { q: "Does X count characters differently in some languages?", a: "Yes. Most Chinese, Japanese and Korean characters, and most emoji, count as two characters, so posts in those scripts fit about half as many characters." },
+      { q: "Can AI write tweets in my language?", a: `GrowX AI (Premium) writes posts and replies in ${AI_LANGUAGE_COUNT} languages, from Spanish, Portuguese and Arabic to Hindi, Bengali, Indonesian and Swahili. The on-device engine writes five of them itself and uses Chrome's own translator for others; OpenAI with your own key writes them all. Read every draft before you post it.` },
       { q: "Which languages is GrowX available in?", a: "21: English, Spanish, Portuguese (Brazil), French, German, Italian, Dutch, Polish, Turkish, Russian, Ukrainian, Arabic, Hindi, Indonesian, Filipino, Vietnamese, Thai, Japanese, Korean and Chinese (Simplified and Traditional)." },
     ],
   },

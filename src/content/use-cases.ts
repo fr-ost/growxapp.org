@@ -103,7 +103,7 @@ export const useCases: UseCase[] = [
         heading: "How do I get noticed in crypto reply sections?",
         paragraphs: [
           "A sharp, early reply under a fresh post from a bigger account reaches that account's readers. The [AI Reply Assistant](/features/twitter-reply-targets) lists posts younger than 120 minutes from your sources, your VIPs and anyone you add, ranked by freshness and how fast they take off. Replying and liking by hand from that list is free.",
-          "With **Premium**, GrowX AI drafts replies in your tone, on your own computer. A draft cannot be sent if it repeats a reply from the last 14 days, still has a placeholder or runs over 280 characters, and links, hashtags and generic text get a warning. You approve every reply; GrowX never replies by itself. If your replies seem to vanish, try the free [shadowban checker](/tools/twitter-shadowban-checker).",
+          "With **Premium**, GrowX AI drafts replies in your tone and the post's own language, on your computer by default. A draft cannot be sent if it repeats a reply from the last 14 days, still has a placeholder or runs over 280 characters, and links, hashtags and generic text get a warning. You approve every reply; GrowX never replies by itself. If your replies seem to vanish, try the free [shadowban checker](/tools/twitter-shadowban-checker).",
         ],
         bullets: [
           "Add data, context or a risk the post left out",
@@ -353,7 +353,7 @@ export const useCases: UseCase[] = [
         heading: "How do I keep posting while I build?",
         paragraphs: [
           "In the GrowX [post scheduler](/features/twitter-post-scheduler) you can post now, pick a time or press **Add to queue**, which fills your next free slot (09:00, 13:00 and 18:30 by default). Threads can have up to 25 parts and each post up to 4 images, which suits screenshots and before-and-after shots. The free plan keeps up to 10 posts or threads waiting at once; Premium removes the limit.",
-          "The 52 templates include a **Build in public** category with four formats: **Weekly update**, **Milestone**, **Numbers** and **Feature shipped**. Fill in the {placeholders} and save your own variations, so a weekly update takes minutes. With Premium, **evergreen recycling** posts your best posts again every N days (30 by default), and **auto-plug** replies to your own post with your call to action once it takes off (50 likes by default).",
+          "The 52 templates, in 22 languages, include a **Build in public** category with four formats: **Weekly update**, **Milestone**, **The real numbers** and **Feature shipped**. Fill in the {placeholders} and save your own variations, so a weekly update takes minutes. With Premium, **evergreen recycling** posts your best posts again every N days (30 by default), and **auto-plug** replies to your own post with your call to action once it takes off (50 likes by default).",
           "One honest limit: GrowX posts from Chrome on your computer, so Chrome must be running at the scheduled time. A post more than 6 hours late is not posted by itself. It waits as \"missed\", so a stale update never goes out by surprise.",
         ],
       },
@@ -369,8 +369,8 @@ export const useCases: UseCase[] = [
         id: "ai-help",
         heading: "Can AI help me write updates without making things up?",
         paragraphs: [
-          "With Premium, [GrowX AI](/features/ai-tweet-writer) can turn rough notes into a draft update, suggest hooks or split a long post into a thread, in the voice from your settings. It runs on your own computer with the AI model built into Chrome, so drafts about unreleased work are not sent to GrowX, and there is no API key.",
-          "It is built not to invent facts. Where a post needs a number or a name it cannot know, it leaves a {placeholder}, which matters when honesty is the whole point. If Chrome's model is not available on your computer, the buttons fall back to templates and the plain thread splitter.",
+          "With Premium, [GrowX AI](/features/ai-tweet-writer) can turn rough notes into a draft update, suggest hooks or split a long post into a thread, in the voice of your own posts. By default it runs on your own computer with the AI model built into Chrome and needs no API key, so drafts about unreleased work stay with you. If you pick OpenAI with your own key, your request goes to OpenAI. Nothing is sent to GrowX either way.",
+          "It is built not to invent facts. Where a number or a name only you know would make the post, it may leave a {placeholder} for you, which matters when honesty is the whole point. Still, check every draft before it goes out. If Chrome's model is not available on your computer, the buttons fall back to templates and the plain thread splitter.",
         ],
       },
       {
@@ -435,7 +435,7 @@ export const useCases: UseCase[] = [
       },
       {
         q: "Does GrowX AI send my drafts anywhere?",
-        a: "No. GrowX AI runs on your computer with the AI model built into Chrome, and nothing is sent to GrowX. It is part of Premium; the free plan has the same composer with 52 templates and the plain thread splitter.",
+        a: "Not by default. GrowX AI runs on your computer with the AI model built into Chrome. If you pick OpenAI with your own API key, your request goes to OpenAI. Nothing is sent to GrowX either way. GrowX AI is part of Premium; the free plan has the same composer with 52 templates and the plain thread splitter.",
       },
       {
         q: "How often should I post build in public updates?",

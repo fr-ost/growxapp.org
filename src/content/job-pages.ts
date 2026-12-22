@@ -1223,7 +1223,7 @@ const corePages: JobPage[] = [
       },
       {
         q: "Can GrowX write the thread for me?",
-        a: "The plain Thread it splitter is free and splits your text into parts. With Premium, GrowX AI can draft and improve threads on your computer, in your voice.",
+        a: "The plain Thread it splitter is free and splits your text into parts. With Premium, GrowX AI can draft and improve threads in your voice, on your computer by default.",
       },
     ],
     tools: ["/tools/twitter-thread-maker"],
@@ -1364,7 +1364,7 @@ const corePages: JobPage[] = [
     primaryKeyword: "reply guy extension",
     seoTitle: "Reply Guy Extension for X: One-Click AI Replies",
     description:
-      "A reply guy extension for X, done right: GrowX adds one-click AI reply buttons to X's reply box and drafts on your computer. You edit and press Reply. Premium.",
+      "A reply guy extension for X, done right: one-click AI reply buttons in X's reply box, with drafts that fit the post and its language. You edit and press Reply.",
     keywords: [
       "reply guy extension",
       "reply guy Twitter",
@@ -1379,18 +1379,18 @@ const corePages: JobPage[] = [
     eyebrow: "AI reply buttons (Premium)",
     h1: "A reply guy extension for X: one-click AI replies in the reply box",
     lead:
-      "GrowX works as a reply guy extension for X, minus the spam: one-click AI reply buttons sit beside X's own reply box, under a post and in X's reply dialog. Pick AI Reply or a tone such as Insightful, Friendly or Witty, and GrowX AI writes a draft into the box on your computer. You edit it and press Reply yourself. It is part of Premium.",
-    // TODO: a screenshot of the reply buttons beside X's reply box (demo data); this one shows AI Creator Studio.
+      "GrowX works as a reply guy extension for X, minus the spam: one-click AI reply buttons sit beside X's own reply box, under a post and in X's reply dialog. Pick AI Reply or a tone such as Insightful, Friendly or Witty, and GrowX AI writes a draft into the box, on your computer by default. You edit it and press Reply yourself. It is part of Premium.",
+    // TODO: a screenshot of the reply buttons beside X's reply box (demo data); this one shows the options they use, on the AI Reply Assistant page.
     image: {
-      src: "/screens/studio-251.webp",
-      alt: "GrowX AI Creator Studio with the composer, the Write, Improve, Thread it and Hooks buttons and AI ideas written on the computer (demo data)",
+      src: "/screens/ai-reply-264.webp",
+      alt: "The options GrowX's AI replies on X follow: On-device AI or OpenAI, tone, length, approach, language and emojis",
     },
     xHeading: "Reply faster, still in your own words",
     highlights: [
       { title: "Seven buttons", text: "AI Reply in your usual tone, plus Insightful, Friendly, Witty, Supportive, Curious and Professional.", premium: true },
-      { title: "More options", text: "Three replies to pick from, with tone, length and approach.", premium: true },
+      { title: "More options", text: "Three replies to pick from, with tone, length, approach and language.", premium: true },
       { title: "You press Reply", text: "GrowX writes into X's box and stops. You edit and send; GrowX never presses Reply." },
-      { title: "Written on your computer", text: "By default GrowX AI uses the model built into Chrome: no API key, nothing sent to GrowX." },
+      { title: "Written on your computer", text: "By default GrowX AI uses the model built into Chrome: no API key, nothing sent to GrowX. The panel says who writes." },
       { title: "Fits X's look", text: "Follows X's light, Dim and Lights out themes, and never appears in the new-post box." },
       { title: "Easy to turn off", text: "Switch the buttons off on the AI Reply Assistant page whenever you like." },
     ],
@@ -1403,14 +1403,14 @@ const corePages: JobPage[] = [
       {
         heading: "One-click reply on X: how the buttons work",
         paragraphs: [
-          "The buttons appear beside X's own reply box: under a post and in X's reply dialog, never in the box for a new post. Press **AI Reply** for your usual tone, or Insightful, Friendly, Witty, Supportive, Curious or Professional, and GrowX AI writes a reply into the box. A swap button gives another version, and **More options** offers three replies to pick from, with tone, length and approach.",
+          "The buttons appear beside X's own reply box: under a post and in X's reply dialog, never in the box for a new post. Press **AI Reply** for your usual tone, or Insightful, Friendly, Witty, Supportive, Curious or Professional, and GrowX AI writes a reply into the box. A swap button gives another version, and **More options** offers three replies to pick from, with tone, length, approach and language. The reply comes in the language of the post unless you pick another one.",
           "Then it stops. You read the draft, change what you want and press X's Reply yourself. GrowX never presses it for you. On the free plan, a click on a button shows the Premium offer instead of a draft.",
         ],
       },
       {
         heading: "Replies that sound like you",
         paragraphs: [
-          "GrowX AI writes in the niche and voice you set in Settings, AI writer, and it never invents facts: where it would need one, it leaves a {placeholder} for you to fill. The best replies still add something of yours, so treat a draft as a first version:",
+          "GrowX AI reads the post first: a question gets an answer, a joke gets played along with and good news gets a kind word. It writes in the niche and voice you set in Settings, AI writer, and with **Write like me** on it also picks up the rhythm and words of posts you wrote yourself. It is told not to make up facts, but no AI is right every time. The best replies still add something of yours, so treat a draft as a first version:",
         ],
         bullets: [
           "**Add your own point:** an example, a number you know or a short story.",
@@ -1453,7 +1453,7 @@ const corePages: JobPage[] = [
       { label: "AI reply buttons on X", free: "Shows the Premium offer", premium: "Included" },
       { label: "AI Reply Assistant (fresh posts to reply to)", free: "Included, reply by hand", premium: "Plus AI drafts and Send approved" },
       { label: "GrowX AI writer", free: "-", premium: "Included" },
-      { label: "Tones, length and approach", free: "-", premium: "Included" },
+      { label: "Tones, length, approach and language", free: "-", premium: "Included" },
     ],
     faq: [
       {
@@ -1466,19 +1466,19 @@ const corePages: JobPage[] = [
       },
       {
         q: "Which tones are there?",
-        a: "AI Reply in your usual tone, plus Insightful, Friendly, Witty, Supportive, Curious and Professional. More options gives three replies to pick from, with tone, length and approach.",
+        a: "AI Reply in your usual tone, plus Insightful, Friendly, Witty, Supportive, Curious and Professional. More options gives three replies to pick from, with tone, length, approach and language.",
       },
       {
         q: "Is my text sent to a server?",
-        a: "Not by default. GrowX AI runs on your computer with the AI model built into Chrome, so nothing is sent and there is no API key. If you pick OpenAI in Settings, the post and your niche and voice go to OpenAI with your own key. Nothing is sent to GrowX.",
+        a: "Not by default. GrowX AI runs on your computer with the AI model built into Chrome, so nothing is sent and there is no API key. If you pick OpenAI in Settings, the post (with what it quotes or answers and links to its pictures), your niche and voice, your recent replies and, while Write like me is on, a few of your own posts go to OpenAI with your own key. Nothing is sent to GrowX.",
       },
       {
         q: "Are the reply buttons free?",
         a: "They are part of Premium. On the free plan, a click shows the Premium offer. Every new account gets a free 14-day Premium trial with no card.",
       },
       {
-        q: "Can I set the tone, length and approach?",
-        a: "Yes. AI Reply uses your usual tone, and More options lets you choose a tone, a length (Short, Medium or Detailed) and an approach, such as adding a point, asking a question or sharing an experience.",
+        q: "Can I set the tone, length and language?",
+        a: "Yes. AI Reply uses your usual tone and answers in the language of the post. More options lets you choose a tone, a length (Short, Medium or Detailed), an approach, such as adding a point, asking a question or sharing an experience, and one of 54 languages.",
       },
     ],
     tools: ["/tools/tweet-character-counter"],

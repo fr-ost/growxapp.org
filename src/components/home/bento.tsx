@@ -5,12 +5,13 @@ import { IconArrowRight } from "@/components/icons";
 import { LazyDemo } from "@/components/motion/demos/lazy-demo";
 import { stagger } from "@/components/motion/stagger";
 import { featureNav } from "@/config/nav";
+import { AI_LANGUAGE_COUNT, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
 import type { PillarSlug } from "@/content/feature-slugs";
 
 const pillars: Record<PillarSlug, string> = {
   "twitter-auto-follow": "Follows the newest followers of accounts in your niche, the people most likely to follow you back.",
   "twitter-post-scheduler": "Queue posts and threads with images. GrowX posts them at your best times.",
-  "ai-tweet-writer": "Ideas, rewrites, hooks and threads from GrowX AI, running privately on your computer.",
+  "ai-tweet-writer": "Ideas, rewrites, hooks and threads in your own voice and language, on your computer by default.",
   "twitter-analytics": "Every post's views, likes and engagement, plus the topics and formats that work for you.",
   "twitter-unfollower-tracker": "New followers and unfollowers, day by day, with follower quality and top fans.",
   "twitter-unfollow-tool": "Find accounts that don't follow back or went quiet. Review, then unfollow at a safe pace.",
@@ -38,8 +39,22 @@ function LearnMore({ label = "Learn more", tone = "light" }: { label?: string; t
   );
 }
 
-/** Features new in 2.6.2 and 2.6.3 that have their own job page but no pillar tile: two wide tiles after the bento. */
+/** What is new since 2.6.2: wide tiles after the bento, newest first. An even number keeps the last row full. */
 const NEW_TILES = [
+  {
+    href: "/features/ai-tweet-writer",
+    icon: "wand",
+    badge: "New in 2.6.4 · Premium",
+    title: "Posts in your voice and language",
+    text: `Write like me picks up the rhythm and words of your own posts, and GrowX AI writes in ${AI_LANGUAGE_COUNT} languages. The 52 free templates come in ${TEMPLATE_LANGUAGE_COUNT}.`,
+  },
+  {
+    href: "/features/twitter-reply-targets",
+    icon: "message",
+    badge: "New in 2.6.4 · Premium",
+    title: "Replies that fit the post",
+    text: "A question gets an answer, a joke gets played along with and good news gets a kind word, in the post's own language. You approve every reply.",
+  },
   {
     href: "/features/twitter-auto-follow-back",
     icon: "users",
@@ -60,8 +75,8 @@ const NEW_TILES = [
 const TOOL_CHIPS = ["Account watcher", "Mention monitor", "Followers cleanup", "Delete history", "Export center", "Giveaway picker"] as const;
 
 /**
- * The seven pillars + the All Tools tile (new in 2.6.0) as a bento, then two wide tiles for Auto follow back and New follower DM. Each tile is ONE link (label, sentence, "Learn more"
- * and an aria-hidden demo). Demos in tiles A-D only below 640px.
+ * The seven pillars + the All Tools tile (new in 2.6.0) as a bento, then the wide tiles of NEW_TILES. Each tile is ONE
+ * link (label, sentence, "Learn more" and an aria-hidden demo). Demos in tiles A-D only below 640px.
  */
 export function Bento() {
   return (

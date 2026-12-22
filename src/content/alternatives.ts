@@ -84,7 +84,7 @@ const GROWX = {
   platform: `${EXTENSION_KIND[0].toUpperCase()}${EXTENSION_KIND.slice(1)} for ${PLATFORM_LINE.charAt(0).toLowerCase()}${PLATFORM_LINE.slice(1)}. X only, not a phone app`,
   follow: "Smart auto follow: newest followers of niche accounts first, a 1-99 follow-back score, a human pace with caps. The Slow pace is free",
   schedule: "Posts and threads (up to 25 parts, 4 images per post), queue slots, calendar, best time to post. Up to 10 waiting on the free plan, unlimited on Premium",
-  ai: "GrowX AI (Premium) writes posts, threads and replies on your computer with Chrome's built-in model. No API key; drafts are not sent to GrowX",
+  ai: "GrowX AI (Premium) writes posts, threads and replies in your own style and in 54 languages. On your computer by default with no API key, or with OpenAI and your own key; drafts are not sent to GrowX",
   analytics: "Views, likes, reposts, replies, bookmarks and engagement rate, plus who followed back. Latest 30 posts free, full analytics on Premium",
   unfollowers: "Daily follower tracker: 7 days free, full history and one-click unfollow back on Premium",
   connect: "Works in the x.com tab you are already signed in to. Never asks for your X password; no X OAuth",
@@ -96,7 +96,7 @@ const GROWX = {
 
 const sharedDiffers = [
   "**No X password, no X OAuth.** GrowX works inside the x.com tab you are already signed in to, and your queue, history and analytics stay in your browser.",
-  "**AI on your computer.** GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key or per-use fee.",
+  "**AI on your computer.** By default GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key or per-use fee.",
   "**Growth, not only publishing.** [Smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, scored 1-99 for follow-back, at a human pace with breaks and caps. The AI Reply Assistant, an unfollower tracker and cleanup sit next to the scheduler.",
   byCard("**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.", "**Simple pricing.** A free plan forever, then Premium monthly, yearly or lifetime: by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews)."),
 ];
@@ -161,7 +161,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Writing: a library versus your own voice",
         paragraphs: [
           "Tweet Hunter's best-known feature is its library of popular posts. Seeing what already worked is a fast way to learn hooks and formats, and many people use it exactly that way.",
-          "GrowX approaches writing from your side instead. It has 52 fill-in templates for hooks, threads, lists and stories, a thread splitter, and **GrowX AI** (Premium), which writes, improves, finds hooks, turns notes into threads and suggests replies using your niche and voice settings. It never invents facts; where a number or name is needed it leaves a {placeholder} for you to fill. See the [GrowX AI writer](/features/ai-tweet-writer).",
+          "GrowX approaches writing from your side instead. It has 52 fill-in templates for hooks, threads, lists and stories, a thread splitter, and **GrowX AI** (Premium), which writes, improves, finds hooks, turns notes into threads and suggests replies using your niche and voice settings and the style of your own posts, in 54 languages. It is built not to make up facts. See the [GrowX AI writer](/features/ai-tweet-writer).",
         ],
       },
       {
@@ -286,7 +286,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "How GrowX covers Hypefury's X jobs",
         paragraphs: [
           "The GrowX composer writes posts and threads up to 25 parts with up to 4 images, counts characters the way X does, and posts now, at a time you pick or into queue slots (09:00, 13:00 and 18:30 by default). The free plan keeps up to 10 posts waiting; Premium removes the limit and adds **evergreen recycling** and **auto-plug**.",
-          "Around the queue you get a **best time to post** from your own posts, a calendar, drafts and 52 templates. **GrowX AI** (Premium) writes, improves and threads posts on your own computer, with no API key.",
+          "Around the queue you get a **best time to post** from your own posts, a calendar, drafts and 52 templates. **GrowX AI** (Premium) writes, improves and threads posts on your own computer by default, with no API key.",
           "Posting has its own safety rules: a daily cap (20 by default), a 5-minute minimum gap and a pause on any warning from X. One honest limit: GrowX posts from your own Chrome, so the computer has to be on with Chrome open at the scheduled time. A post that would go out more than 6 hours late is never posted by itself; it waits as missed. See the [X post scheduler](/features/twitter-post-scheduler).",
         ],
       },
@@ -435,7 +435,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Writing: an editor versus a composer with growth around it",
         paragraphs: [
           "Typefully is built for the act of writing: a focused editor for threads and long posts, drafts you come back to, and scheduling. People who draft a lot like it for exactly that reason.",
-          "GrowX's composer is practical rather than minimal: X's own character counting (links count as 23), threads up to 25 parts, up to 4 images per post, drafts, 52 templates, your own templates and a thread splitter. **GrowX AI** (Premium) writes, improves, finds hooks and turns notes into threads on your own computer, and never invents facts. See the [GrowX AI writer](/features/ai-tweet-writer).",
+          "GrowX's composer is practical rather than minimal: X's own character counting (links count as 23), threads up to 25 parts, up to 4 images per post, drafts, 52 templates, your own templates and a thread splitter. **GrowX AI** (Premium) writes, improves, finds hooks and turns notes into threads, on your own computer by default, and is built not to make up facts. See the [GrowX AI writer](/features/ai-tweet-writer).",
         ],
       },
       {
@@ -474,7 +474,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "Does GrowX AI send my drafts anywhere?",
-        a: "No. GrowX AI uses the AI model built into Chrome on your own computer. Your drafts are not sent to GrowX and there is no API key. When the model isn't available, the AI buttons fall back to templates.",
+        a: "Not by default. GrowX AI uses the AI model built into Chrome on your own computer, with no API key. If you pick OpenAI with your own key, your requests go to OpenAI. Your drafts are never sent to GrowX. When no AI is available, the buttons fall back to templates.",
       },
       {
         q: "Does GrowX post when my computer is off?",
@@ -523,7 +523,7 @@ export const alternativePages: AlternativePage[] = [
       "**Growth, not only management.** [Smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, scored 1-99 for follow-back, at a human pace with breaks and caps. Cleanup alone does not bring new followers.",
       "**One plan for all of X.** Auto follow, cleanup, the scheduler, GrowX AI, analytics, the unfollower tracker and the AI Reply Assistant are in the same plan. There is no separate scheduling product to add.",
       "**No X password, no X app connection.** GrowX works inside the x.com tab you are already signed in to, and your queue, history and analytics stay in your browser.",
-      "**AI on your computer.** GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key or per-use fee.",
+      "**AI on your computer.** By default GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key or per-use fee.",
       byCard("**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.", "**Simple pricing.** A free plan forever, then Premium monthly, yearly or lifetime: by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews)."),
     ],
     table: [
@@ -616,7 +616,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Scheduling and writing",
         paragraphs: [
           "Circleboom handles scheduling in **Circleboom Publish**, a separate product that supports several social networks. That is a real advantage if you post beyond X.",
-          "GrowX's scheduler is built only for X and is part of the same plan: posts and threads up to 25 parts, up to 4 images, X's own character counting, queue slots, a calendar, drafts, 52 templates and a best time to post heat map from your own posts. Premium adds unlimited scheduling, evergreen recycling and auto-plug. **GrowX AI** (Premium) writes, improves and threads posts with the AI built into Chrome on your own computer, so drafts are not sent to a server. See the [X post scheduler](/features/twitter-post-scheduler).",
+          "GrowX's scheduler is built only for X and is part of the same plan: posts and threads up to 25 parts, up to 4 images, X's own character counting, queue slots, a calendar, drafts, 52 templates and a best time to post heat map from your own posts. Premium adds unlimited scheduling, evergreen recycling and auto-plug. **GrowX AI** (Premium) writes, improves and threads posts with the AI built into Chrome on your own computer, so drafts are not sent to a server unless you pick OpenAI with your own key. See the [X post scheduler](/features/twitter-post-scheduler).",
           "One practical difference: GrowX posts from your own Chrome, so the computer must be on with Chrome open at the scheduled time. A post that would go out more than 6 hours late is never posted by itself; it waits as missed. Circleboom posts from its servers.",
         ],
       },
@@ -658,7 +658,7 @@ export const alternativePages: AlternativePage[] = [
         bullets: [
           "**One product instead of several.** Auto follow, cleanup, the scheduler, the AI writer, analytics, the unfollower tracker and the AI Reply Assistant are all in the same plan, so there is nothing to add on.",
           "**No X API costs to pass on.** GrowX works inside your own signed-in x.com tab instead of through an X developer app, so there are no X API fees to cover.",
-          "**AI that costs nothing to run.** GrowX AI uses the model built into Chrome on your own computer: no API key and no per-word fees.",
+          "**AI that costs nothing to run.** By default GrowX AI uses the model built into Chrome on your own computer: no API key and no per-word fees.",
           "**No servers holding your data.** Your queue, history and analytics stay in your browser, which keeps running costs low.",
           byCard("**Prepaid, no auto-renew.** You never pay for months you forgot about.", "**Card or crypto, your choice.** Cancel a card subscription any time from your dashboard, or prepay in crypto and never be charged again."),
           "**A free plan you can stay on.** It never ends, so you can grow on it and buy Premium only when you need a faster pace, unlimited scheduling or AI.",
@@ -931,7 +931,7 @@ export const alternativePages: AlternativePage[] = [
       "**Growth, not only measurement.** [Auto follow](/features/twitter-auto-follow) finds and follows people likely to follow you back, at a human pace with breaks and caps. Analysis alone does not bring new followers.",
       "**Follower tracking on the free plan.** GrowX's daily follower tracker and who followed back are free (7 days of history); Fedica's unfollow tracking needs its Grow plan or higher.",
       "**No X app connection.** GrowX works inside the x.com tab you are already signed in to, and your queue, history and analytics stay in your browser.",
-      "**AI on your computer.** GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key.",
+      "**AI on your computer.** By default GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key.",
       byCard("**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.", "**Simple pricing.** A free plan forever, then Premium monthly, yearly or lifetime: by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews)."),
     ],
     table: [
@@ -1058,7 +1058,7 @@ export const alternativePages: AlternativePage[] = [
       "**It does the following for you.** SocialDog lets you follow and unfollow from its lists, and its Free plan allows 25 follows a day. GrowX's [auto follow](/features/twitter-auto-follow) finds people likely to follow back and follows them at a human pace, about 100 a day free on the Slow pace.",
       "**Built for X growth.** Sources, a follow-back score, a source leaderboard, who followed back and cleanup are all aimed at one job.",
       "**No X app connection.** GrowX works inside the x.com tab you are already signed in to, and your queue, history and analytics stay in your browser.",
-      "**AI on your computer.** GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key.",
+      "**AI on your computer.** By default GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key.",
       byCard("**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.", "**Simple pricing.** A free plan forever, then Premium monthly, yearly or lifetime: by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews)."),
     ],
     table: [

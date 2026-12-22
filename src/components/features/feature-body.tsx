@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import { IntentLink } from "@/components/ui/intent-link";
 import { byCard } from "@/config/payment-copy";
 import { PostCardView, type PostSummary } from "@/components/blog/post-card";
@@ -9,6 +10,7 @@ import { LimitsTable } from "@/components/features/limits-table";
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
 import { IconArrowRight, IconCheck, IconStar } from "@/components/icons";
+import { Screenshot } from "@/components/marketing/screenshot";
 import { BorderBeam } from "@/components/motion/border-beam";
 import { StepRail } from "@/components/motion/step-rail";
 import { stagger } from "@/components/motion/stagger";
@@ -16,7 +18,7 @@ import { RichText } from "@/components/rich-text";
 import { LinkButton } from "@/components/ui/button";
 import { Badge, Container, Section, SectionHeading, type FarHeight } from "@/components/ui/primitives";
 import { UseCaseLinks } from "@/components/use-case-links";
-import type { FeatureIcon } from "@/content/feature-types";
+import type { FeatureIcon, PageSection } from "@/content/feature-types";
 import type { UseCase } from "@/content/use-cases";
 
 type Card = { href: string; icon: FeatureIcon; label: string; blurb: string };
@@ -29,7 +31,7 @@ export interface FeatureBodyData {
   highlights: { title: string; text: string; premium?: boolean }[];
   steps: { title: string; text: string }[];
   comparison: { label: string; them: string; growx: string }[] | null;
-  sections: { heading: string; paragraphs: string[]; bullets?: string[] }[];
+  sections: PageSection[];
   safety: { question: string; points: string[] };
   limits: { label: string; free: string; premium: string }[];
   plans: { free: string[]; premium: string[] } | null;
@@ -43,13 +45,14 @@ export interface FeatureBodyData {
   posts: PostSummary[];
 }
 
-/** The usual height of the long text, from its length (within 7% on every feature page when this was written). */
+/** The usual height of the long text and its pictures, from its length (within 7% on every feature page when this was written). */
 function textHeight(sections: FeatureBodyData["sections"]): FarHeight {
   const blocks = sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])]);
   const chars = blocks.join("").length;
   const gaps = 110 * sections.length + 25 * blocks.length;
-  const wide = Math.round(0.45 * chars + gaps);
-  return [Math.round(0.78 * chars + gaps), wide, wide];
+  const pictures = sections.filter((s) => s.image).length;
+  const wide = Math.round(0.45 * chars + gaps + 350 * pictures);
+  return [Math.round(0.78 * chars + gaps + 200 * pictures), wide, wide];
 }
 
 /**
@@ -134,10 +137,13 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
               <section key={s.heading}>
                 <h2 className="h-rule dd-h2">{s.heading}</h2>
                 <div className="dd-body">
-                  {s.paragraphs.map((p) => (
-                    <p key={p}>
-                      <RichText text={p} />
-                    </p>
+                  {s.paragraphs.map((p, i) => (
+                    <Fragment key={p}>
+                      <p>
+                        <RichText text={p} />
+                      </p>
+                      {i === 0 && s.image ? <Screenshot src={s.image.src} alt={s.image.alt} sizes="(min-width: 700px) 640px, 92vw" /> : null}
+                    </Fragment>
                   ))}
                   {s.bullets?.length ? (
                     <ul className="list-disc space-y-2 pl-6 marker:text-accent">

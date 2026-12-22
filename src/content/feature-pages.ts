@@ -1,9 +1,10 @@
-import { CURRENT_VERSION } from "@/config/site-facts";
+import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, CURRENT_VERSION, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
+import { AI_LANGUAGES, languageNames, ON_DEVICE_AI_LANGUAGES } from "./ai-languages";
 import type { FeaturePage } from "./feature-types";
 
 /**
  * Feature landing pages (/features/<slug>), one per main search intent, in FEATURE_SLUGS order.
- * Every claim must match docs/PRODUCT_FACTS.md (extension v2.6.0). No invented statistics, user counts,
+ * Every claim must match docs/PRODUCT_FACTS.md. No invented statistics, user counts,
  * ratings, testimonials or result promises; screenshots use demo data and their numbers are never quoted.
  */
 export const featurePages: FeaturePage[] = [
@@ -242,7 +243,7 @@ export const featurePages: FeaturePage[] = [
       },
       {
         title: "Calendar, drafts and templates",
-        text: "See everything on a calendar, keep drafts, and start from 52 built-in templates or your own.",
+        text: `See everything on a calendar, keep drafts, and start from 52 built-in templates in ${TEMPLATE_LANGUAGE_COUNT} languages or your own.`,
       },
       {
         title: "Unlimited scheduling",
@@ -283,7 +284,7 @@ export const featurePages: FeaturePage[] = [
         paragraphs: [
           "The queue works with time slots. You set the times you want to post (09:00, 13:00 and 18:30 every day by default) and **Add to queue** puts each new post into the next free slot. It is the easiest way to keep a steady rhythm: write several posts in one sitting and let the queue spread them across the week without picking a time for each one.",
           "The **best time to post** heat map is a week by 24-hour grid built from two things: the engagement your own posts received at each hour and when your followers are active. It is specific to your account, which makes it more useful than generic advice. Use it to move queue slots toward the hours that are consistently warm (see [how to find your best time to post on X](/features/best-time-to-post-on-twitter)), and read [the best time to post on Twitter](/blog/best-time-to-post-on-twitter) for a simple testing routine.",
-          "The **calendar** shows scheduled and queued posts by day, so gaps and clusters are easy to spot. **Drafts** keep half-finished ideas, and the **52 templates** (hooks, threads, lists, stories and more) give you a starting structure when you are stuck. You can also save your own templates for formats you use every week, and a quick post box in the popup covers one-off posts. Running more than one account? Each post goes out only as the account it was written for; see [managing multiple X accounts](/features/manage-multiple-x-accounts).",
+          "The **calendar** shows scheduled and queued posts by day, so gaps and clusters are easy to spot. **Drafts** keep half-finished ideas, and the **52 templates** (hooks, threads, lists, stories and more, in 22 languages) give you a starting structure when you are stuck. You can also save your own templates for formats you use every week, and a quick post box in the popup covers one-off posts. Running more than one account? Each post goes out only as the account it was written for; see [managing multiple X accounts](/features/manage-multiple-x-accounts).",
         ],
       },
       {
@@ -307,14 +308,14 @@ export const featurePages: FeaturePage[] = [
         "Post now, schedule, or add to queue slots",
         "Up to 10 posts or threads waiting at once",
         "Best time to post heat map, calendar and drafts",
-        "52 templates, your own templates and the Thread it splitter",
+        `52 templates in ${TEMPLATE_LANGUAGE_COUNT} languages, your own templates and the Thread it splitter`,
         "Quick post box in the popup",
       ],
       premium: [
         "Unlimited scheduling",
         "Evergreen recycling of your best posts",
         "Auto-plug: a call-to-action reply on your own post when it takes off",
-        "GrowX AI: Write, Improve, Hooks and Thread it on your computer",
+        "GrowX AI: Write, Improve, Hooks and Thread it, on your computer by default",
         "All included in the free 14-day Premium trial, no credit card",
       ],
     },
@@ -356,11 +357,11 @@ export const featurePages: FeaturePage[] = [
   {
     slug: "ai-tweet-writer",
     nav: "AI writer",
-    blurb: "An AI tweet generator that runs on your computer: ideas, hooks and threads, no API key.",
+    blurb: `An AI tweet generator in your voice and ${AI_LANGUAGE_COUNT} languages: ideas, hooks and threads, private by default.`,
     icon: "wand",
     seoTitle: "AI Tweet Generator for X: On-Device, No API Key",
     description:
-      "GrowX AI is an AI tweet generator that runs on your computer in Chrome: write, improve, hooks and threads for X posts. Private, no API key, no per-use fees.",
+      "GrowX AI is an AI tweet generator for X: posts, hooks and threads in your own voice and language. It runs on your computer by default, with no API key needed.",
     keywords: [
       "AI tweet generator",
       "AI tweet writer",
@@ -370,17 +371,19 @@ export const featurePages: FeaturePage[] = [
       "X post generator",
       "on-device AI",
       "Chrome built-in AI",
+      "AI that writes tweets like me",
+      "AI tweet generator in other languages",
       "GrowX",
     ],
     eyebrow: "GrowX AI",
     h1: "An AI tweet generator that runs privately on your own computer",
     lead:
-      "GrowX AI is an AI tweet generator that writes, improves and threads your X posts with the AI model built into Chrome. It runs on your computer by default, uses your niche and voice settings, needs no API key and does not invent facts: anything it cannot know becomes a `{placeholder}`. OpenAI with your own key is optional.",
+      "GrowX AI is an AI tweet generator that writes, improves and threads your X posts with the AI model built into Chrome. It runs on your computer by default and needs no API key. It picks up your style from your own posts, writes in the language you choose and is built not to make up facts. OpenAI with your own key is optional.",
     image: { src: "/screens/studio-251.webp", alt: "GrowX AI tweet generator in AI Creator Studio: the composer with the Write, Improve, Thread it and Hooks buttons and AI ideas written on the computer (demo data)" },
     highlights: [
       {
         title: "Write and Improve",
-        text: "Turn an idea into a post, or tighten a draft you already have, in the tone set in your voice settings.",
+        text: "Turn an idea into a post, or tighten a draft you already have. Write shows three ideas, and when you ask again you get new ones.",
         premium: true,
       },
       {
@@ -389,8 +392,13 @@ export const featurePages: FeaturePage[] = [
         premium: true,
       },
       {
-        title: "AI replies",
-        text: "Drafts under fresh posts in the AI Reply Assistant, and one-click tone buttons beside X's reply box. You approve every reply.",
+        title: "Writes like you",
+        text: "Write like me picks up the rhythm, words and emoji habits of posts you wrote yourself. It is on by default, and one switch turns it off.",
+        premium: true,
+      },
+      {
+        title: `${AI_LANGUAGE_COUNT} languages to pick from`,
+        text: "Posts come in the language of your topic and replies in the language of the post you answer, or in the one language you pick.",
         premium: true,
       },
       {
@@ -399,19 +407,14 @@ export const featurePages: FeaturePage[] = [
         premium: true,
       },
       {
-        title: "Built not to invent facts",
-        text: "When a post needs a number, name or result it cannot know, GrowX AI writes a {placeholder} for you to fill in.",
-        premium: true,
-      },
-      {
         title: "Free templates and splitter",
-        text: "52 templates and the plain Thread it splitter are free, and they are what the AI buttons fall back to when Chrome's model is unavailable.",
+        text: `52 templates in ${TEMPLATE_LANGUAGE_COUNT} languages and the plain Thread it splitter are free, and they are what the AI buttons fall back to when Chrome's model is unavailable.`,
       },
     ],
     steps: [
       {
-        title: "Set your niche and voice",
-        text: "Tell GrowX what you post about and how you sound. The AI uses these settings for every suggestion it makes.",
+        title: "Set your niche, voice and language",
+        text: "In Settings, AI writer, say what you post about and how you sound, and pick a language if you want a fixed one. Leave Write like me on and it learns from your own posts too.",
       },
       {
         title: "Press an AI button",
@@ -419,7 +422,7 @@ export const featurePages: FeaturePage[] = [
       },
       {
         title: "Edit, then post or schedule",
-        text: "Fill any placeholders with real details, adjust the wording, then post now, schedule it or add it to your queue.",
+        text: "Add the real details only you know, adjust the wording, then post now, schedule it or add it to your queue.",
       },
     ],
     sections: [
@@ -431,24 +434,47 @@ export const featurePages: FeaturePage[] = [
         ],
       },
       {
+        heading: "Write like me: AI posts that sound like you",
+        image: {
+          src: "/screens/ai-writer-264.webp",
+          alt: "GrowX Settings, AI writer: the Your voice card with what your account is about, how you write, the Write like me switch and the language of posts and of replies (example settings)",
+        },
+        paragraphs: [
+          "An AI that has never read your posts can only guess how you sound. With **Write like me**, new in version 2.6.4, GrowX AI looks at a few posts you wrote before it writes, and follows their rhythm, words, punctuation and emoji habits. It is told never to reuse your topics or sentences.",
+          "The examples come from the posts GrowX already keeps on your computer for [Analytics](/features/twitter-analytics): the best liked ones in the language you are writing in. Reposts are left out, and so are replies GrowX sent for you, because those may not be your own words. No posts yet? Then GrowX AI goes by the niche and voice you describe.",
+          "The switch sits in **Settings > AI writer**, next to your niche and voice, and it is on by default. With on-device AI your posts never leave your computer. With OpenAI, up to 6 of them go along with a request as examples, so switch it off if you do not want that.",
+        ],
+      },
+      {
+        heading: `An AI tweet generator in ${AI_LANGUAGE_COUNT} languages`,
+        paragraphs: [
+          `GrowX AI writes a post in the language of your topic, and a reply in the language of the post you answer. If you always want the same language, pick it in **Settings > AI writer** or in the language menu on the Write page. There are ${AI_LANGUAGE_COUNT} to choose from, and GrowX AI aims for the way people really talk in each of them.`,
+          `The two engines differ here. OpenAI writes all of them. The on-device model writes ${languageNames(ON_DEVICE_AI_LANGUAGES)} itself. For other languages Chrome's own translator turns the text into English and the answer back, also on your computer, after one download per language. OpenAI sounds more natural there, and when Chrome has no translator for a language, GrowX tells you and suggests OpenAI.`,
+          `The ${AI_LANGUAGE_COUNT} languages are ${languageNames(AI_LANGUAGES.map((l) => l.english))}.`,
+          `The 52 free templates come in ${TEMPLATE_LANGUAGE_COUNT} of these languages, and the GrowX dashboard itself is available in [${APP_LANGUAGE_COUNT} languages](/whats-new#languages).`,
+        ],
+      },
+      {
         heading: "Prefer OpenAI? Use your own API key",
         paragraphs: [
-          "Since version 2.6.1 you can pick the engine in **Settings > AI writer**. On-device AI stays the default: private, free to run and no API key. If you would rather write with OpenAI, choose **OpenAI**, paste your own API key and pick a model (gpt-4.1-mini unless you change it). GrowX checks the key with OpenAI before it saves it.",
-          "With OpenAI, each time you ask GrowX AI to write, that one request goes from the extension straight to OpenAI with your key: the topic or text you asked about, the post you are replying to, and your niche and voice from Settings. OpenAI bills your OpenAI account under its own terms. Your key stays in the extension's own storage on your computer, is only ever sent to OpenAI, and is never synced or put in a backup. Nothing goes to GrowX with either engine, and GrowX AI is part of Premium with either one.",
+          "Since version 2.6.1 you can pick the engine in **Settings > AI writer**. On-device AI stays the default: private, free to run and no API key. If you would rather write with OpenAI, choose **OpenAI**, paste your own API key and pick a model (gpt-6.1-terra unless you change it). GrowX checks the key with OpenAI before it saves it.",
+          "With OpenAI, each time you ask GrowX AI to write, that one request goes from the extension straight to OpenAI with your key. It holds the topic or text you asked about, your niche and voice and, while Write like me is on, up to 6 of your own posts. For a reply it also holds the post you answer with its author, the post it quotes or answers, links to its pictures, and your recent replies and the drafts you passed over, so GrowX AI does not repeat itself. GrowX asks OpenAI not to store these requests.",
+          "OpenAI bills your OpenAI account under its own terms. Your key stays in the extension's own storage on your computer, is only ever sent to OpenAI, and is never synced or put in a backup. Nothing goes to GrowX with either engine, and GrowX AI is part of Premium with either one.",
+          "OpenAI switches off its older gpt-4o and gpt-4.1 models on January 14, 2027. GrowX 2.6.4 has already moved to the current ones: gpt-6.1-terra (best writing), gpt-6-luna (lowest cost) and gpt-6.2-sol (an all-rounder). If you had picked an older model, GrowX moves you to its successor by itself.",
         ],
       },
       {
         heading: "What GrowX AI can do",
         paragraphs: [
-          "GrowX AI is part of GrowX Premium and appears as buttons where you already write, so you never copy text between tabs. Every suggestion uses the niche and voice settings you chose, which keeps the output closer to how you actually write than a blank prompt in a general chatbot.",
+          "GrowX AI is part of GrowX Premium and appears as buttons where you already write, so you never copy text between tabs. Every suggestion uses the niche and voice you set and, with Write like me, the style of your own posts, which keeps the output closer to how you actually write than a blank prompt in a general chatbot.",
           "None of these actions post anything. GrowX AI fills the composer or shows suggestions; you decide what to keep, edit it and then post, schedule or queue it yourself. Replies drafted in the [AI Reply Assistant](/features/twitter-reply-targets) go out only after you approve them, and with the reply buttons on X you press X's own Reply button. GrowX never replies by itself.",
         ],
         bullets: [
-          "**Write**: a post from a topic or a rough idea",
-          "**Improve**: a clearer, tighter version of your draft",
+          "**Write**: three post ideas from a topic or a rough idea, and new ones when you ask again",
+          "**Improve**: a clearer, tighter version of your draft that keeps your facts, numbers, names and links",
           "**Hooks**: several opening lines to choose from",
           "**Thread it**: a long draft or notes turned into a numbered thread",
-          "**AI replies**: drafts under fresh posts in the [AI Reply Assistant](/features/twitter-reply-targets), and tone buttons right beside X's reply box (new in 2.5.0)",
+          "**AI replies**: drafts under fresh posts in the [AI Reply Assistant](/features/twitter-reply-targets), and tone buttons right beside X's own reply box",
           "**Weekly summary**: a short read on how your week went",
           "**This week's plan**: ask the AI Growth Coach in [Analytics](/features/twitter-analytics) for a short plan from your own numbers",
         ],
@@ -462,17 +488,17 @@ export const featurePages: FeaturePage[] = [
           "Collect raw ideas during the week: things you learned, questions people asked you, mistakes you made and fixed.",
           "Use **Write** on one idea to get a first draft, or type your own rough version.",
           "Use **Hooks** to see a few different openings, and pick the most specific one.",
-          "Fill every {placeholder} with a real detail, then use **Improve** to tighten the wording.",
+          "Add your own details, and fill in a {placeholder} if the draft has one. Then use **Improve** to tighten the wording.",
           "For a bigger idea, use **Thread it**, then check that each part reads well on its own.",
           "Edit the final version by hand and read it aloud. Then post it, schedule it or add it to your [queue](/features/twitter-post-scheduler).",
         ],
       },
       {
-        heading: "Why this AI Twitter post generator does not invent facts",
+        heading: "How this AI Twitter post generator avoids made-up facts",
         paragraphs: [
-          "The biggest problem with AI-written posts is confident nonsense: invented numbers, fake results and quotes nobody said. GrowX AI is designed not to make up facts. When a post needs something only you know, such as a revenue figure, a client name or how long a project took, it leaves a `{placeholder}` instead, so the gap is obvious before anything is posted.",
-          "For example, a draft might read: \"I cut our support backlog from {number} to {number} tickets a week by changing one thing: {what you changed}.\" Replace each placeholder with the real detail, or rewrite the sentence if you do not have one. Before you post or schedule, search the draft for curly braces: a placeholder left in a post is easy for everyone to spot.",
-          "That makes the output a draft, not a finished post. Read it, fill the placeholders with real details and cut anything that does not sound like you. Posts built on specific, true experience are more interesting to read than generic advice, and they protect your credibility. For structure ideas, see [how to write a Twitter thread](/blog/how-to-write-a-twitter-thread).",
+          "The biggest problem with AI-written posts is confident nonsense: invented numbers, fake results and quotes nobody said. GrowX AI is built to avoid that. It is told not to make up facts, and a draft with a number you never gave it drops below the others. Where a detail only you know would clearly make the post, such as a revenue figure or how long a project took, it may leave one short `{placeholder}` for you.",
+          "For example, a draft about a calmer support inbox might read: \"Our support inbox got a lot quieter after we changed one thing: {what you changed}.\" Put the real detail there, or rewrite the sentence if you do not have one. Before you post or schedule, look for curly braces: a placeholder left in a post is easy for everyone to spot.",
+          "That makes the output a draft, not a finished post. No AI is right every time, so read it, check every claim and cut anything that does not sound like you. Posts built on specific, true experience are more interesting to read than generic advice, and they protect your credibility. For structure ideas, see [how to write a Twitter thread](/blog/how-to-write-a-twitter-thread).",
         ],
       },
       {
@@ -496,7 +522,7 @@ export const featurePages: FeaturePage[] = [
           "**Feed it specifics.** \"Three things I learned shipping a Chrome extension\" gets a better draft than \"productivity tips\".",
           "**One idea per post.** If a draft tries to say three things, split it or cut two of them.",
           "**Keep your own stories.** AI can help structure a story, but it cannot live it for you. Personal experience is a big part of why people follow an account.",
-          "**Ask again when it sounds generic.** If anyone could have written the draft, add a detail only you know, or ask for another version.",
+          "**Ask again when it sounds generic.** If anyone could have written the draft, add a detail only you know, or ask again: you get new ideas, not the same ones.",
           "**Do not automate conversations.** AI reply drafts are a starting point. Generic replies sent at volume look like spam and build no relationships, which is why GrowX never posts a reply by itself.",
         ],
       },
@@ -504,19 +530,20 @@ export const featurePages: FeaturePage[] = [
         heading: "Requirements, fallback and the free plan",
         paragraphs: [
           "GrowX AI needs a recent desktop version of Chrome on a computer with enough free memory and disk space for Chrome's built-in model. If the model is not available on your machine, the AI buttons do not break: they fall back to the matching templates and the plain thread splitter, so you can still write and structure posts.",
-          "On the free plan you get the same composer with **52 templates** (hooks, threads, lists, stories and more), your own templates and the **Thread it** splitter without AI. Premium adds the AI actions above, and the [14-day Premium trial](/pricing) lets you test them on your own computer before you decide. AI suggestions are drafts; you stay responsible for what you post.",
+          "On the free plan you get the same composer with **52 templates** in 22 languages (hooks, threads, lists, stories and more), your own templates and the **Thread it** splitter without AI. Premium adds the AI actions above, and the [14-day Premium trial](/pricing) lets you test them on your own computer before you decide. AI suggestions are drafts; you stay responsible for what you post.",
         ],
       },
     ],
     plans: {
       free: [
-        "52 built-in templates and your own templates",
+        `52 built-in templates in ${TEMPLATE_LANGUAGE_COUNT} languages, and your own templates`,
         "Thread it splitter without AI",
         "Composer with X's character counting, threads and images",
         "Post now, schedule or queue (up to 10 waiting)",
       ],
       premium: [
         "GrowX AI: Write, Improve, Hooks and Thread it",
+        `${AI_LANGUAGE_COUNT} languages to pick from, and Write like me`,
         "AI Reply Assistant and AI reply buttons on X",
         "Weekly AI summary",
         "On-device by default: no API key, no per-use fees",
@@ -530,7 +557,7 @@ export const featurePages: FeaturePage[] = [
       },
       {
         q: "Does GrowX AI send my drafts to a server?",
-        a: "Not by default. The on-device engine runs on your computer with Chrome's built-in AI model and sends nothing anywhere. If you pick OpenAI in Settings, the text you ask about plus your niche and voice go to OpenAI with your own key. Nothing is ever sent to GrowX.",
+        a: "Not by default. The on-device engine runs on your computer with Chrome's built-in AI model and sends nothing anywhere. If you pick OpenAI in Settings, the text you ask about (for a reply, the post you answer), your niche and voice and, while Write like me is on, a few of your own posts go to OpenAI with your own key. Nothing is ever sent to GrowX.",
       },
       {
         q: "Why do the AI buttons show templates instead of AI text?",
@@ -538,23 +565,24 @@ export const featurePages: FeaturePage[] = [
       },
       {
         q: "Can AI write a whole Twitter thread for me?",
-        a: "Thread it turns a long draft or notes into a numbered thread, and Write can start from a topic. Review every part and fill the placeholders before you post.",
+        a: "Thread it turns a long draft or notes into a numbered thread, and Write can start from a topic. Review every part and add your own details before you post.",
       },
       {
         q: "Will GrowX AI post or reply on X automatically?",
         a: "No. It fills the composer or drafts replies. You decide what to post, and a reply goes out only after you approve it: you send it, or press Send approved, or press X's own Reply button.",
       },
       {
-        q: "Can I use GrowX AI on my phone?",
-        a: "No. GrowX is a Chrome extension for desktop computers, not a mobile app. GrowX AI runs on the AI model built into desktop Chrome, so it needs a recent version of Chrome on a computer with enough free memory and disk space.",
+        q: "Which languages can GrowX AI write in?",
+        a: `${AI_LANGUAGE_COUNT}, from English, Spanish and Portuguese to Arabic, Hindi, Japanese and Indonesian. It follows the language of your topic or of the post you answer, or uses the one you pick. OpenAI writes them all. On-device AI writes ${languageNames(ON_DEVICE_AI_LANGUAGES)} itself and uses Chrome's own translator, on your computer, for others that Chrome supports.`,
       },
     ],
     xHeading: "An AI tweet writer for X posts, hooks and threads",
     limits: [
-      { label: "GrowX AI: Write, Improve, Hooks, Thread it", free: "-", premium: "Included, on your computer" },
+      { label: "GrowX AI: Write, Improve, Hooks, Thread it", free: "-", premium: "Included, on your computer by default" },
+      { label: `${AI_LANGUAGE_COUNT} AI languages and Write like me`, free: "-", premium: "Included" },
       { label: "AI replies: AI Reply Assistant and buttons on X", free: "-", premium: "Included" },
       { label: "Weekly AI summary", free: "-", premium: "Included" },
-      { label: "Templates", free: "52 built-in plus your own", premium: "52 built-in plus your own" },
+      { label: `Templates in ${TEMPLATE_LANGUAGE_COUNT} languages`, free: "52 built-in plus your own", premium: "52 built-in plus your own" },
       { label: "Thread splitter", free: "Thread it without AI", premium: "Thread it with AI" },
     ],
     tools: ["/tools/tweet-templates", "/tools/twitter-thread-maker", "/tools/twitter-bio-generator"],
@@ -637,7 +665,7 @@ export const featurePages: FeaturePage[] = [
         paragraphs: [
           "Analytics opens on **Who followed back**: everyone who followed you back after GrowX followed them, newest first, with when you followed, when they followed back, how long it took and the [source](/features/twitter-auto-follow) they came from. Pick the last 7, 30 or 90 days or all time, filter by source, search, or export a CSV. On top you see how many followed back, the rate among follows old enough to judge, the typical wait and your best source.",
           "**Growth Score 2.0** turns six parts of your own numbers into one score from 0 to 100: follower growth (25%), engagement (25%), post reach (15%), consistency (15%), follow-backs (10%) and retention (10%). Each part shows its score, the numbers behind it, how it is scored and how to raise it, and a part without enough data says what it needs. The score is kept once a day with the change since last week, next to a **growth dashboard** of weekly followers, follow-backs, views and engagement.",
-          "The **AI Growth Coach** lists the most useful next steps from those numbers, weakest parts first: the autopilot, your queue, your next best time to post, and the formats and topics that do best. With Premium, **Ask GrowX AI for this week's plan** writes a short plan on your computer.",
+          "The **AI Growth Coach** lists the most useful next steps from those numbers, weakest parts first: the autopilot, your queue, your next best time to post, and the formats and topics that do best. With Premium, **Ask GrowX AI for this week's plan** writes a short plan, on your computer by default.",
         ],
       },
       {
@@ -1054,7 +1082,7 @@ export const featurePages: FeaturePage[] = [
     icon: "message",
     seoTitle: "AI Twitter Reply Generator: Draft, Review, Post",
     description:
-      "GrowX is an AI Twitter reply generator: it finds fresh posts in your niche and, with Premium, drafts replies in your tone on your computer. You approve each.",
+      "AI Twitter reply generator that finds fresh posts in your niche first and, with Premium, drafts replies in your tone and the post's language. You approve each.",
     keywords: [
       "AI Twitter reply generator",
       "Twitter reply generator",
@@ -1069,9 +1097,8 @@ export const featurePages: FeaturePage[] = [
     eyebrow: "AI Creator Studio · AI replies",
     h1: "An AI Twitter reply generator that drafts, and lets you decide",
     lead:
-      "Early, thoughtful replies under bigger posts are one of the fastest ways to get seen on X. GrowX's AI Twitter reply generator finds fresh posts from the accounts you watch, ranks them by how fast they take off and, with Premium, drafts a reply to each one in your tone, on your computer. You read and approve every reply; GrowX never replies by itself.",
-    // TODO: a real screenshot of the AI Reply Assistant page (demo data); this one shows the Home dashboard.
-    image: { src: "/screens/overview-251.webp", alt: "GrowX Home dashboard with daily goals, upcoming posts, this week on X and the popup with pace controls (demo data)" },
+      "Early, thoughtful replies under bigger posts are one of the fastest ways to get seen on X. GrowX's AI Twitter reply generator finds fresh posts from the accounts you watch, ranks them by how fast they take off and, with Premium, drafts a reply to each one in your tone and the post's own language. You read and approve every reply; GrowX never replies by itself.",
+    image: { src: "/screens/ai-reply-264.webp", alt: "GrowX AI Reply Assistant: On-device AI or OpenAI, and the tone, length, approach and language of your replies, with the Draft replies for all and Send approved buttons" },
     highlights: [
       {
         title: "Fresh posts, ranked",
@@ -1082,8 +1109,8 @@ export const featurePages: FeaturePage[] = [
         text: "Reply and like from GrowX without switching tabs. Nothing goes out until you press the button, and GrowX never replies by itself.",
       },
       {
-        title: "AI drafts in your tone",
-        text: "GrowX AI drafts a reply under each post: insightful, friendly, witty, supportive, curious or professional, short, medium or detailed.",
+        title: "AI drafts that fit the post",
+        text: "A question gets an answer, a joke gets played along with and good news gets a kind word, in your tone and in the post's own language.",
         premium: true,
       },
       {
@@ -1127,12 +1154,13 @@ export const featurePages: FeaturePage[] = [
       {
         heading: "How the AI reply assistant drafts on X",
         paragraphs: [
-          "With **Premium**, **GrowX AI** drafts a reply under each fresh post, using your niche and voice from Settings and the options you pick: the **tone** (insightful, friendly, witty, supportive, curious or professional), the **length** (short, medium or detailed), the **approach** (add a point, ask a question, share an experience, or agree and build on it) and whether to use emojis. Your choice is saved. Press **Draft with AI** on one post, or **Draft replies for all** to draft the 10 highest-ranked posts one by one, with a Stop button.",
-          "GrowX AI runs **on your computer** by default, using the AI model built into Chrome, the same as the [GrowX AI writer](/features/ai-tweet-writer): no API key, and your drafts are not sent anywhere. You can pick OpenAI with your own API key instead; then the post you reply to and your niche and voice go to OpenAI. Nothing is sent to GrowX either way. It never invents facts; where a number or name is needed it leaves a {placeholder} for you, and a draft with a placeholder left in cannot be sent.",
+          "With **Premium**, **GrowX AI** drafts a reply under each fresh post, using your niche and voice from Settings and the options you pick: the **tone** (insightful, friendly, witty, supportive, curious or professional), the **length** (short, medium or detailed), the **approach** (add a point, ask a question, share an experience, or agree and build on it), the **language** (the same as the post, or one of 54) and whether to use emojis. Your choice is saved. Press **Draft with AI** on one post, or **Draft replies for all** to draft the 10 highest-ranked posts one by one, with a Stop button.",
+          "Before it writes, GrowX AI works out what kind of post it is. A question gets an answer with a reason, a joke or a small complaint gets played along with, good news gets a kind word and bad news gets one short, kind sentence with no joke in it. It writes more drafts than it shows and puts the best first. With **Write like me** on, your replies also pick up the rhythm and words of your own posts.",
+          "GrowX AI runs **on your computer** by default, using the AI model built into Chrome, the same as the [GrowX AI writer](/features/ai-tweet-writer): no API key, and your drafts are not sent anywhere. You can pick OpenAI with your own API key instead. Then OpenAI gets the post you answer with its author, the post it quotes or answers, links to its pictures, your niche and voice, your recent replies and, while Write like me is on, a few of your own posts. Nothing is sent to GrowX either way. GrowX AI is told not to make up facts, but no AI is right every time, so read a draft before you approve it.",
         ],
         bullets: [
           "**New draft** and **Shorter** on every draft; your edits are kept as you type",
-          "No repeat of a reply you sent in the last 14 days, nothing over 280 characters, no two replies in one batch alike",
+          "No repeat of a reply you sent in the last 14 days, no {placeholder} left in, nothing over 280 characters, no two replies in one batch alike",
           "A warning on generic text, links and hashtags, so you can fix them before sending",
         ],
       },
@@ -1146,7 +1174,7 @@ export const featurePages: FeaturePage[] = [
       {
         heading: "AI reply buttons right in X (Premium)",
         paragraphs: [
-          "Since version 2.5.0, a row of one-click buttons sits right beside **X's own reply box**, under a post and in X's reply dialog: AI Reply (your usual tone), Insightful, Friendly, Witty, Supportive, Curious and Professional, plus a button to swap in another reply and **More options**, which shows three replies to pick from with the tone, length and approach. Only reply boxes get them, never the box for a new post. More on these [one-click AI replies](/features/x-reply-buttons).",
+          "Since version 2.5.0, a row of one-click buttons sits right beside **X's own reply box**, under a post and in X's reply dialog: AI Reply (your usual tone), Insightful, Friendly, Witty, Supportive, Curious and Professional, plus a button to swap in another reply and **More options**, which shows three replies to pick from with the tone, length, approach and language. Only reply boxes get them, never the box for a new post. More on these [one-click AI replies](/features/x-reply-buttons).",
           "One click and GrowX AI writes a reply to that post into X's box. You can still edit it, and **you press X's Reply button yourself**; GrowX never presses it. The buttons follow X's light, Dim and Lights out themes and your GrowX language, and you can turn them off on the AI Reply Assistant page. For what makes a reply worth reading, see the [Twitter reply strategy guide](/blog/twitter-reply-strategy).",
         ],
       },
@@ -1165,7 +1193,7 @@ export const featurePages: FeaturePage[] = [
         "People: tags, notes, VIPs, watch flags, mutuals and fans",
       ],
       premium: [
-        "AI Reply Assistant: drafts in your tone, length and approach",
+        "AI Reply Assistant: drafts in your tone, length, approach and language",
         "Approve several and send them one at a time (up to 10 at once, 80 a day)",
         "AI reply buttons beside X's own reply box",
         "VIP alerts when a VIP posts",
@@ -1179,7 +1207,7 @@ export const featurePages: FeaturePage[] = [
       },
       {
         q: "What is the GrowX AI Reply Assistant?",
-        a: "The page in AI Creator Studio that lists fresh posts from the accounts you watch, ranked by how fast they take off, with GrowX AI drafting a reply to each one in your tone. The list and replying by hand are free; the AI drafts and sending approved replies are Premium.",
+        a: "The page in AI Creator Studio that lists fresh posts from the accounts you watch, ranked by how fast they take off, with GrowX AI drafting a reply to each one in your tone and in the post's own language. The list and replying by hand are free; the AI drafts and sending approved replies are Premium.",
       },
       {
         q: "Where does GrowX AI write my replies?",
@@ -1202,7 +1230,7 @@ export const featurePages: FeaturePage[] = [
     limits: [
       { label: "Fresh posts from sources, VIPs and accounts you add", free: "Included", premium: "Included" },
       { label: "Reply and like when you press the button", free: "Included", premium: "Included" },
-      { label: "AI reply drafts (tone, length, approach)", free: "-", premium: "Included, on your computer" },
+      { label: "AI reply drafts (tone, length, approach, language)", free: "-", premium: "Included, on your computer by default" },
       { label: "Send approved replies", free: "-", premium: "One at a time, 45-90 s apart, up to 10 at once, 80 a day" },
       { label: "AI reply buttons beside X's reply box", free: "-", premium: "Included" },
       { label: "VIP alerts when a VIP posts", free: "-", premium: "Included" },

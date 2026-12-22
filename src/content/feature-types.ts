@@ -17,6 +17,15 @@ export type FeatureIcon =
   | "gift"
   | "bookmark";
 
+/** One part of a page's long text. */
+export interface PageSection {
+  heading: string;
+  /** A real screenshot under the heading (demo data or example settings, said in the alt text). */
+  image?: { src: string; alt: string };
+  paragraphs: string[];
+  bullets?: string[];
+}
+
 /** A feature landing page at /features/<slug>. Inline text supports **bold**, `code` and [label](/path). */
 export interface FeaturePage {
   slug: FeatureSlug;
@@ -40,7 +49,7 @@ export interface FeaturePage {
   /** Three "how it works" steps. */
   steps: { title: string; text: string }[];
   /** Three or four deeper sections. */
-  sections: { heading: string; paragraphs: string[]; bullets?: string[] }[];
+  sections: PageSection[];
   plans: { free: string[]; premium: string[] };
   faq: { q: string; a: string }[];
   /** Heading over the highlights, with the X keyword variant ("X post scheduler", "auto follow on X"). */
@@ -89,7 +98,7 @@ export interface JobPage {
   highlights: { title: string; text: string; premium?: boolean }[];
   /** Three "how it works" steps. */
   steps: { title: string; text: string }[];
-  sections: { heading: string; paragraphs: string[]; bullets?: string[] }[];
+  sections: PageSection[];
   /** "Is it safe?" plus the limits that apply to this job. */
   safety: { question: string; points: string[] };
   /** Heading over the highlights. */

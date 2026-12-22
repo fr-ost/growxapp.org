@@ -5,6 +5,7 @@ import { RichText } from "@/components/rich-text";
 import { CwsButton } from "@/components/cws-link";
 import { LinkButton } from "@/components/ui/button";
 import { Container, PageHero, Section } from "@/components/ui/primitives";
+import { AI_LANGUAGE_COUNT, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
 import { CURRENT_VERSION, LANGUAGES, releases } from "@/content/releases";
 import { pageMetadata } from "@/lib/seo";
 import { formatPostDate } from "@/components/blog/format-date";
@@ -20,7 +21,7 @@ export const metadata = pageMetadata({
   description: whatsNewDescription,
   path: "/whats-new",
   defaultImage: false,
-  keywords: ["GrowX update", "GrowX changelog", "GrowX release notes", `GrowX ${CURRENT_VERSION}`, "GrowX auto follow back", "GrowX new follower DM", "GrowX OpenAI", "GrowX All Tools", "GrowX account watcher", "GrowX mention monitor", "what's new in GrowX"],
+  keywords: ["GrowX update", "GrowX changelog", "GrowX release notes", `GrowX ${CURRENT_VERSION}`, "GrowX AI languages", "GrowX write like me", "GrowX auto follow back", "GrowX new follower DM", "GrowX OpenAI", "GrowX All Tools", "GrowX account watcher", "GrowX mention monitor", "what's new in GrowX"],
 });
 
 export default function WhatsNewPage() {
@@ -45,8 +46,8 @@ export default function WhatsNewPage() {
             <CwsButton campaign="whats-new" content="hero" size="lg">
               <IconChrome size={20} /> Get the update
             </CwsButton>
-            <LinkButton href="/features/twitter-analytics" variant="secondary" size="lg">
-              See the new analytics <IconArrowRight size={17} className="nudge" />
+            <LinkButton href="/features/ai-tweet-writer" variant="secondary" size="lg">
+              See what GrowX AI does <IconArrowRight size={17} className="nudge" />
             </LinkButton>
           </>
         }
@@ -84,6 +85,11 @@ export default function WhatsNewPage() {
             </h2>
             <p className="mt-2 text-text-2">
               GrowX picks your browser&apos;s language by itself. To choose another, open Settings, Appearance in the GrowX dashboard.
+            </p>
+            <p className="mt-2 text-text-2">
+              <RichText
+                text={`Your posts can be in more languages still: [GrowX AI](/features/ai-tweet-writer) (Premium) writes in ${AI_LANGUAGE_COUNT} languages, and the free post templates come in ${TEMPLATE_LANGUAGE_COUNT}.`}
+              />
             </p>
             <ul className="mt-6 flex flex-wrap gap-2" data-testid="language-list">
               {LANGUAGES.map((l) => (

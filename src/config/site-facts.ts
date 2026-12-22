@@ -13,7 +13,7 @@ import { MAX_PURCHASED_X_ACCOUNT_SLOTS } from "@/config/x-account-slots";
  */
 
 /** The extension version on the stores (the extension's manifest.json). /whats-new keeps the history in releases.ts. */
-export const CURRENT_VERSION = "2.6.3";
+export const CURRENT_VERSION = "2.6.4";
 
 /** The store listing name. It must not change. */
 export const STORE_NAME = "GrowX: The Ultimate X (Twitter) Growth Tool";
@@ -85,6 +85,11 @@ export const LANGUAGES: { code: string; native: string; english: string }[] = [
 /** How many languages the extension interface is available in. Say it as "The extension is available in 21 languages". */
 export const APP_LANGUAGE_COUNT = LANGUAGES.length;
 export const APP_LANGUAGES_LINE = `The extension is available in ${APP_LANGUAGE_COUNT} languages`;
+
+/** How many languages GrowX AI writes posts and replies in (since 2.6.4). The list is AI_LANGUAGES in src/content/ai-languages.ts. */
+export const AI_LANGUAGE_COUNT = 54;
+/** How many languages the 52 post templates come in (since 2.6.4): TEMPLATE_LANGUAGES in src/content/ai-languages.ts. */
+export const TEMPLATE_LANGUAGE_COUNT = 22;
 
 /* Prices, trial and X account slots (values in pricing.ts and x-account-slots.ts). */
 export { BASE_X_ACCOUNT_SLOTS, MAX_PURCHASED_X_ACCOUNT_SLOTS, TRIAL_DAYS, X_ACCOUNT_SLOT_PRICE_LABEL };

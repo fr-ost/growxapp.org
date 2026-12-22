@@ -19,6 +19,39 @@ export { CURRENT_VERSION, LANGUAGES } from "@/config/site-facts";
 
 export const releases: Release[] = [
   {
+    version: "2.6.4",
+    date: "2026-12-22",
+    title: "GrowX AI writes in 54 languages",
+    intro: "Posts and replies in the language you and your readers really use, closer to how you write yourself. Plus 52 templates in 22 languages and OpenAI's current models.",
+    groups: [
+      {
+        title: "New",
+        items: [
+          "Posts and replies in the language of your topic or of the post you answer, written the way people really talk, or in one of 54 languages you pick. [See the AI tweet writer](/features/ai-tweet-writer)",
+          "Write like me: GrowX AI picks up the rhythm and words of your own posts. With OpenAI, a few of them are sent along. It is on by default, and one switch in Settings, AI writer turns it off",
+          "On-device AI reaches more languages: your browser translates on your computer, after one download per language",
+          "The 52 post templates come in 22 languages, and reply starters in the language of the post",
+        ],
+      },
+      {
+        title: "Better",
+        items: [
+          "GrowX AI works out what a post is before it answers: a question gets an answer, a joke gets played along with and good news gets a kind word. [See the AI Reply Assistant](/features/twitter-reply-targets)",
+          "It writes more drafts than it shows and puts the best first",
+          "Ask again on Write and you get new ideas, not the same ones",
+          "OpenAI's current models, before OpenAI switches the older ones off on January 14, 2027. If you had picked an older model, GrowX moves you to its successor",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "Replies in Japanese, Chinese and Thai are no longer dropped as too short",
+          "The reply panel on x.com says who writes: OpenAI, or AI on your computer",
+        ],
+      },
+    ],
+  },
+  {
     version: "2.6.3",
     date: "2026-12-17",
     title: "Follow back new followers automatically",

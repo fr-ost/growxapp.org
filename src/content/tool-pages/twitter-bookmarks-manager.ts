@@ -59,7 +59,7 @@ export const page: JobPage = {
       heading: "Turn bookmarks into post ideas",
       paragraphs: [
         "A bookmark is often the start of a post: something you agreed with, disagreed with or want to explain better. Send one to your drafts and GrowX saves it as a post idea, with the link and a short note.",
-        "Then write your own take in AI Creator Studio. On Premium, the [AI tweet generator](/features/ai-tweet-writer) (GrowX AI, which runs on your computer) can turn your note into a first draft. On any plan, the [post scheduler](/features/twitter-post-scheduler) puts the finished post in your queue.",
+        "Then write your own take in AI Creator Studio. On Premium, the [AI tweet generator](/features/ai-tweet-writer) (GrowX AI, which runs on your computer by default) can turn your note into a first draft. On any plan, the [post scheduler](/features/twitter-post-scheduler) puts the finished post in your queue.",
         "A few ways to use a bookmark, with more in our list of [60 tweet ideas](/blog/tweet-ideas):",
       ],
       bullets: [

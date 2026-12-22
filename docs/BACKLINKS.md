@@ -81,7 +81,7 @@ Submit once, with the same name and short description everywhere (consistent det
 > GrowX does the daily work in one Chrome extension:
 > - Smart auto follow: follows the newest followers of accounts in your niche, scored for follow-back, at a human pace with breaks and caps
 > - Post scheduler with queue slots and your best time to post
-> - GrowX AI writer that runs on your own computer (no API key, drafts never leave your machine)
+> - GrowX AI writer that runs on your own computer by default (no API key needed), in your own style and in 54 languages
 > - Analytics, who unfollowed you, and reply targets to reply early
 >
 > It never asks for your X password. Free plan forever, and every Premium feature is free for 14 days with no card.

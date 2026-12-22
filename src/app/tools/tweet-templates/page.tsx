@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { TemplateLibrary } from "@/components/tools/template-library";
 import { ToolPage } from "@/components/tools/tool-page";
+import { TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
 import { pageMetadata } from "@/lib/seo";
 
 const PATH = "/tools/tweet-templates";
@@ -17,6 +18,7 @@ const faqs = [
   { q: "What does --- mean in a template?", a: "A line with three dashes marks the start of the next post in a thread. The fill-in view shows each post separately and counts its characters." },
   { q: "Will templates make my posts sound generic?", a: "Only if you leave them generic. Use a template as structure, then add your own example, numbers you are comfortable sharing and your voice." },
   { q: "Can I schedule posts made from these templates?", a: "Yes. The same 52 templates are built into the GrowX Chrome extension's composer, which can post now, schedule or add the post to your queue slots." },
+  { q: "Are the templates available in other languages?", a: `This page shows them in English. In the free GrowX extension the same 52 templates come in ${TEMPLATE_LANGUAGE_COUNT} languages, including Spanish, Portuguese, French, German, Arabic, Hindi, Bengali, Indonesian, Japanese and Korean.` },
   { q: "Are the templates free to use?", a: "Yes. Copy and adapt them for your own posts. Nothing you type is stored or sent anywhere." },
 ];
 

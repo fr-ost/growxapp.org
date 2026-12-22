@@ -1,4 +1,4 @@
-import { PLATFORM_LINE, PRICES } from "@/config/site-facts";
+import { AI_LANGUAGE_COUNT, PLATFORM_LINE, PRICES, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
 import Image from "next/image";
 import { CtaBand } from "@/components/home/cta-band";
 import { IconDownload, IconMail } from "@/components/icons";
@@ -28,8 +28,8 @@ export const metadata = pageMetadata({
 
 /** The one-line description is the canonical definition (src/config/site.ts), said the same way everywhere. */
 const oneLine = site.definition;
-const short = `GrowX is the all-in-one X (Twitter) growth tool for Chrome. It follows people likely to follow you back at a safe, human pace, schedules posts and threads for your best times, writes with an AI that runs on your own computer, and shows which posts bring followers and who unfollowed you. Free plan forever, with a ${TRIAL_DAYS}-day Premium trial and no credit card.`;
-const long = `GrowX is an independent Chrome extension, built by ${site.author}, that brings the daily work of growing an X (Twitter) account into one dashboard. Its smart auto follow reads the newest followers of accounts in your niche, scores every candidate for follow-back likelihood and follows one account at a time with random delays, breaks, rolling caps and an automatic slow-down after any warning from X. A post and thread scheduler with queue slots and a best-time heat map keeps you posting consistently; the GrowX AI writer suggests ideas, hooks and threads using the AI model built into Chrome, so drafts never leave your computer. Analytics shows who followed you back after GrowX followed them, a Growth Score from your own numbers, every post's numbers, the topics and formats that work, and who followed or unfollowed you, while the AI Reply Assistant surfaces fresh posts in your niche to reply to early and, with Premium, drafts replies you approve, also through tone buttons beside X's own reply box. GrowX works inside your own signed-in x.com session and never asks for your X password. The free plan stays free; Premium starts at ${PRICES.monthly} for 30 days, with a ${TRIAL_DAYS}-day free trial.`;
+const short = `GrowX is the all-in-one X (Twitter) growth tool for Chrome. It follows people likely to follow you back at a safe, human pace, schedules posts and threads for your best times, writes in your own voice with an AI that runs on your computer by default, and shows which posts bring followers and who unfollowed you. Free plan forever, with a ${TRIAL_DAYS}-day Premium trial and no credit card.`;
+const long = `GrowX is an independent Chrome extension, built by ${site.author}, that brings the daily work of growing an X (Twitter) account into one dashboard. Its smart auto follow reads the newest followers of accounts in your niche, scores every candidate for follow-back likelihood and follows one account at a time with random delays, breaks, rolling caps and an automatic slow-down after any warning from X. A post and thread scheduler with queue slots and a best-time heat map keeps you posting consistently; the GrowX AI writer suggests ideas, hooks and threads in your own voice and language, by default with the AI model built into Chrome, so nothing leaves your computer unless you pick OpenAI with your own key. Analytics shows who followed you back after GrowX followed them, a Growth Score from your own numbers, every post's numbers, the topics and formats that work, and who followed or unfollowed you, while the AI Reply Assistant surfaces fresh posts in your niche to reply to early and, with Premium, drafts replies you approve, also through tone buttons beside X's own reply box. GrowX works inside your own signed-in x.com session and never asks for your X password. The free plan stays free; Premium starts at ${PRICES.monthly} for 30 days, with a ${TRIAL_DAYS}-day free trial.`;
 
 const shots = [
   { src: "/screens/overview-251.webp", name: "Dashboard and popup" },
@@ -81,7 +81,7 @@ export default function PressPage() {
           <CwsLink campaign="press" content="inline-cta" className={linkCls}>
             {site.name}: {site.tagline}
           </CwsLink>{" "}
-          (extension ID <code className="font-mono text-xs">{CWS_ID}</code>)
+          (extension ID <code className="break-all font-mono text-xs">{CWS_ID}</code>)
         </>
       ),
     },
@@ -100,6 +100,7 @@ export default function PressPage() {
       ),
     },
     { label: "How the AI works", value: "GrowX AI (Premium) runs on your computer with the AI model built into Chrome by default, with no API key. You can pick OpenAI with your own API key instead. Drafts are never sent to GrowX." },
+    { label: "AI languages", value: `GrowX AI writes posts and replies in ${AI_LANGUAGE_COUNT} languages, and the 52 free post templates come in ${TEMPLATE_LANGUAGE_COUNT}.` },
     { label: "Privacy", value: <>GrowX works inside the x.com tab you are already signed in to and never asks for your X password. Your queue, history and analytics stay in your browser. <Link href="/privacy" className={linkCls}>Privacy policy</Link></> },
     { label: "Safety", value: "A human pace: random delays, breaks, hourly and daily caps, a slow-down after any warning from X and an emergency stop. Safety is never paywalled. No tool can promise zero risk." },
     { label: "Support", value: <a href={`mailto:${site.supportEmail}`} className={linkCls}>{site.supportEmail}</a> },

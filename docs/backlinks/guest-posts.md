@@ -225,13 +225,13 @@ scheduler avoids that, and for some people it is the better choice. Saying so bu
 
 ### 5. On-device AI is private by default, and it must fail gracefully
 
-The AI writer uses the model built into Chrome, so it runs on the user's own computer. There is no API key to manage, no per-request bill
-and no draft sent to me. That let me offer AI writing without building a data pipeline I would then have to secure.
+By default the AI writer uses the model built into Chrome, so it runs on the user's own computer. There is no API key to manage, no
+per-request bill and no draft sent to me. (People who want a stronger model can add their own OpenAI key; those requests go to OpenAI.) That let me offer AI writing without building a data pipeline I would then have to secure.
 
 It does need a recent desktop Chrome with enough memory and disk space, and Chrome downloads the model once. When the model is unavailable,
 the buttons fall back to templates and a plain thread splitter. Degrading quietly beats showing an error.
 
-The writer is also designed not to invent facts. When a draft needs a number or a name, it leaves a {placeholder} for the user to fill in.
+The writer is also designed not to invent facts. When a real detail would make the post, it can leave one {placeholder} for the user to fill in.
 Fluency is not accuracy.
 
 ### 6. Use machine learning only when it earns its place

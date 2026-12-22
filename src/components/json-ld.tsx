@@ -3,7 +3,17 @@ import { site } from "@/config/site";
 import { CURRENT_VERSION, LANGUAGES } from "@/content/releases";
 import { CWS_URL } from "@/lib/cws";
 import { plainText } from "@/lib/plain-text";
-import { BROWSERS, EDGE_STORE_URL, HAS_EDGE, OPERATING_SYSTEM, SOFTWARE_REQUIREMENTS, SOURCEFORGE_URL } from "@/config/site-facts";
+import {
+  AI_LANGUAGE_COUNT,
+  APP_LANGUAGE_COUNT,
+  BROWSERS,
+  EDGE_STORE_URL,
+  HAS_EDGE,
+  OPERATING_SYSTEM,
+  SOFTWARE_REQUIREMENTS,
+  SOURCEFORGE_URL,
+  TEMPLATE_LANGUAGE_COUNT,
+} from "@/config/site-facts";
 
 /** Serialises structured data safely for an inline <script> (escapes "<" so content can't close the tag). */
 export function serializeJsonLd(data: unknown): string {
@@ -196,7 +206,8 @@ export const softwareLd = {
     "Tweet scheduler: posts, threads and polls with queue slots, a calendar, CSV bulk import and the best time to post",
     "Analytics: post numbers, who followed back, a Growth Score, an AI Growth Coach and Audience quality",
     "AI replies: the AI Reply Assistant finds fresh posts to reply to early and drafts replies you approve, plus AI reply buttons on X",
-    "AI writer: GrowX AI writes posts and threads on your computer with the AI model built into Chrome, or with OpenAI and your own API key",
+    "AI writer: GrowX AI writes posts and threads in your own voice, on your computer with the AI model built into Chrome, or with OpenAI and your own API key",
+    `Languages: AI posts and replies in ${AI_LANGUAGE_COUNT} languages, 52 post templates in ${TEMPLATE_LANGUAGE_COUNT} languages and an interface in ${APP_LANGUAGE_COUNT} languages`,
     "Auto follow back: follows back people who follow you, one at a time and inside your daily follow limit, turned on in Settings",
     "New follower DM: sends your own welcome message to people who follow you, one at a time, turned on in Settings",
     "All Tools: eleven tools in one place, including an account watcher, a mention monitor, followers cleanup, delete old posts, an export center and a giveaway picker",

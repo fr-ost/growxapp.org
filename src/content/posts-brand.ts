@@ -209,7 +209,7 @@ export const brandPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-20",
+    dateModified: "2026-12-22",
     readMinutes: 7,
     related: ["how-to-write-a-twitter-thread", "tweet-ideas", "twitter-content-calendar"],
     takeaways: [
@@ -312,7 +312,7 @@ export const brandPosts: Post[] = [
           ul(
             "**A thread splitter.** The free [Twitter thread maker](/tools/twitter-thread-maker) takes pasted text and splits it into numbered posts that each fit 280 characters, cutting at natural breaks. Add a line with just `---` wherever you want a new post to start. No sign-up needed.",
             "**Thread it in GrowX.** The GrowX composer has a **Thread it** button that splits a long draft into parts that fit X's character counting, right where you schedule the thread.",
-            "**GrowX AI (Premium).** With the [AI writer](/features/ai-tweet-writer), Thread it can also help shape a long draft into a thread, and Write, Improve and Hooks help you rework a paragraph into a post. By default it runs on your own computer with the AI model built into Chrome, so no API key is needed; you can also pick OpenAI with your own API key. Nothing is sent to GrowX either way. It uses your niche and voice settings, and leaves {placeholders} instead of inventing facts.",
+            "**GrowX AI (Premium).** With the [AI writer](/features/ai-tweet-writer), Thread it can also help shape a long draft into a thread, and Write, Improve and Hooks help you rework a paragraph into a post. By default it runs on your own computer with the AI model built into Chrome, so no API key is needed; you can also pick OpenAI with your own API key. Nothing is sent to GrowX either way. It uses your niche and voice settings and the style of your own posts, and is built not to make up facts.",
           ),
           note("Whatever tool you use, read every part before it goes out. A splitter cuts text to fit the limit, but only you can tell whether each part reads well on its own. If Chrome's built-in model is not available on your computer and you have not added an OpenAI key, GrowX's AI buttons fall back to templates and the plain thread splitter; the [AI tweet writer page](/features/ai-tweet-writer) explains the requirements."),
         ],
@@ -542,7 +542,7 @@ export const brandPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-28",
+    dateModified: "2026-12-22",
     readMinutes: 6,
     related: ["how-to-get-more-followers-on-twitter", "twitter-bio-ideas", "twitter-reply-strategy"],
     sections: [
@@ -590,7 +590,7 @@ export const brandPosts: Post[] = [
             "Turn that into a short list of rules: words you use, words you avoid, emoji or none, how you open and close a post.",
             "Read every new draft against the list before you publish.",
           ),
-          p("Writing your voice down also helps if you use AI. [GrowX AI](/features/ai-tweet-writer) (Premium) uses your **niche and voice settings** when it writes, improves posts or suggests hooks, so drafts start closer to how you sound. It runs on your own computer using the AI model built into Chrome, and it leaves {placeholders} instead of inventing facts, so the real details and the final edit stay with you."),
+          p("Writing your voice down also helps if you use AI. [GrowX AI](/features/ai-tweet-writer) (Premium) uses your **niche and voice settings** when it writes, improves posts or suggests hooks, so drafts start closer to how you sound. Its **Write like me** switch also picks up the rhythm and words of posts you wrote yourself. By default it runs on your own computer using the AI model built into Chrome. The real details and the final edit stay with you."),
         ],
       },
       {
@@ -712,7 +712,7 @@ export const brandPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-20",
+    dateModified: "2026-12-22",
     readMinutes: 6,
     related: ["personal-branding-on-twitter", "how-to-write-a-twitter-thread", "first-1000-followers-on-x"],
     takeaways: [
@@ -794,17 +794,17 @@ export const brandPosts: Post[] = [
         id: "templates",
         heading: "Build in public templates in GrowX",
         blocks: [
-          p("GrowX, a Chrome extension for growing on X, includes a **Build in public** category among its 52 post templates, alongside hooks, threads, lists, stories, lessons, questions and announcements. Its four build-in-public templates cover the most common formats: **Weekly update**, **Milestone**, **Numbers** and **Feature shipped**. The weekly update follows this structure (the template itself adds a small emoji to the metric and status lines):"),
+          p("GrowX, a Chrome extension for growing on X, includes a **Build in public** category among its 52 post templates, alongside hooks, threads, lists, stories, lessons, questions and announcements. Its four build-in-public templates cover the most common formats: **Weekly update**, **Milestone**, **The real numbers** and **Feature shipped**. The weekly update follows this structure:"),
           ul(
             "Week {week} of building {project}:",
-            "{metric1}",
-            "{metric2}",
+            "{number1}",
+            "{number2}",
             "Shipped: {shipped}",
-            "Struggle: {struggle}",
+            "Stuck on: {struggle}",
             "Next week: {next}",
           ),
           p("You fill in the {placeholders}, and you can save your own variations as templates so a weekly update takes minutes. The same 52 templates are free to browse in the [tweet templates](/tools/tweet-templates) library on this site."),
-          p("If you use GrowX AI (Premium), it can turn rough notes into a draft update in your voice, on your own computer by default or with OpenAI and your own API key. It leaves {placeholders} for numbers instead of inventing them, which matters when the whole point of building in public is honesty."),
+          p("If you use GrowX AI (Premium), it can turn rough notes into a draft update in your voice, on your own computer by default or with OpenAI and your own API key. It is built not to invent numbers, which matters when the whole point of building in public is honesty. Put your real ones in, and check the draft before you post it."),
         ],
       },
       {

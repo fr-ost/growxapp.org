@@ -219,7 +219,7 @@ export const round5Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-12-22",
     readMinutes: 9,
     related: ["how-to-write-a-twitter-thread", "tweet-ideas", "how-to-go-viral-on-twitter"],
     sections: [
@@ -402,7 +402,7 @@ export const round5Posts: Post[] = [
         heading: "Hooks in GrowX: templates and GrowX AI",
         blocks: [
           p("You don't have to start from a blank line. The free [52 tweet templates](/tools/tweet-templates) on this site include a **Hooks** category with eight opening-line formats, next to threads, lists, stories, lessons, questions and more. The same 52 templates are built into the GrowX composer, where you can also save your own."),
-          p("With Premium, the **Hooks** button in [GrowX AI](/features/ai-tweet-writer) suggests several opening lines for the post you are writing, using your niche and voice settings. It runs on your own computer with the AI model built into Chrome, so your drafts are not sent to GrowX and there is no API key. It doesn't invent facts: where a detail is needed, it leaves a {placeholder} for you to fill in. If Chrome's model isn't available on your computer, the AI buttons fall back to templates."),
+          p("With Premium, the **Hooks** button in [GrowX AI](/features/ai-tweet-writer) suggests several opening lines for the post you are writing, using your niche and voice settings. By default it runs on your own computer with the AI model built into Chrome and needs no API key, and your drafts are never sent to GrowX. It is built not to make up facts, and where a detail only you know would make the post it may leave a {placeholder} for you to fill in. If no AI is available on your computer, the buttons fall back to templates."),
           p(TRY),
         ],
       },
@@ -411,7 +411,7 @@ export const round5Posts: Post[] = [
       { q: "What is a hook on Twitter?", a: "The opening line of a post, or the first post of a thread: the part readers see before deciding whether to keep reading. A good hook makes a specific promise that the rest of the post keeps." },
       { q: "How long should a tweet hook be?", a: "Usually one line, or two short ones. Cut anything that doesn't change the meaning, and on long posts make sure the promise comes before the Show more cut." },
       { q: "Do hook formulas still work if everyone uses them?", a: "The structure works; generic filler doesn't. Fill each formula with specific details from your own experience so the post couldn't have been written by anyone else." },
-      { q: "Can GrowX write hooks for me?", a: "GrowX AI (Premium) has a Hooks button that suggests several opening lines on your own computer, using Chrome's built-in AI model. The free plan includes the 52 templates, eight of them hook formats." },
+      { q: "Can GrowX write hooks for me?", a: "GrowX AI (Premium) has a Hooks button that suggests several opening lines, on your own computer by default, using Chrome's built-in AI model. The free plan includes the 52 templates, eight of them hook formats." },
     ],
   },
   {
@@ -582,7 +582,7 @@ export const round5Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-22",
     readMinutes: 8,
     related: ["best-twitter-growth-tools", "twitter-analytics-tools", "typefully-vs-tweet-hunter"],
     sections: [
@@ -603,7 +603,7 @@ export const round5Posts: Post[] = [
           ul(
             "**Grow**: [smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche and ranks everyone else by a follow-back score from 1 to 99, with the Slow pace (about 100 a day) on the free plan. [List follow](/features/twitter-list-follow) follows exactly the accounts on your own list.",
             "**AI Creator Studio**: a [post scheduler](/features/twitter-post-scheduler) for posts and threads with queue slots, a best-time-to-post heat map, a calendar, drafts and 52 templates.",
-            "**GrowX AI (Premium)**: Write, Improve, Hooks, Thread it and AI replies, on your own computer with Chrome's built-in AI model.",
+            "**GrowX AI (Premium)**: Write, Improve, Hooks, Thread it and AI replies in 54 languages, on your own computer by default with Chrome's built-in AI model.",
             "**AI Reply Assistant** (in AI Creator Studio): [fresh posts](/features/twitter-reply-targets) so you can reply early. Likes and replies are only sent when you press the button, and the only direct message GrowX sends is your own welcome to new followers, if you turn on [New follower DM](/features/twitter-auto-dm).",
             "**Analytics**: who followed back, a Growth Score, post analytics, what works, top fans and a daily [unfollower tracker](/features/twitter-unfollower-tracker).",
             "**Cleanup**: find accounts that don't follow back or are inactive and unfollow them at a safe pace.",
@@ -636,7 +636,7 @@ export const round5Posts: Post[] = [
             "**What it costs to run.** Some need your own API key or charge per use.",
             "**Whether it posts for you.** Replies that a tool writes and sends without your review tend to sound generic, and automated replies can run against X's automation rules.",
           ),
-          p("GrowX AI takes a different approach: it runs on your computer using the AI model built into Chrome, needs no API key and sends nothing to GrowX. It never posts by itself; you edit and send. See the [GrowX AI writer](/features/ai-tweet-writer)."),
+          p("GrowX AI takes a different approach: by default it runs on your computer using the AI model built into Chrome, needs no API key and sends nothing to GrowX. It never posts by itself; you edit and send. See the [GrowX AI writer](/features/ai-tweet-writer)."),
         ],
       },
       {

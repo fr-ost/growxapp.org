@@ -28,10 +28,11 @@ export const MANUAL_COMPARISONS: Record<FeatureSlug, ManualComparisonRow[]> = {
     { task: "Reuse your best posts", byHand: "Remember them and post them again.", growx: "Evergreen recycling posts them again every N days with rotating variants (Premium)." },
   ],
   "ai-tweet-writer": [
-    { task: "Start from a blank page", byHand: "Wait for an idea, then draft and redraft.", growx: "Write and Improve turn an idea or a rough draft into a post in the tone you set (Premium)." },
+    { task: "Start from a blank page", byHand: "Wait for an idea, then draft and redraft.", growx: "Write and Improve turn an idea or a rough draft into a post that follows your own style (Premium)." },
     { task: "Write a strong opening", byHand: "Try a few first lines on your own.", growx: "Hooks gives several opening lines for the same idea." },
     { task: "Turn notes into a thread", byHand: "Split the text and count characters yourself.", growx: "Thread it turns notes into a numbered thread that fits X's character rules (free without AI)." },
-    { task: "Keep drafts private", byHand: "Your drafts stay with you.", growx: "GrowX AI runs on your computer with the model built into Chrome: no API key, nothing sent to GrowX." },
+    { task: "Post in another language", byHand: "Translate it yourself and hope it sounds natural.", growx: "Pick one of 54 languages and GrowX AI writes in it (Premium). The 52 free templates come in 22." },
+    { task: "Keep drafts private", byHand: "Your drafts stay with you.", growx: "By default GrowX AI runs on your computer with the model built into Chrome: no API key, nothing sent to GrowX." },
   ],
   "twitter-analytics": [
     { task: "See how posts did", byHand: "Open each post's numbers on X, one at a time.", growx: "Views, likes, reposts, replies, bookmarks and engagement rate for your recent posts in one place." },
@@ -53,7 +54,7 @@ export const MANUAL_COMPARISONS: Record<FeatureSlug, ManualComparisonRow[]> = {
   ],
   "twitter-reply-targets": [
     { task: "Find fresh posts to reply to", byHand: "Refresh timelines and hope you are early.", growx: "Posts younger than 120 minutes from your sources, VIPs and accounts you add, ranked by freshness." },
-    { task: "Write the reply", byHand: "Write each one from scratch.", growx: "GrowX AI drafts a reply in your tone and length (Premium). You approve every one." },
+    { task: "Write the reply", byHand: "Write each one from scratch.", growx: "GrowX AI drafts a reply that fits the post, in your tone and the post's own language (Premium). You approve every one." },
     { task: "Avoid weak replies", byHand: "Check each reply yourself.", growx: "No repeat of a reply from the last 14 days, no placeholders, nothing over 280 characters, a warning on generic text." },
     { task: "Stay in control", byHand: "You press Reply.", growx: "Nothing goes out until you press the button. GrowX never replies by itself." },
   ],
@@ -101,9 +102,10 @@ export const SAFETY: Record<FeatureSlug, SafetyBlock> = {
   "ai-tweet-writer": {
     question: "Is the GrowX AI writer safe to use?",
     points: [
-      "Runs on your computer with the AI model built into Chrome: no API key, and nothing is sent to GrowX.",
+      "Runs on your computer by default, with the AI model built into Chrome: no API key, and nothing is sent to GrowX. OpenAI gets a request only if you pick it and add your own key.",
+      "Write like me takes a few of your own posts as examples. With on-device AI they stay on your computer. With OpenAI up to 6 are sent along, and one switch in Settings turns that off.",
       "Never posts by itself. It fills the composer or drafts replies, and you decide what to post.",
-      "Where a post needs a number, name or result it cannot know, it writes a `{placeholder}` for you to fill in.",
+      "Built not to make up facts: where a detail only you know would make the post, it may leave one `{placeholder}` for you to fill in. No AI is right every time, so read a draft before you post it.",
       "Needs a recent desktop Chrome with room for the built-in model. Without it, the AI buttons fall back to templates and the thread splitter.",
       "GrowX AI is part of Premium. The 52 templates and the plain Thread it splitter are free.",
     ],
@@ -143,7 +145,7 @@ export const SAFETY: Record<FeatureSlug, SafetyBlock> = {
       "You approve every reply. GrowX never replies by itself.",
       "Approved replies go out one at a time, 45 to 90 seconds apart, up to 10 at once and 80 a day. GrowX stops by itself when X asks for a break.",
       "Each reply is checked first: no repeat of a reply from the last 14 days, no placeholders left, nothing over 280 characters, and a warning on generic text.",
-      "AI drafts (Premium) are written on your computer with the AI model built into Chrome.",
+      "AI drafts (Premium) are written on your computer by default, with the AI model built into Chrome, or by OpenAI with your own API key if you pick it.",
     ],
   },
   "twitter-list-follow": {

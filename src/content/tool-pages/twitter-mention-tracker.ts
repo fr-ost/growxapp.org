@@ -79,7 +79,7 @@ export const page: JobPage = {
       heading: "Reply yourself, at the right moment",
       paragraphs: [
         "The monitor finds posts. It never replies, likes or posts for you. When a match deserves an answer, open it on X and reply yourself. A quick, helpful reply to someone asking about your product or your topic often does more than another post of your own, and the [reply strategy guide](/blog/twitter-reply-strategy) shows how to do it well.",
-        "On Premium, GrowX AI can draft the reply on your computer: with the [AI reply buttons](/features/x-reply-buttons) beside X's own reply box, or in the [AI Reply Assistant](/features/twitter-reply-targets) for fresh posts in your niche. You read and approve every reply, and you can edit it first.",
+        "On Premium, GrowX AI can draft the reply, on your computer by default: with the [AI reply buttons](/features/x-reply-buttons) beside X's own reply box, or in the [AI Reply Assistant](/features/twitter-reply-targets) for fresh posts in your niche. You read and approve every reply, and you can edit it first.",
       ],
     },
     {

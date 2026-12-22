@@ -100,7 +100,7 @@ export const page: JobPage = {
     {
       heading: "Hashtag ideas from your own best posts",
       paragraphs: [
-        "GrowX also suggests hashtag ideas (new in 2.6.0): up to 3 hashtags taken from your own 50 best posts by engagement, free. On Premium, with the AI setting on, [GrowX AI](/features/ai-tweet-writer) adds more ideas on your computer and falls back to the plain suggestions when Chrome's AI model isn't available.",
+        "GrowX also suggests hashtag ideas (new in 2.6.0): up to 3 hashtags taken from your own 50 best posts by engagement, free. On Premium, with the AI setting on, [GrowX AI](/features/ai-tweet-writer) adds more ideas, on your computer by default, and falls back to the plain suggestions when Chrome's AI model isn't available.",
         "Add the ones that fit to a row's text, and keep it light: one or two relevant hashtags are plenty. The [Twitter hashtags guide](/blog/twitter-hashtags-guide) explains when they help.",
       ],
     },

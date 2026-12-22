@@ -321,7 +321,7 @@ export const growthPosts: Post[] = [
     category: "Guides",
     keywords: ["best Twitter growth tools", "Twitter growth tool", "X growth tool", "best Twitter auto follow", "Twitter post scheduler", "Twitter analytics tool", "GrowX"],
     datePublished: DATE,
-    dateModified: "2026-11-27",
+    dateModified: "2026-12-22",
     readMinutes: 9,
     related: ["how-to-get-more-followers-on-twitter", "best-chrome-extensions-for-twitter", "typefully-vs-tweet-hunter"],
     sections: [
@@ -360,7 +360,7 @@ export const growthPosts: Post[] = [
         blocks: [
           p("Following brings people to your profile; posts make them stay. A growth tool that ignores content leaves half the job to you. Look for a composer that counts characters the way X does, threads, a queue and some guidance on when to post."),
           p("GrowX's **AI Creator Studio** handles posts and threads of up to 25 parts, schedules them or adds them to a queue of time slots, and shows a best-time-to-post heat map from your own data. The free plan keeps up to 10 posts waiting; Premium adds unlimited scheduling, evergreen recycling and auto-plug. See the [Twitter post scheduler](/features/twitter-post-scheduler)."),
-          p("If a tool offers AI writing, ask where the text goes. **GrowX AI** (Premium) runs on your own computer using the AI model built into Chrome, with no API key and nothing sent to GrowX, and it leaves placeholders instead of inventing facts. More on the [AI tweet writer](/features/ai-tweet-writer)."),
+          p("If a tool offers AI writing, ask where the text goes. **GrowX AI** (Premium) runs on your own computer by default, using the AI model built into Chrome, with no API key. You can pick OpenAI with your own key instead; then your request goes to OpenAI. Nothing is sent to GrowX either way. More on the [AI tweet writer](/features/ai-tweet-writer)."),
         ],
       },
       {
@@ -385,7 +385,7 @@ export const growthPosts: Post[] = [
           ul(
             "Does it ask for your X password? GrowX does not: it works inside your own signed-in x.com session and does not use X OAuth.",
             "Where are your lists, history and analytics stored? In GrowX they stay in your browser's storage. Optional Chrome sync uses Chrome's own sync storage, not a GrowX server, and the optional anonymous usage counts contain no X data and can be switched off.",
-            "Where does AI text go? GrowX AI runs on your computer, so drafts are not sent to GrowX.",
+            "Where does AI text go? GrowX AI runs on your computer by default, and drafts are never sent to GrowX. If you pick OpenAI with your own key, your requests go to OpenAI.",
           ),
           p("See the [privacy policy](/privacy) for the website's data handling."),
         ],
@@ -405,7 +405,7 @@ export const growthPosts: Post[] = [
           ul(
             `GrowX is a **Chrome extension** for desktop Chrome (version ${MIN_CHROME_VERSION} or later); it is not a mobile app.`,
             "It works while Chrome is running and you are signed in to X. A scheduled post that is more than 6 hours late because your computer was off is not posted by itself; it waits as \"missed\".",
-            "GrowX AI needs a recent desktop Chrome with enough memory and disk space. Without it, the AI buttons fall back to templates and the plain thread splitter.",
+            "GrowX AI needs a recent desktop Chrome with enough memory and disk space, or your own OpenAI key. Without either, the AI buttons fall back to templates and the plain thread splitter.",
             "It helps you write, but it does not replace having something worth saying.",
             "Results vary by niche and account, and X's rules can change.",
           ),
@@ -458,7 +458,7 @@ export const growthPosts: Post[] = [
       qa("Does GrowX need my X password?", "No. It works in your own signed-in x.com session and does not use X OAuth or store your X login."),
       qa("Does GrowX work on mobile?", `No. It is an extension for desktop Chrome (version ${MIN_CHROME_VERSION} or later) on Windows, macOS, Linux and ChromeOS.`),
       qa("How is GrowX different from a simple auto follow script?", "A simple script usually only follows. GrowX is a full X growth tool: its smart auto follow chooses who to follow with sources, filters and a follow-back score and follows at a human pace with caps and stops, and it also includes a post scheduler, an on-device AI writer (Premium), post analytics, an unfollower tracker, an AI Reply Assistant and cleanup tools."),
-      qa("Does the AI writer send my drafts to a server?", "No. GrowX AI (Premium) runs on your computer using the AI model built into Chrome, with no API key and nothing sent to GrowX. If your Chrome cannot run the model, the AI buttons fall back to templates and the plain thread splitter."),
+      qa("Does the AI writer send my drafts to a server?", "Not by default. GrowX AI (Premium) runs on your computer using the AI model built into Chrome, with no API key. If you pick OpenAI with your own key, your requests go to OpenAI. Nothing is sent to GrowX either way. If your Chrome cannot run the model and you have no key, the AI buttons fall back to templates and the plain thread splitter."),
     ],
   },
 ];

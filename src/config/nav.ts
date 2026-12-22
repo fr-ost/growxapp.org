@@ -5,7 +5,7 @@ import type { LandingSlug, PillarSlug } from "@/content/feature-slugs";
 export const featureNav: { slug: PillarSlug; label: string; blurb: string; icon: FeatureIcon }[] = [
   { slug: "twitter-auto-follow", label: "Smart auto follow", blurb: "Follow people likely to follow back, at a safe pace", icon: "target" },
   { slug: "twitter-post-scheduler", label: "Post scheduler", blurb: "Queue posts and threads for your best times", icon: "calendar" },
-  { slug: "ai-tweet-writer", label: "GrowX AI writer", blurb: "Ideas, hooks and threads, written on your computer", icon: "wand" },
+  { slug: "ai-tweet-writer", label: "GrowX AI writer", blurb: "Ideas, hooks and threads in your voice and language", icon: "wand" },
   { slug: "twitter-analytics", label: "Analytics", blurb: "Every post's numbers and your best time to post", icon: "chart" },
   { slug: "twitter-unfollower-tracker", label: "Unfollower tracker", blurb: "See who followed and who unfollowed you", icon: "users" },
   { slug: "twitter-unfollow-tool", label: "Unfollow tool", blurb: "Clean up non-followers and inactive accounts", icon: "userX" },

@@ -2,7 +2,7 @@ import { TRIAL_DAYS } from "@/config/pricing";
 import { CURRENT_VERSION } from "@/content/releases";
 import { byCard } from "@/config/payment-copy";
 import { PAYOUT_NETWORKS, REFERRAL } from "@/config/referrals";
-import { APP_LANGUAGE_COUNT, BROWSER_SUPPORT_ANSWER, PRICES, SLOT_FACTS } from "@/config/site-facts";
+import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, BROWSER_SUPPORT_ANSWER, PRICES, SLOT_FACTS, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
 
 /**
  * The /faq page: every common question in one place, grouped by topic. Answers are plain text (they are also
@@ -198,7 +198,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "How does the post scheduler work?",
-        a: "Write a post or a thread of up to 25 parts, add up to 4 images, then post now, pick a date and time, or add it to your queue slots (09:00, 13:00 and 18:30 by default). A calendar, drafts, 52 templates and a best-time-to-post heat map are built in.",
+        a: "Write a post or a thread of up to 25 parts, add up to 4 images, then post now, pick a date and time, or add it to your queue slots (09:00, 13:00 and 18:30 by default). A calendar, drafts, 52 templates in 22 languages and a best-time-to-post heat map are built in.",
         more: { href: "/features/twitter-post-scheduler", label: "Post scheduler" },
       },
       {
@@ -215,12 +215,26 @@ export const faqGroups: FaqGroup[] = [
         more: { href: "/features/ai-tweet-writer", label: "GrowX AI writer" },
       },
       {
+        q: "Which languages can GrowX AI write in?",
+        a: `${AI_LANGUAGE_COUNT} languages since version 2.6.4. GrowX AI writes a post in the language of your topic and a reply in the language of the post you answer, or always in the one you pick in Settings > AI writer. OpenAI writes them all. On-device AI writes English, Spanish, Japanese, German and French itself and uses Chrome's own translator, on your computer, for others that Chrome supports. The 52 free post templates come in ${TEMPLATE_LANGUAGE_COUNT} languages.`,
+        more: { href: "/features/ai-tweet-writer", label: "All languages" },
+      },
+      {
+        q: "Can GrowX AI write in my own style?",
+        a: "Yes. Write like me, on by default, looks at a few posts you wrote yourself and follows their rhythm, words and emoji habits. The examples come from the posts GrowX keeps on your computer for Analytics. With on-device AI they stay there. With OpenAI up to 6 are sent along with a request, and you can switch that off in Settings > AI writer.",
+        more: { href: "/features/ai-tweet-writer", label: "GrowX AI writer" },
+      },
+      {
+        q: "Do I need to change anything when OpenAI switches off its older models?",
+        a: "No, just use GrowX 2.6.4 or newer. OpenAI switches off its older gpt-4o and gpt-4.1 models on January 14, 2027. GrowX already uses the current ones, and if you had picked an older model it moves you to the successor by itself. If you use on-device AI, nothing changes for you.",
+      },
+      {
         q: "Why are the GrowX AI buttons not working?",
         a: "GrowX AI needs a recent desktop Chrome with enough memory and disk space, and Chrome downloads its built-in model once. Until the model is available, the AI buttons fall back to templates and the plain thread splitter. You can also pick OpenAI with your own API key in Settings > AI writer.",
       },
       {
         q: "What is the AI Reply Assistant?",
-        a: "A page in GrowX's AI Creator Studio: fresh posts from the accounts you watch, ranked by how fast they take off, with GrowX AI drafting a reply to each one in the tone, length and approach you pick. Premium also adds AI reply buttons beside X's own reply box. The list of fresh posts and replying by hand are free; the AI drafts are Premium.",
+        a: "A page in GrowX's AI Creator Studio: fresh posts from the accounts you watch, ranked by how fast they take off, with GrowX AI drafting a reply to each one in the tone, length, approach and language you pick. Premium also adds AI reply buttons beside X's own reply box. The list of fresh posts and replying by hand are free; the AI drafts are Premium.",
         more: { href: "/features/twitter-reply-targets", label: "AI Reply Assistant" },
       },
       {
@@ -365,7 +379,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Where is my data stored?",
-        a: "Your settings, sources, queue, posts, history and analytics are stored in your browser. GrowX does not upload your X data, and the tools in All Tools (watch lists, the mention inbox, exports) keep what they find in your browser too. Optional Chrome sync uses Chrome's own sync storage, and you can export a backup file at any time. If you pick OpenAI for GrowX AI, the text you ask about goes to OpenAI with your own key, never to GrowX.",
+        a: "Your settings, sources, queue, posts, history and analytics are stored in your browser. GrowX does not upload your X data, and the tools in All Tools (watch lists, the mention inbox, exports) keep what they find in your browser too. Optional Chrome sync uses Chrome's own sync storage, and you can export a backup file at any time. If you pick OpenAI for GrowX AI, the text you ask about and, while Write like me is on, a few of your own posts go to OpenAI with your own key, never to GrowX.",
         more: { href: "/privacy", label: "Privacy policy" },
       },
       {

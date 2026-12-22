@@ -5,6 +5,7 @@ import { getPost } from "@/content/posts";
 import { PLAN_SUMMARY } from "@/config/pricing";
 import { site } from "@/config/site";
 import {
+  AI_LANGUAGE_COUNT,
   APP_LANGUAGES_LINE,
   BROWSERS,
   CURRENT_VERSION,
@@ -15,6 +16,7 @@ import {
   SLOT_FACTS,
   SOFTWARE_REQUIREMENTS,
   STORE_NAME,
+  TEMPLATE_LANGUAGE_COUNT,
   TRIAL_DAYS,
 } from "@/config/site-facts";
 import { byCard } from "@/config/payment-copy";
@@ -76,7 +78,7 @@ export function GET() {
     "## Facts",
     `- Store name: "${STORE_NAME}". Current version ${CURRENT_VERSION}.`,
     `- Browsers: ${BROWSERS}. Requires ${SOFTWARE_REQUIREMENTS}. No mobile app.`,
-    `- ${APP_LANGUAGES_LINE}.`,
+    `- ${APP_LANGUAGES_LINE}. GrowX AI writes posts and replies in ${AI_LANGUAGE_COUNT} languages, and the 52 post templates come in ${TEMPLATE_LANGUAGE_COUNT}.`,
     `- [Chrome Web Store listing](${CWS_URL})`,
     ...(HAS_EDGE ? [`- [Microsoft Edge Add-ons listing](${EDGE_STORE_URL})`] : []),
     `- Latest release: ${latest.version} (${latest.date}), ${latest.title}. All releases: ${site.url}/whats-new`,
@@ -93,7 +95,7 @@ export function GET() {
     "",
     "## Safety and privacy",
     "- Runs in your own signed-in x.com tab. It never asks for your X password and does not use X OAuth.",
-    "- Your queue, history and analytics stay in your browser. GrowX AI runs on your computer with the AI model built into Chrome by default (no API key). You can pick OpenAI with your own API key instead; then your request goes to OpenAI. Drafts are never sent to GrowX.",
+    "- Your queue, history and analytics stay in your browser. GrowX AI runs on your computer with the AI model built into Chrome by default (no API key). You can pick OpenAI with your own API key instead; then your request goes to OpenAI, with a few of your own posts as style examples while Write like me is on. Drafts are never sent to GrowX.",
     "- Human pace: random delays, breaks, hourly and daily caps, a slow-down after any X warning and an emergency stop. Safety is never paywalled.",
     "- Replies and likes are only sent when you press the button. The only direct message GrowX sends is your own welcome to people who follow you, and only if you turn on New follower DM.",
     "- Background jobs run only while the browser is open and you are signed in to x.com; any warning from X pauses them all.",

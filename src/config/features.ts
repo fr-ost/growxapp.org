@@ -1,8 +1,8 @@
 /**
- * Features of GrowX extension v2.6.3 and the Free / Premium split (from the extension's shared/plan.js,
+ * Features of GrowX extension v2.6.4 and the Free / Premium split (from the extension's shared/plan.js,
  * shared/toolkit-limits.js and docs/PRODUCT_FACTS.md). Used by /features and the pricing comparison.
  */
-import { APP_LANGUAGE_COUNT } from "@/config/site-facts";
+import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
 import type { FeatureSlug } from "@/content/feature-slugs";
 
 export type Tier = "free" | "premium";
@@ -69,7 +69,7 @@ export const featureGroups: readonly FeatureGroup[] = [
       { id: "composer", title: "Posts, threads and images", description: "Up to 25 posts per thread and 4 images per post, with X's own character counting.", tier: "free" },
       { id: "schedule", title: "Schedule and queue slots", description: "Post now, pick a time or add to your queue. Up to 10 posts waiting at once.", tier: "free" },
       { id: "best-time", title: "Best time to post, calendar and drafts", description: "A weekly heat map from your own numbers, plus a calendar and drafts.", tier: "free" },
-      { id: "templates", title: "52 templates", description: "Hooks, threads, lists and stories to fill in, and your own templates.", tier: "free" },
+      { id: "templates", title: `52 templates in ${TEMPLATE_LANGUAGE_COUNT} languages`, description: "Hooks, threads, lists and stories to fill in, and your own templates.", tier: "free" },
       { id: "polls", title: "Polls and hashtag ideas", description: "Schedule polls (2 to 4 choices, open up to 7 days) and get up to 3 hashtags from your own best posts.", tier: "free" },
       { id: "csv-import", title: "CSV bulk scheduling", description: "Import posts, threads, images and polls from one CSV file, 10 rows at a time.", tier: "free" },
       { id: "unlimited", title: "Unlimited scheduling", description: "Keep as many posts, threads and polls in your queue as you like.", tier: "premium" },
@@ -83,12 +83,14 @@ export const featureGroups: readonly FeatureGroup[] = [
     title: "GrowX AI writer",
     summary: "Ideas, rewrites, hooks, threads and replies, written by AI on your computer or by OpenAI with your own key.",
     detail: [
-      "By default GrowX AI uses the AI model built into Chrome: private, free to run and no API key. Since 2.6.1 you can pick OpenAI instead, with your own API key, which OpenAI bills you for. Your drafts are never sent to GrowX. It writes in your voice and niche from Settings, and uses {placeholders} instead of inventing facts.",
+      "By default GrowX AI uses the AI model built into Chrome: private, free to run and no API key. Since 2.6.1 you can pick OpenAI instead, with your own API key, which OpenAI bills you for. Your drafts are never sent to GrowX. It writes in your voice and niche from Settings and is built not to make up facts.",
+      `New in 2.6.4: Write like me picks up the rhythm and words of your own posts, and GrowX AI writes in the language of your topic or of the post you answer, or in one of ${AI_LANGUAGE_COUNT} languages you pick. OpenAI writes them all; on-device AI writes English, Spanish, Japanese, German and French itself and uses Chrome's own translator for others.`,
       "When the model isn't available on a computer and no OpenAI key is set, the AI buttons fall back to templates and the plain thread splitter, so GrowX never depends on it.",
     ],
     page: "ai-tweet-writer",
     features: [
       { id: "ai-write", title: "Write, Improve, Hooks and Thread it", description: "Turn an idea or notes into posts and threads, sharpen a draft or get stronger openings.", tier: "premium" },
+      { id: "ai-voice", title: `Write like me and ${AI_LANGUAGE_COUNT} languages`, description: "GrowX AI picks up the style of your own posts and writes in the language you pick.", tier: "premium" },
       { id: "ai-summary", title: "Weekly summary", description: "A written summary of your week from GrowX AI.", tier: "premium" },
       { id: "ai-engine", title: "On-device AI or OpenAI", description: "On-device AI by default, with no API key, or OpenAI with your own API key, billed by OpenAI.", tier: "premium" },
     ],
@@ -98,14 +100,15 @@ export const featureGroups: readonly FeatureGroup[] = [
     title: "AI Creator Studio: AI Reply Assistant and people",
     summary: "Fresh posts from the accounts you care about, ranked so you can reply early, with GrowX AI drafting replies you approve.",
     detail: [
-      "The AI Reply Assistant collects new posts from your sources, VIPs and anyone you add, ranked by how fresh they are and how fast they take off. Reply and like by hand for free; with Premium, GrowX AI drafts a reply to each post in your tone, on your computer or with OpenAI and your own key.",
-      "New in 2.5.0: AI reply buttons right beside X's own reply box. You read and approve every reply; GrowX never replies by itself. Since 2.5.1 the AI Reply Assistant and People live in AI Creator Studio, next to the composer and the queue.",
+      "The AI Reply Assistant collects new posts from your sources, VIPs and anyone you add, ranked by how fresh they are and how fast they take off. Reply and like by hand for free; with Premium, GrowX AI drafts a reply to each post in your tone and the post's own language, on your computer or with OpenAI and your own key.",
+      "New in 2.6.4: GrowX AI works out what a post is before it answers. A question gets an answer, a joke gets played along with and good news gets a kind word.",
+      "AI reply buttons also sit right beside X's own reply box. You read and approve every reply; GrowX never replies by itself. The AI Reply Assistant and People live in AI Creator Studio, next to the composer and the queue.",
     ],
     page: "twitter-reply-targets",
     features: [
       { id: "targets", title: "Fresh posts to reply to", description: "Ranked by freshness and momentum, with reply and like buttons you press yourself.", tier: "free" },
       { id: "people", title: "People list", description: "Tags, notes, VIPs, mutuals and fans you don't follow back yet.", tier: "free" },
-      { id: "ai-reply", title: "AI Reply Assistant", description: "GrowX AI drafts a reply to each fresh post in your tone; approve several and they go out one at a time (up to 80 a day).", tier: "premium" },
+      { id: "ai-reply", title: "AI Reply Assistant", description: "GrowX AI drafts a reply to each fresh post in your tone and the post's language; approve several and they go out one at a time (up to 80 a day).", tier: "premium" },
       { id: "ai-reply-x", title: "AI reply buttons on X", description: "Tone buttons beside X's own reply box write a reply into it; you press X's Reply.", tier: "premium" },
       { id: "vip-alerts", title: "VIP alerts", description: "A notification the moment someone on your VIP list posts.", tier: "premium" },
     ],
@@ -130,7 +133,7 @@ export const featureGroups: readonly FeatureGroup[] = [
       { id: "goals", title: "Goals, streaks and milestones", description: "Daily goals for posts, replies and new followers, plus a growth chart.", tier: "free" },
       { id: "full-analytics", title: "Full analytics and weekly report", description: "Every post's numbers over time, which posts brought followers and a weekly report.", tier: "premium" },
       { id: "full-tracker", title: "Full follower history and quality", description: "Unlimited history, one-click unfollow back, and real / inactive / likely bot analysis.", tier: "premium" },
-      { id: "ai-plan", title: "This week's plan from GrowX AI", description: "The AI Growth Coach asks GrowX AI for a short plan from your numbers, on your computer.", tier: "premium" },
+      { id: "ai-plan", title: "This week's plan from GrowX AI", description: "The AI Growth Coach asks GrowX AI for a short plan from your numbers, on your computer by default.", tier: "premium" },
       { id: "segments", title: "Segments you can act on", description: "Save any number of audience segments and act on one: follow back, add to an X List, tag or clean up.", tier: "premium" },
     ],
   },

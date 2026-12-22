@@ -77,13 +77,37 @@ export default function PrivacyPage() {
         your email or password, tokens, cookies, links or the pages you visit. Until you answer, feature-usage events wait on your computer only
         (at most 3 days); &ldquo;No thanks&rdquo; deletes them unsent. Turning either setting off stops sending and deletes anything waiting.
       </p>
-      <h2>GrowX AI with OpenAI (optional, since version 2.6.1)</h2>
+      <h2 id="growx-ai">GrowX AI: on your computer by default, OpenAI only if you choose it</h2>
       <p>
-        By default GrowX AI uses the AI model built into the browser, on your computer, and sends nothing anywhere. If you choose OpenAI in the
-        extension&apos;s Settings and add your own OpenAI API key, each request you start goes from the extension straight to OpenAI
-        (api.openai.com) with your key: the topic or text you asked about, the post you are replying to, and your niche and voice settings.
-        OpenAI handles it under its own terms and privacy policy and bills your OpenAI account. None of it goes to GrowX or this website. Your key
-        stays in the extension&apos;s own storage on your computer, is only sent to OpenAI, and is never synced or included in a backup.
+        By default GrowX AI runs on your computer, using the AI model built into the browser. What you write, the posts you ask it to answer and
+        what it writes back never leave your computer through GrowX, and there is no API key and no AI server. For a language the model does not
+        know, your browser&apos;s own translator turns the text into English and the answer back, also on your computer. Your browser downloads the
+        model, and the translator for a language, once when you choose to. That download is between you and your browser&apos;s maker.
+      </p>
+      <p>
+        OpenAI is used only if you pick it in the extension&apos;s Settings and add your own OpenAI API key (possible since version 2.6.1). Then each
+        request you start goes from the extension straight to OpenAI (api.openai.com) with your key. Depending on what you ask for, it contains:
+      </p>
+      <ul>
+        <li>the topic or text you asked about;</li>
+        <li>your niche and voice from Settings, AI writer;</li>
+        <li>
+          for a reply: the post you are replying to, its author&apos;s username, the post it quotes or answers, links to its pictures on X&apos;s
+          image server (OpenAI opens them there), and the replies you sent recently and the drafts you passed over, so that GrowX AI does not
+          repeat itself;
+        </li>
+        <li>
+          while <strong>Write like me</strong> is on (since version 2.6.4, on by default): up to 6 posts or replies you wrote yourself on the X
+          account you are using, as examples of how you write. GrowX already keeps your posts on your computer for Analytics. Turn the switch off in
+          Settings, AI writer and none are sent;
+        </li>
+        <li>for the weekly summary and the AI Growth Coach: only your numbers.</li>
+      </ul>
+      <p>
+        The extension asks OpenAI not to store these requests. OpenAI handles them under its own terms and privacy policy and bills your OpenAI
+        account. None of it goes to GrowX or this website. When you save a key, the extension checks it with OpenAI first. Your key stays in the
+        extension&apos;s own storage on your computer, is only sent to OpenAI, and is never synced, included in a backup or part of the usage data
+        above.
       </p>
       <h2>New follower DM and Auto follow back (since versions 2.6.2 and 2.6.3)</h2>
       <p>

@@ -537,7 +537,7 @@ export const strategyPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-20",
+    dateModified: "2026-12-22",
     readMinutes: 6,
     related: ["how-to-write-a-twitter-thread", "twitter-hooks", "how-often-to-post-on-twitter"],
     takeaways: [
@@ -717,8 +717,8 @@ export const strategyPosts: Post[] = [
         blocks: [
           p("GrowX keeps your ideas next to the tools that publish them, in the **AI Creator Studio** of its dashboard:"),
           ul(
-            "**52 built-in templates** for hooks, threads, lists, stories and more, plus your own templates for structures you reuse.",
-            "**GrowX AI** (Premium) drafts a post from a topic, suggests alternative hooks, improves a draft and shapes long drafts into threads. By default it runs on your computer with the AI model built into Chrome; you can also pick OpenAI with your own API key. Nothing is sent to GrowX either way, and it uses {placeholders} instead of inventing facts. See the [AI tweet writer](/features/ai-tweet-writer) page.",
+            "**52 built-in templates** in 22 languages for hooks, threads, lists, stories and more, plus your own templates for structures you reuse.",
+            "**GrowX AI** (Premium) drafts a post from a topic, suggests alternative hooks, improves a draft and shapes long drafts into threads. By default it runs on your computer with the AI model built into Chrome; you can also pick OpenAI with your own API key. Nothing is sent to GrowX either way. It follows the style of your own posts and is built not to make up facts. See the [AI tweet writer](/features/ai-tweet-writer) page.",
             "**Drafts** for half-finished ideas, and a **calendar** to see the week at a glance.",
             "**Queue slots** in the [post scheduler](/features/twitter-post-scheduler): add a post and it goes out in the next free slot. The free plan keeps up to 10 posts waiting at once; Premium is unlimited.",
           ),
@@ -748,7 +748,7 @@ export const strategyPosts: Post[] = [
       },
       {
         q: "Can AI give me tweet ideas?",
-        a: "Yes. GrowX AI (Premium) can draft posts, suggest hooks and turn notes into threads, on your own computer by default or with OpenAI and your own API key, using placeholders instead of inventing facts. Edit every draft before you post it.",
+        a: "Yes. GrowX AI (Premium) can draft posts, suggest hooks and turn notes into threads, on your own computer by default or with OpenAI and your own API key. Ask again and you get new ideas, not the same ones. Edit every draft before you post it.",
       },
       {
         q: "Which type of tweet gets the most engagement?",

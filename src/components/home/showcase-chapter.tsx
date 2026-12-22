@@ -62,8 +62,8 @@ const chapters: Chapter[] = [
     body: "Posts and threads with images, queue slots and a calendar. GrowX learns your best time to post from your own posts and when your followers are active.",
     bullets: [
       "Post now, schedule, or add to your queue slots",
-      "52 templates and a thread splitter that counts like X does",
-      "GrowX AI writes ideas, hooks and threads on your computer (Premium)",
+      "52 templates in 22 languages and a thread splitter that counts like X does",
+      "GrowX AI writes ideas, hooks and threads in your voice and language (Premium)",
     ],
     image: "/screens/studio-251.webp",
     alt: "GrowX AI Creator Studio, Write: post composer with AI ideas, best time and queue slots (demo data)",

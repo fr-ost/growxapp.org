@@ -3,13 +3,12 @@ import { cssVars } from "../stagger";
 import { DemoFrame, demoAtoms as f, type DemoProps } from "./frame";
 import s from "./ai-draft.module.css";
 
-const LABEL = "GrowX AI drafting a post on your computer, leaving {placeholders} for the facts only you know.";
+const LABEL = "GrowX AI drafting a post on your computer, leaving a {placeholder} for the detail only you know.";
 
 const LINES = [
-  "3 things I wish I knew about {topic} before {milestone}:",
-  "1. {first lesson}",
-  "2. {second lesson}",
-  "3. {third lesson}",
+  "Shipping every Friday changed how I plan.",
+  "Monday I pick one thing. Friday it goes out.",
+  "This week's one thing: {what you shipped}",
 ];
 
 type Token = { text: string; ph: boolean; suffix: string; k: number };
@@ -26,7 +25,7 @@ const PARSED: Token[][] = (() => {
   );
 })();
 
-/** On-device AI typing a draft word by word, with {placeholder} chips for the facts only you know. */
+/** On-device AI typing a draft word by word, with a {placeholder} chip for the detail only you know (at most one per post since 2.6.4). */
 export function DemoAiDraft(props: DemoProps) {
   return (
     <DemoFrame title="GrowX AI" label={LABEL} premium tags={["On this computer"]} {...props}>

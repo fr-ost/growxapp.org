@@ -232,9 +232,9 @@ for (const l of links) {
   ok("tweet templates: all 52 listed", (await p.locator('[data-testid="template-list"] > li').count()) === 52);
   await p.click('button[aria-pressed]:has-text("Questions")');
   ok("tweet templates: category filter", (await p.locator('[data-testid="template-list"] > li').count()) === 5);
-  await p.locator('[data-testid="template-list"] > li', { hasText: "Your best advice" }).locator("button", { hasText: "Fill in" }).click();
+  await p.locator('[data-testid="template-list"] > li', { hasText: "The best advice" }).locator("button", { hasText: "Fill in" }).click();
   await p.locator('[data-testid="template-list"] input').first().fill("cold email");
-  ok("tweet templates: fill-in shows the finished post", (await p.locator('[data-testid="template-list"]').innerText()).includes("What's the best advice you've ever gotten about cold email?"));
+  ok("tweet templates: fill-in shows the finished post", (await p.locator('[data-testid="template-list"]').innerText()).includes("Best advice you ever got about cold email?"));
 
   await p.goto(BASE + "/whats-new", { waitUntil: "networkidle" });
   ok("whats-new: latest release first and 21 languages listed", (await p.locator("article").first().innerText()).includes(`v${CURRENT_VERSION}`) && (await p.locator('[data-testid="language-list"] > li').count()) === 21 && (await p.locator('[data-testid="language-list"] [lang="ar"][dir="rtl"]').count()) === 1);
