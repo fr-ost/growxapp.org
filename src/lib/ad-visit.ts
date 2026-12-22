@@ -1,3 +1,4 @@
+import { consentNow } from "@/lib/consent";
 import { withUtm } from "@/lib/cws";
 
 /**
@@ -13,6 +14,8 @@ export interface AdVisit {
 }
 
 const KEY = "gx_ad";
+/** The ad this page load came from. Memory only: it survives moving around the site, not a reload. */
+let landed: AdVisit | null = null;
 const CLICK_IDS = ["gclid", "gbraid", "wbraid"];
 const PAID_MEDIUM = /^(cpc|ppc|paid.*)$/i;
 
@@ -34,14 +37,14 @@ export function adVisitFrom(search: string): AdVisit | null {
   };
 }
 
-/** Remembers the ad this visit came from (this tab only, until it closes). */
+/** Remembers the ad this visit came from (this tab only, until it closes). It is stored only once advertising is allowed. */
 export function rememberAdVisit(search: string): void {
-  const ad = adVisitFrom(search);
-  if (!ad) return;
+  landed = adVisitFrom(search) ?? landed;
+  if (!landed || !consentNow().ads) return;
   try {
-    sessionStorage.setItem(KEY, JSON.stringify(ad));
+    sessionStorage.setItem(KEY, JSON.stringify(landed));
   } catch {
-    // storage blocked: the landing page itself still works from its own URL (currentAdVisit)
+    // storage blocked: it still works until a reload
   }
 }
 
@@ -49,6 +52,7 @@ export function rememberAdVisit(search: string): void {
 export function currentAdVisit(): AdVisit | null {
   const here = adVisitFrom(location.search);
   if (here) return here;
+  if (landed) return landed;
   try {
     const saved = JSON.parse(sessionStorage.getItem(KEY) ?? "null") as Partial<AdVisit> | null;
     return saved && typeof saved.source === "string" && typeof saved.campaign === "string" ? { source: saved.source, campaign: saved.campaign } : null;

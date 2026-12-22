@@ -3,6 +3,7 @@
 import { track } from "@vercel/analytics";
 import { useEffect } from "react";
 import { isCwsUrl } from "@/lib/cws";
+import { useConsent } from "@/components/consent/use-consent";
 import { currentAdVisit, rememberAdVisit, withAd } from "@/lib/ad-visit";
 import { isMobileDevice } from "@/lib/device";
 import { isEdgeStoreUrl } from "@/lib/edge-store";
@@ -55,11 +56,13 @@ function send(name: string, props: Props) {
  * (src/lib/cws.ts), so the page and the placement come from the link itself. It also reports visits that arrive from
  * an AI answer engine (ai_search_visit, below).
  *
- * A click on an install link also reports the Google Ads "install" conversion (once its label is set in site.ts). The
+ * A click on an install link also reports the Google Ads "install" conversion. The
  * store never tells the website that an install finished, so this counts the click, not the install. Links to the
  * reviews tab and clicks on phones and tablets, where GrowX cannot be installed, do not count.
  */
 export function SiteAnalytics() {
+  const { ads } = useConsent();
+  useEffect(() => rememberAdVisit(location.search), [ads]);
   // A visit from an AI answer engine (ChatGPT, Perplexity, Gemini, Copilot, Claude) is reported once, on the page it
   // lands on, as ai_search_visit with channel "AI search": the "AI search" channel in Vercel Analytics and Tag Manager.
   useEffect(() => {
@@ -67,7 +70,6 @@ export function SiteAnalytics() {
     if (source) send("ai_search_visit", { channel: "AI search", ai_source: source, path: location.pathname });
   }, []);
   useEffect(() => {
-    rememberAdVisit(location.search);
     const onClick = (e: MouseEvent) => {
       // auxclick also fires for the right button, which only opens a menu.
       if (e.type === "auxclick" && e.button !== 1) return;

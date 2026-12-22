@@ -137,19 +137,32 @@ export default function PrivacyPage() {
         (<a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>); your GrowX account stays, and you
         can still sign in with your email after setting a password.
       </p>
-      <h2>Cookies</h2>
+      <h2 id="cookies">Cookies</h2>
       <p>
-        The website uses strictly necessary cookies to keep you signed in. After your first sign-in with Google it also
-        sets one short-lived first-party cookie (gx_new_signup, no personal data, gone within 10 minutes) so the new
-        account can be counted like an email sign-up; it is deleted as soon as it has been read. If you open a GrowX referral link (or a GrowX page with a ref code in its address), it sets
-        gx_ref, which holds only the referral code from that link, for {REFERRAL.cookieDays} days. When you are signed in it sets gx_seen, which holds
-        up to {REFERRAL.seenMax} short one-way tokens of the GrowX accounts signed in on this browser (never an email address), for one year, so
-        that people cannot refer themselves. It also uses the Google tag (Google Ads) to
-        measure the results of our advertising, for example whether a visit from an ad led to a sign-up or a click on an install button. When you arrive from an ad, your browser remembers the ad&apos;s source and campaign name until you close the tab (session storage) and adds them to the store link you click, so we can see which ads lead to installs; they do not identify you. Google may set
-        advertising cookies and receive technical data such as your IP address, browser and the pages you visit; see{" "}
-        <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.
-        You can limit ad personalisation at <a href="https://adssettings.google.com">adssettings.google.com</a> or block
-        these cookies in your browser; the website keeps working without them.
+        <strong>Always on.</strong> The website uses strictly necessary cookies to keep you signed in, and gx_consent, which holds your cookie choice for
+        6 months. After your first sign-in with Google it also sets one short-lived first-party cookie (gx_new_signup, no personal data, gone within
+        10 minutes) so the new account can be counted like an email sign-up; it is deleted as soon as it has been read. If you open a GrowX referral link
+        (or a GrowX page with a ref code in its address), it sets gx_ref, which holds only the referral code from that link, for {REFERRAL.cookieDays} days.
+        When you are signed in it sets gx_seen, which holds up to {REFERRAL.seenMax} short one-way tokens of the GrowX accounts signed in on this browser
+        (never an email address), for one year, so that people cannot refer themselves.
+      </p>
+      <p>
+        <strong>Advertising.</strong> The Google tag (Google Ads) measures the results of our advertising, for example whether a visit from an ad led to a
+        sign-up, a purchase or a click on an install button. Google may set advertising cookies (such as _gcl_au) and receive technical data such as your
+        IP address, browser and the pages you visit; see{" "}
+        <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>. When you arrive from an
+        ad, your browser also remembers the ad&apos;s source and campaign name until you close the tab (session storage). They are added to the store link you
+        click, so we can see which ads lead to installs; they do not identify you.
+      </p>
+      <p>
+        <strong>Analytics.</strong> Vercel Web Analytics counts page visits and clicks on install buttons without cookies. Google Tag Manager loads the
+        analytics and advertising tags we use and follows your choice for each.
+      </p>
+      <p>
+        <strong>Your choice.</strong> In the European Economic Area, the United Kingdom and Switzerland, advertising and analytics stay off until you allow
+        them. To know whether to ask, the website looks at the country your connection comes from and does not store it. Elsewhere they are on unless you turn
+        them off. Everyone can change or withdraw their choice at any time with <strong>Cookie settings</strong> at the bottom of every page. You can also
+        limit ad personalisation at <a href="https://adssettings.google.com">adssettings.google.com</a>. The website works the same without these cookies.
       </p>
       <h2>Changes</h2>
       <p>We will update this policy when our practices change and show the date above.</p>

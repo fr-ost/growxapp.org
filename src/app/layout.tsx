@@ -8,7 +8,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { GoogleTag } from "@/components/google-tag";
 import { NewSignupConversion } from "@/components/new-signup-conversion";
 import { MotionRuntime } from "@/components/motion/motion-runtime";
-import { Analytics } from "@vercel/analytics/next";
+import { ConsentBanner } from "@/components/consent/consent-banner";
+import { ConsentedAnalytics } from "@/components/consent/consented-scripts";
 import { SiteAnalytics } from "@/components/site-analytics";
 import "./globals.css";
 
@@ -74,8 +75,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <GoogleTag />
         <NewSignupConversion />
         {/* Vercel Web Analytics only exists on Vercel deployments (its script is served by Vercel). */}
-        {process.env.VERCEL ? <Analytics /> : null}
+        {process.env.VERCEL ? <ConsentedAnalytics /> : null}
         <SiteAnalytics />
+        <ConsentBanner />
       </body>
     </html>
   );

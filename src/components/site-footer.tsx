@@ -5,6 +5,7 @@
  * source), but the page's RSC payload carries a reference instead of a second copy of the footer. Directory badges are
  * not in the footer: they are listed only on /featured (linked as "Featured on" in the Company column).
  */
+import { CookieSettingsButton } from "@/components/consent/consent-banner";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { IntentLink } from "@/components/ui/intent-link";
@@ -105,6 +106,7 @@ function SlimFooter() {
               {l.label}
             </Link>
           ))}
+          <CookieSettingsButton className="ft-link underline-offset-4 hover:underline" />
         </nav>
       </Container>
     </footer>
@@ -152,6 +154,11 @@ export function SiteFooter() {
                   </IntentLink>
                 </li>
               ))}
+              {c.title === "Company" ? (
+                <li>
+                  <CookieSettingsButton className="link-draw ft-link" />
+                </li>
+              ) : null}
             </ul>
           </nav>
         ))}
