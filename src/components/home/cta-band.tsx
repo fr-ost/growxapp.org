@@ -15,11 +15,14 @@ export function CtaBand({
   campaign,
   title = "Start growing on X today.",
   body = "Install GrowX for free and create your account in under a minute. Try every Premium feature for 14 days: no credit card, no commitment.",
+  signup = true,
 }: {
   /** The page, for the store link's UTM tag (see src/lib/cws.ts campaignFor). */
   campaign: string;
   title?: string;
   body?: string;
+  /** False leaves only the store button (the ad landing page). */
+  signup?: boolean;
 }) {
   return (
     <section className="py-16 sm:py-24">
@@ -43,9 +46,11 @@ export function CtaBand({
               <CwsButton campaign={campaign} content="end-cta" size="lg" data-magnetic="6">
                 <IconChrome size={20} /> Add to Chrome, free
               </CwsButton>
-              <LinkButton href="/signup" variant="white" size="lg">
-                Create free account
-              </LinkButton>
+              {signup ? (
+                <LinkButton href="/signup" variant="white" size="lg">
+                  Create free account
+                </LinkButton>
+              ) : null}
             </div>
           </div>
         </div>

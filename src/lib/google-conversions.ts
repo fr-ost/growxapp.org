@@ -11,7 +11,7 @@ declare global {
  * or when the conversion has no label. Each (kind, transactionId) is sent once per browser, and Google also
  * dedupes purchases on transaction_id.
  */
-export function trackConversion(kind: "purchase" | "signup", opts: { value?: number; currency?: string; transactionId?: string } = {}): void {
+export function trackConversion(kind: "purchase" | "signup" | "install", opts: { value?: number; currency?: string; transactionId?: string } = {}): void {
   const sendTo = site.googleConversions[kind];
   if (!sendTo || typeof window === "undefined" || typeof window.gtag !== "function") return;
   const key = `gx_conv_${kind}_${opts.transactionId ?? ""}`;

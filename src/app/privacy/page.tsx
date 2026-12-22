@@ -145,7 +145,7 @@ export default function PrivacyPage() {
         gx_ref, which holds only the referral code from that link, for {REFERRAL.cookieDays} days. When you are signed in it sets gx_seen, which holds
         up to {REFERRAL.seenMax} short one-way tokens of the GrowX accounts signed in on this browser (never an email address), for one year, so
         that people cannot refer themselves. It also uses the Google tag (Google Ads) to
-        measure the results of our advertising, for example whether a visit from an ad led to a sign-up. Google may set
+        measure the results of our advertising, for example whether a visit from an ad led to a sign-up or a click on an install button. When you arrive from an ad, your browser remembers the ad&apos;s source and campaign name until you close the tab (session storage) and adds them to the store link you click, so we can see which ads lead to installs; they do not identify you. Google may set
         advertising cookies and receive technical data such as your IP address, browser and the pages you visit; see{" "}
         <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.
         You can limit ad personalisation at <a href="https://adssettings.google.com">adssettings.google.com</a> or block

@@ -103,3 +103,6 @@ export const toolNav = [
   { href: "/tools/twitter-username-generator", label: "Username generator", blurb: "X handle ideas that fit 4 to 15 characters" },
   { href: "/tools/x-profile-checker", label: "Profile checker", blurb: "Score your X profile and get a list of fixes" },
 ] as const;
+
+/** The landing page ads point at: a plain header and footer, not indexed (src/app/get/page.tsx). */
+export const AD_LANDING_PATH = "/get";
