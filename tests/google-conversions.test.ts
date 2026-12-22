@@ -24,6 +24,13 @@ describe("trackConversion", () => {
     expect(gtag).toHaveBeenNthCalledWith(1, "event", "conversion", { send_to: "AW-18494416712/XJfkCPCv4aEdEMjO6fJE", value: 29.99, currency: "USD", transaction_id: "order-1" });
   });
 
+  it("sends the install click to its own conversion", () => {
+    const gtag = vi.fn();
+    vi.stubGlobal("window", { gtag });
+    trackConversion("install");
+    expect(gtag).toHaveBeenCalledExactlyOnceWith("event", "conversion", { send_to: "AW-18494416712/hnnyCNO48NEdEMjO6fJE" });
+  });
+
   it("sign-up stays silent until its label is configured", () => {
     const gtag = vi.fn();
     vi.stubGlobal("window", { gtag });

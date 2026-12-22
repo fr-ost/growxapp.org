@@ -156,7 +156,7 @@ Names only. Copy [`.env.example`](.env.example) to `.env.local` and fill values 
 | `NEXT_PUBLIC_GTM_ID` | no | public | Google Tag Manager container. Same production-only load. Defaults in `src/config/site.ts` |
 | `NEXT_PUBLIC_GOOGLE_ADS_PURCHASE` | no | public | Purchase conversion as `AW-ID/label`. Defaults in `src/config/site.ts` |
 | `NEXT_PUBLIC_GOOGLE_ADS_SIGNUP` | no | public | Sign-up conversion. Off until set |
-| `NEXT_PUBLIC_GOOGLE_ADS_INSTALL` | no | public | Conversion for a click on "Add to Chrome" on a computer. Off until set |
+| `NEXT_PUBLIC_GOOGLE_ADS_INSTALL` | no | public | Conversion for a click on "Add to Chrome" on a computer. Defaults in `src/config/site.ts` |
 | `BILLING_GRACE_DAYS_CARD` | no | server | Days of grace after a failed recurring card payment before reverting to Free. Default `3` (0–14) |
 | `BILLING_GRACE_DAYS_CRYPTO` | no | server | Same for crypto. Default `0` |
 | `ALLOWED_EXTENSION_ORIGINS` | for the extension | server | Comma-separated exact origins. GrowX is `chrome-extension://ofiancichfcakbdgekhcahflpoglfgbh`. Empty means no cross-origin access |

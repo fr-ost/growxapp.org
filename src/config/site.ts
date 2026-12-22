@@ -85,12 +85,12 @@ export const site = {
   googleTagId: trim(process.env.NEXT_PUBLIC_GOOGLE_TAG_ID) || "AW-18494416712",
   /** Google Tag Manager container, provided by the owner. Loaded only on the production deployment. */
   googleTagManagerId: trim(process.env.NEXT_PUBLIC_GTM_ID) || "GTM-5XNK7H8N",
-  /** Google Ads conversion actions ("AW-ID/label"). Sign-up and install click are off until their labels are provided. */
+  /** Google Ads conversion actions ("AW-ID/label"). Sign-up is off until its label is provided. */
   googleConversions: {
     purchase: trim(process.env.NEXT_PUBLIC_GOOGLE_ADS_PURCHASE) || "AW-18494416712/XJfkCPCv4aEdEMjO6fJE",
     signup: trim(process.env.NEXT_PUBLIC_GOOGLE_ADS_SIGNUP),
     /** A click on "Add to Chrome" on a computer (src/components/site-analytics.tsx). */
-    install: trim(process.env.NEXT_PUBLIC_GOOGLE_ADS_INSTALL),
+    install: trim(process.env.NEXT_PUBLIC_GOOGLE_ADS_INSTALL) || "AW-18494416712/hnnyCNO48NEdEMjO6fJE",
   },
   /** Contact channel published by the extension itself (shared/config.js). */
   telegram: [
