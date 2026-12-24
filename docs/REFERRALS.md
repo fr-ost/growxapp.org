@@ -9,10 +9,10 @@ owner asked to remove the days ("Only commission of purchases. Affiliate type").
 - the public name is "affiliate program" (/earn, footer, Terms section 7, FAQ, Privacy). Code, tables, functions, routes,
   the FAQ anchor `#referrals` and the words "referral link" and "referral code" keep their names.
 
-Migration for it: `supabase/migrations/20261224120000_affiliate_commission_only.sql` (one new column, four functions
-re-created; its header lists them). **Not applied to production yet.** Order of the rollout: the website first, the
-migration right after the deployment is live. The website works with both versions of the functions; in between, a new
-referral still counts as an old one and brings its 7 days.
+Migration for it: `supabase/migrations/20261224032650_affiliate_commission_only.sql` (one new column, four functions
+re-created; its header lists them). **Applied to production on 2026-12-24**, right after the website went live: 10
+existing referrals (4 verified, 6 pending) keep `reward_days_promised = 7`; trials, bonus days, history and balances were
+the same before and after. The website works with both versions of the functions.
 
 The design and the contract every part of the referral program follows: database, server, dashboard, admin, copy
 and tests. Five implementers (DB, lib/server, UI, admin, copy) and an E2E agent build from this file in parallel, so
