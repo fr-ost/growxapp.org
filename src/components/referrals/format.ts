@@ -1,5 +1,5 @@
 import { REFERRAL } from "@/config/referrals";
-import { TRIAL_DAYS, formatUsd } from "@/config/pricing";
+import { formatUsd } from "@/config/pricing";
 import { isReferralNoticeStatus } from "@/lib/referrals/notice";
 
 /**
@@ -40,16 +40,16 @@ export function ledgerLinePending(l: { createdOn: string; availableOn: string; p
 /** Cents with a sign for ledger lines: "+$1.49", "-$10.00". */
 export const signedUsd = (cents: number): string => `${cents < 0 ? "-" : "+"}${formatUsd(Math.abs(cents))}`;
 
-/** The late-entry deadline line, shown in the box, beside the autopilot step and above the X accounts form. */
+/** The late-entry box: what a code does (nothing for the person who enters it) and until when it can be entered. */
 export const lateEntryLine = (until: string | null): string => {
   const by = formatDeadline(until);
-  return `Enter it ${by ? `by ${by}` : `within ${REFERRAL.attachWindowDays} days of signing up`} and before you link an X account or press Start in the extension.`;
+  return `If someone invited you, enter their code ${by ? `by ${by}` : `within ${REFERRAL.attachWindowDays} days of signing up`} and before you link an X account or press Start in the extension. They earn a commission if you buy Premium. Your price stays the same.`;
 };
 
 /**
  * The one-time notice after the first activation (`?referral=<status>`); null for anything else. `referredNow` is the
  * current overview's `referred`: once the account has a referrer (a code accepted in the late-entry box after the
- * notice, or any other way), a warning that the trial is TRIAL_DAYS long is no longer true and is not shown.
+ * notice, or any other way), a warning about the refused code is out of date and is not shown.
  */
 export function activationNotice(status: unknown, lateEntryUntil: string | null, referredNow = false): { tone: "success" | "warn"; text: string } | null {
   if (!isReferralNoticeStatus(status)) return null;
@@ -57,45 +57,30 @@ export function activationNotice(status: unknown, lateEntryUntil: string | null,
   const until = formatDeadline(lateEntryUntil);
   switch (status) {
     case "attached":
-      return { tone: "success", text: `Code accepted: your Premium trial is ${REFERRAL.friendTrialDays} days.` };
+      return { tone: "success", text: "Your referral code was accepted." };
     case "invalid_code":
     case "not_found":
-      return {
-        tone: "warn",
-        text: `We couldn't find that code, so your trial is ${TRIAL_DAYS} days.${until ? ` You can enter a code below until ${until}.` : ""}`,
-      };
+      return { tone: "warn", text: `We couldn't find that referral code.${until ? ` You can enter a code below until ${until}.` : ""}` };
     case "error":
-      return { tone: "warn", text: `We couldn't apply the code right now.${until ? ` You can enter it below until ${until}.` : ""}` };
+      return { tone: "warn", text: `We couldn't apply the referral code right now.${until ? ` You can enter it below until ${until}.` : ""}` };
     default:
-      return { tone: "warn", text: `Your code could not be used for this account, so your trial is ${TRIAL_DAYS} days.` };
+      return { tone: "warn", text: "Your referral code could not be used for this account. Your trial is not affected." };
   }
 }
 
 export type FriendStatus = "pending" | "verified" | "rejected" | "canceled";
-export type FriendNote = "granted" | "partial" | "cap_reached" | "lifetime" | "referrer_deleted" | null;
 
-/** The friend list label per status and reward note. */
-export function friendStatusLabel(f: { status: FriendStatus; rewardDays: number; rewardNote: FriendNote }, capDays: number): string {
+/** The label in the list of referred people. Only a friend from before the commission-only program has reward days. */
+export function friendStatusLabel(f: { status: FriendStatus; rewardDays: number }): string {
   switch (f.status) {
     case "pending":
-      return "Signed up: waiting for them to link an X account in the GrowX extension";
+      return "Signed up";
     case "rejected":
       return "Not counted: this X account was already used with GrowX";
     case "canceled":
       return "Canceled";
     case "verified":
-      switch (f.rewardNote) {
-        case "granted":
-          return `Verified, +${f.rewardDays} days`;
-        case "partial":
-          return `Verified, +${f.rewardDays} days (${capDays}-day limit reached)`;
-        case "cap_reached":
-          return "Verified (limit reached, commission only)";
-        case "lifetime":
-          return "Verified (lifetime: commission only)";
-        default:
-          return f.rewardDays > 0 ? `Verified, +${f.rewardDays} days` : "Verified";
-      }
+      return f.rewardDays > 0 ? `Verified, +${f.rewardDays} Premium days` : "Verified";
   }
 }
 

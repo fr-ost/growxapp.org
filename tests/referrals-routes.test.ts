@@ -290,7 +290,7 @@ describe("the same-browser rule", () => {
 
     const res = await callback(new NextRequest(`${ORIGIN}/auth/callback?code=c&flow=google&next=%2Fdashboard`, { headers: { cookie: `gx_seen=${owner}; gx_ref=GX7K2Q` } }));
     expect(rpc).toHaveBeenCalledTimes(1);
-    expect(rpc).toHaveBeenCalledWith("referral_start_trial", { p_user: FRIEND, p_days: 14, p_referral_days: 21, p_code: "GX7K2Q", p_device: [owner] });
+    expect(rpc).toHaveBeenCalledWith("referral_start_trial", { p_user: FRIEND, p_days: 14, p_referral_days: 14, p_code: "GX7K2Q", p_device: [owner] });
     expect(location(res)).toBe(`${ORIGIN}/dashboard?referral=same_device`);
     // the friend's own token is now first; gx_ref is dropped once the trial started
     expect(setCookie(res, "gx_seen")).toBe(`${seenToken(FRIEND)}.${owner}`);
@@ -358,7 +358,7 @@ describe("activation paths", () => {
     jar.set("gx_ref", "GX7K2Q");
     rpc.mockResolvedValueOnce({ data: { status: "started", referral: "attached" }, error: null });
     await expect(loginAction({}, form())).rejects.toThrow("REDIRECT:/dashboard?referral=attached");
-    expect(rpc).toHaveBeenLastCalledWith("referral_start_trial", expect.objectContaining({ p_user: FRIEND, p_code: "GX7K2Q", p_referral_days: 21 }));
+    expect(rpc).toHaveBeenLastCalledWith("referral_start_trial", expect.objectContaining({ p_user: FRIEND, p_code: "GX7K2Q", p_referral_days: 14 }));
     expect(jar.has("gx_ref")).toBe(false);
     expect(jar.get("gx_seen")).toBe(seenToken(FRIEND));
 

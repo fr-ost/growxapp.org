@@ -1,9 +1,9 @@
-import { IconGift, IconSend } from "@/components/icons";
+import { IconSend, IconUsers } from "@/components/icons";
 import { CopyButton } from "@/components/tools/ui";
 import { ExternalButton } from "@/components/ui/button";
 import { Badge } from "@/components/ui/primitives";
-import { formatUsd } from "@/config/pricing";
-import { PAYOUT_NETWORKS, txExplorerUrl } from "@/config/referrals";
+import { formatUsd, getTier } from "@/config/pricing";
+import { PAYOUT_NETWORKS, commissionCents, txExplorerUrl } from "@/config/referrals";
 import { referralLink, xShareUrl } from "@/lib/referrals/share";
 import type { ReferralOverview } from "@/lib/referrals/service";
 import { BuyWithBalance } from "./buy-with-balance";
@@ -17,17 +17,18 @@ export const REFERRAL_LOAD_ERROR = "Referral details could not be loaded right n
 const statClass = "rounded-xl border border-border px-4 py-3";
 const dtClass = "text-xs font-semibold uppercase tracking-wider text-muted";
 
-/** The "Refer friends" panel body (docs/REFERRALS.md section 6). Never shows a friend's purchases or per-friend money. */
+/** The "Your affiliate link" panel body (docs/REFERRALS.md section 6). Never shows a person's purchases or per-person money. */
 export function ReferFriends({ o }: { o: ReferralOverview }) {
   const s = o.settings;
   const link = referralLink(o.code);
+  const yearly = getTier("PRO_YEARLY");
   return (
     <div className="space-y-5" data-testid="refer-friends">
       <p className="text-sm text-text-2">
-        Invite friends to GrowX. They get a longer Premium trial; you get {s.rewardDays} days of Premium for each friend who starts using the extension (up to{" "}
-        {s.capDays}) and {s.commissionBps / 100}% of what they pay for {s.commissionMonths} months.
+        Share your link. When someone signs up with it, you earn {s.commissionBps / 100}% of every payment they make in their first {s.commissionMonths} months, renewals
+        included. For example, {yearly.name} ({yearly.priceLabel}) earns you {formatUsd(commissionCents(yearly.priceCents ?? 0))}. They get the same trial and the same
+        prices as everyone else.
       </p>
-      {o.lifetime ? <p className="text-sm font-semibold text-text-2">Lifetime accounts earn commission, not days.</p> : null}
       {o.bonusPausedDays && o.bonusPausedDays > 0 ? (
         <p className="text-sm text-text-2" data-testid="bonus-paused">
           {Math.ceil(o.bonusPausedDays)} bonus days are paused while your lifetime plan is active. If the lifetime plan ends, they come back in full.
@@ -47,7 +48,9 @@ export function ReferFriends({ o }: { o: ReferralOverview }) {
             <IconSend size={15} /> Share on X
           </ExternalButton>
         </div>
-        <p className="text-xs text-muted">Share on X opens a draft post on X (Twitter). Nothing is posted until you post it.</p>
+        <p className="text-xs text-muted">
+          Share on X opens a draft post on X (Twitter). Nothing is posted until you post it. Wherever you share your link, say that you earn a commission.
+        </p>
         <div className="border-t border-border pt-3">
           <p className={dtClass}>Your code</p>
           <div className="mt-1 flex flex-wrap items-center gap-2">
@@ -63,39 +66,49 @@ export function ReferFriends({ o }: { o: ReferralOverview }) {
         </div>
       </div>
 
-      <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4" data-testid="referral-stats">
-        {[
-          ["Signed up", String(o.stats.signedUp)],
-          ["Verified", String(o.stats.verified)],
-          ["Days earned", `${o.stats.daysEarned} of ${o.stats.daysCap}`],
-          ["Commission earned", formatUsd(o.stats.commissionTotalMinor)],
-        ].map(([k, v]) => (
-          <div key={k} className={statClass}>
-            <dt className={dtClass}>{k}</dt>
-            <dd className="mt-1 text-lg font-bold">{v}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="space-y-2">
+        <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3" data-testid="referral-stats">
+          {[
+            ["Signed up", String(o.stats.signedUp)],
+            ["Verified", String(o.stats.verified)],
+            ["Commission earned", formatUsd(o.stats.commissionTotalMinor)],
+          ].map(([k, v]) => (
+            <div key={k} className={`${statClass} max-sm:last:col-span-2`}>
+              <dt className={dtClass}>{k}</dt>
+              <dd className="mt-1 text-lg font-bold">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="text-xs text-muted">
+          Verified: they linked an X account that is new to GrowX. You earn from the moment your code is on their account, also before that. If the first X account they
+          link was already used with GrowX, they do not count and the commission is taken back.
+        </p>
+        {o.stats.daysEarned > 0 ? (
+          <p className="text-xs text-muted" data-testid="days-earned">
+            You also earned {o.stats.daysEarned} Premium days from people who joined before the program became commission only. You keep them.
+          </p>
+        ) : null}
+      </div>
 
       {o.friends.length > 0 ? (
-        <ul className="divide-y divide-border rounded-xl border border-border" aria-label="Friends you referred">
+        <ul className="divide-y divide-border rounded-xl border border-border" aria-label="People who signed up with your link">
           {o.friends.map((f, i) => (
             <li key={`${f.label}-${f.joinedOn}-${i}`} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3 text-sm">
               <span className="font-semibold">{f.label}</span>
               <span className="flex flex-wrap items-center gap-3 text-text-2">
                 <span className="text-muted">Joined {formatDay(f.joinedOn)}</span>
-                <span className={`font-semibold ${f.status === "verified" ? "text-ok" : f.status === "pending" ? "text-text-2" : "text-warn"}`}>{friendStatusLabel(f, s.capDays)}</span>
+                <span className={`font-semibold ${f.status === "verified" ? "text-ok" : f.status === "pending" ? "text-text-2" : "text-warn"}`}>{friendStatusLabel(f)}</span>
               </span>
             </li>
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-muted">No friends have signed up with your link yet.</p>
+        <p className="text-sm text-muted">Nobody has signed up with your link yet.</p>
       )}
 
       {o.referred ? (
         <p className="text-sm text-text-2">
-          <IconGift size={14} className="mr-1 inline" />
+          <IconUsers size={14} className="mr-1 inline" />
           You joined with code {o.referred.code}.
         </p>
       ) : null}

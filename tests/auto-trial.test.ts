@@ -109,11 +109,11 @@ describe("activateAccount (referral code at the first activation)", () => {
     ...over,
   });
 
-  it("a trusted sign-up code goes to referral_start_trial with the trial lengths and this browser's tokens", async () => {
+  it("a trusted sign-up code goes to referral_start_trial with the normal trial length and this browser's tokens", async () => {
     rpc.mockResolvedValue({ data: { status: "started", referral: "attached" }, error: null });
     expect(await activateAccount(withCode(), { device: ["0123456789abcdef"] })).toEqual({ trial: "started", referral: "attached" });
     expect(rpc).toHaveBeenCalledTimes(1);
-    expect(rpc).toHaveBeenCalledWith("referral_start_trial", { p_user: user().id, p_days: 14, p_referral_days: 21, p_code: "GX7K2Q", p_device: ["0123456789abcdef"] });
+    expect(rpc).toHaveBeenCalledWith("referral_start_trial", { p_user: user().id, p_days: 14, p_referral_days: 14, p_code: "GX7K2Q", p_device: ["0123456789abcdef"] });
   });
 
   it("reads gx_seen itself when no device is passed (empty outside a request)", async () => {
@@ -188,7 +188,7 @@ describe("the dashboard's Start button", () => {
     expect(rpc).not.toHaveBeenCalled();
   });
 
-  it("a new account whose sign-in activation failed: the button attaches the trusted sign-up code (21 days), never a plain 14-day trial", async () => {
+  it("a new account whose sign-in activation failed: the button attaches the trusted sign-up code and starts the normal trial", async () => {
     currentUser = {
       ...user({ created_at: "2026-11-28T10:00:00.000Z" }),
       identities: [{ provider: "email" }],
@@ -198,16 +198,16 @@ describe("the dashboard's Start button", () => {
     rpc.mockResolvedValue({ data: { status: "started", referral: "attached" }, error: null });
     const r = await startTrialAction();
     expect(rpc).toHaveBeenCalledTimes(1);
-    expect(rpc).toHaveBeenCalledWith("referral_start_trial", expect.objectContaining({ p_days: 14, p_referral_days: 21, p_code: "GX7K2Q" }));
+    expect(rpc).toHaveBeenCalledWith("referral_start_trial", expect.objectContaining({ p_days: 14, p_referral_days: 14, p_code: "GX7K2Q" }));
     expect(r).toMatchObject({ ok: true });
-    expect(r.message).toContain("Your 21-day Premium trial has started.");
+    expect(r.message).toContain("Your 14-day Premium trial has started.");
 
     // a refused code is said, not silent; the trial is the regular length
     rpc.mockReset();
     rpc.mockResolvedValue({ data: { status: "started", referral: "same_device" }, error: null });
     const refused = await startTrialAction();
     expect(refused.message).toContain("Your 14-day Premium trial has started.");
-    expect(refused.message).toContain("Your code could not be used for this account");
+    expect(refused.message).toContain("Your referral code could not be used for this account. Your trial is not affected.");
 
     // still failing: an error with a reference, never a plain trial behind the code's back
     rpc.mockReset();

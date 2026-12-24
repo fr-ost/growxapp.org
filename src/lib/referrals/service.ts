@@ -20,23 +20,19 @@ export { lookupReferralCode, type ReferralLookup } from "./lookup";
 
 // ------------------------------------------------------------------ types
 export type ReferralAttachStatus = "attached" | "invalid_code" | "not_found" | "self" | "same_email" | "same_device" | "cycle" | "not_new" | "already_referred" | "skipped" | "error";
-export type ApplyCodeResult =
-  | { status: "attached"; trialExpiresAt: string | null; lifetime: boolean }
-  | { status: "invalid_code" | "not_found" | "self" | "same_email" | "same_device" | "cycle" | "too_late" | "has_x_account" | "already_referred" | "no_account" | "not_installed" | "unavailable" };
+export type ApplyCodeResult = {
+  status: "attached" | "invalid_code" | "not_found" | "self" | "same_email" | "same_device" | "cycle" | "too_late" | "has_x_account" | "already_referred" | "no_account" | "not_installed" | "unavailable";
+};
 export type SetCodeStatus = "changed" | "invalid_code" | "blocked" | "taken" | "same_code" | "already_changed" | "no_account" | "not_installed" | "unavailable";
 export type WithdrawStatus = "requested" | "invalid_amount" | "below_minimum" | "invalid_network" | "invalid_address" | "insufficient_balance" | "already_open" | "no_account" | "not_installed" | "unavailable";
 export type CancelWithdrawalStatus = "canceled" | "not_found" | "processing" | "not_pending" | "not_installed" | "unavailable";
 export type BuyPlanStatus = "purchased" | "already_purchased" | "invalid_product" | "insufficient_balance" | "lifetime" | "card_subscription_active" | "no_account" | "not_installed" | "unavailable";
 
 export type ReferralStatus = "pending" | "verified" | "rejected" | "canceled";
-export type RewardNote = "granted" | "partial" | "cap_reached" | "lifetime" | "referrer_deleted";
 export type LedgerKind = "commission" | "commission_reversal" | "withdrawal" | "withdrawal_return" | "withdrawal_correction" | "plan_purchase";
 export type WithdrawalStatus = "pending" | "processing" | "paid" | "rejected" | "canceled";
 
 export interface ReferralSettings {
-  rewardDays: number;
-  capDays: number;
-  friendTrialDays: number;
   commissionBps: number;
   commissionMonths: number;
   pendingDays: number;
@@ -53,8 +49,8 @@ export interface ReferralFriend {
   joinedOn: string;
   status: ReferralStatus;
   verifiedOn: string | null;
+  /** Premium days this friend brought before the program became commission only; 0 for every newer friend. */
   rewardDays: number;
-  rewardNote: RewardNote | null;
 }
 
 export interface ReferralLedgerLine {
@@ -96,7 +92,8 @@ export interface ReferralOverview {
   bonus: { startsAt: string; expiresAt: string } | null;
   /** Unused bonus days banked while a lifetime plan or lifetime gift covers the account (null when not paused). */
   bonusPausedDays: number | null;
-  stats: { signedUp: number; pending: number; verified: number; notCounted: number; canceled: number; daysEarned: number; daysCap: number; commissionTotalMinor: number };
+  /** daysEarned: Premium days from before the program became commission only. */
+  stats: { signedUp: number; pending: number; verified: number; notCounted: number; canceled: number; daysEarned: number; commissionTotalMinor: number };
   friends: ReferralFriend[];
   balance: { pendingMinor: number; availableMinor: number; nextAvailableAt: string | null };
   ledger: ReferralLedgerLine[];
@@ -139,7 +136,6 @@ const pick = <T extends string>(v: unknown, allowed: readonly T[], fallback: T):
 const known = <T extends string>(v: unknown, allowed: readonly T[]): T | null => (allowed.includes(v as T) ? (v as T) : null);
 
 const STATUSES = ["pending", "verified", "rejected", "canceled"] as const;
-const NOTES = ["granted", "partial", "cap_reached", "lifetime", "referrer_deleted"] as const;
 const KINDS = ["commission", "commission_reversal", "withdrawal", "withdrawal_return", "withdrawal_correction", "plan_purchase"] as const;
 const W_STATUSES = ["pending", "processing", "paid", "rejected", "canceled"] as const;
 
@@ -148,9 +144,6 @@ function mapSettings(raw: unknown): ReferralSettings {
   const plans = obj(s.plans);
   const networks = Array.isArray(s.networks) ? (s.networks.filter(isPayoutNetwork) as PayoutNetworkId[]) : [];
   return {
-    rewardDays: num(s.reward_days, REFERRAL.rewardDays),
-    capDays: num(s.cap_days, REFERRAL.capDays),
-    friendTrialDays: num(s.friend_trial_days, REFERRAL.friendTrialDays),
     commissionBps: num(s.commission_bps, REFERRAL.commissionBps),
     commissionMonths: num(s.commission_months, REFERRAL.commissionMonths),
     pendingDays: num(s.pending_days, REFERRAL.pendingDays),
@@ -187,7 +180,6 @@ export function mapReferralOverview(r: Record<string, unknown>): ReferralOvervie
       notCounted: num(stats.not_counted),
       canceled: num(stats.canceled),
       daysEarned: num(stats.days_earned),
-      daysCap: num(stats.days_cap, REFERRAL.capDays),
       commissionTotalMinor: num(stats.commission_total_minor),
     },
     friends: arr(r.friends).map((f) => ({
@@ -196,7 +188,6 @@ export function mapReferralOverview(r: Record<string, unknown>): ReferralOvervie
       status: pick(f.status, STATUSES, "pending"),
       verifiedOn: str(f.verified_on),
       rewardDays: num(f.reward_days),
-      rewardNote: known(f.reward_note, NOTES),
     })),
     balance: { pendingMinor: num(balance.pending_minor), availableMinor: num(balance.available_minor), nextAvailableAt: str(balance.next_available_at) },
     ledger: arr(r.ledger).map((l) => ({
@@ -275,7 +266,7 @@ export async function getReferralOverview(userId: string): Promise<{ status: "ok
 }
 
 // ----------------------------------------------------------------- writes
-const APPLY_STATUSES = ["invalid_code", "not_found", "self", "same_email", "same_device", "cycle", "too_late", "has_x_account", "already_referred", "no_account"] as const;
+const APPLY_STATUSES = ["attached", "invalid_code", "not_found", "self", "same_email", "same_device", "cycle", "too_late", "has_x_account", "already_referred", "no_account"] as const;
 
 /** Late entry (dashboard). Reads gx_seen itself unless `opts.device` is given (the same-browser rule is never skipped). */
 export async function applyReferralCode(userId: string, code: string, opts: { device?: string[] } = {}): Promise<ApplyCodeResult> {
@@ -284,13 +275,9 @@ export async function applyReferralCode(userId: string, code: string, opts: { de
   const device = opts.device ?? (await readSeenTokens());
   const r = await call("referral_apply_code", { p_user: userId, p_code: normalized, p_device: device });
   if (r.status !== "ok") return { status: r.status };
-  const s = r.data.status;
-  if (s === "attached") {
-    logReferral("referral_attached", { source: "late" });
-    return { status: "attached", trialExpiresAt: str(r.data.trial_expires_at), lifetime: r.data.lifetime === true };
-  }
-  const status = known(s, APPLY_STATUSES);
-  return status ? { status } : { status: "unavailable" };
+  const status = known(r.data.status, APPLY_STATUSES) ?? "unavailable";
+  if (status === "attached") logReferral("referral_attached", { source: "late" });
+  return { status };
 }
 
 const SET_STATUSES = ["changed", "invalid_code", "blocked", "taken", "same_code", "already_changed", "no_account"] as const;

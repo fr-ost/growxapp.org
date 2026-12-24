@@ -6,7 +6,8 @@ import { logReferral, rpcFailure } from "./errors";
 /**
  * Referral verification (docs/REFERRALS.md sections 1.4 and 5.7). Runs only after calls that carry a Bearer token: a
  * successful POST /api/x-accounts and GET /api/entitlement for an account with a linked X account. A Bearer token does
- * not prove the extension was used; the database applies the "X account new to GrowX" check and the cap.
+ * not prove the extension was used; the database applies the "X account new to GrowX" check, and takes the commission
+ * back when it fails.
  */
 
 export type VerifyStatus = "no_referral" | "already_verified" | "rejected" | "canceled" | "waiting" | "email_not_verified" | "verified" | "not_installed" | "unavailable";

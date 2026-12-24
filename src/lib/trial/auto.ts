@@ -1,7 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { TRIAL_DAYS } from "@/config/pricing";
-import { REFERRAL } from "@/config/referrals";
 import { readSeenTokens } from "@/lib/referrals/device";
 import { referralCodeForActivation } from "@/lib/referrals/metadata";
 import type { ReferralAttachStatus } from "@/lib/referrals/service";
@@ -92,14 +91,15 @@ export interface AutoTrialOptions {
 const ATTACH: readonly ReferralAttachStatus[] = ["attached", "invalid_code", "not_found", "self", "same_email", "same_device", "cycle", "not_new", "already_referred", "skipped", "error"];
 
 /**
- * referral_start_trial: attaches the code (when it is accepted) and starts the trial with the friend's trial length,
- * in one transaction, refusing to attach when the trial cannot start. Missing function: plain start_account_trial.
+ * referral_start_trial: attaches the code (when it is accepted) and starts the trial in one transaction, refusing to
+ * attach when the trial cannot start. A code never changes the trial: the function's second length (p_referral_days, for
+ * accounts with a code) is the same number. Missing function: plain start_account_trial.
  */
 async function startReferralTrial(admin: SupabaseClient, userId: string, code: string, device: string[]): Promise<{ trial: AccountTrialStatus; referral: ReferralAttachStatus | null }> {
   const { data, error } = await admin.rpc("referral_start_trial", {
     p_user: userId,
     p_days: TRIAL_DAYS,
-    p_referral_days: REFERRAL.friendTrialDays,
+    p_referral_days: TRIAL_DAYS,
     p_code: code,
     p_device: device,
   });

@@ -1,4 +1,18 @@
-# Referral program
+# Affiliate (referral) program
+
+**Commission only.** The program pays commission on purchases and nothing else. It started on 2026-12-05 with two kinds
+of reward: commission, plus Premium days (7 days for the referrer, a 21-day trial for the friend). On 2026-12-24 the
+owner asked to remove the days ("Only commission of purchases. Affiliate type"). Since then:
+- a new referral brings the referrer commission only, and the friend gets the same trial and prices as everyone else;
+- nothing already earned or promised is taken away: Premium days on accounts stay, running trials keep their end date,
+  and a referral made before the change still brings its 7 days when it is verified (1.5, `reward_days_promised`);
+- the public name is "affiliate program" (/earn, footer, Terms section 7, FAQ, Privacy). Code, tables, functions, routes,
+  the FAQ anchor `#referrals` and the words "referral link" and "referral code" keep their names.
+
+Migration for it: `supabase/migrations/20261224120000_affiliate_commission_only.sql` (one new column, four functions
+re-created; its header lists them). **Not applied to production yet.** Order of the rollout: the website first, the
+migration right after the deployment is live. The website works with both versions of the functions; in between, a new
+referral still counts as an old one and brings its 7 days.
 
 The design and the contract every part of the referral program follows: database, server, dashboard, admin, copy
 and tests. Five implementers (DB, lib/server, UI, admin, copy) and an E2E agent build from this file in parallel, so
@@ -8,7 +22,7 @@ invent it.
 Numbers live in one place per side (`public.referral_settings()` in SQL, `REFERRAL` in `src/config/referrals.ts`);
 `tests/referrals-db.test.ts` checks the two agree.
 
-Migration: `supabase/migrations/20261205072121_referrals.sql` (new tables and functions plus listed changes to
+First migration: `supabase/migrations/20261205072121_referrals.sql` (new tables and functions plus listed changes to
 existing objects, see its header). **Applied to production on 2026-12-05** with the owner's approval, through Supabase
 MCP `apply_migration` (name `referrals`), recorded as version `20261205072121` (the file was written as
 `20261204150000_referrals.sql` and renamed to the recorded version). The SQL stored in
@@ -57,20 +71,18 @@ Contents: 1 Rules, 2 Settings, 3 Data model, 4 Database functions, 5 App flows a
 - A code typed at email sign-up is honored only when the sign-up was not repeated (section 5.5); otherwise late entry
   is the remedy.
 - Signing up inside the extension never sees the website cookie: those friends use late entry before they link an X
-  account or press Start (section 6 shows the warning).
+  account or press Start (the late-entry box says so, section 6).
 
 ### 1.3 What the friend gets
-- Sign-up with an accepted code: a 21-day Premium trial instead of 14 (the trial row is created with 21 days).
-- Late entry: the friend's active trial is extended to 21 days from its start (`expires_at = greatest(expires_at,
-  started_at + 21 days)`), so both paths give the same 21-day trial and the same one-trial-per-X-account rule applies
-  (a trial revoked because the X account already had one takes the extra days with it). When the account has no
-  trial row yet, late entry starts the trial with 21 days (`start_account_trial(user, friend_trial_days)`), so the same
-  rule binds it to the first X account. Late entry never writes bonus days (`premium_extensions`): bonus days would
-  survive the revocation of a reused X account's trial.
-- Lifetime accounts can still enter a code (the referrer earns commission); they get no days.
+- The same as every new account: the normal trial (`TRIAL_DAYS`, 14 days) and the regular prices. A code never changes
+  the trial or the price, at sign-up or by late entry. (Friends from before the change got a 21-day trial and keep it.)
+- Late entry only credits the referrer. It starts and extends nothing, and never writes bonus days. Lifetime accounts can
+  enter a code too.
+- The sign-up page and the late-entry box say who earns from the code: the person who invited them, if they buy Premium.
 
-### 1.4 Verification (the referrer's 7 days)
-A referral is verified when ALL hold:
+### 1.4 Verification
+A referral earns commission from the moment the code is attached (1.6). Verification confirms that the person is new to
+GrowX and takes the commission back when they are not. A referral is verified when ALL hold:
 1. The friend's email is confirmed.
 2. The friend's FIRST linked X account (earliest `x_account_bindings` row of any status with `linked_by = 'self'`) is
    new to GrowX: no `x_account_binding_events` row with `action = 'linked'` for that `normalized_username` whose
@@ -83,28 +95,34 @@ A referral is verified when ALL hold:
 Honest limits (state them, do not hide them): a Bearer token does not prove the extension was used. The website
 session cookie is readable by page JavaScript (@supabase/ssr default `httpOnly: false`), and any script can get a
 token through GoTrue's password grant with the public key. The server cannot prove the autopilot ran or that the
-friend owns the X username. The controls are check 2, the 90-day cap, the per-referrer fraud flags on
-/admin/referrals (section 7) and admin cancellation.
+friend owns the X username. The controls are check 2, the per-referrer fraud flags on /admin/referrals (section 7) and
+admin cancellation.
 
-If check 2 fails the referral becomes `rejected` (`x_account_used_before`): no days, and any commission from that
-friend is reversed. X account age is not checked (the server has no creation date for X accounts).
+If check 2 fails the referral becomes `rejected` (`x_account_used_before`): any commission from that friend is reversed
+and later purchases earn nothing. X account age is not checked (the server has no creation date for X accounts).
 
-### 1.5 The referrer's reward days (bonus days)
-- 7 days of Premium per verified referral, up to 90 referral days in total per referrer (the last grant may be
-  partial; later verified referrals still count for commission). The cap counts every `referral_reward` grant ever
-  made (`premium_extension_events`, append-only), so account deletions and admin cancellations never give cap back.
-- Lifetime Premium (an active lifetime subscription or lifetime gift) earns no days; commission still applies.
-- Bonus days are banked time, used only when nothing else covers the account: they start after the current paid
-  plan, trial or gift ends, they wait while a card subscription keeps renewing, and if the plan they were waiting
-  behind is refunded, charged back or revoked, they move forward to the end of the remaining coverage (another
-  trial, gift or plan), or to now when nothing else covers the account (they never inherit the revoked time). The
-  FAQ and Terms 7.4 say the same. Section 4.4 is the exact model.
+### 1.5 Reward days (old referrals only) and bonus days
+- A new referral brings no days: `referrals.reward_days_promised` is 0. Every referral that existed when the
+  commission-only migration ran has 7, the promise it was made under.
+- Such an old referral still gives the referrer 7 days of Premium when it is verified, up to 90 referral days in total per
+  referrer (the last grant may be partial). The cap counts every `referral_reward` grant ever made
+  (`premium_extension_events`, append-only), so account deletions and admin cancellations never give cap back. Lifetime
+  Premium (an active lifetime subscription or lifetime gift) earns no days.
+- The rule is written in `referral_verify`; `OLD_REWARD` in `src/config/referrals.ts` is its copy for Terms 7.4. It can go
+  once no pending referral has `reward_days_promised > 0`.
+- Bonus days (`premium_extensions`) stay: they hold old reward days and Premium bought with the balance (1.7). They are
+  banked time, used only when nothing else covers the account: they start after the current paid plan, trial or gift
+  ends, they wait while a card subscription keeps renewing, and if the plan they were waiting behind is refunded,
+  charged back or revoked, they move forward to the end of the remaining coverage (another trial, gift or plan), or to
+  now when nothing else covers the account (they never inherit the revoked time). Terms 7.4 says the same. Section 4.4
+  is the exact model.
 
 ### 1.6 Commission
-- 10% of what the friend actually paid, before tax, on every purchase that is (a) made after the code was attached
-  (`charged_at >= referrals.created_at`), (b) within 12 months of the friend's sign-up (`profiles.created_at`) and
+- The program's only reward. 10% of what the friend actually paid, before tax, on every purchase that is (a) made after
+  the code was attached (`charged_at >= referrals.created_at`), (b) within 12 months of the friend's sign-up (`profiles.created_at`) and
   (c) made while the referral is `pending` or `verified`. Rounded down to the cent. Purchases made before a late
-  entry earn nothing, for card and crypto alike.
+  entry earn nothing, for card and crypto alike. Every product counts, extra X account slots included. TS shows the
+  same numbers through `commissionCents()`.
 - Card (Freemius): every Freemius payment of type `payment` (first charge, renewals, upgrades), base `gross`
   (pre-tax), live payments only (`environment !== 1`).
 - Crypto (NOWPayments): every payment that turns `succeeded`, base `payments.amount_minor` (the USD price), never a
@@ -149,15 +167,15 @@ friend is reversed. X account age is not checked (the server has no creation dat
   overview; users see the status on the dashboard.
 
 ### 1.9 Abuse
-- Admins can cancel a referral (reason required): its reward days are taken back from the referrer's remaining bonus
-  (never into the past) and all of its remaining commission is reversed. Terms section 7 allows cancelling rewards,
-  commission and balances for abuse (section 8.1).
+- Admins can cancel a referral (reason required): all of its remaining commission is reversed, and reward days it brought
+  under the old program are taken back from the referrer's remaining bonus (never into the past). Terms section 7 allows
+  this and cancelling balances for abuse (section 8.1).
 
 ### 1.10 Privacy (what a referrer sees)
 - Per friend: a masked label (`j•••@g•••`), the join date and verification date (day only), a status (signed up,
-  verified, not counted, canceled), the reward days and their note. Never the friend's purchases, products, amounts
-  per purchase, refunds, per-friend commission, X handle or exact times.
-- Money: the referrer's own totals and own ledger lines (amounts and days), never linked to a friend.
+  verified, not counted, canceled) and, for a friend from the old program, the Premium days they brought. Never the
+  friend's purchases, products, amounts per purchase, refunds, per-friend commission, X handle or exact times.
+- Money: the referrer's own totals and own ledger lines (amounts and dates), never linked to a friend.
 - Disclosed to friends in the Privacy Policy, Terms section 7 and one line under the sign-up code box (section 8).
   With one paying friend the referrer can still infer that a purchase happened; the disclosure says so.
 
@@ -175,9 +193,6 @@ friend is reversed. X account age is not checked (the server has no creation dat
 
 | Key (`referral_settings()`) | `REFERRAL` (TS) | Value |
 | --- | --- | --- |
-| `reward_days` | `rewardDays` | 7 |
-| `cap_days` | `capDays` | 90 |
-| `friend_trial_days` | `friendTrialDays` | 21 |
 | `commission_bps` | `commissionBps` | 1000 (10%) |
 | `commission_months` | `commissionMonths` | 12 |
 | `pending_days` | `pendingDays` | 14 |
@@ -187,10 +202,16 @@ friend is reversed. X account age is not checked (the server has no creation dat
 | `networks` | `PAYOUT_NETWORKS[].id` | tron_usdt, bsc_usdt, base_usdc, sol_usdt, eth_usdt |
 | `plans` | `BALANCE_PLANS` + days | `{"PRO_MONTHLY": 30, "PRO_YEARLY": 365}` |
 
+`reward_days`, `cap_days` and `friend_trial_days` are gone since the program is commission only; the test checks that
+the object has exactly the keys above.
+
 TS only: `cookieDays: 60` (gx_ref), `seenCookieDays: 365`, `seenMax: 5` (gx_seen), `metadataWindowSeconds: 120`
 (section 5.5). The 14-day trial stays `TRIAL_DAYS` in `src/config/pricing.ts`. Prices come from `getBillable()` only.
 
 `src/config/referrals.ts` also exports:
+- `commissionCents(paidCents)`: the commission on one payment, rounded down to the cent like `referral_accrue`. Every
+  example amount in copy uses it.
+- `OLD_REWARD = { days: 7, capDays: 90 }`: the old rule (1.5), for Terms 7.4 and the tests only.
 - `PAYOUT_NETWORKS`: `{ id, label, asset, family: 'evm' | 'tron' | 'solana', explorerTx }[]` with labels exactly
   "USDT on TRON (TRC20)", "USDT on BNB Smart Chain (BEP20)", "USDC on Base", "USDT on Solana", "USDT on Ethereum
   (ERC20)" and explorer prefixes `https://tronscan.org/#/transaction/`, `https://bscscan.com/tx/`,
@@ -214,7 +235,7 @@ have NO foreign keys to `profiles`, so deleting an account never deletes financi
 | Table | Columns, checks, keys |
 | --- | --- |
 | `referral_codes` | `code text pk check (code ~ '^[A-Z0-9]{4,16}$')`, `user_id uuid not null` (no FK), `kind text not null check (kind in ('auto','custom'))`, `created_at timestamptz not null default now()`. Unique partial indexes `(user_id) where kind = 'auto'` and `(user_id) where kind = 'custom'`. Index `(user_id)`. |
-| `referrals` | `referred_user_id uuid pk references public.profiles(id) on delete cascade`, `referrer_id uuid not null` (no FK), `code text not null`, `source text not null check (source in ('signup','late'))`, `status text not null default 'pending' check (status in ('pending','verified','rejected','canceled'))`, `status_reason text` with check `(status = 'rejected' and status_reason = 'x_account_used_before') or (status = 'canceled' and status_reason = 'admin') or (status in ('pending','verified') and status_reason is null)`, `created_at timestamptz not null default now()`, `verified_at`, `verified_binding_id uuid`, `verified_username text` (admin only), `reward_days int not null default 0 check (reward_days between 0 and 7)`, `reward_note text check (reward_note in ('granted','partial','cap_reached','lifetime','referrer_deleted'))`, `decided_at`, `decided_by uuid`, `decision_reason text check (char_length(decision_reason) <= 500)`. Check `referrer_id <> referred_user_id`. Index `(referrer_id, created_at desc)`. |
+| `referrals` | `referred_user_id uuid pk references public.profiles(id) on delete cascade`, `referrer_id uuid not null` (no FK), `code text not null`, `source text not null check (source in ('signup','late'))`, `status text not null default 'pending' check (status in ('pending','verified','rejected','canceled'))`, `status_reason text` with check `(status = 'rejected' and status_reason = 'x_account_used_before') or (status = 'canceled' and status_reason = 'admin') or (status in ('pending','verified') and status_reason is null)`, `created_at timestamptz not null default now()`, `verified_at`, `verified_binding_id uuid`, `verified_username text` (admin only), `reward_days_promised int not null default 0 check (reward_days_promised between 0 and 7)` (added by the commission-only migration: 7 on every row that existed then, 0 on later ones), `reward_days int not null default 0 check (reward_days between 0 and 7)` (days actually granted at verification), `reward_note text check (reward_note in ('granted','partial','cap_reached','lifetime','referrer_deleted'))` (null for a referral without promised days), `decided_at`, `decided_by uuid`, `decision_reason text check (char_length(decision_reason) <= 500)`. Check `referrer_id <> referred_user_id`. Index `(referrer_id, created_at desc)`. |
 | `referral_events` | Append-only: `id bigint generated always as identity pk`, `referred_user_id uuid`, `referrer_id uuid`, `admin_id uuid` (null for system), `action text check (action in ('attached','verified','rejected','canceled'))`, `detail jsonb not null default '{}'`, `created_at`. |
 | `referral_commissions` | One row per charge: `id bigint identity pk`, `referrer_id uuid not null`, `referred_user_id uuid not null`, `provider text check (provider in ('nowpayments','freemius'))`, `charge_ref text not null`, `payment_id uuid` (no FK), `base_minor bigint not null check (base_minor > 0)`, `commission_minor bigint not null check (commission_minor > 0)`, `refunded_base_minor bigint not null default 0 check (refunded_base_minor between 0 and base_minor)`, `reversed_minor bigint not null default 0 check (reversed_minor between 0 and commission_minor)`, `charged_at`, `available_at`, `created_at`. Unique `(provider, charge_ref)`. Indexes `(referrer_id, created_at desc)`, `(referred_user_id)`. Mutable counters only; the ledger is the money record. |
 | `referral_reversals` | Append-only, the idempotency record of every processed reversal, 0-cent ones included: `id bigint identity pk`, `provider text`, `reversal_ref text not null`, `commission_id bigint not null` (no FK), `kind text check (kind in ('refund','chargeback','void'))`, `refund_base_minor bigint not null default 0 check (>= 0)` (base added to `refunded_base_minor` by this refund), `amount_minor bigint not null check (amount_minor >= 0)`, `outcome text check (outcome in ('reversed','nothing_left'))`, `created_at`. Unique `(provider, reversal_ref, commission_id)`. |
@@ -299,9 +320,7 @@ Rules:
   tables are written only by transactions that already hold the lock that serializes their writers (the global lock
   for `subscriptions`, `growx.trial:<u>` or `growx.x_accounts:<u>` for `trials`, `growx.gift:<u>` for `premium_gifts`),
   taken BEFORE the referral lock; the rebase trigger then takes `growx.referral:<u>` after the row lock. So
-  `billing_apply` may keep writing subscription rows after its first write fired the trigger, and
-  `referral_apply_code` writes the trial row as its LAST step (after the pair lock), never after an explicit referral
-  lock.
+  `billing_apply` may keep writing subscription rows after its first write fired the trigger.
 - Snapshot rule: the advisory lock is taken in its own statement (`perform pg_advisory_xact_lock(...)`) and every read
   that decides something comes in a later statement of a plpgsql (volatile) function, so under READ COMMITTED it sees
   what the previous lock holder committed. `premium_base_end` (stable) is therefore always called after the lock.
@@ -320,8 +339,7 @@ Rules:
 - Who takes what: `referral_start_trial` x_accounts -> trial -> pair -> (trial insert fires rebase: referral:friend).
   `start_account_trial` (re-created by this migration with the same body) x_accounts -> trial, so starting a trial
   and `register_x_account` always wait for each other (re-entrant for callers that already hold x_accounts).
-  `referral_apply_code` x_accounts -> trial -> pair -> (last statement: the trial extension or
-  `start_account_trial`, whose trial write fires rebase: referral:friend). `referral_verify` and `admin_cancel_referral`
+  `referral_apply_code` x_accounts -> pair (it no longer writes the trial, so it needs no trial lock). `referral_verify` and `admin_cancel_referral`
   x_accounts:friend -> referral:referrer. `referral_buy_plan` early_adopter -> referral:user. Withdrawal functions
   referral:owner. `referral_accrue` / `referral_reverse` referral:referrer (inside billing_apply or the Freemius RPCs).
   Rebase triggers referral:user after the writer's own locks.
@@ -394,21 +412,22 @@ last change, so the bonus is used only when nothing else covers. Every grant, re
     EACH ROW.
   These cover refunds and chargebacks (`billing_apply` sets `access_revoked_at`), card renewals (subscription_sync
   moves `current_period_end`), new crypto periods (`grant_crypto_period`), trial revocation (`bind_trial_to_x_account`),
-  late-entry trial extension, and gift grants and revocations, without re-creating any of those functions. Natural
+  and gift grants and revocations, without re-creating any of those functions. Natural
   expiry needs no write: a segment whose `starts_at` was the old end simply becomes active.
 - `grant_crypto_period` is NOT re-created: it keeps its own base (`greatest(row end, now())`), and the subscriptions
   trigger then parks the bonus after the new crypto end. Bonus and balance days therefore always stay in
   `premium_extensions`, where clawback and rebase reach them, and a concurrent grant cannot swallow them (the trigger
   waits for the referral lock and then reads the committed extension).
 
-Worked examples (each is a required PGlite test, section 9.1):
+Worked examples (each is a required PGlite test, section 9.1; a "verified referral" with days is one from before the
+commission-only program):
 1. Yearly bought day 0 (crypto or card), one verified referral day 1 (bonus 365..372), full refund day 5: the 7
    days move to after the remaining coverage (day 14..21 when the referrer's own trial runs to day 14; day 5..12 with
    no other coverage). Never day 372.
 2. Reward days granted while a crypto Monthly runs (bonus parked after the Monthly), then the Monthly is refunded:
    bonus now..now+7.
-3. Trial with late entry (trial extended to 21 days), then the friend links an X account that already had a trial:
-   the trial is revoked and nothing remains (no 21 days, no 7 days).
+3. Late entry, then the friend links an X account that already had a trial: the trial is revoked, the referral is
+   rejected and nothing remains (no trial days, no commission).
 4. Negative: bonus active (now..now+7), then crypto Monthly bought: crypto row ends now+30, bonus parked at
    now+30..now+37; refund of that crypto period: bonus back to now..now+7 (length unchanged).
 5. Negative: bonus active day 0..7, card Yearly bought day 1 (bonus parked behind it with 6 unused days), card
@@ -442,19 +461,15 @@ Worked examples (each is a required PGlite test, section 9.1):
   `referral_attach(..., 'signup')` in an inner block (errors logged with `referral_log_issue`, `referral:'error'`), then
   returns `start_account_trial(p_user, p_referral_days when attached else p_days)` plus `referral`. An account that
   already has a `pending` or `verified` referral row of its own (attached earlier by late entry while its trial could
-  not start) is treated as `attached`: it gets `p_referral_days` and `referral:'attached'`. `referral` in: attached,
+  not start) is treated as `attached`: it gets `p_referral_days` and `referral:'attached'`. The website passes
+  `TRIAL_DAYS` for both day counts, so a code never changes the trial; the second argument is left from the old program. `referral` in: attached,
   invalid_code, not_found, self, same_email, same_device, cycle, not_new, already_referred, skipped (null or empty
   code, or one of the trial refusals above), error.
-- `referral_apply_code(p_user uuid, p_code text, p_device text[] default '{}')` API (late entry). Takes x_accounts then
-  trial of the user. Statuses: `attached` (with `trial_expires_at` (null when no trial was extended or started) and
-  `lifetime` boolean) | invalid_code | not_found | self | same_email | same_device | cycle | too_late (account older
-  than `attach_window_days`; `referral_attach`'s `not_new` is reported as `too_late`) | has_x_account (any
-  `x_account_bindings` row or `linked` event of the user) | already_referred | no_account. On attach, as the last
-  statement: lifetime accounts (`premium_base_end = 'infinity'`) get no days; else an active trial gets `expires_at =
-  greatest(expires_at, started_at + friend_trial_days)`; else, with no trial row at all,
-  `start_account_trial(p_user, friend_trial_days)` (re-entrant trial lock; any status other than `started`, such as
-  `email_not_verified`, leaves the referral attached with `trial_expires_at` null). Late entry never calls
-  `premium_extend`.
+- `referral_apply_code(p_user uuid, p_code text, p_device text[] default '{}')` API (late entry). Takes the x_accounts
+  lock of the user, then only attaches the code. Returns `{status}` and nothing else: attached | invalid_code |
+  not_found | self | same_email | same_device | cycle | too_late (account older than `attach_window_days`;
+  `referral_attach`'s `not_new` is reported as `too_late`) | has_x_account (any `x_account_bindings` row or `linked`
+  event of the user) | already_referred | no_account. It never reads or writes the trial or bonus days.
 - `referral_set_code(p_user uuid, p_code text)` API -> changed (`code`) | invalid_code | blocked | taken | same_code |
   already_changed | no_account.
 
@@ -465,12 +480,13 @@ Worked examples (each is a required PGlite test, section 9.1):
   `growx.referral:<referrer>`; re-selects the referral `for update` and returns its status when no longer `pending`.
   - Used before: status `rejected`, `x_account_used_before`, `decided_at`, event, then
     `referral_reverse_friend(p_user, 'reject:' || p_user)`. Returns `rejected`.
-  - Otherwise: reward days. Referrer profile gone: 0 days, note `referrer_deleted`. Lifetime
-    (`premium_base_end = 'infinity'`): 0, `lifetime`. Else `v_left := cap_days - sum(days) of the referrer's
-    `referral_reward` events`; `v_left <= 0`: 0, `cap_reached`; else `premium_extend(referrer, least(reward_days,
-    v_left), 'referral_reward', 'reward:' || p_user)` (null result: 0, `lifetime`), note `granted` or `partial`. Sets
-    `verified`, `verified_at`, `verified_binding_id`, `verified_username`, `reward_days`, `reward_note`, event.
-    Returns `verified` (`reward_days`, `reward_note`).
+  - Otherwise: sets `verified`, `verified_at`, `verified_binding_id`, `verified_username`, `reward_days`, `reward_note`,
+    event. Returns `verified` (`reward_days`, `reward_note`): 0 and null for a referral with `reward_days_promised = 0`.
+  - Only when `reward_days_promised > 0` (an old referral) days come first. Referrer profile gone: 0 days, note
+    `referrer_deleted`. Lifetime (`premium_base_end = 'infinity'`): 0, `lifetime`. Else `v_left := 90 - sum(days) of the
+    referrer's `referral_reward` events`; `v_left <= 0`: 0, `cap_reached`; else `premium_extend(referrer,
+    least(reward_days_promised, v_left), 'referral_reward', 'reward:' || p_user)` (null result: 0, `lifetime`), note
+    `granted` or `partial`.
 
 ### 4.7 Commission (internal unless noted)
 - `referral_accrue(p_provider text, p_charge_ref text, p_payer uuid, p_payment_id uuid, p_base_minor bigint,
@@ -561,9 +577,11 @@ must not be prefixed). The marker is the new `payments.sandbox` column:
     "bonus": { "starts_at": "2026-12-15T10:00:00Z", "expires_at": "2026-12-22T10:00:00Z" },
     "bonus_paused_days": null,
     "stats": { "signed_up": 3, "pending": 1, "verified": 2, "not_counted": 0, "canceled": 0,
-               "days_earned": 14, "days_cap": 90, "commission_total_minor": 1234 },
+               "days_earned": 7, "commission_total_minor": 1234 },
     "friends": [ { "label": "j•••@g•••", "joined_on": "2026-12-01", "status": "verified",
-                   "verified_on": "2026-12-02", "reward_days": 7, "reward_note": "granted" } ],
+                   "verified_on": "2026-12-02", "reward_days": 7, "reward_note": "granted" },
+                 { "label": "a•••@e•••", "joined_on": "2026-12-25", "status": "verified",
+                   "verified_on": "2026-12-26", "reward_days": 0, "reward_note": null } ],
     "balance": { "pending_minor": 149, "available_minor": 1500, "next_available_at": "2026-12-15T00:00:00Z" },
     "ledger": [ { "id": 1, "kind": "commission", "amount_minor": 149, "created_on": "2026-12-01",
                   "available_on": "2026-12-15", "pending": true } ],
@@ -582,7 +600,7 @@ must not be prefixed). The marker is the new `payments.sandbox` column:
     the X account was used before); `label` = first character of the local part + `•••@` + first character of the
     domain + `•••` (`Friend` when the email is unknown); dates are `YYYY-MM-DD` (UTC); no per-friend commission, no
     times, no X handle.
-  - `stats.days_earned` = sum of `referral_reward` event days (cap usage); `commission_total_minor` = sum of
+  - `stats.days_earned` = sum of `referral_reward` event days (old program); `commission_total_minor` = sum of
     `commission_minor - reversed_minor` over the referrer's commissions.
   - `ledger`: latest 30, no friend id, dates only; `pending` = `available_at > clock_timestamp()`, the Pending total's
     own comparison (no time is exposed). `withdrawals`: latest 20; `address` canonical (TS shows EVM in
@@ -717,8 +735,7 @@ export async function cancelWithdrawal(userId: string, id: string): Promise<{ st
 export async function buyPlanWithBalance(userId: string, product: "PRO_MONTHLY" | "PRO_YEARLY", requestId: string): Promise<{ status: BuyPlanStatus; expiresAt?: string; days?: number }>;
 
 export type ReferralAttachStatus = "attached" | "invalid_code" | "not_found" | "self" | "same_email" | "same_device" | "cycle" | "not_new" | "already_referred" | "skipped" | "error";
-export type ApplyCodeResult = { status: "attached"; trialExpiresAt: string | null; lifetime: boolean }
-  | { status: "invalid_code" | "not_found" | "self" | "same_email" | "same_device" | "cycle" | "too_late" | "has_x_account" | "already_referred" | "no_account" | "not_installed" | "unavailable" };
+export type ApplyCodeResult = { status: "attached" | "invalid_code" | "not_found" | "self" | "same_email" | "same_device" | "cycle" | "too_late" | "has_x_account" | "already_referred" | "no_account" | "not_installed" | "unavailable" };
 export type SetCodeStatus = "changed" | "invalid_code" | "blocked" | "taken" | "same_code" | "already_changed" | "no_account" | "not_installed" | "unavailable";
 export type WithdrawStatus = "requested" | "invalid_amount" | "below_minimum" | "invalid_network" | "invalid_address" | "insufficient_balance" | "already_open" | "no_account" | "not_installed" | "unavailable";
 export type BuyPlanStatus = "purchased" | "already_purchased" | "invalid_product" | "insufficient_balance" | "lifetime" | "card_subscription_active" | "no_account" | "not_installed" | "unavailable";
@@ -782,8 +799,9 @@ export async function ensureAutoTrial(user: UserLike | null | undefined, opts?: 
 
 ### 5.4 Sign-up
 - `/signup` (only when `referralsAvailable()`): candidates `?ref`, then `gx_ref`; the first that `lookupReferralCode`
-  accepts pre-fills the form. With an accepted code the subtitle names the longer trial from constants only (no digit
-  literal before "-day Premium trial": tests/trial-length.test.ts).
+  accepts pre-fills the form. The subtitle is the same with and without a code (`TRIAL_DAYS`, no digit literal before
+  "-day Premium trial": tests/trial-length.test.ts). With an accepted code a notice names the code and says who earns
+  from it (section 8.4).
 - `AuthForm` (signup mode, only when referrals are available): optional `<Field id="referral_code">` labelled
   "Referral code (optional)", value echoed through `AuthState.referralCode` (React 19 form reset), error in
   `fieldErrors.referral_code`, help line (section 8.4). A client `ReferralCodeProvider`
@@ -829,7 +847,7 @@ export async function ensureAutoTrial(user: UserLike | null | undefined, opts?: 
   the sign-up confirmation email the attacker triggered cannot be told apart from a real sign-up (the attacker then
   also knows that account's password, a GoTrue pre-registration risk larger than the referral). A Google takeover of
   an unconfirmed account drops the email identity, so its metadata is ignored too.
-- With a code: `referral_start_trial(user, TRIAL_DAYS, REFERRAL.friendTrialDays, code, device)`; `not_installed` ->
+- With a code: `referral_start_trial(user, TRIAL_DAYS, TRIAL_DAYS, code, device)`; `not_installed` ->
   plain `start_account_trial`. Without: unchanged.
 - Outcome notice: /auth/callback, /auth/confirm, loginAction and signupAction append `referral=<status>` to the redirect
   only when the trial status is `started` (this activation created the trial; loginAction activates on EVERY
@@ -839,18 +857,15 @@ export async function ensureAutoTrial(user: UserLike | null | undefined, opts?: 
   directory or campaign `?ref` tag) that comes back `not_found` or `invalid_code` gives referral null, so no notice:
   the trial starts as usual and `gx_ref` is still deleted. The dashboard shows the matching one-time notice (section 6);
   nothing is stored. A warning notice (anything but `attached`) is not shown once the overview has `referred` set (for
-  example after a code was accepted in the late-entry box at the same URL), since its "{TRIAL_DAYS} days" is no longer
-  true. The dashboard safety net (below) shows the same notice from its own activation result when the
+  example after a code was accepted in the late-entry box at the same URL), since it is out of date then. The dashboard safety net (below) shows the same notice from its own activation result when the
   URL has no `referral=` and it started the trial.
 - `ensureAutoTrial(user, opts)` = `(await activateAccount(user, opts)).trial`, so its callers and
   tests/auto-trial.test.ts keep their types. Callers: /auth/callback, /auth/confirm, loginAction, signupAction use
   `activateAccount`; the dashboard page uses `activateAccount(user)` through `dashboardSafetyNet`
   (src/app/dashboard/safety-net.ts) and, when it started the trial, reloads the entitlement AND the referral overview
-  before rendering (so the late-entry box, the step note and the X accounts warning never show for a code it just
-  attached); the dashboard Start button (`startTrialAction`, shown to a new account only when both of those failed)
-  uses `activateAccount(user)` for a `qualifiesForAutoTrial` account: the success message names
-  `REFERRAL.friendTrialDays` when the referral is `attached`, adds the `activationNotice` text for any other notice
-  status, deletes `gx_ref` once started, and `unavailable` is an error with reference `activate_account` (plain
+  before rendering (so the late-entry box never shows for a code it just attached); the dashboard Start button (`startTrialAction`, shown to a new account only when both of those failed)
+  uses `activateAccount(user)` for a `qualifiesForAutoTrial` account: the success message names `TRIAL_DAYS`, adds the
+  `activationNotice` text for a refused code, deletes `gx_ref` once started, and `unavailable` is an error with reference `activate_account` (plain
   `start_account_trial` and the legacy flow stay for accounts created before AUTO_TRIAL_FROM and for `not_installed`);
   `/api/entitlement` uses `ensureAutoTrial(user, { attach: false })`.
 
@@ -929,42 +944,44 @@ it is open. All numbers come from `REFERRAL` / `settings` / `getBillable()`, nev
 `src/app/dashboard/referral-actions.ts` return `FormState` and call `revalidatePath('/dashboard')`. `not_installed`
 hides both panels and the box; other errors show "Referral details could not be loaded right now." inside the panel.
 
-**Late-entry box** (top of the dashboard while `late_entry.open`): title "Have a referral code?"; field pre-filled
-from `gx_ref`; line "Enter it by {late_entry.until, date} and before you link an X account or press Start in the
-extension." The same line appears beside the "Run the autopilot (links your X account)" step and above the X
-accounts form while late entry is open. Results: attached: "Code accepted: your trial now runs until {date}." (date =
-`trialExpiresAt`; when it is null, or for lifetime accounts: "Code saved."); invalid_code / not_found: "We couldn't find
-that code."; self: "That is your own code."; same_email, same_device, cycle: "This code can't be used for this
-account."; too_late: "Codes can be entered within {attachWindowDays} days of signing up."; has_x_account: "Codes must
+**Late-entry box** (top of the dashboard and /earn while `late_entry.open`): title "Have a referral code?"; field
+pre-filled from `gx_ref`; line "If someone invited you, enter their code by {late_entry.until, date} and before you link
+an X account or press Start in the extension. They earn a commission if you buy Premium. Your price stays the same."
+Nothing else on the dashboard asks for a code (the hints beside the autopilot step and above the X accounts form went
+with the longer trial). Results: attached: "Code saved. The person who invited you gets the credit."; invalid_code /
+not_found: "We couldn't find that code."; self: "That is your own code."; same_email, same_device, cycle: "This code
+can't be used for this account."; too_late: "Codes can be entered within {attachWindowDays} days of signing up."; has_x_account: "Codes must
 be entered before an X account is linked."; already_referred: "Your account already has a referral code.".
 
-**Activation notice** (from `?referral=`): attached: "Code accepted: your Premium trial is
-{friendTrialDays} days."; self, same_email, same_device, cycle, not_new, already_referred: "Your code could not be used
-for this account, so your trial is {TRIAL_DAYS} days."; invalid_code, not_found: "We couldn't find that code, so your
-trial is {TRIAL_DAYS} days. You can enter a code below until {date}."; error: "We couldn't apply the code right now.
-You can enter it below until {date}.". Every text but attached is hidden once the overview has `referred` set (a
-late-entry code accepted after the notice, or a reload of the same URL afterwards).
+**Activation notice** (from `?referral=`): attached: "Your referral code was accepted."; self, same_email, same_device,
+cycle, not_new, already_referred: "Your referral code could not be used for this account. Your trial is not affected.";
+invalid_code, not_found: "We couldn't find that referral code. You can enter a code below until {date}."; error: "We
+couldn't apply the referral code right now. You can enter it below until {date}.". Every text but attached is hidden
+once the overview has `referred` set (a late-entry code accepted after the notice, or a reload of the same URL
+afterwards).
 
-**Where the panels live** (owner request, 2026-12-05): the **Refer friends** and **Balance** panels, and a copy of the
-late-entry box, are on the **Earn** page (`/earn`, `src/app/earn/page.tsx`), linked from the main site nav beside Blog,
-the footer and the account tabs (Dashboard, Earn, Admin). Signed out, `/earn` explains the program with the numbers
-from `src/config/referrals.ts` and links to sign-up and log-in with `next=/earn`; without the migration it shows "not
-available yet". The dashboard keeps the activation notice, the late-entry box and its hints (they belong to
-onboarding) and shows a short **Earn** summary (code, verified friends, days earned, available balance) with an Open
-Earn button. Every referral action revalidates both `/dashboard` and `/earn`.
+**Where the panels live** (owner request, 2026-12-05): the **Your affiliate link** and **Balance** panels, and a copy of
+the late-entry box, are on the **Earn** page (`/earn`, `src/app/earn/page.tsx`), linked from the main site nav beside
+Blog, the footer ("Affiliate program") and the account tabs (Dashboard, Earn, Admin). Signed out, `/earn` is the public
+page of the affiliate program: the numbers from `src/config/referrals.ts`, a table "What one sale earns you" (real prices
+from `src/config/pricing.ts`, commission through `commissionCents()`), the rules, the first six FAQ entries, and links to
+sign-up and log-in with `next=/earn`. Without the migration it shows "not available yet". The dashboard keeps the
+activation notice and the late-entry box (they belong to onboarding) and shows a short **Earn** summary (code, signed up,
+commission earned, available balance) with an Open Earn button. Every referral action revalidates both `/dashboard` and
+`/earn`.
 
-**Refer friends**: one-line explainer (section 8.4); link `site.url/r/CODE` with Copy link and Share on X (an
-`https://x.com/intent/post?text=<REFERRAL_SHARE_TEXT>&url=<link>` draft, never auto-posted); the code with Copy and
-"Change code" (once, confirm dialog); stats (signed up, verified, days earned of {capDays}, commission earned total);
-friends list (label, joined date, status) with these labels:
-- pending: "Signed up: waiting for them to link an X account in the GrowX extension"
-- verified, granted: "Verified, +{n} days"; partial: "Verified, +{n} days ({capDays}-day limit reached)";
-  cap_reached: "Verified (limit reached, commission only)"; lifetime: "Verified (lifetime: commission only)"
+**Your affiliate link** (panel id and test id `refer-friends`): explainer (section 8.4); link `site.url/r/CODE` with Copy
+link and Share on X (an `https://x.com/intent/post?text=<REFERRAL_SHARE_TEXT>&url=<link>` draft, never auto-posted) and
+the reminder to say that you earn a commission; the code with Copy and "Change code" (once, confirm step); stats (signed
+up, verified, commission earned) with one line on what "verified" means; the list of people (label, joined date, status)
+with these labels:
+- pending: "Signed up"
+- verified: "Verified"; with days from the old program: "Verified, +{n} Premium days"
 - rejected: "Not counted: this X account was already used with GrowX"
 - canceled: "Canceled"
 
-No per-friend commission. "You joined with code X" when referred. Lifetime note: "Lifetime accounts earn commission,
-not days."
+No per-person commission. "You joined with code X" when referred. Only when the account has days from the old program:
+"You also earned {n} Premium days from people who joined before the program became commission only. You keep them."
 
 **Bonus days**: in the plan summary, "+{n} bonus days" under "Premium until"; while a trial runs and the segment starts when it
 ends (`starts_at` within a minute of the trial end): "Your trial ends {trial end}. Your bonus days follow: Premium until
@@ -980,7 +997,8 @@ balance: enabled only when Available covers the price; confirm step "Buy Premium
 balance? This is a one-time purchase and final. The days are added after your current plan or trial ends."; a hidden
 `request_id` (uuid generated when the confirm step renders, kept across an error re-render, new after success); the
 button is disabled while pending (`useFormStatus`); `already_purchased` shows "Already purchased." Lifetime accounts
-see "Lifetime accounts earn commission only." instead of the Buy buttons.
+see "You already have Premium for life, so there is nothing to buy. You can withdraw your balance below." instead of the
+Buy buttons.
 
 **Withdrawal form**: amount, network pills with the `PAYOUT_NETWORKS` labels, address; confirm step repeats amount,
 network label and the FULL address, with "Send only to an address on this network. Blockchain transfers cannot be
@@ -1002,8 +1020,8 @@ processing: "Being paid: it can no longer be canceled." History: Pending, Being 
   is not available. Try another one."; taken "That code is already taken."; same_code "That is already your code.";
   already_changed "You have already changed your code once.".
 - Buy with balance: purchased "Done: Premium until {expiresAt, date}."; already_purchased "Already purchased.";
-  insufficient_balance "Your available balance does not cover this plan."; lifetime "Lifetime accounts earn commission
-  only."; card_subscription_active "Not available while a subscription renews automatically."; invalid_product uses
+  insufficient_balance "Your available balance does not cover this plan."; lifetime "Your account already has Premium
+  for life."; card_subscription_active "Not available while a subscription renews automatically."; invalid_product uses
   the generic line.
 - Withdraw: requested "Request sent. We pay requests by hand." plus, when `first_address`, the hold line above;
   invalid_amount and below_minimum "The minimum is ${minWithdrawalCents / 100}."; invalid_network "Choose a network.";
@@ -1028,9 +1046,9 @@ processing: "Being paid: it can no longer be canceled." History: Pending, Being 
   - an admin's own request: no action buttons at all, and the notice "This is your own request. Another administrator
     must handle it. While it is pending you can cancel it from your dashboard."
 - User page bonus: a paused bonus shows "Paused while lifetime is active (N days banked)" instead of its empty dates.
-- `/admin/referrals`: stats, top referrers with flags, searchable referrals list with referrer flags and Cancel
-  (reason), latest issues, and a notice "Crypto is in sandbox mode: sandbox payments never earn commission." while
-  `NOWPAYMENTS_ENV=sandbox`.
+- `/admin/referrals`: stats (the "Premium days given" card counts the old program only), top referrers with flags,
+  searchable referrals list with referrer flags, an "Old days" column and Cancel (reason), latest issues, and a notice
+  "Crypto is in sandbox mode: sandbox payments never earn commission." while `NOWPAYMENTS_ENV=sandbox`.
 - Overview: an open-withdrawals card and a warning notice when any wait.
 - User directory (`/admin/users`): a user whose only Premium is bonus days (reward days or Premium bought with
   balance) shows "Premium (bonus days)" and is listed under the Premium filter ("Premium (paid, gift or bonus days)"),
@@ -1050,25 +1068,22 @@ processing: "Being paid: it can no longer be canceled." History: Pending, Being 
 ## 8. Copy and legal
 
 ### 8.1 Terms
-- Section 5 gains one sentence built from constants: a friend who signs up with an accepted referral code gets a
-  `{REFERRAL.friendTrialDays}`-day Premium trial instead of `{TRIAL_DAYS}` days, under the same once-per-account and
-  once-per-X-account rules. Build the existing "14-day" phrase from `TRIAL_DAYS` too.
+- Section 5 says nothing about referral codes: they do not change the trial. Its "14-day" phrase is built from
+  `TRIAL_DAYS`.
 - Both section 6 variants (card off at :42, card on at :45) keep "network fees are your responsibility" for purchases
   and add "Referral payouts: see section 7."
-- New "7. Referral program"; later sections renumber (check in-site links that name section numbers; the current
-  section 7 is Acceptable use). Bump the "updated" date. Section 7 states, in plain words, with numbers from
-  constants:
-  1. Link and code: every account has one; the code can be changed once; offensive, misleading or brand codes may be
-     refused or removed.
+- "7. Affiliate program" states, in plain words, with numbers from constants:
+  1. Link and code: the program pays a commission, is free and open to every account; the code can be changed once;
+     offensive, misleading or brand codes may be refused or removed.
   2. Who counts: a brand-new account that enters your code at sign-up, or on its dashboard within
      {attachWindowDays} days and before linking an X account; one referrer per account, never changed; no self,
      same-email or same-browser referrals.
-  3. The friend's longer trial (same rules as section 5).
-  4. Verified referral: the friend confirmed their email and the first X account they link was never used with GrowX;
-     no statement that anyone owns an X username (section 4 says a username proves nothing). Reward:
-     {rewardDays} days per verified referral, used after your current plan, trial or gift ends, up to {capDays} days;
-     lifetime accounts earn no days.
-  5. Commission: {commissionBps/100}% of what the friend pays before tax, on purchases made after your code was
+  3. What the person you refer gets: the same free plan, trial and prices as every new account.
+  4. Verified referral: the person confirmed their email and the first X account they link was never used with GrowX;
+     no statement that anyone owns an X username (section 4 says a username proves nothing). A second paragraph covers
+     the old program ("Until December 2026 ..."): earned days stay, referrals made before the change still bring
+     {OLD_REWARD.days} days, up to {OLD_REWARD.capDays} in total, none for lifetime accounts, and when such days are used.
+  5. Commission: {commissionBps/100}% of what the person pays before tax, on purchases and renewals after your code was
      attached and within {commissionMonths} months of their sign-up, while the referral counts; none on gifts,
      administrator grants, test (sandbox) payments or Premium bought with balance; pending {pendingDays} days;
      refunds reverse it in proportion and chargebacks fully, also after it became available; the balance can go
@@ -1079,21 +1094,22 @@ processing: "Being paid: it can no longer be canceled." History: Pending, Being 
      blockchain transfers cannot be reversed and funds sent to a wrong address or network are lost; reviewed and paid
      by hand; {newAddressHoldHours}-hour wait for a new address; we pay the network fee; a payout being processed can
      no longer be canceled; we may reject a request with a reason and the amount returns.
-  8. Sharing: say that you get a reward when you share your link; no spam; no promises of followers, growth or
+  8. Sharing: say that you earn a commission when you share your link; no spam; no promises of followers, growth or
      income; do not suggest GrowX is X (Twitter) or affiliated with it; no ads on GrowX brand terms.
   9. Abuse (self-referral, multiple or fake accounts, scripted sign-ups, spam, breaking item 8): we may cancel
-     referrals, take back reward days, reverse commission, cancel balances, refuse payouts and close the account.
+     referrals, reverse commission, take back Premium days earned from them, cancel balances, refuse payouts and close
+     the account.
   10. What the person who referred you sees (section 1.10 wording).
   11. Taxes on commission are yours (required).
-  12. Rates, reward days and limits may change for future purchases and referrals, with notice on this page;
+  12. Rates and limits may change for future purchases and referrals, with notice on this page;
       commission already earned is not reduced (required). Program end: at least 30 days notice; pending commission
       still becomes available and payouts of at least the minimum stay possible during the notice.
   13. Deletion and suspension: withdraw before deletion; a balance left on a deleted account is forfeited; ledger and
       payout records are kept for accounting; no payouts or balance purchases while suspended.
 
 ### 8.2 Privacy
-A "Referral program" paragraph, plus one bullet under "Why we use data" ("to prevent referral abuse") and an extended
-Retention sentence:
+An "Affiliate program" paragraph, plus one bullet under "Why we use data" ("To run the affiliate program, pay commission
+and prevent referral abuse.") and an extended Retention sentence:
 - "If you sign up with someone's referral link or code, the person who invited you can see a masked version of your
   email address, the dates you joined and were verified, your referral status and the total commission they earned.
   They never see what you bought, amounts per purchase, refunds or your X account. If they referred few people, that
@@ -1107,29 +1123,32 @@ Retention sentence:
 - Retention: balance ledger and payout records are kept for accounting after account deletion.
 
 ### 8.3 Refund policy
-"A refund or chargeback reverses the referral commission earned on that purchase. Premium bought with referral
+"A refund or chargeback reverses the affiliate commission earned on that purchase. Premium bought with an affiliate
 balance is a one-time purchase and final."
 
 ### 8.4 UI strings and FAQ
-- Explainer: "Invite friends to GrowX. They get a longer Premium trial; you get {rewardDays} days of Premium for each
-  friend who starts using the extension (up to {capDays}) and {pct}% of what they pay for {commissionMonths} months."
-- `REFERRAL_SHARE_TEXT`: "I use GrowX, a Chrome extension for X (Twitter). Sign up with my link to get a longer
-  Premium trial. I get a reward if you join." (the link goes in the `url` parameter).
-- /signup with an accepted code (where every /r/CODE link lands): "Create your account on this page (email or Google) to get the longer trial. Signing up
-  in the extension? Enter the code on your dashboard before you press Start." Under the code field: "The person who
-  invited you will see that you joined. See our Privacy Policy."
-- FAQ group "Referral program": how it works; what the friend gets; when a referral counts (timing rule wording, no
-  ownership claim); when reward days are used (after the current plan; they wait behind a renewing card subscription,
-  card wording through `byCard()`); commission and when it becomes available; purchases made before entering a code
-  earn nothing; how withdrawals work (networks, minimum, fees on us, 24-hour new-address wait, "being paid" cannot be
-  canceled); "I signed up in the extension" (enter the code on the dashboard within {attachWindowDays} days, before
-  linking an X account or pressing Start); what the person who invited you sees.
+- Explainer: "Share your link. When someone signs up with it, you earn {pct}% of every payment they make in their first
+  {commissionMonths} months, renewals included. For example, Premium Yearly ({price}) earns you {commissionCents(price)}.
+  They get the same trial and the same prices as everyone else."
+- `REFERRAL_SHARE_TEXT`: "I use GrowX, a Chrome extension for X (Twitter). Try it with my link. I earn a commission if
+  you buy Premium." (the link goes in the `url` parameter). It must always say that the sharer earns from it.
+- /signup with an accepted code (where every /r/CODE link lands): a notice titled "Referral code {code}": "The person who
+  invited you earns a commission if you buy Premium. Your trial and your price stay the same." Under the code field:
+  "The person who invited you will see that you joined. See our Privacy Policy."
+- FAQ group "Affiliate program" (id `referrals`; the first six are also on /earn, signed out): how it works; how much
+  commission and when it can be used; what someone gets who signs up with a link (the same as everyone); when a referral
+  counts (timing rule wording, no ownership claim); purchases made before entering a code earn nothing; how payouts work
+  (networks, minimum, fees on us, 24-hour new-address wait, "being paid" cannot be canceled); "I signed up in the
+  extension" (enter the code on the dashboard within {attachWindowDays} days, before linking an X account or pressing
+  Start); what the person who invited you sees; and whether GrowX still gives free Premium days (no, commission only).
 
 ### 8.5 Copy rules (tests enforce these)
 - No em or en dashes; honesty lines unchanged; no promises of growth or income; "X (Twitter)" naming per
   docs/PRODUCT_FACTS.md.
-- Trial lengths everywhere in src (Terms, FAQ, share text, subtitles) are built from `TRIAL_DAYS` and
-  `REFERRAL.friendTrialDays`; no digit literal before "-day Premium trial" (tests/trial-length.test.ts:31-36).
+- No copy promises Premium days, a longer trial or a discount for a referral (tests/referrals-ui.test.ts, "commission
+  only, everywhere it is described"). Wherever the link is shared, the copy asks to say that a commission is earned.
+- Trial lengths everywhere in src (Terms, FAQ, subtitles) are built from `TRIAL_DAYS`; no digit literal before "-day
+  Premium trial" (tests/trial-length.test.ts:31-36).
 - Every mention of card subscriptions goes through `byCard()` (src/config/payment-copy.ts:10) and appears only when
   card payments are live (tests/freemius-copy.test.ts:47-61 bans "card subscriptions do" in card-off mode).
 - Balance purchases are "one-time" or "final"; never "does not renew" unless the same sentence says crypto
@@ -1151,16 +1170,20 @@ balance is a one-time purchase and final."
   authenticated` BEFORE the migrations (add an optional `beforeMigrations` SQL argument to `freshDb()` in
   tests/helpers/pg.ts), then assert by exact signature that anon and authenticated cannot execute any referral
   function and that service_role can execute exactly the API ones. One asRole check on `referral_code_blocked` as anon.
-- Settings agree with `REFERRAL`; `referral_reserved_names()` equals the TS lists both ways; every TS reserved name is
-  blocked; GX codes are not reserved in TS; `referral_seen_token` equals TS `seenToken`; `referral_email_key` pairs
+- Settings agree with `REFERRAL` and have no day settings; `OLD_REWARD` agrees with `referral_verify`;
+  `referral_reserved_names()` equals the TS lists both ways; every TS reserved name is blocked; GX codes are not reserved in TS; `referral_seen_token` equals TS `seenToken`; `referral_email_key` pairs
   (`a.b+x@googlemail.com` and `ab@gmail.com` refused as same_email).
 - Bonus days: the nine worked examples of section 4.4.
-- Late entry: trial extended to 21 days from its start; trial revoked by a reused X account leaves nothing; no trial
-  row starts a 21-day trial (no `premium_extensions` row, no `premium_extension_events` row); lifetime friend gets no
-  days; `referral_attach`'s `not_new` comes back as `too_late`.
+- Late entry: only attaches the code (an active trial keeps its dates, no trial starts, no `premium_extensions` or
+  `premium_extension_events` row); trial revoked by a reused X account leaves nothing; `referral_attach`'s `not_new` comes
+  back as `too_late`.
+- Commission only: a new referral is verified with 0 days and no note; a referral with `reward_days_promised = 7` still
+  brings its days, once, under the old cap. `*_affiliate_commission_only.sql` runs on a database that already has
+  referrals: no trial, bonus, history or ledger row changes, existing referrals get 7, later ones 0, privileges stay, a
+  second run changes nothing.
 - Sign-up attach: an account whose email is not confirmed, or whose first X binding already had a trial, returns that
   trial status with `referral:'skipped'` and has no `referrals` row afterwards.
-- Verification: friend's own release and re-link is not "used before"; another account's link is; cap counted from
+- Verification: friend's own release and re-link is not "used before"; another account's link is; the old cap counted from
   events survives deletion of a verified friend; cancel does not give cap back; second referrer impossible after the
   referrer's deletion (row survives).
 - Commission: card charge before the late-entry attach -> before_referral, a renewal after it accrues, a replay of the
@@ -1201,7 +1224,9 @@ Internal (nobody): `referral_normalize_code(text)`, `referral_reserved_names()`,
 `premium_extension_rebase_trigger()`. Tables of section 3: RLS on, no anon SELECT, no authenticated access except
 SELECT on the four `premium_extensions` columns. Triggers `payments_referral_commission`,
 `payment_adjustments_referral_reversal`, `subscriptions_premium_rebase`, `trials_premium_rebase`,
-`premium_gifts_premium_rebase` exist. Index on `x_account_binding_events(normalized_username)` exists.
+`premium_gifts_premium_rebase` exist. Index on `x_account_binding_events(normalized_username)` exists. Commission only:
+`referrals.reward_days_promised` defaults to 0, `referral_settings()` has no day settings and `referral_verify` reads the
+column.
 
 ### 9.3 Concurrency and unit tests
 - tests/referrals-concurrency.test.ts (`startRealPg`, `describe.skipIf(!findPostgresBin())`): cancel vs verify;
@@ -1251,7 +1276,7 @@ SELECT on the four `premium_extensions` columns. Triggers `payments_referral_com
   - `registerX` pushes `linked` events (:362-366);
   - user GETs of `premium_extensions` return the user's rows (or `[]`).
 - tests/e2e/flows.mjs: admin tab count 7 -> 9 (:912, :1042); the non-admin 404 list adds `/admin/withdrawals` and
-  `/admin/referrals` (:1044); new flows: /r/ capture, sign-up with a code (21-day trial), late entry, the panels for
+  `/admin/referrals` (:1044); new flows: /r/ capture, sign-up with a code (normal trial), late entry, the panels for
   demo@ (no error banner), `noref@` hides the panels, withdrawal request then admin start, approve and reject, user
   cancel refused while processing, admin referral cancel.
 
@@ -1279,7 +1304,7 @@ Each confirmed finding of the adversarial review (index 0 to 43) and where it is
 
 | # | Finding (short) | Resolved in |
 | --- | --- | --- |
-| 0 | Bonus days keep a revoked source's time | 4.4 (segment with start, rebase triggers, negative tests), 1.3 and 4.5 (late entry extends or starts the 21-day trial and never writes bonus days, so a reused X account's trial revocation takes everything) |
+| 0 | Bonus days keep a revoked source's time | 4.4 (segment with start, rebase triggers, negative tests), 1.3 and 4.5 (late entry never touches the trial or bonus days, so a reused X account's trial revocation takes everything) |
 | 1 | User cancels after the admin sent funds | 1.8, 3 (`processing`), 4.9 cancel, 4.10 start/release/approve/reject/correct, 7 |
 | 2 | Bearer call does not prove the extension | 1.4 honest limits, 4.3 `referral_referrer_flags`, 4.10/7 flags on /admin/referrals, 8.6 docs |
 | 3 | Crypto after bonus absorbs farmed days | 4.4 (`grant_crypto_period` unchanged, bonus parked by trigger), worked example 6 |

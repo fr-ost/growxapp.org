@@ -6,7 +6,7 @@ import { CancelReferral } from "@/components/admin/referrals-admin";
 import { AppShell, Panel } from "@/components/app-shell";
 import { IconAlert, IconChart, IconStar, IconUsers } from "@/components/icons";
 import { Badge, Notice } from "@/components/ui/primitives";
-import { REFERRAL, REFERRAL_MIGRATION } from "@/config/referrals";
+import { REFERRAL_MIGRATION } from "@/config/referrals";
 import { isAdmin } from "@/lib/admin/auth";
 import {
   AdminRpcError,
@@ -71,7 +71,7 @@ export default async function AdminReferralsPage({ searchParams }: { searchParam
   return (
     <AppShell email={user.email} admin active="/admin">
       <AdminHeader title="Referrals" current="/admin/referrals">
-        Codes, referred friends, reward days and commission. Cancel a referral for abuse; payouts are on the Withdrawals tab.
+        Affiliate codes, the people who signed up with them and commission. Cancel a referral for abuse; payouts are on the Withdrawals tab.
       </AdminHeader>
 
       {sandboxMode() ? <Notice tone="warn">Crypto is in sandbox mode: sandbox payments never earn commission.</Notice> : null}
@@ -144,7 +144,7 @@ function Stats({ data }: { data: AdminReferralOverview }) {
     ["Referrals", String(n(s.referrals)), `${n(s.codes)} codes`],
     ["Pending", String(n(s.pending)), "waiting for a first linked X account"],
     ["Verified", String(n(s.verified)), `${n(s.rejected)} not counted · ${n(s.canceled)} canceled`],
-    ["Reward days granted", String(n(s.daysGranted)), `${REFERRAL.rewardDays} per referral, up to ${REFERRAL.capDays} per referrer`],
+    ["Premium days given", String(n(s.daysGranted)), "old program only; new referrals earn commission"],
     ["Commission", usd(n(s.commissionMinor)), `${usd(n(s.reversedMinor))} reversed`],
     ["Balances", usd(n(s.availableMinor)), `available · ${usd(n(s.pendingMinor))} pending`],
     ["Paid out", usd(n(s.paidOutMinor))],
@@ -209,7 +209,7 @@ function ReferralList({ data, status, q, page, link, viewerId }: { data: AdminRe
                 <th className="py-2 pr-3 font-semibold">Code</th>
                 <th className="py-2 pr-3 font-semibold">Status</th>
                 <th className="py-2 pr-3 font-semibold">Joined</th>
-                <th className="py-2 pr-3 font-semibold">Reward</th>
+                <th className="py-2 pr-3 font-semibold">Old days</th>
                 <th className="py-2 pr-3 font-semibold">Commission</th>
                 <th className="py-2 pr-3 font-semibold">Referrer flags</th>
                 <th className="py-2 font-semibold">Action</th>
@@ -233,7 +233,7 @@ function ReferralList({ data, status, q, page, link, viewerId }: { data: AdminRe
         </nav>
       ) : null}
       <p className="text-xs text-muted">
-        Canceling takes the referral&apos;s reward days back from the referrer&apos;s remaining bonus days (never into the past) and reverses its remaining commission. The {REFERRAL.capDays}-day limit is not given back.
+        Canceling reverses the referral&apos;s remaining commission. If the referral gave the referrer Premium days under the old program, they are taken back from the remaining bonus days (never into the past).
       </p>
     </div>
   );

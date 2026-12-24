@@ -308,7 +308,7 @@ describe("referral flows through the app code against real PGlite results", () =
     );
     expect(r).toEqual({ trial: "started", referral: "attached" });
     const trial = (await q<{ started_at: Date; expires_at: Date }>("select started_at, expires_at from public.trials where user_id = $1", [friend]))[0];
-    expect(Math.round((+new Date(trial.expires_at) - +new Date(trial.started_at)) / 86_400_000)).toBe(21);
+    expect(Math.round((+new Date(trial.expires_at) - +new Date(trial.started_at)) / 86_400_000)).toBe(14);   // the normal trial
   });
 
   it("applyReferralCode and setReferralCode map real statuses", async () => {
@@ -322,6 +322,8 @@ describe("referral flows through the app code against real PGlite results", () =
   });
 
   it("verifyReferral and the card commission path (recordFreemiusCharge) write what the overview reads", async () => {
+    // A friend from before the commission-only program, so the reward fields below are not all empty.
+    await db.query("update public.referrals set reward_days_promised = 7 where referred_user_id = $1", [friend]);
     await sel("public.register_x_account($1::uuid, 'contract_x')", [friend]);
     const { verifyReferral } = await import("@/lib/referrals/verify");
     expect(await verifyReferral(friend)).toBe("verified");
@@ -364,17 +366,17 @@ describe("referral flows through the app code against real PGlite results", () =
       referred: null,
       lateEntry: { open: true, reason: null },
       lifetime: false,
-      stats: { signedUp: 1, pending: 0, verified: 1, notCounted: 0, canceled: 0, daysEarned: 7, daysCap: 90, commissionTotalMinor: 149 },
+      stats: { signedUp: 1, pending: 0, verified: 1, notCounted: 0, canceled: 0, daysEarned: 7, commissionTotalMinor: 149 },
       balance: { pendingMinor: 0, availableMinor: 149 + 1500 - 1000, nextAvailableAt: null },
       openWithdrawalId: withdrawalId,
-      settings: { rewardDays: 7, capDays: 90, friendTrialDays: 21, commissionBps: 1000, commissionMonths: 12, pendingDays: 14, attachWindowDays: 7, minWithdrawalCents: 1000, newAddressHoldHours: 24, plans: { PRO_MONTHLY: 30, PRO_YEARLY: 365 } },
+      settings: { commissionBps: 1000, commissionMonths: 12, pendingDays: 14, attachWindowDays: 7, minWithdrawalCents: 1000, newAddressHoldHours: 24, plans: { PRO_MONTHLY: 30, PRO_YEARLY: 365 } },
     });
     expect(m.autoCode).toBe(ownerCode);
     expect(m.lateEntry.until).toEqual(expect.any(String));
     expect(m.settings.networks).toEqual(["tron_usdt", "bsc_usdt", "base_usdc", "sol_usdt", "eth_usdt"]);
     expect(m.bonus).toEqual({ startsAt: expect.any(String), expiresAt: expect.any(String) });
     expect(m.bonusPausedDays).toBeNull();
-    expect(m.friends).toEqual([{ label: "j•••@g•••", joinedOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), status: "verified", verifiedOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), rewardDays: 7, rewardNote: "granted" }]);
+    expect(m.friends).toEqual([{ label: "j•••@g•••", joinedOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), status: "verified", verifiedOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), rewardDays: 7 }]);
     expect(m.ledger.map((l) => [l.kind, l.amountMinor]).sort()).toEqual([["commission", 149], ["commission", 1500], ["withdrawal", -1000]].sort());
     // every line here is already available: the server's pending flag (available_at > now()) says so
     for (const l of m.ledger) expect(l).toEqual({ id: expect.any(Number), kind: l.kind, amountMinor: l.amountMinor, createdOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), availableOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), pending: false });
@@ -385,7 +387,7 @@ describe("referral flows through the app code against real PGlite results", () =
     expect(Object.keys((raw.withdrawals as Record<string, unknown>[])[0]).sort()).toEqual(
       ["address", "amount_minor", "created_at", "decided_at", "first_address", "hold_until", "id", "network", "reject_reason", "status", "tx_hash"].sort(),
     );
-    expect(Object.keys(raw.stats as object).sort()).toEqual(["canceled", "commission_total_minor", "days_cap", "days_earned", "not_counted", "pending", "signed_up", "verified"]);
+    expect(Object.keys(raw.stats as object).sort()).toEqual(["canceled", "commission_total_minor", "days_earned", "not_counted", "pending", "signed_up", "verified"]);
     expect(Object.keys(raw.balance as object).sort()).toEqual(["available_minor", "next_available_at", "pending_minor"]);
     expect(Object.keys(raw.late_entry as object).sort()).toEqual(["open", "reason", "until"]);
 

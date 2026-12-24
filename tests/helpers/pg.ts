@@ -17,11 +17,13 @@ export const SUPABASE_STUBS = `
   grant usage on schema public to anon, authenticated, service_role;
 `;
 
-export const migrationSql = () =>
-  readdirSync(MIGRATIONS_DIR)
-    .filter((f) => f.endsWith(".sql"))
-    .sort()
-    .map((f) => readFileSync(path.join(MIGRATIONS_DIR, f), "utf8"));
+/** Every migration in order; with `before`, only those before the one whose file name ends with that suffix. */
+export const migrationSql = (before?: string) => {
+  const files = readdirSync(MIGRATIONS_DIR).filter((f) => f.endsWith(".sql")).sort();
+  const end = before ? files.findIndex((f) => f.endsWith(before)) : files.length;
+  if (end < 0) throw new Error(`no migration ends with ${before}`);
+  return files.slice(0, end).map((f) => readFileSync(path.join(MIGRATIONS_DIR, f), "utf8"));
+};
 
 /**
  * Supabase's default privileges for objects the migrations create in public: every API role gets ALL on new tables
@@ -38,12 +40,13 @@ export const SUPABASE_DEFAULT_PRIVILEGES = `
  * `beforeMigrations`: SQL run after the stubs and before the first migration (e.g. SUPABASE_DEFAULT_PRIVILEGES).
  * `grantAllToServiceRole` (default true): after the migrations, grant service_role ALL on every public table and
  * sequence. That overrides every revoke from service_role in the migrations; turn it off to test those.
+ * `before`: stop before the migration whose file name ends with this suffix (to apply it to a database with data).
  */
-export async function freshDb(opts: { beforeMigrations?: string; grantAllToServiceRole?: boolean } = {}): Promise<PGlite> {
+export async function freshDb(opts: { beforeMigrations?: string; grantAllToServiceRole?: boolean; before?: string } = {}): Promise<PGlite> {
   const db = new PGlite();
   await db.exec(SUPABASE_STUBS);
   if (opts.beforeMigrations) await db.exec(opts.beforeMigrations);
-  for (const sql of migrationSql()) await db.exec(sql);
+  for (const sql of migrationSql(opts.before)) await db.exec(sql);
   if (opts.grantAllToServiceRole ?? true) {
     await db.exec("grant all on all tables in schema public to service_role; grant all on all sequences in schema public to service_role;");
   }

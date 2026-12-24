@@ -11,8 +11,8 @@ export const dynamic = "force-dynamic";
 const body = z.object({ action: z.literal("cancel"), reason: z.string().max(1000) }).strict();
 
 /**
- * POST /api/admin/referrals/:id {action:"cancel", reason} (id = the referred friend's user id). Takes back the
- * referral's reward days from the referrer's remaining bonus and reverses its remaining commission. Admin only; audited.
+ * POST /api/admin/referrals/:id {action:"cancel", reason} (id = the referred friend's user id). Reverses the referral's
+ * remaining commission and takes back Premium days it gave under the old program. Admin only; audited.
  */
 export async function POST(request: NextRequest, ctx: { params: Promise<{ id: string }> }) {
   const auth = await requireAdmin(request, { mutating: true });

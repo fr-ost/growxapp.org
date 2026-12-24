@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { IconGift, IconLayout, IconLock, IconLogOut } from "@/components/icons";
+import { IconDollar, IconLayout, IconLock, IconLogOut } from "@/components/icons";
 import { Container } from "@/components/ui/primitives";
 
-/** Signed-in layout: the dashboard, Earn (the referral program) and, for admins, the admin console. */
+/** Signed-in layout: the dashboard, Earn (the affiliate program) and, for admins, the admin console. */
 export function AppShell({ email, children, admin = false, active = "/dashboard" }: { email: string | undefined; children: ReactNode; admin?: boolean; active?: "/dashboard" | "/earn" | "/admin" }) {
   const tab = (on: boolean) => `inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold ${on ? "bg-accent-soft text-accent-ink ring-1 ring-inset ring-accent/15" : "text-text-2 hover:bg-surface-2 hover:text-text"}`;
   return (
@@ -15,7 +15,7 @@ export function AppShell({ email, children, admin = false, active = "/dashboard"
               <IconLayout size={17} /> Dashboard
             </Link>
             <Link href="/earn" className={tab(active === "/earn")} aria-current={active === "/earn" ? "page" : undefined}>
-              <IconGift size={17} /> Earn
+              <IconDollar size={17} /> Earn
             </Link>
             {admin ? (
               <Link href="/admin" className={tab(active === "/admin")} aria-current={active === "/admin" ? "page" : undefined}>

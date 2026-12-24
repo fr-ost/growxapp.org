@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import { applyReferralCodeAction, type ReferralFormState } from "@/app/dashboard/referral-actions";
 import { Spinner } from "@/components/auth-form";
-import { IconGift } from "@/components/icons";
+import { IconUsers } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/form";
 import { Notice } from "@/components/ui/primitives";
@@ -12,8 +12,9 @@ const initial: ReferralFormState = {};
 
 /**
  * Late entry (docs/REFERRALS.md sections 5.6 and 6): a referral code entered on the dashboard within the window and
- * before any X account is linked. Rendered at the same place whether or not the window is open, so the result message
- * stays visible after the page refreshes and the window closes (an accepted code closes it).
+ * before any X account is linked, so the person who invited this account gets their commission. Rendered at the same
+ * place whether or not the window is open, so the result message stays visible after the page refreshes and the window
+ * closes (an accepted code closes it).
  */
 export function LateEntryBox({ open, line, prefill }: { open: boolean; line: string; prefill: string | null }) {
   const [state, action, pending] = useActionState(applyReferralCodeAction, initial);
@@ -23,7 +24,7 @@ export function LateEntryBox({ open, line, prefill }: { open: boolean; line: str
   return (
     <section className="animate-fade-up rounded-2xl border border-accent/30 bg-accent-soft/40 p-5 shadow-hair sm:p-6" aria-labelledby="late-entry-title" data-testid="late-entry">
       <h2 id="late-entry-title" className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight">
-        <IconGift size={17} /> Have a referral code?
+        <IconUsers size={17} /> Have a referral code?
       </h2>
       {state.message ? (
         <div className="mt-3">

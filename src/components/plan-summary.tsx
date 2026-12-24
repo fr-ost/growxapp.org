@@ -69,8 +69,9 @@ export function bonusDays(e: Entitlement): number {
 }
 
 /**
- * The plan, its end date and the trial. Referral bonus days (docs/REFERRALS.md section 6) show as "+N bonus days"
- * under the end date, with when they start; `bonusWaitsForCard` is set while a card subscription renews automatically.
+ * The plan, its end date and the trial. Bonus days (bought with the affiliate balance, or earned before the program was
+ * commission only; docs/REFERRALS.md section 6) show as "+N bonus days" under the end date, with when they start;
+ * `bonusWaitsForCard` is set while a card subscription renews automatically.
  */
 export function PlanSummary({ e, bonusWaitsForCard = false }: { e: Entitlement; bonusWaitsForCard?: boolean }) {
   const left = daysLeft(e);

@@ -5,9 +5,10 @@ import path from "node:path";
 import { MIGRATIONS_DIR, SUPABASE_DEFAULT_PRIVILEGES, asRole, freshDb, uid } from "./helpers/pg";
 
 /**
- * The referral program on the REAL migrations (PGlite): docs/REFERRALS.md sections 3, 4 and 9.1.
- * Codes, sign-up and late attach, verification and the referrer's bonus days (the nine worked examples of 4.4),
- * commission and reversals, the balance ledger, withdrawals, buying Premium with balance, admin functions, and the
+ * The affiliate (referral) program on the REAL migrations (PGlite): docs/REFERRALS.md sections 3, 4 and 9.1.
+ * Codes, sign-up and late attach, verification, commission and reversals, the balance ledger, withdrawals, buying
+ * Premium with balance, bonus days (the worked examples of 4.4: balance purchases, and the reward days of referrals made
+ * before the program became commission only), admin functions, and the
  * privilege rules of 4.1 and section 3 under Supabase's default privileges (ALL on new tables and sequences and EXECUTE
  * on new functions for anon, authenticated and service_role, with no blanket service_role grant afterwards), so every
  * closed table or function is closed by the migration's own revokes.
@@ -53,12 +54,13 @@ const link = async (u: string, name = xname()) => {
   expect(r.status).toBe("linked");
   return r;
 };
-const startTrial = (u: string, code: string | null, device: string[] = [], days = 14, refDays = 21) =>
+/** As the website calls it: the same length with and without a code. */
+const startTrial = (u: string, code: string | null, device: string[] = [], days = 14, refDays = 14) =>
   rpc("public.referral_start_trial($1::uuid, $2, $3, $4, $5::text[])", [u, days, refDays, code, device]);
 const applyCode = (u: string, code: string | null, device: string[] = []) => rpc("public.referral_apply_code($1::uuid, $2, $3::text[])", [u, code, device]);
 const verify = (u: string) => rpc("public.referral_verify($1::uuid)", [u]);
 const referralOf = async (u: string) =>
-  (await rows<{ referrer_id: string; status: string; status_reason: string | null; source: string; reward_days: number; reward_note: string | null; created_at: string; verified_username: string | null }>(
+  (await rows<{ referrer_id: string; status: string; status_reason: string | null; source: string; reward_days: number; reward_days_promised: number; reward_note: string | null; created_at: string; verified_username: string | null }>(
     "select * from public.referrals where referred_user_id = $1", [u]))[0];
 const trialOf = async (u: string) =>
   (await rows<{ status: string; started_at: string; expires_at: string; revoked_reason: string | null }>("select * from public.trials where user_id = $1", [u]))[0];
@@ -75,8 +77,10 @@ const baseEnd = (u: string) => rpc<string | null>("to_jsonb(public.premium_base_
 const balance = (u: string) => rpc<{ pending_minor: number; available_minor: number; next_available_at: string | null }>("public.referral_balance_of($1::uuid)", [u]);
 const ledger = (u: string) => rows<{ kind: string; amount_minor: number; ref: string; available_at: string }>("select kind, amount_minor, ref, available_at from public.balance_ledger where user_id = $1 order by id", [u]);
 
-/** A friend who signed up with the referrer's code (21-day trial), pending. */
-async function friendOf(referrer: string, o: { confirmed?: boolean; email?: string } = {}) {
+/** Marks a referral as made before the program became commission only: it still brings the 7 days it was promised. */
+const madeBefore = (friend: string) => db.query("update public.referrals set reward_days_promised = 7 where referred_user_id = $1", [friend]);
+/** A friend who signed up with the referrer's code, pending. `old`: before the commission-only program. */
+async function friendOf(referrer: string, o: { confirmed?: boolean; email?: string; old?: boolean } = {}) {
   const f = await user(o);
   const r = await startTrial(f, await codeOf(referrer));
   if (o.confirmed === false) {
@@ -86,11 +90,12 @@ async function friendOf(referrer: string, o: { confirmed?: boolean; email?: stri
   } else {
     expect(r).toMatchObject({ status: "started", referral: "attached" });
   }
+  if (o.old) await madeBefore(f);
   return f;
 }
 /** A friend that is verified right away (links a brand-new X account). */
-async function verifiedFriendOf(referrer: string) {
-  const f = await friendOf(referrer);
+async function verifiedFriendOf(referrer: string, o: { old?: boolean } = {}) {
+  const f = await friendOf(referrer, o);
   await link(f);
   const v = await verify(f);
   expect(v.status).toBe("verified");
@@ -314,13 +319,20 @@ describe("settings and the TS mirror", () => {
   it("referral_settings() agrees with REFERRAL, PAYOUT_NETWORKS and BALANCE_PLANS", async () => {
     const { REFERRAL, PAYOUT_NETWORKS, BALANCE_PLANS, BALANCE_PLAN_DAYS } = await import("@/config/referrals");
     const s = await rpc<Record<string, unknown>>("public.referral_settings()");
+    // exactly these: no reward_days, cap_days or friend_trial_days, the program pays commission only
     expect(s).toEqual({
-      reward_days: REFERRAL.rewardDays, cap_days: REFERRAL.capDays, friend_trial_days: REFERRAL.friendTrialDays, commission_bps: REFERRAL.commissionBps,
-      commission_months: REFERRAL.commissionMonths, pending_days: REFERRAL.pendingDays, attach_window_days: REFERRAL.attachWindowDays,
+      commission_bps: REFERRAL.commissionBps, commission_months: REFERRAL.commissionMonths, pending_days: REFERRAL.pendingDays, attach_window_days: REFERRAL.attachWindowDays,
       min_withdrawal_minor: REFERRAL.minWithdrawalCents, new_address_hold_hours: REFERRAL.newAddressHoldHours,
       networks: PAYOUT_NETWORKS.map((n) => n.id), plans: Object.fromEntries(BALANCE_PLANS.map((p) => [p, BALANCE_PLAN_DAYS[p]])),
     });
-    expect(s).toMatchObject({ reward_days: 7, cap_days: 90, friend_trial_days: 21, commission_bps: 1000, plans: { PRO_MONTHLY: 30, PRO_YEARLY: 365 } });
+    expect(s).toMatchObject({ commission_bps: 1000, commission_months: 12, plans: { PRO_MONTHLY: 30, PRO_YEARLY: 365 } });
+  });
+
+  it("the old reward (Terms 7.4) is what the database still gives referrals made before the change", async () => {
+    const { OLD_REWARD } = await import("@/config/referrals");
+    const src = (await rows<{ prosrc: string }>("select prosrc from pg_proc where oid = 'public.referral_verify(uuid)'::regprocedure"))[0].prosrc;
+    expect(src).toContain(`v_left := ${OLD_REWARD.capDays} - `);
+    expect(await num("select count(*) from pg_constraint where conname = 'referrals_reward_days_promised_check' and pg_get_constraintdef(oid) like $1", [`%<= ${OLD_REWARD.days}%`])).toBe(1);
   });
 
   it("referral_reserved_names() equals the TS lists both ways; every TS name is blocked; GX codes are not reserved in TS", async () => {
@@ -427,14 +439,14 @@ describe("codes, lookup and the custom code", () => {
 
 // ================================================================== sign-up attach (4.5)
 describe("referral_start_trial (first activation with a code)", () => {
-  it("attached: a 21-day trial and a signup referral", async () => {
+  it("attached: the normal trial and a signup referral that promises no days", async () => {
     const owner = await user();
     const f = await user();
     const r = await startTrial(f, (await codeOf(owner)).toLowerCase());
     expect(r).toMatchObject({ status: "started", referral: "attached" });
     const t = await trialOf(f);
-    expect(Math.round(span(t.started_at, t.expires_at))).toBe(21);
-    expect(await referralOf(f)).toMatchObject({ referrer_id: owner, status: "pending", source: "signup", status_reason: null });
+    expect(Math.round(span(t.started_at, t.expires_at))).toBe(14);
+    expect(await referralOf(f)).toMatchObject({ referrer_id: owner, status: "pending", source: "signup", status_reason: null, reward_days_promised: 0 });
     expect(await num("select count(*) from public.referral_events where referred_user_id = $1 and action = 'attached'", [f])).toBe(1);
   });
 
@@ -493,14 +505,14 @@ describe("referral_start_trial (first activation with a code)", () => {
     expect(await startTrial(uid(), code)).toEqual({ status: "no_account", referral: "skipped" });
   });
 
-  it("an account attached earlier by late entry (trial could not start) gets the longer trial", async () => {
+  it("an account attached earlier by late entry (trial could not start) gets the normal trial later", async () => {
     const owner = await user();
     const f = await user({ confirmed: false });
-    expect(await applyCode(f, await codeOf(owner))).toEqual({ status: "attached", trial_expires_at: null, lifetime: false });
+    expect(await applyCode(f, await codeOf(owner))).toEqual({ status: "attached" });
     await db.query("update auth.users set email_confirmed_at = now() where id = $1", [f]);
     expect(await startTrial(f, null)).toMatchObject({ status: "started", referral: "attached" });
     const t = await trialOf(f);
-    expect(Math.round(span(t.started_at, t.expires_at))).toBe(21);
+    expect(Math.round(span(t.started_at, t.expires_at))).toBe(14);
   });
 
   it("referral_start_trial and start_account_trial hold the account's x_accounts lock (serialized with register_x_account)", async () => {
@@ -523,7 +535,7 @@ describe("referral_start_trial (first activation with a code)", () => {
 
   it("rejects day counts outside 1..60", async () => {
     const f = await user();
-    await expect(startTrial(f, null, [], 0, 21)).rejects.toThrow(/invalid_trial_days/);
+    await expect(startTrial(f, null, [], 0, 14)).rejects.toThrow(/invalid_trial_days/);
     await expect(startTrial(f, null, [], 14, 61)).rejects.toThrow(/invalid_trial_days/);
     expect(await trialOf(f)).toBeUndefined();
   });
@@ -531,30 +543,43 @@ describe("referral_start_trial (first activation with a code)", () => {
 
 // ================================================================== late entry (4.5)
 describe("referral_apply_code (late entry)", () => {
-  it("extends the active trial to 21 days from its start", async () => {
+  it("only attaches the code: an active trial keeps its dates", async () => {
     const owner = await user();
     const f = await user();
     expect((await rpc("public.start_account_trial($1::uuid, 14)", [f])).status).toBe("started");
     await travel(f, 3);
-    const r = await applyCode(f, await codeOf(owner));
-    expect(r).toMatchObject({ status: "attached", lifetime: false });
-    const t = await trialOf(f);
-    expect(Math.round(span(t.started_at, t.expires_at))).toBe(21);
-    expect(ms(r.trial_expires_at)).toBe(ms(t.expires_at));
-    expect(await referralOf(f)).toMatchObject({ source: "late", status: "pending" });
+    const before = await trialOf(f);
+    expect(await applyCode(f, await codeOf(owner))).toEqual({ status: "attached" });
+    expect(await trialOf(f)).toEqual(before);
+    expect(await referralOf(f)).toMatchObject({ source: "late", status: "pending", reward_days_promised: 0 });
     expect(await bonusOf(f)).toBeUndefined();
   });
 
-  it("no trial row: starts a 21-day trial and writes no bonus days", async () => {
+  it("no trial row: starts none, and the activation afterwards gives the normal trial", async () => {
     const owner = await user();
     const f = await user();
-    const r = await applyCode(f, await codeOf(owner));
-    expect(r.status).toBe("attached");
-    const t = await trialOf(f);
-    expect(Math.round(span(t.started_at, t.expires_at))).toBe(21);
-    at(r.trial_expires_at, 21);
+    expect(await applyCode(f, await codeOf(owner))).toEqual({ status: "attached" });
+    expect(await trialOf(f)).toBeUndefined();
     expect(await bonusOf(f)).toBeUndefined();
     expect(await num("select count(*) from public.premium_extension_events where user_id = $1", [f])).toBe(0);
+    expect((await rpc("public.start_account_trial($1::uuid, 14)", [f])).status).toBe("started");
+    const t = await trialOf(f);
+    expect(Math.round(span(t.started_at, t.expires_at))).toBe(14);
+  });
+
+  it("holds the account's x_accounts lock (serialized with register_x_account)", async () => {
+    const owner = await user();
+    const f = await user();
+    const code = await codeOf(owner);
+    await db.exec("begin");
+    try {
+      expect((await applyCode(f, code)).status).toBe("attached");
+      expect(await num(
+        `select count(*) from pg_locks where locktype = 'advisory' and pid = pg_backend_pid() and objsubid = 1
+            and ((classid::bigint << 32) | objid::bigint) = hashtextextended('growx.x_accounts:' || $1::text, 0)`, [f])).toBe(1);
+    } finally {
+      await db.exec("rollback");
+    }
   });
 
   it("worked example 3: late entry, then an X account that already had a trial revokes everything", async () => {
@@ -573,20 +598,15 @@ describe("referral_apply_code (late entry)", () => {
     expect(await bonusOf(owner)).toBeUndefined();
   });
 
-  it("lifetime friend: attached, no days, trial untouched", async () => {
+  it("a lifetime account and an unconfirmed account can enter a code too; no trial starts", async () => {
     const owner = await user();
-    const f = await user();
-    await cryptoBuy(f, "PRO_LIFETIME");
-    expect(await applyCode(f, await codeOf(owner))).toEqual({ status: "attached", trial_expires_at: null, lifetime: true });
-    expect(await trialOf(f)).toBeUndefined();
-    expect(await bonusOf(f)).toBeUndefined();
-  });
-
-  it("unconfirmed account without a trial: attached with trial_expires_at null", async () => {
-    const owner = await user();
-    const f = await user({ confirmed: false });
-    expect(await applyCode(f, await codeOf(owner))).toEqual({ status: "attached", trial_expires_at: null, lifetime: false });
-    expect(await trialOf(f)).toBeUndefined();
+    const life = await user();
+    await cryptoBuy(life, "PRO_LIFETIME");
+    for (const f of [life, await user({ confirmed: false })]) {
+      expect(await applyCode(f, await codeOf(owner))).toEqual({ status: "attached" });
+      expect(await trialOf(f)).toBeUndefined();
+      expect(await bonusOf(f)).toBeUndefined();
+    }
   });
 
   it("refusals: too_late (referral_attach's not_new), has_x_account, already_referred, self, same_device, cycle, codes, no_account", async () => {
@@ -623,7 +643,7 @@ describe("referral_apply_code (late entry)", () => {
 
 // ================================================================== verification (4.6)
 describe("referral_verify", () => {
-  it("fast path, email_not_verified and waiting, then verified with 7 days", async () => {
+  it("fast path, email_not_verified and waiting, then verified without any Premium days", async () => {
     expect(await verify(await user())).toEqual({ status: "no_referral" });
     const owner = await user();
     const f = await friendOf(owner, { confirmed: false });
@@ -634,12 +654,25 @@ describe("referral_verify", () => {
     expect(await verify(g)).toEqual({ status: "waiting" });
     const name = xname();
     await link(g, name);
-    expect(await verify(g)).toEqual({ status: "verified", reward_days: 7, reward_note: "granted" });
-    expect(await referralOf(g)).toMatchObject({ status: "verified", reward_days: 7, reward_note: "granted", verified_username: name });
+    expect(await verify(g)).toEqual({ status: "verified", reward_days: 0, reward_note: null });
+    expect(await referralOf(g)).toMatchObject({ status: "verified", reward_days: 0, reward_note: null, verified_username: name });
     expect(await verify(g)).toEqual({ status: "already_verified" });
+    expect(await verify(f)).toMatchObject({ status: "verified" });
+    expect(await bonusOf(owner)).toBeUndefined();
+    expect(await num("select count(*) from public.premium_extension_events where user_id = $1", [owner])).toBe(0);
+  });
+
+  it("a referral made before the commission-only program still brings its 7 days, once", async () => {
+    const owner = await user();
+    const { f, v } = await verifiedFriendOf(owner, { old: true });
+    expect(v).toEqual({ status: "verified", reward_days: 7, reward_note: "granted" });
+    expect(await referralOf(f)).toMatchObject({ status: "verified", reward_days: 7, reward_note: "granted" });
+    expect(await verify(f)).toEqual({ status: "already_verified" });
     const b = await bonusOf(owner);
     expect(span(b.starts_at, b.expires_at)).toBeCloseTo(7, 3);
-    expect(await verify(f)).toMatchObject({ status: "verified" });
+    // a newer friend of the same referrer adds nothing
+    expect((await verifiedFriendOf(owner)).v).toEqual({ status: "verified", reward_days: 0, reward_note: null });
+    expect(await bonusOf(owner)).toEqual(b);
   });
 
   it("the friend's own release and re-link is not 'used before'", async () => {
@@ -675,13 +708,13 @@ describe("referral_verify", () => {
     expect(await verify(g)).toEqual({ status: "rejected" });
   });
 
-  it("cap: 12 x 7 days, then a partial 6, then cap_reached; deletion and cancellation never give cap back", async () => {
+  it("old referrals keep the old cap: 12 x 7 days, then a partial 6, then cap_reached; deletion and cancellation never give cap back", async () => {
     const owner = await user();
     const friends: string[] = [];
-    for (let i = 0; i < 12; i++) friends.push((await verifiedFriendOf(owner)).f);
-    const p = await verifiedFriendOf(owner);
+    for (let i = 0; i < 12; i++) friends.push((await verifiedFriendOf(owner, { old: true })).f);
+    const p = await verifiedFriendOf(owner, { old: true });
     expect(p.v).toEqual({ status: "verified", reward_days: 6, reward_note: "partial" });
-    const c = await verifiedFriendOf(owner);
+    const c = await verifiedFriendOf(owner, { old: true });
     expect(c.v).toEqual({ status: "verified", reward_days: 0, reward_note: "cap_reached" });
     const b = await bonusOf(owner);
     expect(span(b.starts_at, b.expires_at)).toBeCloseTo(90, 2);
@@ -689,24 +722,28 @@ describe("referral_verify", () => {
     await db.query("delete from auth.users where id = $1", [friends[0]]);
     const a = await adminUser();
     expect((await rpc("public.admin_cancel_referral($1::uuid, $2::uuid, 'abuse test')", [a, friends[1]])).status).toBe("canceled");
-    expect((await verifiedFriendOf(owner)).v).toEqual({ status: "verified", reward_days: 0, reward_note: "cap_reached" });
+    expect((await verifiedFriendOf(owner, { old: true })).v).toEqual({ status: "verified", reward_days: 0, reward_note: "cap_reached" });
     expect(await num("select sum(days) from public.premium_extension_events where user_id = $1 and source = 'referral_reward'", [owner])).toBe(90);
   });
 
   it("referrer deleted: the row survives, no second referrer, verification gives no days", async () => {
     const owner = await user();
     const f = await friendOf(owner);
+    const old = await friendOf(owner, { old: true });
     await db.query("delete from auth.users where id = $1", [owner]);
     expect(await referralOf(f)).toMatchObject({ referrer_id: owner, status: "pending" });
     expect(await applyCode(f, await codeOf(await user()))).toEqual({ status: "already_referred" });
     await link(f);
-    expect(await verify(f)).toEqual({ status: "verified", reward_days: 0, reward_note: "referrer_deleted" });
+    expect(await verify(f)).toEqual({ status: "verified", reward_days: 0, reward_note: null });
+    await link(old);
+    expect(await verify(old)).toEqual({ status: "verified", reward_days: 0, reward_note: "referrer_deleted" });
   });
 
-  it("lifetime referrer: verified, commission only", async () => {
+  it("lifetime referrer: an old referral brings no days either", async () => {
     const owner = await user();
     await cryptoBuy(owner, "PRO_LIFETIME");
-    expect((await verifiedFriendOf(owner)).v).toEqual({ status: "verified", reward_days: 0, reward_note: "lifetime" });
+    expect((await verifiedFriendOf(owner, { old: true })).v).toEqual({ status: "verified", reward_days: 0, reward_note: "lifetime" });
+    expect((await verifiedFriendOf(owner)).v).toEqual({ status: "verified", reward_days: 0, reward_note: null });
     expect(await bonusOf(owner)).toBeUndefined();
   });
 });
@@ -718,7 +755,7 @@ describe("bonus days (premium_extensions)", () => {
     expect((await rpc("public.start_account_trial($1::uuid, 14)", [r])).status).toBe("started");
     const { payId } = await cryptoBuy(r, "PRO_YEARLY");
     await travel(r, 1);
-    await verifiedFriendOf(r);
+    await verifiedFriendOf(r, { old: true });
     let b = await bonusOf(r);
     at(b.starts_at, 364);
     at(b.expires_at, 371);
@@ -733,7 +770,7 @@ describe("bonus days (premium_extensions)", () => {
     const r = await user();
     const { license } = await cardBuy(r, "PRO_YEARLY");
     await travel(r, 1);
-    await verifiedFriendOf(r);
+    await verifiedFriendOf(r, { old: true });
     at((await bonusOf(r)).starts_at, 364);
     await travel(r, 4);
     expect(await cardRefund(license)).toBe("applied");
@@ -745,7 +782,7 @@ describe("bonus days (premium_extensions)", () => {
   it("2. reward days while a crypto Monthly runs are parked after it; refund: now..now+7", async () => {
     const r = await user();
     const { payId } = await cryptoBuy(r, "PRO_MONTHLY");
-    await verifiedFriendOf(r);
+    await verifiedFriendOf(r, { old: true });
     let b = await bonusOf(r);
     at(b.starts_at, 30);
     at(b.expires_at, 37);
@@ -791,11 +828,11 @@ describe("bonus days (premium_extensions)", () => {
       const r = await user();
       let friend: string;
       if (order === "bonus_first") {
-        friend = (await verifiedFriendOf(r)).f;
+        friend = (await verifiedFriendOf(r, { old: true })).f;
         await cryptoBuy(r, "PRO_MONTHLY");
       } else {
         await cryptoBuy(r, "PRO_MONTHLY");
-        friend = (await verifiedFriendOf(r)).f;
+        friend = (await verifiedFriendOf(r, { old: true })).f;
       }
       at((await bonusOf(r)).expires_at, 37);
       const c = await rpc("public.admin_cancel_referral($1::uuid, $2::uuid, 'abuse: fake account')", [a, friend]);
@@ -1534,17 +1571,24 @@ describe("referral_overview", () => {
     expect(o).toMatchObject({
       status: "ok", custom_code: null, can_change_code: true, referred: null, lifetime: false,
       late_entry: { open: true, reason: null },
-      stats: { signed_up: 1, pending: 0, verified: 1, not_counted: 0, canceled: 0, days_earned: 7, days_cap: 90, commission_total_minor: 100 },
+      bonus: null, stats: { signed_up: 1, pending: 0, verified: 1, not_counted: 0, canceled: 0, days_earned: 0, commission_total_minor: 100 },
       balance: { pending_minor: 100, available_minor: 0 }, withdrawals: [], open_withdrawal_id: null,
     });
     expect(o.code).toBe(o.auto_code);
     expect(o.settings).toEqual(await rpc("public.referral_settings()"));
-    expect(o.friends).toEqual([{ label: "j•••@g•••", joined_on: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), status: "verified", verified_on: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), reward_days: 7, reward_note: "granted" }]);
+    expect(o.stats).not.toHaveProperty("days_cap");
+    expect(o.friends).toEqual([{ label: "j•••@g•••", joined_on: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), status: "verified", verified_on: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), reward_days: 0, reward_note: null }]);
     expect(JSON.stringify(o.friends)).not.toMatch(/jane|doe|rx_|lic_|amount|commission/i);
     // pending: the same available_at > now comparison as the Pending total (this commission is 14 days out)
     expect(o.ledger).toEqual([expect.objectContaining({ kind: "commission", amount_minor: 100, pending: true })]);
     expect(Object.keys((o.ledger as Record<string, unknown>[])[0]).sort()).toEqual(["amount_minor", "available_on", "created_on", "id", "kind", "pending"]);
-    expect(o.bonus).toMatchObject({ starts_at: expect.any(String), expires_at: expect.any(String) });
+
+    // a friend from before the change: the days stay visible
+    await verifiedFriendOf(owner, { old: true });
+    const o2 = await rpc<{ bonus: unknown; stats: Record<string, number>; friends: Record<string, unknown>[] }>("public.referral_overview($1::uuid)", [owner]);
+    expect(o2.stats).toMatchObject({ signed_up: 2, verified: 2, days_earned: 7 });
+    expect(o2.friends.map((x) => x.reward_days).sort()).toEqual([0, 7]);
+    expect(o2.bonus).toMatchObject({ starts_at: expect.any(String), expires_at: expect.any(String) });
 
     const fo = await rpc<Record<string, unknown>>("public.referral_overview($1::uuid)", [f]);
     expect(fo).toMatchObject({ referred: { code: o.code, status: "verified" }, late_entry: { open: false, reason: "already_referred" }, bonus: null });
@@ -1663,4 +1707,86 @@ describe("admin functions", () => {
     expect(await ids("free")).toEqual([parked, paused, expired].sort());
     expect(await ids("trial")).toEqual([trial]);
   });
+});
+
+// ================================================================== the commission-only migration on live data
+describe("affiliate_commission_only.sql on a database that already has referrals", () => {
+  const SUFFIX = "_affiliate_commission_only.sql";
+  const file = readdirSync(MIGRATIONS_DIR).filter((f) => f.endsWith(SUFFIX));
+  const sql = file.length === 1 ? readFileSync(path.join(MIGRATIONS_DIR, file[0]), "utf8") : "";
+  const FUNCTIONS = ["referral_settings()", "referral_apply_code(uuid,text,text[])", "referral_verify(uuid)", "referral_overview(uuid)"];
+
+  it("there is one such file, and its header names every function it re-creates", () => {
+    expect(file).toHaveLength(1);
+    const header = sql.slice(0, sql.indexOf("select pg_catalog.set_config"));
+    const recreated = [...sql.matchAll(/create or replace function public\.(\w+)/g)].map((m) => m[1]).sort();
+    expect(recreated).toEqual(["referral_apply_code", "referral_overview", "referral_settings", "referral_verify"]);
+    expect(recreated.filter((f) => !header.includes(f))).toEqual([]);
+    expect(sql).not.toMatch(/\b(update|delete from|truncate|drop)\s+(table\s+|only\s+)?public\.(trials|premium_|balance_|referral_comm|subscriptions|payments)/i);
+  });
+
+  it("keeps every trial, bonus day and history row, and the days promised to referrals that already exist", async () => {
+    const live = await freshDb({ beforeMigrations: SUPABASE_DEFAULT_PRIVILEGES, grantAllToServiceRole: false, before: SUFFIX });
+    const main = db;
+    db = live;   // the fixtures above work on this database until the end of the test
+    try {
+      const owner = await user();
+      const code = await codeOf(owner);
+      // before the change, as production had it: a verified friend (7 days granted) and a pending one, both with a 21-day trial
+      const verified = await user();
+      expect(await startTrial(verified, code, [], 14, 21)).toMatchObject({ status: "started", referral: "attached" });
+      await link(verified);
+      expect(await verify(verified)).toEqual({ status: "verified", reward_days: 7, reward_note: "granted" });
+      const waiting = await user();
+      expect(await startTrial(waiting, code, [], 14, 21)).toMatchObject({ status: "started", referral: "attached" });
+      const late = await user();
+      expect(await applyCode(late, code)).toMatchObject({ status: "attached", lifetime: false });
+
+      const snapshot = async () => ({
+        trials: await rows("select * from public.trials order by user_id"),
+        bonus: await rows("select * from public.premium_extensions order by user_id"),
+        bonusEvents: await rows("select * from public.premium_extension_events order by id"),
+        referrals: (await rows("select * from public.referrals order by referred_user_id")).map((r) => {
+          const row: Record<string, unknown> = { ...r };
+          delete row.reward_days_promised;
+          return row;
+        }),
+        events: await rows("select * from public.referral_events order by id"),
+        ledger: await rows("select * from public.balance_ledger order by id"),
+      });
+      const before = await snapshot();
+      await live.exec(sql);
+      expect(await snapshot()).toEqual(before);
+      expect(await rows("select distinct reward_days_promised as d from public.referrals")).toEqual([{ d: 7 }]);
+
+      // a friend who joins after it: normal trial, no days for anyone
+      const fresh = await user();
+      expect(await startTrial(fresh, code)).toMatchObject({ status: "started", referral: "attached" });
+      expect(await referralOf(fresh)).toMatchObject({ reward_days_promised: 0 });
+      await link(fresh);
+      expect(await verify(fresh)).toEqual({ status: "verified", reward_days: 0, reward_note: null });
+      // the two old ones still bring what they were promised
+      for (const f of [waiting, late]) {
+        await link(f);
+        expect(await verify(f)).toEqual({ status: "verified", reward_days: 7, reward_note: "granted" });
+      }
+      const b = await bonusOf(owner);
+      expect(span(b.starts_at, b.expires_at)).toBeCloseTo(21, 3);
+
+      // same privileges as before, under Supabase's default privileges
+      for (const sig of FUNCTIONS) {
+        expect(await canRun("anon", sig), `anon ${sig}`).toBe(false);
+        expect(await canRun("authenticated", sig), `authenticated ${sig}`).toBe(false);
+        expect(await canRun("service_role", sig), `service_role ${sig}`).toBe(true);
+      }
+      // a second run changes nothing (the column exists, so the newer referral keeps 0)
+      const again = await snapshot();
+      await live.exec(sql);
+      expect(await snapshot()).toEqual(again);
+      expect(await referralOf(fresh)).toMatchObject({ reward_days_promised: 0 });
+    } finally {
+      db = main;
+      await live.close();
+    }
+  }, 60_000);
 });

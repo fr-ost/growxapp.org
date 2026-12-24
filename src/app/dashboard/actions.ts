@@ -3,7 +3,6 @@
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { activateAccount, qualifiesForAutoTrial, startAccountTrial } from "@/lib/trial/auto";
-import { REFERRAL } from "@/config/referrals";
 import { activationNotice } from "@/components/referrals/format";
 import { REFERRAL_COOKIE } from "@/lib/referrals/cookies";
 import { startTrial } from "@/lib/trial/start";
@@ -35,7 +34,7 @@ const STARTED_TAIL = "It's linked to the first X account you run the autopilot w
  *
  * A new account (qualifiesForAutoTrial) sees this button only when its activation at sign-in and the dashboard safety
  * net both failed; it goes through activateAccount like every other first activation (docs/REFERRALS.md section 5.5),
- * so the trusted sign-up code is attached and the friend's trial length applies. A refused code is said in the message.
+ * so the trusted sign-up code is attached. A refused code is said in the message; the trial is the same either way.
  */
 export async function startTrialAction(): Promise<FormState> {
   const user = await getCurrentUser();
@@ -59,9 +58,8 @@ export async function startTrialAction(): Promise<FormState> {
         } catch {
           // bookkeeping only
         }
-        const days = a.referral === "attached" ? REFERRAL.friendTrialDays : TRIAL_DAYS;
         const notice = a.referral && a.referral !== "attached" ? activationNotice(a.referral, null) : null;
-        return { ok: true, message: `Your ${days}-day Premium trial has started. ${STARTED_TAIL}${notice ? ` ${notice.text}` : ""}` };
+        return { ok: true, message: `Your ${TRIAL_DAYS}-day Premium trial has started. ${STARTED_TAIL}${notice ? ` ${notice.text}` : ""}` };
       }
       case "already_used":
         return { message: TRIAL_MESSAGES.already_used };

@@ -109,6 +109,13 @@ with checks(item, ok) as (
   -- referral program (20261205072121_referrals.sql, docs/REFERRALS.md 9.2)
   select 'column payments.sandbox', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'payments' and column_name = 'sandbox')
   union all
+  -- commission only (*_affiliate_commission_only.sql): new referrals promise no Premium days
+  select 'referrals earn commission only (reward_days_promised defaults to 0, no day settings left)',
+         exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'referrals'
+                  and column_name = 'reward_days_promised' and column_default = '0' and is_nullable = 'NO')
+         and coalesce(pg_get_functiondef(to_regprocedure('public.referral_settings()')) !~ 'reward_days|cap_days|friend_trial_days', false)
+         and coalesce(position('reward_days_promised' in pg_get_functiondef(to_regprocedure('public.referral_verify(uuid)'))) > 0, false)
+  union all
   select 'admin_list_users counts bonus days (bonus_active)',
          to_regprocedure('public.admin_list_users(uuid,text,text,integer,integer)') is not null
          and position('bonus_active' in pg_get_functiondef(to_regprocedure('public.admin_list_users(uuid,text,text,integer,integer)'))) > 0

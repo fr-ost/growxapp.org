@@ -3,13 +3,13 @@ import { LegalPage } from "@/components/legal";
 import { pageMetadata } from "@/lib/seo";
 import { byCard } from "@/config/payment-copy";
 import { TRIAL_DAYS } from "@/config/pricing";
-import { PAYOUT_NETWORKS, REFERRAL } from "@/config/referrals";
+import { OLD_REWARD, PAYOUT_NETWORKS, REFERRAL } from "@/config/referrals";
 
 export const metadata = pageMetadata({
   title: "Terms of Service | GrowX for X (Twitter)",
   description: byCard(
-    "Terms of service for GrowX: accounts, the free plan and trial, prepaid Premium plans and payments, the referral program, acceptable use, liability and contact.",
-    "Terms of service for GrowX: accounts, the free plan and trial, Premium plans and payments by card or crypto, the referral program, acceptable use and liability.",
+    "Terms of service for GrowX: accounts, the free plan and trial, prepaid Premium plans and payments, the affiliate program, acceptable use and liability.",
+    "Terms of service for GrowX: accounts, free plan and trial, Premium plans and payments by card or crypto, the affiliate program, acceptable use and liability.",
   ),
   path: "/terms",
   defaultImage: false,
@@ -40,7 +40,7 @@ export default function TermsPage() {
         the <a href="/privacy">Privacy Policy</a>).
       </p>
       <h2>5. Free plan and trial</h2>
-      <p>GrowX uses a freemium model: a Free plan plus paid Premium plans. A {TRIAL_DAYS}-day Premium trial (all Premium features, no credit card, no commitment) starts automatically when a new account is ready (accounts created earlier can start it from the dashboard). It is given once per account and once per X account: it is linked to the first X account you link to GrowX, normally the one you first run the autopilot with, and ends early if that X account has already used a trial with another account. We may change, limit or end trials and may refuse trials where abuse is suspected. A friend who signs up with an accepted referral code gets a {REFERRAL.friendTrialDays}-day Premium trial instead of {TRIAL_DAYS} days, under the same once-per-account and once-per-X-account rules (see section 7).</p>
+      <p>GrowX uses a freemium model: a Free plan plus paid Premium plans. A {TRIAL_DAYS}-day Premium trial (all Premium features, no credit card, no commitment) starts automatically when a new account is ready (accounts created earlier can start it from the dashboard). It is given once per account and once per X account: it is linked to the first X account you link to GrowX, normally the one you first run the autopilot with, and ends early if that X account has already used a trial with another account. We may change, limit or end trials and may refuse trials where abuse is suspected.</p>
       <h2>6. Premium and payments</h2>
       {byCard(
         <p>
@@ -50,10 +50,11 @@ export default function TermsPage() {
           Premium plans (monthly, yearly, and lifetime, with a discounted early-bird lifetime price for the first 100 purchases) can be paid by card through Freemius, our reseller and merchant of record, or in advance in cryptocurrency (Ethereum, BNB Smart Chain / BEP20 coins or USDC on Base, as offered on the payment page), processed by NOWPayments. Card subscriptions (monthly and yearly) renew automatically at the end of each period until you cancel; you can cancel any time from your dashboard, and Premium stays active until the end of the period already paid. Crypto plans are prepaid for 30 or 365 days and do not renew automatically; you pay again to continue. For card payments Freemius is the seller of record, its terms also apply to the purchase, and taxes may be added at checkout. For crypto payments, network fees and any taxes are your responsibility. Referral payouts: see section 7. Premium is activated only after the payment provider confirms payment to us. Prices may change for future purchases. See the <a href="/refund-policy">Refund Policy</a> for refunds and the meaning of &quot;lifetime&quot;.
         </p>,
       )}
-      <h2>7. Referral program</h2>
+      <h2>7. Affiliate program</h2>
       <p>
-        <strong>7.1 Link and code.</strong> Every account has a referral link and code. You can change the code once. We may refuse or remove a
-        code that is offensive or misleading or that uses a brand name, including ours.
+        <strong>7.1 Link and code.</strong> The program pays you a commission when people you refer buy from GrowX. It is free and open to every
+        account: each account has a referral link and code. You can change the code once. We may refuse or remove a code that is offensive or
+        misleading or that uses a brand name, including ours.
       </p>
       <p>
         <strong>7.2 Who counts.</strong> A referral counts only for a brand-new account that enters your code when it signs up, or on its dashboard
@@ -62,28 +63,30 @@ export default function TermsPage() {
         where you have signed in to GrowX.
       </p>
       <p>
-        <strong>7.3 The friend&apos;s longer trial.</strong> A friend who signs up with an accepted code gets a {REFERRAL.friendTrialDays}-day
-        Premium trial instead of {TRIAL_DAYS} days. A code entered later on the dashboard extends the friend&apos;s trial to{" "}
-        {REFERRAL.friendTrialDays} days from its start. The rules of section 5 apply: once per account and once per X account, and the whole
-        trial ends early if the first X account the friend links already used a trial with another account.
+        <strong>7.3 What the person you refer gets.</strong> The same as every new account: the free plan, the trial of section 5 and the
+        regular prices. A referral code never changes their trial or their price.
       </p>
       <p>
-        <strong>7.4 Verified referrals and reward days.</strong> A referral is verified when the friend has confirmed their email address and the
-        first X account they link to GrowX was never linked to, or used for a trial by, another GrowX account. Linking an X account does not prove
-        who owns it (see section 4). For each verified referral you get {REFERRAL.rewardDays} days of Premium, up to {REFERRAL.capDays} days in
-        total (the last reward may be shorter). Reward days are used after your current paid plan, trial or gift ends
-        {byCard("", ", and they wait while a card subscription keeps renewing")}. If the plan they were waiting behind is refunded, charged back or
-        revoked, they move up and start when any other trial, gift or plan you have ends, or from that moment if nothing else covers the
-        account. Lifetime accounts earn no days. If the first X account a friend links was already used with
-        GrowX, the referral does not count and any commission from that friend is reversed.
+        <strong>7.4 Verified referrals.</strong> A referral is verified when the person has confirmed their email address and the first X account
+        they link to GrowX was never linked to, or used for a trial by, another GrowX account. Linking an X account does not prove who owns it
+        (see section 4). If the first X account they link was already used with GrowX, the referral does not count and any commission from that
+        person is reversed.
       </p>
       <p>
-        <strong>7.5 Commission.</strong> You earn {REFERRAL.commissionBps / 100}% of what a referred friend pays, before tax, on purchases they make
-        after your code was attached to their account and within {REFERRAL.commissionMonths} months of their sign-up, while the referral counts.
-        Commission is rounded down to the cent and counts only US dollar payments. There is no commission on gifts, administrator grants, test
-        (sandbox) payments or Premium bought with balance. Commission stays pending for {REFERRAL.pendingDays} days after the payment and then becomes
-        available. A refund reverses it in proportion to the amount refunded and a chargeback reverses it fully, also after it became available.
-        Your balance can go below zero; later commission repays it first.
+        Until December 2026 the program also gave Premium days to the referrer and a longer trial to the person referred. New referrals earn
+        commission only. Premium days you already earned stay yours, and a referral made before the change still brings the {OLD_REWARD.days} days
+        it was promised when it is verified (up to {OLD_REWARD.capDays} days in total for one account, and none for lifetime accounts). These days
+        are used after your current paid plan, trial or gift ends{byCard("", ", and they wait while a card subscription keeps renewing")}. If the
+        plan they were waiting behind is refunded, charged back or revoked, they move up and start when any other trial, gift or plan you have
+        ends, or from that moment if nothing else covers the account.
+      </p>
+      <p>
+        <strong>7.5 Commission.</strong> You earn {REFERRAL.commissionBps / 100}% of what a person you referred pays, before tax, on purchases and
+        renewals after your code was attached to their account and within {REFERRAL.commissionMonths} months of their sign-up, while the referral
+        counts. Commission is rounded down to the cent and counts only US dollar payments. There is no commission on gifts, administrator
+        grants, test (sandbox) payments or Premium bought with balance. Commission stays pending for {REFERRAL.pendingDays} days after the
+        payment and then becomes available. A refund reverses it in proportion to the amount refunded and a chargeback reverses it fully, also
+        after it became available. Your balance can go below zero; later commission repays it first.
       </p>
       <p>
         <strong>7.6 Balance.</strong> Your balance is credit with GrowX, in US dollars. It is not a bank account, earns no interest, cannot be
@@ -101,13 +104,13 @@ export default function TermsPage() {
         returns to your balance.
       </p>
       <p>
-        <strong>7.8 Sharing.</strong> When you share your link, say that you get a reward if people join. Do not spam (unsolicited messages, mass
+        <strong>7.8 Sharing.</strong> When you share your link, say that you earn a commission if people buy. Do not spam (unsolicited messages, mass
         mentions or replies, fake reviews). Do not promise followers, growth or income. Do not suggest that GrowX is X (Twitter) or is affiliated
         with it, and do not run ads on GrowX brand terms.
       </p>
       <p>
         <strong>7.9 Abuse.</strong> If we find self-referrals, multiple or fake accounts, scripted sign-ups, spam or a breach of section 7.8, we may
-        cancel referrals, take back reward days, reverse commission, cancel balances, refuse payouts and close the account.
+        cancel referrals, reverse commission, take back Premium days earned from them, cancel balances, refuse payouts and close the account.
       </p>
       <p>
         <strong>7.10 What the person who referred you sees.</strong> If you sign up with someone&apos;s referral link or code, they can see a masked
@@ -119,10 +122,10 @@ export default function TermsPage() {
         <strong>7.11 Taxes.</strong> You are responsible for any taxes on commission you earn.
       </p>
       <p>
-        <strong>7.12 Changes and program end.</strong> Rates, reward days and limits may change for future purchases and referrals, with notice on
-        this page. Commission you have already earned is not reduced by such a change (refunds, chargebacks and section 7.9 still apply). If we end
-        the program, we will announce it on this page at least 30 days ahead; during the notice period pending commission still becomes available
-        and payouts of at least ${REFERRAL.minWithdrawalCents / 100} stay possible.
+        <strong>7.12 Changes and program end.</strong> Rates and limits may change for future purchases and referrals, with notice on
+        this page. Commission you have already earned is not reduced by such a change (refunds, chargebacks and section 7.9 still apply). If we
+        end the program, we will announce it on this page at least 30 days ahead; during the notice period pending commission still becomes
+        available and payouts of at least ${REFERRAL.minWithdrawalCents / 100} stay possible.
       </p>
       <p>
         <strong>7.13 Deletion and suspension.</strong> Withdraw your available balance before you ask us to delete your account: a balance left on

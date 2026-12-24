@@ -77,7 +77,7 @@ export function BuyWithBalance({
     }
   }
 
-  if (lifetime) return <p className="text-sm text-text-2">Lifetime accounts earn commission only.</p>;
+  if (lifetime) return <p className="text-sm text-text-2">You already have Premium for life, so there is nothing to buy. You can withdraw your balance below.</p>;
 
   const view = buyView({ confirm, state });
   const plans: BalancePlan[] = ["PRO_MONTHLY", "PRO_YEARLY"];

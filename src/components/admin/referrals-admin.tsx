@@ -282,8 +282,8 @@ export function WithdrawalActions({ w }: { w: WithdrawalActionView }) {
 }
 
 /**
- * Cancel a referral for abuse (reason required): its reward days are taken back from the referrer's remaining bonus
- * days and its remaining commission is reversed. The referral cap is not given back.
+ * Cancel a referral for abuse (reason required): its remaining commission is reversed, and Premium days it gave the
+ * referrer under the old program are taken back from their remaining bonus days.
  */
 export function CancelReferral({ friendId, friendLabel }: { friendId: string; friendLabel: string }) {
   const router = useRouter();
@@ -299,7 +299,7 @@ export function CancelReferral({ friendId, friendLabel }: { friendId: string; fr
     if (r.ok) {
       const days = Number(r.json.daysRemoved ?? 0);
       const reversed = Number(r.json.reversedMinor ?? 0);
-      setMsg({ tone: "success", text: `Referral canceled: ${days} bonus day${days === 1 ? "" : "s"} taken back, ${usd(reversed)} commission reversed. Recorded in the audit log.` });
+      setMsg({ tone: "success", text: `Referral canceled: ${usd(reversed)} commission reversed${days ? `, ${days} bonus day${days === 1 ? "" : "s"} taken back` : ""}. Recorded in the audit log.` });
       setOpen(false);
       setReason("");
       setConfirming(false);
@@ -323,7 +323,7 @@ export function CancelReferral({ friendId, friendLabel }: { friendId: string; fr
           {confirming ? (
             <div className="space-y-2">
               <p className="text-sm">
-                Cancel the referral of <strong>{friendLabel}</strong>? Its reward days are taken back from the referrer&apos;s remaining bonus days and its remaining commission is reversed.
+                Cancel the referral of <strong>{friendLabel}</strong>? Its remaining commission is reversed. Premium days it gave the referrer under the old program are taken back too.
               </p>
               <div className="flex flex-wrap gap-2">
                 <Button size="sm" onClick={run} disabled={busy || !reasonOk(reason)}>{busy ? <Spinner /> : null} Confirm: Cancel referral</Button>

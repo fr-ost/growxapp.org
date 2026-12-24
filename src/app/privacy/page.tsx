@@ -35,9 +35,9 @@ export default function PrivacyPage() {
         <li>Trial records: when a trial started and when it ends.</li>
         <li>Subscription and payment records (plan, status, amount, currency, provider reference IDs). We never ask for private keys or seed phrases; for referral payouts we store only the receiving address you enter. Blockchain transactions are public by nature.</li>
         <li>
-          Referral records, if you use the referral program: your referral code, who referred you and when, your referral status, the reward
-          days and commission you earned, your balance and its history, and your payout requests (amount, network, receiving address and
-          transaction hash).
+          Referral records, if you use the affiliate program: your referral code, who referred you and when, your referral status, the
+          commission you earned (and Premium days earned before the program became commission only), your balance and its history, and your
+          payout requests (amount, network, receiving address and transaction hash).
         </li>
         <li>Technical data such as IP address and request logs processed by the hosting provider.</li>
         <li>
@@ -124,10 +124,10 @@ export default function PrivacyPage() {
       <ul>
         <li>To provide sign-in, your dashboard and plan information.</li>
         <li>To limit each account to one free trial and prevent abuse.</li>
-        <li>To run the referral program and to prevent referral abuse.</li>
+        <li>To run the affiliate program, pay commission and prevent referral abuse.</li>
         <li>To process purchases, issue access and handle refunds and support.</li>
       </ul>
-      <h2>Referral program</h2>
+      <h2>Affiliate program</h2>
       <p>
         If you sign up with someone&apos;s referral link or code, the person who invited you can see a masked version of your email address, the
         dates you joined and were verified, your referral status and the total commission they earned. They never see what you bought, amounts

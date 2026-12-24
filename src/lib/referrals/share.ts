@@ -1,7 +1,7 @@
 import { REFERRAL_SHARE_TEXT } from "@/config/referrals";
 import { site } from "@/config/site";
 
-/** Pure share helpers for the Refer friends panel. Nothing is ever posted for the user: the X link opens a draft. */
+/** Pure share helpers for the "Your affiliate link" panel. Nothing is ever posted for the user: the X link opens a draft. */
 
 /** The canonical referral link: site.url/r/CODE. */
 export const referralLink = (code: string, base: string = site.url): string => `${base.replace(/\/$/, "")}/r/${encodeURIComponent(code)}`;

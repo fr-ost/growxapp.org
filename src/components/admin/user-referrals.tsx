@@ -113,8 +113,8 @@ export function UserReferralsPanel({ load, userId, viewerId }: { load: UserRefer
                 <Badge tone={referralTone(f.status)}>{REFERRAL_STATUS_LABELS[f.status] ?? f.status}</Badge>
               </span>
               <span className="text-text-2">
-                {f.rewardDays ? `+${f.rewardDays} days` : "no days"}
-                {f.rewardNote ? ` (${REWARD_NOTE_LABELS[f.rewardNote] ?? f.rewardNote})` : ""} · {usd(num(f.commissionMinor))} commission · joined {fmtDate(f.createdAt)}
+                {f.rewardDays || f.rewardNote ? `${f.rewardDays ? `+${f.rewardDays} days` : "no days"}${f.rewardNote ? ` (${REWARD_NOTE_LABELS[f.rewardNote] ?? f.rewardNote})` : ""} · ` : ""}
+                {usd(num(f.commissionMinor))} commission · joined {fmtDate(f.createdAt)}
               </span>
             </li>
           ))}

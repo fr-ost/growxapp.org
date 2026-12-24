@@ -51,10 +51,10 @@ export default function RefundPolicyPage() {
       <p>Please contact us before disputing a charge so we can fix it quickly. A chargeback revokes access for that purchase.</p>
       <h2>8. Lifetime plans</h2>
       <p>&quot;Lifetime&quot; means access to GrowX Premium for as long as GrowX Premium is offered. It is not a promise to support the product forever, and it covers the Premium features of the product as it exists over time. If we ever discontinue Premium, we will give reasonable notice.</p>
-      <h2>9. Referral commission and balance</h2>
+      <h2>9. Affiliate commission and balance</h2>
       <p>
-        A refund or chargeback reverses the referral commission earned on that purchase. Premium bought with referral balance is a one-time
-        purchase and final. See section 7 of the <a href="/terms">Terms of Service</a> for the referral program.
+        A refund or chargeback reverses the affiliate commission earned on that purchase. Premium bought with an affiliate balance is a one-time
+        purchase and final. See section 7 of the <a href="/terms">Terms of Service</a> for the affiliate program.
       </p>
       <h2>10. Contact</h2>
       <p><a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></p>

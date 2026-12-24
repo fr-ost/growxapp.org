@@ -235,5 +235,8 @@ describe("share helpers", () => {
     expect(u.searchParams.get("text")).toBe(REFERRAL_SHARE_TEXT);
     expect(u.searchParams.get("url")).toBe("https://example.com/r/GX7K2Q");
     expect(REFERRAL_SHARE_TEXT).not.toMatch(/[–—]/);
+    // the draft says who earns from the link, and promises the reader nothing
+    expect(REFERRAL_SHARE_TEXT).toContain("I earn a commission if you buy");
+    expect(REFERRAL_SHARE_TEXT).not.toMatch(/free|days|trial|discount/i);
   });
 });

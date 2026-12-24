@@ -1105,7 +1105,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   await uctx.close(); await actx.close();
 }
 
-// ---------- referral program (docs/REFERRALS.md 9.4): capture, sign-up with a code, late entry, panels, payouts, admin
+// ---------- affiliate (referral) program (docs/REFERRALS.md 9.4): capture, sign-up with a code, late entry, panels, payouts, admin
 {
   const MOCK = "http://localhost:54321";
   const TRON = "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"; // the referrer was paid to this address before (no new-address wait)
@@ -1132,8 +1132,8 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   const sp = await fresh();
   await sp.goto(BASE + "/r/GX7K2Q");
   await sp.waitForURL("**/signup?ref=GX7K2Q");
-  ok("/r/ lands on /signup with the code filled in and the longer trial named",
-    (await sp.inputValue("#referral_code")) === "GX7K2Q" && (await sp.locator("[data-testid=referral-signup-note]").count()) === 1 && /21-day Premium trial/.test(await mainText(sp)) && /The person who invited you will see that you joined/.test(await mainText(sp)),
+  ok("/r/ lands on /signup with the code filled in, the normal trial and who earns from the code",
+    (await sp.inputValue("#referral_code")) === "GX7K2Q" && (await sp.locator("[data-testid=referral-signup-note]").count()) === 1 && /14-day Premium trial/.test(await mainText(sp)) && /earns a commission if you buy Premium\. Your trial and your price stay the same\./.test(await mainText(sp)) && /The person who invited you will see that you joined/.test(await mainText(sp)),
     (await mainText(sp)).slice(0, 300).replace(/\s+/g, " "));
   ok("the Google form on /signup carries the same code", (await sp.locator("form:has([data-testid=google-sign-in]) input[type=hidden][name=referral_code]").inputValue().catch(() => "")) === "GX7K2Q");
   // the pre-fill marker: an emptied box deletes gx_ref only when it started with a code (docs/REFERRALS.md 5.4)
@@ -1152,23 +1152,25 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("sign-up with an unknown code: field error, nothing created, code kept for correction",
     /couldn't find that code/i.test(await sp.textContent("#referral_code-error")) && (await sp.inputValue("#referral_code")) === "NOPE22" && (await (await fetch(`${MOCK}/__users?email=instant-badcode@example.com`)).json()).count === 0);
 
-  // sign-up with an accepted code: a 21-day trial and the one-time notice
+  // sign-up with an accepted code: the normal trial and the one-time notice
   await sp.fill("#referral_code", "gx7k2q");
   await sp.fill("#email", "instant-ref@example.com"); await sp.fill("#password", "correct-horse-1");
   await sp.click(SUBMIT);
   await sp.waitForURL("**/dashboard**", { timeout: 15000 });
   ok("sign-up with a code: redirected with referral=attached", new URL(sp.url()).searchParams.get("referral") === "attached", sp.url());
   await sp.locator("[data-testid=referral-notice]").waitFor({ timeout: 15000 }).catch(() => {});
-  ok("sign-up with a code: notice and a 21-day trial", /Code accepted: your Premium trial is 21 days\./.test(await mainText(sp)) && (await ringDays(sp)) === 21, String(await ringDays(sp).catch(() => NaN)));
+  ok("sign-up with a code: notice and the normal 14-day trial", /Your referral code was accepted\./.test(await mainText(sp)) && (await ringDays(sp)) === 14, String(await ringDays(sp).catch(() => NaN)));
   ok("sign-up with a code: gx_ref is cleared once the trial started", !(await gxRef(sp)));
   const spLate = await sp.locator("[data-testid=late-entry]").count();
   ok("dashboard: an Earn summary links to /earn instead of the full referral panels", (await sp.locator("[data-testid=earn-summary]").count()) === 1 && (await sp.locator("[data-testid=refer-friends], [data-testid=referral-balance]").count()) === 0 && (await sp.locator("a[href='/earn']:has-text('Open Earn')").count()) === 1);
+  const summary = await sp.locator("[data-testid=earn-summary]").innerText().catch(() => "");
+  ok("dashboard: the Earn summary shows commission and no Premium days", /10% of what people pay/.test(summary) && /commission earned/i.test(summary) && !/\bdays?\b/i.test(summary), summary.replace(/\s+/g, " "));
   await sp.goto(BASE + "/earn");
   await sp.locator("[data-testid=refer-friends]").waitFor({ timeout: 15000 });
   ok("referred account: no late-entry box, 'You joined with code' shown on Earn", spLate === 0 && (await sp.locator("[data-testid=late-entry]").count()) === 0 && /You joined with code GX7K2Q/.test(await mainText(sp)));
   ok("Earn: the account tab is current and the main nav links to /earn", (await sp.locator("nav[aria-label=Account] a[href='/earn'][aria-current=page]").count()) === 1 && (await sp.locator("nav[aria-label=Main] a[href='/earn']").count()) === 1);
 
-  // late entry: a new account without a code enters one on its dashboard (trial extended to 21 days from its start)
+  // late entry: a new account without a code enters one on its dashboard (it credits the referrer; the trial stays as it is)
   const lp = await fresh();
   await lp.goto(BASE + "/signup");
   await lp.fill("#email", "instant-late@example.com"); await lp.fill("#password", "correct-horse-1");
@@ -1182,14 +1184,14 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("late entry: an unknown code is refused and stays in the box", /We couldn't find that code\./.test(await lp.locator("[data-testid=late-entry]").innerText()) && (await lp.inputValue("[data-testid=late-entry] #referral_code")) === "NOPE22");
   await lp.fill("[data-testid=late-entry] #referral_code", "gx7k2q");
   await lp.click("[data-testid=late-entry] button:has-text('Apply code')");
-  await lp.locator("text=Code accepted: your trial now runs until").waitFor({ timeout: 15000 }).catch(() => {});
-  ok("late entry: code accepted, trial runs until a date", /Code accepted: your trial now runs until/.test(await lp.locator("[data-testid=late-entry]").innerText()), (await lp.locator("main").innerText()).slice(0, 300).replace(/\s+/g, " "));
+  await lp.locator("text=Code saved. The person who invited you gets the credit.").waitFor({ timeout: 15000 }).catch(() => {});
+  ok("late entry: code saved, with who gets the credit", /Code saved\. The person who invited you gets the credit\./.test(await lp.locator("[data-testid=late-entry]").innerText()), (await lp.locator("main").innerText()).slice(0, 300).replace(/\s+/g, " "));
   await lp.reload();
-  ok("late entry: the trial is now 21 days and the box is gone", (await ringDays(lp)) === 21 && (await lp.locator("[data-testid=late-entry] form").count()) === 0, String(await ringDays(lp).catch(() => NaN)));
+  ok("late entry: the trial still has its 14 days and the box is gone", (await ringDays(lp)) === 14 && (await lp.locator("[data-testid=late-entry] form").count()) === 0, String(await ringDays(lp).catch(() => NaN)));
   // a warning from the first activation (?referral=not_found) is no longer true once a late code was accepted
   await lp.goto(BASE + "/dashboard?referral=not_found");
   await lp.locator("[data-testid=earn-summary]").waitFor({ timeout: 15000 }).catch(() => {});
-  ok("late entry: a stale 'couldn't find that code, 14 days' notice is not shown once referred", (await lp.locator("[data-testid=referral-notice]").count()) === 0 && !/so your trial is 14 days/.test(await mainText(lp)));
+  ok("late entry: a stale 'couldn't find that code' notice is not shown once referred", (await lp.locator("[data-testid=referral-notice]").count()) === 0 && !/couldn't find that referral code/.test(await mainText(lp)));
 
   // panels for demo@ (no error banner) and noref@ (migration missing: everything hidden)
   const dp = await signIn("demo@example.com");
@@ -1197,26 +1199,28 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   await dp.locator("[data-testid=refer-friends]").waitFor({ timeout: 15000 });
   const link = await dp.locator("[data-testid=referral-link]").innerText();
   const share = await dp.locator("a:has-text('Share on X')").getAttribute("href");
-  ok("demo@: Refer friends and Balance panels, link on www.growxapp.org/r/, no load error",
+  ok("demo@: affiliate link and Balance panels, link on www.growxapp.org/r/, no load error",
     /^https:\/\/www\.growxapp\.org\/r\/GX[23456789A-HJ-NP-Z]{4}$/.test(link.trim()) && (await dp.locator("[data-testid=referral-balance]").count()) === 1 && !(await mainText(dp)).includes("could not be loaded"), link);
-  ok("Share on X is a draft (x.com/intent/post with text and url), never auto-posted", !!share && share.startsWith("https://x.com/intent/post?") && new URL(share).searchParams.get("url") === link.trim() && /longer\s+Premium trial/.test(new URL(share).searchParams.get("text") ?? ""), share ?? "");
+  ok("Share on X is a draft (x.com/intent/post with text and url), never auto-posted", !!share && share.startsWith("https://x.com/intent/post?") && new URL(share).searchParams.get("url") === link.trim() && /I earn a commission if you buy Premium/.test(new URL(share).searchParams.get("text") ?? ""), share ?? "");
   const np = await signIn("noref@example.com");
   await np.locator("h1", { hasText: "Welcome" }).waitFor();
   await np.locator("[data-testid=sign-in-methods]").waitFor({ timeout: 15000 }).catch(() => {});
   const nt = await mainText(np);
-  ok("noref@: referral panels and the late-entry box are hidden, no error shown", (await np.locator("[data-testid=refer-friends], [data-testid=referral-balance], [data-testid=late-entry], [data-testid=earn-summary]").count()) === 0 && !/Refer friends|could not be loaded/.test(nt), nt.slice(0, 200).replace(/\s+/g, " "));
+  ok("noref@: referral panels and the late-entry box are hidden, no error shown", (await np.locator("[data-testid=refer-friends], [data-testid=referral-balance], [data-testid=late-entry], [data-testid=earn-summary]").count()) === 0 && !/Refer friends|affiliate link|could not be loaded/i.test(nt), nt.slice(0, 200).replace(/\s+/g, " "));
   await np.goto(BASE + "/earn");
   const ne = await mainText(np);
   ok("noref@: Earn says the program is not available yet, with no panels and no error", /not available yet/.test(ne) && (await np.locator("[data-testid=refer-friends], [data-testid=referral-balance]").count()) === 0 && !/could not be loaded/.test(ne), ne.slice(0, 200).replace(/\s+/g, " "));
   const op = await fresh();
   await op.goto(BASE + "/earn");
   const ot = await mainText(op);
-  ok("signed out: Earn explains the program with sign-up and log-in links back to /earn", /Earn with GrowX/.test(ot) && /21 days of Premium/.test(ot) && (await op.locator("a[href='/signup?next=/earn']").count()) === 1 && (await op.locator("a[href='/login?next=/earn']").count()) === 1 && (await op.locator("[data-testid=refer-friends]").count()) === 0, ot.slice(0, 200).replace(/\s+/g, " "));
+  ok("signed out: Earn explains the program with sign-up and log-in links back to /earn", /Earn 10% with the GrowX affiliate program/.test(ot) && /\$1\.99/.test(await op.locator("[data-testid=earn-amounts]").innerText()) && !/days of Premium/.test(ot) && (await op.locator("a[href='/signup?next=/earn']").count()) === 1 && (await op.locator("a[href='/login?next=/earn']").count()) === 1 && (await op.locator("[data-testid=refer-friends]").count()) === 0, ot.slice(0, 200).replace(/\s+/g, " "));
 
   // payouts: request, admin start (user cancel refused), mark paid; request again, admin reject
   const rp = await signIn("referrer@example.com");
   await rp.goto(BASE + "/earn");
   await rp.locator("[data-testid=referral-balance]").waitFor({ timeout: 15000 });
+  const refText = await rp.locator("[data-testid=refer-friends]").innerText();
+  ok("referrer: commission is shown, and the 7 days from the old program stay visible", /\$35\.00/.test(refText) && /Verified, \+7 Premium days/.test(refText) && /You also earned 7 Premium days .* You keep them\./.test(refText.replace(/\s+/g, " ")), refText.replace(/\s+/g, " ").slice(0, 400));
   ok("referrer: available balance $25.00 and the paid payout in the history", (await rp.locator("[data-testid=balance-available]").innerText()).includes("$25.00") && /Paid/.test(await rp.locator("[data-testid=withdrawal-history]").innerText()));
   const focusedId = () => rp.evaluate(() => document.activeElement?.id || document.activeElement?.tagName || "");
   const requestPayout = async (amount, checkFocus = false) => {

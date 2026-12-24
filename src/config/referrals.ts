@@ -1,17 +1,12 @@
 /**
- * The referral program's numbers and fixed lists (docs/REFERRALS.md section 2). The database has its own copy in
- * public.referral_settings() and public.referral_reserved_names(); tests/referrals-db.test.ts checks the two agree.
+ * The affiliate (referral) program's numbers and fixed lists (docs/REFERRALS.md section 2). The program pays commission
+ * only: no Premium days and no longer trial. The database has its own copy in public.referral_settings() and
+ * public.referral_reserved_names(); tests/referrals-db.test.ts checks the two agree.
  *
  * No "server-only" here: the proxy, the /r/ route and client components import this file. It holds no secrets.
  */
 
 export const REFERRAL = {
-  /** Premium days the referrer earns per verified referral. */
-  rewardDays: 7,
-  /** Most referral days one referrer can ever earn (counted from every grant ever made). */
-  capDays: 90,
-  /** The referred friend's trial length (instead of TRIAL_DAYS). */
-  friendTrialDays: 21,
   /** Commission in basis points of what the friend paid before tax (1000 = 10%). */
   commissionBps: 1000,
   /** Commission is earned on purchases made within this many months of the friend's sign-up. */
@@ -35,11 +30,21 @@ export const REFERRAL = {
 } as const;
 
 /**
+ * The old rule, for referrals made before the program became commission only (`referrals.reward_days_promised` in the
+ * database): the Premium days a referrer gets when such a referral is verified, and the most one referrer could get.
+ * Only Terms 7.4 and the tests use it. No new referral brings days.
+ */
+export const OLD_REWARD = { days: 7, capDays: 90 } as const;
+
+/**
  * How admin notices name the referral migration while it is not installed. No version in it: apply_migration records the
  * call time as the version and the file is renamed to it afterwards (docs/SUPABASE_PRODUCTION.md), so a rename must not
  * leave a stale path on screen.
  */
 export const REFERRAL_MIGRATION = "the referral migration (supabase/migrations/*_referrals.sql, docs/REFERRALS.md section 1)";
+
+/** The commission on one payment, in cents: rounded down to the cent, exactly as public.referral_accrue does. */
+export const commissionCents = (paidCents: number): number => Math.floor((paidCents * REFERRAL.commissionBps) / 10_000);
 
 export type PayoutNetworkId = "tron_usdt" | "bsc_usdt" | "base_usdc" | "sol_usdt" | "eth_usdt";
 
@@ -160,5 +165,4 @@ export const RESERVED_REFERRAL_NAMES: readonly string[] = [
 export const RESERVED_REFERRAL_SUBSTRINGS: readonly string[] = ["GROWX", "XFOLLOW"];
 
 /** The Share on X draft (section 8.4). The link goes in the intent's `url` parameter, never in this text. */
-export const REFERRAL_SHARE_TEXT =
-  "I use GrowX, a Chrome extension for X (Twitter). Sign up with my link to get a longer Premium trial. I get a reward if you join.";
+export const REFERRAL_SHARE_TEXT = "I use GrowX, a Chrome extension for X (Twitter). Try it with my link. I earn a commission if you buy Premium.";

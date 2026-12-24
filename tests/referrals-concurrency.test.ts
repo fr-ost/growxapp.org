@@ -43,7 +43,7 @@ async function adminUser() {
 const codeOf = (u: string) => rpc<string>("public.referral_ensure_code($1::uuid)", [u]);
 async function friendOf(owner: string) {
   const f = await user();
-  const r = await rpc("public.referral_start_trial($1::uuid, 14, 21, $2, '{}'::text[])", [f, await codeOf(owner)]);
+  const r = await rpc("public.referral_start_trial($1::uuid, 14, 14, $2, '{}'::text[])", [f, await codeOf(owner)]);
   expect(r).toMatchObject({ status: "started", referral: "attached" });
   return f;
 }
@@ -92,6 +92,8 @@ describe.skipIf(!available)("referrals under real concurrency (PostgreSQL)", () 
     for (let i = 0; i < ROUNDS; i++) {
       const owner = await user();
       const f = await friendOf(owner);
+      // a referral from before the commission-only program: the only kind that still grants days
+      await q("update public.referrals set reward_days_promised = 7 where referred_user_id = $1", [f]);
       await link(f);
       const [v, c] = await Promise.all([
         rpc("public.referral_verify($1::uuid)", [f]),

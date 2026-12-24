@@ -4,7 +4,7 @@ import { AppShell, Panel } from "@/components/app-shell";
 import { CardBilling } from "@/components/billing/card-billing";
 import { StartTrialForm } from "@/components/dashboard-forms";
 import { DataIssue } from "@/components/data-issue";
-import { IconAt, IconCheck, IconChrome, IconGift, IconMail, IconStar, IconUser } from "@/components/icons";
+import { IconAt, IconCheck, IconChrome, IconDollar, IconMail, IconStar, IconUser } from "@/components/icons";
 import { PlanSummary, formatDate } from "@/components/plan-summary";
 import { CwsButton } from "@/components/cws-link";
 import { activationNotice, lateEntryLine, usdMinor } from "@/components/referrals/format";
@@ -50,16 +50,13 @@ const PAYMENT_LABEL: Record<string, { text: string; tone: "ok" | "warn" | "neutr
 const money = (minor: number, cur: string) => `${(minor / 100).toFixed(2)} ${cur}`;
 const serverNow = () => Date.now();
 
-function Step({ done, children, note }: { done: boolean; children: ReactNode; note?: string }) {
+function Step({ done, children }: { done: boolean; children: ReactNode }) {
   return (
     <li className="flex items-start gap-3">
       <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white transition-colors ${done ? "bg-ok" : "bg-white text-transparent ring-2 ring-border-strong"}`}>
         <IconCheck size={15} />
       </span>
-      <span className="min-w-0 pt-1">
-        <span className={`block text-sm font-semibold ${done ? "text-muted line-through decoration-muted/50" : "text-text"}`}>{children}</span>
-        {note ? <span className="mt-1 block max-w-72 text-xs text-text-2">Have a referral code? {note}</span> : null}
-      </span>
+      <span className={`min-w-0 pt-1 text-sm font-semibold ${done ? "text-muted line-through decoration-muted/50" : "text-text"}`}>{children}</span>
     </li>
   );
 }
@@ -148,7 +145,6 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const referralShown = referral.status !== "not_installed";
   const overview = referral.status === "ok" ? referral.overview : null;
   const lateOpen = !!overview?.lateEntry.open;
-  const lateLine = overview ? lateEntryLine(overview.lateEntry.until) : "";
   const notice = referralShown ? activationNotice(sp.referral ?? safetyNetReferral, lateOpen ? (overview?.lateEntry.until ?? null) : null, !!overview?.referred) : null;
 
   return (
@@ -179,14 +175,12 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           <ol className="space-y-2.5 rounded-2xl bg-white p-5 text-text shadow-lg md:min-w-72">
             <Step done={emailConfirmed}>Confirm your email</Step>
             <Step done={!!entitlement?.trial.used || !!entitlement?.isPremium}>Premium trial</Step>
-            <Step done={linked.length > 0} note={lateOpen ? lateLine : undefined}>
-              Run the autopilot (links your X account)
-            </Step>
+            <Step done={linked.length > 0}>Run the autopilot (links your X account)</Step>
           </ol>
         </div>
       </section>
 
-      {overview ? <LateEntryBox open={lateOpen} line={lateLine} prefill={refCookie} /> : null}
+      {overview ? <LateEntryBox open={lateOpen} line={lateEntryLine(overview.lateEntry.until)} prefill={refCookie} /> : null}
 
       <Panel title="Your plan" icon={<IconStar size={17} />} action={<LinkButton href="/pricing" variant="ghost" size="sm">View plans</LinkButton>}>
         {entitlement ? <PlanSummary e={entitlement} bonusWaitsForCard={cardRenewing} /> : <p className="text-sm text-text-2">Your plan could not be loaded right now.</p>}
@@ -249,13 +243,6 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       <Panel title="X accounts" icon={<IconAt size={17} />}>
         {xAccounts ? (
           <>
-            {lateOpen ? (
-              <div className="mb-5">
-                <Notice tone="warn" title="Have a referral code?">
-                  {lateLine}
-                </Notice>
-              </div>
-            ) : null}
             <XAccountsManager summary={xAccounts} priceLabel={X_ACCOUNT_SLOT_PRICE_LABEL} checkoutAvailable={nowPaymentsStatus().available} cardAvailable={cardOpen && FREEMIUS_PLANS.X_ACCOUNT_SLOT !== null} suggestion={oldTrialName} />
             {slotHistory.data && slotHistory.data.length > 0 ? (
               <ul className="mt-5 space-y-1 border-t border-border pt-4 text-sm text-text-2">
@@ -331,15 +318,15 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       ) : null}
 
       {referralShown ? (
-        // The referral link, friends, balance, buying with the balance and payouts all live on /earn.
-        <Panel title="Earn" icon={<IconGift size={17} />} id="earn" action={<LinkButton href="/earn" size="sm">Open Earn</LinkButton>}>
+        // The affiliate link, sign-ups, balance, buying with the balance and payouts all live on /earn.
+        <Panel title="Earn" icon={<IconDollar size={17} />} id="earn" action={<LinkButton href="/earn" size="sm">Open Earn</LinkButton>}>
           {overview ? (
             <div data-testid="earn-summary">
               <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 {[
                   ["Your code", overview.code],
-                  ["Verified friends", String(overview.stats.verified)],
-                  ["Days earned", `${overview.stats.daysEarned} of ${overview.stats.daysCap}`],
+                  ["Signed up", String(overview.stats.signedUp)],
+                  ["Commission earned", usdMinor(overview.stats.commissionTotalMinor)],
                   ["Available", usdMinor(overview.balance.availableMinor)],
                 ].map(([k, v]) => (
                   <div key={k} className="rounded-xl border border-border px-4 py-3">
@@ -348,7 +335,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                   </div>
                 ))}
               </dl>
-              <p className="mt-4 text-sm text-text-2">Share your link, see your friends and balance, buy Premium with your balance or withdraw on the Earn page.</p>
+              <p className="mt-4 text-sm text-text-2">
+                Earn {overview.settings.commissionBps / 100}% of what people pay when they sign up with your link. Your link, balance and payouts are on the Earn page.
+              </p>
             </div>
           ) : (
             <p className="text-sm text-text-2">{REFERRAL_LOAD_ERROR}</p>

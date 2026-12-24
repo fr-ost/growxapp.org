@@ -225,8 +225,9 @@ function startAccountTrial({ p_user, p_days }) {
   return { status: "started", started_at: row.started_at, expires_at: row.expires_at, x_username: norm };
 }
 
-// ---- Referral program (supabase/migrations/20261205072121_referrals.sql), in memory. Same names, params and statuses.
-const REF = { reward_days: 7, cap_days: 90, friend_trial_days: 21, commission_bps: 1000, commission_months: 12, pending_days: 14, attach_window_days: 7,
+// ---- Affiliate (referral) program (supabase/migrations/*_referrals.sql and *_affiliate_commission_only.sql), in memory.
+// Same names, params and statuses. Commission only; a referral with reward_days_promised (made before that) brings days.
+const REF = { commission_bps: 1000, commission_months: 12, pending_days: 14, attach_window_days: 7,
   min_withdrawal_minor: 1000, new_address_hold_hours: 24, networks: ["tron_usdt", "bsc_usdt", "base_usdc", "sol_usdt", "eth_usdt"], plans: { PRO_MONTHLY: 30, PRO_YEARLY: 365 } };
 const DAY = 864e5;
 const refCodes = new Map(); // code -> { user_id, kind, created_at }
@@ -298,7 +299,7 @@ function refAttach(userId, rawCode, device, source) {
   if (emailKey(owner.email) === emailKey(u.email)) return "same_email";
   if ((device ?? []).includes(seenToken(owner.id))) return "same_device";
   if (referrals.get(owner.id)?.referrer_id === userId) return "cycle";
-  referrals.set(userId, { referred_user_id: userId, referrer_id: owner.id, code, source, status: "pending", status_reason: null, created_at: new Date().toISOString(), verified_at: null, verified_username: null, reward_days: 0, reward_note: null, decided_at: null, decided_by: null, decision_reason: null });
+  referrals.set(userId, { referred_user_id: userId, referrer_id: owner.id, code, source, status: "pending", status_reason: null, created_at: new Date().toISOString(), verified_at: null, verified_username: null, reward_days_promised: 0, reward_days: 0, reward_note: null, decided_at: null, decided_by: null, decision_reason: null });
   return "attached";
 }
 const hasXAccount = (userId) => [...xbindings.values(), ...releasedBindings].some((b) => b.user_id === userId) || xEvents.some((e) => e.user_id === userId && e.action === "linked");
@@ -336,12 +337,7 @@ const referralRpc = {
     const u = userById(p_user); if (!u) return { status: "no_account" };
     if (hasXAccount(p_user)) return { status: "has_x_account" };
     const st = refAttach(p_user, p_code, p_device, "late");
-    if (st !== "attached") return { status: st === "not_new" ? "too_late" : st };
-    if (lifetimeOf(p_user)) return { status: "attached", trial_expires_at: null, lifetime: true };
-    const t = trials.get(p_user);
-    if (t && t.status === "active") { t.expires_at = iso(Math.max(Date.parse(t.expires_at), Date.parse(t.started_at) + REF.friend_trial_days * DAY)); return { status: "attached", trial_expires_at: t.expires_at, lifetime: false }; }
-    if (!t) { const r = startAccountTrial({ p_user, p_days: REF.friend_trial_days }); return { status: "attached", trial_expires_at: r.status === "started" ? r.expires_at : null, lifetime: false }; }
-    return { status: "attached", trial_expires_at: null, lifetime: false };
+    return { status: st === "not_new" ? "too_late" : st };
   },
   referral_set_code: ({ p_user, p_code }) => {
     if (!userById(p_user)) return { status: "no_account" };
@@ -362,10 +358,13 @@ const referralRpc = {
     const used = [...xbindings.values(), ...releasedBindings].some((b) => b.normalized_username === first.normalized_username && b.user_id !== p_user) || [...trials.values()].some((t) => t.user_id !== p_user && t.x_username_normalized === first.normalized_username);
     const now = new Date().toISOString();
     if (used) { Object.assign(r, { status: "rejected", status_reason: "x_account_used_before", decided_at: now }); return { status: "rejected" }; }
-    let days = 0, note;
-    if (!userById(r.referrer_id)) note = "referrer_deleted";
-    else if (baseEnd(r.referrer_id) === Infinity) note = "lifetime";
-    else { const left = REF.cap_days - daysEarned(r.referrer_id); if (left <= 0) note = "cap_reached"; else { days = Math.min(REF.reward_days, left); note = premiumExtend(r.referrer_id, days, "referral_reward", `reward:${p_user}`) === null ? ((days = 0), "lifetime") : days < REF.reward_days ? "partial" : "granted"; } }
+    let days = 0, note = null;
+    const promised = r.reward_days_promised; // 0 since the program became commission only
+    if (promised > 0) {
+      if (!userById(r.referrer_id)) note = "referrer_deleted";
+      else if (baseEnd(r.referrer_id) === Infinity) note = "lifetime";
+      else { const left = 90 - daysEarned(r.referrer_id); if (left <= 0) note = "cap_reached"; else { days = Math.min(promised, left); note = premiumExtend(r.referrer_id, days, "referral_reward", `reward:${p_user}`) === null ? ((days = 0), "lifetime") : days < promised ? "partial" : "granted"; } }
+    }
     Object.assign(r, { status: "verified", verified_at: now, verified_username: first.normalized_username, reward_days: days, reward_note: note });
     return { status: "verified", reward_days: days, reward_note: note };
   },
@@ -385,7 +384,7 @@ const referralRpc = {
       bonus_paused_days: null,
       stats: { signed_up: friends.length, pending: friends.filter((f) => f.status === "pending").length, verified: friends.filter((f) => f.status === "verified").length,
         not_counted: friends.filter((f) => f.status === "rejected").length, canceled: friends.filter((f) => f.status === "canceled").length,
-        days_earned: daysEarned(p_user), days_cap: REF.cap_days, commission_total_minor: commissionOf(p_user) },
+        days_earned: daysEarned(p_user), commission_total_minor: commissionOf(p_user) },
       friends: friends.slice(0, 50).map((f) => ({ label: mask(emailOf(f.referred_user_id)), joined_on: day(f.created_at), status: f.status, verified_on: day(f.verified_at), reward_days: f.reward_days, reward_note: f.reward_note })),
       balance: balanceOf(p_user),
       ledger: ledger.filter((l) => l.user_id === p_user).slice(-30).reverse().map((l) => ({ id: l.id, kind: l.kind, amount_minor: l.amount_minor, created_on: day(l.created_at), available_on: day(l.available_at), pending: Date.parse(l.available_at) > Date.now() })),
@@ -550,11 +549,12 @@ Object.assign(adminRpc, {
   },
 });
 
-// Seed: the referrer's code, a verified friend (7 bonus days), matured commission and one paid payout to TRON_SEED.
+// Seed: the referrer's code, a verified friend from before the commission-only program (7 bonus days), matured commission
+// and one paid payout to TRON_SEED.
 const TRON_SEED = "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t";
 refCodes.set("GX7K2Q", { user_id: REFERRER.id, kind: "auto", created_at: "2026-10-01T10:00:00.000Z" });
 referrals.set(REF_FRIEND.id, { referred_user_id: REF_FRIEND.id, referrer_id: REFERRER.id, code: "GX7K2Q", source: "signup", status: "verified", status_reason: null, created_at: "2026-10-01T10:05:00.000Z",
-  verified_at: "2026-10-02T09:00:00.000Z", verified_username: "ref_friend_x", reward_days: 7, reward_note: "granted", decided_at: null, decided_by: null, decision_reason: null });
+  verified_at: "2026-10-02T09:00:00.000Z", verified_username: "ref_friend_x", reward_days_promised: 7, reward_days: 7, reward_note: "granted", decided_at: null, decided_by: null, decision_reason: null });
 extEvents.unshift({ id: 1, user_id: REFERRER.id, source: "referral_reward", days: 7, prev_starts_at: null, prev_expires_at: null, new_starts_at: "2026-10-02T09:00:00.000Z", new_expires_at: "2026-10-09T09:00:00.000Z", base_end: null, cause: null, ref: `reward:${REF_FRIEND.id}`, created_at: "2026-10-02T09:00:00.000Z" });
 addLedger(REFERRER.id, "commission", 3500, "com:1", "2026-10-20T10:00:00.000Z", { friend: REF_FRIEND.id });
 withdrawals.push({ id: `cccccccc-0000-4000-8000-${String(++wdSeq).padStart(12, "0")}`, user_id: REFERRER.id, amount_minor: 1000, network: "tron_usdt", address: TRON_SEED, address_key: `tron_usdt:${TRON_SEED}`, hold_key: `tron_usdt:${TRON_SEED}`,

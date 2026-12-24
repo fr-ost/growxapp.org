@@ -51,8 +51,7 @@ export async function applyReferralCodeAction(_prev: ReferralFormState, formData
       } catch {
         // the cookie only pre-fills the box
       }
-      const until = r.lifetime ? null : day(r.trialExpiresAt);
-      return done(r.status, until ? `Code accepted: your trial now runs until ${until}.` : "Code saved.", true);
+      return done(r.status, "Code saved. The person who invited you gets the credit.", true);
     }
     case "invalid_code":
     case "not_found":
@@ -118,7 +117,7 @@ export async function buyPlanWithBalanceAction(_prev: ReferralFormState, formDat
     case "insufficient_balance":
       return about(done(r.status, "Your available balance does not cover this plan."));
     case "lifetime":
-      return about(done(r.status, "Lifetime accounts earn commission only."));
+      return about(done(r.status, "Your account already has Premium for life."));
     case "card_subscription_active":
       return about(done(r.status, "Not available while a subscription renews automatically."));
     default:
