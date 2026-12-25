@@ -7,7 +7,7 @@ const PATH = "/tools/twitter-engagement-rate-calculator";
 
 export const metadata = pageMetadata({
   title: "Twitter Engagement Rate Calculator (Free)",
-  description: "Free Twitter engagement rate calculator: enter a post's views, likes, reposts, replies and bookmarks to get its engagement rate on X. By GrowX, no sign-up.",
+  description: "Free Twitter engagement rate calculator: enter a post's views, likes, reposts and replies to get its rate by views and by followers, with the formula and an example.",
   path: PATH, defaultImage: false,
   keywords: ["Twitter engagement rate calculator", "X engagement rate", "engagement rate calculator", "tweet engagement rate", "how to calculate engagement rate on Twitter"],
 });
@@ -30,28 +30,51 @@ export default function Page() {
       tool={<EngagementCalculator />}
       faqs={faqs}
     >
-      <h2 className="h-rule">What engagement rate tells you</h2>
+      <h2 className="h-rule">The Twitter engagement rate formula</h2>
+      <p>Add up everything people did with the post, divide by the views and multiply by 100:</p>
       <p>
-        Raw likes reward reach: a post that was shown to more people collects more likes even if fewer of them cared. Engagement rate removes that
-        bias by dividing interactions by views. That makes it the fairest way to compare your own posts and learn which topics, formats and hooks
-        your audience actually responds to.
+        <strong>Engagement rate = (likes + reposts + replies + bookmarks + quotes) / views x 100</strong>
+      </p>
+      <h3>A worked example</h3>
+      <p>Say a post has these numbers (made up for the example), on an account with 1,250 followers:</p>
+      <ul>
+        <li>4,000 views, 60 likes, 12 reposts, 18 replies, 8 bookmarks and 2 quotes.</li>
+        <li>Interactions: 60 + 12 + 18 + 8 + 2 = <strong>100</strong>.</li>
+        <li>Rate by views: 100 / 4,000 x 100 = <strong>2.5%</strong>.</li>
+        <li>Rate by followers: 100 / 1,250 x 100 = <strong>8%</strong>.</li>
+      </ul>
+      <p>Type the same numbers into the calculator above and you get the same two rates.</p>
+      <h2 className="h-rule">Engagement rate by views or by followers?</h2>
+      <p>
+        The two rates answer different questions, so never compare one with the other.
       </p>
       <ul>
-        <li><strong>Engagement rate per view</strong> = (likes + reposts + replies + bookmarks + quotes) / views x 100.</li>
-        <li><strong>Engagement rate per follower</strong> = the same interactions / your followers x 100, useful when views are missing.</li>
+        <li>
+          <strong>By views</strong> tells you how the people who saw the post reacted. Use it to compare your own posts, because it stays fair when
+          one post was shown to far more people than another.
+        </li>
+        <li>
+          <strong>By followers</strong> tells you how much reaction a post got for the size of the account. Use it when you can&apos;t see the views,
+          for example on an old post. It can look high after a post travels far, because many of the people who react don&apos;t follow you.
+        </li>
       </ul>
+      <p>
+        Many tools show only one of the two and don&apos;t say which. Before you compare your number with one from somewhere else, check what it was
+        divided by.
+      </p>
       <h2 className="h-rule">How to raise your engagement rate</h2>
       <p>
         Lead with a clear hook, write for replies (ask a real question, take a position), use images and threads where they fit, and post when
         your followers are online. Then measure: repeat what beats your usual rate and drop what does not. Our guides on{" "}
-        <Link href="/blog/how-to-increase-twitter-engagement">how to increase Twitter engagement</Link> and{" "}
+        <Link href="/blog/how-to-increase-twitter-engagement">how to increase Twitter engagement</Link>,{" "}
+        <Link href="/blog/how-to-get-more-likes-on-twitter">how to get more likes on Twitter</Link> and{" "}
         <Link href="/blog/twitter-analytics-guide">reading Twitter analytics</Link> go deeper.
       </p>
       <h2 className="h-rule">Let GrowX track it for every post</h2>
       <p>
-        The GrowX Chrome extension reads your recent posts&apos; views, likes, reposts, replies and bookmarks, shows the engagement rate of each,
-        ranks your topics and formats and builds a best-time-to-post heat map from your own numbers. See{" "}
-        <Link href="/features/twitter-analytics">GrowX analytics</Link>.
+        Typing numbers in by hand is fine for one post. For all of them, the GrowX extension&apos;s free{" "}
+        <Link href="/features/twitter-analytics">Twitter analytics</Link> read your recent posts&apos; views, likes, reposts, replies and bookmarks,
+        show the engagement rate of each, rank your topics and formats and build a best-time-to-post heat map from your own numbers.
       </p>
     </ToolPage>
   );

@@ -2,7 +2,7 @@
  * Features of GrowX extension v2.6.4 and the Free / Premium split (from the extension's shared/plan.js,
  * shared/toolkit-limits.js and docs/PRODUCT_FACTS.md). Used by /features and the pricing comparison.
  */
-import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
+import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, TEMPLATE_LANGUAGE_COUNT, TOOL_LIMITS } from "@/config/site-facts";
 import type { FeatureSlug } from "@/content/feature-slugs";
 
 export type Tier = "free" | "premium";
@@ -167,8 +167,8 @@ export const featureGroups: readonly FeatureGroup[] = [
       { id: "monitor", title: "Mention and keyword monitor", description: "Mentions, keywords, hashtags and $cashtags, with an inbox and grouped alerts: 2 monitors, checked every hour.", tier: "free" },
       { id: "fcleanup", title: "Followers cleanup", description: "Remove, block or mute bot and inactive followers, 50 per run; unblock or unmute anytime.", tier: "free" },
       { id: "delete", title: "Delete and clean history", description: "Delete posts and replies, undo reposts and remove likes, with a backup first: 100 per run, or 200 from your X archive.", tier: "free" },
-      { id: "exports", title: "Export center", description: "Download any people list as a CSV file: followers, unfollowers, non-followers and more. The first 500 rows.", tier: "free" },
-      { id: "giveaway", title: "Giveaway picker and My X Circle", description: "Fair winners from up to 2,000 entries with a draw receipt, and a shareable image of your circle.", tier: "free" },
+      { id: "exports", title: "Export center", description: `Download any people list as a CSV file: followers, unfollowers, non-followers and more. The first ${TOOL_LIMITS.exportRows.free} rows.`, tier: "free" },
+      { id: "giveaway", title: "Giveaway picker and My X Circle", description: `Fair winners from up to ${TOOL_LIMITS.giveawayEntries.free} entries with a draw receipt, and a shareable image of your circle.`, tier: "free" },
       { id: "lists-bookmarks", title: "X List manager and Bookmarks manager", description: "Manage 2 X Lists (100 adds per run), and read, search and export up to 200 bookmarks.", tier: "free" },
       { id: "jobs", title: "Background jobs", description: "See what runs and when, pause everything with one switch, and set quiet hours for alerts.", tier: "free" },
       { id: "exporter", title: "Audience exporter", description: "The followers or following of any public account as a CSV, up to 50,000 rows, or straight into List follow.", tier: "premium" },

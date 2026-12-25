@@ -1,5 +1,8 @@
-import { FEATURE_VERSIONS } from "@/config/site-facts";
+import { FEATURE_VERSIONS, TOOL_LIMITS } from "@/config/site-facts";
+import { TRIAL_DAYS } from "@/config/pricing";
 import type { JobPage } from "../feature-types";
+
+const FREE_ROWS = TOOL_LIMITS.exportRows.free;
 
 /**
  * Export center (free with limits) and Audience exporter (Premium), All Tools, 2.6.0. Facts: docs/PRODUCT_FACTS.md
@@ -16,7 +19,7 @@ export const page: JobPage = {
   primaryKeyword: "export Twitter followers",
   seoTitle: "Export Twitter Followers to CSV or Excel",
   description:
-    "Export Twitter followers, following, unfollowers and other people lists to a CSV that opens in Excel or Google Sheets. Free exports the first 500 rows.",
+    `Export Twitter followers, following, unfollowers and other people lists to a CSV that opens in Excel or Google Sheets. Free exports the first ${FREE_ROWS} rows.`,
   keywords: [
     "export Twitter followers",
     "export Twitter followers to Excel",
@@ -29,7 +32,7 @@ export const page: JobPage = {
   eyebrow: "Export center · New in 2.6.0",
   h1: "Export Twitter followers, following and unfollowers to CSV",
   lead:
-    "To export Twitter followers, open the **Export center** in GrowX's All Tools, press **Read from X** next to Followers, then **Export CSV**. The file opens in Excel, Google Sheets or Numbers, and the same works for following, unfollowers and other lists. Free exports include the first 500 rows; Premium exports all of them. For another account's followers, use the Audience exporter (Premium).",
+    `With GrowX you can export Twitter followers, following, unfollowers and other people lists from X as a CSV file, free for the first ${FREE_ROWS} rows of each list. Open the **Export center** in All Tools, press **Read from X** next to Followers, then **Export CSV**. The file opens in Excel, Google Sheets or Numbers. Premium exports every row, and another public account's followers too.`,
   image: {
     src: "/screens/exports-260.webp",
     alt: "GrowX Export center: Followers, Following, Unfollowers and Not following back with Read from X and Export CSV buttons, and Audience quality groups",
@@ -40,7 +43,7 @@ export const page: JobPage = {
     { title: "Unfollowers and non-followers", text: "Who unfollowed you in the last 7, 30 or 90 days or all time (7 days on Free), and who doesn't follow you back." },
     { title: "Audience quality groups", text: "Real followers, likely bots, inactive followers and private followers, each with its own Export CSV button." },
     { title: "Every list in one place", text: "Who followed back, follow history, your People list, blocked and muted accounts, giveaway winners, X List members and more." },
-    { title: "All rows", text: "Premium exports every row of every list. Free exports include the first 500.", premium: true },
+    { title: "All rows", text: `Premium exports every row of every list. Free exports include the first ${FREE_ROWS}.`, premium: true },
     { title: "Audience exporter", text: "Export the followers or following of any public account, up to 50,000 rows, or send them straight into List follow.", premium: true },
   ],
   steps: [
@@ -105,7 +108,7 @@ export const page: JobPage = {
     ],
   },
   limits: [
-    { label: "Rows per export", free: "The first 500", premium: "All rows" },
+    { label: "Rows per export", free: `The first ${FREE_ROWS}`, premium: "All rows" },
     { label: "Followers and following read", free: "Up to 50,000 each", premium: "Up to 50,000 each" },
     { label: "Unfollowers", free: "Last 7 days", premium: "7, 30 or 90 days or all time" },
     { label: "Audience exporter (any public account)", free: "-", premium: "Up to 50,000 rows, or straight into List follow" },
@@ -118,7 +121,7 @@ export const page: JobPage = {
     },
     {
       q: "How many followers can I export?",
-      a: "The Export center reads followers and following up to 50,000 accounts each. Free exports include the first 500 rows of a list, and Premium exports all rows. The Audience exporter (Premium) exports up to 50,000 rows from any public account.",
+      a: `The Export center reads followers and following up to 50,000 accounts each. Free exports include the first ${FREE_ROWS} rows of a list, and Premium exports all rows. The Audience exporter (Premium) exports up to 50,000 rows from any public account.`,
     },
     {
       q: "Can I export the followers of another account?",
@@ -126,7 +129,7 @@ export const page: JobPage = {
     },
     {
       q: "Is exporting Twitter followers free?",
-      a: "The Export center's tile says **Free with limits**: you can export every list, but free exports include the first 500 rows and unfollowers cover the last 7 days. [Premium](/pricing) exports all rows and adds the Audience exporter, and every new GrowX account gets a 14-day Premium trial with no card.",
+      a: `The Export center's tile says **Free with limits**: you can export every list, but free exports include the first ${FREE_ROWS} rows and unfollowers cover the last 7 days. [Premium](/pricing) exports all rows and adds the Audience exporter, and every new GrowX account gets a ${TRIAL_DAYS}-day Premium trial with no card.`,
     },
     {
       q: "Does GrowX upload my follower list anywhere?",

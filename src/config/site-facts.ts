@@ -83,6 +83,12 @@ export const PLATFORM_LINE = HAS_EDGE
 /** Where to install GrowX, for a sentence. */
 export const INSTALL_FROM = HAS_EDGE ? "the Chrome Web Store or Microsoft Edge Add-ons" : "the Chrome Web Store";
 
+/** Limits of the All Tools pages that the copy repeats (docs/PRODUCT_FACTS.md, All Tools). */
+export const TOOL_LIMITS = {
+  giveawayEntries: { free: "2,000", premium: "20,000" },
+  exportRows: { free: "500" },
+} as const;
+
 /** "Chrome extension" or "browser extension", for sentences that name the extension. */
 export const EXTENSION_KIND = HAS_EDGE ? "browser extension" : "Chrome extension";
 

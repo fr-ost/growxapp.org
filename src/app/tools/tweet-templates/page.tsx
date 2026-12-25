@@ -48,7 +48,7 @@ export default function Page() {
       </ul>
       <h2 className="h-rule">Go further</h2>
       <p>
-        Need ideas, not just structure? See our <Link href="/blog/tweet-ideas">60 tweet ideas</Link> and{" "}
+        Need ideas, not just structure? See our <Link href="/blog/tweet-ideas">75 tweet ideas</Link> and{" "}
         <Link href="/blog/how-to-write-a-twitter-thread">how to write a Twitter thread</Link>. In the GrowX extension, these templates sit next to the{" "}
         <Link href="/features/ai-tweet-writer">GrowX AI writer</Link> and the <Link href="/features/twitter-post-scheduler">post scheduler</Link>.
       </p>

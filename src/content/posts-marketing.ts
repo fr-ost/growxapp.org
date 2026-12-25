@@ -165,7 +165,7 @@ export const marketingPosts: Post[] = [
           ul(
             "**Days 1 to 30: set up and listen.** Write down your goal, audience and positioning. Update your bio and pinned post. Build your list of niche accounts, reply to them daily and post a few times a week across your pillars. Our [week-by-week Twitter growth plan](/blog/twitter-growth-plan) maps out these 30 days. Do not judge results yet.",
             "**Days 31 to 60: find your rhythm.** Move to a fixed posting schedule, publish your first thread and start following people in your niche at a steady pace. Review engagement rate weekly and rework the pillar that keeps earning the least response.",
-            "**Days 61 to 90: double down.** Repeat the topics and formats that worked, turn your best posts into threads or new angles, and add one clear call to action, such as a newsletter, a demo or a free resource, to your pinned post. If you run a giveaway, draw the winner with a [Twitter giveaway picker](/features/twitter-giveaway-picker) so the result is fair. On day 90, compare against the goal you wrote on day 1 and plan the next quarter.",
+            "**Days 61 to 90: double down.** Repeat the topics and formats that worked, turn your best posts into threads or new angles, and add one clear call to action, such as a newsletter, a demo or a free resource, to your pinned post. If you run a giveaway, let people enter with a reply and draw the winner with a [Twitter giveaway picker](/features/twitter-giveaway-picker), so the result is fair. On day 90, compare against the goal you wrote on day 1 and plan the next quarter.",
           ),
         ],
       },
@@ -219,27 +219,30 @@ export const marketingPosts: Post[] = [
     seoTitle: "How to Get More Likes on Twitter (X) Without Shortcuts",
     title: "How to Get More Likes on Twitter (X): Hooks, Formats, Timing and Real Community",
     description:
-      "How to get more likes on Twitter (X) with better hooks, formats, images, timing and replies, why bought likes backfire, and how to measure them.",
+      "How to get more likes on Twitter (X): better first lines, pictures, timing and replies, the truth about free likes, and how to measure what works for you.",
     excerpt:
-      "There is no shortcut to more likes on X. Here is what actually earns them: better first lines, formats, images, timing, replies and a circle of real readers.",
+      "There is no shortcut to more likes on X. Here is what actually earns them: better first lines, formats, pictures, timing, replies and a circle of real readers. Plus the truth about free likes.",
     category: "Engage",
     keywords: [
       "how to get more likes on Twitter",
       "more likes on X",
       "get likes on Twitter",
+      "how to get likes on X",
+      "how to get more likes on Twitter pictures",
+      "free X likes",
       "Twitter likes",
       "tweet engagement tips",
       "X engagement",
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-20",
-    readMinutes: 6,
+    dateModified: "2026-12-25",
+    readMinutes: 8,
     related: ["how-to-increase-twitter-engagement", "twitter-reply-strategy", "how-to-get-more-reposts-on-twitter"],
     takeaways: [
       "There is no shortcut to more likes on X (Twitter): clear first lines, useful or relatable formats, images that add something and posting when your readers are around earn them.",
       "Reply more than you post: useful early replies on fresh posts in your niche collect likes of their own and send people to your profile.",
-      "Bought likes and engagement pods break X's rules on platform manipulation, spoil your data and never turn into readers.",
+      "Bought likes, free-like services and engagement pods break X's rules on platform manipulation, spoil your data and never turn into readers.",
       "Judge likes against views or engagement rate, not raw counts. Since June 2024 likes are private: you see who liked your posts, others don't.",
     ],
     sections: [
@@ -247,7 +250,7 @@ export const marketingPosts: Post[] = [
         id: "intro",
         heading: "How to get more likes on Twitter, honestly",
         blocks: [
-          p("A like is the smallest thing someone can do on X, which is exactly why it is useful: it is a quick signal that a post landed. If you want to know **how to get more likes on Twitter**, the honest answer is that there is no shortcut. Likes come from posts that are clear, relevant to the people who see them and published when those people are around."),
+          p("To learn **how to get more likes on Twitter**, or how to get likes on X with a small account, start with the honest answer: there is no shortcut. Likes come from posts that are clear, useful to the people who see them and published when those people are around. A like is small, but it is a quick signal that a post landed."),
           p("This guide covers the parts you control: hooks, formats, images, timing, replying and building a small community of real readers. It also explains why buying likes or joining engagement pods backfires, and how **GrowX**, a Chrome extension for X (Twitter), helps you see which posts earn **more likes on X**."),
         ],
       },
@@ -282,16 +285,18 @@ export const marketingPosts: Post[] = [
       },
       {
         id: "images",
-        heading: "Use images that add something",
+        heading: "How to get more likes on Twitter pictures",
         blocks: [
-          p("An image makes a post stand out in a busy feed, but only when it adds information or emotion the text cannot. Good candidates:"),
+          p("Pictures get likes when people understand them in one second, on a phone, without reading the whole post. So use a picture when it shows something the text can't: a screenshot of the thing you are talking about, a simple chart from your own work, a before and after, or a photo from your desk or event."),
+          p("Then check these five things before you post:"),
           ul(
-            "A screenshot of the thing you are talking about.",
-            "A simple chart or diagram made from your own work.",
-            "A before and after.",
-            "A photo from your desk, workshop or event that shows the real person behind the account.",
+            "**One idea per image.** One chart, one screenshot, one photo. If you need arrows and a paragraph to explain it, split it into two images or two posts.",
+            "**A shape that fits the feed.** X's [creative specs for ads](https://help.x.com/en/business-and-advertising/creative-ad-specifications) recommend 1200 x 1200 pixels for a square image and 1200 x 628 for a wide one, and both are a good start for normal posts too. Keep the important part in the middle, so nothing is lost if a preview is cropped.",
+            "**A file X accepts.** X's [media rules for its API](https://docs.x.com/x-api/media/quickstart/best-practices) list JPG, PNG, GIF and WEBP images up to 5 MB. For screenshots and charts, PNG keeps small letters sharp.",
+            "**Few words on the image, and large.** Shrink the picture on your screen until it is as small as on a phone. If you can't read the words, your readers can't either. Longer text belongs in the post, where people can copy it and X can search it.",
+            "**Alt text on every image.** [Image descriptions](https://help.x.com/en/using-x/picture-descriptions) help people who use a screen reader. You have up to 1,000 characters, but one or two sentences are enough: say what the picture shows and why it matters.",
           ),
-          p("Write alt text for every image so people who use screen readers can follow along. Skip stock photos and memes that have nothing to do with the point; they take up space without earning attention."),
+          p("Skip stock photos and memes that have nothing to do with the point; they take up space without earning attention. And test it on your own account: post similar ideas with and without a picture for a few weeks, then compare likes per view instead of raw likes."),
         ],
       },
       {
@@ -326,6 +331,20 @@ export const marketingPosts: Post[] = [
             "Share and credit other people's good work. Generosity tends to come back.",
           ),
           p("This is different from an engagement pod. Nobody is obliged to like anything, and the likes you get come from people who actually read you."),
+        ],
+      },
+      {
+        id: "free-likes",
+        heading: "Can you get free likes on X?",
+        blocks: [
+          p("Yes, but only by earning them. Real likes are free: they come from good posts and useful replies. Sites and apps that promise free X likes are something else. Many work as an exchange, where your account likes strangers' posts so that theirs like yours, or they want access to your account."),
+          ul(
+            "**They break X's rules.** X's [Authenticity policy](https://help.x.com/en/rules-and-policies/authenticity) covers trading and buying engagement. Its [developer guidelines](https://docs.x.com/developer-guidelines) add that every like must be started by the person who owns the account, and that apps may not offer auto-likes or sell likes.",
+            "**They can hurt your account.** X can limit your reach or restrict the account, and that costs you far more than a few likes are worth.",
+            "**They may want your login.** Never give a site your X password, and don't let a free-like app post or like in your name.",
+            "**The likes are empty.** They come from people who never read you and won't come back for your next post.",
+          ),
+          p("What to do today instead, for free: reply to ten fresh posts in your niche, post one picture that explains something useful, and answer everyone who replies to you. If you want more attention for a launch, run a small giveaway where people enter with a reply, and draw the winner with a [Twitter giveaway picker](/features/twitter-giveaway-picker). GrowX doesn't sell likes and never likes anything by itself: you press the button."),
         ],
       },
       {
@@ -380,6 +399,14 @@ export const marketingPosts: Post[] = [
       {
         q: "Is it safe to buy likes on Twitter?",
         a: "No. Buying engagement goes against X's rules on platform manipulation and spam, can limit your reach or your account, and the likes never turn into real readers.",
+      },
+      {
+        q: "How do I get more likes on Twitter pictures?",
+        a: "Show one idea per picture, make it readable on a phone, use few words in large letters and add alt text. Pick a square or wide shape, such as 1200 x 1200 or 1200 x 628 pixels, and say in the post why the picture matters.",
+      },
+      {
+        q: "Can I get free likes on X?",
+        a: "Only by earning them with good posts and replies. Services that promise free likes trade or fake them, which breaks X's rules on platform manipulation and can limit your account.",
       },
       {
         q: "Do images get more likes on X?",
@@ -694,7 +721,7 @@ export const marketingPosts: Post[] = [
             "\"We are hiring a {role}. A repost would help us reach the right people.\"",
             "\"Launch day. If you know someone who struggles with {problem}, this is for them.\"",
           ),
-          p("Save asks for posts that genuinely help others or matter to you, such as launches, job posts and free resources. If you ask every day, people stop hearing it. A giveaway is another honest reason to ask: say what the prize is and when it ends, then draw the winner with a [Twitter giveaway picker](/features/twitter-giveaway-picker)."),
+          p("Save asks for posts that genuinely help others or matter to you, such as launches, job posts and free resources. If you ask every day, people stop hearing it. A giveaway can also get a post shared, but let people enter with a reply: X's [developer guidelines](https://docs.x.com/developer-guidelines) warn that requiring reposts can look like engagement manipulation. Then draw the winner with a [Twitter giveaway picker](/features/twitter-giveaway-picker)."),
         ],
       },
       {

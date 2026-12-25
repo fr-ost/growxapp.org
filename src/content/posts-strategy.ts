@@ -523,16 +523,20 @@ export const strategyPosts: Post[] = [
   },
   {
     slug: "tweet-ideas",
-    seoTitle: "60 Tweet Ideas: What to Tweet When You Are Stuck",
-    title: "60 Tweet Ideas and Fill-In Templates for When You Don't Know What to Tweet",
+    seoTitle: "What to Tweet: 75 Tweet Ideas and Templates",
+    title: "What to Tweet: 75 Tweet Ideas and Fill-In Templates for X (Twitter)",
     description:
-      "60 tweet ideas with fill-in templates: hooks, lessons, lists, stories, opinions and threads for X (Twitter), plus how GrowX helps you write them.",
+      "What to tweet when you are stuck: 75 tweet ideas with fill-in templates, 14 Twitter thread ideas with sample first lines and first tweets for a new account.",
     excerpt:
-      "Sixty tweet ideas grouped by type, each with a short fill-in template, so you never open the composer on X with nothing to say.",
+      "Not sure what to tweet? Start with five sample tweets you can adapt today, then pick from 75 ideas: templates, thread ideas with first lines and first tweets for a new account.",
     category: "Create",
     keywords: [
       "tweet ideas",
       "what to tweet",
+      "what should I tweet",
+      "Twitter thread ideas",
+      "first tweet ideas",
+      "sample tweets",
       "Twitter content ideas",
       "tweet templates",
       "X post ideas",
@@ -540,11 +544,11 @@ export const strategyPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-22",
-    readMinutes: 6,
+    dateModified: "2026-12-25",
+    readMinutes: 9,
     related: ["how-to-write-a-twitter-thread", "twitter-hooks", "how-often-to-post-on-twitter"],
     takeaways: [
-      "When you don't know what to tweet, work from a list: the 60 ideas below cover hooks, lessons, lists, stories, opinions, questions, behind the scenes, threads and curation.",
+      "When you don't know what to tweet, work from a list: the 75 ideas below cover first tweets, hooks, lessons, lists, stories, opinions, questions, behind the scenes, threads and curation.",
       "Fill every {placeholder} with a real detail and rewrite the template in your own words. Skip any template you have no real story or number for.",
       "Pick ideas from five different groups each week and compare engagement to learn which formats your audience likes.",
       "GrowX keeps 52 templates, drafts and a posting queue in one place, and GrowX AI (Premium) drafts from a topic, on your computer by default or with OpenAI and your own API key.",
@@ -552,10 +556,35 @@ export const strategyPosts: Post[] = [
     sections: [
       {
         id: "intro",
-        heading: "Never open a blank composer again",
+        heading: "What should I tweet?",
         blocks: [
-          p("Every account on X hits the same wall sooner or later: you open the composer and have nothing to say. The fix is not inspiration, it is a list. Below are **60 tweet ideas** grouped by type, each with a short fill-in template. Replace the {placeholders} with your own details and you have a first draft."),
+          p("Tweet something you learned, made, noticed or got asked this week, in one clear sentence that helps or interests the people you want to reach. If nothing comes to mind, take one of the five sample tweets below, swap in your own detail and post it today, because a small true story beats a perfect post you never write."),
+          ol(
+            "**Something you learned:** \"Learned this week: a short email gets a faster answer than a perfect one.\"",
+            "**What you are working on:** \"Working on my portfolio today. The hard part is deleting the old projects.\"",
+            "**A question with an easy answer:** \"What is the first app you open in the morning, and why?\"",
+            "**A small recommendation:** \"The best free tool I use every week is the notes app on my phone. What is yours?\"",
+            "**An honest opinion:** \"Unpopular opinion: most meetings should be a five-line message.\"",
+          ),
+          p("Need more? Below are **75 tweet ideas** grouped by type. Most come with a short fill-in template: replace the {placeholders} with your own details and you have a first draft."),
           p("Use them as starting points, not copy-paste posts. The template gives you a shape; your experience, numbers and opinions make it worth reading. At the end you will find how to turn the list into a week of posts, and where **GrowX**, a Chrome extension for X (Twitter), helps with templates, AI and scheduling."),
+        ],
+      },
+      {
+        id: "first-tweets",
+        heading: "First tweet ideas for a new account",
+        blocks: [
+          p("Your first tweets don't need to go viral. They need to tell a stranger who you are and what they get by following you, because people who like one of your replies often open your profile and read your last few posts."),
+          ul(
+            "**The introduction:** \"Hi, I'm {name}. I {what you do}, and I'll post about {topic} here.\"",
+            "**Why you joined:** \"I finally joined X to {reason}. Who should I follow for {topic}?\"",
+            "**The starting point:** \"Day 1 of {project}. Right now I have {honest starting point}. I'll share what works and what doesn't.\"",
+            "**The useful first post:** \"Three things I wish someone had told me about {topic}: {thing 1}, {thing 2}, {thing 3}.\"",
+            "**The simple question:** \"What is the best advice you ever got about {topic}?\"",
+            "**The promise:** \"Every {day} I'll share one {tip or photo} about {topic}. Here is the first:\"",
+            "**The thank you:** \"My first {number} followers are here. Thank you! What would you like me to write about?\"",
+          ),
+          p("Post three or four of these before you start replying to other people, so your profile isn't empty when they visit. Then pin the best one: see [pinned tweet ideas](/blog/pinned-tweet-ideas). For what comes next, follow the [30-day Twitter growth plan](/blog/twitter-growth-plan)."),
         ],
       },
       {
@@ -671,17 +700,26 @@ export const strategyPosts: Post[] = [
       },
       {
         id: "threads",
-        heading: "Thread ideas",
+        heading: "14 Twitter thread ideas, with sample first lines",
         blocks: [
-          p("Threads suit ideas that need room. Each of these starts with a hook post and continues with one point per post."),
-          ul(
-            "**Step by step:** \"How to {result}, step by step:\"",
-            "**Breakdown:** \"I studied {number} {examples} in {niche}. Here is what the best ones have in common:\"",
-            "**Case study:** \"How {person or company} {achieved result}, and what you can copy:\"",
-            "**Review:** \"{timeframe} of {activity}. Everything I learned:\"",
-            "**Beginner guide:** \"Everything I wish I knew when I started {topic}:\"",
-            "**Myth list:** \"{number} myths about {topic}, and what is actually true:\"",
+          p("Threads suit ideas that need room. Each idea below comes with a sample first line, so you can see the shape. Write one point per post, and only use numbers and results that are true for you."),
+          ol(
+            "**Teach one process.** First line: \"How to plan a week of dinners in 20 minutes, step by step:\"",
+            "**Break down good examples.** First line: \"I read 30 online shop pages this week. The best five all do the same four things:\"",
+            "**Tell a case study.** First line: \"How a two-person bakery filled its first month of orders without ads:\"",
+            "**Review a period.** First line: \"One year of freelancing. Here is everything I would do differently:\"",
+            "**Write a beginner guide.** First line: \"New to film photography? Start with these seven things:\"",
+            "**Correct some myths.** First line: \"Five myths about learning a language, and what is actually true:\"",
+            "**Share your mistakes.** First line: \"I made every one of these mistakes in my first month as a manager:\"",
+            "**List your tools.** First line: \"The eight free tools I use to run my shop, and what each one is for:\"",
+            "**Explain one decision.** First line: \"We almost raised our prices last month. Here is why we didn't:\"",
+            "**Answer common questions.** First line: \"People ask me about running shoes every week. Here are the answers I give most:\"",
+            "**Show a before and after.** First line: \"I rewrote my portfolio from scratch. Here is each change and the reason for it:\"",
+            "**Sum up a book or talk.** First line: \"I just finished a 300-page book on habits. These six ideas are worth keeping:\"",
+            "**Walk through a day.** First line: \"What a normal night shift looks like for a nurse, hour by hour:\"",
+            "**Report on a small test.** First line: \"I turned off all notifications for 30 days. Here is what happened each week:\"",
           ),
+          p("Is the first line the hard part? Our list of [Twitter hooks](/blog/twitter-hooks) has 40 more openings, and the free [thread maker](/tools/twitter-thread-maker) splits a long draft into posts that fit."),
         ],
       },
       {
@@ -697,6 +735,7 @@ export const strategyPosts: Post[] = [
             "**Monthly best-of:** \"The best {posts or talks} I found on {topic} this month:\"",
             "**Starter pack:** \"Starter pack for {goal}: {item 1}, {item 2}, {item 3}.\"",
           ),
+          p("Want to give something away? Let people enter with a short reply, say when it ends and draw the winner with a [Twitter giveaway picker](/features/twitter-giveaway-picker)."),
         ],
       },
       {
@@ -711,7 +750,7 @@ export const strategyPosts: Post[] = [
             "Put them in a [Twitter content calendar](/blog/twitter-content-calendar), schedule them across the week and note which ideas earned replies, so you know which groups to use more.",
           ),
           p("If an idea needs more room, turn it into a thread. Our guide on [how to write a Twitter thread](/blog/how-to-write-a-twitter-thread) covers hooks, structure and numbering."),
-          p("For fill-in-the-blank versions of these ideas, open the free [tweet templates](/tools/tweet-templates) tool: 52 templates to copy and edit."),
+          p("For fill-in-the-blank versions of these ideas, open the free [tweet templates](/tools/tweet-templates) tool: 52 templates to copy and edit. And if your posts are good but quiet, read [how to get more likes on Twitter](/blog/how-to-get-more-likes-on-twitter)."),
         ],
       },
       {
@@ -737,6 +776,14 @@ export const strategyPosts: Post[] = [
       },
     ],
     faq: [
+      {
+        q: "What should my first tweet be?",
+        a: "Say who you are, what you will post about and who it is for, in one or two friendly sentences. Then add two or three useful posts so visitors have something to read, and pin the best one.",
+      },
+      {
+        q: "What are good Twitter thread ideas?",
+        a: "A step-by-step guide, a breakdown of good examples, an honest review of a period, a list of mistakes, answers to common questions or a small test you ran. Pick one you can fill with your own details, and give each post one point.",
+      },
       {
         q: "What should I tweet about as a beginner?",
         a: "Start with what you are learning, building or doing every day: lessons, small wins, questions and resources you found useful. Specific, honest posts about your own experience beat generic advice.",
