@@ -2,8 +2,9 @@ import Link from "next/link";
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
 import { PaceCards } from "@/components/conversion/pace-cards";
-import { IconArrowRight, IconBroom, IconChart, IconChrome, IconMessage, IconPen, IconShield, IconSparkles, IconTarget } from "@/components/icons";
+import { IconArrowRight, IconBroom, IconChart, IconMessage, IconPen, IconShield, IconSparkles, IconTarget } from "@/components/icons";
 import { JsonLd, abs, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
+import { IconBrowser } from "@/components/cws-link";
 import { LastUpdated, dateModifiedFor } from "@/components/last-updated";
 import { LinkButton } from "@/components/ui/button";
 import { stagger } from "@/components/motion/stagger";
@@ -22,7 +23,7 @@ export const metadata = pageMetadata({
 });
 
 const steps = [
-  { icon: IconChrome, name: "Install GrowX and sign in to X", text: `Add the free extension from ${INSTALL_FROM} and make sure you are signed in at x.com. It needs ${SOFTWARE_REQUIREMENTS}. GrowX works through your own browser session: it never asks for your X password and does not use X OAuth.` },
+  { icon: IconBrowser, name: "Install GrowX and sign in to X", text: `Add the free extension from ${INSTALL_FROM} and make sure you are signed in at x.com. It needs ${SOFTWARE_REQUIREMENTS}. GrowX works through your own browser session: it never asks for your X password and does not use X OAuth.` },
   { icon: IconSparkles, name: "Run the setup wizard", text: "Tell GrowX what your account is about and set simple daily goals for posts, replies and new followers. The wizard points you to the right pages; it takes a few minutes." },
   { icon: IconTarget, name: "Add sources and pick a pace", text: "Add accounts in your niche, or press Find sources for me. GrowX follows their newest followers first, then ranks everyone else by a follow-back score from 1 to 99. Pick a pace (Slow is free forever) and press Start." },
   { icon: IconShield, name: "GrowX follows at a careful, human pace", text: "One account at a time with random delays, breaks and rolling hourly and daily caps. It slows down by itself after any X warning, checks that follows stick and stops completely if X needs your attention." },

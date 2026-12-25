@@ -10,7 +10,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { IntentLink } from "@/components/ui/intent-link";
 import { Logo } from "@/components/logo";
-import { IconChrome, IconMail, IconXLogo } from "@/components/icons";
+import { IconMail, IconXLogo } from "@/components/icons";
 import { Aurora } from "@/components/motion/aurora";
 import { MotionToggle } from "@/components/motion/motion-toggle";
 import { Wordmark } from "@/components/motion/wordmark";
@@ -131,9 +131,7 @@ export function SiteFooter() {
             {site.definition}
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
-            <FooterStoreLink className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink transition-[translate] duration-200 ease-glide hover:-translate-y-0.5">
-              <IconChrome size={16} /> Chrome Web Store
-            </FooterStoreLink>
+            <FooterStoreLink className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink transition-[translate] duration-200 ease-glide hover:-translate-y-0.5" />
             <a
               href={`mailto:${site.supportEmail}`}
               className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white hover:border-white/40"

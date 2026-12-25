@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { FeaturesHubView, type HubGroup } from "@/components/features/features-hub-view";
-import { IconChrome } from "@/components/icons";
 import { JsonLd, abs, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
 import { CwsButton } from "@/components/cws-link";
 import { LinkButton } from "@/components/ui/button";
@@ -63,7 +62,7 @@ export default function FeaturesPage() {
         actions={
           <>
             <CwsButton campaign="features" content="hero" size="lg" data-magnetic="6">
-              <IconChrome size={20} /> Add to Chrome, free
+              Add to Chrome, free
             </CwsButton>
             <LinkButton href="/pricing" variant="secondary" size="lg">
               Compare plans

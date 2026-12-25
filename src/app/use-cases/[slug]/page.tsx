@@ -5,7 +5,7 @@ import { formatPostDate } from "@/components/blog/format-date";
 import { FeatureLinkCard } from "@/components/features/feature-card";
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
-import { IconArrowRight, IconChrome } from "@/components/icons";
+import { IconArrowRight } from "@/components/icons";
 import { dateOfUseCase } from "@/app/sitemap";
 import { JsonLd, breadcrumbLd, faqLd, softwareLdFor, webPageLd } from "@/components/json-ld";
 import { stagger } from "@/components/motion/stagger";
@@ -65,7 +65,7 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
         actions={
           <>
             <CwsButton campaign={campaign} content="hero" size="lg">
-              <IconChrome size={20} /> Add to Chrome, free
+              Add to Chrome, free
             </CwsButton>
             <LinkButton href="/signup" variant="secondary" size="lg">
               Try Premium free for {TRIAL_DAYS} days

@@ -12,11 +12,20 @@ export const edgeUrl = (spec: CwsLinkSpec, since?: string): string | null => (on
 /** True for any link to the Edge listing (with or without parameters). */
 export const isEdgeStoreUrl = (href: string): boolean => HAS_EDGE && href.startsWith(EDGE_STORE_URL);
 
-type UaBrands = { brands?: { brand: string }[] };
+/** Microsoft Edge on a computer ("Edg/"), Android ("EdgA/") or iPhone ("EdgiOS/"). */
+const EDGE = /\bEdg(A|iOS)?\//;
 
-/** Microsoft Edge on this device: User-Agent Client Hints brands first, then "Edg/" in the user agent string. */
-export function isEdgeBrowser(nav: { userAgent?: string; userAgentData?: UaBrands } | undefined = typeof navigator === "undefined" ? undefined : (navigator as never)): boolean {
-  if (!nav) return false;
-  if (nav.userAgentData?.brands?.some((b) => /microsoft edge/i.test(b.brand))) return true;
-  return /\bEdg(A|iOS)?\//.test(nav.userAgent ?? "");
+/**
+ * Sets <html data-browser="edge"> in Microsoft Edge. The pages are static, so the server cannot know the browser. The script
+ * runs in <head>, before anything is drawn (src/app/layout.tsx); markEdge does the same later, for <EdgeMark>.
+ */
+export const EDGE_SCRIPT = `if(${EDGE}.test(navigator.userAgent))document.documentElement.dataset.browser="edge"`;
+export function markEdge() {
+  if (EDGE.test(navigator.userAgent)) document.documentElement.dataset.browser = "edge";
 }
+
+/**
+ * Who sees a link to each store (the `edge:` variant in globals.css reads the mark above): Edge visitors only Edge's,
+ * everyone else only Chrome's. While there is no Edge listing, Chrome's is for everyone.
+ */
+export const storeClass = { chrome: HAS_EDGE ? "edge:hidden" : "", edge: "not-edge:hidden" };

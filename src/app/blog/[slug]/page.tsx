@@ -8,7 +8,7 @@ import { FeatureLinkCard } from "@/components/features/feature-card";
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
 import { RichText } from "@/components/rich-text";
-import { IconArrowRight, IconChrome, IconClock } from "@/components/icons";
+import { IconArrowRight, IconClock } from "@/components/icons";
 import { JsonLd, ORG_ID, WEBSITE_ID, abs, authorLd, breadcrumbLd, faqLd } from "@/components/json-ld";
 import { Backdrop } from "@/components/motion/backdrop";
 import { BorderBeam } from "@/components/motion/border-beam";
@@ -173,7 +173,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     <p className="mt-2 text-sm text-white/70">Auto follow, scheduler, AI writer and analytics in one free {EXTENSION_KIND}.</p>
                     <div className="mt-4 grid gap-2">
                       <CwsButton campaign={`blog-${post.slug}`} content="inline-cta" since={post.since} size="sm">
-                        <IconChrome size={16} /> Add to Chrome
+                        Add to Chrome
                       </CwsButton>
                       <LinkButton href="/signup" variant="white" size="sm">Start free</LinkButton>
                     </div>

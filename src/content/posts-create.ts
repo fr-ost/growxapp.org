@@ -74,7 +74,7 @@ export const createPosts: Post[] = [
         blocks: [
           p("GrowX keeps posting in the **AI Creator Studio** of its dashboard, and there is also a quick post box in the extension popup for one-off posts. Full details are on the [post scheduler page](/features/twitter-post-scheduler). To schedule a post:"),
           ol(
-            "Install GrowX from the Chrome Web Store and make sure you are signed in to X in the same Chrome profile.",
+            "Add GrowX to your browser and make sure you are signed in to X in the same browser profile.",
             "Open the GrowX dashboard and go to **AI Creator Studio**.",
             "Write your post. The composer counts characters the way X does, so the number you see is the one X will apply. Add up to four images if you need them.",
             "Choose **Post now**, **Schedule** (pick a date and time) or **Add to queue** (GrowX uses the next free slot).",

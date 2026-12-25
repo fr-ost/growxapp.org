@@ -18,7 +18,6 @@ import {
   IconArrowRight,
   IconCalendar,
   IconCheck,
-  IconChrome,
   IconClock,
   IconGauge,
   IconKeyboard,
@@ -43,7 +42,7 @@ import { StepRail } from "@/components/motion/step-rail";
 import { ToolGlyph, toolKey } from "@/components/motion/tool-glyph";
 import { WordRoll } from "@/components/motion/word-roll";
 import { PhoneHandoff } from "@/components/phone-handoff";
-import { CwsButton } from "@/components/cws-link";
+import { CwsButton, IconBrowser } from "@/components/cws-link";
 import { LinkButton } from "@/components/ui/button";
 import { Container, Eyebrow, IconBubble, Section, SectionHeading } from "@/components/ui/primitives";
 import { toolNav } from "@/config/nav";
@@ -56,7 +55,7 @@ import { faqs } from "@/content/home-faqs";
 type Icon = ComponentType<{ size?: number; className?: string }>;
 
 const steps: { icon: Icon; title: string; body: string }[] = [
-  { icon: IconChrome, title: "Add GrowX to Chrome", body: "Install the free extension. It works inside your own x.com session and never asks for your X password." },
+  { icon: IconBrowser, title: "Add GrowX to your browser", body: "Install the free extension. It works inside your own x.com session and never asks for your X password." },
   { icon: IconGauge, title: "Add sources, pick a pace", body: "Name a few accounts in your niche, or let GrowX find them. Pick a pace (Slow is free forever) and press Start." },
   { icon: IconCalendar, title: "Post, reply and measure", body: "Queue a few posts for your best times, reply early to fresh posts and see what brings followers." },
 ];
@@ -196,7 +195,7 @@ export function HomeView({ posts, release, definition }: { posts: PostSummary[];
           </p>
           <div className="hero-settle mt-9 flex flex-col justify-center gap-3 sm:flex-row" style={stagger(4)}>
             <CwsButton campaign="home" content="hero" size="lg" data-magnetic="6">
-              <IconChrome size={20} /> Add to Chrome, it&apos;s free
+              Add to Chrome, it&apos;s free
             </CwsButton>
             <LinkButton href="/signup" variant="secondary" size="lg">
               Create free account <IconArrowRight size={18} className="nudge" />

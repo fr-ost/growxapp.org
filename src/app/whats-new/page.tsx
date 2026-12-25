@@ -1,5 +1,5 @@
 import { CtaBand } from "@/components/home/cta-band";
-import { IconArrowRight, IconChrome } from "@/components/icons";
+import { IconArrowRight } from "@/components/icons";
 import { JsonLd, breadcrumbLd, webPageLd } from "@/components/json-ld";
 import { RichText } from "@/components/rich-text";
 import { CwsButton } from "@/components/cws-link";
@@ -45,7 +45,7 @@ export default function WhatsNewPage() {
         actions={
           <>
             <CwsButton campaign="whats-new" content="hero" since={CURRENT_VERSION} size="lg">
-              <IconChrome size={20} /> Get the update
+              Get the update
             </CwsButton>
             <LinkButton href="/features/ai-tweet-writer" variant="secondary" size="lg">
               See what GrowX AI does <IconArrowRight size={17} className="nudge" />

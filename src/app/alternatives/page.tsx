@@ -3,7 +3,7 @@ import { IntentLink } from "@/components/ui/intent-link";
 import { PostCard, formatPostDate } from "@/components/blog";
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
-import { IconArrowRight, IconChrome } from "@/components/icons";
+import { IconArrowRight } from "@/components/icons";
 import { JsonLd, abs, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
 import { stagger } from "@/components/motion/stagger";
 import { RichText } from "@/components/rich-text";
@@ -112,7 +112,7 @@ export default function AlternativesPage() {
         actions={
           <>
             <CwsButton campaign="alternatives" content="hero" size="lg">
-              <IconChrome size={20} /> Add to Chrome, free
+              Add to Chrome, free
             </CwsButton>
             <LinkButton href="/pricing" variant="secondary" size="lg">
               See pricing

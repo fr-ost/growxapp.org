@@ -11,6 +11,8 @@ import { MotionRuntime } from "@/components/motion/motion-runtime";
 import { ConsentBanner } from "@/components/consent/consent-banner";
 import { ConsentedAnalytics } from "@/components/consent/consented-scripts";
 import { SiteAnalytics } from "@/components/site-analytics";
+import { EdgeMark } from "@/components/edge-mark";
+import { EDGE_SCRIPT } from "@/lib/edge-store";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -57,7 +59,11 @@ export const viewport: Viewport = { themeColor: site.themeColor, colorScheme: "l
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
+    // suppressHydrationWarning: the script adds an attribute that is not in the server's HTML.
+    <html lang="en" className={`${inter.variable} ${jakarta.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: EDGE_SCRIPT }} />
+      </head>
       <body className="flex min-h-dvh flex-col overflow-x-clip">
         <IconSprite />
         <a
@@ -71,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
+        <EdgeMark />
         <MotionRuntime />
         <GoogleTag />
         <NewSignupConversion />

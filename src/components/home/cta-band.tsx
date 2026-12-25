@@ -1,4 +1,3 @@
-import { IconChrome } from "@/components/icons";
 import { Aurora } from "@/components/motion/aurora";
 import { BorderBeam } from "@/components/motion/border-beam";
 import { GrowthLine } from "@/components/motion/growth-line";
@@ -48,7 +47,7 @@ export function CtaBand({
             </p>
             <div className="reveal mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap" style={stagger(2)}>
               <CwsButton campaign={campaign} content="end-cta" since={since} size="lg" data-magnetic="6">
-                <IconChrome size={20} /> Add to Chrome, free
+                Add to Chrome, free
               </CwsButton>
               {signup ? (
                 <LinkButton href="/signup" variant="white" size="lg">

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { Logo } from "@/components/logo";
-import { IconArrowRight, IconChevronDown, IconChrome, IconTool } from "@/components/icons";
+import { IconArrowRight, IconChevronDown, IconTool } from "@/components/icons";
 import { CwsButton } from "@/components/cws-link";
 import { AD_LANDING_PATH } from "@/config/nav";
 import { GrowthLine } from "@/components/motion/growth-line";
@@ -212,7 +212,7 @@ export function SiteHeader() {
           <Logo />
           <span className="flex items-center gap-2 pointer-coarse:hidden">
             <CwsButton campaign="get" content="nav" size="sm">
-              <IconChrome size={16} /> Add to Chrome, free
+              Add to Chrome, free
             </CwsButton>
           </span>
         </div>

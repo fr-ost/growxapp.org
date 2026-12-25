@@ -1,14 +1,16 @@
-import { createElement } from "react";
+import { readFileSync, readdirSync } from "node:fs";
+import { createElement, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { edgeSoon, onEdge, versionAtLeast } from "@/config/browsers";
 import { EDGE_SOON, EDGE_STORE_URL, EDGE_VERSION, FEATURE_VERSIONS, edgePendingLine, type FeatureVersionKey } from "@/config/site-facts";
-import { isEdgeBrowser } from "@/lib/edge-store";
+import { EDGE_SCRIPT, markEdge } from "@/lib/edge-store";
 
 const EDGE = "https://microsoftedge.microsoft.com/addons/detail/growx-the-ultimate-x-tw/lggdbcaefmmbnimcehcjmfdiopnpmjaa";
 
 afterEach(() => {
   vi.doUnmock("@/config/browsers");
+  vi.unstubAllGlobals();
   vi.resetModules();
 });
 
@@ -30,22 +32,100 @@ async function withEdge({ url = EDGE, version = EDGE_VERSION }: { url?: string; 
   return import("@/config/site-facts");
 }
 
-const button = async (since?: string) => {
+const button = async (since?: string, label = "Add to Chrome") => {
   const { CwsButton } = await import("@/components/cws-link");
-  return renderToStaticMarkup(createElement(CwsButton, { campaign: "feature-x", content: "hero", since }, "Add to Chrome"));
+  const props = { campaign: "feature-x", content: "hero", since, size: "lg" } as ComponentProps<typeof CwsButton>;
+  return renderToStaticMarkup(createElement(CwsButton, props, label));
 };
+/** The links in some HTML: where each one goes, its classes and its text. */
+const linksIn = (html: string) =>
+  [...html.matchAll(/<a ([^>]*)>(.*?)<\/a>/g)].map(([, attrs, inner]) => ({
+    store: /href="https:\/\/chromewebstore\.google\.com/.test(attrs) ? "chrome" : attrs.includes(`href="${EDGE}`) ? "edge" : "other",
+    classes: (attrs.match(/class="([^"]*)"/)?.[1] ?? "").split(" ").filter(Boolean),
+    text: inner.replace(/<[^>]+>/g, "").trim(),
+    inner,
+  }));
 const note = async (props: { since?: string; newer?: FeatureVersionKey[] }) => {
   const { EdgeNote } = await import("@/components/edge-note");
   return renderToStaticMarkup(createElement(EdgeNote, props));
 };
 
 describe("Microsoft Edge support", () => {
-  it("detects Edge from client hint brands or Edg/ in the user agent", () => {
-    expect(isEdgeBrowser({ userAgentData: { brands: [{ brand: "Microsoft Edge" }, { brand: "Chromium" }] } })).toBe(true);
-    expect(isEdgeBrowser({ userAgent: "Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 Chrome/131.0 Safari/537.36 Edg/131.0.2903.70" })).toBe(true);
-    expect(isEdgeBrowser({ userAgent: "Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 Chrome/131.0 Safari/537.36" })).toBe(false);
-    expect(isEdgeBrowser({ userAgentData: { brands: [{ brand: "Google Chrome" }] }, userAgent: "Chrome/131.0" })).toBe(false);
-    expect(isEdgeBrowser(undefined)).toBe(false);
+  it("marks the page in Microsoft Edge, on a computer or a phone, and in no other browser", () => {
+    /** What <html data-browser> is for a visitor with this user agent: from the script in <head>, and set again by <EdgeMark>. */
+    const mark = (userAgent: string) => {
+      const [first, again] = [new Function(EDGE_SCRIPT), markEdge].map((run) => {
+        const documentElement = { dataset: {} as Record<string, string> };
+        vi.stubGlobal("navigator", { userAgent });
+        vi.stubGlobal("document", { documentElement });
+        run();
+        return documentElement.dataset.browser;
+      });
+      expect(again, userAgent).toBe(first);
+      return first;
+    };
+    const windows = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36";
+    const android = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36";
+    const iphone = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)";
+    for (const edge of [`${windows} Edg/143.0.0.0`, `${android} EdgA/143.0.0.0`, `${iphone} Version/18.0 EdgiOS/143.0.0.0 Mobile/15E148 Safari/605.1.15`]) {
+      expect(mark(edge), edge).toBe("edge");
+    }
+    for (const other of [
+      windows,
+      android,
+      `${windows} OPR/127.0.0.0`,
+      `${iphone} CriOS/143.0.0.0 Mobile/15E148 Safari/604.1`,
+      `${iphone} Version/18.5 Mobile/15E148 Safari/604.1`,
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:146.0) Gecko/20100101 Firefox/146.0",
+      "",
+    ]) {
+      expect(mark(other), other).toBeUndefined();
+    }
+  });
+
+  it("shows a visitor one store button: Edge's in Microsoft Edge, Chrome's in every other browser", async () => {
+    const [chrome, edge, ...more] = linksIn(await button());
+    expect(more).toEqual([]);
+    expect([chrome.store, edge.store]).toEqual(["chrome", "edge"]);
+    // The same button for both, apart from who sees it: phones too.
+    expect(chrome.classes).toContain("edge:hidden");
+    expect(edge.classes).toContain("not-edge:hidden");
+    expect(chrome.classes.filter((c) => c !== "edge:hidden")).toEqual(edge.classes.filter((c) => c !== "not-edge:hidden"));
+    expect(chrome.classes).toEqual(expect.arrayContaining(["btn-primary", "btn-lg"]));
+  });
+
+  it("says the same on both buttons, with the browser's own name and icon", async () => {
+    const said = async (text: string) => {
+      const [chrome, edge] = linksIn(await button(undefined, text));
+      expect(chrome.text).toBe(text);
+      expect(chrome.inner).toContain("#i-chrome");
+      expect(edge.inner).not.toContain("#i-chrome");
+      for (const { inner } of [chrome, edge]) expect(inner).toMatch(/^<svg[^>]*width="20"/);
+      return edge.text;
+    };
+    expect(await said("Add to Chrome, free")).toBe("Add to Edge, free");
+    expect(await said("Add to Chrome")).toBe("Add to Edge");
+    expect(await said("Get the update")).toBe("Get the update");
+  });
+
+  it("links the visitor's own store in the footer", async () => {
+    const { FooterStoreLink } = await import("@/components/footer-store-link");
+    const [chrome, edge, ...more] = linksIn(renderToStaticMarkup(createElement(FooterStoreLink, { className: "pill" })));
+    expect(more).toEqual([]);
+    expect([chrome.store, chrome.text, edge.store, edge.text]).toEqual(["chrome", "Chrome Web Store", "edge", "Edge Add-ons"]);
+    expect(chrome.classes).toEqual(["pill", "edge:hidden"]);
+    expect(edge.classes).toEqual(["pill", "not-edge:hidden"]);
+  });
+
+  it("never tells every visitor to add GrowX to Chrome, or to Edge: only a store button names one browser", () => {
+    const files = (readdirSync("src", { recursive: true }) as string[]).filter((f) => /\.tsx?$/.test(f));
+    const said = files.flatMap((f) => {
+      const copy = readFileSync(`src/${f}`, "utf8")
+        .replace(/<CwsButton[\s\S]*?<\/CwsButton>/g, "")
+        .replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "");
+      return (copy.match(/.*\b(?:add|install) (?:it |growx |the (?:free )?extension )?(?:to|from the) (?:chrome|edge|microsoft edge)\b.*/gi) ?? []).filter((l) => !/free to install/.test(l)).map((l) => `${f}: ${l.trim().slice(0, 120)}`);
+    });
+    expect(said).toEqual([]);
   });
 
   it("has the live listing: an Edge button with the same UTM pattern, Edge in the copy, schema and llms.txt", async () => {
@@ -53,13 +133,7 @@ describe("Microsoft Edge support", () => {
     expect(facts.EDGE_STORE_URL).toBe(EDGE);
     expect(facts.HAS_EDGE).toBe(true);
     expect(facts.BROWSERS).toBe("Chrome and Microsoft Edge");
-    const html = await button();
-    expect(html).toContain("Add to Edge");
-    expect(html).toContain(`href="${EDGE}?utm_source=growxapp.org&amp;utm_medium=website&amp;utm_campaign=feature-x&amp;utm_content=hero"`);
-    // Server render: Chrome first and main; Edge visitors get Edge first after hydration. Phones keep the one button.
-    expect(html.indexOf('data-store="chrome"')).toBeLessThan(html.indexOf('data-store="edge"'));
-    expect(html).toMatch(/btn-primary[^"]*"[^>]*data-store="chrome"|data-store="chrome"[^>]*class="[^"]*btn-primary/);
-    expect(html).toMatch(/class="[^"]*max-sm:hidden pointer-coarse:hidden/);
+    expect(await button()).toContain(`href="${EDGE}?utm_source=growxapp.org&amp;utm_medium=website&amp;utm_campaign=feature-x&amp;utm_content=hero"`);
     const { organizationLd, softwareLd } = await import("@/components/json-ld");
     expect(organizationLd.sameAs).toContain(EDGE);
     expect(softwareLd.operatingSystem).toBe("Chrome, Microsoft Edge");
@@ -81,9 +155,10 @@ describe("Microsoft Edge support", () => {
     expect(facts.EXTENSION_KIND).toBe("browser extension");
   });
 
-  it("without a listing: Chrome only, no Edge button, no Edge in the facts", async () => {
+  it("without a listing: the Chrome button for everyone, Edge visitors too, and no Edge in the facts", async () => {
     const facts = await withEdge({ url: "" });
-    expect(await button()).not.toContain("Add to Edge");
+    const [chrome, ...more] = linksIn(await button());
+    expect([chrome.store, chrome.classes.includes("edge:hidden"), more.length]).toEqual(["chrome", false, 0]);
     expect(await note({ since: "9.9.9" })).toBe("");
     const { organizationLd } = await import("@/components/json-ld");
     expect(organizationLd.sameAs.some((u: string) => u.includes("microsoftedge"))).toBe(false);
@@ -124,11 +199,12 @@ describe("features newer than the Edge version", () => {
     }
   });
 
-  it("shows only the Chrome button and one line, until the Edge version has the feature", async () => {
+  it("has no Edge button, only one line, until the Edge version has the feature", async () => {
     await withEdge({ version: "2.6.0" });
     expect(await button("2.6.0")).toContain("Add to Edge");
-    expect(await button("2.6.2")).not.toContain("Edge");
-    expect(await button("2.6.2")).toContain("Add to Chrome");
+    // Chrome visitors keep their button; Edge visitors do not get "Add to Chrome" instead of the missing one.
+    const [chrome, ...more] = linksIn(await button("2.6.2"));
+    expect([chrome.store, chrome.classes.includes("edge:hidden"), more.length]).toEqual(["chrome", true, 0]);
     expect(await note({ since: "2.6.2" })).toContain(EDGE_SOON);
     expect(await note({ since: "2.6.0" })).toBe("");
     await withEdge({ version: "2.6.4" });

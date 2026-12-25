@@ -649,7 +649,7 @@ export const featurePages: FeaturePage[] = [
     steps: [
       {
         title: "Install and open x.com",
-        text: "Add GrowX to Chrome and keep an x.com tab open. GrowX reads your data from that tab, one small step per minute at most.",
+        text: "Add GrowX to your browser and keep an x.com tab open. GrowX reads your data from that tab, one small step per minute at most.",
       },
       {
         title: "Let it collect",
@@ -813,7 +813,7 @@ export const featurePages: FeaturePage[] = [
     steps: [
       {
         title: "Install GrowX",
-        text: "Add the extension to Chrome and open x.com while signed in. There is no X app to connect and no password to enter.",
+        text: "Add GrowX to your browser and open x.com while signed in. There is no X app to connect and no password to enter.",
       },
       {
         title: "Wait for the first check",

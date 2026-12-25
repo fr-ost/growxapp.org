@@ -1019,7 +1019,7 @@ const corePages: JobPage[] = [
       { title: "Follower quality", text: "On request, sorts your newest followers into real and active, inactive, likely bots and private.", premium: true },
     ],
     steps: [
-      { title: "Install and open x.com", text: "Add GrowX to Chrome and keep x.com open while signed in. There is no X app to connect." },
+      { title: "Install and open x.com", text: "Add GrowX to your browser and keep x.com open while signed in. There is no X app to connect." },
       { title: "Let the first check run", text: "The first check saves your follower list. From the next one on, GrowX shows who followed and who left." },
       { title: "Open Analytics", text: "See new followers and unfollowers under **Followers**, and follow-backs under **Who followed back**." },
     ],

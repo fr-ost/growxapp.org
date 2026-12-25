@@ -5,12 +5,14 @@
    motion-ok: OS allows motion AND the site toggle (html[data-motion="reduce"]) is off.
    fx: motion-ok + a fine, hovering pointer (mouse/trackpad), and the page is not scrolling right now
    (MotionRuntime sets html[data-scrolling] while it scrolls, so cards sliding under a resting pointer don't
-   each start their hover transitions). */
+   each start their hover transitions).
+   edge: the visitor uses Microsoft Edge (EDGE_SCRIPT marks html[data-browser="edge"] before the first paint). */
 @custom-variant motion-ok {
   @media (prefers-reduced-motion: no-preference) {
     &:where(html:not([data-motion="reduce"]) *) { @slot; }
   }
 }
+@custom-variant edge (html[data-browser="edge"] &);
 @custom-variant fx {
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     /* the html condition sits in front of the element (":where(html…) .x"), not inside it (".x:where(html… *)"):

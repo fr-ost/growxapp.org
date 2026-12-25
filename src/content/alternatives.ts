@@ -183,7 +183,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Switching from Tweet Hunter to GrowX",
         paragraphs: ["You don't have to switch everything at once. A simple order that keeps your posting steady:"],
         steps: [
-          "Install GrowX from the Chrome Web Store, open x.com in the same Chrome profile and finish the setup wizard.",
+          "Add GrowX to your browser, open x.com in the same browser profile and finish the setup wizard.",
           "Recreate your posting times as queue slots in **AI Creator Studio**, then move your next week of drafts across.",
           "Add three to five source accounts in your niche, or press **Find sources for me**, and start on the free Slow pace.",
           "After two weeks, read [Analytics](/features/twitter-analytics): who followed back, which topics and formats worked, and your best time to post.",
@@ -456,7 +456,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Trying GrowX next to Typefully",
         paragraphs: ["You can keep Typefully for writing and add GrowX for growth. Just let only one tool post any given post."],
         steps: [
-          "Install GrowX from the Chrome Web Store and finish the setup wizard in the Chrome profile you use for x.com.",
+          "Add GrowX to your browser and finish the setup wizard in the browser profile you use for x.com.",
           "Add three to five source accounts in your niche, or press **Find sources for me**, and start the free Slow pace.",
           "Open the AI Reply Assistant once or twice a day and reply early to fresh posts in your niche.",
           "After two weeks, read your analytics and the follower tracker to see what brought people in.",

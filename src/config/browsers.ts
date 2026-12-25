@@ -3,9 +3,9 @@
  * next.config.ts loads src/config/site.ts, which needs BROWSERS, and the config loader cannot follow "@/" imports.
  * src/config/site-facts.ts re-exports everything here, so import from there everywhere else.
  *
- * The listing is live since December 2026. With a URL here, every "Add to Chrome" button gets an "Add to Edge" button,
- * the copy says "Chrome and Microsoft Edge", and the JSON-LD and /llms.txt list Edge too. If the listing ever goes away,
- * make EDGE_STORE_URL_DEFAULT empty and the whole site says "Chrome" only again.
+ * The listing is live since December 2026. With a URL here, visitors in Microsoft Edge see "Add to Edge" instead of "Add
+ * to Chrome", the copy says "Chrome and Microsoft Edge", and the JSON-LD and /llms.txt list Edge too. If the listing ever
+ * goes away, make EDGE_STORE_URL_DEFAULT empty and the whole site says "Chrome" only again.
  */
 const EDGE_STORE_URL_DEFAULT = "https://microsoftedge.microsoft.com/addons/detail/growx-the-ultimate-x-tw/lggdbcaefmmbnimcehcjmfdiopnpmjaa";
 export const EDGE_STORE_URL = ((process.env.NEXT_PUBLIC_EDGE_STORE_URL ?? "").trim() || EDGE_STORE_URL_DEFAULT).replace(/\/$/, "");
@@ -16,8 +16,8 @@ export const BROWSERS = HAS_EDGE ? "Chrome and Microsoft Edge" : "Chrome";
 
 /**
  * The version live on Microsoft Edge Add-ons. It can be behind the Chrome Web Store (CURRENT_VERSION in site-facts.ts).
- * Change it on the day Microsoft publishes an update: pages about features the Edge version does not have yet show only
- * the Chrome button and EDGE_SOON, and they get their "Add to Edge" button back by themselves.
+ * Change it on the day Microsoft publishes an update: pages about features the Edge version does not have yet have no
+ * "Add to Edge" button and say EDGE_SOON, and they get the button back by themselves.
  */
 export const EDGE_VERSION: string = "2.6.4";
 

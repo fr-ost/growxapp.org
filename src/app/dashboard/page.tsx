@@ -4,7 +4,7 @@ import { AppShell, Panel } from "@/components/app-shell";
 import { CardBilling } from "@/components/billing/card-billing";
 import { StartTrialForm } from "@/components/dashboard-forms";
 import { DataIssue } from "@/components/data-issue";
-import { IconAt, IconCheck, IconChrome, IconDollar, IconMail, IconStar, IconUser } from "@/components/icons";
+import { IconAt, IconCheck, IconDollar, IconMail, IconStar, IconUser } from "@/components/icons";
 import { PlanSummary, formatDate } from "@/components/plan-summary";
 import { CwsButton } from "@/components/cws-link";
 import { activationNotice, lateEntryLine, usdMinor } from "@/components/referrals/format";
@@ -369,7 +369,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             {methods.password ? "Change password" : "Set a password"}
           </LinkButton>
           <CwsButton campaign="dashboard" content="inline-cta">
-            <IconChrome size={18} /> Get the extension
+            Get the extension
           </CwsButton>
         </div>
         <p className="mt-4 text-sm text-muted">To delete your account, email {site.supportEmail} from the address on your account.</p>

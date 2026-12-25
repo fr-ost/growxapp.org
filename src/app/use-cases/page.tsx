@@ -1,5 +1,5 @@
 import { CtaBand } from "@/components/home/cta-band";
-import { IconArrowRight, IconChrome } from "@/components/icons";
+import { IconArrowRight } from "@/components/icons";
 import { JsonLd, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
 import { Faq } from "@/components/home/faq";
 import { BROWSERS } from "@/config/site-facts";
@@ -77,7 +77,7 @@ export default function UseCasesPage() {
         actions={
           <>
             <CwsButton campaign="use-cases" content="hero" size="lg">
-              <IconChrome size={20} /> Add to Chrome, free
+              Add to Chrome, free
             </CwsButton>
             <LinkButton href="/features" variant="secondary" size="lg">
               See all features

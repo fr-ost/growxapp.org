@@ -1,6 +1,6 @@
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
-import { IconCalendar, IconChart, IconCheck, IconChrome, IconSparkles, IconTarget } from "@/components/icons";
+import { IconCalendar, IconChart, IconCheck, IconSparkles, IconTarget } from "@/components/icons";
 import { Screenshot } from "@/components/marketing/screenshot";
 import { CwsButton } from "@/components/cws-link";
 import { PhoneHandoff } from "@/components/phone-handoff";
@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/seo";
 
 /** Where ads land. Not indexed and not in the sitemap: the home page is the page for search. */
 export const metadata = pageMetadata({
-  title: "Add GrowX to Chrome: Grow Your X (Twitter) Account",
+  title: "Add GrowX to Your Browser: Grow Your X (Twitter) Account",
   description:
     "GrowX is a free Chrome extension for X (Twitter): schedule posts, write with AI, see what works and follow people in your niche.",
   path: AD_LANDING_PATH,
@@ -45,7 +45,7 @@ export default function GetPage() {
         actions={
           <div className="flex flex-col justify-center gap-3 pointer-coarse:hidden sm:flex-row">
             <CwsButton campaign="get" content="hero" size="lg" data-magnetic="6">
-              <IconChrome size={20} /> Add to Chrome, it&apos;s free
+              Add to Chrome, it&apos;s free
             </CwsButton>
           </div>
         }

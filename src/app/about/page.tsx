@@ -11,6 +11,7 @@ import { ExternalButton, LinkButton } from "@/components/ui/button";
 import { Container, IconBubble, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { X_PROFILE_URL, site } from "@/config/site";
 import { BROWSERS, CURRENT_VERSION, HAS_EDGE, SOFTWARE_REQUIREMENTS, TRIAL_DAYS } from "@/config/site-facts";
+import { storeClass } from "@/lib/edge-store";
 import { pageMetadata } from "@/lib/seo";
 import { CwsLink, EdgeLink } from "@/components/cws-link";
 
@@ -156,14 +157,14 @@ export default function AboutPage() {
                   </Link>
                 </li>
               ))}
-              <li>
+              <li className={storeClass.chrome}>
                 <CwsLink campaign="about" content="inline-cta" className="inline-flex items-center gap-2">
                   <IconChrome size={16} /> <span className="link-draw">Chrome Web Store</span>
                   <IconArrowRight size={15} className="nudge" />
                 </CwsLink>
               </li>
               {HAS_EDGE ? (
-                <li>
+                <li className={storeClass.edge}>
                   <EdgeLink campaign="about" content="inline-cta" className="inline-flex items-center gap-2">
                     <IconEdge size={16} /> <span className="link-draw">Microsoft Edge Add-ons</span>
                     <IconArrowRight size={15} className="nudge" />

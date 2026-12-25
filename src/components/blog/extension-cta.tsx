@@ -1,4 +1,4 @@
-import { IconArrowRight, IconChrome } from "@/components/icons";
+import { IconArrowRight } from "@/components/icons";
 import { CwsButton } from "@/components/cws-link";
 import { EdgeNote } from "@/components/edge-note";
 import { IntentLink } from "@/components/ui/intent-link";
@@ -39,7 +39,7 @@ export function ExtensionCta({
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
         <CwsButton campaign={campaign} content={placement} since={since} size="sm">
-          <IconChrome size={16} /> Add to Chrome, free
+          Add to Chrome, free
         </CwsButton>
         <IntentLink href={`/features/${f.slug}`} className="inline-flex items-center gap-1 font-semibold text-accent-ink">
           How {f.nav.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())} works <IconArrowRight size={15} className="nudge" />

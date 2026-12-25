@@ -21,10 +21,14 @@ built pages on purpose. To change them, change billing and the database first, t
 
 The Edge listing is live since December 2026. Its URL and the version live there are `EDGE_STORE_URL_DEFAULT` and
 `EDGE_VERSION` in `src/config/browsers.ts`. **When Microsoft publishes a new version, change `EDGE_VERSION` and
-redeploy.** Pages about a newer feature (their `since`, from `FEATURE_VERSIONS` in `src/config/site-facts.ts`) show only
-the Chrome button and "Coming to Microsoft Edge with the next update." until then. With the listing set:
+redeploy.** Pages about a newer feature (their `since`, from `FEATURE_VERSIONS` in `src/config/site-facts.ts`) have no
+"Add to Edge" button and say "Coming to Microsoft Edge with the next update." until then. With the listing set:
 
-- every "Add to Chrome" button gets an "Add to Edge" button with the same UTM pattern, and Edge visitors see Edge first;
+- each visitor sees one store button, the one for their own browser: "Add to Edge" in Microsoft Edge and "Add to Chrome" in
+  every other browser, on phones too, with the same UTM pattern. The store links in the footer and on /about follow the same
+  rule. Both links are in the HTML; a line of script in `<head>` marks Edge before the page is drawn (`src/lib/edge-store.ts`)
+  and the `edge:` classes hide the other one, so Edge visitors never see "Add to Chrome" first. In text, write "Add GrowX to
+  your browser", not "to Chrome" (`tests/edge-store.test.ts` checks it);
 - the copy, the FAQ "Which browsers does GrowX work on?", the JSON-LD (operatingSystem, sameAs, downloadUrl) and
   `/llms.txt` say "Chrome and Microsoft Edge".
 

@@ -5,7 +5,6 @@ import { postSummary } from "@/components/blog/post-summary";
 import { FeatureBody, type FeatureBodyData } from "@/components/features/feature-body";
 import { notFound } from "next/navigation";
 import { FeatureIcon } from "@/components/feature-icon";
-import { IconChrome } from "@/components/icons";
 import { JsonLd, abs, breadcrumbLd, faqLd, softwareLdFor, webPageLd } from "@/components/json-ld";
 import { Screenshot } from "@/components/marketing/screenshot";
 import { Backdrop } from "@/components/motion/backdrop";
@@ -138,7 +137,7 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
             </p>
             <div className="hero-settle mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={stagger(4)}>
               <CwsButton campaign={`feature-${page.slug}`} content="hero" since={page.since} size="lg" data-magnetic="6">
-                <IconChrome size={20} /> Add to Chrome, free
+                Add to Chrome, free
               </CwsButton>
               <LinkButton href="/signup" variant="secondary" size="lg">
                 Try Premium free for {TRIAL_DAYS} days

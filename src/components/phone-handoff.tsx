@@ -37,7 +37,7 @@ export function PhoneHandoff({ className = "" }: { className?: string }) {
   const share = async () => {
     if (typeof navigator.share !== "function") return copy();
     try {
-      await navigator.share({ title: "GrowX for Chrome", url: handoffUrl() });
+      await navigator.share({ title: "Add GrowX to your browser", url: handoffUrl() });
     } catch (e) {
       // Closing the share sheet is not an error.
       if (!(e instanceof DOMException && e.name === "AbortError")) await copy();
@@ -56,9 +56,9 @@ export function PhoneHandoff({ className = "" }: { className?: string }) {
             <IconCopy size={18} /> Copy link
           </Button>
           <a
-            href={`mailto:?subject=${encodeURIComponent("Add GrowX to Chrome")}&body=${encodeURIComponent(PRODUCTION_URL + AD_LANDING_PATH)}`}
+            href={`mailto:?subject=${encodeURIComponent("Add GrowX to your browser")}&body=${encodeURIComponent(PRODUCTION_URL + AD_LANDING_PATH)}`}
             onClick={(e) => {
-              e.currentTarget.href = `mailto:?subject=${encodeURIComponent("Add GrowX to Chrome")}&body=${encodeURIComponent(handoffUrl())}`;
+              e.currentTarget.href = `mailto:?subject=${encodeURIComponent("Add GrowX to your browser")}&body=${encodeURIComponent(handoffUrl())}`;
             }}
             className={buttonClasses("secondary")}
           >

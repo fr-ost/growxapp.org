@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { DIRECTORY_REL, OfficialBadge } from "@/components/featured-on";
-import { IconArrowRight, IconChrome } from "@/components/icons";
+import { IconArrowRight } from "@/components/icons";
 import { JsonLd, breadcrumbLd, sameAsLinks, webPageLd } from "@/components/json-ld";
 import { APP_LANGUAGES_LINE, BROWSERS, CURRENT_VERSION, PRICES_LINE, SLOT_FACTS, SOFTWARE_REQUIREMENTS, STORE_NAME } from "@/config/site-facts";
 import { stagger } from "@/components/motion/stagger";
@@ -13,7 +13,7 @@ import { pageMetadata } from "@/lib/seo";
 import { CwsLink } from "@/components/cws-link";
 
 const description =
-  "GrowX, the X (Twitter) growth extension for Chrome, is featured on Product Hunt. See the launch, read what it does and add GrowX to Chrome for free today.";
+  "GrowX, the X (Twitter) growth extension for Chrome, is featured on Product Hunt. See the launch, read what it does and add it to your browser for free today.";
 
 export const metadata = pageMetadata({
   title: "GrowX Featured On Product Hunt",
@@ -46,7 +46,7 @@ export default function FeaturedPage() {
         actions={
           <>
             <CwsButton campaign="featured" content="hero" size="lg">
-              <IconChrome size={20} /> Add to Chrome, free
+              Add to Chrome, free
             </CwsButton>
             <LinkButton href="/" variant="secondary" size="lg">
               Back to home

@@ -32,10 +32,10 @@ export interface FeaturePage {
   slug: FeatureSlug;
   /**
    * The extension version this feature arrived in, when it is 2.6.0 or newer (FEATURE_VERSIONS in site-facts.ts). Newer
-   * than the version live on Microsoft Edge: the page shows only the Chrome button and says it is coming to Edge.
+   * than the version live on Microsoft Edge: the page has no Edge button and says it is coming to Edge.
    */
   since?: string;
-  /** Newer parts of an older feature: the page keeps both buttons and says which parts Edge does not have yet. */
+  /** Newer parts of an older feature: the page keeps its Edge button and says which parts Edge does not have yet. */
   newer?: FeatureVersionKey[];
   /** Short label for menus and cards, e.g. "Post scheduler". */
   nav: string;
@@ -84,10 +84,10 @@ export interface JobPage {
   slug: JobSlug;
   /**
    * The extension version this feature arrived in, when it is 2.6.0 or newer (FEATURE_VERSIONS in site-facts.ts). Newer
-   * than the version live on Microsoft Edge: the page shows only the Chrome button and says it is coming to Edge.
+   * than the version live on Microsoft Edge: the page has no Edge button and says it is coming to Edge.
    */
   since?: string;
-  /** Newer parts of an older feature: the page keeps both buttons and says which parts Edge does not have yet. */
+  /** Newer parts of an older feature: the page keeps its Edge button and says which parts Edge does not have yet. */
   newer?: FeatureVersionKey[];
   group: JobGroup;
   /** The feature page this job belongs to: linked from the hero, the breadcrumb and the related cards. */

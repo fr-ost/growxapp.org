@@ -287,6 +287,34 @@ for (const l of links) {
   await p.close();
 }
 
+// one store button per visitor: Edge's in Microsoft Edge, Chrome's in every other browser
+const UA = { pc: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36", phone: "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36" };
+const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
+for (const [browser, own, opts] of [
+  ["Chrome", "Chrome", { userAgent: UA.pc }],
+  ["Edge", "Edge", { userAgent: `${UA.pc} Edg/143.0.0.0` }],
+  ["Chrome on a phone", "Chrome", { userAgent: UA.phone, ...PHONE }],
+  ["Edge on a phone", "Edge", { userAgent: `${UA.phone} EdgA/143.0.0.0`, ...PHONE }],
+]) {
+  const ctx = await b.newContext(opts);
+  const p = await ctx.newPage();
+  /** The store links this visitor sees: the main button, the one at the end of the page and the one in the footer. */
+  const stores = () => p.locator("a").evaluateAll((as) => as.filter((a) => a.getClientRects().length).map((a) => a.innerText.trim()).filter((t) => /^(Add to|Chrome Web Store$|Edge Add-ons$)/.test(t)));
+  const only = (seen) => seen.length === 3 && seen.every((t) => t.includes(own));
+  // The site's scripts are blocked at first, so this is what the page looks like before they run.
+  await p.route("**/_next/static/**/*.js*", (r) => r.abort());
+  await p.goto(BASE + "/");
+  const first = await stores();
+  ok(`${browser}: only the ${own} store from the start`, only(first), first.join(" | "));
+  await p.unrouteAll();
+  await p.goto(BASE + "/", { waitUntil: "networkidle" });
+  await p.locator('footer a[href="/features"]').click();
+  await p.waitForURL("**/features");
+  const next = await stores();
+  ok(`${browser}: only the ${own} store after a click to another page`, only(next), next.join(" | "));
+  await ctx.close();
+}
+
 // ---------- auth flows
 const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
 const p = await ctx.newPage();
