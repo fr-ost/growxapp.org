@@ -72,14 +72,10 @@ export const page: JobPage = {
       ],
     },
     {
-      heading: "Write a welcome message people want to answer",
+      heading: "Your message, with names, versions and a preview",
       paragraphs: [
-        "The best welcome messages are short, personal and easy to reply to. Say thanks, say in one line what you post about, and ask one simple question. Use **{first_name}** so it reads like a note to one person, and write up to 3 versions so new followers don't all get the same words. The preview shows exactly what a person will see.",
-        "Leave the link out of the first message. GrowX shows a hint when your message has one, because a link in a first message is what X's spam checks look at hardest. Share it later in the conversation, once the person answers. The [reply strategy guide](/blog/twitter-reply-strategy) has more on starting conversations that turn into followers who stay.",
-      ],
-      bullets: [
-        "\"Hi {first_name}, thanks for the follow! I post about indie hacking every day. What are you building right now?\"",
-        "\"Thanks for following, {first_name}. I share one design tip a day here. Anything you'd like me to cover?\"",
+        "The message box in Settings takes up to 1,000 characters. The buttons under it add **{first_name}**, **{name}** or **{username}**, and the preview shows exactly what a person will see. **Add another version** saves up to 3 texts that take turns. Not sure what to write? Our guide has [8 welcome messages to copy](/blog/auto-dm-new-followers-twitter).",
+        "Leave the link out of the first message. GrowX shows a hint when your message has one, because a link in a first message is what X's spam checks look at hardest. It is a hint, not a block, so the choice stays with you.",
       ],
     },
     {
@@ -103,7 +99,8 @@ export const page: JobPage = {
       "At most 6 an hour and your daily number, only inside your active hours if you set them, and never next to a follow or another action.",
       "Any warning from X stops it until you resume. If X flags a message as automated, Resume waits 6 hours. **Alt+Shift+S** stops it too.",
       "It runs only while Chrome is open and you are signed in to x.com, never with Chrome closed or the computer off.",
-      "Your message and settings stay on this computer only. No tool can promise zero risk on X, so start low and keep the first message free of links.",
+      "Your message and settings stay on this computer only.",
+      "No tool can promise zero risk. X's [developer guidelines](https://docs.x.com/developer-guidelines) for apps built on its API don't allow automatic welcome messages. GrowX doesn't use that API, but X decides what it accepts, so start low and read [the risks and the alternatives](/blog/auto-dm-new-followers-twitter) first.",
     ],
   },
   limits: [

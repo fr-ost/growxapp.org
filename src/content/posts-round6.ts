@@ -2,7 +2,7 @@ import { BASE_X_ACCOUNT_SLOTS, FEATURE_VERSIONS, PRICES } from "@/config/site-fa
 import type { Block, Post } from "./posts";
 
 /**
- * Round 6 guides (20 Dec 2026): the welcome DM and auto follow back guides for the 2.6.2 and 2.6.3 features, why X API
+ * Round 6 guides (20 Dec 2026, the first three rewritten on 25 Dec 2026 so they don't repeat the feature pages): the welcome DM and auto follow back guides for the 2.6.2 and 2.6.3 features, why X API
  * changes broke follow tools, and Circleboom's prices.
  * Rules as in posts.ts: GrowX claims match docs/PRODUCT_FACTS.md (extension v2.6.3). Claims about X and other products
  * come from their own pages, with the date we checked them; nothing is invented.
@@ -10,7 +10,6 @@ import type { Block, Post } from "./posts";
 const p = (text: string): Block => ({ type: "p", text });
 const ul = (...items: string[]): Block => ({ type: "ul", items });
 const ol = (...items: string[]): Block => ({ type: "ol", items });
-const note = (text: string): Block => ({ type: "note", text });
 
 const DATE = "2026-12-20";
 
@@ -25,9 +24,9 @@ export const round6Posts: Post[] = [
     seoTitle: "How to Auto DM New Followers on Twitter (X)",
     title: "How to Auto DM New Followers on Twitter (X) Without Looking Like Spam",
     description:
-      "How to auto DM new followers on Twitter (X) without looking like spam: what to write, how many to send a day, what to avoid and how to set it up for free.",
+      "How to auto DM new followers on Twitter (X) without looking like spam: 8 welcome messages to copy, what X's rules say, and how to do it by hand in 5 minutes.",
     excerpt:
-      "A welcome DM works when it goes only to people who just followed you, arrives slowly, says something short and asks for nothing. Here is what to write, how many to send and how to set it up.",
+      "Eight welcome messages you can copy, an honest look at what X's rules say about automatic ones, and a five-minute routine for saying hello by hand.",
     category: "Engage",
     keywords: [
       "auto dm new followers twitter",
@@ -36,16 +35,17 @@ export const round6Posts: Post[] = [
       "twitter welcome message for new followers",
       "welcome dm twitter",
       "twitter dm automation",
+      "welcome message for new followers",
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
-    readMinutes: 8,
+    dateModified: "2026-12-25",
+    readMinutes: 7,
     related: ["twitter-reply-strategy", "how-to-increase-twitter-engagement", "auto-follow-back-twitter"],
     takeaways: [
-      "Send a welcome DM only to people who just followed you, never to strangers.",
-      "Keep it to two or three sentences with one easy question, and leave links out of the first message.",
-      "Go slow: GrowX's free [New follower DM](/features/twitter-auto-dm) sends 20 a day by default, up to 50, and at most 6 an hour.",
+      "Send a welcome only to people who just followed you: thank them, say what you post about, ask one easy question. No link.",
+      "X's guidelines for apps don't allow automatic welcome DMs, so writing by hand is the safest way, and no tool can promise zero risk.",
+      "Up to about ten real new followers a day, you can do it by hand in five minutes.",
       "Answer replies yourself. The welcome only starts the conversation.",
     ],
     sections: [
@@ -53,120 +53,128 @@ export const round6Posts: Post[] = [
         id: "answer",
         heading: "How do you auto DM new followers without looking like spam?",
         blocks: [
-          p("To **auto DM new followers on Twitter** (X) without looking like spam, send one short, personal welcome to people who just followed you, at a slow pace, with no link and no sales pitch in the first message. GrowX's free [New follower DM](/features/twitter-auto-dm) does this from your own x.com tab: 20 a day by default, up to 50, and never more than 6 an hour."),
-          p("The rest of this guide covers why most auto DMs feel like spam, what a good welcome says, how many to send and how to set it up. One rule runs through all of it: a welcome DM is a thank you, not an ad. If it would feel odd to say it to someone who just walked up and said hello, don't send it."),
+          p("To **auto DM new followers on Twitter** (X) without looking like spam, send one short, personal welcome to people who just followed you, slowly, with one question and no link. You can do it by hand, or with a tool such as GrowX's free [New follower DM](/features/twitter-auto-dm). Know the risk first: X's guidelines for apps don't allow automatic welcome messages."),
+          p("This guide gives you eight messages to copy, a five-minute routine for doing it by hand, and an honest look at the rules. One idea runs through all of it: a welcome DM is a thank you, not an ad. If you wouldn't say it to someone who just walked up and said hello, don't send it."),
         ],
       },
       {
-        id: "why-spam",
-        heading: "Why do most auto DMs feel like spam?",
+        id: "rules",
+        heading: "Does X allow automatic welcome DMs?",
         blocks: [
-          p("Anyone who has been on X for a while has received the same message many times: \"Thanks for the follow! Check out my free course\", followed by a link. It arrives seconds after the follow, it is obviously automatic, and it asks for something before it says anything useful. People learn to ignore these messages, and some report them."),
+          p("Not for apps built on its API. X's [developer guidelines](https://docs.x.com/developer-guidelines) list welcome messages to new followers as \"Not allowed\" when they are automated, because X counts them \"as unsolicited contact, even though they followed you\". We read the page on 25 December 2026. It names three alternatives:"),
           ul(
-            "**It asks before it gives.** A link, a pitch or a request to repost in the first message makes the DM about you, not about the reader.",
-            "**It arrives instantly.** A message a few seconds after a follow tells the reader that no person was involved.",
-            "**It goes to strangers.** Cold DMs to people who never followed you are the clearest kind of spam, and X's spam rules are aimed squarely at them.",
-            "**Everyone gets the same words.** A message copied to hundreds of people reads like a form letter, and many identical messages are a pattern spam filters look for.",
+            "**A pinned post** that welcomes new followers and says what they will get.",
+            "**A bio** with a short introduction and one link.",
+            "**An automatic reply** only after someone has sent you a DM first.",
           ),
-          p("A good welcome DM avoids all four. It goes only to people who chose to follow you, it arrives minutes later rather than seconds, it says something short and specific, and it asks for nothing bigger than a reply. That is also what makes it worth sending: a new follower who answers is far more likely to read your posts, reply to them and stay."),
+          p("Browser extensions such as GrowX don't use that API, but X decides what it treats as automation on its site, whatever the tool. So writing by hand is the safest way to send a welcome. A small number, a slow pace and a personal message make trouble less likely. They don't remove the risk, and no tool can promise that."),
         ],
       },
       {
-        id: "what-to-say",
-        heading: "What should a welcome DM to new followers say?",
+        id: "messages",
+        heading: "8 welcome messages for new followers, ready to copy",
         blocks: [
-          p("Keep it to two or three short sentences. Thank them, say in one line what you post about, and ask one easy question they can answer in a few words. Use their first name if you can. A question invites a reply, and a real conversation is worth more than any link."),
-          p("Here are three examples you can adapt. In GrowX, {first_name} is filled in with the person's first name:"),
-          ul(
-            "\"Hi {first_name}, thanks for the follow! I post about design systems for small teams, usually once a day. What are you working on right now?\"",
-            "\"Thanks for following, {first_name}. I share what I learn building a SaaS in public, the good weeks and the bad ones. Are you building something too?\"",
-            "\"Hey {first_name}, glad you're here. I write short threads on money for freelancers. Is there a topic you'd like me to cover?\"",
+          p("Swap the topic for your own and keep the question. {first_name} is the person's first name: type it yourself, or let your tool fill it in."),
+          ol(
+            "**The simple hello:** \"Hi {first_name}, thanks for the follow! I post about home cooking most days. What do you cook most often?\"",
+            "**For a freelancer:** \"Thanks for following, {first_name}. I share what I learn from client work, good and bad. Do you freelance too?\"",
+            "**For someone building a product:** \"Hey {first_name}, glad you're here. I'm building a small app in public and post every step. Are you working on something?\"",
+            "**For a writer or creator:** \"Hi {first_name}, thank you for the follow. I write short threads about history. Is there a time or place you'd like to read about?\"",
+            "**For a small shop:** \"Thanks for the follow, {first_name}! We make candles by hand and post from the workshop. What scent should we try next?\"",
+            "**For a local account:** \"Hi {first_name}, thanks for following. We post about what's on in town each week. Do you live nearby?\"",
+            "**When you want to learn what people need:** \"Welcome, {first_name}! Quick question so I can post better things: what made you follow?\"",
+            "**For a very short welcome:** \"Thanks for the follow, {first_name}. If you ever have a question about running, just ask me here.\"",
           ),
-          p("Notice what is missing: no link, no discount code and no \"check out my newsletter\". If someone replies, answer them yourself, in your own words. That is where a welcome DM pays off: you start a conversation with a person who already chose to hear from you. Our [reply strategy guide](/blog/twitter-reply-strategy) covers how to keep conversations like that going in public too."),
-          note("Write two or three versions and let them take turns. GrowX saves up to 3 versions of your welcome, so new followers don't all get the same words."),
+          p("Notice what is missing: no link, no discount code, no \"check out my newsletter\". Each message says thanks, says what you post about and gives the person an easy way to answer. Write two or three versions and take turns, so new followers don't all get the same words."),
+        ],
+      },
+      {
+        id: "by-hand",
+        heading: "How do you welcome new followers by hand?",
+        blocks: [
+          p("If you get up to about ten real new followers a day, you don't need a tool. This takes five minutes:"),
+          ol(
+            "Open your notifications once a day and look at who followed you.",
+            "Open the profile. Skip accounts with no photo, no posts or a feed full of links.",
+            "Read their last post. If you can, use one detail from it in your message. That is the one thing no tool does as well as you.",
+            "Paste your welcome, add the detail and send it. If their messages are closed, reply to one of their posts instead.",
+            "Stop at ten. The point is a few real conversations, not a finished list.",
+          ),
+          p("Can't get to everyone? A good pinned post welcomes all of them at once. Here are [pinned tweet ideas](/blog/pinned-tweet-ideas) to start from."),
+        ],
+      },
+      {
+        id: "with-a-tool",
+        heading: "When does a tool make sense, and what should it do?",
+        blocks: [
+          p("A tool helps when real people follow you every day and you keep forgetting to say hello. Whichever one you choose, check five things:"),
+          ul(
+            "It messages only people who followed you after you turned it on, never a list of strangers.",
+            "It waits a few minutes after the follow and leaves minutes, not seconds, between messages.",
+            "It has a low daily number that you can make lower.",
+            "It stops when X shows a warning.",
+            "It never asks for your X password.",
+          ),
+          p("GrowX's [New follower DM](/features/twitter-auto-dm) is built that way, and it is free. The feature page lists its pace, its limits and the setup. Start with fewer messages a day than the default, and turn it off if X shows any warning."),
         ],
       },
       {
         id: "how-many",
         heading: "How many welcome DMs can you send a day?",
         blocks: [
-          p("X does not publish a fixed safe number for welcome messages, and it can change its limits without notice. What is clear is that sending many similar messages quickly looks like spam. So the safe approach is slow and capped: a small daily number, a few an hour at most, and gaps of several minutes between messages."),
-          p("GrowX's New follower DM uses these defaults, and you can lower them:"),
-          {
-            type: "table",
-            caption: "New follower DM pacing in GrowX (defaults)",
-            head: ["Setting", "Default", "Notes"],
-            rows: [
-              ["Messages a day", "20", "You can raise it to 50 at most"],
-              ["Messages an hour", "6 at most", "A fixed cap"],
-              ["Delay after the follow", "2 to 8 minutes", "So the welcome never arrives instantly"],
-              ["Gap between messages", "4 to 9 minutes", "Random, one message at a time"],
-              ["Break", "15 to 30 minutes", "After 5 messages in a row"],
-            ],
-          },
-          p("If X shows an automation warning, GrowX stops sending and Resume waits 6 hours. Any other warning from X pauses it until you resume. If you get more new followers than your daily number, the rest wait their turn, and anyone still waiting after 2 days is skipped, so nobody gets a welcome a week late."),
-          p("Start low. On a new or small account, 10 a day is plenty while you see how people respond. Raise the number only if replies are friendly and X has shown no warnings."),
+          p("X does not publish a safe number for welcome messages, and it can change its limits without notice. Many similar messages in a short time are what spam looks like, so think small: about ten a day on a new or small account, spread over the day. More messages don't make a better account. More answers do."),
+          p("Send the welcome on the same day, or not at all. A thank you that arrives a week late reads like a campaign."),
         ],
       },
       {
-        id: "set-up",
-        heading: "How do you set up New follower DM in GrowX?",
+        id: "why-spam",
+        heading: "Why do most auto DMs feel like spam?",
         blocks: [
-          p("New follower DM has been in GrowX since version 2.6.2. It is free, and it is off until you turn it on."),
-          ol(
-            "Install GrowX from the Chrome Web Store and sign in to x.com in the same Chrome profile.",
-            "Open **Settings** > **New follower DM** in the GrowX dashboard.",
-            "Write your message, up to 1,000 characters. Use {first_name}, {name} or {username} to make it personal, or press **Use an example** to start from a template.",
-            "Add up to 2 more versions if you want variety, and check the preview.",
-            "Set your daily number (20 by default, 50 at most) and turn it on.",
-          ),
-          p("From then on, GrowX sends your message to people who follow you after you turned it on. The first check saves who follows you now, so nobody from before gets a message. GrowX looks for new followers every 9 to 12 minutes while Chrome is open and you are signed in to x.com, and it respects your active hours if you set them."),
-          p("It skips people you already have a conversation with, people whose messages are closed and, by default, accounts that look like bots. Nobody ever gets two welcome messages. If you also turn on [auto follow back](/features/twitter-auto-follow-back), one check feeds both: GrowX follows the person back first, then your message goes out a few minutes later. Our guide on [how to auto follow back on Twitter](/blog/auto-follow-back-twitter) explains that side."),
-        ],
-      },
-      {
-        id: "never",
-        heading: "What should you never do with automated DMs?",
-        blocks: [
+          p("You have probably had this one: \"Thanks for the follow! Check out my free course\", with a link, seconds after you pressed Follow. It fails for four reasons, and you can avoid all of them:"),
           ul(
-            "**Never DM people who didn't follow you.** Cold messages to strangers are spam. GrowX's New follower DM can't do this: it only messages new followers, never a list of accounts.",
-            "**Don't put a link in the first message.** GrowX's settings card warns that a link in a first message is what X's spam checks look at hardest. Share links later, if someone asks.",
-            "**Don't pitch.** A discount, a course or a \"book a call\" in a welcome reads as an ad, however friendly the rest of the message is.",
-            "**Don't ask for reposts or follows.** Asking a new follower for a favour before you have said anything useful is the fastest way to be ignored.",
-            "**Don't reply automatically.** Answer replies yourself. GrowX never replies to conversations for you, and replies and likes are only sent when you press the button.",
+            "**It asks before it gives.** A link, a pitch or a request to repost makes the message about you.",
+            "**It arrives at once.** Nobody types that fast, so the reader knows that no person was involved.",
+            "**Everyone gets the same words.** It reads like a form letter, and identical messages are easy for spam filters to spot.",
+            "**It goes to strangers.** Cold DMs to people who never followed you are plain spam. Never send them.",
           ),
-          p("Also ask whether a welcome DM fits your account at all. If hundreds of people follow you every day, a capped welcome reaches only some of them, and a clear bio and a good pinned post may do more. If many of your followers look like bots or brands, deal with that first. Our guide on [how to increase Twitter engagement](/blog/how-to-increase-twitter-engagement) covers what builds an audience that actually answers."),
         ],
       },
       {
-        id: "risk",
-        heading: "Can automated DMs get your account limited?",
+        id: "answers",
+        heading: "What should you do when someone answers?",
         blocks: [
-          p("Yes, they can. X makes its own decisions, and no tool can promise zero risk. Sending many similar messages, especially with links, is the pattern most likely to get your messages limited or your account restricted. A low number, a slow pace, a personal message and an audience limited to people who chose to follow you keep that risk small."),
-          p("GrowX runs in your own signed-in x.com tab. It never asks for your X password and does not use X OAuth or API keys. Your message and settings stay on your computer, and the emergency stop, Alt+Shift+S, stops everything at once. GrowX is independent and not affiliated with or endorsed by X Corp."),
+          p("Answer yourself, the same day, in your own words. This is the part that turns a follower into a reader."),
+          ul(
+            "**Ask one more question** about what they told you, then stop. It's a chat, not an interview.",
+            "**Follow the conversation into public.** Reply to one of their next posts. Our [reply guy strategy](/blog/twitter-reply-strategy) shows how to keep that going.",
+            "**Share a link only if they ask** for something it answers.",
+            "**Write down the questions you hear twice.** They are your next posts.",
+            "**No answer? Leave it.** Never send a second message.",
+          ),
+          p("Then look back after two weeks. If fewer than a handful of people answered, change the question or drop the DM. A better pinned post may do more for you, and our guide on [how to increase Twitter engagement](/blog/how-to-increase-twitter-engagement) has other ways to start conversations."),
         ],
       },
     ],
     faq: [
       {
         q: "Is it OK to send an automatic DM to new followers on X?",
-        a: "It can be, if it is a short, personal welcome sent only to people who just followed you, at a slow pace and without a link or a pitch. Cold DMs to people who didn't follow you are spam. X makes its own decisions, so no tool can promise zero risk.",
+        a: "X's [developer guidelines](https://docs.x.com/developer-guidelines) say no for apps built on its API: they count automatic welcome messages as unsolicited contact. Writing by hand is the safest way. If you use a tool, keep it slow, personal and free of links, and stop at any warning. No tool can promise zero risk.",
+      },
+      {
+        q: "What should I write in a welcome DM on Twitter?",
+        a: "Two or three short sentences: thank the person, say what you post about and ask one easy question. Leave out links, offers and requests.",
       },
       {
         q: "How many auto DMs can I send per day on Twitter?",
-        a: "X does not publish a fixed safe number for welcome messages. GrowX's New follower DM sends 20 a day by default, up to 50, and never more than 6 an hour, with 4 to 9 minutes between messages. Start lower on a new account.",
+        a: "X does not publish a safe number for welcome messages. Start with about ten a day, spread out, and go lower on a new account.",
       },
       {
         q: "Should I put a link in a welcome DM?",
-        a: "Not in the first message. A link in a first message is what X's spam checks look at hardest, and it makes the welcome feel like an ad. Ask a question instead, and share links later if someone asks.",
+        a: "Not in the first message. A link makes the welcome feel like an ad and is a common sign of spam. Ask a question instead, and share the link later if someone asks.",
       },
       {
-        q: "Is GrowX's New follower DM free?",
-        a: "Yes. It has been free since version 2.6.2. It is off until you turn it on in Settings > New follower DM, and it only messages people who follow you after you turn it on.",
-      },
-      {
-        q: "Will GrowX reply to DMs for me?",
-        a: "No. GrowX only sends your own welcome to new followers. It never replies to conversations, never sends cold DMs and never messages a list of accounts. You answer replies yourself.",
+        q: "What can I use instead of a welcome DM?",
+        a: "A pinned post that welcomes new followers, or a bio that says what you post and links to one place. X suggests both in its guidelines, and they reach every visitor without sending anything.",
       },
     ],
   },
@@ -176,9 +184,9 @@ export const round6Posts: Post[] = [
     seoTitle: "How to Auto Follow Back on Twitter (X)",
     title: "How to Auto Follow Back on Twitter (X), and When You Should Not",
     description:
-      "How to auto follow back on Twitter (X) safely: who to follow back, why to skip bots, how follow-backs count toward your daily follow limit, and setup steps.",
+      "How to auto follow back on Twitter (X) safely: a simple table of who to follow back and who to skip, how to do it by hand, and when a tool is worth it.",
     excerpt:
-      "Following back new followers is a friendly habit, but not for everyone and not for every follower. Here is when it helps, when it hurts, and how to do it inside X's follow limits.",
+      "Following back is a friendly habit, but not every follower deserves it. Here is a simple table of who to follow back and who to skip, by hand or with a tool.",
     category: "Guides",
     keywords: [
       "auto follow back twitter",
@@ -189,13 +197,13 @@ export const round6Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
-    readMinutes: 8,
+    dateModified: "2026-12-25",
+    readMinutes: 7,
     related: ["follow-for-follow-twitter", "mass-follow-twitter-limits", "twitter-follower-ratio"],
     takeaways: [
       "Follow back real people in your niche, not everyone: skip bots, spam and accounts you would never read.",
       "Follow-backs are follows. They count toward the same daily limit as the rest of your follows.",
-      "GrowX's free [Auto follow back](/features/twitter-auto-follow-back) follows back new followers one at a time, at most 15 an hour and 50 a day by default, and skips likely bots.",
+      "With fewer than about 20 new followers a day, five minutes by hand is enough and is the safest way.",
       "Never follow back and then unfollow later. X treats follow churn as aggressive following.",
     ],
     sections: [
@@ -203,113 +211,122 @@ export const round6Posts: Post[] = [
         id: "answer",
         heading: "How do you auto follow back on Twitter (X)?",
         blocks: [
-          p("To **auto follow back on Twitter** (X), turn on a tool that follows back people who follow you, one at a time and at a human pace, inside the same daily follow limit as the rest of your follows. Don't follow back everyone: skip bots and spam accounts, and keep the daily number low."),
-          p("X has no built-in auto follow back. GrowX added a free [auto follow back](/features/twitter-auto-follow-back) in version 2.6.3. This guide explains when following back helps, when it hurts, how it fits with X's follow limits and how to set it up."),
+          p("To **auto follow back on Twitter** (X), use a tool that follows back people who follow you, one at a time, slowly and inside the same daily limit as your other follows. X has no built-in option for it. Don't follow back everyone: pick real people in your niche, and skip bots, spam and accounts you would never read."),
+          p("This guide helps you decide who deserves a follow back, shows how to do it by hand in a few minutes, and explains when a tool is worth it and when it isn't."),
+        ],
+      },
+      {
+        id: "who",
+        heading: "Who should you follow back, and who should you skip?",
+        blocks: [
+          p("Open the profile and look at the photo, the bio and the last three posts. Then use this table:"),
+          {
+            type: "table",
+            caption: "Who to follow back on X, and who to skip",
+            head: ["Who followed you", "Follow back?", "Why"],
+            rows: [
+              ["Someone who posts about your topic", "Yes", "You will want to read them, and they will understand your posts."],
+              ["Someone who replies to you", "Yes", "They already talk to you. A follow says you noticed."],
+              ["A customer, reader or person you have met", "Yes", "It keeps a real relationship going."],
+              ["A new account with a photo and a few real posts", "Yes, if the topic fits", "Everyone starts small. A few real posts tell you more than the follower count."],
+              ["A real person with no link to your topic", "Your choice", "Friendly, but it changes what you see in your feed. A private X List is a good middle way."],
+              ["A brand or news account", "Only if you want its posts", "It will not notice, and it posts a lot."],
+              ["An account with no photo and no posts", "Skip", "Often a bot or an account nobody uses."],
+              ["An account that follows thousands and has almost no followers", "Skip", "It is collecting follow-backs, not reading."],
+              ["An account whose posts are only links or giveaways", "Skip", "Following it back invites more spam."],
+              ["Someone who followed, left and followed again", "Skip", "That is follow churn. They want your number, not your posts."],
+            ],
+          },
+          p("Not sure? Wait. You can follow back next week, but unfollowing people later is worse than never following them."),
         ],
       },
       {
         id: "everyone",
         heading: "Should you follow back everyone who follows you?",
         blocks: [
-          p("No. Following back is a friendly habit, and on a small account it often starts real conversations. But following back everyone, automatically and forever, has costs:"),
+          p("No. It feels polite, but it has a price:"),
           ul(
-            "**Your home feed fills with noise.** Every account you follow can show up in your Following tab. Follow back hundreds of unrelated accounts and the people you actually want to read get buried.",
-            "**Bots and spam accounts get a foothold.** Following a spam account back can mean more spam in your replies and messages, and it makes your following list look less chosen to visitors.",
-            "**Your follower ratio stops meaning much.** If you follow back everyone, your followers and following stay close to equal, which some visitors read as a follow-for-follow account. Our [follower ratio guide](/blog/twitter-follower-ratio) explains why that matters less than people think.",
-            "**It uses up your daily follows.** Every follow-back is a follow, and X limits how many accounts you can follow in a day.",
+            "**Your feed gets worse.** The people you want to read are buried under accounts you don't know.",
+            "**Your profile says less.** If your followers and your following are always about equal, some visitors take it for a follow-for-follow account. Our [follower ratio guide](/blog/twitter-follower-ratio) explains when that matters and when it doesn't.",
+            "**You spend follows you could use better.** Every follow-back is a follow, and X limits how many you can make in a day.",
           ),
-          p("So the honest answer is to follow back real people who fit what you post about, and skip the rest. A good auto follow back tool makes that the default instead of something you have to police by hand."),
+          p("Following back because you want to read someone is different from trading follows. Our guide to [follow for follow on Twitter](/blog/follow-for-follow-twitter) explains why the trade rarely pays."),
+        ],
+      },
+      {
+        id: "by-hand",
+        heading: "How do you follow back by hand in five minutes a day?",
+        blocks: [
+          p("With fewer than about 20 new followers a day, this is all you need:"),
+          ol(
+            "Open your notifications and tap the newest follows.",
+            "Check each profile against the table above. Three seconds is enough for most.",
+            "Follow the ones that fit. Reply to one post from anyone who looks really interesting: that starts more than a follow does.",
+            "Put the \"maybe\" people in a private X List and look again in a week. Our [Twitter Lists guide](/blog/twitter-lists-guide) shows how.",
+            "Remove the obvious bots instead of ignoring them. See how to [remove followers on Twitter](/features/remove-twitter-followers) without blocking them.",
+          ),
+          p("Behind by months? Don't catch up in one evening. A burst of follows is the pattern X looks for. Do 10 to 20 a day, newest first. A free [follow back checker](/features/twitter-follow-back-checker) can show you who follows you that you don't follow yet."),
         ],
       },
       {
         id: "when-not",
-        heading: "When should you not use auto follow back?",
+        heading: "When should you not automate it?",
         blocks: [
           ul(
-            "**You run a brand or a large account.** If thousands of people follow you every week, following them all back turns your feed into noise. Follow back by hand, or not at all.",
-            "**You want a curated feed.** If you use your following list to read, follow back only the accounts you would choose anyway.",
-            "**Your account attracts a lot of spam.** Adult, crypto and giveaway spam accounts often follow in waves. Bot filters catch the obvious ones, not all of them.",
-            "**You are already near X's limits.** If X has told you that you can't follow more accounts, turn follow-backs off until that clears.",
-            "**You plan to unfollow later.** Following back now and unfollowing people who don't engage next week is follow churn, which X's rules treat as aggressive following. If you follow back, mean it.",
+            "**You run a brand or a large account.** With thousands of new followers a week, following them all back turns your feed into noise.",
+            "**You use X to read.** If your feed matters to you, choose every account yourself.",
+            "**Spam accounts follow you in waves.** Filters catch the obvious ones, not all of them.",
+            "**X has already told you that you can't follow more people.** Turn everything off until that clears.",
+            "**You plan to unfollow later.** Following back now and dropping people next week is follow churn. If you follow back, mean it.",
           ),
-          p("For a small or new account in a clear niche, auto follow back usually makes sense. Most new followers are real people interested in the same topic, and following them back is a way to say hello. Our guide to [follow for follow on Twitter](/blog/follow-for-follow-twitter) explains the difference between that and a follow-for-follow trade."),
-        ],
-      },
-      {
-        id: "bots",
-        heading: "Why skip bots when you follow back?",
-        blocks: [
-          p("A bot or spam account that follows you usually wants exactly one thing: a follow back, so it looks more real and can reach you later. Following it back adds nothing to your feed and can bring more spam. That is why a follow-back tool should check every new follower before it acts."),
-          p("GrowX skips accounts that look like bots by default. It treats an account as a likely bot when it has any of these:"),
-          ul("No profile photo.", "No posts.", "An account made this week.", "1,000 or more accounts followed, with 10 or fewer followers."),
-          p("It also skips anyone on your never-follow list, accounts you already follow and pending follow requests. These rules catch the obvious cases, not every one, so glance at your new follows now and then. The free [follow back checker](/features/twitter-follow-back-checker) shows who follows you back and who you haven't followed back yet."),
+          p("Automation makes most sense for a small or growing account in a clear niche, where most new followers are real people who like the same things as you."),
         ],
       },
       {
         id: "limits",
-        heading: "How does the daily follow limit work with follow-backs?",
+        heading: "Do follow-backs count toward X's follow limit?",
         blocks: [
-          p("X limits how many accounts you can follow in a day, and how many you can follow in total, which depends on how many people follow you. Short bursts can be limited too, and X can change these limits without notice. Its help pages also say that separate rules prohibit aggressive following. Our guide to [Twitter follow limits](/blog/mass-follow-twitter-limits) goes into detail."),
-          p("The important point is that follow-backs count toward the same limits as every other follow. If your auto follow tool follows 100 people a day and a follow-back tool adds another 50 on top, you are following 150 a day, whatever each tool says on its own."),
-          p("That is why in GrowX **every follow-back counts toward your daily follow limit**, the same number the autopilot's pace uses, so the two never add up to more. Auto follow back also has its own caps:"),
-          {
-            type: "table",
-            caption: "Auto follow back pacing in GrowX (defaults)",
-            head: ["Setting", "Default"],
-            rows: [
-              ["Follow-backs a day", "50 (you can set up to 200)"],
-              ["Follow-backs an hour", "15 at most"],
-              ["Delay after the follow", "1 to 4 minutes"],
-              ["Gap between follow-backs", "1 to 3 minutes"],
-              ["Break", "10 to 20 minutes after 10 in a row"],
-            ],
-          },
-          p("If X says its daily follow limit is reached, GrowX waits instead of trying again. Each person gets at most 3 tries and is never followed back twice, and anyone still waiting after 7 days is skipped."),
+          p("Yes. To X, a follow-back is a follow. X limits how many accounts you can follow in a day and in total, and it can stop short bursts too. Our guide to [Twitter follow limits](/blog/mass-follow-twitter-limits) has the numbers X publishes."),
+          p("Do the sum before you run two tools. If one follows 100 people a day and another follows back 50, you follow 150 a day, whatever each tool says. In GrowX every follow-back is taken from the same daily limit as the rest of your follows, so the two can't add up to more."),
         ],
       },
       {
-        id: "set-up",
-        heading: "How do you turn on Auto follow back in GrowX?",
+        id: "tool",
+        heading: "How do you choose an auto follow back tool?",
         blocks: [
-          ol(
-            "Install GrowX from the Chrome Web Store and sign in to x.com in the same Chrome profile.",
-            "Open **Settings** > **Auto follow back** in the GrowX dashboard.",
-            "Leave the bot filter on, and set your daily number (50 by default).",
-            "Turn on **Follow back new followers**.",
-          ),
-          p("Auto follow back is free and off until you turn it on. It only follows back people who follow you after that: the first check saves who follows you now, so nobody from before is followed back. To catch up on older followers, find them with the follow back checker and choose them yourself, for example with [List follow](/features/twitter-list-follow)."),
-          p("GrowX looks for new followers every 9 to 12 minutes while Chrome is open and you are signed in to x.com. It respects active hours if you set them, stops on any warning from X until you resume, and stops at once with Alt+Shift+S. If you also want to say hello, [New follower DM](/features/twitter-auto-dm) can send your own welcome a few minutes after the follow-back. See [how to auto DM new followers](/blog/auto-dm-new-followers-twitter) for what to write."),
+          p("Look for five things: it follows back only people who follow you after you turn it on, it skips likely bots, it has a low daily number, it shares one limit with your other follows, and it stops when X shows a warning. Walk away from any tool that asks for your X password or promises a number of followers."),
+          p("GrowX's free [auto follow back](/features/twitter-auto-follow-back) does all five. The feature page has the exact pace, the bot rules and the setup. If you also want to say hello, read [how to auto DM new followers](/blog/auto-dm-new-followers-twitter) first, because X's rules are stricter for messages."),
         ],
       },
       {
         id: "safe",
         heading: "Is auto follow back safe for your account?",
         blocks: [
-          p("No tool can promise zero risk, and X makes its own decisions. X's rules prohibit aggressive following and follow churn, such as following people and then unfollowing those who don't follow back. Its [developer guidelines](https://docs.x.com/developer-guidelines) for apps built on its API go further: \"No bulk, aggressive, or automated following.\" GrowX does not use the X API, but X decides what it treats as automation, whatever the tool."),
-          p("Following back a modest number of real people who chose to follow you, slowly and within one shared daily limit, is far from bulk following. Keep the daily number low on a new account, never pair follow-backs with mass unfollowing, and stop if X shows a warning. GrowX runs in your own signed-in x.com tab, never asks for your X password and is not affiliated with X Corp."),
+          p("No tool can promise zero risk, and X makes its own decisions. X's rules prohibit aggressive following and follow churn. Its [developer guidelines](https://docs.x.com/developer-guidelines) for apps built on its API go further: \"No bulk, aggressive, or automated following.\" GrowX does not use the X API, but X decides what it treats as automation, whatever the tool. Following back by hand is the safest way."),
+          p("If you do use a tool, keep the daily number low on a new account, never pair follow-backs with mass unfollowing, and stop if X shows a warning. GrowX runs in your own signed-in x.com tab, never asks for your X password and is not affiliated with X Corp."),
         ],
       },
     ],
     faq: [
       {
         q: "Can you auto follow back on Twitter (X)?",
-        a: "Yes. X has no built-in auto follow back, but GrowX's free Auto follow back follows back people who follow you after you turn it on, one at a time, 1 to 3 minutes apart, at most 15 an hour and 50 a day by default. Likely bots and your never-follow list are skipped.",
+        a: "Yes, with a tool. X has no built-in auto follow back. A browser extension such as GrowX can follow back new followers one at a time from your own account, but X's rules on aggressive following still apply, so keep the number low.",
       },
       {
         q: "Should I follow back everyone on Twitter?",
         a: "No. Follow back real people who fit what you post about. Following back bots, spam and unrelated accounts fills your feed with noise and uses up your daily follow limit.",
       },
       {
+        q: "Is it rude not to follow back on Twitter?",
+        a: "No. People follow accounts they want to read, and nobody owes a follow in return. A reply to one of their posts is a warmer thank you than a follow-back you don't mean.",
+      },
+      {
         q: "Do follow-backs count toward the Twitter follow limit?",
-        a: "Yes. A follow-back is a follow, so it counts toward X's limits. In GrowX every follow-back also counts toward your daily follow limit, so auto follow and auto follow back together never go over the number you set.",
+        a: "Yes. A follow-back is a follow, so it counts toward X's daily and total limits, together with every other account you follow.",
       },
       {
-        q: "Will GrowX follow back my old followers?",
-        a: "No. Auto follow back only follows back people who follow you after you turn it on. To follow back older followers, find them with the follow back checker and choose them yourself, for example with List follow.",
-      },
-      {
-        q: "Is GrowX's auto follow back free?",
-        a: "Yes, since version 2.6.3. It is off until you turn it on in Settings > Auto follow back.",
+        q: "How do I know if a new follower is a bot?",
+        a: "Look for no photo, no posts, a name full of random numbers, or thousands of accounts followed with almost no followers. One sign alone proves nothing. Two or three together are a good reason to skip.",
       },
     ],
   },
@@ -318,7 +335,7 @@ export const round6Posts: Post[] = [
     seoTitle: "Why Twitter Auto Follow Tools Stopped Working",
     title: "Why Most Twitter Auto Follow Tools Stopped Working in 2026",
     description:
-      "Why most Twitter auto follow tools stopped working: X removed follow endpoints from its self-serve API in 2025 and 2026. What changed, when, and what to check.",
+      "Why most Twitter auto follow tools stopped working: a dated timeline of X's API changes from 2021 to 2026 with links to X's own pages, and what to check now.",
     excerpt:
       "X took following out of its free API in August 2025 and out of every self-serve plan in April 2026. Here is the timeline with sources, why browser extensions were not affected, and what to check in any follow tool.",
     category: "Insights",
@@ -331,7 +348,7 @@ export const round6Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-12-25",
     readMinutes: 8,
     related: ["mass-follow-twitter-limits", "best-twitter-growth-tools", "auto-follow-back-twitter"],
     takeaways: [
@@ -346,26 +363,29 @@ export const round6Posts: Post[] = [
         heading: "Why did Twitter auto follow tools stop working?",
         blocks: [
           p("Most **Twitter auto follow tools stopped working** because X took following out of its developer API. In August 2025 X removed the follow and like endpoints from its free API tier, and in April 2026 it announced their removal from every self-serve tier, so tools that followed people through those plans lost that ability."),
-          p("This guide sets out what changed and when, with links to X's own announcements, why browser extensions that work in your own x.com tab were not affected, and what to check before you trust any follow tool today. We checked every source below on 20 December 2026."),
+          p("This guide sets out what changed and when, with links to X's own announcements, why browser extensions that work in your own x.com tab were not affected, and what to check before you trust any follow tool today. We checked every source below on 25 December 2026."),
         ],
       },
       {
         id: "timeline",
         heading: "What changed in the X API, and when?",
         blocks: [
-          p("The X API is the official way for outside apps to read and write on X. X has changed its plans and prices several times since 2023. These are the changes that matter for follow tools:"),
+          p("The X API is the official way for outside apps to read and write on X. This is how following through it changed, in X's own announcements:"),
           {
             type: "table",
-            caption: "X API changes that affected follow tools (sources checked 20 December 2026)",
+            caption: "Timeline: following through the X API, 2021 to 2026 (sources checked 25 December 2026)",
             head: ["Date", "What changed", "Source"],
             rows: [
+              ["10 Feb 2021", "Twitter launches the manage follows endpoints in its v2 API, so an app can \"follow or unfollow accounts on behalf of a user\".", "[X API changelog](https://docs.x.com/changelog)"],
+              ["26 Jun 2023", "The Follows and List Follows endpoints are removed from the paid Basic and Pro tiers.", "[X API changelog](https://docs.x.com/changelog)"],
               ["22 Aug 2025", "The follow and like endpoints are removed from the Free tier. X said the aim was \"to limit opportunities for automated or inauthentic behaviors\".", "[X Developer Community](https://devcommunity.x.com/t/update-to-x-api-free-tier-removal-of-like-and-follow-endpoints/247646)"],
               ["20 Oct 2025", "A pay-per-use pilot starts. The subscriptions at the time: Free $0, Basic $200 a month, Pro $5,000 a month.", "[X Developer Community](https://devcommunity.x.com/t/announcing-the-x-api-pay-per-use-pricing-pilot/250253)"],
               ["6 Feb 2026", "Pay-per-use launches for everyone. Basic and Pro remain available.", "[X Developer Community](https://devcommunity.x.com/t/announcing-the-launch-of-x-api-pay-per-use-pricing/256476)"],
+              ["23 Feb 2026", "To fight \"LLM-generated spam\", replies through the self-serve API are limited to cases where the author mentioned or quoted the replying account.", "[X Developer Community](https://devcommunity.x.com/t/x-api-v2-update-addressing-llm-generated-spam/257909)"],
               ["16 Apr 2026", "X announces that \"Following, Likes, and Quote-Posts via API Writes will be removed for all self-serve tiers\" from 20 April, unfollowing included. Writing a post goes from $0.01 to $0.015.", "[X Developer Community](https://devcommunity.x.com/t/x-api-pricing-update-owned-reads-now-0-001-other-changes-effective-april-20-2026/263025)"],
             ],
           },
-          p("The April change did not land on the day. On 21 April a developer on the Pro tier reported that follow calls still worked, and X staff replied that a \"slight delay\" had come up but that the changes were \"still planned to take place\". X has not published the exact day the removal took effect. The direction is clear, though: following through the self-serve API is gone."),
+          p("The April change did not land on the day. On 21 April a developer on the Pro tier reported that follow calls still worked, and X staff replied that a \"slight delay\" had come up but that the changes were \"still planned to take place\". X has not published the exact day, but its [changelog](https://docs.x.com/changelog) now says that following, likes and quote posts \"have been removed from all self-serve tiers\"."),
           p("Today X's [API pricing page](https://docs.x.com/x-api/getting-started/pricing) describes pay-per-use plans capped at 3 million post reads a month, and sends larger users to Enterprise, which is priced by custom contract."),
         ],
       },
@@ -391,7 +411,8 @@ export const round6Posts: Post[] = [
             "**It depends on X's web page.** When X changes its page, an extension may need an update. GrowX 2.5.1, for example, was an update for a change on x.com.",
             "**No password and no app permission.** Because it uses your existing session, a good extension never asks for your X password and doesn't need you to authorize an app.",
           ),
-          p("What an extension does not do is put you outside X's rules. X's rules on spam and platform manipulation apply to your account, whatever tool you use. Its [developer guidelines](https://docs.x.com/developer-guidelines) say \"No bulk, aggressive, or automated following\" for apps built on the API, and X's [2017 policy on aggressive following](https://devcommunity.x.com/t/policy-clarification-aggressive-following-and-inorganic-following-behavior/92769) gives an example of what not to do: \"following 100 users, waiting 24 hours, then unfollowing the users who haven't followed you back\". An extension that follows hundreds of accounts an hour is as risky as any API tool that did the same."),
+          p("What an extension does not do is put you outside X's rules. X's rules on spam and platform manipulation apply to your account, whatever tool you use. Its [2017 policy on aggressive following](https://devcommunity.x.com/t/policy-clarification-aggressive-following-and-inorganic-following-behavior/92769) gives an example of what not to do: \"following 100 users, waiting 24 hours, then unfollowing the users who haven't followed you back\"."),
+          p("X's [developer guidelines](https://docs.x.com/developer-guidelines) are stricter still. They say \"No bulk, aggressive, or automated following\", and they tell developers to use the official API and not browser scripting. They are written for apps that use the API, but they show what X thinks of automation. So an extension that follows for you still works, and it still carries a risk that you choose to take. Following by hand carries the least."),
         ],
       },
       {
@@ -401,7 +422,7 @@ export const round6Posts: Post[] = [
           ol(
             "**How does it connect?** If it asks you to authorize an X app, it uses the API: check that its plan includes following today, not just in an old blog post. If it runs in your browser, check that it has been updated recently.",
             "**Does it ask for your X password?** Never give it. Neither API tools nor extensions need it.",
-            "**What pace does it use by default?** Look for a slow default, hourly and daily caps, random delays and breaks. GrowX's free Slow pace aims for about 100 follows a day.",
+            "**What pace does it use by default?** Look for a slow default, hourly and daily caps, random delays and breaks.",
             "**Does it stop when X warns you?** A good tool backs off after a warning and stops completely if you are locked or signed out, instead of clicking through.",
             "**Does it churn?** Avoid tools built around following people and unfollowing everyone who doesn't follow back within a day or two. That is the aggressive following X's policy describes.",
             "**Does it promise numbers?** \"1,000 followers a week\" is a red flag. No tool can promise results or zero risk.",
@@ -411,18 +432,24 @@ export const round6Posts: Post[] = [
         ],
       },
       {
-        id: "growx",
-        heading: "How does GrowX follow people without the X API?",
+        id: "without",
+        heading: "What can you do without a follow tool?",
         blocks: [
-          p("GrowX's [smart auto follow](/features/twitter-auto-follow) runs in your own signed-in x.com tab in Chrome. It follows the newest followers of accounts in your niche, one at a time, with random delays, breaks, hourly and daily caps, a slow-down after any X warning and an emergency stop (Alt+Shift+S). It never asks for your X password and does not use X OAuth or API keys."),
-          p("The free plan includes auto follow at the Slow pace, about 100 a day. Since version 2.6.3 a free [auto follow back](/features/twitter-auto-follow-back) can also follow back new followers, inside the same daily limit. GrowX is independent and not affiliated with X Corp, and like every tool, it cannot promise zero risk."),
+          p("Quite a lot, and most of it works better than bulk following ever did:"),
+          ol(
+            "**Follow 10 to 20 people a day by hand.** Open an account in your niche, look at its newest followers and pick the ones you would like to read.",
+            "**Reply before you follow.** People notice a good reply more than one more follow. Our [reply guy strategy](/blog/twitter-reply-strategy) shows the routine.",
+            "**Build a list first.** Collect names for a week, then choose. See [how to build a Twitter follow list](/blog/how-to-build-a-twitter-follow-list).",
+            "**Tidy up slowly.** Look every few weeks at who never followed back, and unfollow a few at a time.",
+          ),
+          p("If you still want help with the clicking, GrowX's [smart auto follow](/features/twitter-auto-follow) works in your own signed-in x.com tab, without the X API. Its page explains the pace, the limits and the risks. GrowX is independent and not affiliated with X Corp."),
         ],
       },
     ],
     faq: [
       {
         q: "Did X remove the follow endpoint from its API?",
-        a: "Yes. X removed the follow and like endpoints from the Free tier on 22 August 2025, and on 16 April 2026 announced that following, likes and quote posts would be removed from all self-serve tiers from 20 April 2026, unfollowing included. X later said the rollout had a slight delay.",
+        a: "Yes. X removed the follow and like endpoints from the Free tier on 22 August 2025, and on 16 April 2026 announced that following, likes and quote posts would be removed from all self-serve tiers from 20 April 2026, unfollowing included. X's changelog now lists them as removed.",
       },
       {
         q: "How much does the X API cost in 2026?",
