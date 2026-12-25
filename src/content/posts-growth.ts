@@ -34,6 +34,7 @@ export const growthPosts: Post[] = [
     keywords: ["first 1000 followers on Twitter", "first 1,000 followers on X", "get 1000 followers on X", "grow a new Twitter account", "new X account followers", "Twitter follow back", "GrowX"],
     datePublished: DATE,
     dateModified: "2026-12-20",
+    linksModified: "2026-12-25",
     readMinutes: 8,
     related: ["how-to-get-more-followers-on-twitter", "twitter-growth-plan", "mass-follow-twitter-limits"],
     sections: [
@@ -99,7 +100,7 @@ export const growthPosts: Post[] = [
             "Five minutes: check the GrowX popup. Is the autopilot running, is the queue full, any warnings?",
             "Ten minutes: write one post and add it to the queue, or check that tomorrow's slots are filled. More on the [post scheduler](/features/twitter-post-scheduler).",
             "Ten minutes: open the AI Reply Assistant and reply to five to ten fresh posts from accounts in your niche, adding something useful rather than \"great post\".",
-            "Five minutes: thank and reply to people who engaged with you, since early supporters are the most valuable followers you will get.",
+            "Five minutes: thank and reply to people who engaged with you, since early supporters are the most valuable followers you will get. The [top fans](/features/twitter-top-fans) list shows who they are.",
           ),
           p("On Sundays, spend twenty extra minutes in Analytics and on the source leaderboard: who followed back, which sources produced follow-backs, which posts earned the most engagement, who unfollowed you, and what you will change next week. Small weekly adjustments compound much better than a big overhaul once a month."),
         ],
@@ -322,6 +323,7 @@ export const growthPosts: Post[] = [
     keywords: ["best Twitter growth tools", "Twitter growth tool", "X growth tool", "best Twitter auto follow", "Twitter post scheduler", "Twitter analytics tool", "GrowX"],
     datePublished: DATE,
     dateModified: "2026-12-22",
+    linksModified: "2026-12-25",
     readMinutes: 9,
     related: ["how-to-get-more-followers-on-twitter", "best-chrome-extensions-for-twitter", "typefully-vs-tweet-hunter"],
     sections: [
@@ -426,7 +428,7 @@ export const growthPosts: Post[] = [
           ul(
             "Who makes it, and is there a real website, privacy policy and support address? GrowX has all three: see [about](/about), [privacy](/privacy) and [contact](/contact).",
             "Does it say what happens when X pushes back? Vague promises of \"unlimited\" following are a red flag.",
-            "Can you leave? Look for a backup or export option so your lists are not locked in. GrowX can export a backup file at any time.",
+            "Can you leave? Look for a backup or export option so your lists are not locked in. GrowX can export a backup file at any time, and it can [export your Twitter followers](/features/export-twitter-followers) as a CSV.",
             "Are the claims believable? Be wary of guaranteed follower counts, fake-looking reviews and countdown-timer discounts.",
           ),
           p("A tool earns trust by being specific about what it does and does not do. We try to hold GrowX to that standard, and you are welcome to compare it against any alternative using the same checklist."),

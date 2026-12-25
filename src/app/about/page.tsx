@@ -63,7 +63,12 @@ export default function AboutPage() {
               followed you back, a Growth Score and an AI Growth Coach, and All Tools: eleven tools in one place to watch accounts, monitor
               mentions, clean up followers, delete old posts, export lists and pick giveaway winners, each going through the same safety
               engine. This website adds free accounts, a {TRIAL_DAYS}-day Premium trial and paid plans, while a useful free plan stays free. The
-              full history is on <Link href="/whats-new">What&apos;s new</Link>.
+              full history is on <Link href="/whats-new">What&apos;s new</Link>, and you can see{" "}
+              <Link href="/featured">where GrowX has been featured</Link>.
+            </p>
+            <p>
+              If you like GrowX and want to recommend it, the free <Link href="/earn">GrowX affiliate program</Link> pays you a
+              commission when people who sign up with your link buy Premium.
             </p>
             <p className="rounded-2xl border border-hairline bg-white px-5 py-4 text-base leading-7 shadow-[inset_3px_0_0_var(--accent)]">
               GrowX is <strong className="text-text">not affiliated with, endorsed by or sponsored by X Corp</strong>. It acts on your

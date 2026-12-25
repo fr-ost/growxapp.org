@@ -398,6 +398,7 @@ export const profilePosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-20",
+    linksModified: "2026-12-25",
     readMinutes: 5,
     related: ["mass-follow-twitter-limits", "unfollow-inactive-accounts-twitter", "twitter-follower-ratio"],
     sections: [
@@ -472,7 +473,7 @@ export const profilePosts: Post[] = [
         blocks: [
           p("Whichever approach you choose, some people will not follow back. Leaving them in your following list inflates your following count, hurts your ratio and uses up room under X's following limit. The fix is a regular, gradual cleanup."),
           ul(
-            "**Cleanup scan (free)**: GrowX scans your following and followers and lists who is **not following back** and who is **inactive**. You review, filter and select, then GrowX unfollows at a safe pace of up to 30 an hour and 200 a day, re-checking each account right before it unfollows. The free plan handles up to 200 per run.",
+            "**Cleanup scan (free)**: GrowX scans your following and followers and lists who is **not following back** and who is inactive, so you can [unfollow inactive accounts](/features/unfollow-inactive-twitter-accounts) too. You review, filter and select, then GrowX unfollows at a safe pace of up to 30 an hour and 200 a day, re-checking each account right before it unfollows. The free plan handles up to 200 per run.",
             "**Automatic cleanup (Premium)**: GrowX unfollows its own follows that did not follow back after 2, 5 or 7 days, only during autopilot breaks and 40 to 90 seconds apart, within the same caps. It never touches accounts you followed yourself or imported.",
           ),
           p("Give people a few days before you unfollow. Following and unfollowing within hours is exactly the churn X frowns on. And keep the accounts you follow for their content, whether or not they follow you back. The [Twitter follow back checker](/features/twitter-follow-back-checker) shows who is on that list, and the [Twitter unfollow tool](/features/twitter-unfollow-tool) page has the details."),
@@ -539,6 +540,7 @@ export const profilePosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-03",
+    linksModified: "2026-12-25",
     readMinutes: 5,
     related: ["unfollow-inactive-accounts-twitter", "mass-follow-twitter-limits", "follow-for-follow-twitter"],
     sections: [
@@ -558,7 +560,7 @@ export const profilePosts: Post[] = [
           p("When someone lands on your profile on X, your following and follower counts sit side by side under your bio. People read them together, often without thinking about it."),
           ul(
             "**Following far more accounts than follow you** can read as follow for follow, a bot, or an account that follows everyone in the hope of a return. Visitors become more cautious.",
-            "**Followers well above following** reads as an account people seek out, though a tiny following list can also look distant if you want to build a community.",
+            "**Followers well above following** reads as an account people seek out (as long as they are real, so [remove bot followers](/features/remove-twitter-followers) when you find them), though a tiny following list can also look distant if you want to build a community.",
             "**Roughly balanced numbers** look like an ordinary, active person who follows people they find interesting and gets followed back.",
           ),
           p("Tools read ratios too, though for their own reasons. GrowX, for example, uses an account's follow ratio as one of the signals in its follow-back score. A ratio is a quick shortcut that people and software use to size up an account, which is why it is worth keeping an eye on yours."),
@@ -680,6 +682,7 @@ export const profilePosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-11-29",
+    linksModified: "2026-12-25",
     readMinutes: 6,
     related: ["twitter-reply-strategy", "how-to-increase-twitter-engagement", "how-to-build-a-twitter-follow-list"],
     sections: [
@@ -729,7 +732,7 @@ export const profilePosts: Post[] = [
             "**Prospects and partners** (private): people you would like to work with, so you can engage with their posts long before you ever pitch.",
             "**Competitors** (private): what they launch and how their audience reacts.",
             "**News and tools**: publications, products and changelogs in your field.",
-            "**Supporters**: the people who reply to you most. Answering them is the easiest engagement you will ever get, as the guide to [increasing Twitter engagement](/blog/how-to-increase-twitter-engagement) explains.",
+            "**Supporters**: your [top fans](/features/twitter-top-fans), the people who reply to you most. Answering them is the easiest engagement you will ever get, as the guide to [increasing Twitter engagement](/blog/how-to-increase-twitter-engagement) explains.",
             "**Events and communities**: speakers and attendees from a conference, or members of a group you belong to.",
             "**Local**: people and businesses in your city, if location matters for what you do.",
           ),

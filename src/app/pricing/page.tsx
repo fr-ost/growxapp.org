@@ -12,6 +12,7 @@ import { Container, PageHero, Section, SectionHeading } from "@/components/ui/pr
 import { featureGroups } from "@/config/features";
 import { TRIAL_DAYS, YEARLY_PER_MONTH, formatUsd, getTier, monthsOfMonthly, yearlySavings } from "@/config/pricing";
 import { pageMetadata } from "@/lib/seo";
+import { REFERRAL } from "@/config/referrals";
 import { site } from "@/config/site";
 import { TrustStrip } from "@/components/trust-strip";
 import { PlansTable } from "@/components/plans-table";
@@ -227,6 +228,13 @@ export default function PricingPage() {
             <Link href="/faq" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
               Read the full FAQ
             </Link>
+          </p>
+          <p className="mt-3 text-center text-text-2">
+            Already recommend GrowX to others? Join the free{" "}
+            <Link href="/earn" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
+              affiliate program
+            </Link>
+            , earn {REFERRAL.commissionBps / 100}% on what they buy, and use it to pay for your own Premium.
           </p>
         </Container>
       </Section>

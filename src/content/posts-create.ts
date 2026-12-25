@@ -33,6 +33,7 @@ export const createPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-11-28",
+    linksModified: "2026-12-25",
     readMinutes: 7,
     related: ["best-time-to-post-on-twitter", "how-to-write-a-twitter-thread", "how-often-to-post-on-twitter"],
     sections: [
@@ -49,7 +50,7 @@ export const createPosts: Post[] = [
         heading: "Can you schedule posts on X itself?",
         blocks: [
           p("Depending on your account, X's own web composer may offer a schedule option (a small calendar icon next to the media buttons), and X Pro, the dashboard that replaced TweetDeck and is tied to a paid X subscription, has scheduling too. What is available has changed several times over the years and can differ by account type, so open the composer on x.com and check what yours shows."),
-          p("Native scheduling is fine for the occasional post. Where it tends to fall short is everything around the single post: a queue you can fill in one sitting, reusable time slots, drafts and templates, a calendar view, and analytics that tell you which times actually worked. That is where a dedicated tweet scheduler earns its place."),
+          p("Native scheduling is fine for the occasional post. Where it tends to fall short is everything around the single post: a queue you can fill in one sitting, reusable time slots, drafts and templates, a calendar view, and analytics that tell you which times actually worked. That is where a dedicated tweet scheduler earns its place. Our list of the [best Chrome extensions for Twitter](/blog/best-chrome-extensions-for-twitter) shows what to check before you install one."),
         ],
       },
       {
@@ -132,7 +133,7 @@ export const createPosts: Post[] = [
         blocks: [
           p("A scheduler only helps if there is a habit around it. A routine that works for many people:"),
           ol(
-            "Once a week, block an hour to write. Aim for one post per queue slot you plan to fill, plus one thread.",
+            "Once a week, block an hour to write. Aim for one post per queue slot you plan to fill, plus one thread. A [Twitter content calendar](/blog/twitter-content-calendar) gives you a topic for each day.",
             "Read every draft aloud, cut filler and check that each post makes sense without extra context.",
             "Add the posts to the queue, then use the calendar to pin anything time-sensitive to a specific day.",
             "Leave room for live posts. Scheduled content keeps you consistent; reacting to your niche in real time is what makes you part of the conversation.",
@@ -340,6 +341,7 @@ export const createPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-11-28",
+    linksModified: "2026-12-25",
     readMinutes: 6,
     related: ["twitter-hooks", "how-to-schedule-tweets", "best-time-to-post-on-twitter"],
     sections: [
@@ -375,7 +377,7 @@ export const createPosts: Post[] = [
           ol(
             "**Hook (post 1):** the promise. One clear idea, no warm-up.",
             "**Context (post 2):** why this matters, or why you are in a position to say it, in a sentence or two.",
-            "**Body (post 3 onwards):** one point per post. Each post should make sense if someone sees it alone, because people reply to and repost individual parts.",
+            "**Body (post 3 onwards):** one point per post. Each post should make sense if someone sees it alone, because people reply to and repost individual parts. More on that in [how to get more reposts on Twitter](/blog/how-to-get-more-reposts-on-twitter).",
             "**Recap:** a short summary of the key points for people who skimmed.",
             "**Call to action (last post):** ask for a follow, a repost of the first post or a reply, or point to your newsletter or product. One ask, not five.",
           ),

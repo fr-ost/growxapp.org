@@ -37,6 +37,7 @@ export const marketingPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-20",
+    linksModified: "2026-12-25",
     readMinutes: 7,
     related: ["how-to-get-more-followers-on-twitter", "twitter-analytics-guide", "how-often-to-post-on-twitter"],
     takeaways: [
@@ -114,7 +115,7 @@ export const marketingPosts: Post[] = [
         blocks: [
           p("Consistency matters more than volume. Choose a rhythm you can sustain for months: for many small teams that means one post each weekday, or a few posts a week plus daily replies. Our guide on [how often to post on Twitter](/blog/how-often-to-post-on-twitter) covers the trade-offs."),
           ol(
-            "**Batch once a week.** Draft the week's posts in one session, one or two per pillar.",
+            "**Batch once a week.** Draft the week's posts in one session, one or two per pillar, and lay them out in a [Twitter content calendar](/blog/twitter-content-calendar).",
             "**Schedule the planned posts** for the hours your audience is online, and leave room for live posts about what is happening that day.",
             "**Spend 15 minutes a day on replies**, both on your own posts and on others in your niche.",
             "**Review every Friday.** Note which posts earned replies and clicks, and pick one thing to change next week.",
@@ -162,9 +163,9 @@ export const marketingPosts: Post[] = [
         heading: "A simple 30/60/90-day plan",
         blocks: [
           ul(
-            "**Days 1 to 30: set up and listen.** Write down your goal, audience and positioning. Update your bio and pinned post. Build your list of niche accounts, reply to them daily and post a few times a week across your pillars. Do not judge results yet.",
+            "**Days 1 to 30: set up and listen.** Write down your goal, audience and positioning. Update your bio and pinned post. Build your list of niche accounts, reply to them daily and post a few times a week across your pillars. Our [week-by-week Twitter growth plan](/blog/twitter-growth-plan) maps out these 30 days. Do not judge results yet.",
             "**Days 31 to 60: find your rhythm.** Move to a fixed posting schedule, publish your first thread and start following people in your niche at a steady pace. Review engagement rate weekly and rework the pillar that keeps earning the least response.",
-            "**Days 61 to 90: double down.** Repeat the topics and formats that worked, turn your best posts into threads or new angles, and add one clear call to action, such as a newsletter, a demo or a free resource, to your pinned post. On day 90, compare against the goal you wrote on day 1 and plan the next quarter.",
+            "**Days 61 to 90: double down.** Repeat the topics and formats that worked, turn your best posts into threads or new angles, and add one clear call to action, such as a newsletter, a demo or a free resource, to your pinned post. If you run a giveaway, draw the winner with a [Twitter giveaway picker](/features/twitter-giveaway-picker) so the result is fair. On day 90, compare against the goal you wrote on day 1 and plan the next quarter.",
           ),
         ],
       },
@@ -414,6 +415,7 @@ export const marketingPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-20",
+    linksModified: "2026-12-25",
     readMinutes: 6,
     related: ["twitter-algorithm-explained", "twitter-analytics-guide", "how-to-go-viral-on-twitter"],
     takeaways: [
@@ -451,7 +453,7 @@ export const marketingPosts: Post[] = [
           ul(
             "**Your followers**, in the Following feed and in For you.",
             "**The For you feed** recommending your post to people who do not follow you yet.",
-            "**Reposts and quote posts**, which carry your post into other timelines.",
+            "**Reposts and quote posts**, which carry your post into other timelines. See [how to get more reposts on Twitter](/blog/how-to-get-more-reposts-on-twitter).",
             "**Replies**, both on your posts and your own replies on other people's posts, which appear in front of their audience.",
             "**Your profile**, when someone visits after seeing you somewhere else.",
             "**Search**, when someone looks up a topic or hashtag you posted about.",
@@ -463,7 +465,7 @@ export const marketingPosts: Post[] = [
         id: "engagement",
         heading: "Engagement from interested people",
         blocks: [
-          p("The most reliable way to increase reach on X is to write posts that the people who see them want to respond to. When early readers reply, repost, like, bookmark or spend time on a post, that suggests to the system it is worth showing to more people with similar interests. Engagement from people who care about your topic is the point; random attention does little."),
+          p("The most reliable way to increase reach on X is to write posts that the people who see them want to respond to. When early readers reply, repost, like, bookmark or spend time on a post, that suggests to the system it is worth showing to more people with similar interests. Engagement from people who care about your topic is the point; random attention does little. The same goes for likes, as our guide on [how to get more likes on Twitter](/blog/how-to-get-more-likes-on-twitter) explains."),
           ul(
             "Stick to a clear niche, so the people who see your posts are the ones likely to respond.",
             "Write a first line that tells the right reader the post is for them.",
@@ -487,7 +489,7 @@ export const marketingPosts: Post[] = [
           p("While your account is small, your replies can earn more views than your own posts. A useful reply on a fresh post from a bigger account in your niche shows up in front of an audience that already cares about the topic. X ranks replies rather than listing them by time, but an early, useful reply has the most time to collect likes and answers while the conversation is small; replies posted hours later are easily buried."),
           ul(
             "Reply within the first stretch after a post goes out.",
-            "Add a specific example, a resource or a respectful counterpoint, not \"great post\".",
+            "Add a specific example, a resource or a respectful counterpoint, not \"great post\". [AI reply buttons on X](/features/x-reply-buttons) can give you a draft to rewrite.",
             "Keep it short enough to read at a glance.",
             "Do not paste links to your own content into other people's threads.",
           ),
@@ -599,6 +601,7 @@ export const marketingPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-20",
+    linksModified: "2026-12-25",
     readMinutes: 6,
     related: ["how-to-write-a-twitter-thread", "how-to-go-viral-on-twitter", "how-to-get-more-likes-on-twitter"],
     takeaways: [
@@ -691,7 +694,7 @@ export const marketingPosts: Post[] = [
             "\"We are hiring a {role}. A repost would help us reach the right people.\"",
             "\"Launch day. If you know someone who struggles with {problem}, this is for them.\"",
           ),
-          p("Save asks for posts that genuinely help others or matter to you, such as launches, job posts and free resources. If you ask every day, people stop hearing it."),
+          p("Save asks for posts that genuinely help others or matter to you, such as launches, job posts and free resources. If you ask every day, people stop hearing it. A giveaway is another honest reason to ask: say what the prize is and when it ends, then draw the winner with a [Twitter giveaway picker](/features/twitter-giveaway-picker)."),
         ],
       },
       {
@@ -785,6 +788,7 @@ export const marketingPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-20",
+    linksModified: "2026-12-25",
     readMinutes: 6,
     related: ["twitter-lists-guide", "twitter-reply-strategy", "how-to-increase-twitter-engagement"],
     takeaways: [
@@ -832,7 +836,7 @@ export const marketingPosts: Post[] = [
         blocks: [
           p("The real value of a Community was never the feed; it was the people you met there. You can keep that circle with a few habits:"),
           ol(
-            "**Save your circle.** Write down the members you talked with most and follow the ones whose posts you would read anyway.",
+            "**Save your circle.** Write down the members you talked with most and follow the ones whose posts you would read anyway. A free [Twitter circle generator](/features/twitter-circle-generator) shows who you interact with most right now.",
             "**Put them in an X List.** A List of your niche gives you a focused feed, much like a Community feed, but chosen by you.",
             "**Join or start a group chat.** If your old Community moved to a group chat, join through its link. If you start one, put a few clear rules in the first message and keep the group on topic.",
             "**Continue on the main timeline.** Reply to their regular posts, quote them when you have something to add and credit them when you share their work, so the relationship does not live in one place.",

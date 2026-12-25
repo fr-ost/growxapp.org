@@ -8,11 +8,13 @@ import pageDates from "@/content/page-dates.json";
 
 /**
  * <lastmod> is the date a page's own content last changed (src/content/page-dates.json, written by
- * scripts/page-dates.mjs from git history), never the build time. Posts use their dateModified; the blog index uses
- * its newest post.
+ * scripts/page-dates.mjs from git history), never the build time. Posts use their dateModified, or the day new links were
+ * added to their text if that is later (linksModified); the blog index uses its newest dateModified.
  */
 const DATES: Record<string, string> = pageDates;
 const newestPost = posts.map((p) => p.dateModified).sort().at(-1)!;
+export const lastModOfPost = (p: { dateModified: string; linksModified?: string }): string =>
+  p.linksModified && p.linksModified > p.dateModified ? p.linksModified : p.dateModified;
 /** A use case page's date: its own lines in use-cases.ts from git (page-dates.json), else the dateModified it carries. */
 export const dateOfUseCase = (u: { slug: string; dateModified: string }): string => DATES[`/use-cases/${u.slug}`] ?? u.dateModified;
 const newestUseCase = useCases.map(dateOfUseCase).sort().at(-1);
@@ -70,7 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...posts.map((p) => ({
       url: `${site.url}/blog/${p.slug}`,
-      lastModified: p.dateModified,
+      lastModified: lastModOfPost(p),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

@@ -33,6 +33,7 @@ export const strategyPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-20",
+    linksModified: "2026-12-25",
     readMinutes: 7,
     related: ["how-to-increase-twitter-engagement", "twitter-reply-strategy", "best-time-to-post-on-twitter"],
     takeaways: [
@@ -60,7 +61,7 @@ export const strategyPosts: Post[] = [
             "**Following** shows posts from the accounts you follow. It is much closer to a plain timeline, although X has changed how it can be sorted over the years, so check what your app currently offers.",
             "**Custom Timelines** arrived in April 2026 as a paid feature for X Premium subscribers: topic feeds, sorted with the help of Grok, that you can pin next to For you and Following. Check the app for who has them today.",
           ),
-          p("For growth, the For you feed is where new readers come from. Your followers can see you in Following, but people who have never heard of you mostly find you when the system recommends your post to them, or when someone they follow reposts or replies to you."),
+          p("For growth, the For you feed is where new readers come from. Your followers can see you in Following, but people who have never heard of you mostly find you when the system recommends your post to them, or when someone they follow reposts or replies to you. That is why it helps to [get more reposts](/blog/how-to-get-more-reposts-on-twitter), not only likes."),
         ],
       },
       {
@@ -82,7 +83,7 @@ export const strategyPosts: Post[] = [
         blocks: [
           p("The published code and weights make a few principles clear. X can change any of them at any time, so read them as a direction, not a scoring sheet:"),
           ul(
-            "**Engagement from interested people.** In the published weights, a predicted reply, quote, share or follow counts for much more than a predicted like, and time spent reading counts too. Because each weight multiplies one reader's predicted chance of acting, engagement from people likely to care about the topic matters more than random attention.",
+            "**Engagement from interested people.** In the published weights, a predicted reply, quote, share or follow counts for much more than a predicted like, and time spent reading counts too. Because each weight multiplies one reader's predicted chance of acting, engagement from people likely to care about the topic matters more than random attention. Our guide on [how to get more likes on Twitter](/blog/how-to-get-more-likes-on-twitter) is built around that idea.",
             "**Conversation.** Replies, especially when the author answers back, show that a post started a real discussion rather than collecting a passive tap.",
             "**Relevance.** Posts tend to reach people who already engage with similar topics and accounts. A clear niche makes it easier for the system to find your readers.",
             "**Recency.** The For you feed favours fresh posts. In the published code, posts older than 48 hours are not even candidates, so the first hours after posting are when a post has its best chance to be picked up.",
@@ -124,9 +125,9 @@ export const strategyPosts: Post[] = [
         blocks: [
           p("You cannot control the ranking model, but you can control what you give it. These habits follow from everything above:"),
           ol(
-            "**Post consistently at your best times.** A steady rhythm gives the system regular, fresh posts to test, and posting while your followers are awake gives each post a fair first hour.",
+            "**Post consistently at your best times.** A steady rhythm gives the system regular, fresh posts to test, and posting while your followers are awake gives each post a fair first hour. A [30-day Twitter growth plan](/blog/twitter-growth-plan) helps you keep the rhythm.",
             "**Write for replies.** Ask specific questions, take a clear position or share something people want to add to. A post that invites a thoughtful answer starts the kind of conversation ranking rewards.",
-            "**Answer the replies you get**, especially in the first stretch after posting, to keep the conversation going.",
+            "**Answer the replies you get**, especially in the first stretch after posting, to keep the conversation going. Your [top fans](/features/twitter-top-fans) should hear from you first.",
             "**Reply to others early.** A useful reply on a fresh post in your niche puts you in front of an audience that already cares about your topic. Our [Twitter reply strategy](/blog/twitter-reply-strategy) guide covers how to do it well.",
             "**Avoid anything that looks like spam:** no mass follow or unfollow bursts, no repeated posts, no hashtag stuffing, no bought engagement.",
             "**Measure your own results** and keep what works for your audience rather than what a viral thread about the algorithm promised.",
@@ -148,7 +149,7 @@ export const strategyPosts: Post[] = [
           p("GrowX does not change how X ranks posts, and no tool can. What it does is make the habits above easier to keep:"),
           ul(
             "**Scheduler and best time to post.** The [post scheduler](/features/twitter-post-scheduler) has queue slots and a week by 24-hour heat map built from your own posts' engagement and from when your followers are active.",
-            "**AI Reply Assistant.** The [AI Reply Assistant](/features/twitter-reply-targets) collects fresh posts (younger than 120 minutes by default) from your sources, VIPs and anyone you add, ranked by freshness and how fast they are taking off. GrowX never replies or likes by itself; you write the reply and press the button.",
+            "**AI Reply Assistant.** The [AI Reply Assistant](/features/twitter-reply-targets) collects fresh posts (younger than 120 minutes by default) from your sources, VIPs and anyone you add, ranked by freshness and how fast they are taking off. GrowX never replies or likes by itself; you write the reply and press the button. On Premium, [AI reply buttons on x.com](/features/x-reply-buttons) can draft one right under a post.",
             "**Analytics.** Post analytics show views, likes, reposts, replies, bookmarks and engagement rate for your recent posts (your latest 30 on the free plan), and **What works** compares topics and formats.",
             "**Safe pacing.** Auto follow uses random delays, breaks and hourly and daily caps, and posting has a daily cap (20 by default) and a 5-minute minimum gap. Both slow down or pause when X shows a warning.",
           ),
@@ -206,6 +207,7 @@ export const strategyPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-20",
+    linksModified: "2026-12-25",
     readMinutes: 6,
     related: ["how-to-write-a-twitter-thread", "how-to-increase-twitter-engagement", "twitter-algorithm-explained"],
     takeaways: [
@@ -256,8 +258,8 @@ export const strategyPosts: Post[] = [
             "**Lists** of tools, mistakes, books or lessons. They are easy to skim and easy to bookmark.",
             "**Opinions** with a clear position. People reply to agree, disagree or add nuance, and replies are what keep a post moving.",
             "**Stories** with a beginning, a turn and a lesson. Personal experience is hard to copy and easy to relate to.",
-            "**Images:** a screenshot, a chart you made, a before and after or a simple diagram. A good image makes a post stand out in a busy feed.",
-            "**One-liners** that say what people wish they had said. These get quoted and reposted.",
+            "**Images:** a screenshot, a chart you made, a before and after or a simple diagram. A good image makes a post stand out in a busy feed. Our guide on [how to get more likes on Twitter](/blog/how-to-get-more-likes-on-twitter) has picture tips.",
+            "**One-liners** that say what people wish they had said. These get quoted, and they help you [get more reposts](/blog/how-to-get-more-reposts-on-twitter).",
           ),
           p("Whatever the format, check the length before you post. X counts every link as 23 characters and most emoji as 2, and the free [tweet character counter](/tools/tweet-character-counter) uses the same rules."),
         ],
@@ -280,7 +282,7 @@ export const strategyPosts: Post[] = [
         heading: "Replies: the overlooked route to going viral",
         blocks: [
           p("Your own posts are not the only way to get seen. A sharp, useful reply on a fresh post from a bigger account in your niche can reach more people than anything on your profile, because it appears in front of that account's audience while the post is still climbing."),
-          p("The key word is fresh. X does not list replies by time: it ranks them, and says it looks at things like whether the author replied, whether the reader follows the person replying and whether that person subscribes to X Premium. Still, a useful reply posted in the first minutes has the most time to collect likes and answers while the conversation is small; one posted hours later is easily buried. GrowX's [AI Reply Assistant](/features/twitter-reply-targets) collects fresh posts from your sources, VIPs and anyone you add, ranked by freshness and how fast they are taking off, so you can spot them early. You still write every reply yourself, and nothing is sent until you press the button."),
+          p("The key word is fresh. X does not list replies by time: it ranks them, and says it looks at things like whether the author replied, whether the reader follows the person replying and whether that person subscribes to X Premium. Still, a useful reply posted in the first minutes has the most time to collect likes and answers while the conversation is small; one posted hours later is easily buried. GrowX's [AI Reply Assistant](/features/twitter-reply-targets) collects fresh posts from your sources, VIPs and anyone you add, ranked by freshness and how fast they are taking off, so you can spot them early. On Premium, [reply buttons under each post](/features/x-reply-buttons) can draft one for you. You have the final word on every reply, and nothing is sent until you press the button."),
         ],
       },
       {
@@ -374,6 +376,7 @@ export const strategyPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-11-28",
+    linksModified: "2026-12-25",
     readMinutes: 6,
     related: ["how-to-schedule-tweets", "best-time-to-post-on-twitter", "tweet-ideas"],
     sections: [
@@ -432,10 +435,10 @@ export const strategyPosts: Post[] = [
         heading: "A realistic weekly routine",
         blocks: [
           ol(
-            "**Monday, about an hour: batch writing.** Draft one post per queue slot you plan to fill this week, plus one thread. Leave a few slots open for live reactions.",
+            "**Monday, about an hour: batch writing.** Draft one post per queue slot you plan to fill this week, plus one thread. A [Twitter content calendar](/blog/twitter-content-calendar) keeps the topics balanced. Leave a few slots open for live reactions.",
             "**Every day, 15 minutes: replies.** Reply to fresh posts in your niche and answer everyone who replied to you.",
             "**Midweek: one live post.** React to something happening in your niche that day. Scheduled posts keep you consistent; live posts make you part of the conversation.",
-            "**Friday, 20 minutes: review.** Check which posts earned the best engagement rate, which times worked and what people replied to. Pick one thing to change next week.",
+            "**Friday, 20 minutes: review.** Check which posts earned the best engagement rate, which times worked and what people replied to. Pick one thing to change next week. The [30-day Twitter growth plan](/blog/twitter-growth-plan) shows what to look at each week.",
             "**Weekend: optional.** Post if your audience is around then; otherwise let the queue run and rest.",
           ),
           p("Batching is what makes a higher frequency sustainable: writing ten posts in one focused hour is far easier than starting from scratch ten separate times. See [how to schedule tweets](/blog/how-to-schedule-tweets) for the scheduling side."),
@@ -705,7 +708,7 @@ export const strategyPosts: Post[] = [
             "Fill every {placeholder} with a real detail. If you have no real number or story for a template, skip it.",
             "Rewrite the template in your own words. The structure should be invisible by the time you post.",
             "Check each post against X's character rules with the free [tweet character counter](/tools/tweet-character-counter).",
-            "Schedule them across the week and note which ideas earned replies, so you know which groups to use more.",
+            "Put them in a [Twitter content calendar](/blog/twitter-content-calendar), schedule them across the week and note which ideas earned replies, so you know which groups to use more.",
           ),
           p("If an idea needs more room, turn it into a thread. Our guide on [how to write a Twitter thread](/blog/how-to-write-a-twitter-thread) covers hooks, structure and numbering."),
           p("For fill-in-the-blank versions of these ideas, open the free [tweet templates](/tools/tweet-templates) tool: 52 templates to copy and edit."),
@@ -776,6 +779,7 @@ export const strategyPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-11-28",
+    linksModified: "2026-12-25",
     readMinutes: 6,
     related: ["how-to-get-more-views-on-twitter", "how-to-increase-twitter-engagement", "twitter-algorithm-explained"],
     sections: [
@@ -869,7 +873,7 @@ export const strategyPosts: Post[] = [
         id: "measure",
         heading: "Test whether hashtags help you",
         blocks: [
-          p("Because the effect of hashtags varies so much by niche, your own data beats any rule. Post comparable content with and without a tag for a few weeks, then compare **engagement rate** (engagements divided by views) rather than raw likes. GrowX's [Twitter analytics](/features/twitter-analytics) track views, likes, reposts, replies, bookmarks and engagement rate for your recent posts, so the comparison takes minutes."),
+          p("Because the effect of hashtags varies so much by niche, your own data beats any rule. Post comparable content with and without a tag for a few weeks, then compare **engagement rate** (engagements divided by views) rather than raw likes. If likes are what you are after, start with [how to get more likes on Twitter](/blog/how-to-get-more-likes-on-twitter). GrowX's [Twitter analytics](/features/twitter-analytics) track views, likes, reposts, replies, bookmarks and engagement rate for your recent posts, so the comparison takes minutes."),
           p("If a tag keeps bringing more relevant replies or followers, keep it. If you cannot see a difference, drop it and enjoy cleaner posts. For more ways to earn replies, see [how to increase Twitter engagement](/blog/how-to-increase-twitter-engagement)."),
         ],
       },

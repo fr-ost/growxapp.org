@@ -3,7 +3,7 @@
  * Writes src/content/page-dates.json: the date each static page's content last changed, for the sitemap's <lastmod>.
  * A page's date is the newest git commit touching its own source files (a file with uncommitted changes counts as
  * today). Shared layout, header and footer changes do not count. Blog posts are not listed here: their lastmod is
- * the post's own dateModified.
+ * the post's own dateModified, or its linksModified if later (src/app/sitemap.ts).
  *
  *   node scripts/page-dates.mjs          # run after changing page content, then commit the JSON
  *   node scripts/page-dates.mjs --check  # exit 1 if the JSON is out of date (does not write)
@@ -75,7 +75,7 @@ function rangeDate(file, from, end) {
 }
 
 const pages = {
-  "/": ["src/app/page.tsx", ...filesIn("src/components/home")],
+  "/": ["src/app/page.tsx", "src/content/home-faqs.ts", ...filesIn("src/components/home")],
   "/features": ["src/app/features/page.tsx", "src/components/feature-lists.tsx", "src/config/features.ts"],
   "/how-it-works": ["src/app/how-it-works/page.tsx"],
   "/pricing": ["src/app/pricing/page.tsx", "src/config/pricing.ts", "src/components/pricing-cards.tsx"],

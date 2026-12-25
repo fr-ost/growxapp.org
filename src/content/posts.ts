@@ -34,6 +34,11 @@ export interface Post {
   datePublished: string;
   /** The day its text last really changed: new facts or advice, not a new cover or a reworded link. */
   dateModified: string;
+  /**
+   * The day links were last added to its text, when nothing else changed. Readers never see it ("Updated" stays
+   * dateModified); it only moves the sitemap's <lastmod>, so search engines hear about the new links.
+   */
+  linksModified?: string;
   readMinutes: number;
   sections: PostSection[];
   /** Slugs of related posts. */

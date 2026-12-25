@@ -331,7 +331,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "How does the GrowX affiliate program work?",
-        a: `Every GrowX account has its own referral link and code on the Earn page (growxapp.org/earn). When someone signs up with your link and buys, you earn ${referralPct}% of every payment they make in their first ${REFERRAL.commissionMonths} months. It is free, and there is nothing to apply for. Sharing your link never posts anything by itself.`,
+        a: `Every GrowX account has its own referral link and code on the [Earn page](/earn) (growxapp.org/earn). When someone signs up with your link and buys, you earn ${referralPct}% of every payment they make in their first ${REFERRAL.commissionMonths} months. It is free, and there is nothing to apply for. Sharing your link never posts anything by itself.`,
         more: { href: "/terms", label: "Affiliate terms (section 7)" },
       },
       {

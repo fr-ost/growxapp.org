@@ -35,6 +35,7 @@ export const insightPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-11-29",
+    linksModified: "2026-12-25",
     readMinutes: 7,
     related: ["twitter-analytics-guide", "unfollow-inactive-accounts-twitter", "how-to-get-more-followers-on-twitter"],
     sections: [
@@ -145,7 +146,7 @@ export const insightPosts: Post[] = [
         heading: "Should you unfollow back?",
         blocks: [
           p("Sometimes. If someone followed you, you followed back as a courtesy and they left soon after, there is little reason to keep following them. Unfollowing back also keeps your following-to-followers ratio healthy and leaves room under X's following limits."),
-          p("Do not make it automatic, though. Keep the people you follow for their content: customers, friends and creators you learn from, whether or not they follow you. With GrowX Premium you can unfollow back in one click from the tracker, and only when you click. For a wider tidy-up of everyone who never followed back, use the cleanup scan described on the [Twitter unfollow tool](/features/twitter-unfollow-tool) page."),
+          p("Do not make it automatic, though. Keep the people you follow for their content: customers, friends and creators you learn from, whether or not they follow you. It makes more sense to [unfollow accounts that went inactive](/features/unfollow-inactive-twitter-accounts) first. With GrowX Premium you can unfollow back in one click from the tracker, and only when you click. For a wider tidy-up of everyone who never followed back, use the cleanup scan described on the [Twitter unfollow tool](/features/twitter-unfollow-tool) page."),
         ],
       },
       {
@@ -153,7 +154,7 @@ export const insightPosts: Post[] = [
         heading: "Follower quality matters more than the count",
         blocks: [
           p("Not every unfollow is a loss. Your follower count includes inactive accounts and some bots, and when those leave or are removed by X, the number drops while your real audience stays the same. A count that grows slowly with real, active people is worth more than a big number nobody behind it reads."),
-          p("GrowX Premium includes a **follower quality** check: on request, it sorts your newest followers into real and active, inactive (90 days or more), likely bot and private. If many of your recent followers are inactive or likely bots, losing some of them is just your list correcting itself. If real, active followers are leaving, look harder at your recent posts."),
+          p("GrowX Premium includes a **follower quality** check: on request, it sorts your newest followers into real and active, inactive (90 days or more), likely bot and private. If many of your recent followers are inactive or likely bots, losing some of them is just your list correcting itself. You can also [remove bot followers](/features/remove-twitter-followers) yourself. If real, active followers are leaving, look harder at your recent posts."),
           note("A tracker tells you who is gone, not why. Treat the list as a prompt to look at your own posts, never as a verdict on any one person."),
         ],
       },
@@ -213,6 +214,7 @@ export const insightPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-11-28",
+    linksModified: "2026-12-25",
     readMinutes: 6,
     related: ["how-to-increase-twitter-engagement", "who-unfollowed-me-on-twitter", "how-to-get-more-followers-on-twitter"],
     sections: [
@@ -221,7 +223,7 @@ export const insightPosts: Post[] = [
         heading: "What Twitter analytics are for",
         blocks: [
           p("Most people open **Twitter analytics** to check whether yesterday's post did well, feel good or bad about the view count, and close the tab. That is the least useful way to use them. Analytics on X are worth reading for one reason: to decide what to post next. Every number in this guide is judged by that test."),
-          p("You can read your numbers in several places: under each post on X, in X's own analytics screens (what they show depends on your account), or in a tool such as **GrowX**, a Chrome extension that collects your post numbers into one Analytics dashboard. The ideas below work wherever your numbers come from."),
+          p("You can read your numbers in several places: under each post on X, in X's own analytics screens (what they show depends on your account), or in a tool such as **GrowX**, a Chrome extension that collects your post numbers into one Analytics dashboard. The ideas below work wherever your numbers come from. If you are still choosing a tool, see the [best Chrome extensions for Twitter](/blog/best-chrome-extensions-for-twitter) by job."),
         ],
       },
       {
@@ -258,7 +260,7 @@ export const insightPosts: Post[] = [
             "**Formats** worth separating: questions, posts with images, plain text, threads and posts with links.",
             "**Topics**: your two to five recurring themes, for example tutorials, opinions, behind-the-scenes posts and reactions to news.",
           ),
-          p("You will often find that one or two formats clearly beat the rest for your audience, and that a topic you post about constantly earns less than one you rarely touch. GrowX's **What works** view does this grouping for you by engagement, so you can see which topics and formats pull their weight without building a spreadsheet."),
+          p("You will often find that one or two formats clearly beat the rest for your audience, and that a topic you post about constantly earns less than one you rarely touch. GrowX's **What works** view does this grouping for you by engagement, so you can see which topics and formats pull their weight without building a spreadsheet. If you do want the raw list of people, you can [export your followers to a CSV](/features/export-twitter-followers)."),
         ],
       },
       {
@@ -364,6 +366,7 @@ export const insightPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-20",
+    linksModified: "2026-12-25",
     readMinutes: 6,
     related: ["how-to-increase-twitter-engagement", "first-1000-followers-on-x", "how-to-get-more-followers-on-twitter"],
     sections: [
@@ -466,7 +469,7 @@ export const insightPosts: Post[] = [
         heading: "Keep track of the people you reply to",
         blocks: [
           p("Replying builds relationships, and relationships need memory. The **People** list in GrowX lets you tag accounts, add notes such as what you last talked about, mark VIPs and accounts to watch, and see your mutuals and the fans you don't follow back yet. With **VIP alerts (Premium)** you get a notification when a VIP posts, so you can be among the first replies on the accounts that matter most to you."),
-          p("The **Top fans** view in Analytics shows who likes and replies to you most. Those people deserve replies too: answering your own audience is the easiest engagement you will ever get."),
+          p("The [Top fans](/features/twitter-top-fans) view in Analytics shows who likes and replies to you most. Those people deserve replies too: answering your own audience is the easiest engagement you will ever get."),
           p("New followers are a good moment to start a conversation as well. GrowX can [send a welcome DM to new followers](/features/twitter-auto-dm) in your own words, one at a time and a few minutes after each follow. Keep it short, ask one question and leave links out of the first message. When they answer, reply yourself. Our guide to [auto DMs for new followers](/blog/auto-dm-new-followers-twitter) has example messages and the limits."),
         ],
       },
@@ -535,6 +538,7 @@ export const insightPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-20",
+    linksModified: "2026-12-25",
     readMinutes: 7,
     related: ["twitter-reply-strategy", "twitter-analytics-guide", "how-to-get-more-followers-on-twitter"],
     sections: [
@@ -566,8 +570,8 @@ export const insightPosts: Post[] = [
         blocks: [
           ul(
             "**Questions** people can answer in a few seconds. \"What's one tool you'd never give up?\" beats \"Thoughts on productivity?\"",
-            "**Images and screenshots** of real work, results or examples. They stand out in the timeline and give people something concrete to react to.",
-            "**Threads** for anything that needs steps. A useful thread earns bookmarks and reposts. You can draft one with the free [thread maker](/tools/twitter-thread-maker).",
+            "**Images and screenshots** of real work, results or examples. They stand out in the timeline and give people something concrete to react to. See [how to get more likes on Twitter](/blog/how-to-get-more-likes-on-twitter) for picture tips.",
+            "**Threads** for anything that needs steps. A useful thread earns bookmarks and helps you [get more reposts on Twitter](/blog/how-to-get-more-reposts-on-twitter). You can draft one with the free [thread maker](/tools/twitter-thread-maker).",
             "**Lists** such as \"5 mistakes I made in my first year\" are easy to scan and easy for others to add to in the replies.",
             "**Short opinions** that take a clear position. People reply to positions, not to hedges.",
           ),
@@ -639,7 +643,7 @@ export const insightPosts: Post[] = [
         id: "try",
         heading: "Grow your X engagement with GrowX",
         blocks: [p(`${TRY} Start with one tactic from this list, measure it for two weeks, and keep what works.`),
-          { type: "p", text: "Start with the people who already engage: GrowX shows your [top fans on X](/features/twitter-top-fans), and its [one-click AI replies](/features/x-reply-buttons) (Premium) help you answer their posts faster, always with your own final edit." },
+          { type: "p", text: "Start with the people who already engage: GrowX shows your [top fans on X](/features/twitter-top-fans), and its [one-click AI replies](/features/x-reply-buttons) (Premium) help you answer their posts faster, always with your own final edit. A [Twitter circle picture](/features/twitter-circle-generator) with those people in it also makes a nice thank-you post." },
         ],
       },
     ],

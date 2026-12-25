@@ -39,6 +39,7 @@ export const pillarPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: DATE,
+    linksModified: "2026-12-25",
     readMinutes: 11,
     related: ["twitter-growth-plan", "how-to-get-more-followers-on-twitter", "mass-follow-twitter-limits"],
     sections: [
@@ -103,7 +104,7 @@ export const pillarPosts: Post[] = [
           ul(
             "**Choose 10 to 20 accounts in your niche** that are a bit bigger than you and post often. Keep them in a private X List so you see their posts first.",
             "**Reply early.** A reply written soon after a post goes up tends to be seen by more people than one written hours later.",
-            "**Add something every time.** An example from your own work, a number you measured, a useful counterpoint or a good follow-up question. \"Great post\" gets ignored; a specific reply makes people tap your name.",
+            "**Add something every time.** An example from your own work, a number you measured, a useful counterpoint or a good follow-up question. \"Great post\" gets ignored; a specific reply makes people tap your name. If you are short on time, [AI reply buttons on X](/features/x-reply-buttons) draft one that you edit and send.",
             "**Answer the replies on your own posts.** It shows visitors that you are worth talking to, and it keeps the conversation going.",
             "**Never paste the same reply twice.** Copied or generic replies get ignored, muted or reported.",
           ),
@@ -119,7 +120,7 @@ export const pillarPosts: Post[] = [
             "**Follow people who are active in your niche.** Good picks are people who reply to the accounts you admire, and people who recently followed accounts in your niche, because they care about your topic right now.",
             "**Keep a slow, human pace.** Spread follows across the day instead of doing them in bursts, and go even slower on a new account.",
             "**Stop when X tells you to.** If X says you can't follow more accounts right now, pause for the day and come back at a slower pace.",
-            "**Tidy up now and then.** Unfollow accounts that never followed back after a week or two, a few at a time. Following and unfollowing hundreds of people within a day is the kind of churn X's rules warn about.",
+            "**Tidy up now and then.** Unfollow accounts that never followed back after a week or two, a few at a time, and [unfollow inactive Twitter accounts](/features/unfollow-inactive-twitter-accounts) now and then. Following and unfollowing hundreds of people within a day is the kind of churn X's rules warn about.",
           ),
           p("How many follows a day is too many? X does not publish an exact number, and its limits can change without notice. Our guide to the [Twitter follow limit per day](/blog/mass-follow-twitter-limits) explains how X's limits work and how to stay well inside them."),
           p("If following by hand takes too long, a [Twitter auto follow extension](/features/twitter-auto-follow) can do the repetitive part. GrowX follows the newest followers of accounts you choose in your niche. On the free Slow pace it makes about 100 follows a day, 50 to 120 seconds apart, with a 20-minute rest every 10 follows. It slows down after any warning from X, and Alt+Shift+S stops it at once."),
@@ -179,7 +180,7 @@ export const pillarPosts: Post[] = [
         id: "growx",
         heading: "Where does GrowX help?",
         blocks: [
-          p(`GrowX is a browser extension for X that needs ${SOFTWARE_REQUIREMENTS}. It works in your own signed-in x.com session and never asks for your X password. It takes over the repetitive parts of this plan, while the writing, the replies and the judgment stay with you.`),
+          p(`GrowX is a browser extension for X that needs ${SOFTWARE_REQUIREMENTS}. It works in your own signed-in x.com session and never asks for your X password. It takes over the repetitive parts of this plan, while the writing, the replies and the judgment stay with you. To see how it compares by job, read about the [best Chrome extensions for Twitter](/blog/best-chrome-extensions-for-twitter).`),
           ul(
             "**Posts:** the [Twitter scheduler extension](/features/twitter-post-scheduler) queues posts and threads for your best hours, with up to 10 posts waiting on the free plan. Posts go out from your own Chrome, so keep the computer on and Chrome open when they are due.",
             "**Replies:** the [AI Twitter reply generator](/features/twitter-reply-targets) lists fresh posts from your sources, your VIPs and anyone you add, ranked so you can reply early. Replying and liking by hand are free. AI reply drafts are Premium, and GrowX never replies by itself: you read and approve every reply.",

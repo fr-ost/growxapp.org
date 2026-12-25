@@ -239,6 +239,7 @@ export const round4Posts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-17",
+    linksModified: "2026-12-25",
     readMinutes: 6,
     related: ["how-to-increase-twitter-engagement", "twitter-reply-strategy", "follow-for-follow-twitter"],
     sections: [
@@ -273,7 +274,7 @@ export const round4Posts: Post[] = [
             "Stop dropping links and stop engaging out of obligation.",
             "Expect your numbers to dip for a while. That dip shows you your real audience, which is the baseline you can grow from.",
             "Spend the time you saved on replies to bigger accounts in your niche and on better posts.",
-            "Look at **top fans** in your analytics: the people who engaged with you before the pod are the ones worth looking after.",
+            "Look at your [top fans on X](/features/twitter-top-fans): the people who engaged with you before the pod are the ones worth looking after.",
           ),
           p("If X has shown you a warning or you suspect a limit, run the free [shadowban checker](/tools/twitter-shadowban-checker) from a second account and read [how to fix a shadowban](/blog/twitter-shadowban)."),
         ],
@@ -284,7 +285,7 @@ export const round4Posts: Post[] = [
         blocks: [
           ol(
             "**Reply early to bigger accounts in your niche.** A thoughtful reply in the first minutes of a popular post reaches that account's audience. See our [reply strategy](/blog/twitter-reply-strategy).",
-            "**Build real peer circles.** A handful of people in the same niche who genuinely read each other and comment when they have something to add. The difference from a pod is that nobody is obliged and nothing is coordinated.",
+            "**Build real peer circles.** A handful of people in the same niche who genuinely read each other and comment when they have something to add. The difference from a pod is that nobody is obliged and nothing is coordinated. A [Twitter circle generator](/features/twitter-circle-generator) shows who is already in yours.",
             "**Post at your best times** so your real followers see you while they are online.",
             "**Write posts that invite replies**: questions, opinions and specific stories from your own experience.",
             "**Join X Communities** for your topic and contribute there. See our [X Communities guide](/blog/x-communities-guide).",
@@ -308,7 +309,7 @@ export const round4Posts: Post[] = [
         heading: "How GrowX helps you earn real engagement",
         blocks: [
           ul(
-            "The **AI Reply Assistant** lists fresh posts (younger than 120 minutes by default) from your sources, VIPs and anyone you add, ranked by freshness and how fast they take off, so you can reply early. Nothing is sent unless you press the button.",
+            "The **AI Reply Assistant** lists fresh posts (younger than 120 minutes by default) from your sources, VIPs and anyone you add, ranked by freshness and how fast they take off, so you can reply early. On Premium, [AI reply buttons](/features/x-reply-buttons) under posts on X can draft a reply too. Nothing is sent unless you press the button.",
             "**Best time to post** builds a heat map from your own posts and when your followers are active.",
             "**Analytics** show which topics and formats get real engagement, so you write more of what works.",
             "**Top fans** shows who likes and replies to you most: the real peer circle worth looking after.",
@@ -465,6 +466,7 @@ export const round4Posts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-11-29",
+    linksModified: "2026-12-25",
     readMinutes: 7,
     related: ["follow-for-follow-twitter", "twitter-lists-guide", "mass-follow-twitter-limits"],
     sections: [
@@ -490,8 +492,8 @@ export const round4Posts: Post[] = [
             "**Start from a real connection.** An event, a community, your customers. People are more likely to follow back someone they have something in common with.",
             "**Collect handles you are allowed to use**: from public speaker pages, a community's member directory, or handles people gave you themselves.",
             "**Keep it relevant.** Fifty accounts that share your niche beat five hundred random ones.",
-            "**Check a few profiles.** Skip accounts that look inactive or unrelated before you follow.",
-            "**Save the list** as a spreadsheet, a CSV export or a plain text file, one handle per line.",
+            "**Check a few profiles.** Skip accounts that look inactive or unrelated before you follow. Later you can [unfollow accounts that went quiet](/features/unfollow-inactive-twitter-accounts).",
+            "**Save the list** as a spreadsheet, a CSV file or a plain text file, one handle per line. If the people already follow you, you can [export your Twitter followers](/features/export-twitter-followers) instead of typing them.",
           ),
           note("X Lists are a different thing: a way to read a group of accounts without following them. See our [X Lists guide](/blog/twitter-lists-guide)."),
         ],

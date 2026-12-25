@@ -123,7 +123,7 @@ const earnings: { name: string; paid: number; when: string }[] = [
 ];
 
 /** The affiliate questions from /faq, shown on the signed-out page and marked up as FAQPage. */
-const EARN_FAQ = faqGroups.find((g) => g.id === "referrals")?.items.slice(0, 6) ?? [];
+const EARN_FAQ = (faqGroups.find((g) => g.id === "referrals")?.items.slice(0, 6) ?? []).map((f) => ({ ...f, a: f.a.replace("[Earn page](/earn)", "Earn page") }));
 
 /** Signed-out view: what the program is, with the real numbers, and how to start. */
 function EarnIntro() {

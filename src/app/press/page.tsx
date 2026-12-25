@@ -99,6 +99,7 @@ export default function PressPage() {
     },
     { label: "Current version", value: <>{latest.version}, {formatPostDate(latest.date)}. <Link href="/whats-new" className={linkCls}>Release notes</Link></> },
     { label: "Launched", value: site.launchDate ? formatPostDate(site.launchDate) : "", show: !!site.launchDate },
+    { label: "Featured on", value: <>Product Hunt. See the <Link href="/featured" className={linkCls}>GrowX launch and badge</Link>.</> },
     { label: "Platforms", value: `${PLATFORM_LINE}. The browser must be running for scheduled posts and the autopilot.` },
     { label: "Languages", value: `${LANGUAGES.length} languages in the extension: ${LANGUAGES.map((l) => l.english).join(", ")}. It picks the browser's language.` },
     { label: "Main features", value: "Smart auto follow, List follow, Auto follow back, New follower DM, a post and thread scheduler, the GrowX AI writer, the AI Reply Assistant, analytics with a Growth Score and Audience, an unfollower tracker and cleanup, plus All Tools: eleven tools for watching accounts, mentions, exports, follower cleanup, deleting old posts, X Lists, bookmarks and giveaways." },

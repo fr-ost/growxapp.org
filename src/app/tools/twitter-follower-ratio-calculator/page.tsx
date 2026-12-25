@@ -44,9 +44,15 @@ export default function Page() {
       </ul>
       <h2 className="h-rule">Improve your ratio with GrowX</h2>
       <p>
-        GrowX&apos;s <Link href="/features/twitter-unfollow-tool">unfollow tool</Link> finds accounts that don&apos;t follow you back or went quiet so
-        you can review and unfollow them at a safe pace, and its <Link href="/features/twitter-auto-follow">smart auto follow</Link> targets people
+        GrowX&apos;s <Link href="/features/twitter-unfollow-tool">unfollow tool</Link> finds accounts that don&apos;t follow you back so you can
+        review and unfollow them at a safe pace. It can also{" "}
+        <Link href="/features/unfollow-inactive-twitter-accounts">unfollow inactive Twitter accounts</Link>, the ones that stopped posting. Its <Link href="/features/twitter-auto-follow">smart auto follow</Link> targets people
         likely to follow back, and rests whenever X refuses a follow instead of hammering the button.
+      </p>
+      <p>
+        Bots in your follower count make the ratio look better than it is. You can{" "}
+        <Link href="/features/remove-twitter-followers">remove bot followers</Link> without blocking them. To raise the followers side with
+        real people, follow a <Link href="/blog/twitter-growth-plan">week-by-week Twitter growth plan</Link>.
       </p>
     </ToolPage>
   );
