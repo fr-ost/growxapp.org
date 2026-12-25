@@ -30,6 +30,7 @@ export const dynamic = "force-static";
 const TOP_GUIDES = [
   "how-to-grow-on-x",
   "how-to-get-more-followers-on-twitter",
+  "twitter-growth-hacks",
   "how-to-schedule-tweets",
   "mass-follow-twitter-limits",
   "auto-follow-back-twitter",

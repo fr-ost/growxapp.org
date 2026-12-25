@@ -301,7 +301,7 @@ export const round4Posts: Post[] = [
             "**Peer circle**: a few people in your niche who read each other because they want to, reply when they have something to add and say nothing when they don't.",
             "**Pod**: a group where you must like or reply to every link, often within minutes, whatever the post says and whoever wrote it.",
           ),
-          p("A peer circle makes your feed better and your replies more honest. A pod turns engagement into a chore and your numbers into noise. If a group asks you to engage on a schedule, treat it as a pod."),
+          p("A peer circle makes your feed better and your replies more honest. A pod turns engagement into a chore and your numbers into noise. If a group asks you to engage on a schedule, treat it as a pod. Pods are one of ten [Twitter growth hacks to stop using](/blog/twitter-growth-hacks)."),
         ],
       },
       {

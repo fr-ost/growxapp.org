@@ -16,7 +16,7 @@ describe("/llms.txt", () => {
     for (const t of pricingTiers.filter((x) => x.priceCents)) expect(text).toContain(t.priceLabel);
     const guides = text.split("## Top guides")[1].trim().split("\n").filter((l) => l.startsWith("- ["));
     expect(guides.length).toBeGreaterThan(5);
-    expect(guides.length).toBeLessThanOrEqual(10);
+    expect(guides.length).toBeLessThanOrEqual(12);
     expect(text).not.toMatch(/[–—]/);
   });
 });

@@ -35,6 +35,7 @@ export const KEYWORD_LINKS: readonly { href: string; phrases: readonly string[] 
   { href: "/tools/twitter-shadowban-checker", phrases: ["Twitter shadowban checker", "X shadowban checker", "shadowban checker", "Twitter shadowban test", "shadowban test"] },
   // Guides
   { href: "/blog/twitter-reply-strategy", phrases: ["reply guy strategy", "get followers by replying", "reply guy"] },
+  { href: "/blog/twitter-growth-hacks", phrases: ["Twitter growth hacks", "Twitter growth hack", "growth hacks"] },
   { href: "/blog/how-to-grow-on-x", phrases: ["how to grow on X", "grow your X account", "grow on X"] },
   { href: "/blog/how-to-get-more-followers-on-twitter", phrases: ["how to get more followers on Twitter", "get more followers on Twitter", "get more followers on X", "get more followers"] },
   { href: "/blog/best-time-to-post-on-twitter", phrases: ["best time to post on Twitter", "best time to tweet"] },

@@ -147,7 +147,7 @@ export const pillarPosts: Post[] = [
         id: "grow-fast",
         heading: "How to grow on X fast without shortcuts",
         blocks: [
-          p("Everyone wants to know how to grow on X fast. The honest answer is that the fastest route that lasts is the basics, done every day: a profile that turns visits into follows, and most of your time spent on good replies. Shortcuts tend to cost more than they give."),
+          p("Everyone wants to know how to grow on X fast. The honest answer is that the fastest route that lasts is the basics, done every day: a profile that turns visits into follows, and most of your time spent on good replies. Shortcuts tend to cost more than they give; our verdict on 20 [Twitter growth hacks](/blog/twitter-growth-hacks) says which ones are worth a test."),
           ul(
             "**Buying followers.** Bought accounts don't read or engage, X can remove them, and they make your real engagement look weak to the people who visit your profile.",
             "**Follow-for-follow trades and like groups.** They fill your numbers with people who don't care about your topic, and coordinated activity can break X's rules.",

@@ -104,3 +104,4 @@ position here. "-" means not in the data yet.
 | 36 | twitter circle generator | - | - | - | - |
 | 37 | twitter auto follow back | - | - | - | - |
 | 38 | twitter auto dm | - | - | - | - |
+| 39 | twitter growth hacks | twitter growth hack, growth hacking twitter, twitter growth hacking | /blog/twitter-growth-hacks | New post (25 Dec 2026) | (new; Google showed /blog) | Twitter Growth Hacks in 2026: What Works, What Backfires \| GrowX |

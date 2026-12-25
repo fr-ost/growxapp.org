@@ -103,7 +103,7 @@ export const strategyPosts: Post[] = [
             "Stuffing posts with unrelated or trending hashtags to borrow attention.",
             "Buying engagement or joining groups that trade likes and reposts.",
           ),
-          p("You do not need to know the exact cost of each one to avoid them. These are the patterns spam filters exist to catch."),
+          p("You do not need to know the exact cost of each one to avoid them. These are the patterns spam filters exist to catch. Our list of [growth hacks that still work](/blog/twitter-growth-hacks) shows what to do instead."),
         ],
       },
       {
@@ -323,6 +323,7 @@ export const strategyPosts: Post[] = [
             "**Misleading claims or made-up numbers.** If a post goes viral for being wrong, everyone will tell you.",
             "**Hashtag stuffing.** One or two relevant tags at most.",
           ),
+          p("For more tricks to skip, and ten that are worth a test, see our verdict on 20 [Twitter growth hacks](/blog/twitter-growth-hacks)."),
         ],
       },
       {

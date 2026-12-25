@@ -31,6 +31,37 @@ const Queen = ({ c, shade }: { c: string; shade: string }) => (
 );
 
 export const growCovers: Covers = {
+  "twitter-growth-hacks": {
+    bg: C.orange,
+    alt: "a white rabbit peeking out of a black top hat, next to a magic wand with a star on its tip",
+    art: (
+      <>
+        <Fill d={raysD(132, 60, 12)} c={C.amber} o={0.45} />
+        <Box x={-20} y={122} w={360} h={110} c={C.wine} />
+        <Box x={-20} y={122} w={360} h={7} c={C.red} />
+        <Oval x={134} y={126} rx={66} ry={6} c={C.ink} o={0.35} />
+        <Oval x={113} y={6} rx={10} ry={33} c={C.white} t="rotate(-9 113 6)" />
+        <Oval x={113} y={8} rx={5} ry={24} c={C.rose} t="rotate(-9 113 8)" />
+        <Oval x={148} y={4} rx={10} ry={33} c={C.white} t="rotate(10 148 4)" />
+        <Oval x={148} y={6} rx={5} ry={24} c={C.rose} t="rotate(10 148 6)" />
+        <Oval x={132} y={70} rx={62} ry={11} c={C.plum} />
+        <Dot x={131} y={52} r={27} c={C.white} />
+        <Dot x={121} y={48} r={3.4} c={C.ink} />
+        <Dot x={141} y={48} r={3.4} c={C.ink} />
+        <Fill d="M127 56h8l-4 5Z" c={C.coral} />
+        <Line d="M112 57l-13 -3M112 61l-13 2M150 57l13 -3M150 61l13 2" c={C.steel} w={2} />
+        <Fill d="M70 70A62 11 0 0 0 194 70L190 76H176L170 122Q132 130 94 122L88 76H74Z" c={C.night} />
+        <Fill d="M89.5 88Q132 97 174.5 88L173 101Q132 110 91 101Z" c={C.red} />
+        <At x={246} y={70} deg={28}>
+          <Box x={-4.5} y={-26} w={9} h={78} r={4.5} c={C.ink} />
+          <Box x={-4.5} y={42} w={9} h={12} r={4.5} c={C.white} />
+          <Fill d={starD(0, -36, 20)} c={C.sun} />
+        </At>
+        <Fill d={sparkleD(216, 18, 9) + sparkleD(300, 40, 11) + sparkleD(228, -14, 6) + sparkleD(52, 22, 9) + sparkleD(74, -12, 6)} c={C.white} />
+      </>
+    ),
+  },
+
   "how-to-grow-on-x": {
     bg: C.mint,
     alt: "a red watering can pouring water over a row of three plants, each one taller than the last",
