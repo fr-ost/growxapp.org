@@ -266,7 +266,7 @@ for (const l of links) {
   await p.click('button:has-text("Start the test")');
   ok(
     "shadowban checker: builds the X links for the username",
-    (await p.locator('a[href="https://x.com/search?q=from%3Agrowx_app&src=typed_query&f=live"]').count()) === 1 && (await p.locator('a[href="https://x.com/growx_app"]').count()) === 1 && p.url().includes("?u=growx_app"),
+    (await p.locator('a[href="https://x.com/search?q=from%3Agrowx_app&src=typed_query&f=live"]').count()) === 1 && (await p.locator('[data-testid="sb-checks"] a[href="https://x.com/growx_app"]').count()) === 1 && p.url().includes("?u=growx_app"),
   );
   for (const id of ["status", "suggest", "search", "replies", "notices"]) await sbPick(id, "ok");
   ok("shadowban checker: all normal reads as no shadowban", (await p.locator('[data-testid="sb-result"]').getAttribute("data-level")) === "clear");
