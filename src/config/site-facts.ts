@@ -1,4 +1,4 @@
-import { BROWSERS, EDGE_STORE_URL, HAS_EDGE } from "@/config/browsers";
+import { BROWSERS, EDGE_SOON, EDGE_STORE_URL, EDGE_VERSION, HAS_EDGE, edgeSoon, onEdge } from "@/config/browsers";
 import { CWS_URL } from "@/lib/cws";
 import { BASE_X_ACCOUNT_SLOTS, TRIAL_DAYS, X_ACCOUNT_SLOT_PRICE_LABEL, YEARLY_PER_MONTH, getTier, yearlySavings } from "@/config/pricing";
 import { MAX_PURCHASED_X_ACCOUNT_SLOTS } from "@/config/x-account-slots";
@@ -24,8 +24,38 @@ export const MIN_CHROME_VERSION = 116;
 /** The Chrome Web Store listing URL and every UTM link are built in src/lib/cws.ts (CWS_URL, cwsUrl). */
 export { CWS_URL };
 
-/** The Edge Add-ons listing (empty until it is live) and "Chrome" or "Chrome and Microsoft Edge": see browsers.ts. */
-export { BROWSERS, EDGE_STORE_URL, HAS_EDGE };
+/** The Edge Add-ons listing, the version live there and "Chrome" or "Chrome and Microsoft Edge": see browsers.ts. */
+export { BROWSERS, EDGE_SOON, EDGE_STORE_URL, EDGE_VERSION, HAS_EDGE, edgeSoon, onEdge };
+
+/** How many languages GrowX AI writes posts and replies in (since 2.6.4). The list is AI_LANGUAGES in src/content/ai-languages.ts. */
+export const AI_LANGUAGE_COUNT = 54;
+/** How many languages the 52 post templates come in (since 2.6.4): TEMPLATE_LANGUAGES in src/content/ai-languages.ts. */
+export const TEMPLATE_LANGUAGE_COUNT = 22;
+
+/**
+ * The version each newer feature arrived in, as in the release notes (src/content/releases.ts, a test compares them), with
+ * its name for a sentence. Pages take their `since` from here, so a feature that Edge does not have yet is handled the
+ * same way everywhere. Oldest first.
+ */
+export const FEATURE_VERSIONS = {
+  allTools: { since: "2.6.0", name: "All Tools" },
+  openAi: { since: "2.6.1", name: "OpenAI with your own API key" },
+  newFollowerDm: { since: "2.6.2", name: "New follower DM" },
+  autoFollowBack: { since: "2.6.3", name: "Auto follow back" },
+  aiLanguages: { since: "2.6.4", name: `GrowX AI in ${AI_LANGUAGE_COUNT} languages` },
+  writeLikeMe: { since: "2.6.4", name: "Write like me" },
+  templateLanguages: { since: "2.6.4", name: `post templates in ${TEMPLATE_LANGUAGE_COUNT} languages` },
+} as const satisfies Record<string, { since: string; name: string }>;
+export type FeatureVersionKey = keyof typeof FEATURE_VERSIONS;
+
+/** "In Microsoft Edge, New follower DM and Auto follow back come with the next update." Empty when Edge has them all. */
+export function edgePendingLine(keys: readonly FeatureVersionKey[] = Object.keys(FEATURE_VERSIONS) as FeatureVersionKey[]): string {
+  const names = keys.filter((k) => edgeSoon(FEATURE_VERSIONS[k].since)).map((k) => FEATURE_VERSIONS[k].name);
+  if (!names.length) return "";
+  const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
+  return `In Microsoft Edge, ${list} ${names.length > 1 || names[0].startsWith("post templates") ? "come" : "comes"} with the next update.`;
+}
+const EDGE_PENDING = edgePendingLine();
 
 /** schema.org operatingSystem. */
 export const OPERATING_SYSTEM = HAS_EDGE ? "Chrome, Microsoft Edge" : "Chrome";
@@ -36,7 +66,7 @@ export const SOFTWARE_REQUIREMENTS = HAS_EDGE
 
 /** The answer to "Which browsers does GrowX work on?" (FAQ, /features). Inline links render on the page; JSON-LD gets plain text. */
 export const BROWSER_SUPPORT_ANSWER = HAS_EDGE
-  ? `GrowX works in desktop Chrome ${MIN_CHROME_VERSION} or newer and in Microsoft Edge. It runs on Windows, macOS and Linux, and Chrome also on ChromeOS. Install it from the [Chrome Web Store](${CWS_URL}) or from [Microsoft Edge Add-ons](${EDGE_STORE_URL}). There is no mobile app, although the website dashboard has phone and tablet layouts.`
+  ? `GrowX works in desktop Chrome ${MIN_CHROME_VERSION} or newer and in Microsoft Edge. It runs on Windows, macOS and Linux, and Chrome also on ChromeOS. Install it from the [Chrome Web Store](${CWS_URL}) or from [Microsoft Edge Add-ons](${EDGE_STORE_URL}). ${EDGE_PENDING ? `${EDGE_PENDING} ` : ""}There is no mobile app, although the website dashboard has phone and tablet layouts.`
   : `GrowX is an extension for desktop Chrome ${MIN_CHROME_VERSION} or newer on Windows, macOS, Linux and ChromeOS. Other Chromium browsers may install Chrome extensions, but only Chrome is supported. There is no mobile app, although the website dashboard has phone and tablet layouts.`;
 
 /** The short browser badge in the site footer, next to the version. */
@@ -49,6 +79,9 @@ export const BROWSER_REQUIREMENT_LINE = HAS_EDGE ? `Chrome ${MIN_CHROME_VERSION}
 export const PLATFORM_LINE = HAS_EDGE
   ? `Desktop Chrome ${MIN_CHROME_VERSION} or newer and Microsoft Edge, on Windows, macOS and Linux (Chrome also on ChromeOS)`
   : `Desktop Chrome ${MIN_CHROME_VERSION} or newer, on Windows, macOS, Linux and ChromeOS`;
+
+/** Where to install GrowX, for a sentence. */
+export const INSTALL_FROM = HAS_EDGE ? "the Chrome Web Store or Microsoft Edge Add-ons" : "the Chrome Web Store";
 
 /** "Chrome extension" or "browser extension", for sentences that name the extension. */
 export const EXTENSION_KIND = HAS_EDGE ? "browser extension" : "Chrome extension";
@@ -85,11 +118,6 @@ export const LANGUAGES: { code: string; native: string; english: string }[] = [
 /** How many languages the extension interface is available in. Say it as "The extension is available in 21 languages". */
 export const APP_LANGUAGE_COUNT = LANGUAGES.length;
 export const APP_LANGUAGES_LINE = `The extension is available in ${APP_LANGUAGE_COUNT} languages`;
-
-/** How many languages GrowX AI writes posts and replies in (since 2.6.4). The list is AI_LANGUAGES in src/content/ai-languages.ts. */
-export const AI_LANGUAGE_COUNT = 54;
-/** How many languages the 52 post templates come in (since 2.6.4): TEMPLATE_LANGUAGES in src/content/ai-languages.ts. */
-export const TEMPLATE_LANGUAGE_COUNT = 22;
 
 /* Prices, trial and X account slots (values in pricing.ts and x-account-slots.ts). */
 export { BASE_X_ACCOUNT_SLOTS, MAX_PURCHASED_X_ACCOUNT_SLOTS, TRIAL_DAYS, X_ACCOUNT_SLOT_PRICE_LABEL };

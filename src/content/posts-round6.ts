@@ -1,4 +1,4 @@
-import { BASE_X_ACCOUNT_SLOTS, PRICES } from "@/config/site-facts";
+import { BASE_X_ACCOUNT_SLOTS, FEATURE_VERSIONS, PRICES } from "@/config/site-facts";
 import type { Block, Post } from "./posts";
 
 /**
@@ -21,6 +21,7 @@ const CB_PRICING = "https://circleboom.com/twitter-management-tool/plans-and-pri
 export const round6Posts: Post[] = [
   {
     slug: "auto-dm-new-followers-twitter",
+    since: FEATURE_VERSIONS.newFollowerDm.since,
     seoTitle: "How to Auto DM New Followers on Twitter (X)",
     title: "How to Auto DM New Followers on Twitter (X) Without Looking Like Spam",
     description:
@@ -171,6 +172,7 @@ export const round6Posts: Post[] = [
   },
   {
     slug: "auto-follow-back-twitter",
+    since: FEATURE_VERSIONS.autoFollowBack.since,
     seoTitle: "How to Auto Follow Back on Twitter (X)",
     title: "How to Auto Follow Back on Twitter (X), and When You Should Not",
     description:

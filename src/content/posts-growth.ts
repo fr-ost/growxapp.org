@@ -1,4 +1,4 @@
-import { MIN_CHROME_VERSION } from "@/config/site-facts";
+import { SOFTWARE_REQUIREMENTS } from "@/config/site-facts";
 import type { Block, Post } from "./posts";
 import { byCard } from "@/config/payment-copy";
 
@@ -403,7 +403,7 @@ export const growthPosts: Post[] = [
         heading: "8. Honest limits",
         blocks: [
           ul(
-            `GrowX is a **Chrome extension** for desktop Chrome (version ${MIN_CHROME_VERSION} or later); it is not a mobile app.`,
+            `GrowX is a **browser extension** that needs ${SOFTWARE_REQUIREMENTS}; it is not a mobile app.`,
             "It works while Chrome is running and you are signed in to X. A scheduled post that is more than 6 hours late because your computer was off is not posted by itself; it waits as \"missed\".",
             "GrowX AI needs a recent desktop Chrome with enough memory and disk space, or your own OpenAI key. Without either, the AI buttons fall back to templates and the plain thread splitter.",
             "It helps you write, but it does not replace having something worth saying.",
@@ -456,7 +456,7 @@ export const growthPosts: Post[] = [
     faq: [
       qa("Is GrowX free?", "Yes. The free plan includes the Slow pace (about 100 follows a day), core filters, the scheduler with up to 10 queued posts, analytics for your latest 30 posts, 7 days of follower history and cleanup of up to 200 per run. You can try every Premium feature free for 14 days without a credit card."),
       qa("Does GrowX need my X password?", "No. It works in your own signed-in x.com session and does not use X OAuth or store your X login."),
-      qa("Does GrowX work on mobile?", `No. It is an extension for desktop Chrome (version ${MIN_CHROME_VERSION} or later) on Windows, macOS, Linux and ChromeOS.`),
+      qa("Does GrowX work on mobile?", `No. It is a browser extension for computers. It needs ${SOFTWARE_REQUIREMENTS}.`),
       qa("How is GrowX different from a simple auto follow script?", "A simple script usually only follows. GrowX is a full X growth tool: its smart auto follow chooses who to follow with sources, filters and a follow-back score and follows at a human pace with caps and stops, and it also includes a post scheduler, an on-device AI writer (Premium), post analytics, an unfollower tracker, an AI Reply Assistant and cleanup tools."),
       qa("Does the AI writer send my drafts to a server?", "Not by default. GrowX AI (Premium) runs on your computer using the AI model built into Chrome, with no API key. If you pick OpenAI with your own key, your requests go to OpenAI. Nothing is sent to GrowX either way. If your Chrome cannot run the model and you have no key, the AI buttons fall back to templates and the plain thread splitter."),
     ],

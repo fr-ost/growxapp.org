@@ -4,6 +4,7 @@ import { BorderBeam } from "@/components/motion/border-beam";
 import { GrowthLine } from "@/components/motion/growth-line";
 import { stagger } from "@/components/motion/stagger";
 import { CwsButton } from "@/components/cws-link";
+import { EdgeNote } from "@/components/edge-note";
 import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/primitives";
 
@@ -16,6 +17,7 @@ export function CtaBand({
   title = "Start growing on X today.",
   body = "Install GrowX for free and create your account in under a minute. Try every Premium feature for 14 days: no credit card, no commitment.",
   signup = true,
+  since,
 }: {
   /** The page, for the store link's UTM tag (see src/lib/cws.ts campaignFor). */
   campaign: string;
@@ -23,6 +25,8 @@ export function CtaBand({
   body?: string;
   /** False leaves only the store button (the ad landing page). */
   signup?: boolean;
+  /** The version of the feature the page is about, when it is newer than most (see EdgeNote). */
+  since?: string;
 }) {
   return (
     <section className="py-16 sm:py-24">
@@ -42,8 +46,8 @@ export function CtaBand({
             <p className="reveal mx-auto mt-5 max-w-xl text-lg text-white/75 [text-wrap:pretty]" style={stagger(1)}>
               {body}
             </p>
-            <div className="reveal mt-9 flex flex-col justify-center gap-3 sm:flex-row" style={stagger(2)}>
-              <CwsButton campaign={campaign} content="end-cta" size="lg" data-magnetic="6">
+            <div className="reveal mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap" style={stagger(2)}>
+              <CwsButton campaign={campaign} content="end-cta" since={since} size="lg" data-magnetic="6">
                 <IconChrome size={20} /> Add to Chrome, free
               </CwsButton>
               {signup ? (
@@ -52,6 +56,7 @@ export function CtaBand({
                 </LinkButton>
               ) : null}
             </div>
+            <EdgeNote since={since} tone="ink" className="mt-4 justify-center" />
           </div>
         </div>
       </Container>

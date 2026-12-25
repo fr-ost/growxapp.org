@@ -1,4 +1,4 @@
-import { MIN_CHROME_VERSION, PRICES } from "@/config/site-facts";
+import { SOFTWARE_REQUIREMENTS, PRICES } from "@/config/site-facts";
 import type { Block, Post } from "./posts";
 import { byCard } from "@/config/payment-copy";
 
@@ -695,7 +695,7 @@ export const round5Posts: Post[] = [
         id: "setup",
         heading: "Setting up GrowX in Chrome",
         blocks: [
-          p(`GrowX needs desktop Chrome ${MIN_CHROME_VERSION} or later on Windows, macOS, Linux or ChromeOS; it isn't a mobile app. It works inside your signed-in x.com session, never asks for your X password and doesn't use X's OAuth app access. Your settings, queue, history and analytics stay in Chrome's storage on your computer, and optional anonymous usage statistics can be switched off. The extension is available in 21 languages.`),
+          p(`GrowX needs ${SOFTWARE_REQUIREMENTS}; it isn't a mobile app. It works inside your signed-in x.com session, never asks for your X password and doesn't use X's OAuth app access. Your settings, queue, history and analytics stay in Chrome's storage on your computer, and optional anonymous usage statistics can be switched off. The extension is available in 21 languages.`),
           p("After installing, open x.com in the same Chrome profile and finish the setup wizard. Then add a few source accounts in your niche, set your queue slots and choose a pace. " + TRY),
         ],
       },
@@ -703,7 +703,7 @@ export const round5Posts: Post[] = [
     faq: [
       { q: "What is the best Chrome extension for growing on Twitter?", a: "It depends on the job. For growth, look for paced following with good targeting, scheduling, analytics and cleanup in one place. That is what GrowX does, and since we make it, judge it with the same checks as any other tool. For writing help or focus, pick a tool built for that job." },
       { q: "Are Twitter Chrome extensions safe?", a: "Many are, but check the permissions, the developer, the update history and where data is stored, and never type your X password into an extension. No tool can promise zero risk on X." },
-      { q: "Does GrowX work on the X mobile app?", a: `No. GrowX is a Chrome extension for desktop Chrome ${MIN_CHROME_VERSION} or later on Windows, macOS, Linux and ChromeOS.` },
+      { q: "Does GrowX work on the X mobile app?", a: `No. GrowX is a browser extension for computers. It needs ${SOFTWARE_REQUIREMENTS}.` },
       { q: "Can I use GrowX with other X extensions?", a: "Yes, but don't run two tools that follow or unfollow automatically at the same time, and let only one tool publish a given post." },
     ],
   },

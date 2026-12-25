@@ -19,8 +19,10 @@ built pages on purpose. To change them, change billing and the database first, t
 
 ## Microsoft Edge
 
-The Edge listing is not live yet, so nothing about Edge shows. When it is live, paste the listing URL into
-`EDGE_STORE_URL_DEFAULT` in `src/config/browsers.ts` (or set `NEXT_PUBLIC_EDGE_STORE_URL` in Vercel) and redeploy. Then:
+The Edge listing is live since December 2026. Its URL and the version live there are `EDGE_STORE_URL_DEFAULT` and
+`EDGE_VERSION` in `src/config/browsers.ts`. **When Microsoft publishes a new version, change `EDGE_VERSION` and
+redeploy.** Pages about a newer feature (their `since`, from `FEATURE_VERSIONS` in `src/config/site-facts.ts`) show only
+the Chrome button and "Coming to Microsoft Edge with the next update." until then. With the listing set:
 
 - every "Add to Chrome" button gets an "Add to Edge" button with the same UTM pattern, and Edge visitors see Edge first;
 - the copy, the FAQ "Which browsers does GrowX work on?", the JSON-LD (operatingSystem, sameAs, downloadUrl) and

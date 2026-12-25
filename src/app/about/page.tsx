@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CtaBand } from "@/components/home/cta-band";
 import styles from "@/components/conversion/about.module.css";
-import { IconArrowRight, IconChrome, IconLock, IconShield, IconStar, IconTarget } from "@/components/icons";
+import { IconArrowRight, IconChrome, IconEdge, IconLock, IconShield, IconStar, IconTarget } from "@/components/icons";
 import { JsonLd, ORG_ID, breadcrumbLd, webPageLd } from "@/components/json-ld";
 import { LastUpdated, dateModifiedFor } from "@/components/last-updated";
 import { BorderBeam } from "@/components/motion/border-beam";
@@ -10,13 +10,13 @@ import { stagger } from "@/components/motion/stagger";
 import { ExternalButton, LinkButton } from "@/components/ui/button";
 import { Container, IconBubble, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { site } from "@/config/site";
-import { CURRENT_VERSION, TRIAL_DAYS } from "@/config/site-facts";
+import { BROWSERS, CURRENT_VERSION, HAS_EDGE, SOFTWARE_REQUIREMENTS, TRIAL_DAYS } from "@/config/site-facts";
 import { pageMetadata } from "@/lib/seo";
-import { CwsLink } from "@/components/cws-link";
+import { CwsLink, EdgeLink } from "@/components/cws-link";
 
 export const metadata = pageMetadata({
   title: "About GrowX: The X (Twitter) Growth Tool",
-  description: "GrowX is an independent X (Twitter) growth tool for Chrome by Shahriar Ahmed: safety-first pacing, private by design and honest claims, free to start.",
+  description: `GrowX is an independent X (Twitter) growth tool for ${BROWSERS} by ${site.author}: safe pacing, private by design, free to start.`,
   path: "/about",
   defaultImage: false,
   keywords: ["about GrowX", "GrowX developer", "Shahriar Ahmed", "X growth Chrome extension developer"],
@@ -35,11 +35,11 @@ export default function AboutPage() {
       <JsonLd
         data={[
           breadcrumbLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }]),
-          webPageLd({ path: "/about", type: "AboutPage", name: "About GrowX", description: `GrowX is an independent X (Twitter) growth tool for Chrome by ${site.author}.`, about: false, extra: { mainEntity: { "@id": ORG_ID }, ...dateModifiedFor("/about") } }),
+          webPageLd({ path: "/about", type: "AboutPage", name: "About GrowX", description: `GrowX is an independent X (Twitter) growth tool for ${BROWSERS} by ${site.author}.`, about: false, extra: { mainEntity: { "@id": ORG_ID }, ...dateModifiedFor("/about") } }),
         ]}
       />
       <PageHero eyebrow="About" title={<>Growth tools built for <span className="text-gradient">careful</span> people.</>}>
-        <p>{site.definition} It is independent, designed and developed by {site.author}.</p>
+        <p>{site.definition} It is independent, designed and developed by {site.author}. It runs in {SOFTWARE_REQUIREMENTS}.</p>
         <p className="mt-3 text-base">{site.disambiguation}</p>
         <LastUpdated path="/about" />
       </PageHero>
@@ -157,6 +157,14 @@ export default function AboutPage() {
                   <IconArrowRight size={15} className="nudge" />
                 </CwsLink>
               </li>
+              {HAS_EDGE ? (
+                <li>
+                  <EdgeLink campaign="about" content="inline-cta" className="inline-flex items-center gap-2">
+                    <IconEdge size={16} /> <span className="link-draw">Microsoft Edge Add-ons</span>
+                    <IconArrowRight size={15} className="nudge" />
+                  </EdgeLink>
+                </li>
+              ) : null}
             </ul>
           </div>
         </Container>

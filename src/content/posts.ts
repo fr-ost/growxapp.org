@@ -40,10 +40,15 @@ export interface Post {
   related: string[];
   /** Optional questions and answers, rendered after the sections and as FAQPage structured data. */
   faq?: { q: string; a: string }[];
+  /** The version of the GrowX feature this post is about, when Edge may not have it yet (FEATURE_VERSIONS in site-facts.ts). */
+  since?: string;
+  /** Newer GrowX features the post mentions; the call to action says which of them Edge does not have yet. */
+  newer?: FeatureVersionKey[];
   /** Optional "Key takeaways" box (3 or 4 short bullets) shown above the first section. Inline syntax as in text. */
   takeaways?: string[];
 }
 
+import type { FeatureVersionKey } from "@/config/site-facts";
 import { brandPosts } from "./posts-brand";
 import { comparePosts } from "./posts-compare";
 import { round4Posts } from "./posts-round4";

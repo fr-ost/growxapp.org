@@ -1,3 +1,4 @@
+import { FEATURE_VERSIONS } from "@/config/site-facts";
 import type { JobPage } from "../feature-types";
 
 /**
@@ -7,6 +8,7 @@ import type { JobPage } from "../feature-types";
  */
 export const page: JobPage = {
   slug: "delete-old-tweets",
+  since: FEATURE_VERSIONS.allTools.since,
   group: "cleanup",
   parent: "twitter-toolkit",
   nav: "Delete old tweets",

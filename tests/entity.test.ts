@@ -1,6 +1,6 @@
 import { TWITTER_HANDLES } from "@/lib/seo";
 import { describe, expect, it } from "vitest";
-import { BROWSERS, HAS_EDGE, SOURCEFORGE_URL } from "@/config/site-facts";
+import { BROWSERS, EDGE_STORE_URL, HAS_EDGE, SOURCEFORGE_URL } from "@/config/site-facts";
 import { founderLd, organizationLd, ORG_ID, PERSON_ID, softwareLd, softwareOffers, sameAsLinks } from "@/components/json-ld";
 import { pricingTiers } from "@/config/pricing";
 import { site } from "@/config/site";
@@ -10,7 +10,7 @@ import { CWS_URL } from "@/lib/cws";
 describe("one GrowX entity, described the same way everywhere", () => {
   it("has one canonical definition", () => {
     expect(site.definition).toBe(
-      "GrowX is a Chrome extension for X (Twitter) that grows your account with safe auto follow, a post scheduler, on-device AI writing and replies, analytics, and an unfollower tracker. It is free to start.",
+      "GrowX is a Chrome and Microsoft Edge extension for X (Twitter) that grows your account with safe auto follow, a post scheduler, on-device AI writing and replies, analytics, and an unfollower tracker. It is free to start.",
     );
     expect(organizationLd.description).toBe(site.definition);
     expect(softwareLd.description).toBe(site.definition);
@@ -44,9 +44,9 @@ describe("one GrowX entity, described the same way everywhere", () => {
     expect(softwareLd.name).toBe("GrowX");
     expect(softwareLd.alternateName).toBe("GrowX: The Ultimate X (Twitter) Growth Tool");
     expect(softwareLd.applicationCategory).toBe("BrowserApplication");
-    expect(softwareLd.operatingSystem).toBe("Chrome");
-    expect(softwareLd.installUrl).toBe(CWS_URL);
-    expect(softwareLd.downloadUrl).toBe(CWS_URL);
+    expect(softwareLd.operatingSystem).toBe("Chrome, Microsoft Edge");
+    expect(softwareLd.installUrl).toEqual([CWS_URL, EDGE_STORE_URL]);
+    expect(softwareLd.downloadUrl).toEqual([CWS_URL, EDGE_STORE_URL]);
     expect(softwareLd.softwareVersion).toBe(CURRENT_VERSION);
     expect(softwareLd.publisher).toEqual({ "@id": ORG_ID });
     expect(softwareLd.author).toEqual({ "@id": PERSON_ID });
@@ -64,7 +64,7 @@ describe("one GrowX entity, described the same way everywhere", () => {
 describe("brand signals (SEO gap fix, Task 5)", () => {
   it("the disambiguation line, word for word", () => {
     expect(site.disambiguation).toBe(
-      "GrowX (growxapp.org) is the Chrome extension for X made by Shahriar Ahmed. It is not connected to other products or companies named GrowX.",
+      "GrowX (growxapp.org) is the Chrome and Microsoft Edge extension for X made by Shahriar Ahmed. It is not connected to other products or companies named GrowX.",
     );
   });
   it("sameAs carries the store listing plus only the profile slots that are filled", () => {

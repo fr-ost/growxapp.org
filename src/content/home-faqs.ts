@@ -1,10 +1,10 @@
-import { PRICES } from "@/config/site-facts";
+import { BROWSERS, PRICES } from "@/config/site-facts";
 import { TRIAL_DAYS } from "@/config/pricing";
 import { byCard } from "@/config/payment-copy";
 
 /** The home page FAQ: shown by HomeView and marked up as FAQPage JSON-LD by the page (src/app/page.tsx). */
 export const faqs = [
-  { q: "What is GrowX?", a: "GrowX is a Chrome extension that brings the main X (Twitter) growth jobs into one place: smart auto follow, a post and thread scheduler, the GrowX AI writer, post analytics, an unfollower tracker, an AI Reply Assistant and cleanup tools." },
+  { q: "What is GrowX?", a: `GrowX is an extension for ${BROWSERS} that brings the main X (Twitter) growth jobs into one place: smart auto follow, a post and thread scheduler, the GrowX AI writer, post analytics, an unfollower tracker, an AI Reply Assistant and cleanup tools.` },
   { q: "Is GrowX free?", a: `Yes. The free plan includes auto follow at the Slow pace (about 100 a day, free forever), core filters, scheduling (up to 10 posts waiting), analytics for your latest 30 posts, who followed back, your Growth Score, 7 days of follower history, fresh posts to reply to and the cleanup scan. You can try every Premium feature free for ${TRIAL_DAYS} days, with no credit card.` },
   { q: "Do I need to give GrowX my X password?", a: "No. GrowX works through the x.com session that is already signed in to your Chrome browser. It never asks for or stores your X password and does not use X OAuth." },
   { q: "Is it safe for my X account?", a: "No tool can promise zero risk; X makes its own decisions. GrowX is built to behave like a careful person: random delays, breaks, hourly and daily caps, optional active hours and warm-up, a posting cap, and an automatic slow-down or stop whenever X shows a warning." },

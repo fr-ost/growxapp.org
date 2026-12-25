@@ -10,19 +10,19 @@ import { stagger } from "@/components/motion/stagger";
 import { StepRail } from "@/components/motion/step-rail";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { pageMetadata } from "@/lib/seo";
-import { CURRENT_VERSION } from "@/content/releases";
+import { BROWSERS, CURRENT_VERSION, EXTENSION_KIND, INSTALL_FROM, SOFTWARE_REQUIREMENTS } from "@/config/site-facts";
 
 export const metadata = pageMetadata({
   title: "How GrowX Works: Grow on X (Twitter) Step by Step",
   description:
-    "How the GrowX Chrome extension works: add sources and auto follow safely, schedule posts for your best times, reply early, read analytics, clean up.",
+    `How GrowX works in ${BROWSERS}: auto follow safely, schedule posts for your best times, reply early, read your analytics and clean up.`,
   path: "/how-it-works",
   defaultImage: false,
   keywords: ["how to grow on Twitter", "how GrowX works", "Twitter growth routine", "how X auto follow works", "X follow limits per day", "schedule tweets"],
 });
 
 const steps = [
-  { icon: IconChrome, name: "Install GrowX and sign in to X", text: "Add the free extension from the Chrome Web Store and make sure you are signed in at x.com. GrowX works through your own browser session: it never asks for your X password and does not use X OAuth." },
+  { icon: IconChrome, name: "Install GrowX and sign in to X", text: `Add the free extension from ${INSTALL_FROM} and make sure you are signed in at x.com. It needs ${SOFTWARE_REQUIREMENTS}. GrowX works through your own browser session: it never asks for your X password and does not use X OAuth.` },
   { icon: IconSparkles, name: "Run the setup wizard", text: "Tell GrowX what your account is about and set simple daily goals for posts, replies and new followers. The wizard points you to the right pages; it takes a few minutes." },
   { icon: IconTarget, name: "Add sources and pick a pace", text: "Add accounts in your niche, or press Find sources for me. GrowX follows their newest followers first, then ranks everyone else by a follow-back score from 1 to 99. Pick a pace (Slow is free forever) and press Start." },
   { icon: IconShield, name: "GrowX follows at a careful, human pace", text: "One account at a time with random delays, breaks and rolling hourly and daily caps. It slows down by itself after any X warning, checks that follows stick and stops completely if X needs your attention." },
@@ -57,7 +57,7 @@ const faqs = [
   { q: "Do scheduled posts go out when my computer is off?", a: "No. GrowX posts through your signed-in x.com tab in Chrome, so Chrome must be running. A post that is more than six hours late is never posted by itself: it waits for you as missed." },
   { q: "What happens if X shows a warning?", a: "GrowX backs off automatically: it lowers its limits and rests before continuing, and posting pauses too. If you are signed out, the account is locked or X issues repeated automation warnings, it stops completely and never clicks through a challenge." },
   { q: "Is my data uploaded anywhere?", a: "Your settings, sources, queue, posts, history and analytics are stored in your browser. GrowX talks to x.com for your account and does not upload your X data, and the tools in All Tools keep what they find in your browser too. GrowX AI runs on your computer by default; if you pick OpenAI with your own key, the text you ask about and, while Write like me is on, a few of your own posts go to OpenAI, never to GrowX. Anonymous usage counts are optional, and feature usage is shared only if you say yes; both can be switched off." },
-  { q: "Does GrowX need my X password or API keys?", a: "No. It works through the X session already signed in to your Chrome browser. It does not ask for, see or store your X password and does not use X OAuth or X API keys." },
+  { q: "Does GrowX need my X password or API keys?", a: "No. It works through the X session already signed in to your browser. It does not ask for, see or store your X password and does not use X OAuth or X API keys." },
 ];
 
 export default function HowItWorksPage() {
@@ -71,16 +71,16 @@ export default function HowItWorksPage() {
             "@context": "https://schema.org",
             "@type": "HowTo",
             name: "Grow on X (Twitter) with GrowX, step by step",
-            description: "Set up the GrowX Chrome extension, auto follow likely follow-backs at a safe pace, schedule posts for your best times, reply early and measure what works.",
+            description: "Set up the GrowX extension, auto follow likely follow-backs at a safe pace, schedule posts for your best times, reply early and measure what works.",
             totalTime: "PT10M",
-            tool: [{ "@type": "HowToTool", name: "GrowX Chrome extension" }],
+            tool: [{ "@type": "HowToTool", name: `GrowX ${EXTENSION_KIND}` }],
             step: steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.name, text: s.text, url: `${abs("/how-it-works")}#step-${i + 1}` })),
           },
           faqLd(faqs),
         ]}
       />
       <PageHero eyebrow="How it works" title={<>Grow on X with GrowX, <span className="text-gradient">step by step.</span></>}>
-        <p>From install to your weekly check-in: what the GrowX Chrome extension does for you, and the few minutes a day it leaves to you.</p>
+        <p>From install to your weekly check-in: what the GrowX {EXTENSION_KIND} does for you, and the few minutes a day it leaves to you.</p>
         <LastUpdated path="/how-it-works" />
       </PageHero>
 

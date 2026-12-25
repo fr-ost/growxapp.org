@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { IconCopy, IconMail, IconSend } from "@/components/icons";
 import { Button, buttonClasses } from "@/components/ui/button";
+import { BROWSERS } from "@/config/browsers";
 import { AD_LANDING_PATH } from "@/config/nav";
 import { PRODUCTION_URL } from "@/config/site";
 import { currentAdVisit } from "@/lib/ad-visit";
@@ -28,9 +29,9 @@ export function PhoneHandoff({ className = "" }: { className?: string }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(handoffUrl());
-      setNote("Link copied. Open it in Chrome on your computer.");
+      setNote("Link copied. Open it on your computer.");
     } catch {
-      setNote(`Open ${new URL(PRODUCTION_URL).host}${AD_LANDING_PATH} in Chrome on your computer.`);
+      setNote(`Open ${new URL(PRODUCTION_URL).host}${AD_LANDING_PATH} on your computer.`);
     }
   };
   const share = async () => {
@@ -45,7 +46,7 @@ export function PhoneHandoff({ className = "" }: { className?: string }) {
   return (
     <div className={`mx-auto hidden max-w-md rounded-3xl border border-hairline-strong bg-white p-5 text-center shadow-[var(--shadow-hair)] pointer-coarse:block ${className}`}>
       <p className="font-bold">GrowX installs on a computer</p>
-      <p className="mt-1 text-sm text-text-2">It is an extension for desktop Chrome. Send yourself the link and add it when you are at your computer.</p>
+      <p className="mt-1 text-sm text-text-2">It is an extension for {BROWSERS} on a computer. Send yourself the link and add it when you are at your computer.</p>
       <div className="mt-4 grid gap-2">
         <Button type="button" onClick={share}>
           <IconSend size={18} /> Send to my computer

@@ -1,3 +1,4 @@
+import { FEATURE_VERSIONS } from "@/config/site-facts";
 import type { JobPage } from "../feature-types";
 
 /**
@@ -7,6 +8,7 @@ import type { JobPage } from "../feature-types";
  */
 export const page: JobPage = {
   slug: "twitter-auto-follow-back",
+  since: FEATURE_VERSIONS.autoFollowBack.since,
   group: "follow",
   parent: "twitter-auto-follow",
   nav: "Auto follow back",

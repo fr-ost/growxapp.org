@@ -8,6 +8,7 @@ import { TrustStrip } from "@/components/trust-strip";
 import { Container, IconBubble, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { AD_LANDING_PATH } from "@/config/nav";
 import { TRIAL_DAYS } from "@/config/pricing";
+import { EXTENSION_KIND, SOFTWARE_REQUIREMENTS } from "@/config/site-facts";
 import { faqs } from "@/content/home-faqs";
 import { pageMetadata } from "@/lib/seo";
 
@@ -28,7 +29,7 @@ const jobs = [
 ];
 
 const steps = [
-  { title: "Add GrowX to Chrome", text: "Press the button, then Add to Chrome on the Chrome Web Store." },
+  { title: "Add GrowX to your browser", text: `Press the button and confirm in the store. GrowX runs in ${SOFTWARE_REQUIREMENTS}.` },
   { title: "Open it while signed in to X", text: "GrowX works in your own x.com session. It never asks for your X password." },
   { title: "Follow the short setup", text: "Pick a few accounts in your niche, keep the free Slow pace and press Start." },
 ];
@@ -39,7 +40,7 @@ export default function GetPage() {
   return (
     <>
       <PageHero
-        eyebrow="Free Chrome extension for X (Twitter)"
+        eyebrow={`Free ${EXTENSION_KIND} for X (Twitter)`}
         title="Grow your X account without doing it all by hand"
         actions={
           <div className="flex flex-col justify-center gap-3 pointer-coarse:hidden sm:flex-row">

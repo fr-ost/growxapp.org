@@ -1356,6 +1356,7 @@ const corePages: JobPage[] = [
   },
   {
     slug: "x-reply-buttons",
+    newer: ["openAi", "aiLanguages", "writeLikeMe"],
     group: "write",
     parent: "twitter-reply-targets",
     nav: "AI reply buttons",

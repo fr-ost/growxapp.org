@@ -74,7 +74,8 @@ Authentication → **URL Configuration**:
   - `https://www.growxapp.org/**`
   - `https://growxapp.org/**`
   - `http://localhost:3000/**` (local development)
-  - The extension: `https://ofiancichfcakbdgekhcahflpoglfgbh.chromiumapp.org/**`
+  - The extension from the Chrome Web Store: `https://ofiancichfcakbdgekhcahflpoglfgbh.chromiumapp.org/**`
+  - The extension from Microsoft Edge Add-ons, which has its own ID: `https://lggdbcaefmmbnimcehcjmfdiopnpmjaa.chromiumapp.org/**`
 - [ ] Preview deployments: add only the **exact** preview address you are testing, for example the branch URL
   `https://<project>-git-<branch>-<team>.vercel.app/**`. Remove it when you are done.
   - **Never add a wildcard on `vercel.app`**, such as `https://*.vercel.app/**` or `https://*-<team>.vercel.app/**`.

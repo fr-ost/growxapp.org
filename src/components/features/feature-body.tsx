@@ -26,6 +26,8 @@ type Card = { href: string; icon: FeatureIcon; label: string; blurb: string };
 /** Everything a feature or job page shows below its hero, as plain data (src/app/features/[slug]/page.tsx builds it). */
 export interface FeatureBodyData {
   slug: string;
+  /** The version this feature arrived in, for the closing store buttons (EdgeNote). */
+  since?: string;
   nav: string;
   xHeading: string;
   highlights: { title: string; text: string; premium?: boolean }[];
@@ -325,7 +327,7 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
         </Container>
       </Section>
 
-      <CtaBand campaign={`feature-${d.slug}`} />
+      <CtaBand campaign={`feature-${d.slug}`} since={d.since} />
     </>
   );
 }

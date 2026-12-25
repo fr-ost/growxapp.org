@@ -1,4 +1,4 @@
-import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, CURRENT_VERSION, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
+import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, CURRENT_VERSION, FEATURE_VERSIONS, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
 import { AI_LANGUAGES, languageNames, ON_DEVICE_AI_LANGUAGES } from "./ai-languages";
 import type { FeaturePage } from "./feature-types";
 
@@ -356,6 +356,7 @@ export const featurePages: FeaturePage[] = [
   },
   {
     slug: "ai-tweet-writer",
+    newer: ["openAi", "aiLanguages", "writeLikeMe", "templateLanguages"],
     nav: "AI writer",
     blurb: `An AI tweet generator in your voice and ${AI_LANGUAGE_COUNT} languages: ideas, hooks and threads, private by default.`,
     icon: "wand",
@@ -1077,6 +1078,7 @@ export const featurePages: FeaturePage[] = [
   },
   {
     slug: "twitter-reply-targets",
+    newer: ["openAi", "aiLanguages", "writeLikeMe"],
     nav: "AI Reply Assistant",
     blurb: "An AI Twitter reply generator for fresh posts in your niche; you approve every reply.",
     icon: "message",
@@ -1353,6 +1355,7 @@ export const featurePages: FeaturePage[] = [
   {
     // All Tools (2.6.0): the extension's page of eleven tools (docs/PRODUCT_FACTS.md, "All Tools" and "Background jobs").
     slug: "twitter-toolkit",
+    since: FEATURE_VERSIONS.allTools.since,
     nav: "All Tools",
     blurb: "Eleven Twitter tools in one place: watch accounts, track mentions, remove bot followers, delete old posts, export lists and pick giveaway winners.",
     icon: "layers",

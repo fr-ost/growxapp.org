@@ -2,7 +2,7 @@ import { TRIAL_DAYS, formatUsd, getTier } from "@/config/pricing";
 import { CURRENT_VERSION } from "@/content/releases";
 import { byCard } from "@/config/payment-copy";
 import { PAYOUT_NETWORKS, REFERRAL, commissionCents } from "@/config/referrals";
-import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, BROWSER_SUPPORT_ANSWER, PRICES, SLOT_FACTS, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
+import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, BROWSERS, BROWSER_SUPPORT_ANSWER, INSTALL_FROM, PRICES, SLOT_FACTS, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
 
 /**
  * The /faq page: every common question in one place, grouped by topic. Answers are plain text (they are also
@@ -34,12 +34,12 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "What is GrowX?",
-        a: "GrowX is a Chrome extension that brings the main X (Twitter) growth jobs into one dashboard: smart auto follow, a post and thread scheduler, the GrowX AI writer, post analytics, an unfollower tracker, an AI Reply Assistant and cleanup tools for non-followers and inactive accounts.",
+        a: `GrowX is an extension for ${BROWSERS} that brings the main X (Twitter) growth jobs into one dashboard: smart auto follow, a post and thread scheduler, the GrowX AI writer, post analytics, an unfollower tracker, an AI Reply Assistant and cleanup tools for non-followers and inactive accounts.`,
         more: { href: "/features", label: "See all features" },
       },
       {
         q: "How do I install GrowX?",
-        a: "Install GrowX from the Chrome Web Store in desktop Chrome, open x.com in the same Chrome profile and sign in to your X account as usual. A setup wizard then walks you through choosing sources, a pace and your posting slots. It takes about five minutes.",
+        a: `Install GrowX from ${INSTALL_FROM} on a computer, open x.com in the same browser profile and sign in to your X account as usual. A setup wizard then walks you through choosing sources, a pace and your posting slots. It takes about five minutes.`,
         more: { href: "/how-it-works", label: "How it works, step by step" },
       },
       {

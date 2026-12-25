@@ -14,6 +14,7 @@ import { Backdrop } from "@/components/motion/backdrop";
 import { BorderBeam } from "@/components/motion/border-beam";
 import { stagger } from "@/components/motion/stagger";
 import { CwsButton } from "@/components/cws-link";
+import { EXTENSION_KIND } from "@/config/site-facts";
 import { LinkButton } from "@/components/ui/button";
 import { Badge, Container, Eyebrow, Section } from "@/components/ui/primitives";
 import { getFeaturePage } from "@/content/feature-pages";
@@ -147,8 +148,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               ) : null}
               <PostBody
                 post={linkedPost}
-                afterIntro={<ExtensionCta feature={mainFeature} campaign={campaign} placement="inline-cta" tool={tool} />}
-                end={<ExtensionCta feature={mainFeature} campaign={campaign} placement="end-cta" tool={tool} />}
+                afterIntro={<ExtensionCta feature={mainFeature} campaign={campaign} placement="inline-cta" tool={tool} since={post.since} newer={post.newer} />}
+                end={<ExtensionCta feature={mainFeature} campaign={campaign} placement="end-cta" tool={tool} since={post.since} newer={post.newer} />}
               />
               {post.faq?.length ? (
                 <section id="faq" className="mt-14 scroll-mt-28">
@@ -169,9 +170,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   <div data-spotlight="ink" className="on-ink relative shrink-0 rounded-3xl bg-ink p-5 text-white">
                     <BorderBeam mode="scroll" tone="white" />
                     <p className="font-display text-lg font-extrabold leading-snug">Grow on X with GrowX</p>
-                    <p className="mt-2 text-sm text-white/70">Auto follow, scheduler, AI writer and analytics in one free Chrome extension.</p>
+                    <p className="mt-2 text-sm text-white/70">Auto follow, scheduler, AI writer and analytics in one free {EXTENSION_KIND}.</p>
                     <div className="mt-4 grid gap-2">
-                      <CwsButton campaign={`blog-${post.slug}`} content="inline-cta" size="sm">
+                      <CwsButton campaign={`blog-${post.slug}`} content="inline-cta" since={post.since} size="sm">
                         <IconChrome size={16} /> Add to Chrome
                       </CwsButton>
                       <LinkButton href="/signup" variant="white" size="sm">Start free</LinkButton>
@@ -231,7 +232,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </Container>
         </Section>
       ) : null}
-      <CtaBand campaign={`blog-${post.slug}`} />
+      <CtaBand campaign={`blog-${post.slug}`} since={post.since} />
     </>
   );
 }

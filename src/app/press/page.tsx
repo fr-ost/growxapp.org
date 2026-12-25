@@ -1,4 +1,4 @@
-import { AI_LANGUAGE_COUNT, PLATFORM_LINE, PRICES, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
+import { AI_LANGUAGE_COUNT, BROWSERS, EDGE_VERSION, EXTENSION_KIND, HAS_EDGE, PLATFORM_LINE, PRICES, TEMPLATE_LANGUAGE_COUNT, edgePendingLine } from "@/config/site-facts";
 import Image from "next/image";
 import { CtaBand } from "@/components/home/cta-band";
 import { IconDownload, IconMail } from "@/components/icons";
@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 import { LANGUAGES, releases } from "@/content/releases";
 import { lastModifiedFor } from "@/app/sitemap";
 import { formatPostDate } from "@/components/blog/format-date";
-import { CwsLink } from "@/components/cws-link";
+import { CwsLink, EdgeLink } from "@/components/cws-link";
 import { CWS_ID } from "@/lib/cws";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -20,7 +20,7 @@ import { byCard } from "@/config/payment-copy";
 
 export const metadata = pageMetadata({
   title: "GrowX at a Glance: Fact Sheet and Press Kit",
-  description: "GrowX at a glance: what the Chrome extension for X (Twitter) does, who makes it, the version, plans and prices, how its AI works, privacy, safety and press kit.",
+  description: `GrowX at a glance: what the ${EXTENSION_KIND} for X (Twitter) does, who makes it, the version, plans and prices, how its AI works, privacy, safety and press kit.`,
   path: "/press",
   defaultImage: false,
   keywords: ["GrowX press kit", "GrowX logo", "GrowX screenshots", "about GrowX", "X growth tool press"],
@@ -28,8 +28,8 @@ export const metadata = pageMetadata({
 
 /** The one-line description is the canonical definition (src/config/site.ts), said the same way everywhere. */
 const oneLine = site.definition;
-const short = `GrowX is the all-in-one X (Twitter) growth tool for Chrome. It follows people likely to follow you back at a safe, human pace, schedules posts and threads for your best times, writes in your own voice with an AI that runs on your computer by default, and shows which posts bring followers and who unfollowed you. Free plan forever, with a ${TRIAL_DAYS}-day Premium trial and no credit card.`;
-const long = `GrowX is an independent Chrome extension, built by ${site.author}, that brings the daily work of growing an X (Twitter) account into one dashboard. Its smart auto follow reads the newest followers of accounts in your niche, scores every candidate for follow-back likelihood and follows one account at a time with random delays, breaks, rolling caps and an automatic slow-down after any warning from X. A post and thread scheduler with queue slots and a best-time heat map keeps you posting consistently; the GrowX AI writer suggests ideas, hooks and threads in your own voice and language, by default with the AI model built into Chrome, so nothing leaves your computer unless you pick OpenAI with your own key. Analytics shows who followed you back after GrowX followed them, a Growth Score from your own numbers, every post's numbers, the topics and formats that work, and who followed or unfollowed you, while the AI Reply Assistant surfaces fresh posts in your niche to reply to early and, with Premium, drafts replies you approve, also through tone buttons beside X's own reply box. GrowX works inside your own signed-in x.com session and never asks for your X password. The free plan stays free; Premium starts at ${PRICES.monthly} for 30 days, with a ${TRIAL_DAYS}-day free trial.`;
+const short = `GrowX is the all-in-one X (Twitter) growth tool for ${BROWSERS}. It follows people likely to follow you back at a safe, human pace, schedules posts and threads for your best times, writes in your own voice with an AI that runs on your computer by default, and shows which posts bring followers and who unfollowed you. Free plan forever, with a ${TRIAL_DAYS}-day Premium trial and no credit card.`;
+const long = `GrowX is an independent extension for ${BROWSERS}, built by ${site.author}, that brings the daily work of growing an X (Twitter) account into one dashboard. Its smart auto follow reads the newest followers of accounts in your niche, scores every candidate for follow-back likelihood and follows one account at a time with random delays, breaks, rolling caps and an automatic slow-down after any warning from X. A post and thread scheduler with queue slots and a best-time heat map keeps you posting consistently; the GrowX AI writer suggests ideas, hooks and threads in your own voice and language, by default with the AI model built into Chrome, so nothing leaves your computer unless you pick OpenAI with your own key. Analytics shows who followed you back after GrowX followed them, a Growth Score from your own numbers, every post's numbers, the topics and formats that work, and who followed or unfollowed you, while the AI Reply Assistant surfaces fresh posts in your niche to reply to early and, with Premium, drafts replies you approve, also through tone buttons beside X's own reply box. GrowX works inside your own signed-in x.com session and never asks for your X password. The free plan stays free; Premium starts at ${PRICES.monthly} for 30 days, with a ${TRIAL_DAYS}-day free trial.`;
 
 const shots = [
   { src: "/screens/overview-251.webp", name: "Dashboard and popup" },
@@ -85,6 +85,18 @@ export default function PressPage() {
         </>
       ),
     },
+    {
+      label: "Microsoft Edge Add-ons",
+      show: HAS_EDGE,
+      value: (
+        <>
+          <EdgeLink campaign="press" content="inline-cta" className={linkCls}>
+            {site.name}: {site.tagline}
+          </EdgeLink>
+          , version {EDGE_VERSION}. {edgePendingLine()}
+        </>
+      ),
+    },
     { label: "Current version", value: <>{latest.version}, {formatPostDate(latest.date)}. <Link href="/whats-new" className={linkCls}>Release notes</Link></> },
     { label: "Launched", value: site.launchDate ? formatPostDate(site.launchDate) : "", show: !!site.launchDate },
     { label: "Platforms", value: `${PLATFORM_LINE}. The browser must be running for scheduled posts and the autopilot.` },
@@ -114,7 +126,7 @@ export default function PressPage() {
           webPageLd({
             path: "/press",
             name: "GrowX at a glance: fact sheet and press kit",
-            description: "Facts about GrowX, the Chrome extension for X (Twitter), with logos, screenshots and descriptions.",
+            description: `Facts about GrowX, the ${EXTENSION_KIND} for X (Twitter), with logos, screenshots and descriptions.`,
             extra: { dateModified: updated },
           }),
         ]}

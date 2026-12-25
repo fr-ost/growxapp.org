@@ -1,4 +1,5 @@
 import { site } from "@/config/site";
+import { EXTENSION_KIND } from "@/config/site-facts";
 import { LegalPage } from "@/components/legal";
 import { pageMetadata } from "@/lib/seo";
 import { byCard } from "@/config/payment-copy";
@@ -22,7 +23,7 @@ export default function TermsPage() {
   return (
     <LegalPage title="Terms of Service" path="/terms" description={metadata.description as string} updated="December 2026">
       <h2>1. Who we are</h2>
-      <p>GrowX is provided by {site.legalName}, {site.legalAddress}. These terms cover the GrowX website, accounts and the GrowX Chrome extension.</p>
+      <p>GrowX is provided by {site.legalName}, {site.legalAddress}. These terms cover the GrowX website, accounts and the GrowX {EXTENSION_KIND}.</p>
       <h2>2. Not affiliated with X</h2>
       <p>GrowX is independent and is not affiliated with, endorsed by or sponsored by X Corp. &quot;X&quot; and &quot;Twitter&quot; belong to their owners.</p>
       <h2>3. Your responsibility</h2>

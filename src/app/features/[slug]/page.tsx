@@ -15,6 +15,7 @@ import { Stage3D } from "@/components/motion/stage";
 import { stagger } from "@/components/motion/stagger";
 import { RichText } from "@/components/rich-text";
 import { CwsButton } from "@/components/cws-link";
+import { EdgeNote } from "@/components/edge-note";
 import { LinkButton } from "@/components/ui/button";
 import { Container, Eyebrow } from "@/components/ui/primitives";
 import { toolNav } from "@/config/nav";
@@ -67,6 +68,7 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
   // Everything below the hero, as plain data for the client view (see FeatureBody for why).
   const body: FeatureBodyData = {
     slug: page.slug,
+    since: page.since,
     nav: page.nav,
     xHeading: page.xHeading,
     highlights: page.highlights,
@@ -134,14 +136,15 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
             <p className="hero-settle mt-5 max-w-xl text-lg leading-relaxed text-text-2 [text-wrap:pretty]" style={stagger(3)}>
               <RichText text={page.lead} />
             </p>
-            <div className="hero-settle mt-8 flex flex-col gap-3 sm:flex-row" style={stagger(4)}>
-              <CwsButton campaign={`feature-${page.slug}`} content="hero" size="lg" data-magnetic="6">
+            <div className="hero-settle mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={stagger(4)}>
+              <CwsButton campaign={`feature-${page.slug}`} content="hero" since={page.since} size="lg" data-magnetic="6">
                 <IconChrome size={20} /> Add to Chrome, free
               </CwsButton>
               <LinkButton href="/signup" variant="secondary" size="lg">
                 Try Premium free for {TRIAL_DAYS} days
               </LinkButton>
             </div>
+            <EdgeNote since={page.since} newer={page.newer} className="hero-settle mt-4" />
             <TrustStrip variant="feature" campaign={`feature-${page.slug}`} className="hero-settle mt-5" style={stagger(5)} />
             {updated || parent ? (
               <p className="hero-settle mt-3 text-sm text-muted" style={stagger(6)}>

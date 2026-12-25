@@ -1,12 +1,13 @@
-import { EDGE_STORE_URL, HAS_EDGE } from "@/config/site-facts";
+import { EDGE_STORE_URL, HAS_EDGE, onEdge } from "@/config/browsers";
 import { withUtm, type CwsLinkSpec } from "@/lib/cws";
 
 /**
  * Microsoft Edge Add-ons links, tagged like the Chrome Web Store links (src/lib/cws.ts):
  * utm_source=growxapp.org&utm_medium=website&utm_campaign=<page>&utm_content=<position>.
- * Everything here is off while EDGE_STORE_URL (src/config/site-facts.ts) is empty.
+ * Null while there is no Edge listing, or when the page is about a feature (`since`) newer than the version live on Edge
+ * (EDGE_VERSION in src/config/browsers.ts).
  */
-export const edgeUrl = (spec: CwsLinkSpec): string | null => (HAS_EDGE ? withUtm(EDGE_STORE_URL, spec) : null);
+export const edgeUrl = (spec: CwsLinkSpec, since?: string): string | null => (onEdge(since) ? withUtm(EDGE_STORE_URL, spec) : null);
 
 /** True for any link to the Edge listing (with or without parameters). */
 export const isEdgeStoreUrl = (href: string): boolean => HAS_EDGE && href.startsWith(EDGE_STORE_URL);

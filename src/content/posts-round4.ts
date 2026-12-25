@@ -570,6 +570,7 @@ export const round4Posts: Post[] = [
   },
   {
     slug: "grow-on-twitter-in-your-language",
+    newer: ["aiLanguages", "writeLikeMe", "openAi", "templateLanguages"],
     seoTitle: "Growing on X (Twitter) in Your Own Language",
     title: "Growing on X (Twitter) in Your Own Language: A Guide for Non-English Creators",
     description:

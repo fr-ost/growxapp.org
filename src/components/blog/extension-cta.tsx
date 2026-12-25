@@ -1,7 +1,9 @@
 import { IconArrowRight, IconChrome } from "@/components/icons";
 import { CwsButton } from "@/components/cws-link";
+import { EdgeNote } from "@/components/edge-note";
 import { IntentLink } from "@/components/ui/intent-link";
 import { toolNav } from "@/config/nav";
+import type { FeatureVersionKey } from "@/config/site-facts";
 import { getFeaturePage } from "@/content/feature-pages";
 import type { FeatureSlug } from "@/content/feature-slugs";
 
@@ -10,7 +12,22 @@ import type { FeatureSlug } from "@/content/feature-slugs";
  * post's campaign and this placement) and one free tool. Placed after a post's intro and again at its end, so every
  * post links to a feature page, a free tool and the store.
  */
-export function ExtensionCta({ feature, campaign, placement, tool }: { feature: FeatureSlug; campaign: string; placement: "inline-cta" | "end-cta"; tool?: string }) {
+export function ExtensionCta({
+  feature,
+  campaign,
+  placement,
+  tool,
+  since,
+  newer,
+}: {
+  feature: FeatureSlug;
+  campaign: string;
+  placement: "inline-cta" | "end-cta";
+  tool?: string;
+  /** Post.since and Post.newer (src/content/posts.ts): what the Edge version may not have yet. */
+  since?: string;
+  newer?: readonly FeatureVersionKey[];
+}) {
   const f = getFeaturePage(feature);
   if (!f) return null;
   const t = tool ? toolNav.find((x) => x.href === tool) : undefined;
@@ -21,11 +38,11 @@ export function ExtensionCta({ feature, campaign, placement, tool }: { feature: 
         {f.nav}: <span className="font-semibold text-text-2">{f.blurb}</span>
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
-        <CwsButton campaign={campaign} content={placement} size="sm">
+        <CwsButton campaign={campaign} content={placement} since={since} size="sm">
           <IconChrome size={16} /> Add to Chrome, free
         </CwsButton>
         <IntentLink href={`/features/${f.slug}`} className="inline-flex items-center gap-1 font-semibold text-accent-ink">
-          How {f.nav.toLowerCase()} works <IconArrowRight size={15} className="nudge" />
+          How {f.nav.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())} works <IconArrowRight size={15} className="nudge" />
         </IntentLink>
         {t ? (
           <IntentLink href={t.href} className="font-semibold text-text-2 underline-offset-4 hover:text-accent-ink hover:underline">
@@ -33,6 +50,7 @@ export function ExtensionCta({ feature, campaign, placement, tool }: { feature: 
           </IntentLink>
         ) : null}
       </div>
+      <EdgeNote since={since} newer={newer} className="mt-3" />
     </aside>
   );
 }

@@ -11,6 +11,7 @@ import {
   CURRENT_VERSION,
   CWS_URL,
   EDGE_STORE_URL,
+  EDGE_VERSION,
   HAS_EDGE,
   PRICES,
   SLOT_FACTS,
@@ -18,6 +19,7 @@ import {
   STORE_NAME,
   TEMPLATE_LANGUAGE_COUNT,
   TRIAL_DAYS,
+  edgePendingLine,
 } from "@/config/site-facts";
 import { byCard } from "@/config/payment-copy";
 
@@ -76,11 +78,12 @@ export function GET() {
     site.disambiguation,
     "",
     "## Facts",
-    `- Store name: "${STORE_NAME}". Current version ${CURRENT_VERSION}.`,
+    `- Store name: "${STORE_NAME}". Current version ${CURRENT_VERSION}${HAS_EDGE && EDGE_VERSION !== CURRENT_VERSION ? ` on the Chrome Web Store and ${EDGE_VERSION} on Microsoft Edge Add-ons` : ""}.`,
     `- Browsers: ${BROWSERS}. Requires ${SOFTWARE_REQUIREMENTS}. No mobile app.`,
     `- ${APP_LANGUAGES_LINE}. GrowX AI writes posts and replies in ${AI_LANGUAGE_COUNT} languages, and the 52 post templates come in ${TEMPLATE_LANGUAGE_COUNT}.`,
     `- [Chrome Web Store listing](${CWS_URL})`,
     ...(HAS_EDGE ? [`- [Microsoft Edge Add-ons listing](${EDGE_STORE_URL})`] : []),
+    ...(edgePendingLine() ? [`- ${edgePendingLine()}`] : []),
     `- Latest release: ${latest.version} (${latest.date}), ${latest.title}. All releases: ${site.url}/whats-new`,
     "",
     "## Free vs Premium",

@@ -1,4 +1,4 @@
-import { MIN_CHROME_VERSION } from "@/config/site-facts";
+import { SOFTWARE_REQUIREMENTS } from "@/config/site-facts";
 import type { Block, Post } from "./posts";
 
 /**
@@ -179,7 +179,7 @@ export const pillarPosts: Post[] = [
         id: "growx",
         heading: "Where does GrowX help?",
         blocks: [
-          p(`GrowX is a Chrome extension for X that runs on desktop Chrome ${MIN_CHROME_VERSION} or later. It works in your own signed-in x.com session and never asks for your X password. It takes over the repetitive parts of this plan, while the writing, the replies and the judgment stay with you.`),
+          p(`GrowX is a browser extension for X that needs ${SOFTWARE_REQUIREMENTS}. It works in your own signed-in x.com session and never asks for your X password. It takes over the repetitive parts of this plan, while the writing, the replies and the judgment stay with you.`),
           ul(
             "**Posts:** the [Twitter scheduler extension](/features/twitter-post-scheduler) queues posts and threads for your best hours, with up to 10 posts waiting on the free plan. Posts go out from your own Chrome, so keep the computer on and Chrome open when they are due.",
             "**Replies:** the [AI Twitter reply generator](/features/twitter-reply-targets) lists fresh posts from your sources, your VIPs and anyone you add, ranked so you can reply early. Replying and liking by hand are free. AI reply drafts are Premium, and GrowX never replies by itself: you read and approve every reply.",

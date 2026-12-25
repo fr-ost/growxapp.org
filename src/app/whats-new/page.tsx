@@ -3,6 +3,7 @@ import { IconArrowRight, IconChrome } from "@/components/icons";
 import { JsonLd, breadcrumbLd, webPageLd } from "@/components/json-ld";
 import { RichText } from "@/components/rich-text";
 import { CwsButton } from "@/components/cws-link";
+import { EdgeNote } from "@/components/edge-note";
 import { LinkButton } from "@/components/ui/button";
 import { Container, PageHero, Section } from "@/components/ui/primitives";
 import { AI_LANGUAGE_COUNT, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
@@ -43,7 +44,7 @@ export default function WhatsNewPage() {
         }
         actions={
           <>
-            <CwsButton campaign="whats-new" content="hero" size="lg">
+            <CwsButton campaign="whats-new" content="hero" since={CURRENT_VERSION} size="lg">
               <IconChrome size={20} /> Get the update
             </CwsButton>
             <LinkButton href="/features/ai-tweet-writer" variant="secondary" size="lg">
@@ -56,6 +57,7 @@ export default function WhatsNewPage() {
           The latest improvements to the GrowX Chrome extension. Chrome updates extensions by itself; GrowX shows a What&apos;s new window once after
           each update.
         </p>
+        <EdgeNote since={CURRENT_VERSION} className="mt-3 justify-center" />
       </PageHero>
 
       <Section className="pt-4 sm:pt-6 lg:pt-8">
@@ -111,7 +113,7 @@ export default function WhatsNewPage() {
           ))}
         </Container>
       </Section>
-      <CtaBand campaign="whats-new" />
+      <CtaBand campaign="whats-new" since={CURRENT_VERSION} />
     </>
   );
 }
