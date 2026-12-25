@@ -74,9 +74,6 @@ function rangeDate(file, from, end) {
   }
 }
 
-/** Which browsers GrowX runs on: pages that say it in their own text change when this file does. */
-const BROWSERS = "src/config/browsers.ts";
-
 const pages = {
   "/": ["src/app/page.tsx", "src/content/home-faqs.ts", ...filesIn("src/components/home")],
   "/features": ["src/app/features/page.tsx", "src/components/feature-lists.tsx", "src/config/features.ts"],
@@ -87,14 +84,14 @@ const pages = {
   "/faq": ["src/app/faq/page.tsx", "src/content/faq.ts"],
   "/whats-new": ["src/app/whats-new/page.tsx", "src/content/releases.ts"],
   "/press": ["src/app/press/page.tsx"],
-  "/featured": ["src/app/featured/page.tsx", "src/data/badges.ts", BROWSERS],
+  "/featured": ["src/app/featured/page.tsx", "src/data/badges.ts"],
   "/contact": ["src/app/contact/page.tsx"],
-  "/privacy": ["src/app/privacy/page.tsx", BROWSERS],
+  "/privacy": ["src/app/privacy/page.tsx"],
   "/terms": ["src/app/terms/page.tsx"],
   "/refund-policy": ["src/app/refund-policy/page.tsx"],
   "/alternatives": ["src/app/alternatives/page.tsx", "src/content/alternatives.ts"],
   "/earn": ["src/app/earn/page.tsx"],
-  "/use-cases": ["src/app/use-cases/page.tsx", BROWSERS],
+  "/use-cases": ["src/app/use-cases/page.tsx"],
 };
 for (const dir of readdirSync(`${root}src/app/tools`, { withFileTypes: true }).filter((d) => d.isDirectory())) {
   const slug = dir.name;
@@ -112,6 +109,10 @@ for (const [route, files] of Object.entries(pages)) {
 dates["/tools"] = newest([dates["/tools"], rangeDate("src/config/nav.ts", "export const toolNav", "] as const;")]);
 dates["/features"] = newest([dates["/features"], rangeDate("src/config/nav.ts", "export const featureMenu", "];")]);
 
+// Pages that say which browsers GrowX runs on in their own text: only those lines, not EDGE_VERSION in the same file.
+const browsersDate = rangeDate("src/config/browsers.ts", "const EDGE_STORE_URL_DEFAULT", " * The version live on");
+for (const route of ["/featured", "/privacy", "/use-cases"]) dates[route] = newest([dates[route], browsersDate]);
+
 // Entries that live in one shared content file: date by their own lines.
 const slugsIn = (file) => [...readFileSync(`${root}${file}`, "utf8").matchAll(/^ {4}slug: "([^"]+)"/gm)].map((m) => m[1]);
 for (const slug of slugsIn("src/content/feature-pages.ts")) dates[`/features/${slug}`] = entryDate("src/content/feature-pages.ts", slug);
@@ -126,7 +127,7 @@ if (existsSync(`${root}src/content/use-cases.ts`)) {
   for (const slug of slugsIn("src/content/use-cases.ts")) dates[`/use-cases/${slug}`] = entryDate("src/content/use-cases.ts", slug);
 }
 if (existsSync(`${root}src/content/alternatives.ts`)) {
-  for (const slug of slugsIn("src/content/alternatives.ts")) dates[`/alternatives/${slug}`] = newest([entryDate("src/content/alternatives.ts", slug), fileDate(BROWSERS)]);
+  for (const slug of slugsIn("src/content/alternatives.ts")) dates[`/alternatives/${slug}`] = newest([entryDate("src/content/alternatives.ts", slug), browsersDate]);
 }
 
 const json = JSON.stringify(Object.fromEntries(Object.entries(dates).sort(([a], [b]) => a.localeCompare(b))), null, 2) + "\n";
