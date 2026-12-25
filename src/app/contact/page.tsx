@@ -2,7 +2,7 @@ import { IconArrowRight, IconMail, IconSend } from "@/components/icons";
 import { JsonLd, breadcrumbLd, webPageLd } from "@/components/json-ld";
 import { stagger } from "@/components/motion/stagger";
 import { Container, IconBubble, Notice, PageHero, Section } from "@/components/ui/primitives";
-import { site } from "@/config/site";
+import { X_PROFILE_URL, site } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -59,6 +59,15 @@ export default function ContactPage() {
               </a>
             ))}
           </div>
+          {X_PROFILE_URL ? (
+            <p className="reveal text-text-2">
+              GrowX is on X too: follow{" "}
+              <a href={X_PROFILE_URL} target="_blank" rel="me noopener" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
+                {site.profiles.x}
+              </a>
+              . For help with your account or a payment, please use email, so we can find your account.
+            </p>
+          ) : null}
           <div className="reveal">
             <Notice tone="info" title="Account deletion">
               To delete your account and data, email us from the address on your account. Trial and payment records may be

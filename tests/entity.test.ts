@@ -1,7 +1,7 @@
 import { TWITTER_HANDLES } from "@/lib/seo";
 import { describe, expect, it } from "vitest";
 import { BROWSERS, EDGE_STORE_URL, HAS_EDGE, SOURCEFORGE_URL } from "@/config/site-facts";
-import { founderLd, organizationLd, ORG_ID, PERSON_ID, softwareLd, softwareOffers, sameAsLinks } from "@/components/json-ld";
+import { founderLd, organizationLd, ORG_ID, PERSON_ID, softwareLd, softwareOffers, sameAsLinks, websiteLd } from "@/components/json-ld";
 import { pricingTiers } from "@/config/pricing";
 import { site } from "@/config/site";
 import { CURRENT_VERSION } from "@/content/releases";
@@ -19,6 +19,7 @@ describe("one GrowX entity, described the same way everywhere", () => {
   it("Organization: names, logo, founder and only real profiles in sameAs", () => {
     expect(organizationLd.name).toBe("GrowX");
     expect(organizationLd.alternateName).toEqual([
+      "Grow X",
       "GrowX App",
       "growxapp",
       "GrowX: The Ultimate X (Twitter) Growth Tool",
@@ -29,6 +30,8 @@ describe("one GrowX entity, described the same way everywhere", () => {
     expect(organizationLd.disambiguatingDescription).toBe(`GrowX is a ${BROWSERS} extension for growing an X (Twitter) account. It is not related to other products named GrowX.`);
     expect(organizationLd.founder).toEqual({ "@id": PERSON_ID });
     expect(organizationLd.sameAs).toContain(SOURCEFORGE_URL);
+    expect(organizationLd.sameAs).toContain("https://x.com/growx_app");
+    expect(websiteLd.alternateName).toContain("Grow X");
     expect(organizationLd.sameAs.some((u) => u.includes("producthunt.com"))).toBe(true);
     expect(softwareLd.operatingSystem).toBe(HAS_EDGE ? "Chrome, Microsoft Edge" : "Chrome");
     expect(softwareLd.softwareRequirements).toBe(HAS_EDGE ? "Chrome 116 or newer, or Microsoft Edge, on desktop" : "Chrome 116 or newer on desktop");

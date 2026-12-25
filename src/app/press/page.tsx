@@ -7,7 +7,7 @@ import { stagger } from "@/components/motion/stagger";
 import { CopyButton } from "@/components/tools/ui";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { PLAN_SUMMARY, pricingTiers, TRIAL_DAYS } from "@/config/pricing";
-import { site } from "@/config/site";
+import { X_PROFILE_URL, site } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 import { LANGUAGES, releases } from "@/content/releases";
 import { lastModifiedFor } from "@/app/sitemap";
@@ -116,6 +116,7 @@ export default function PressPage() {
     { label: "AI languages", value: `GrowX AI writes posts and replies in ${AI_LANGUAGE_COUNT} languages, and the 52 free post templates come in ${TEMPLATE_LANGUAGE_COUNT}.` },
     { label: "Privacy", value: <>GrowX works inside the x.com tab you are already signed in to and never asks for your X password. Your queue, history and analytics stay in your browser. <Link href="/privacy" className={linkCls}>Privacy policy</Link></> },
     { label: "Safety", value: "A human pace: random delays, breaks, hourly and daily caps, a slow-down after any warning from X and an emergency stop. Safety is never paywalled. No tool can promise zero risk." },
+    { label: "On X", value: <a href={X_PROFILE_URL} target="_blank" rel="me noopener" className={linkCls}>{site.profiles.x}</a>, show: !!X_PROFILE_URL },
     { label: "Support", value: <a href={`mailto:${site.supportEmail}`} className={linkCls}>{site.supportEmail}</a> },
     { label: "Logo and screenshots", value: <a href="#brand-assets" className={linkCls}>Download them below</a> },
   ];

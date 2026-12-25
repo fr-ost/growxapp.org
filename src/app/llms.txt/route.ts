@@ -3,7 +3,7 @@ import { JOB_GROUPS, jobPages } from "@/content/job-pages";
 import { releases } from "@/content/releases";
 import { getPost } from "@/content/posts";
 import { PLAN_SUMMARY } from "@/config/pricing";
-import { site } from "@/config/site";
+import { X_PROFILE_URL, site } from "@/config/site";
 import {
   AI_LANGUAGE_COUNT,
   APP_LANGUAGES_LINE,
@@ -84,6 +84,7 @@ export function GET() {
     `- ${APP_LANGUAGES_LINE}. GrowX AI writes posts and replies in ${AI_LANGUAGE_COUNT} languages, and the 52 post templates come in ${TEMPLATE_LANGUAGE_COUNT}.`,
     `- [Chrome Web Store listing](${CWS_URL})`,
     ...(HAS_EDGE ? [`- [Microsoft Edge Add-ons listing](${EDGE_STORE_URL})`] : []),
+    ...(X_PROFILE_URL ? [`- [GrowX on X, ${site.profiles.x}](${X_PROFILE_URL})`] : []),
     ...(edgePendingLine() ? [`- ${edgePendingLine()}`] : []),
     `- Latest release: ${latest.version} (${latest.date}), ${latest.title}. All releases: ${site.url}/whats-new`,
     "",

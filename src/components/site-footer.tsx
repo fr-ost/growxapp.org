@@ -10,14 +10,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { IntentLink } from "@/components/ui/intent-link";
 import { Logo } from "@/components/logo";
-import { IconChrome, IconMail } from "@/components/icons";
+import { IconChrome, IconMail, IconXLogo } from "@/components/icons";
 import { Aurora } from "@/components/motion/aurora";
 import { MotionToggle } from "@/components/motion/motion-toggle";
 import { Wordmark } from "@/components/motion/wordmark";
 import { Container } from "@/components/ui/primitives";
 import { AD_LANDING_PATH, featureMenu, featureNav, toolNav } from "@/config/nav";
 import { FEATURE_SLUGS } from "@/content/feature-slugs";
-import { site } from "@/config/site";
+import { X_PROFILE_URL, site } from "@/config/site";
 import { CURRENT_VERSION } from "@/content/releases";
 import { BROWSER_BADGE } from "@/config/site-facts";
 import { FooterStoreLink } from "@/components/footer-store-link";
@@ -140,6 +140,17 @@ export function SiteFooter() {
             >
               <IconMail size={16} /> Email us
             </a>
+            {X_PROFILE_URL ? (
+              <a
+                href={X_PROFILE_URL}
+                target="_blank"
+                rel="me noopener"
+                aria-label={`GrowX on X, ${site.profiles.x} (opens in a new tab)`}
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white hover:border-white/40"
+              >
+                <IconXLogo size={14} /> {site.profiles.x}
+              </a>
+            ) : null}
           </div>
           <p className="mt-6 max-w-xs text-xs leading-relaxed text-white/60">GrowX is independent and not affiliated with or endorsed by X Corp.</p>
         </div>
@@ -167,7 +178,7 @@ export function SiteFooter() {
         <Container className="flex flex-col items-center justify-between gap-3 py-6 text-center text-xs text-white/60 lg:flex-row lg:text-left">
           <p suppressHydrationWarning>&copy; {new Date().getFullYear()} GrowX · {site.author}</p>
           <p>Free plan forever · 14-day Premium trial, no credit card · {byCard("Premium paid in crypto via NOWPayments", "Premium paid by card or crypto")}</p>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
             <span className="rounded-full border border-white/15 px-2.5 py-1 font-mono text-[11px] text-white/70">v{CURRENT_VERSION} · {BROWSER_BADGE}</span>
             <MotionToggle />
           </div>

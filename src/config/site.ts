@@ -35,7 +35,7 @@ export const site = {
   definition:
     `GrowX is a ${BROWSERS} extension for X (Twitter) that grows your account with safe auto follow, a post scheduler, on-device AI writing and replies, analytics, and an unfollower tracker. It is free to start.`,
   /** Other names GrowX is known by (the Chrome Web Store name must not change). */
-  alternateNames: ["GrowX App", "growxapp", "GrowX: The Ultimate X (Twitter) Growth Tool"],
+  alternateNames: ["Grow X", "GrowX App", "growxapp", "GrowX: The Ultimate X (Twitter) Growth Tool"],
   /** One factual line that tells GrowX apart from other products called GrowX (on /about and /press). */
   disambiguation:
     `GrowX (growxapp.org) is the ${BROWSERS} extension for X made by Shahriar Ahmed. It is not connected to other products or companies named GrowX.`,
@@ -51,8 +51,8 @@ export const site = {
    * only when `x` has a handle.
    */
   profiles: {
-    /** TODO: GrowX's own X handle, with @ (for twitter:site), e.g. "@growxapp" once the account exists. */
-    x: "" as string,
+    /** GrowX's own X handle, with @: twitter:site, the Organization's sameAs, the footer, /about, /contact and /press. */
+    x: "@growx_app" as string,
     /** The Product Hunt listing behind the badge on /featured (src/data/badges.ts). */
     productHunt: "https://www.producthunt.com/products/growx-smarter-audience-growth-on-x" as string,
     /** TODO: the G2 listing URL once it exists. */
@@ -102,3 +102,6 @@ export const site = {
   legalName: "Shahriar Ahmed Tushar",
   legalAddress: "Rajshahi, Bangladesh",
 } as const;
+
+/** The address of GrowX's own X account, or "" while the handle is empty: every link to it then stays hidden. */
+export const X_PROFILE_URL = site.profiles.x ? `https://x.com/${site.profiles.x.replace(/^@/, "")}` : "";

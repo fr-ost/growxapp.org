@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CtaBand } from "@/components/home/cta-band";
 import styles from "@/components/conversion/about.module.css";
-import { IconArrowRight, IconChrome, IconEdge, IconLock, IconShield, IconStar, IconTarget } from "@/components/icons";
+import { IconArrowRight, IconChrome, IconEdge, IconLock, IconShield, IconStar, IconTarget, IconXLogo } from "@/components/icons";
 import { JsonLd, ORG_ID, breadcrumbLd, webPageLd } from "@/components/json-ld";
 import { LastUpdated, dateModifiedFor } from "@/components/last-updated";
 import { BorderBeam } from "@/components/motion/border-beam";
@@ -9,7 +9,7 @@ import { GrowthLine } from "@/components/motion/growth-line";
 import { stagger } from "@/components/motion/stagger";
 import { ExternalButton, LinkButton } from "@/components/ui/button";
 import { Container, IconBubble, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
-import { site } from "@/config/site";
+import { X_PROFILE_URL, site } from "@/config/site";
 import { BROWSERS, CURRENT_VERSION, HAS_EDGE, SOFTWARE_REQUIREMENTS, TRIAL_DAYS } from "@/config/site-facts";
 import { pageMetadata } from "@/lib/seo";
 import { CwsLink, EdgeLink } from "@/components/cws-link";
@@ -168,6 +168,14 @@ export default function AboutPage() {
                     <IconEdge size={16} /> <span className="link-draw">Microsoft Edge Add-ons</span>
                     <IconArrowRight size={15} className="nudge" />
                   </EdgeLink>
+                </li>
+              ) : null}
+              {X_PROFILE_URL ? (
+                <li>
+                  <a href={X_PROFILE_URL} target="_blank" rel="me noopener" className="inline-flex items-center gap-2">
+                    <IconXLogo size={14} /> <span className="link-draw">GrowX on X ({site.profiles.x})</span>
+                    <IconArrowRight size={15} className="nudge" />
+                  </a>
                 </li>
               ) : null}
             </ul>

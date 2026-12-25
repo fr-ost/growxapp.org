@@ -1,5 +1,5 @@
 import { planSummary, pricingTiers, type PricingTier } from "@/config/pricing";
-import { site } from "@/config/site";
+import { X_PROFILE_URL, site } from "@/config/site";
 import { CURRENT_VERSION, LANGUAGES } from "@/content/releases";
 import { CWS_URL } from "@/lib/cws";
 import { plainText } from "@/lib/plain-text";
@@ -98,10 +98,7 @@ export const founderLd = {
 };
 
 type ProfileKey = keyof typeof site.profiles;
-const profileUrl = (k: ProfileKey) => {
-  const v = site.profiles[k].trim();
-  return k === "x" && v ? `https://x.com/${v.replace(/^@/, "")}` : v;
-};
+const profileUrl = (k: ProfileKey) => (k === "x" ? X_PROFILE_URL : site.profiles[k].trim());
 
 /** GrowX's own profiles that exist (src/config/site.ts `profiles`), with display names; empty TODO slots are left out. */
 export const profileLinks: { label: string; url: string }[] = (Object.keys(site.profiles) as ProfileKey[])
@@ -146,6 +143,7 @@ export const websiteLd = {
   "@type": "WebSite",
   "@id": WEBSITE_ID,
   name: site.name,
+  alternateName: [...site.alternateNames],
   url: site.url,
   description: site.definition,
   inLanguage: "en",
