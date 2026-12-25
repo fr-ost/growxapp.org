@@ -7,7 +7,7 @@ const PATH = "/tools/twitter-engagement-rate-calculator";
 
 export const metadata = pageMetadata({
   title: "Twitter Engagement Rate Calculator (Free)",
-  description: "Free Twitter engagement rate calculator: enter a post's views, likes, reposts and replies to get its rate by views and by followers, with the formula and an example.",
+  description: "Free Twitter engagement rate calculator: enter a post's views, likes, reposts and replies to see its rate by views and by followers, with the formula.",
   path: PATH, defaultImage: false,
   keywords: ["Twitter engagement rate calculator", "X engagement rate", "engagement rate calculator", "tweet engagement rate", "how to calculate engagement rate on Twitter"],
 });

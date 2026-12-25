@@ -74,6 +74,9 @@ function rangeDate(file, from, end) {
   }
 }
 
+/** Which browsers GrowX runs on: pages that say it in their own text change when this file does. */
+const BROWSERS = "src/config/browsers.ts";
+
 const pages = {
   "/": ["src/app/page.tsx", "src/content/home-faqs.ts", ...filesIn("src/components/home")],
   "/features": ["src/app/features/page.tsx", "src/components/feature-lists.tsx", "src/config/features.ts"],
@@ -84,14 +87,14 @@ const pages = {
   "/faq": ["src/app/faq/page.tsx", "src/content/faq.ts"],
   "/whats-new": ["src/app/whats-new/page.tsx", "src/content/releases.ts"],
   "/press": ["src/app/press/page.tsx"],
-  "/featured": ["src/app/featured/page.tsx", "src/data/badges.ts"],
+  "/featured": ["src/app/featured/page.tsx", "src/data/badges.ts", BROWSERS],
   "/contact": ["src/app/contact/page.tsx"],
-  "/privacy": ["src/app/privacy/page.tsx"],
+  "/privacy": ["src/app/privacy/page.tsx", BROWSERS],
   "/terms": ["src/app/terms/page.tsx"],
   "/refund-policy": ["src/app/refund-policy/page.tsx"],
   "/alternatives": ["src/app/alternatives/page.tsx", "src/content/alternatives.ts"],
   "/earn": ["src/app/earn/page.tsx"],
-  "/use-cases": ["src/app/use-cases/page.tsx"],
+  "/use-cases": ["src/app/use-cases/page.tsx", BROWSERS],
 };
 for (const dir of readdirSync(`${root}src/app/tools`, { withFileTypes: true }).filter((d) => d.isDirectory())) {
   const slug = dir.name;
@@ -123,7 +126,7 @@ if (existsSync(`${root}src/content/use-cases.ts`)) {
   for (const slug of slugsIn("src/content/use-cases.ts")) dates[`/use-cases/${slug}`] = entryDate("src/content/use-cases.ts", slug);
 }
 if (existsSync(`${root}src/content/alternatives.ts`)) {
-  for (const slug of slugsIn("src/content/alternatives.ts")) dates[`/alternatives/${slug}`] = entryDate("src/content/alternatives.ts", slug);
+  for (const slug of slugsIn("src/content/alternatives.ts")) dates[`/alternatives/${slug}`] = newest([entryDate("src/content/alternatives.ts", slug), fileDate(BROWSERS)]);
 }
 
 const json = JSON.stringify(Object.fromEntries(Object.entries(dates).sort(([a], [b]) => a.localeCompare(b))), null, 2) + "\n";

@@ -35,7 +35,8 @@ export interface Post {
   /** The day its text last really changed: new facts or advice, not a new cover or a reworded link. */
   dateModified: string;
   /**
-   * The day links were last added to its text, when nothing else changed. Readers never see it ("Updated" stays
+   * The day links were last added to its text, or a line from the config changed (which browsers GrowX runs on), when
+   * nothing else changed. Readers never see it ("Updated" stays
    * dateModified); it only moves the sitemap's <lastmod>, so search engines hear about the new links.
    */
   linksModified?: string;

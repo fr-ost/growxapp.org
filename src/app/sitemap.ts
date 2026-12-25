@@ -19,7 +19,7 @@ export const lastModOfPost = (p: { dateModified: string; linksModified?: string 
 export const dateOfUseCase = (u: { slug: string; dateModified: string }): string => DATES[`/use-cases/${u.slug}`] ?? u.dateModified;
 const newestUseCase = useCases.map(dateOfUseCase).sort().at(-1);
 export const lastModifiedFor = (path: string): string | undefined =>
-  path === "/blog" ? newestPost : path === "/use-cases" ? (newestUseCase ?? DATES[path]) : DATES[path];
+  path === "/blog" ? newestPost : path === "/use-cases" ? [newestUseCase, DATES[path]].filter(Boolean).sort().at(-1) : DATES[path];
 
 const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },

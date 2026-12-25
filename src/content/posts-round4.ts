@@ -591,6 +591,7 @@ export const round4Posts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-22",
+    linksModified: "2026-12-25",
     readMinutes: 8,
     related: ["how-to-get-more-followers-on-twitter", "best-time-to-post-on-twitter", "how-to-find-your-niche-on-twitter"],
     sections: [
