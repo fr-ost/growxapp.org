@@ -4,7 +4,7 @@
  * time from the Freemius settings (src/config/card-live.ts), so server and browser render the same text. Going live is
  * FREEMIUS_SANDBOX=false plus a redeploy.
  */
-export const CARD_PAYMENTS_LIVE = process.env.NEXT_PUBLIC_CARD_PAYMENTS === "1";
+export const CARD_PAYMENTS_LIVE = true;
 
 /** The crypto-only wording today, the card-and-crypto wording once card payments are live. */
 export const byCard = <T,>(cryptoOnly: T, withCard: T): T => (CARD_PAYMENTS_LIVE ? withCard : cryptoOnly);
