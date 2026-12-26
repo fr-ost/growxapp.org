@@ -126,7 +126,11 @@ export default function PrivacyPage() {
         <li>To limit each account to one free trial and prevent abuse.</li>
         <li>To run the affiliate program, pay commission and prevent referral abuse.</li>
         <li>To process purchases, issue access and handle refunds and support.</li>
-        <li>To send you emails about your account and the GrowX newsletter.</li>
+        <li>To send you emails about your account.</li>
+        <li>
+          If you tick the box when you sign up or on your dashboard, we use your email address to send you GrowX tips and offers through
+          Resend, and we keep the date you agreed. You can unsubscribe at any time.
+        </li>
       </ul>
       <h2 id="emails">Emails from GrowX</h2>
       <p>We may send two kinds of email to the address of your GrowX account:</p>

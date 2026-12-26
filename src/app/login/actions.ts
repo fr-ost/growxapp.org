@@ -6,6 +6,7 @@ import type { User } from "@supabase/supabase-js";
 import { GOOGLE_FLOW, loginErrorPath, PASSWORD_SET_FLAG } from "@/lib/auth/flow";
 import { googleSignInAvailable } from "@/lib/auth/google";
 import { isSupabaseConfigured } from "@/lib/env";
+import { isOptIn, OPT_IN_FIELD, OPT_IN_PARAM, optInMetadata } from "@/lib/marketing/opt-in";
 import { requestOrigin } from "@/lib/origin";
 import { normalizeReferralCode } from "@/lib/referrals/code";
 import { REFERRAL_COOKIE, referralCookieOptions, SEEN_COOKIE, TYPED_REF_PARAM, writeSeenCookie } from "@/lib/referrals/cookies";
@@ -122,11 +123,16 @@ export async function signupAction(_prev: AuthState, formData: FormData): Promis
   const next = safeNextPath(formData.get("next"));
   const supabase = await pkceClient();
   const origin = await requestOrigin();
+  // Saved with the account itself: what the person chose, never a default (docs/EMAIL_MARKETING.md).
+  const metadata = {
+    ...(referral.code ? { [METADATA_CODE_KEY]: referral.code, [METADATA_AT_KEY]: new Date().toISOString() } : {}),
+    ...(isOptIn(formData.get(OPT_IN_FIELD)) ? optInMetadata("email") : {}),
+  };
   const { data, error } = await supabase.auth.signUp({
     ...parsed.data,
     options: {
       emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}`,
-      ...(referral.code ? { data: { [METADATA_CODE_KEY]: referral.code, [METADATA_AT_KEY]: new Date().toISOString() } } : {}),
+      ...(Object.keys(metadata).length ? { data: metadata } : {}),
     },
   });
   if (error) {
@@ -205,6 +211,8 @@ async function startGoogleSignIn(formData: FormData): Promise<AuthState> {
   callback.searchParams.set("next", next);
   callback.searchParams.set("flow", GOOGLE_FLOW);
   if (typedRef) callback.searchParams.set(TYPED_REF_PARAM, typedRef);
+  // Only /signup has the box. /auth/callback saves the tick once Google has confirmed the account.
+  if (isOptIn(formData.get(OPT_IN_FIELD))) callback.searchParams.set(OPT_IN_PARAM, "1");
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
     options: { redirectTo: callback.toString(), queryParams: { prompt: "select_account" } },
