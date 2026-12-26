@@ -9,6 +9,7 @@ import {
   type AuthErrorCode,
 } from "@/lib/auth/flow";
 import { isSupabaseConfigured } from "@/lib/env";
+import { isOptIn, OPT_IN_PARAM, optInMetadata } from "@/lib/marketing/opt-in";
 import { normalizeReferralCode } from "@/lib/referrals/code";
 import { REFERRAL_COOKIE, SEEN_COOKIE, TYPED_REF_PARAM, writeSeenCookie } from "@/lib/referrals/cookies";
 import { withReferralNotice } from "@/lib/referrals/notice";
@@ -81,6 +82,13 @@ export async function GET(request: NextRequest) {
     data.user,
     isNew ? { referralCode: refCookie, referralCodeTyped: typedRef !== null && typedRef === normalizeReferralCode(refCookie) } : {},
   );
+
+  // The marketing email box on /signup, ticked before Continue with Google (docs/EMAIL_MARKETING.md). Without a tick
+  // nothing is written, so an account keeps whatever it had. A failure never blocks the sign-in: no record, no emails.
+  if (google && isOptIn(params.get(OPT_IN_PARAM))) {
+    const saved = await supabase.auth.updateUser({ data: optInMetadata("google") }).catch(() => null);
+    if (!saved || saved.error) log("marketing_opt_in_failed", { code: saved?.error?.code ?? null });
+  }
 
   const res = NextResponse.redirect(new URL(withReferralNotice(next, activation.trial, activation.referral), url.origin));
   const secure = url.protocol === "https:";

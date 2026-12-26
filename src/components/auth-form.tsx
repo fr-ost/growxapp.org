@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useEffect, useState } from "react";
 import { useAuthBusy } from "@/components/auth/busy";
+import { MarketingOptInHiddenInput } from "@/components/auth/marketing-opt-in";
 import { useReferralCode } from "@/components/auth/referral-code";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/form";
@@ -60,6 +61,7 @@ export function AuthForm({
     <form action={formAction} className="space-y-4" noValidate>
       {state.error ? <Notice tone="error">{state.error}</Notice> : null}
       {next ? <input type="hidden" name="next" value={next} /> : null}
+      {!isLogin ? <MarketingOptInHiddenInput /> : null}
       <Field
         label="Email"
         id="email"

@@ -4,6 +4,7 @@ import { useActionState, useEffect, useState } from "react";
 import { useFormStatus } from "react-dom";
 import type { AuthState } from "@/app/login/actions";
 import { useAuthBusy } from "@/components/auth/busy";
+import { MarketingOptInHiddenInput } from "@/components/auth/marketing-opt-in";
 import { ReferralCodeHiddenInput, useReferralCode } from "@/components/auth/referral-code";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/primitives";
@@ -53,6 +54,7 @@ export function GoogleSignInForm({ action, next }: { action: (formData: FormData
   return (
     <form key={attempt} action={action}>
       {next ? <input type="hidden" name="next" value={next} /> : null}
+      <MarketingOptInHiddenInput />
       <GoogleSubmit />
     </form>
   );
@@ -85,6 +87,7 @@ function GoogleSignUpInner({ action, next }: { action: SignUpAction; next?: stri
   return (
     <form action={formAction} className="space-y-3">
       {next ? <input type="hidden" name="next" value={next} /> : null}
+      <MarketingOptInHiddenInput />
       <ReferralCodeHiddenInput />
       <GoogleSubmit />
       {error && (!referral || referral.error) ? <Notice tone="error">Referral code: {error}</Notice> : null}

@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { AuthForm } from "@/components/auth-form";
 import { AuthShell } from "@/components/auth-ui";
+import { MarketingOptInBox, MarketingOptInProvider } from "@/components/auth/marketing-opt-in";
 import { ReferralCodeProvider } from "@/components/auth/referral-code";
 import { GoogleButton } from "@/components/google-button";
 import { Notice } from "@/components/ui/primitives";
@@ -38,8 +39,11 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
   if (!(await referralsAvailable())) {
     return (
       <AuthShell title="Create your free account" subtitle={subtitle}>
-        <GoogleButton next={next} />
-        <AuthForm mode="signup" action={signupAction} next={next} disabled={disabled} />
+        <MarketingOptInProvider>
+          <MarketingOptInBox />
+          <GoogleButton next={next} />
+          <AuthForm mode="signup" action={signupAction} next={next} disabled={disabled} />
+        </MarketingOptInProvider>
       </AuthShell>
     );
   }
@@ -55,8 +59,11 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
             </Notice>
           </div>
         ) : null}
-        <GoogleButton next={next} referral />
-        <AuthForm mode="signup" action={signupAction} next={next} disabled={disabled} referral referralPrefill={prefill} />
+        <MarketingOptInProvider>
+          <MarketingOptInBox />
+          <GoogleButton next={next} referral />
+          <AuthForm mode="signup" action={signupAction} next={next} disabled={disabled} referral referralPrefill={prefill} />
+        </MarketingOptInProvider>
       </ReferralCodeProvider>
     </AuthShell>
   );
