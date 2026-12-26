@@ -161,18 +161,19 @@ describe("the newsletter line on /admin/users", () => {
   const line = async () => renderToStaticMarkup(await NewsletterList()).replace(/<!-- -->/g, "");
   const LINK = 'href="/api/admin/newsletter/export"';
 
-  it("says how many people agreed and offers the file", async () => {
-    users = [user(), user({ user_metadata: {} })];
-    expect(await line()).toMatch(/1 person ticked the box/);
+  it("says how many people are on the list, and why, and offers the file", async () => {
+    users = [user(), user({ user_metadata: {} }), user({ email_confirmed_at: undefined })];
+    expect(await line()).toContain("1 person ticked the box and confirmed their email.");
     users.push(user());
     const html = await line();
-    expect(html).toMatch(/2 people ticked the box/);
+    expect(html).toContain("2 people ticked the box and confirmed their email.");
     expect(html).toContain(LINK);
   });
 
   it("offers no empty file, and says so when the list cannot be read", async () => {
+    users = [user({ email_confirmed_at: undefined })]; // ticked it, but the address is not confirmed
     const none = await line();
-    expect(none).toMatch(/nobody has ticked the box yet/);
+    expect(none).toContain("nobody has ticked the box and confirmed their email yet.");
     expect(none).not.toContain(LINK);
     listUsers.mockResolvedValue({ data: { users: [] }, error: { code: "unexpected_failure" } });
     expect(await line()).toMatch(/could not be read/);

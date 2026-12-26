@@ -11,7 +11,7 @@ Added 2026-12-26. Marketing emails go out from marketing@growxapp.org through Re
 - Accounts created inside the extension do not see the box.
 
 ## The list (read-only, for administrators)
-**Newsletter list (CSV)** on `/admin/users` (`GET /api/admin/newsletter/export`, `src/lib/marketing/list.ts`) downloads one column, `email`, for **Import CSV** in Resend. The line beside it says how many people ticked the box. The query below follows the same rule, except that the code also wants a tick from an email sign-up to be as old as the account: change both together.
+**Newsletter list (CSV)** on `/admin/users` (`GET /api/admin/newsletter/export`, `src/lib/marketing/list.ts`) downloads one column, `email`, for **Import CSV** in Resend. The line beside it says how many people that is: those who ticked the box and confirmed their address. The query below follows the same rule, except that the code also wants a tick from an email sign-up to be as old as the account: change both together.
 
 An email sign-up counts only when its own confirmation link confirmed the address (the same rule as `src/lib/referrals/metadata.ts`), so nobody can opt in someone else's address.
 
