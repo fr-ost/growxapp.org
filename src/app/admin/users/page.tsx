@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { AdminHeader, fmtDate } from "@/components/admin/admin-nav";
 import { Country } from "@/components/admin/country";
+import { NEWSLETTER_ROW, NewsletterList } from "@/components/admin/newsletter-list";
 import { AppShell, Panel } from "@/components/app-shell";
 import { IconDownload, IconUsers } from "@/components/icons";
 import { Badge, Notice } from "@/components/ui/primitives";
@@ -75,6 +77,12 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: S
           </div>
         ) : (
           <div className="mt-6">
+            {/* The whole list only: a search or filter does not change who gets the newsletter. */}
+            {!q && filter === "all" && page === 1 ? (
+              <Suspense fallback={<p className={NEWSLETTER_ROW}>Newsletter: counting...</p>}>
+                <NewsletterList />
+              </Suspense>
+            ) : null}
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm text-text-2" data-testid="user-count">
                 {result.total} {result.total === 1 ? "user" : "users"}

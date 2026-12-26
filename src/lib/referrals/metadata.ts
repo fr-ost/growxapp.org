@@ -46,12 +46,15 @@ const ms = (v: unknown): number | null => {
   return Number.isFinite(n) ? n : null;
 };
 
-/** True when the sign-up metadata was written together with this account (see above). */
-export function metadataTrusted(user: ReferralUserLike, windowSeconds: number = REFERRAL.metadataWindowSeconds): boolean {
+/**
+ * True when the sign-up metadata was written together with this account (see above). `atKey` names the metadata's own
+ * time: the marketing box follows the same rule with its own key (src/lib/marketing/list.ts).
+ */
+export function metadataTrusted(user: ReferralUserLike, windowSeconds: number = REFERRAL.metadataWindowSeconds, atKey: string = METADATA_AT_KEY): boolean {
   // An administrator confirmed the address (or changed the email): nothing ties the sign-up metadata to the owner.
   if (user.app_metadata?.[UNTRUSTED_APP_KEY] === true) return false;
   const created = ms(user.created_at);
-  const at = ms(user.user_metadata?.[METADATA_AT_KEY]);
+  const at = ms(user.user_metadata?.[atKey]);
   if (created === null || at === null) return false;
   const windowMs = windowSeconds * 1000;
   if (Math.abs(at - created) > windowMs) return false;

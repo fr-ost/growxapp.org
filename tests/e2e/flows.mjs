@@ -917,7 +917,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("non-admin: no Admin link on the dashboard", (await up.locator('a[href="/admin"]').count()) === 0);
   const r404 = await up.goto(BASE + "/admin");
   ok("non-admin: /admin is a 404", r404.status() === 404, String(r404.status()));
-  const apiNo = await up.evaluate(async () => [(await fetch("/api/admin/users?email=demo@example.com")).status, (await fetch("/api/admin/users/export")).status, (await fetch("/api/admin/gifts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ userId: "00000000-0000-4000-8000-000000000001", duration: "lifetime" }) })).status, (await fetch("/api/admin/early-bird", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ remaining: 100, enabled: true }) })).status]);
+  const apiNo = await up.evaluate(async () => [(await fetch("/api/admin/users?email=demo@example.com")).status, (await fetch("/api/admin/users/export")).status, (await fetch("/api/admin/newsletter/export")).status, (await fetch("/api/admin/gifts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ userId: "00000000-0000-4000-8000-000000000001", duration: "lifetime" }) })).status, (await fetch("/api/admin/early-bird", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ remaining: 100, enabled: true }) })).status]);
   ok("non-admin: every admin API answers 404 (incl. self-granting)", apiNo.every((x) => x === 404), JSON.stringify(apiNo));
 
   const actx = await b.newContext({ viewport: { width: 1280, height: 900 } });
@@ -1096,6 +1096,29 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   await ap.goto(BASE + "/admin/users?q=support-target");
   const found = await exported();
   ok("admin console: after a search, the export has only the users found", found.lines.length === 2 && /^support-target@example\.com,Free,no,\d{4}-\d\d-\d\d$/.test(found.lines[1]), found.lines.join(" | "));
+
+  // The newsletter: the box on the dashboard of someone who sees no coupon banner, and the list of people who ticked it
+  const listLine = ap.locator("[data-testid=newsletter-list]");
+  const underSearch = await listLine.count();
+  await ap.goto(BASE + "/admin/users");
+  const before = await listLine.innerText();
+  await up.goto(BASE + "/dashboard");
+  const box = up.locator("[data-testid=newsletter-box]");
+  const tick = up.locator("input[name=marketing_opt_in]");
+  const empty = (await tick.count()) === 1 && !(await tick.isChecked()) && !(await box.getByRole("button", { name: "Save" }).isEnabled());
+  await tick.check();
+  await box.getByRole("button", { name: "Save" }).click();
+  await box.getByText("Thanks! We'll send you GrowX tips and offers by email.").waitFor({ timeout: 10000 }).catch(() => {});
+  await up.waitForTimeout(800); // the page has refreshed itself by now: the answer must still be there
+  const thanks = (await box.count()) ? await box.innerText() : "(no box)";
+  await up.reload();
+  ok("dashboard: the newsletter box starts empty, says thanks after Save, and is gone on the next visit", empty && /^Thanks!/.test(thanks) && (await box.count()) === 0 && (await tick.count()) === 0, `${empty} | ${thanks}`);
+  await ap.goto(BASE + "/admin/users");
+  const [list] = await Promise.all([ap.waitForEvent("download"), ap.click("[data-testid=export-newsletter]")]);
+  const listed = readFileSync(await list.path(), "utf8");
+  ok("admin console: the newsletter list has the person who ticked the box and nobody else", /nobody has ticked/.test(before) && /1 person ticked/.test(await listLine.innerText()) && underSearch === 0
+    && /^growx-newsletter-\d{4}-\d\d-\d\d\.csv$/.test(list.suggestedFilename()) && listed === "email\r\ndemo@example.com\r\n", `${before} | ${listed}`);
+  await ap.goto(BASE + "/admin/users?q=support-target");
   await ap.click("[data-testid=user-table] a:has-text('support-target@example.com')");
   await ap.waitForURL("**/admin/users/*");
   ok("admin console: the user page shows the country and when it was last seen", /country\s*.*Bangladesh/i.test(await ap.locator("main").innerText()) && /last seen Dec 1, 2026/.test(await ap.locator("main").innerText()));

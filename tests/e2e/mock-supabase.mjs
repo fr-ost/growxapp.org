@@ -655,6 +655,11 @@ http.createServer(async (req, res) => {
     u.confirmation_sent_at = u.email_confirmed_at ? null : u.created_at;
     return send(res, 200, u.email_confirmed_at ? session(u) : u);
   }
+  if (p === "/auth/v1/admin/users") { // every account, newest first; GoTrue leaves the identities out of this list
+    if (!(req.headers.authorization || "").includes("service-key")) return send(res, 401, { msg: "not admin" });
+    const per = Number(url.searchParams.get("per_page") || 50); const from = (Number(url.searchParams.get("page") || 1) - 1) * per;
+    return send(res, 200, { aud: "authenticated", users: [...users.values()].reverse().slice(from, from + per).map((x) => ({ ...x, identities: null })) });
+  }
   const adminUser = p.match(/^\/auth\/v1\/admin\/users\/([0-9a-f-]{36})$/);
   if (adminUser) {
     if (!(req.headers.authorization || "").includes("service-key")) return send(res, 401, { msg: "not admin" });

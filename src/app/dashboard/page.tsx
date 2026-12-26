@@ -10,6 +10,7 @@ import { CwsButton } from "@/components/cws-link";
 import { activationNotice, lateEntryLine, usdMinor } from "@/components/referrals/format";
 import { LateEntryBox } from "@/components/referrals/late-entry";
 import { REFERRAL_LOAD_ERROR } from "@/components/referrals/panels";
+import { DashboardOptIn } from "@/components/dashboard-opt-in";
 import { PromoBanner } from "@/components/promo-banner";
 import { LinkButton } from "@/components/ui/button";
 import { Badge, Notice } from "@/components/ui/primitives";
@@ -190,6 +191,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           </ol>
         </div>
       </section>
+
+      {promo ? null : <DashboardOptIn card optedIn={hasOptedIn(user.user_metadata)} />}
 
       {overview ? <LateEntryBox open={lateOpen} line={lateEntryLine(overview.lateEntry.until)} prefill={refCookie} /> : null}
 

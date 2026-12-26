@@ -10,21 +10,19 @@ const initial: FormState = {};
 
 /**
  * The marketing consent box for people who already have an account (the same wording and record as on /signup). It starts
- * unticked and nothing is saved until they tick it and press Save. Not shown once they have agreed.
+ * unticked and nothing is saved until they tick it and press Save. Not shown once they have agreed. It sits in the coupon
+ * banner while there is one, and otherwise in a `card` of its own.
  */
-export function DashboardOptIn({ optedIn }: { optedIn: boolean }) {
+export function DashboardOptIn({ optedIn, card = false }: { optedIn: boolean; card?: boolean }) {
   const [state, action, pending] = useActionState(marketingOptInAction, initial);
   const [checked, setChecked] = useState(false);
-  if (state.ok) {
-    return (
-      <p role="status" className="text-sm font-semibold text-ok md:col-span-2">
-        {state.message}
-      </p>
-    );
-  }
-  if (optedIn) return null;
-  return (
-    <form action={action} className="flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-accent/15 pt-4 md:col-span-2">
+  if (optedIn && !state.ok) return null;
+  const content = state.ok ? (
+    <p role="status" className="text-sm font-semibold text-ok md:col-span-2">
+      {state.message}
+    </p>
+  ) : (
+    <form action={action} className={`flex flex-wrap items-center gap-x-4 gap-y-3 ${card ? "" : "border-t border-accent/15 pt-4 md:col-span-2"}`}>
       <label className="flex min-w-0 cursor-pointer items-start gap-2.5 text-sm text-text-2">
         <input
           type="checkbox"
@@ -46,5 +44,11 @@ export function DashboardOptIn({ optedIn }: { optedIn: boolean }) {
         </p>
       ) : null}
     </form>
+  );
+  if (!card) return content;
+  return (
+    <section aria-label="Newsletter" data-testid="newsletter-box" className="animate-fade-up rounded-2xl border border-hairline bg-white px-5 py-4 shadow-hair sm:px-6">
+      {content}
+    </section>
   );
 }
