@@ -10,18 +10,24 @@ import { CwsButton } from "@/components/cws-link";
 import { activationNotice, lateEntryLine, usdMinor } from "@/components/referrals/format";
 import { LateEntryBox } from "@/components/referrals/late-entry";
 import { REFERRAL_LOAD_ERROR } from "@/components/referrals/panels";
+import { PromoBanner } from "@/components/promo-banner";
 import { LinkButton } from "@/components/ui/button";
 import { Badge, Notice } from "@/components/ui/primitives";
 import { XAccountsManager } from "@/components/x-accounts-manager";
 import { TRIAL_DAYS, X_ACCOUNT_SLOT_PRICE_LABEL } from "@/config/pricing";
+import { promoActive, showPromo } from "@/config/promo";
 import { site } from "@/config/site";
 import { getBillable, isBillableId } from "@/lib/billing/catalog";
 import { freemiusStatus, nowPaymentsStatus } from "@/lib/billing/config";
+import { getEarlyBird } from "@/lib/billing/early-bird";
 import { FREEMIUS_PLANS } from "@/config/freemius";
 import { logDbIssue, toDbIssue, type DbIssue } from "@/lib/db/errors";
 import { COLUMNS } from "@/lib/db/queries";
 import { tryLoadEntitlement } from "@/lib/entitlement/load";
+import { getSupabaseServiceKey } from "@/lib/env";
+import { hasOptedIn } from "@/lib/marketing/opt-in";
 import { pageMetadata } from "@/lib/seo";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/supabase/require-user";
 import { loadXAccounts } from "@/lib/x-accounts";
@@ -136,6 +142,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   // Card payments (Freemius): open to everyone once live; in sandbox mode (test cards) to administrators only.
   const card = freemiusStatus();
   const cardOpen = card.available && (!card.sandbox || admin);
+  // The coupon banner: the early-bird setting is read only while a coupon runs.
+  const earlyBirdOn = promoActive(now) && cardOpen && !!getSupabaseServiceKey() && (await getEarlyBird(createAdminClient())).state === "available";
+  const promo = showPromo({ now, plan: entitlement?.plan ?? null, cardOpen: cardOpen && FREEMIUS_PLANS.PRO_LIFETIME !== null, earlyBirdOn });
   const hasCardBilling = card.available && ((payments.data ?? []).some((p) => p.provider === "freemius") || (subs.data ?? []).some((s) => s.provider === "freemius"));
   // A card subscription that renews by itself: bonus days wait behind it.
   const cardRenewing = (subs.data ?? []).some(
@@ -161,6 +170,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         </div>
       ) : null}
       <DataIssue title="Some of your account data could not be loaded" issues={issues} />
+
+      {promo ? <PromoBanner optedIn={hasOptedIn(user.user_metadata)} /> : null}
 
       <section className="bg-brand animate-fade-up relative overflow-hidden rounded-3xl p-6 text-white shadow-[0_30px_60px_-30px_rgba(159,18,57,0.8)] sm:p-8">
         <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(rgba(255,255,255,.6)_1px,transparent_1px)] [background-size:22px_22px]" aria-hidden="true" />

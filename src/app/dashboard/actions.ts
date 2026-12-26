@@ -11,6 +11,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/supabase/user";
 import { TRIAL_DAYS } from "@/config/pricing";
 import { logDbIssue, toDbIssue } from "@/lib/db/errors";
+import { hasOptedIn, isOptIn, OPT_IN_FIELD, optInMetadata } from "@/lib/marketing/opt-in";
 
 export interface FormState {
   ok?: boolean;
@@ -129,4 +130,26 @@ async function legacyStartTrial(userId: string): Promise<FormState> {
 
   revalidatePath("/dashboard");
   return { ok: true, message: `Your ${TRIAL_DAYS}-day Premium trial has started.` };
+}
+
+const OPT_IN_SAVED = "Thanks! We'll send you GrowX tips and offers by email.";
+
+/**
+ * The marketing consent box on the dashboard: saves the tick on the caller's own account, the same record as a tick at
+ * sign-up. Only for a confirmed address, and an earlier consent keeps its own date.
+ */
+export async function marketingOptInAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  if (!isOptIn(formData.get(OPT_IN_FIELD))) return { message: "Tick the box first." };
+  const user = await getCurrentUser();
+  if (!user) return { message: "Your session has ended. Log in again to save this." };
+  if (!user.email_confirmed_at) return { message: "Confirm your email address first (check your inbox)." };
+  if (hasOptedIn(user.user_metadata)) return { ok: true, message: OPT_IN_SAVED };
+
+  const supabase = await createClient();
+  const saved = await supabase.auth.updateUser({ data: optInMetadata("dashboard") }).catch(() => null);
+  if (!saved || saved.error) {
+    console.log(JSON.stringify({ event: "marketing_opt_in_failed", via: "dashboard", code: saved?.error?.code ?? "exception" }));
+    return { message: "Could not save this right now. Please try again." };
+  }
+  return { ok: true, message: OPT_IN_SAVED };
 }

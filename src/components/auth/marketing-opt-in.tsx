@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
-import { OPT_IN_FIELD } from "@/lib/marketing/opt-in";
+import { OPT_IN_FIELD, OPT_IN_LABEL } from "@/lib/marketing/opt-in";
 
 interface MarketingOptInContext {
   checked: boolean;
@@ -34,7 +34,7 @@ export function MarketingOptInBox() {
         onChange={(e) => ctx.setChecked(e.target.checked)}
         className="mt-0.5 size-4 shrink-0 accent-accent"
       />
-      <span>Send me GrowX tips and offers by email. I can unsubscribe at any time.</span>
+      <span>{OPT_IN_LABEL}</span>
     </label>
   );
 }

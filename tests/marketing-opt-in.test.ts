@@ -157,7 +157,7 @@ describe("where it is shown", () => {
 
   it("the privacy page says what the tick is used for", () => {
     expect(read("src/app/privacy/page.tsx")).toContain(
-      "If you tick the box when you sign up, we use your email address to send you GrowX tips and offers through Resend, and we keep the date you agreed. You can unsubscribe at any time.",
+      "If you tick the box when you sign up or on your dashboard, we use your email address to send you GrowX tips and offers through Resend, and we keep the date you agreed. You can unsubscribe at any time.",
     );
   });
 });
