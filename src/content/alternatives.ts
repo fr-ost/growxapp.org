@@ -61,6 +61,12 @@ export interface AlternativePage {
    * Scheduler, AI writing, Analytics, Unfollower tracking. A few extra rows may follow.
    */
   table: ComparisonRow[];
+  /**
+   * Renewal, canceling and refunds side by side, shown right under the hero (#billing). Both sides come from published
+   * terms: the other tool's own terms and help pages (sources, read on `checked`), and our /refund-policy, card checkout
+   * and dashboard. Never from reviews.
+   */
+  billingTerms?: { heading: string; intro: string; checked: string; rows: ComparisonRow[]; sources: { label: string; href: string }[] };
   /** "When to choose <name> instead": an honest list. */
   pickThem: string[];
   pickGrowx: string[];
@@ -554,6 +560,46 @@ export const alternativePages: AlternativePage[] = [
       { label: "Posts while your computer is off", them: "Yes: scheduled posts wait in your Circleboom outbox, and RSS auto-posts are checked every 5 minutes", growx: GROWX.offline },
       { label: "Billing", them: "Monthly or yearly (Elite is yearly only); the X tool and Publish are priced separately", growx: GROWX.billing },
     ],
+    // Read on 26 Dec 2026: circleboom.com/terms-of-service (last revised 21 Sep 2021) and help.circleboom.com "How to Cancel
+    // Your Subscription" (updated 7 Apr 2022). GrowX: /refund-policy, the dashboard's Card billing and the Freemius
+    // checkout, which says it emails a reminder 30 days before a yearly plan renews. Only shown once card payments are live.
+    billingTerms: byCard(undefined, {
+      heading: "Renewals, canceling and refunds",
+      intro:
+        "Check these before you pay for any tool. This is what Circleboom's own terms and help pages say, next to how GrowX works. The GrowX trial asks for no card, so it can't turn into a charge.",
+      checked: "2026-12-26",
+      rows: [
+        {
+          label: "Automatic renewal",
+          them: "All plans renew automatically at the end of the term, and you are billed unless you cancel",
+          growx: "Your choice. By card, monthly and yearly renew until you cancel. In crypto, you prepay 30 or 365 days and it never renews. Lifetime is one payment",
+        },
+        {
+          label: "Before a renewal",
+          them: "Its terms do not mention a reminder",
+          growx: "Yearly card plans: a reminder email 30 days before, sent by Freemius, our reseller. For monthly and yearly, your dashboard shows the next renewal date and price",
+        },
+        {
+          label: "How to cancel",
+          them: "With the cancel button on its account page. Its terms say a request by email, chat or phone does not count. The X tool and Publish are canceled separately",
+          growx: "Press **Cancel renewal** under Card billing on your dashboard. Crypto and lifetime plans have nothing to cancel",
+        },
+        {
+          label: "After you cancel",
+          them: "You keep access until the end of the period you paid for and are not charged again",
+          growx: "The same: Premium stays on until the end of the period you paid for, and nothing more is charged. Then you are on the free plan",
+        },
+        {
+          label: "Refunds",
+          them: "Its terms say subscriptions are non-refundable for the period they were bought for",
+          growx: "You can ask within 14 days of a purchase if you have not used Premium extensively. Later requests are at our discretion. Crypto refunds are sent by hand, minus network fees. See the [refund policy](/refund-policy)",
+        },
+      ],
+      sources: [
+        { label: "Circleboom terms", href: "https://circleboom.com/terms-of-service" },
+        { label: "Circleboom's cancellation guide", href: "https://help.circleboom.com/common/subscriptions-and-account-settings/how-to-cancel-your-subscription" },
+      ],
+    }),
     pickThem: [
       "You manage X from a phone or tablet most of the time, or on a computer where you can't install Chrome extensions.",
       "Your scheduled posts must go out while your computer is off.",
@@ -704,6 +750,7 @@ export const alternativePages: AlternativePage[] = [
         steps: [
           "**Day 1:** install GrowX, open x.com in the same Chrome profile and finish the setup wizard. Write down your current follower and following counts so you can compare later.",
           "**Day 1:** pause any follow or unfollow automation in other tools, so only one tool acts on your account at a time.",
+          "**Before your next Circleboom renewal:** if you are leaving, cancel on its account page. You keep access until the period you paid for ends. The X tool and Publish are canceled separately.",
           "**Day 2:** add three to five source accounts in your niche, or press **Find sources for me**, and start auto follow on the free **Slow** pace (or Balanced with Premium for an established account).",
           "**Day 3:** run a **Cleanup** scan and unfollow non-followers in small batches at the safe pace.",
           "**Day 4:** move your scheduled X posts into GrowX's queue and set your queue slots in **AI Creator Studio**.",
@@ -738,6 +785,17 @@ export const alternativePages: AlternativePage[] = [
           `GrowX has a free plan forever. Premium is ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} for lifetime access. Every plan is prepaid and never renews by itself: when it ends you move back to the free plan, and nothing is charged unless you buy again.`,
           `GrowX has a free plan forever. Premium is ${PRICES.monthly} a month, ${PRICES.yearly} a year or ${PRICES.lifetime} for lifetime access. By card, monthly and yearly renew until you cancel, which you can do any time from your dashboard. In crypto, every plan is prepaid and never renews by itself: when it ends you move back to the free plan.`,
         ),
+      },
+      {
+        q: "Can I cancel GrowX or get a refund?",
+        a: byCard(
+          "There is nothing to cancel: plans are prepaid in crypto and never renew by themselves. You can ask for a refund within 14 days of a purchase if you have not used Premium extensively in that time. Crypto refunds, where granted, are sent by hand, minus network fees.",
+          "Yes, you can cancel a card plan any time: press Cancel renewal under Card billing on your dashboard. Premium stays on until the end of the period you paid for, and nothing more is charged. You can ask for a refund within 14 days of a purchase if you have not used Premium extensively in that time, by emailing support from your account email.",
+        ),
+      },
+      {
+        q: "How do I cancel Circleboom before I switch?",
+        a: "Circleboom's help pages say to use the Cancel Subscription button on its account page. Its terms say a request by email, chat or phone does not count, and a subscription bought through Apple is canceled in your Apple account. If you pay for both the X tool and Publish, cancel each one. You keep access until the period you paid for ends (checked on 26 Dec 2026).",
       },
       {
         q: "How do I pay for GrowX?",

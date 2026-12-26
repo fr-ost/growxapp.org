@@ -98,6 +98,32 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
         </p>
       </PageHero>
 
+      {/* RENEWALS, CANCELING, REFUNDS (only where the other tool's own terms were read) */}
+      {page.billingTerms ? (
+        <Section id="billing" className="scroll-mt-24 border-b border-hairline bg-surface-2">
+          <Container className="max-w-5xl">
+            <SectionHeading eyebrow="Billing" title={page.billingTerms.heading} center>
+              {page.billingTerms.intro}
+            </SectionHeading>
+            <div className="reveal mt-10">
+              <ComparisonTable name={page.name} rows={page.billingTerms.rows} caption={`${page.name} and GrowX: renewals, canceling and refunds`} firstColumn="Billing" stack />
+            </div>
+            <p className="mt-4 text-center text-sm text-muted">
+              Checked on <time dateTime={page.billingTerms.checked}>{formatPostDate(page.billingTerms.checked)}</time> · Sources:{" "}
+              {page.billingTerms.sources.map((s, i) => (
+                <span key={s.href}>
+                  {i ? ", " : ""}
+                  <a href={s.href} target="_blank" rel="nofollow noopener" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
+                    {s.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </span>
+              ))}
+            </p>
+          </Container>
+        </Section>
+      ) : null}
+
       {/* SHORT ANSWER + STRENGTHS (long-form copy: static) */}
       <Section className="pt-12 sm:pt-16">
         <Container className="max-w-[68ch]">
