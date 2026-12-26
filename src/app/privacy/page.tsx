@@ -115,6 +115,31 @@ export default function PrivacyPage() {
         settings stay in your browser. Messages and follow-backs go from your own X account through x.com in your browser. Nothing about them
         is sent to GrowX or this website.
       </p>
+      <h2>Newer features (since versions 2.7.0 and 2.8.0)</h2>
+      <p>
+        <strong>First 2 hours</strong> reads the replies to your own new posts for two hours after they go out. The replies are deleted after a
+        day, and one line of totals per post stays for your last 30 posts.
+      </p>
+      <p>
+        <strong>Rising in your niche</strong> reads the latest posts of the accounts you watch and X&apos;s search for the topics you follow.
+        Posts are deleted after two days.
+      </p>
+      <p>
+        <strong>Account Health</strong> opens X&apos;s own monthly report about your account and reads it. The reports stay in your browser and are
+        part of a backup file you make.
+      </p>
+      <p>
+        <strong>Scheduled posts (Premium)</strong>: while &ldquo;Let X send scheduled posts&rdquo; is on, GrowX hands your scheduled posts to
+        X&apos;s own scheduler. X then has the text and images before the post goes out. GrowX removes the post there when you change or delete it.
+      </p>
+      <p>
+        If you are signed in to a GrowX account, the X username you link is sent to this website. The first time you press Start with Premium and
+        no X account is linked yet, GrowX links the X account you are using by itself.
+      </p>
+      <p>
+        The new features above work between your browser and x.com. What they read and write is not sent to GrowX or this website. If you use OpenAI
+        with your own key, the reply you answer and your post, or the post you write your own take on, go to OpenAI for that request.
+      </p>
       <h2>TwitterScore (removed in version 2.5.2)</h2>
       <p>
         Version 2.5.1 of the extension could show your own account&apos;s TwitterScore (from twitterscore.io) on its Home page, sending only your
