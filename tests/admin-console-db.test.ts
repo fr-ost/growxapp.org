@@ -1,5 +1,7 @@
 import type { PGlite } from "@electric-sql/pglite";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { listAllUsers } from "@/lib/admin/console";
 import { addSession, addUser, asRole, freshDb, uid } from "./helpers/pg";
 
 /** Admin console functions (user directory, stats, sign-out, audit log) on the REAL migrations (PGlite). */
@@ -94,6 +96,23 @@ describe("user directory", () => {
   it("clamps the page size", async () => {
     expect(((await list("", "all", 1000)) as unknown as { limit: number }).limit).toBe(100);
     expect(((await list("", "all", 0)) as unknown as { limit: number }).limit).toBe(1);
+  });
+
+  it("gives the email export every matching user once, newest first, past the 100 per call", async () => {
+    await db.query("insert into auth.users (id, email, created_at) select gen_random_uuid(), 'n' || n || '@export.test', now() - n * interval '1 minute' from generate_series(1, 230) n");
+    const calls: number[] = [];
+    const client = {
+      rpc: async (fn: string, args: Record<string, unknown>) => {
+        calls.push(args.p_offset as number);
+        return { data: await rpc(`public.${fn}(${Object.keys(args).map((k, i) => `${k} => $${i + 1}`).join(", ")})`, Object.values(args)), error: null };
+      },
+      from: () => ({ select: () => ({ in: async () => ({ data: [], error: null }) }) }),
+    } as unknown as SupabaseClient;
+    const users = await listAllUsers(client, ADMIN, { q: "@export.test", filter: "all" });
+    expect(users.map((u) => u.email)).toEqual(Array.from({ length: 230 }, (_, i) => `n${i + 1}@export.test`));
+    expect(users[0].createdAt).toMatch(/^\d{4}-\d\d-\d\dT/); // the export prints the day
+    expect(calls).toEqual([0, 100, 200]);
+    expect(await listAllUsers(client, ADMIN, { q: "@export.test", filter: "paid" })).toEqual([]);
   });
 });
 

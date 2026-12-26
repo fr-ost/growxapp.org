@@ -917,7 +917,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("non-admin: no Admin link on the dashboard", (await up.locator('a[href="/admin"]').count()) === 0);
   const r404 = await up.goto(BASE + "/admin");
   ok("non-admin: /admin is a 404", r404.status() === 404, String(r404.status()));
-  const apiNo = await up.evaluate(async () => [(await fetch("/api/admin/users?email=demo@example.com")).status, (await fetch("/api/admin/gifts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ userId: "00000000-0000-4000-8000-000000000001", duration: "lifetime" }) })).status, (await fetch("/api/admin/early-bird", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ remaining: 100, enabled: true }) })).status]);
+  const apiNo = await up.evaluate(async () => [(await fetch("/api/admin/users?email=demo@example.com")).status, (await fetch("/api/admin/users/export")).status, (await fetch("/api/admin/gifts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ userId: "00000000-0000-4000-8000-000000000001", duration: "lifetime" }) })).status, (await fetch("/api/admin/early-bird", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ remaining: 100, enabled: true }) })).status]);
   ok("non-admin: every admin API answers 404 (incl. self-granting)", apiNo.every((x) => x === 404), JSON.stringify(apiNo));
 
   const actx = await b.newContext({ viewport: { width: 1280, height: 900 } });
@@ -1086,7 +1086,16 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("admin console: the users table shows the country beside the user", /country/i.test(await ap.locator("[data-testid=user-table] thead").innerText()) && /Bangladesh/.test(await ap.locator("[data-testid=user-table] tbody tr").first().innerText()));
   await ap.goto(BASE + "/admin/users");
   ok("admin console: users without a recorded country say so", /Not recorded/.test(await ap.locator("[data-testid=user-table] tbody").innerText()) && (await ap.locator("[data-testid=user-table] [data-testid=user-country]").count()) === 1);
+  const exported = async () => {
+    const [file] = await Promise.all([ap.waitForEvent("download"), ap.click("[data-testid=export-emails]")]);
+    return { name: file.suggestedFilename(), lines: readFileSync(await file.path(), "utf8").trimEnd().split("\r\n") };
+  };
+  const everyone = await exported();
+  ok("admin console: Export emails downloads a CSV with every user", /^growx-emails-\d{4}-\d\d-\d\d\.csv$/.test(everyone.name) && everyone.lines[0] === "Email,Plan,Confirmed,Joined"
+    && everyone.lines.length - 1 === parseInt(await ap.locator("[data-testid=user-count]").innerText()) && everyone.lines.some((l) => /^admin@example\.com,/.test(l)), `${everyone.name}: ${everyone.lines.slice(0, 3).join(" | ")}`);
   await ap.goto(BASE + "/admin/users?q=support-target");
+  const found = await exported();
+  ok("admin console: after a search, the export has only the users found", found.lines.length === 2 && /^support-target@example\.com,Free,no,\d{4}-\d\d-\d\d$/.test(found.lines[1]), found.lines.join(" | "));
   await ap.click("[data-testid=user-table] a:has-text('support-target@example.com')");
   await ap.waitForURL("**/admin/users/*");
   ok("admin console: the user page shows the country and when it was last seen", /country\s*.*Bangladesh/i.test(await ap.locator("main").innerText()) && /last seen Dec 1, 2026/.test(await ap.locator("main").innerText()));
