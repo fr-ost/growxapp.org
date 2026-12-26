@@ -140,15 +140,13 @@ export default function PrivacyPage() {
           you something important about your account or a purchase.
         </li>
         <li>
-          <strong>The GrowX newsletter</strong>: new features, tips for growing on X and offers for GrowX. You can stop it at any time with the
-          unsubscribe link in every newsletter, or by writing to <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>. Your account and
-          plan stay the same, and we remember your choice so that you do not get it again.
+          <strong>The GrowX newsletter</strong>, with tips and offers. You get it only if you ticked the box &ldquo;Send me GrowX tips and offers by
+          email&rdquo; when you signed up or on your dashboard. The box starts empty, and GrowX works the same without it. You can stop the newsletter
+          at any time with the unsubscribe link in every newsletter, or by writing to{" "}
+          <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>. Your account and plan stay the same, and we remember your choice so that
+          you do not get it again.
         </li>
       </ul>
-      <p>
-        In places where the law asks for your permission first, such as the European Economic Area, the United Kingdom and Switzerland, you get the
-        newsletter only if you have said yes to it. The same goes for you if you signed up with Google before 2027.
-      </p>
       <h2>Affiliate program</h2>
       <p>
         If you sign up with someone&apos;s referral link or code, the person who invited you can see a masked version of your email address, the
@@ -172,8 +170,8 @@ export default function PrivacyPage() {
           "",
           " Freemius, our reseller and merchant of record, processes card payments: it receives your email address and the card and billing details you enter on its checkout (we never see card details), and sends us the purchase, subscription and payment status.",
         )}{" "}
-        An email service may send the GrowX newsletter for us. It then gets your email address and basic account details, such as your plan, and may
-        tell us whether a newsletter was opened or a link in it was clicked. These providers may process data outside your country.
+        Resend sends the GrowX newsletter for us: it gets your email address, remembers who unsubscribed, and may tell us whether a newsletter was
+        opened or a link in it was clicked. These providers may process data outside your country.
       </p>
       <h2>Retention and your rights</h2>
       <p>
