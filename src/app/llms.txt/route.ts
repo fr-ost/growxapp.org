@@ -92,7 +92,7 @@ export function GET() {
     `- Free: ${PRICES.free}, forever. ${PLAN_SUMMARY.FREE}`,
     `- Premium Monthly: ${PRICES.monthly} for 30 days.`,
     `- Premium Yearly: ${PRICES.yearly} for 365 days.`,
-    `- Premium Lifetime: ${PRICES.lifetime} once (early bird ${PRICES.earlyBird} for the first ${PRICES.earlyBirdLimit} lifetime buyers).`,
+    `- Premium Lifetime: ${PRICES.lifetime} once.`,
     `- Free trial: ${TRIAL_DAYS} days of Premium, no credit card.`,
     `- Payment: ${byCard("prepaid in crypto, never renews by itself.", "by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews by itself).")}`,
     `- X accounts: ${SLOT_FACTS.short} ${SLOT_FACTS.swap}`,

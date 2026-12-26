@@ -694,7 +694,7 @@ export const alternativePages: AlternativePage[] = [
           "**14-day Premium trial:** every Premium feature free for 14 days, no credit card, once per account. It starts by itself when a new account is ready.",
           `**Premium, 30 days:** ${PRICES.monthly}.`,
           `**Premium, 365 days:** ${PRICES.yearly}, about ${PRICES.yearlyPerMonth} a month.`,
-          `**Premium, lifetime:** ${PRICES.lifetime} once. An early-bird price of ${PRICES.earlyBird} applies to the first ${PRICES.earlyBirdLimit} lifetime buyers while it lasts.`,
+          `**Premium, lifetime:** ${PRICES.lifetime} once.`,
           `**More X accounts:** every GrowX account links 2 X usernames for free. Extra slots are ${X_ACCOUNT_SLOT_PRICE_LABEL} each, one time, up to ${MAX_PURCHASED_X_ACCOUNT_SLOTS} extra slots per account.`,
         ],
       },
@@ -715,7 +715,7 @@ export const alternativePages: AlternativePage[] = [
         paragraphs: [
           "**The new creator.** You post a few times a week and want your first 1,000 followers. The free plan covers auto follow at the Slow pace, up to 10 queued posts and basic analytics, so the cost can be $0. Add the 14-day trial when you want to try the AI writer and full analytics. See [how to get your first 1,000 followers](/blog/first-1000-followers-on-x).",
           `**The consistent poster.** You post daily and want unlimited scheduling, evergreen posts and the weekly report. Yearly Premium at ${PRICES.yearly} covers all of it, about ${PRICES.yearlyPerMonth} a month.`,
-          `**The long-term user.** You plan to use X seriously for years. Lifetime Premium is ${PRICES.lifetime} once, about the same as three years of the yearly plan, with no renewals after that. The early-bird price of ${PRICES.earlyBird}, while it lasts, equals a year and a half.`,
+          `**The long-term user.** You plan to use X seriously for years. Lifetime Premium is ${PRICES.lifetime} once, about the same as three years of the yearly plan, with no renewals after that.`,
         ],
       },
       {

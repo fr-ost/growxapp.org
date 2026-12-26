@@ -31,7 +31,7 @@ export default function PrivacyPage() {
           account with the same email address) and, for the email address, to send you <a href="#emails">emails from GrowX</a>. GrowX asks
           Google only for this basic profile: it never receives your Google password and gets no access to your Gmail, Drive or contacts.
         </li>
-        <li>An X username, only if you choose to enter it. It is self-reported and is not verified as belonging to you.</li>
+        <li>An X username: one you enter or link yourself, or the X account GrowX links the first time you press Start with Premium. It is self-reported and is not verified as belonging to you.</li>
         <li>Trial records: when a trial started and when it ends.</li>
         <li>Subscription and payment records (plan, status, amount, currency, provider reference IDs). We never ask for private keys or seed phrases; for referral payouts we store only the receiving address you enter. Blockchain transactions are public by nature.</li>
         <li>

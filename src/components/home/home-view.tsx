@@ -413,7 +413,7 @@ export function HomeView({ posts, release, definition }: { posts: PostSummary[];
                 <p className="mt-3">
                   <span className="font-display text-5xl font-extrabold tabular-nums">{yearly.priceLabel}</span> <span className="text-muted">/ year</span>
                 </p>
-                <p className="mt-1 text-sm text-muted tabular-nums">save {PRICES.yearlySavingPct} vs {PRICES.monthly} / 30 days · lifetime {PRICES.lifetime} ({PRICES.earlyBird} early bird)</p>
+                <p className="mt-1 text-sm text-muted tabular-nums">save {PRICES.yearlySavingPct} vs {PRICES.monthly} / 30 days · lifetime {PRICES.lifetime}</p>
                 <ul className="mt-6 space-y-3 text-sm text-text-2">
                   {["Everything in Free", "Balanced, Turbo & X Premium paces", "GrowX AI writer, AI replies, unlimited scheduling", "Full analytics, weekly report, follower quality", "Bulk unfollow and automatic cleanup"].map((t, i) => (
                     <li key={t} className="reveal flex gap-2" style={stagger(i)}>

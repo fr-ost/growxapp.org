@@ -27,7 +27,7 @@ const save = yearlySavings();
 
 export const metadata = pageMetadata({
   title: "GrowX Pricing: Free Plan, Premium & 14-Day Trial",
-  description: `GrowX is free forever. Premium Yearly is ${yearly.priceLabel}, ${save.pct}% less than paying monthly. Lifetime is ${lifetime.earlyBird?.priceLabel} for the first 100 buyers. Free 14-day trial, no card.`,
+  description: `GrowX is free forever. Premium Yearly is ${yearly.priceLabel}, ${save.pct}% less than paying monthly. Lifetime is ${lifetime.priceLabel} once. Free 14-day trial, no card.`,
   path: "/pricing", defaultImage: false,
   keywords: ["GrowX pricing", "GrowX Premium", "free Twitter growth tool", "free Twitter scheduler", "Twitter growth tool pricing", "free X auto follow"],
 });
@@ -41,7 +41,6 @@ const faqs = [
     q: "Why is Yearly so much cheaper than Monthly?",
     a: `Yearly is ${yearly.priceLabel} for 365 days, about ${YEARLY_PER_MONTH} a month. Twelve Monthly payments of ${monthly.priceLabel} cost ${formatUsd(save.yearOfMonthlyCents)}, so Yearly keeps ${formatUsd(save.savedCents)} in your pocket (${save.pct}% less). ${byCard("Both are prepaid and never renew by themselves.", "By card, both renew until you cancel; in crypto, both are prepaid and never renew by themselves.")}`,
   },
-  { q: "What is the early-bird lifetime price?", a: `Lifetime Premium is ${PRICES.lifetime}, but the first ${PRICES.earlyBirdLimit} people who buy it pay only ${PRICES.earlyBird}. The counter on the Lifetime card shows how many early-bird spots are left; a spot is used only when a payment is fully confirmed. After the ${PRICES.earlyBirdLimit} spots are taken, the regular ${PRICES.lifetime} applies.` },
   {
     q: byCard("What happens when my prepaid period ends?", "What happens when my Premium period ends?"),
     a: byCard(
@@ -145,12 +144,10 @@ export default function PricingPage() {
                   <span className="font-semibold">Lifetime, one payment</span>
                   <span className="font-display text-lg font-extrabold tabular-nums">
                     {lifetime.priceLabel}
-                    <span className="ml-1 text-sm font-semibold text-muted">({lifetime.earlyBird?.priceLabel} for the first 100)</span>
                   </span>
                 </div>
                 <p className="mt-1.5 text-sm text-text-2">
-                  Then <strong className="text-text">$0 every year after</strong>. At the early-bird price it costs about{" "}
-                  {monthsOfMonthly(lifetime.earlyBird?.priceCents ?? 0)} months of Monthly.
+                  Then <strong className="text-text">$0 every year after</strong>. It costs about {monthsOfMonthly(lifetime.priceCents ?? 0)} months of Monthly.
                 </p>
               </li>
             </ul>

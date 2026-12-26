@@ -74,8 +74,8 @@ export const faqGroups: FaqGroup[] = [
       {
         q: "How much does GrowX Premium cost?",
         a: byCard(
-          `Premium costs ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days (${PRICES.yearlySavingPct} less than 12 monthly payments) or ${PRICES.lifetime} for lifetime access. The first ${PRICES.earlyBirdLimit} lifetime buyers pay ${PRICES.earlyBird}. Every plan is prepaid.`,
-          `Premium costs ${PRICES.monthly} a month, ${PRICES.yearly} a year (${PRICES.yearlySavingPct} less than 12 monthly payments) or ${PRICES.lifetime} for lifetime access. The first ${PRICES.earlyBirdLimit} lifetime buyers pay ${PRICES.earlyBird}. Pay by card (monthly and yearly renew until you cancel) or prepay in crypto (30 or 365 days, never renews).`,
+          `Premium costs ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days (${PRICES.yearlySavingPct} less than 12 monthly payments) or ${PRICES.lifetime} for lifetime access. Every plan is prepaid.`,
+          `Premium costs ${PRICES.monthly} a month, ${PRICES.yearly} a year (${PRICES.yearlySavingPct} less than 12 monthly payments) or ${PRICES.lifetime} for lifetime access. Pay by card (monthly and yearly renew until you cancel) or prepay in crypto (30 or 365 days, never renews).`,
         ),
         more: { href: "/pricing", label: "Compare plans" },
       },

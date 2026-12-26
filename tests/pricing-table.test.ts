@@ -17,8 +17,8 @@ describe("/pricing plans table and JSON-LD offers come from one config", () => {
     expect(html).toContain(`${TRIAL_DAYS} days`);
     expect(html).toContain("never renew by themselves");
     expect(html).toMatch(/crypto/i);
-    const lifetime = pricingTiers.find((t) => t.id === "PRO_LIFETIME")!;
-    if (lifetime.earlyBird) expect(html).toContain(lifetime.earlyBird.priceLabel);
+    // The early-bird price is closed: only the live Lifetime card and the checkout may show it, from the server state.
+    expect(html).not.toMatch(/early.?bird|29\.99/i);
   });
 
   it("the JSON-LD offers match the table: same names, prices and plan text", () => {

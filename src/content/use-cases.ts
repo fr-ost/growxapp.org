@@ -177,7 +177,7 @@ export const useCases: UseCase[] = [
       },
       {
         q: "Can I pay for GrowX Premium in crypto?",
-        a: byCard(`Yes. Premium is prepaid in crypto through NOWPayments: ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime (${PRICES.earlyBird} for the first ${PRICES.earlyBirdLimit} lifetime buyers). Nothing renews by itself.`, `Yes. Premium can be prepaid in crypto through NOWPayments: ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime (${PRICES.earlyBird} for the first ${PRICES.earlyBirdLimit} lifetime buyers), and nothing renews by itself. It can also be paid by card through Freemius, where monthly and yearly renew until you cancel.`),
+        a: byCard(`Yes. Premium is prepaid in crypto through NOWPayments: ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime. Nothing renews by itself.`, `Yes. Premium can be prepaid in crypto through NOWPayments: ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime, and nothing renews by itself. It can also be paid by card through Freemius, where monthly and yearly renew until you cancel.`),
       },
     ],
     dateModified: "2026-12-03",

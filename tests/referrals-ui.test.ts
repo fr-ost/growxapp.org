@@ -471,7 +471,6 @@ describe("the affiliate program is commission only, everywhere it is described",
     expect(rows).toEqual([
       `Premium Monthly ${formatUsd(299)} $0.29 each payment`,
       `Premium Yearly ${formatUsd(1999)} $1.99 each payment`,
-      `${life.name}, early-bird price (first ${life.earlyBird!.limit} buyers) $29.99 $2.99 one payment`,
       `${life.name} $59.99 $5.99 one payment`,
     ]);
     expect(page).toContain("Say that you earn a commission wherever you share your link.");

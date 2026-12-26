@@ -20,7 +20,7 @@ export default function RefundPolicyPage() {
       <p>This policy explains how refunds and cancellations work for GrowX Premium.</p>
       <h2>1. Plans covered</h2>
       <p>
-        Monthly ({PRICES.monthly}), yearly ({PRICES.yearly}), lifetime ({PRICES.lifetime}, or {PRICES.earlyBird} for the first {PRICES.earlyBirdLimit} buyers). The free plan and the {PRICES.trialDays}-day trial cost
+        Monthly ({PRICES.monthly}), yearly ({PRICES.yearly}), lifetime ({PRICES.lifetime}). The free plan and the {PRICES.trialDays}-day trial cost
         nothing and need no refund.
       </p>
       <h2>2. Cancelling</h2>
@@ -44,7 +44,7 @@ export default function RefundPolicyPage() {
         transactions cannot be reversed, so crypto refunds, where granted, are made manually in the same asset, minus network fees, to an address you provide. If you underpay, overpay, pay after the payment window or send the wrong asset or network, contact support with your transaction ID.
       </p>
       <h2>5. What happens to access after a refund</h2>
-      <p>A full refund or a chargeback ends Premium access for that purchase. A partial refund does not end access. Refunded early-bird purchases do not free the early-bird spot for someone else.</p>
+      <p>A full refund or a chargeback ends Premium access for that purchase. A partial refund does not end access.</p>
       <h2>6. Payments we could not activate</h2>
       <p>If a payment arrives that cannot be activated automatically (for example the limited offer sold out while you were paying), we will refund it in full.</p>
       <h2>7. Chargebacks</h2>

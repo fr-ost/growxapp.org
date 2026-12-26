@@ -24,16 +24,14 @@ describe("pricing: what Yearly and Lifetime save against Monthly", () => {
 
   it("Lifetime in months of Monthly", () => {
     expect(monthsOfMonthly(getTier("PRO_LIFETIME").priceCents ?? 0)).toBe(20);
-    expect(monthsOfMonthly(getTier("PRO_LIFETIME").earlyBird?.priceCents ?? 0)).toBe(10);
   });
 
   it("Lifetime in years of Yearly, as the Circleboom page words it", () => {
     const yearly = getTier("PRO_YEARLY").priceCents ?? 1;
     const lifetime = getTier("PRO_LIFETIME");
     expect((lifetime.priceCents ?? 0) / yearly).toBeCloseTo(3, 1);
-    expect((lifetime.earlyBird?.priceCents ?? 0) / yearly).toBeCloseTo(1.5, 1);
     const page = JSON.stringify(getAlternative("circleboom"));
     expect(page).toContain("about the same as three years of the yearly plan");
-    expect(page).toContain("equals a year and a half");
+    expect(page).not.toMatch(/early.?bird/i);
   });
 });

@@ -6,7 +6,6 @@ import { byCard } from "@/config/payment-copy";
  * and machines read the same facts: price, length, renewal, what you get, the trial and how payment works.
  */
 export function PlansTable() {
-  const lifetime = getTier("PRO_LIFETIME");
   return (
     <section aria-labelledby="plans-table-h" className="reveal mx-auto max-w-5xl pt-14">
       <h2 id="plans-table-h" className="text-center text-2xl font-extrabold tracking-tight sm:text-3xl">
@@ -55,19 +54,6 @@ export function PlansTable() {
                   <td className="text-text-2">{PLAN_SUMMARY[t.id]}</td>
                 </tr>
               ))}
-            {lifetime.earlyBird ? (
-              <tr>
-                <th scope="row" className="font-semibold">Lifetime, early-bird price</th>
-                <td className="tabular-nums">
-                  {lifetime.earlyBird.priceLabel} <span className="text-muted">{lifetime.cadence}</span>
-                </td>
-                <td>{PLAN_LENGTH.PRO_LIFETIME}</td>
-                <td>No, one payment</td>
-                <td className="text-text-2">
-                  The first {lifetime.earlyBird.limit} lifetime buyers pay {lifetime.earlyBird.priceLabel} instead of {lifetime.priceLabel}, while spots remain.
-                </td>
-              </tr>
-            ) : null}
           </tbody>
         </table>
       </div>

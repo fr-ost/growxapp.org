@@ -12,7 +12,7 @@ export default function Image() {
   return ogImage({
     kicker: "Pricing",
     title: `Free forever. Premium from ${monthly.priceLabel}.`,
-    subtitle: `30 days ${monthly.priceLabel} · 365 days ${yearly.priceLabel} · Lifetime ${lifetime.priceLabel}${lifetime.earlyBird ? ` (${lifetime.earlyBird.priceLabel} for the first ${lifetime.earlyBird.limit})` : ""}`,
+    subtitle: `30 days ${monthly.priceLabel} · 365 days ${yearly.priceLabel} · Lifetime ${lifetime.priceLabel}`,
     chips: byCard([`${TRIAL_DAYS}-day free trial`, "No credit card", "No auto-renew", "Paid in crypto"], [`${TRIAL_DAYS}-day free trial`, "No credit card for the trial", "Card or crypto"]),
   });
 }

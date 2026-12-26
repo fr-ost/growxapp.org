@@ -147,8 +147,6 @@ export const PRICES = {
   monthly: getTier("PRO_MONTHLY").priceLabel,
   yearly: getTier("PRO_YEARLY").priceLabel,
   lifetime: getTier("PRO_LIFETIME").priceLabel,
-  earlyBird: getTier("PRO_LIFETIME").earlyBird?.priceLabel ?? "",
-  earlyBirdLimit: getTier("PRO_LIFETIME").earlyBird?.limit ?? 0,
   trialDays: TRIAL_DAYS,
   /** Yearly divided by 12, rounded to the cent ("$1.67"). */
   yearlyPerMonth: YEARLY_PER_MONTH,
@@ -157,4 +155,4 @@ export const PRICES = {
 } as const;
 
 /** One line with every price and the trial. */
-export const PRICES_LINE = `Free costs ${PRICES.free}. Premium costs ${PRICES.monthly} for 30 days, ${PRICES.yearly} a year or ${PRICES.lifetime} once for lifetime (${PRICES.earlyBird} for the first ${PRICES.earlyBirdLimit} lifetime buyers). Every Premium feature can be tried free for ${TRIAL_DAYS} days, no card needed.`;
+export const PRICES_LINE = `Free costs ${PRICES.free}. Premium costs ${PRICES.monthly} for 30 days, ${PRICES.yearly} a year or ${PRICES.lifetime} once for lifetime. Every Premium feature can be tried free for ${TRIAL_DAYS} days, no card needed.`;

@@ -116,9 +116,6 @@ const lifetime = getTier("PRO_LIFETIME");
 const earnings: { name: string; paid: number; when: string }[] = [
   { name: getTier("PRO_MONTHLY").name, paid: getTier("PRO_MONTHLY").priceCents ?? 0, when: "each payment" },
   { name: getTier("PRO_YEARLY").name, paid: getTier("PRO_YEARLY").priceCents ?? 0, when: "each payment" },
-  ...(lifetime.earlyBird
-    ? [{ name: `${lifetime.name}, early-bird price (first ${lifetime.earlyBird.limit} buyers)`, paid: lifetime.earlyBird.priceCents, when: "one payment" }]
-    : []),
   { name: lifetime.name, paid: lifetime.priceCents ?? 0, when: "one payment" },
 ];
 

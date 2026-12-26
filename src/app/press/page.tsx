@@ -66,7 +66,7 @@ export default function PressPage() {
   const latest = releases[0];
   const premium = pricingTiers
     .filter((t) => t.priceCents)
-    .map((t) => `${t.name}: ${t.priceLabel} ${t.cadence}${t.earlyBird ? ` (${t.earlyBird.priceLabel} for the first ${t.earlyBird.limit} lifetime buyers)` : ""}`);
+    .map((t) => `${t.name}: ${t.priceLabel} ${t.cadence}`);
   const linkCls = "font-semibold text-accent-ink underline-offset-4 hover:underline";
   /** The fact sheet. Every value comes from the site's own config and copy; an unknown value (TODO) hides its row. */
   const facts: { label: string; value: ReactNode; show?: boolean }[] = [

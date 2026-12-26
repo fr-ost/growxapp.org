@@ -147,7 +147,7 @@ describe("structured data", () => {
       ["Premium Lifetime", "59.99", "USD"],
     ]);
     expect(softwareLd.offers.map((o) => o.price)).toEqual(pricingTiers.map((t) => (t.priceCents ? (t.priceCents / 100).toFixed(2) : "0")));
-    expect(softwareLd.offers[3].description).toContain("$29.99 for the first 100");
+    expect(softwareLd.offers[3].description).not.toMatch(/early.?bird|29\.99/i);
     for (const o of softwareLd.offers) expect(o.url).toBe(`${site.url}/pricing`);
   });
   it("faq and breadcrumb builders produce schema.org shapes", () => {

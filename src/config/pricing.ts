@@ -100,10 +100,9 @@ export const PLAN_SUMMARY: Record<PricingTierId, string> = {
   PRO_LIFETIME: byCard("Premium for life, one payment in crypto.", "Premium for life, one payment by card or crypto."),
 };
 
-/** A tier's summary, with the early-bird price where it applies. */
+/** A tier's summary. */
 export function planSummary(t: PricingTier): string {
-  const early = t.earlyBird ? ` Early-bird price ${t.earlyBird.priceLabel} for the first ${t.earlyBird.limit} lifetime buyers.` : "";
-  return `${PLAN_SUMMARY[t.id]}${early}`;
+  return PLAN_SUMMARY[t.id];
 }
 
 /** How long a plan lasts, for the plans table. */
