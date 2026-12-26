@@ -104,14 +104,16 @@ export function planTone(u: Pick<ListedUser, "paidActive" | "giftActive" | "tria
   return u.bonusActive ? "ok" : "neutral";
 }
 
-export async function listUsers(admin: SupabaseClient, adminId: string, opts: { q: string; filter: UserFilter; page: number }) {
+/** One page of the user directory. The database returns 100 users per call at most. */
+export async function listUsers(admin: SupabaseClient, adminId: string, opts: { q: string; filter: UserFilter; page: number; pageSize?: number }) {
   const page = Math.max(1, Math.floor(opts.page) || 1);
+  const pageSize = opts.pageSize ?? PAGE_SIZE;
   const { data, error } = await admin.rpc("admin_list_users", {
     p_admin: adminId,
     p_query: opts.q.slice(0, 320),
     p_filter: opts.filter,
-    p_limit: PAGE_SIZE,
-    p_offset: (page - 1) * PAGE_SIZE,
+    p_limit: pageSize,
+    p_offset: (page - 1) * pageSize,
   });
   if (error) throw new Error(`admin_list_users failed: ${error.code ?? "unknown"}`);
   type Row = {
@@ -124,7 +126,7 @@ export async function listUsers(admin: SupabaseClient, adminId: string, opts: { 
   return {
     total: r.total,
     page,
-    pages: Math.max(1, Math.ceil(r.total / PAGE_SIZE)),
+    pages: Math.max(1, Math.ceil(r.total / pageSize)),
     rows: r.rows.map<ListedUser>((x) => ({
       id: x.id,
       email: x.email,
@@ -144,6 +146,18 @@ export async function listUsers(admin: SupabaseClient, adminId: string, opts: { 
       country: countries.get(x.id) ?? null,
     })),
   };
+}
+
+/** Every user that matches, newest first, for the email export. */
+export async function listAllUsers(admin: SupabaseClient, adminId: string, opts: { q: string; filter: UserFilter }): Promise<ListedUser[]> {
+  const found = new Map<string, ListedUser>();
+  for (let page = 1, pages = 1; page <= pages; page++) {
+    const r = await listUsers(admin, adminId, { ...opts, page, pageSize: 100 });
+    pages = r.pages;
+    // By id: a sign-up during the export moves everyone down a place, so a user can come up twice.
+    for (const u of r.rows) found.set(u.id, u);
+  }
+  return [...found.values()];
 }
 
 export interface AdminStats {

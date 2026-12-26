@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AdminHeader, fmtDate } from "@/components/admin/admin-nav";
 import { Country } from "@/components/admin/country";
 import { AppShell, Panel } from "@/components/app-shell";
-import { IconUsers } from "@/components/icons";
+import { IconDownload, IconUsers } from "@/components/icons";
 import { Badge, Notice } from "@/components/ui/primitives";
 import { isAdmin } from "@/lib/admin/auth";
 import { USER_FILTERS, USER_FILTER_LABELS, isSuspended, isUserFilter, listUsers, planLabel, planTone } from "@/lib/admin/console";
@@ -25,7 +25,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: S
   const filter = isUserFilter(sp.filter) ? sp.filter : "all";
   const page = Math.max(1, Number(sp.page) || 1);
   const result = await listUsers(createAdminClient(), user.id, { q, filter, page }).catch(() => null);
-  const link = (o: { q?: string; filter?: string; page?: number }) => {
+  const query = (o: { q?: string; filter?: string; page?: number } = {}) => {
     const p = new URLSearchParams();
     const qq = o.q ?? q;
     const ff = o.filter ?? filter;
@@ -33,8 +33,9 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: S
     if (ff !== "all") p.set("filter", ff);
     if (o.page && o.page > 1) p.set("page", String(o.page));
     const s = p.toString();
-    return `/admin/users${s ? `?${s}` : ""}`;
+    return s ? `?${s}` : "";
   };
+  const link = (o: Parameters<typeof query>[0]) => `/admin/users${query(o)}`;
 
   return (
     <AppShell email={user.email} admin active="/admin">
@@ -74,10 +75,17 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: S
           </div>
         ) : (
           <div className="mt-6">
-            <p className="mb-3 text-sm text-text-2" data-testid="user-count">
-              {result.total} {result.total === 1 ? "user" : "users"}
-              {q ? <> matching &ldquo;{q}&rdquo;</> : null}
-            </p>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm text-text-2" data-testid="user-count">
+                {result.total} {result.total === 1 ? "user" : "users"}
+                {q ? <> matching &ldquo;{q}&rdquo;</> : null}
+              </p>
+              {result.total ? (
+                <a href={`/api/admin/users/export${query()}`} download className="btn btn-secondary btn-sm" data-testid="export-emails">
+                  <IconDownload size={15} /> Export emails (CSV)
+                </a>
+              ) : null}
+            </div>
             {result.rows.length ? (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[860px] text-left text-sm" data-testid="user-table">
