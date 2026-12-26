@@ -1690,6 +1690,13 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
     const turned = await sheet();
     ok("phone menu: Back and turning the tablet close it and free the page", inUse === "true hidden" && back === "false visible" && turned === "false visible", [inUse, back, turned].join(" | "));
 
+    // A link to one section of a legal page shows that section's heading, not hidden behind the header
+    await p.click("main a[href='/privacy#emails']");
+    await arrive("/privacy");
+    await p.waitForTimeout(600);
+    const heading = await p.evaluate(() => { const h = document.querySelector("#emails"), r = h.getBoundingClientRect(); return { top: Math.round(r.top), seen: h.contains(document.elementFromPoint(r.left + 10, r.bottom - 10)) }; });
+    ok("legal pages: a link to a section shows its heading below the header", heading.seen && heading.top < 300, JSON.stringify(heading));
+
     // The demos arrive as their own chunks, after the motion code has started: each one still plays once it is on screen
     await p.goto(BASE + "/", { waitUntil: "networkidle" });
     const demos = await p.locator("[data-demo]").count();

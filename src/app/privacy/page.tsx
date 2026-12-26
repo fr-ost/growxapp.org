@@ -28,8 +28,8 @@ export default function PrivacyPage() {
         <li>
           If you use Continue with Google: Google shares your Google account&apos;s name, email address and profile picture with
           GrowX through Supabase Auth. GrowX uses them only for your GrowX account (to sign you in and to link the sign-in to the
-          account with the same email address). GrowX asks Google only for this basic profile: it never receives your Google
-          password and gets no access to your Gmail, Drive or contacts.
+          account with the same email address) and, for the email address, to send you <a href="#emails">emails from GrowX</a>. GrowX asks
+          Google only for this basic profile: it never receives your Google password and gets no access to your Gmail, Drive or contacts.
         </li>
         <li>An X username, only if you choose to enter it. It is self-reported and is not verified as belonging to you.</li>
         <li>Trial records: when a trial started and when it ends.</li>
@@ -126,7 +126,25 @@ export default function PrivacyPage() {
         <li>To limit each account to one free trial and prevent abuse.</li>
         <li>To run the affiliate program, pay commission and prevent referral abuse.</li>
         <li>To process purchases, issue access and handle refunds and support.</li>
+        <li>To send you emails about your account and the GrowX newsletter.</li>
       </ul>
+      <h2 id="emails">Emails from GrowX</h2>
+      <p>We may send two kinds of email to the address of your GrowX account:</p>
+      <ul>
+        <li>
+          <strong>Emails about your account</strong>, for example to confirm your address, reset your password or answer your question, or to tell
+          you something important about your account or a purchase.
+        </li>
+        <li>
+          <strong>The GrowX newsletter</strong>: new features, tips for growing on X and offers for GrowX. You can stop it at any time with the
+          unsubscribe link in every newsletter, or by writing to <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>. Your account and
+          plan stay the same, and we remember your choice so that you do not get it again.
+        </li>
+      </ul>
+      <p>
+        In places where the law asks for your permission first, such as the European Economic Area, the United Kingdom and Switzerland, you get the
+        newsletter only if you have said yes to it. The same goes for you if you signed up with Google before 2027.
+      </p>
       <h2>Affiliate program</h2>
       <p>
         If you sign up with someone&apos;s referral link or code, the person who invited you can see a masked version of your email address, the
@@ -150,7 +168,8 @@ export default function PrivacyPage() {
           "",
           " Freemius, our reseller and merchant of record, processes card payments: it receives your email address and the card and billing details you enter on its checkout (we never see card details), and sends us the purchase, subscription and payment status.",
         )}{" "}
-        These providers may process data outside your country.
+        An email service may send the GrowX newsletter for us. It then gets your email address and basic account details, such as your plan, and may
+        tell us whether a newsletter was opened or a link in it was clicked. These providers may process data outside your country.
       </p>
       <h2>Retention and your rights</h2>
       <p>

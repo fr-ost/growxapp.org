@@ -37,8 +37,8 @@ export default function TermsPage() {
       <p>
         You can sign in with your email and a password or with Continue with Google. Both lead to the same GrowX account when they use the
         same email address, and the same plan, trial and device rules apply. If you use Google sign-in, Google shares your Google
-        account&apos;s name, email address and profile picture with GrowX through Supabase Auth, used only for your GrowX account (see
-        the <a href="/privacy">Privacy Policy</a>).
+        account&apos;s name, email address and profile picture with GrowX through Supabase Auth, used only for your GrowX account and our
+        emails to you (see the <a href="/privacy#emails">Privacy Policy</a>).
       </p>
       <h2>5. Free plan and trial</h2>
       <p>GrowX uses a freemium model: a Free plan plus paid Premium plans. A {TRIAL_DAYS}-day Premium trial (all Premium features, no credit card, no commitment) starts automatically when a new account is ready (accounts created earlier can start it from the dashboard). It is given once per account and once per X account: it is linked to the first X account you link to GrowX, normally the one you first run the autopilot with, and ends early if that X account has already used a trial with another account. We may change, limit or end trials and may refuse trials where abuse is suspected.</p>
