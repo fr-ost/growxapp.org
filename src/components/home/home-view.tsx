@@ -78,6 +78,8 @@ const privacy: { id: "session" | "storage" | "ai"; micro: string; icon: Icon; t:
 ];
 
 const moreInGrowX = [
+  "Post check",
+  "Trial results on Home",
   "Account watcher",
   "Mention and keyword monitor",
   "Followers cleanup",
