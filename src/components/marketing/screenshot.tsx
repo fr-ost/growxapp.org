@@ -5,10 +5,14 @@ const SIZES: Record<string, [number, number]> = {
   "/screens/overview-251.webp": [1280, 614],
   "/screens/promo-260.webp": [1400, 560],
   "/screens/ai-writer-264.webp": [1280, 707],
+  "/screens/tools-280.webp": [938, 293],
 };
 
 /** Shots whose right-hand callout column (incl. "Always safe") is cropped away. */
 const RIGHT_CROPPED = new Set(["/screens/grow-251.webp", "/screens/studio-251.webp", "/screens/analytics-251.webp", "/screens/followers-251.webp"]);
+
+/** Shots that end in the middle of a card: a bottom mask fade, no other crop. */
+const BOTTOM_FADED = new Set(["/screens/tools-280.webp"]);
 
 type CropMode = "top" | "right" | "none";
 
@@ -70,7 +74,7 @@ export function Screenshot({
           fetchPriority={priority ? "high" : undefined}
           loading={priority ? undefined : "lazy"}
           className={`block ${fit}`}
-          style={mode === "top" ? BOTTOM_FADE : mode === "right" ? RIGHT_FADE : undefined}
+          style={mode === "top" || BOTTOM_FADED.has(src) ? BOTTOM_FADE : mode === "right" ? RIGHT_FADE : undefined}
         />
       </div>
       {children ? <div className="pointer-events-none absolute inset-0 [container-type:inline-size]">{children}</div> : null}

@@ -22,7 +22,7 @@ const groupDemos = Object.fromEntries(
   featureGroups.map((g) => [
     g.id,
     g.id === "tools" ? (
-      <Screenshot key={g.id} src="/screens/tools-260.webp" alt="The GrowX All Tools page: List follow, Audience exporter, Giveaway picker and My X Circle tiles with their plan badges" sizes="(min-width: 1024px) 480px, 1px" />
+      <Screenshot key={g.id} src="/screens/tools-280.webp" alt="The GrowX All Tools page: List follow, Audience exporter and Account Health tiles with their plan badges" sizes="(min-width: 1024px) 480px, 1px" />
     ) : (
       <LazyDemo key={g.id} name={GROUP_DEMO[g.id]} size="md" minWidth={1024} />
     ),

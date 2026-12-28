@@ -1424,8 +1424,8 @@ export const featurePages: FeaturePage[] = [
     lead:
       "All Tools is the page in the GrowX Twitter tools extension that holds twelve tools: List follow, Audience exporter, Account Health, Giveaway picker, My X Circle, Export center, Followers cleanup, Delete and clean history, Account watcher, Mention and keyword monitor, X List manager and Bookmarks manager. Eleven are free with limits, and every change they make on X goes through one safety engine.",
     image: {
-      src: "/screens/tools-260.webp",
-      alt: "The GrowX All Tools page: List follow, Audience exporter, Giveaway picker and My X Circle tiles with their plan badges",
+      src: "/screens/tools-280.webp",
+      alt: "The GrowX All Tools page: List follow, Audience exporter and Account Health tiles with their plan badges",
     },
     highlights: [
       {
