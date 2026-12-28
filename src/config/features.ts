@@ -1,5 +1,5 @@
 /**
- * Features of GrowX extension v2.6.4 and the Free / Premium split (from the extension's shared/plan.js,
+ * Features of GrowX extension v2.8.0 and the Free / Premium split (from the extension's shared/plan.js,
  * shared/toolkit-limits.js and docs/PRODUCT_FACTS.md). Used by /features and the pricing comparison.
  */
 import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, TEMPLATE_LANGUAGE_COUNT, TOOL_LIMITS } from "@/config/site-facts";
@@ -35,7 +35,7 @@ export const featureGroups: readonly FeatureGroup[] = [
       "Add source profiles, or press Find sources for me. GrowX reads each source's newest followers every hour and follows the most recent ones first. Everyone else is ranked by a follow-back score from 1 to 99 and must pass your filters.",
       "It runs in the background with random delays, breaks and rolling hourly and daily caps, slows down by itself after any warning from X, and stops when your account needs attention. If X limits follows for the day, GrowX waits just under the number X allowed, then returns to your full pace by itself.",
       "List follow (in All Tools since 2.6.0) follows exactly the accounts on your own list, pasted or from a CSV or TXT file, with the same pace and safety, and the autopilot can take over when the list is done. GrowX no longer stops at 5,000 following by itself: X decides.",
-      "New in 2.6.2 and 2.6.3, both free and turned on in Settings: New follower DM sends your own welcome message to people who follow you, and Auto follow back follows them back. Both only act on people who follow you after you turn them on, one at a time, and every follow-back counts toward your daily follow limit.",
+      "Since 2.6.2 and 2.6.3, both free and turned on in Settings: New follower DM sends your own welcome message to people who follow you, and Auto follow back follows them back. Both only act on people who follow you after you turn them on, one at a time, and every follow-back counts toward your daily follow limit.",
     ],
     page: "twitter-auto-follow",
     features: [
@@ -61,7 +61,9 @@ export const featureGroups: readonly FeatureGroup[] = [
     summary: "Write posts and threads with images, then post now, schedule or fill your queue slots.",
     detail: [
       "The composer counts characters the way X does, splits long text into threads and keeps drafts. Add to queue takes the next free slot; GrowX suggests your best time to post from your own posts and when your followers are active.",
-      "New in 2.6.0: polls, bulk scheduling from a CSV file (rows without a date fill your next free slots) and hashtag ideas from your own best posts.",
+      "New in 2.7.0: with Premium, single posts go out even when your computer is off, because GrowX hands them to X's own scheduler. Threads, polls and long posts still need Chrome open. Post check shows what could hold a post back before you send it.",
+      "New in 2.8.0: Rising in your niche finds posts that do far better than usual for the person who wrote them, so you can write your own take.",
+      "Since 2.6.0: polls, bulk scheduling from a CSV file (rows without a date fill your next free slots) and hashtag ideas from your own best posts.",
       "Posting has its own safety rules: a daily cap, a minimum gap between posts and a pause on any warning from X. A post that is more than six hours late is never posted by itself.",
     ],
     page: "twitter-post-scheduler",
@@ -72,6 +74,11 @@ export const featureGroups: readonly FeatureGroup[] = [
       { id: "templates", title: `52 templates in ${TEMPLATE_LANGUAGE_COUNT} languages`, description: "Hooks, threads, lists and stories to fill in, and your own templates.", tier: "free" },
       { id: "polls", title: "Polls and hashtag ideas", description: "Schedule polls (2 to 4 choices, open up to 7 days) and get up to 3 hashtags from your own best posts.", tier: "free" },
       { id: "csv-import", title: "CSV bulk scheduling", description: "Import posts, threads, images and polls from one CSV file, 10 rows at a time.", tier: "free" },
+      { id: "post-check", title: "Post check", description: "What could hold a post back on X, before you send it, with one-click fixes for some of it.", tier: "free" },
+      { id: "rising", title: "Rising in your niche", description: "The top 3 posts that do far better than usual for whoever wrote them, from the accounts you watch and 1 topic.", tier: "free" },
+      { id: "x-schedule", title: "Posts go out with the computer off", description: "X itself sends your scheduled single posts at their time. Threads, polls and long posts still need Chrome open.", tier: "premium" },
+      { id: "post-check-plus", title: "Post check with your own numbers", description: "See how each draft compares with your own posts before you publish it.", tier: "premium" },
+      { id: "rising-plus", title: "Everything that is rising", description: "Every rising post and up to 6 topics, read again every 6 hours while you use the page.", tier: "premium" },
       { id: "unlimited", title: "Unlimited scheduling", description: "Keep as many posts, threads and polls in your queue as you like.", tier: "premium" },
       { id: "csv-big", title: "Big CSV imports and AI hashtags", description: "Import up to 1,000 rows at once, and GrowX AI adds hashtag ideas to yours.", tier: "premium" },
       { id: "evergreen", title: "Evergreen recycling", description: "Your best posts go out again every few weeks, with rotating variants.", tier: "premium" },
@@ -84,7 +91,7 @@ export const featureGroups: readonly FeatureGroup[] = [
     summary: "Ideas, rewrites, hooks, threads and replies, written by AI on your computer or by OpenAI with your own key.",
     detail: [
       "By default GrowX AI uses the AI model built into Chrome: private, free to run and no API key. Since 2.6.1 you can pick OpenAI instead, with your own API key, which OpenAI bills you for. Your drafts are never sent to GrowX. It writes in your voice and niche from Settings and is built not to make up facts.",
-      `New in 2.6.4: Write like me picks up the rhythm and words of your own posts, and GrowX AI writes in the language of your topic or of the post you answer, or in one of ${AI_LANGUAGE_COUNT} languages you pick. OpenAI writes them all; on-device AI writes English, Spanish, Japanese, German and French itself and uses Chrome's own translator for others.`,
+      `Since 2.6.4, Write like me picks up the rhythm and words of your own posts, and GrowX AI writes in the language of your topic or of the post you answer, or in one of ${AI_LANGUAGE_COUNT} languages you pick. OpenAI writes them all; on-device AI writes English, Spanish, Japanese, German and French itself and uses Chrome's own translator for others.`,
       "When the model isn't available on a computer and no OpenAI key is set, the AI buttons fall back to templates and the plain thread splitter, so GrowX never depends on it.",
     ],
     page: "ai-tweet-writer",
@@ -101,15 +108,18 @@ export const featureGroups: readonly FeatureGroup[] = [
     summary: "Fresh posts from the accounts you care about, ranked so you can reply early, with GrowX AI drafting replies you approve.",
     detail: [
       "The AI Reply Assistant collects new posts from your sources, VIPs and anyone you add, ranked by how fresh they are and how fast they take off. Reply and like by hand for free; with Premium, GrowX AI drafts a reply to each post in your tone and the post's own language, on your computer or with OpenAI and your own key.",
-      "New in 2.6.4: GrowX AI works out what a post is before it answers. A question gets an answer, a joke gets played along with and good news gets a kind word.",
+      "New in 2.8.0: First 2 hours shows who replied to your new post and still waits for your answer, while they are still around. With Premium, GrowX watches every new post by itself and tells you when someone replies.",
+      "Since 2.6.4, GrowX AI works out what a post is before it answers. A question gets an answer, a joke gets played along with and good news gets a kind word.",
       "AI reply buttons also sit right beside X's own reply box. You read and approve every reply; GrowX never replies by itself. The AI Reply Assistant and People live in AI Creator Studio, next to the composer and the queue.",
     ],
     page: "twitter-reply-targets",
     features: [
       { id: "targets", title: "Fresh posts to reply to", description: "Ranked by freshness and momentum, with reply and like buttons you press yourself.", tier: "free" },
       { id: "people", title: "People list", description: "Tags, notes, VIPs, mutuals and fans you don't follow back yet.", tier: "free" },
+      { id: "first-hours", title: "First 2 hours", description: "Who replied to your new post and still waits for your answer, checked when you open the page or press Check now.", tier: "free" },
       { id: "ai-reply", title: "AI Reply Assistant", description: "GrowX AI drafts a reply to each fresh post in your tone and the post's language; approve several and they go out one at a time (up to 80 a day).", tier: "premium" },
       { id: "ai-reply-x", title: "AI reply buttons on X", description: "Tone buttons beside X's own reply box write a reply into it; you press X's Reply.", tier: "premium" },
+      { id: "first-hours-auto", title: "First 2 hours, by itself", description: "GrowX watches every new post for two hours, tells you when someone replies and drafts answers you check and send.", tier: "premium" },
       { id: "vip-alerts", title: "VIP alerts", description: "A notification the moment someone on your VIP list posts.", tier: "premium" },
     ],
   },
@@ -118,9 +128,9 @@ export const featureGroups: readonly FeatureGroup[] = [
     title: "Analytics: follow-backs, growth and followers",
     summary: "Who followed you back, your Growth Score and what to do next, every post's numbers, and who followed or unfollowed you.",
     detail: [
-      "New in 2.5.1: Analytics opens on who followed you back after GrowX followed them, with how long it took and the source. Growth Score 2.0 turns six parts of your own numbers into one score from 0 to 100, and the AI Growth Coach lists the most useful next steps.",
+      "Analytics opens on who followed you back after GrowX followed them, with how long it took and the source. Growth Score 2.0 turns six parts of your own numbers into one score from 0 to 100, and the AI Growth Coach lists the most useful next steps.",
       "GrowX reads your recent posts' views, likes, reposts, replies and bookmarks through an x.com tab that is already open, every three hours. Once a day it compares your full follower list to show who followed and who unfollowed you.",
-      "New in 2.6.0: Audience shows where your followers are, what they write about and how real they look, from public profiles, on your computer. It never guesses gender, age, religion or anything sensitive.",
+      "Since 2.6.0, Audience shows where your followers are, what they write about and how real they look, from public profiles, on your computer. It never guesses gender, age, religion or anything sensitive.",
     ],
     page: "twitter-analytics",
     features: [
@@ -155,14 +165,16 @@ export const featureGroups: readonly FeatureGroup[] = [
   },
   {
     id: "tools",
-    title: "All Tools: eleven tools in one place",
-    summary: "Watch accounts, monitor mentions, clean up followers, delete old posts, export lists and pick giveaway winners, each with a Free with limits or Premium badge.",
+    title: "All Tools: twelve tools in one place",
+    summary: "See what X held back, watch accounts, monitor mentions, clean up followers, delete old posts, export lists and pick giveaway winners, each with a Free with limits or Premium badge.",
     detail: [
-      "New in 2.6.0: one page for every tool. The Account watcher shows who any X account follows next, and the Mention and keyword monitor tracks mentions, keywords, hashtags and $cashtags in the background while Chrome is open.",
+      "New in 2.7.0: Account Health reads the report X makes about your account once a month and says in plain words what X held back, why, and what to do about it.",
+      "One page for every tool, since 2.6.0. The Account watcher shows who any X account follows next, and the Mention and keyword monitor tracks mentions, keywords, hashtags and $cashtags in the background while Chrome is open.",
       "Every write (remove, block, mute, delete, unlike, add to a list) goes through the same safety engine: its own pace, breaks, hourly and daily caps, and a full stop on any warning from X. Deletes always offer a backup first.",
     ],
     page: "twitter-toolkit",
     features: [
+      { id: "account-health", title: "Account Health", description: "What X held back last month and why, in plain words, and what to do about it. Checked when you press Check now.", tier: "free" },
       { id: "watcher", title: "Account watcher", description: "See who any X account follows next, with alerts: 3 accounts, checked every 24 hours.", tier: "free" },
       { id: "monitor", title: "Mention and keyword monitor", description: "Mentions, keywords, hashtags and $cashtags, with an inbox and grouped alerts: 2 monitors, checked every hour.", tier: "free" },
       { id: "fcleanup", title: "Followers cleanup", description: "Remove, block or mute bot and inactive followers, 50 per run; unblock or unmute anytime.", tier: "free" },
@@ -171,6 +183,7 @@ export const featureGroups: readonly FeatureGroup[] = [
       { id: "giveaway", title: "Giveaway picker and My X Circle", description: `Fair winners from up to ${TOOL_LIMITS.giveawayEntries.free} entries with a draw receipt, and a shareable image of your circle.`, tier: "free" },
       { id: "lists-bookmarks", title: "X List manager and Bookmarks manager", description: "Manage 2 X Lists (100 adds per run), and read, search and export up to 200 bookmarks.", tier: "free" },
       { id: "jobs", title: "Background jobs", description: "See what runs and when, pause everything with one switch, and set quiet hours for alerts.", tier: "free" },
+      { id: "account-health-plus", title: "Account Health, every month", description: "GrowX reads each new report by itself, tells you when X held something back and keeps every month.", tier: "premium" },
       { id: "exporter", title: "Audience exporter", description: "The followers or following of any public account as a CSV, up to 50,000 rows, or straight into List follow.", tier: "premium" },
       { id: "autodelete", title: "Auto-delete", description: "Deletes posts older than you choose once a day, asking first unless you turn on fully automatic.", tier: "premium" },
       { id: "tools-plus", title: "Bigger tool limits", description: "Watch 50 accounts every 6 hours with Smart follows, 25 monitors every 15 minutes, 1,000 per cleanup run and 5,000 deletes per run.", tier: "premium" },
@@ -188,7 +201,8 @@ export const featureGroups: readonly FeatureGroup[] = [
     features: [
       { id: "languages", title: `${APP_LANGUAGE_COUNT} languages`, description: "English, Español, Português, Français, Deutsch, 日本語, 한국어, 中文, हिन्दी, العربية, Türkçe and more; Arabic reads right to left.", tier: "free" },
       { id: "ux", title: "Themes, dark mode and Ctrl+K", description: "8 colour themes, dark mode, density and font options and a command palette.", tier: "free" },
-      { id: "sync", title: "Backup, restore and Chrome sync", description: "Export a backup file, now with your tools' settings, or sync settings, sources and templates through Chrome.", tier: "free" },
+      { id: "sync", title: "Backup, restore and Chrome sync", description: "Export a backup file with your people, templates, drafts and tools' settings, or sync settings, sources and templates through Chrome.", tier: "free" },
+      { id: "trial-results", title: "Trial results", description: "Home shows the new followers, follow-backs and posts since your free trial began, from real counts only.", tier: "free" },
       { id: "devices", title: "Your devices", description: "Signed in on one device per X account slot (2 for everyone); see them all and sign any of them out.", tier: "free" },
       { id: "workspaces", title: "Multiple X accounts", description: "A separate workspace (sources, queue and posts) for every X account you use.", tier: "premium" },
     ],

@@ -5,7 +5,6 @@ import { IconArrowRight } from "@/components/icons";
 import { LazyDemo } from "@/components/motion/demos/lazy-demo";
 import { stagger } from "@/components/motion/stagger";
 import { featureNav } from "@/config/nav";
-import { AI_LANGUAGE_COUNT, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
 import type { PillarSlug } from "@/content/feature-slugs";
 
 const pillars: Record<PillarSlug, string> = {
@@ -39,21 +38,35 @@ function LearnMore({ label = "Learn more", tone = "light" }: { label?: string; t
   );
 }
 
-/** What is new since 2.6.2: wide tiles after the bento, newest first. An even number keeps the last row full. */
+/** What is new, back to 2.6.2: wide tiles after the bento, newest first. An even number keeps the last row full. */
 const NEW_TILES = [
-  {
-    href: "/features/ai-tweet-writer",
-    icon: "wand",
-    badge: "New in 2.6.4 · Premium",
-    title: "Posts in your voice and language",
-    text: `Write like me picks up the rhythm and words of your own posts, and GrowX AI writes in ${AI_LANGUAGE_COUNT} languages. The 52 free templates come in ${TEMPLATE_LANGUAGE_COUNT}.`,
-  },
   {
     href: "/features/twitter-reply-targets",
     icon: "message",
-    badge: "New in 2.6.4 · Premium",
-    title: "Replies that fit the post",
-    text: "A question gets an answer, a joke gets played along with and good news gets a kind word, in the post's own language. You approve every reply.",
+    badge: "New in 2.8.0 · Free",
+    title: "First 2 hours",
+    text: "See who replied to your new post and still waits for your answer, while they are still around. With Premium, GrowX watches every new post and tells you.",
+  },
+  {
+    href: "/features/ai-tweet-writer",
+    icon: "chart",
+    badge: "New in 2.8.0 · Free",
+    title: "Rising in your niche",
+    text: "Find posts that do far better than usual for the person who wrote them, then write your own take. Free shows the top 3, Premium all of them.",
+  },
+  {
+    href: "/features/twitter-post-scheduler",
+    icon: "calendar",
+    badge: "New in 2.7.0 · Premium",
+    title: "Posts go out with the computer off",
+    text: "GrowX hands your scheduled posts to X's own scheduler, and X sends them at their time. Threads, polls and long posts still need Chrome open.",
+  },
+  {
+    href: "/features/twitter-toolkit",
+    icon: "eye",
+    badge: "New in 2.7.0 · Free",
+    title: "Account Health",
+    text: "See what X held back last month and why, in plain words, and what to do about it. GrowX reads X's own monthly report about your account.",
   },
   {
     href: "/features/twitter-auto-follow-back",
@@ -72,7 +85,7 @@ const NEW_TILES = [
 ] as const;
 
 /** A few of the tools on the All Tools tile (decorative: the sentence above names them). */
-const TOOL_CHIPS = ["Account watcher", "Mention monitor", "Followers cleanup", "Delete history", "Export center", "Giveaway picker"] as const;
+const TOOL_CHIPS = ["Account Health", "Account watcher", "Mention monitor", "Followers cleanup", "Delete history", "Export center", "Giveaway picker"] as const;
 
 /**
  * The seven pillars + the All Tools tile (new in 2.6.0) as a bento, then the wide tiles of NEW_TILES. Each tile is ONE
@@ -116,10 +129,10 @@ export function Bento() {
       })}
       <li className="reveal" style={stagger(featureNav.length % 4)}>
         <IntentLink href="/features/twitter-toolkit" data-spotlight="ink" className={`${tile} on-ink border-white/10 bg-ink text-white`}>
-          <h3 className="font-display text-lg font-bold tracking-tight">All Tools: eleven more</h3>
+          <h3 className="font-display text-lg font-bold tracking-tight">All Tools: twelve more</h3>
           <p className="mt-2 text-sm leading-relaxed text-white/75 [text-wrap:pretty]">
-            Watch accounts, track mentions, remove bot followers, delete old posts, export lists and pick giveaway winners. Ten are free with
-            limits.
+            See what X held back, watch accounts, track mentions, remove bot followers, delete old posts, export lists and pick giveaway
+            winners. Eleven are free with limits.
           </p>
           <ul aria-hidden="true" className="mt-auto hidden flex-wrap gap-1.5 pt-6 sm:flex">
             {TOOL_CHIPS.map((t) => (

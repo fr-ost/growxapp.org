@@ -38,7 +38,7 @@ export const pillarPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-12-28",
     linksModified: "2026-12-25",
     readMinutes: 11,
     related: ["twitter-growth-plan", "how-to-get-more-followers-on-twitter", "mass-follow-twitter-limits"],
@@ -182,7 +182,7 @@ export const pillarPosts: Post[] = [
         blocks: [
           p(`GrowX is a browser extension for X that needs ${SOFTWARE_REQUIREMENTS}. It works in your own signed-in x.com session and never asks for your X password. It takes over the repetitive parts of this plan, while the writing, the replies and the judgment stay with you. To see how it compares by job, read about the [best Chrome extensions for Twitter](/blog/best-chrome-extensions-for-twitter).`),
           ul(
-            "**Posts:** the [Twitter scheduler extension](/features/twitter-post-scheduler) queues posts and threads for your best hours, with up to 10 posts waiting on the free plan. Posts go out from your own Chrome, so keep the computer on and Chrome open when they are due.",
+            "**Posts:** the [Twitter scheduler extension](/features/twitter-post-scheduler) queues posts and threads for your best hours, with up to 10 posts waiting on the free plan. On the free plan posts go out from your own Chrome, so keep the computer on and Chrome open when they are due. With Premium, X itself sends single posts, even when the computer is off.",
             "**Replies:** the [AI Twitter reply generator](/features/twitter-reply-targets) lists fresh posts from your sources, your VIPs and anyone you add, ranked so you can reply early. Replying and liking by hand are free. AI reply drafts are Premium, and GrowX never replies by itself: you read and approve every reply.",
             "**Cleanup:** the [Twitter unfollow tool](/features/twitter-unfollow-tool) finds accounts that never followed you back or have gone quiet. On the free plan you can unfollow up to 200 per run at a safe pace.",
           ),

@@ -39,7 +39,7 @@ export const round4Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-22",
+    dateModified: "2026-12-28",
     readMinutes: 8,
     related: ["best-twitter-growth-tools", "how-to-write-a-twitter-thread", "how-to-schedule-tweets"],
     sections: [
@@ -108,7 +108,7 @@ export const round4Posts: Post[] = [
         blocks: [
           ul(
             "**Typefully and Tweet Hunter** are web apps that connect to your X account and post from their servers, so posts go out while your computer is off.",
-            "**GrowX** works inside the x.com tab you are already signed in to, never asks for your X password and keeps your data in your browser. Scheduled posts need Chrome running at the time.",
+            "**GrowX** works inside the x.com tab you are already signed in to, never asks for your X password and keeps your data in your browser. With Premium, X's own scheduler sends single posts even when your computer is off; threads and the free plan need Chrome running at the time.",
           ),
           p(`GrowX has a free plan forever, and Premium costs ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime, ` + byCard("prepaid with no automatic renewal", "by card (renewing until you cancel) or prepaid in crypto") + ". Typefully and Tweet Hunter sell subscription plans; check their pricing pages for current prices."),
           p("Coming from another tool? We also compare GrowX with [Hypefury](/alternatives/hypefury), which now posts to X through your own X developer app, with [Circleboom](/alternatives/circleboom), an X account manager (see [what Circleboom costs](/blog/circleboom-pricing)), with [PhantomBuster](/alternatives/phantombuster), a cloud automation platform, and with [Fedica](/alternatives/fedica) and [SocialDog](/alternatives/socialdog), two social media management suites. Every side-by-side table is on the [comparisons page](/alternatives)."),
@@ -590,7 +590,7 @@ export const round4Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-22",
+    dateModified: "2026-12-28",
     linksModified: "2026-12-25",
     readMinutes: 8,
     related: ["how-to-get-more-followers-on-twitter", "best-time-to-post-on-twitter", "how-to-find-your-niche-on-twitter"],
@@ -633,7 +633,7 @@ export const round4Posts: Post[] = [
         heading: "Post when your audience is awake",
         blocks: [
           p("Your audience may live in different time zones from you, especially for languages spoken across continents, such as Spanish, Portuguese or Arabic. Generic best-time charts are based on mixed audiences, so build your own: post at different times for two weeks and compare. See [best time to post on Twitter](/blog/best-time-to-post-on-twitter)."),
-          p("If your audience is split across regions, find the overlap: a morning post in one region can land in the evening of another. Queue slots make this easy: set them to your readers' best hours and new posts drop into the next free one. With GrowX, keep your computer on with Chrome open at those times, because it posts from your own browser."),
+          p("If your audience is split across regions, find the overlap: a morning post in one region can land in the evening of another. Queue slots make this easy: set them to your readers' best hours and new posts drop into the next free one. On GrowX's free plan, keep your computer on with Chrome open at those times, because it posts from your own browser. With Premium, X itself sends single posts, even when your computer is off."),
         ],
       },
       {

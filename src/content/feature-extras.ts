@@ -24,6 +24,7 @@ export const MANUAL_COMPARISONS: Record<FeatureSlug, ManualComparisonRow[]> = {
   "twitter-post-scheduler": [
     { task: "Post at the right time", byHand: "Be online at that moment and post yourself.", growx: "Pick an exact time or add to the queue; GrowX fills your next free slot (09:00, 13:00 and 18:30 by default)." },
     { task: "Know your best hours", byHand: "Guess, or check each post's numbers one by one.", growx: "A week-by-hour heat map from your own posts' engagement and the hours your followers are active." },
+    { task: "Post while you are away", byHand: "Schedule each post on x.com yourself.", growx: "With Premium, GrowX hands single posts to X's own scheduler, and X sends them even when your computer is off." },
     { task: "Post a thread", byHand: "Post each part and reply to yourself in order.", growx: "Threads of up to 25 parts, up to 4 images per post, counted the way X counts characters." },
     { task: "Reuse your best posts", byHand: "Remember them and post them again.", growx: "Evergreen recycling posts them again every N days with rotating variants (Premium)." },
   ],
@@ -56,6 +57,7 @@ export const MANUAL_COMPARISONS: Record<FeatureSlug, ManualComparisonRow[]> = {
     { task: "Find fresh posts to reply to", byHand: "Refresh timelines and hope you are early.", growx: "Posts younger than 120 minutes from your sources, VIPs and accounts you add, ranked by freshness." },
     { task: "Write the reply", byHand: "Write each one from scratch.", growx: "GrowX AI drafts a reply that fits the post, in your tone and the post's own language (Premium). You approve every one." },
     { task: "Avoid weak replies", byHand: "Check each reply yourself.", growx: "No repeat of a reply from the last 14 days, no placeholders, nothing over 280 characters, a warning on generic text." },
+    { task: "Answer the people who reply to you", byHand: "Keep opening your post to look for new replies.", growx: "First 2 hours lists who replied to your new post and still waits for you. With Premium, GrowX tells you." },
     { task: "Stay in control", byHand: "You press Reply.", growx: "Nothing goes out until you press the button. GrowX never replies by itself." },
   ],
   "twitter-list-follow": [
@@ -65,6 +67,7 @@ export const MANUAL_COMPARISONS: Record<FeatureSlug, ManualComparisonRow[]> = {
     { task: "Long lists", byHand: "Hours of clicking.", growx: "Lists of 50 at a time on the free plan, up to 5,000 on Premium." },
   ],
   "twitter-toolkit": [
+    { task: "See what X held back", byHand: "Open X's monthly report and work out what each label means.", growx: "Account Health reads the report and says in plain words what was held back, why and what helps." },
     { task: "Remove bot followers", byHand: "Open each follower's profile and remove them one by one.", growx: "Followers cleanup finds likely bots, inactive and empty accounts and removes them at a careful pace: 50 per run free, 1,000 on Premium." },
     { task: "Delete old posts", byHand: "Scroll back through your profile and delete each post.", growx: "Delete and clean history filters by date and words, starts with a backup and deletes 100 per run free, 5,000 on Premium." },
     { task: "Keep an eye on an account", byHand: "Open its following list every few days and try to spot what changed.", growx: "The account watcher checks in the background and alerts you to new follows: 3 accounts every 24 hours free, 50 every 6 hours on Premium." },
@@ -95,7 +98,8 @@ export const SAFETY: Record<FeatureSlug, SafetyBlock> = {
     points: [
       "Posts at most 20 times a day by default, with at least 5 minutes between posts.",
       "Pauses posting if X shows any warning.",
-      "Chrome must be running at the scheduled time. A post more than 6 hours late waits as missed.",
+      "On the free plan Chrome must be running at the scheduled time. With Premium, X's own scheduler sends single posts, even when your computer is off.",
+      "A post that goes out from your Chrome and is more than 6 hours late waits as missed.",
       "Up to 10 posts can wait in the queue on the free plan. Premium has no limit.",
     ],
   },

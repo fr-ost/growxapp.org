@@ -19,7 +19,7 @@ export const BROWSERS = HAS_EDGE ? "Chrome and Microsoft Edge" : "Chrome";
  * Change it on the day Microsoft publishes an update: pages about features the Edge version does not have yet have no
  * "Add to Edge" button and say EDGE_SOON, and they get the button back by themselves.
  */
-export const EDGE_VERSION: string = "2.6.4";
+export const EDGE_VERSION: string = "2.6.0";
 
 /** The one line on pages about a feature that is not in the Edge version yet. */
 export const EDGE_SOON = "Coming to Microsoft Edge with the next update.";

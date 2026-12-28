@@ -22,7 +22,7 @@ export const metadata = pageMetadata({
   description: whatsNewDescription,
   path: "/whats-new",
   defaultImage: false,
-  keywords: ["GrowX update", "GrowX changelog", "GrowX release notes", `GrowX ${CURRENT_VERSION}`, "GrowX AI languages", "GrowX write like me", "GrowX auto follow back", "GrowX new follower DM", "GrowX OpenAI", "GrowX All Tools", "GrowX account watcher", "GrowX mention monitor", "what's new in GrowX"],
+  keywords: ["GrowX update", "GrowX changelog", "GrowX release notes", `GrowX ${CURRENT_VERSION}`, "GrowX First 2 hours", "GrowX Rising in your niche", "GrowX Account Health", "GrowX write like me", "GrowX auto follow back", "GrowX new follower DM", "GrowX OpenAI", "GrowX All Tools", "GrowX account watcher", "GrowX mention monitor", "what's new in GrowX"],
 });
 
 export default function WhatsNewPage() {
@@ -47,8 +47,8 @@ export default function WhatsNewPage() {
             <CwsButton campaign="whats-new" content="hero" since={CURRENT_VERSION} size="lg">
               Get the update
             </CwsButton>
-            <LinkButton href="/features/ai-tweet-writer" variant="secondary" size="lg">
-              See what GrowX AI does <IconArrowRight size={17} className="nudge" />
+            <LinkButton href="/features/twitter-reply-targets" variant="secondary" size="lg">
+              See First 2 hours <IconArrowRight size={17} className="nudge" />
             </LinkButton>
           </>
         }

@@ -32,8 +32,9 @@ export const createPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-28",
+    dateModified: "2026-12-28",
     linksModified: "2026-12-25",
+    newer: ["xSchedule"],
     readMinutes: 7,
     related: ["best-time-to-post-on-twitter", "how-to-write-a-twitter-thread", "how-often-to-post-on-twitter"],
     sections: [
@@ -104,14 +105,14 @@ export const createPosts: Post[] = [
         id: "computer",
         heading: "What happens if your computer is off",
         blocks: [
-          p("This is the most important thing to understand about scheduling with GrowX, so here it is plainly: GrowX publishes through your signed-in x.com tab in Chrome. It never asks for your X password and does not keep your login on a server. That is good for privacy, but it means **your computer must be on and Chrome must be running** when a post is due."),
+          p("It depends on your plan and on the post. Since version 2.7.0, **GrowX Premium hands single posts to X's own scheduler**, and X sends them at their time, even when your computer is off. Threads, polls, long posts and everything on the free plan go out through your signed-in x.com tab in Chrome, so for those **your computer must be on and Chrome must be running** when a post is due. GrowX never asks for your X password and does not keep your login on a server."),
           ul(
-            "If Chrome is closed or the computer is asleep at the scheduled time, the post cannot go out and waits.",
+            "If Chrome is closed or the computer is asleep when one of those posts is due, it cannot go out and waits.",
             "A post that ends up more than 6 hours late is **never posted by itself**. It waits as \"missed\" so you can decide whether to post it, reschedule it or delete it. A morning post about today's news should not appear at midnight.",
             "GrowX only posts as the X account a post was written for, so switching accounts in Chrome will not publish it under the wrong one.",
             "Posting has its own safety rules: a daily cap (20 posts by default), a minimum gap between posts (5 minutes) and an automatic pause if X shows any warning.",
           ),
-          p("If you need posts to go out while your laptop is closed for days, a server-based scheduler or X's native option is the better fit. If your computer is on during the day anyway, scheduling from Chrome works well and keeps everything in your own browser."),
+          p("If you need whole threads to go out while your laptop is closed for days, a server-based scheduler is the better fit. For single posts, GrowX Premium or X's native option does the job. If your computer is on during the day anyway, scheduling from Chrome works well on the free plan too."),
         ],
       },
       {
@@ -340,7 +341,7 @@ export const createPosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-28",
+    dateModified: "2026-12-28",
     linksModified: "2026-12-25",
     readMinutes: 6,
     related: ["twitter-hooks", "how-to-schedule-tweets", "best-time-to-post-on-twitter"],
@@ -436,7 +437,7 @@ export const createPosts: Post[] = [
         heading: "Scheduling and publishing a thread",
         blocks: [
           p("Threads take time to write, so it pays to publish them when your audience is around. In GrowX you can **Post now**, **Schedule** a thread for a specific time, or **Add to queue** so it goes out in the next free slot. The [post scheduler](/features/twitter-post-scheduler) page explains the queue and the calendar."),
-          p("Two practical points. First, scheduled posts are published through your signed-in x.com tab in Chrome, so your computer must be on at the scheduled time; a post more than 6 hours late waits as \"missed\" rather than going out by itself. Second, stay around after a thread goes out. Replying to the first comments keeps the conversation going, and it is a good habit in its own right."),
+          p("Two practical points. First, scheduled threads are published through your signed-in x.com tab in Chrome, so your computer must be on at the scheduled time; a thread more than 6 hours late waits as \"missed\" rather than going out by itself. Second, stay around after a thread goes out. Replying to the first comments keeps the conversation going, and it is a good habit in its own right."),
         ],
       },
       {

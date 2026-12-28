@@ -192,6 +192,11 @@ describe("features newer than the Edge version", () => {
       aiLanguages: /one of 54 languages/,
       writeLikeMe: /^Write like me:/,
       templateLanguages: /templates come in 22 languages/,
+      xSchedule: /^Posts go out with the computer off/,
+      accountHealth: /^Account Health:/,
+      postCheck: /^Post check:/,
+      firstHours: /^First 2 hours:/,
+      rising: /^Rising in your niche:/,
     };
     for (const [key, re] of Object.entries(said) as [FeatureVersionKey, RegExp][]) {
       const first = [...releases].reverse().find((r) => r.groups.some((g) => g.items.some((i) => re.test(i))));
@@ -218,6 +223,9 @@ describe("features newer than the Edge version", () => {
     expect(facts.edgePendingLine(["newFollowerDm"])).toBe("In Microsoft Edge, New follower DM comes with the next update.");
     expect(facts.BROWSER_SUPPORT_ANSWER).toContain("Auto follow back");
     facts = await withEdge({ version: "2.6.4" });
+    expect(facts.edgePendingLine(["writeLikeMe", "firstHours"])).toBe("In Microsoft Edge, First 2 hours comes with the next update.");
+    expect(facts.edgePendingLine(["xSchedule"])).toBe("In Microsoft Edge, scheduled posts with the computer off come with the next update.");
+    facts = await withEdge({ version: "2.8.0" });
     expect(facts.edgePendingLine()).toBe("");
     expect(facts.BROWSER_SUPPORT_ANSWER).not.toContain("next update");
   });
@@ -235,7 +243,7 @@ describe("features newer than the Edge version", () => {
       const said = p.eyebrow.match(/new in (?:version )?(\d+\.\d+\.\d+)/i)?.[1];
       if (said && !/^Analytics|^Audience/.test(p.eyebrow)) expect(p.since, p.slug).toBe(said);
     }
-    expect(edgePendingLine()).toBe(EDGE_VERSION === "2.6.0" ? edgePendingLine(["openAi", "newFollowerDm", "autoFollowBack", "aiLanguages", "writeLikeMe", "templateLanguages"]) : edgePendingLine());
+    expect(edgePendingLine()).toBe(EDGE_VERSION === "2.6.0" ? edgePendingLine(["openAi", "newFollowerDm", "autoFollowBack", "aiLanguages", "writeLikeMe", "templateLanguages", "xSchedule", "accountHealth", "postCheck", "firstHours", "rising"]) : edgePendingLine());
     expect(EDGE_STORE_URL).toBe(EDGE);
   });
 });

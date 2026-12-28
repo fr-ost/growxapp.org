@@ -141,7 +141,7 @@ export default function FeaturedPage() {
               <p className="mt-3">
                 GrowX follows the newest followers of accounts in your niche at a human pace, schedules posts and threads for your best times, writes drafts with AI that runs on
                 your computer, finds fresh posts to reply to, shows who followed you back and who unfollowed you, and cleans up accounts that never followed back. All Tools adds
-                eleven more tools, such as an account watcher, a mention monitor and an export center.
+                twelve more tools, such as Account Health, an account watcher, a mention monitor and an export center.
               </p>
             </section>
 

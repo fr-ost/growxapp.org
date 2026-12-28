@@ -2,7 +2,7 @@ import { TRIAL_DAYS, formatUsd, getTier } from "@/config/pricing";
 import { CURRENT_VERSION } from "@/content/releases";
 import { byCard } from "@/config/payment-copy";
 import { PAYOUT_NETWORKS, REFERRAL, commissionCents } from "@/config/referrals";
-import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, BROWSERS, BROWSER_SUPPORT_ANSWER, INSTALL_FROM, PRICES, SLOT_FACTS, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
+import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, BROWSERS, BROWSER_SUPPORT_ANSWER, INSTALL_FROM, OFFLINE_POSTS_ANSWER, PRICES, SLOT_FACTS, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
 
 /**
  * The /faq page: every common question in one place, grouped by topic. Answers are plain text (they are also
@@ -204,7 +204,18 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Do scheduled posts go out when my computer is off?",
-        a: "No. GrowX posts through your signed-in x.com tab in Chrome, so the computer must be on with Chrome open at the scheduled time. A post that would be more than six hours late is never posted by itself; it waits for you as missed.",
+        a: OFFLINE_POSTS_ANSWER,
+        more: { href: "/features/twitter-post-scheduler", label: "Post scheduler" },
+      },
+      {
+        q: "Can GrowX check a post before I send it?",
+        a: "Yes, since version 2.7.0, for free. Post check on the Write page shows what could hold a post back on X, such as asking for likes, too many hashtags, a short link or a copy of an earlier post, and some notes come with a one-click fix. It uses fixed rules and works on your computer. With Premium it also compares the draft with your own posts.",
+        more: { href: "/features/twitter-post-scheduler", label: "Post scheduler" },
+      },
+      {
+        q: "What is Rising in your niche?",
+        a: "A page in AI Creator Studio, new in version 2.8.0. It shows posts from the last two days that do far better than usual for the person who wrote them, from the accounts you watch and the topics you follow, so you can write your own take. Free shows the top 3 and 1 topic. Premium shows all of them, follows up to 6 topics and reads them again every 6 hours while you use the page.",
+        more: { href: "/features/ai-tweet-writer", label: "GrowX AI writer" },
       },
       {
         q: "How many posts can I schedule for free?",
@@ -237,6 +248,11 @@ export const faqGroups: FaqGroup[] = [
         q: "What is the AI Reply Assistant?",
         a: "A page in GrowX's AI Creator Studio: fresh posts from the accounts you watch, ranked by how fast they take off, with GrowX AI drafting a reply to each one in the tone, length, approach and language you pick. Premium also adds AI reply buttons beside X's own reply box. The list of fresh posts and replying by hand are free; the AI drafts are Premium.",
         more: { href: "/features/twitter-reply-targets", label: "AI Reply Assistant" },
+      },
+      {
+        q: "What is First 2 hours?",
+        a: "A page in AI Creator Studio, new in version 2.8.0. For two hours after your post goes out it lists the people who replied and still wait for your answer, newest first. Free: open the page or press Check now. With Premium, GrowX watches every new post by itself, tells you when someone replies and can draft answers. You check and send every one.",
+        more: { href: "/features/twitter-reply-targets", label: "First 2 hours" },
       },
       {
         q: "Does GrowX post, reply or send messages by itself?",
@@ -299,8 +315,13 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "What is All Tools in GrowX?",
-        a: "A page in the GrowX extension, new in version 2.6.0, with eleven tools: List follow, Audience exporter, Giveaway picker, My X Circle, Export center, Followers cleanup, Delete and clean history, Account watcher, Mention and keyword monitor, X List manager and Bookmarks manager. The Audience exporter is Premium; the other ten are free with limits. Every change they make on X goes through one safety engine with its own pace for each action.",
+        a: "A page in the GrowX extension, new in version 2.6.0, with twelve tools: List follow, Audience exporter, Account Health (since 2.7.0), Giveaway picker, My X Circle, Export center, Followers cleanup, Delete and clean history, Account watcher, Mention and keyword monitor, X List manager and Bookmarks manager. The Audience exporter is Premium; the other eleven are free with limits. Every change they make on X goes through one safety engine with its own pace for each action.",
         more: { href: "/features/twitter-toolkit", label: "All Tools" },
+      },
+      {
+        q: "Can GrowX show if X is holding back my posts?",
+        a: "Yes, since version 2.7.0, with Account Health in All Tools. X makes a report about your account once a month. GrowX reads it and says in plain words what X held back, why, and what helps. X makes no report for an account under a year old or with fewer than 10 posts in the month, and the page then says so. Checking by hand is free. With Premium, GrowX reads each new report by itself and keeps every month.",
+        more: { href: "/features/twitter-toolkit", label: "Account Health in All Tools" },
       },
       {
         q: "Can GrowX track who another account follows?",

@@ -13,7 +13,7 @@ import { MAX_PURCHASED_X_ACCOUNT_SLOTS } from "@/config/x-account-slots";
  */
 
 /** The extension version on the stores (the extension's manifest.json). /whats-new keeps the history in releases.ts. */
-export const CURRENT_VERSION = "2.6.4";
+export const CURRENT_VERSION = "2.8.0";
 
 /** The store listing name. It must not change. */
 export const STORE_NAME = "GrowX: The Ultimate X (Twitter) Growth Tool";
@@ -45,6 +45,11 @@ export const FEATURE_VERSIONS = {
   aiLanguages: { since: "2.6.4", name: `GrowX AI in ${AI_LANGUAGE_COUNT} languages` },
   writeLikeMe: { since: "2.6.4", name: "Write like me" },
   templateLanguages: { since: "2.6.4", name: `post templates in ${TEMPLATE_LANGUAGE_COUNT} languages` },
+  xSchedule: { since: "2.7.0", name: "scheduled posts with the computer off" },
+  accountHealth: { since: "2.7.0", name: "Account Health" },
+  postCheck: { since: "2.7.0", name: "Post check" },
+  firstHours: { since: "2.8.0", name: "First 2 hours" },
+  rising: { since: "2.8.0", name: "Rising in your niche" },
 } as const satisfies Record<string, { since: string; name: string }>;
 export type FeatureVersionKey = keyof typeof FEATURE_VERSIONS;
 
@@ -53,7 +58,7 @@ export function edgePendingLine(keys: readonly FeatureVersionKey[] = Object.keys
   const names = keys.filter((k) => edgeSoon(FEATURE_VERSIONS[k].since)).map((k) => FEATURE_VERSIONS[k].name);
   if (!names.length) return "";
   const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
-  return `In Microsoft Edge, ${list} ${names.length > 1 || names[0].startsWith("post templates") ? "come" : "comes"} with the next update.`;
+  return `In Microsoft Edge, ${list} ${names.length > 1 || /^(post templates|scheduled posts)/.test(names[0]) ? "come" : "comes"} with the next update.`;
 }
 const EDGE_PENDING = edgePendingLine();
 
@@ -82,6 +87,13 @@ export const PLATFORM_LINE = HAS_EDGE
 
 /** Where to install GrowX, for a sentence. */
 export const INSTALL_FROM = HAS_EDGE ? "the Chrome Web Store or Microsoft Edge Add-ons" : "the Chrome Web Store";
+
+/**
+ * Do scheduled posts go out while the computer is off? Since 2.7.0, with Premium, for single posts (X's own scheduler sends
+ * them). Said the same way in every FAQ and comparison (docs/PRODUCT_FACTS.md, "Posts with the computer off").
+ */
+export const OFFLINE_POSTS_ANSWER =
+  "With Premium, single posts do, since version 2.7.0: GrowX hands them to X's own scheduler, and X sends them at their time. Threads, polls, long posts and everything on the free plan go out from your own Chrome, so the computer must be on with Chrome open. A post that is more than 6 hours late is never posted by itself; it waits for you as missed.";
 
 /** Limits of the All Tools pages that the copy repeats (docs/PRODUCT_FACTS.md, All Tools). */
 export const TOOL_LIMITS = {

@@ -1,4 +1,4 @@
-import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, CURRENT_VERSION, FEATURE_VERSIONS, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
+import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, CURRENT_VERSION, FEATURE_VERSIONS, OFFLINE_POSTS_ANSWER, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
 import { AI_LANGUAGES, languageNames, ON_DEVICE_AI_LANGUAGES } from "./ai-languages";
 import type { FeaturePage } from "./feature-types";
 
@@ -206,6 +206,7 @@ export const featurePages: FeaturePage[] = [
   },
   {
     slug: "twitter-post-scheduler",
+    newer: ["xSchedule", "postCheck"],
     nav: "Post scheduler",
     blurb: "A free Twitter scheduler extension for posts and threads, with queue slots and your best times.",
     icon: "calendar",
@@ -246,8 +247,8 @@ export const featurePages: FeaturePage[] = [
         text: `See everything on a calendar, keep drafts, and start from 52 built-in templates in ${TEMPLATE_LANGUAGE_COUNT} languages or your own.`,
       },
       {
-        title: "Unlimited scheduling",
-        text: "The free plan keeps up to 10 posts or threads waiting at once. Premium removes the limit.",
+        title: "Unlimited, with the computer off",
+        text: "Premium removes the limit of 10 waiting posts, and X's own scheduler sends your single posts, even when your computer is off.",
         premium: true,
       },
       {
@@ -267,16 +268,30 @@ export const featurePages: FeaturePage[] = [
       },
       {
         title: "Let GrowX post it",
-        text: "Keep Chrome running. GrowX posts at the planned time from your x.com session, within your daily cap and minimum gap.",
+        text: "On the free plan, keep Chrome running and GrowX posts at the planned time from your x.com session. With Premium, X itself sends single posts, even when your computer is off.",
       },
     ],
     sections: [
       {
         heading: "Twitter scheduler, free: how scheduling works in GrowX",
         paragraphs: [
-          "GrowX is a Chrome extension, so scheduled posts are published by your own browser, inside the x.com session you are already signed in to. There is no separate login and no X password to hand over. When a post is due, GrowX publishes it as the X account it was written for, never from a different account you happen to be signed in to at the time.",
-          "That design has one real limit: **Chrome and your computer must be on** at the scheduled time. If the computer was asleep or off and a post is more than 6 hours late, GrowX does not post it by itself. It waits in the queue as \"missed\" so you can decide whether it still makes sense, instead of a stale post going out the next morning.",
-          "Server-based schedulers can post while your computer is off, but they work through an app connection to your X account. GrowX trades always-on posting for keeping everything in your browser: your posts, queue and settings stay in Chrome's storage on your computer, not on a GrowX server.",
+          "GrowX is a Chrome extension that works inside the x.com session you are already signed in to. There is no separate login and no X password to hand over. When a post is due, GrowX publishes it as the X account it was written for, never from a different account you happen to be signed in to at the time.",
+          "On the free plan your own browser publishes the posts, and that has one real limit: **Chrome and your computer must be on** at the scheduled time. If the computer was asleep or off and a post is more than 6 hours late, GrowX does not post it by itself. It waits in the queue as \"missed\" so you can decide whether it still makes sense, instead of a stale post going out the next morning.",
+          "Server-based schedulers work through an app connection to your X account. GrowX has no such server: your posts, queue and settings stay in Chrome's storage on your computer.",
+        ],
+      },
+      {
+        heading: "Scheduled posts that go out with your computer off (Premium)",
+        paragraphs: [
+          "Since version 2.7.0, GrowX Premium hands your scheduled posts to **X's own scheduler**, the one behind the calendar button in X's composer. X then sends each post at its time, even when your computer is off. X has the text and images from that moment on, and nothing goes through a GrowX server.",
+          "It works for single posts with text and up to 4 images. **Threads, polls and long posts still need Chrome open**, and so does everything on the free plan. The composer and the queue say which is which. Edit, move or delete a post in GrowX and X's copy changes too, and what you change on X shows up in GrowX. The switch is **Let X send scheduled posts**, under Queue & calendar, and it is on by default with Premium.",
+        ],
+      },
+      {
+        heading: "Post check: see what could hold a post back",
+        paragraphs: [
+          "**Post check**, new in version 2.7.0 and free, looks at your draft on the Write page before it goes out. It points out things such as asking for likes, replies or reposts, too many hashtags or mentions, short links, a copy of an earlier post or image, and wording that reads like AI. Each note says why in one sentence, and some come with a one-click fix.",
+          "The check uses fixed rules and works on your computer. With Premium it also compares the draft with your own posts, once 12 of them have views, and shows what works for you and what costs you views.",
         ],
       },
       {
@@ -309,10 +324,13 @@ export const featurePages: FeaturePage[] = [
         "Up to 10 posts or threads waiting at once",
         "Best time to post heat map, calendar and drafts",
         `52 templates in ${TEMPLATE_LANGUAGE_COUNT} languages, your own templates and the Thread it splitter`,
+        "Post check: what could hold a post back, before you send it",
         "Quick post box in the popup",
       ],
       premium: [
         "Unlimited scheduling",
+        "Single posts go out with your computer off, sent by X's own scheduler",
+        "Post check compares each draft with your own posts",
         "Evergreen recycling of your best posts",
         "Auto-plug: a call-to-action reply on your own post when it takes off",
         "GrowX AI: Write, Improve, Hooks and Thread it, on your computer by default",
@@ -326,7 +344,7 @@ export const featurePages: FeaturePage[] = [
       },
       {
         q: "Does my computer need to be on for scheduled tweets to post?",
-        a: "Yes. GrowX posts from Chrome on your computer, so Chrome and the computer must be on. A post that is more than 6 hours late is not posted by itself; it waits as \"missed\" until you decide.",
+        a: OFFLINE_POSTS_ANSWER,
       },
       {
         q: "Can I schedule a Twitter thread with images?",
@@ -340,10 +358,16 @@ export const featurePages: FeaturePage[] = [
         q: "Can I schedule posts for more than one X account?",
         a: "Each post is published only as the X account it was written for. A separate workspace per X account is a Premium feature, and every GrowX account can link 2 X usernames for free.",
       },
+      {
+        q: "Can GrowX check my post before it goes out?",
+        a: "Yes. Post check, new in version 2.7.0 and free, shows what could hold a post back on X, such as asking for likes, too many hashtags or a copy of an earlier post, and some notes have a one-click fix.",
+      },
     ],
     xHeading: "Twitter post scheduler, free on X for up to 10 queued posts",
     limits: [
       { label: "Posts waiting in the queue", free: "Up to 10 at once", premium: "Unlimited" },
+      { label: "Posts while your computer is off", free: "-", premium: "Single posts, sent by X's own scheduler" },
+      { label: "Post check", free: "What could hold a post back", premium: "Plus a comparison with your own posts" },
       { label: "Threads and images", free: "Up to 25 parts, 4 images per post", premium: "Up to 25 parts, 4 images per post" },
       { label: "Best time to post, calendar, drafts", free: "Included", premium: "Included" },
       { label: "Evergreen recycling", free: "-", premium: "Best posts again every N days (30 by default)" },
@@ -356,7 +380,7 @@ export const featurePages: FeaturePage[] = [
   },
   {
     slug: "ai-tweet-writer",
-    newer: ["openAi", "aiLanguages", "writeLikeMe", "templateLanguages"],
+    newer: ["openAi", "aiLanguages", "writeLikeMe", "templateLanguages", "rising"],
     nav: "AI writer",
     blurb: `An AI tweet generator in your voice and ${AI_LANGUAGE_COUNT} languages: ideas, hooks and threads, private by default.`,
     icon: "wand",
@@ -447,6 +471,14 @@ export const featurePages: FeaturePage[] = [
         ],
       },
       {
+        heading: "Rising in your niche: know what to write about",
+        paragraphs: [
+          "**Rising in your niche**, new in version 2.8.0, finds posts from the last two days that do far better than usual for the person who wrote them. They come from the accounts you watch and the topics you follow. \"Usual\" is always the account's own: 300 likes are a lot for one account and nothing for another. Giveaways and follow trains are left out.",
+          "Press **Write my take** and GrowX AI names the subject in a few words, then writes posts from those words alone, so you take the subject and never the wording. Drafts that come out too close to the original are left out. You can also reply to the post, or keep it as an idea in your drafts.",
+          "The page is in AI Creator Studio. The free plan shows the top 3 posts and follows 1 topic, read when you open the page or press Refresh. Premium shows every rising post, follows up to 6 topics and reads them again every 6 hours while you use the page. Writing with GrowX AI is Premium.",
+        ],
+      },
+      {
         heading: `An AI tweet generator in ${AI_LANGUAGE_COUNT} languages`,
         paragraphs: [
           `GrowX AI writes a post in the language of your topic, and a reply in the language of the post you answer. If you always want the same language, pick it in **Settings > AI writer** or in the language menu on the Write page. There are ${AI_LANGUAGE_COUNT} to choose from, and GrowX AI aims for the way people really talk in each of them.`,
@@ -473,6 +505,7 @@ export const featurePages: FeaturePage[] = [
         bullets: [
           "**Write**: three post ideas from a topic or a rough idea, and new ones when you ask again",
           "**Improve**: a clearer, tighter version of your draft that keeps your facts, numbers, names and links",
+          "**More human**, under Improve: takes the AI sound out of a post",
           "**Hooks**: several opening lines to choose from",
           "**Thread it**: a long draft or notes turned into a numbered thread",
           "**AI replies**: drafts under fresh posts in the [AI Reply Assistant](/features/twitter-reply-targets), and tone buttons right beside X's own reply box",
@@ -538,6 +571,7 @@ export const featurePages: FeaturePage[] = [
     plans: {
       free: [
         `52 built-in templates in ${TEMPLATE_LANGUAGE_COUNT} languages, and your own templates`,
+        "Rising in your niche: the top 3 posts and 1 topic",
         "Thread it splitter without AI",
         "Composer with X's character counting, threads and images",
         "Post now, schedule or queue (up to 10 waiting)",
@@ -546,6 +580,7 @@ export const featurePages: FeaturePage[] = [
         "GrowX AI: Write, Improve, Hooks and Thread it",
         `${AI_LANGUAGE_COUNT} languages to pick from, and Write like me`,
         "AI Reply Assistant and AI reply buttons on X",
+        "Rising in your niche: every rising post, up to 6 topics, and Write my take",
         "Weekly AI summary",
         "On-device by default: no API key, no per-use fees",
         "All included in the free 14-day Premium trial, no credit card",
@@ -582,6 +617,7 @@ export const featurePages: FeaturePage[] = [
       { label: "GrowX AI: Write, Improve, Hooks, Thread it", free: "-", premium: "Included, on your computer by default" },
       { label: `${AI_LANGUAGE_COUNT} AI languages and Write like me`, free: "-", premium: "Included" },
       { label: "AI replies: AI Reply Assistant and buttons on X", free: "-", premium: "Included" },
+      { label: "Rising in your niche", free: "Top 3 posts, 1 topic", premium: "Every rising post, up to 6 topics" },
       { label: "Weekly AI summary", free: "-", premium: "Included" },
       { label: `Templates in ${TEMPLATE_LANGUAGE_COUNT} languages`, free: "52 built-in plus your own", premium: "52 built-in plus your own" },
       { label: "Thread splitter", free: "Thread it without AI", premium: "Thread it with AI" },
@@ -1078,7 +1114,7 @@ export const featurePages: FeaturePage[] = [
   },
   {
     slug: "twitter-reply-targets",
-    newer: ["openAi", "aiLanguages", "writeLikeMe"],
+    newer: ["openAi", "aiLanguages", "writeLikeMe", "firstHours"],
     nav: "AI Reply Assistant",
     blurb: "An AI Twitter reply generator for fresh posts in your niche; you approve every reply.",
     icon: "message",
@@ -1174,6 +1210,13 @@ export const featurePages: FeaturePage[] = [
         ],
       },
       {
+        heading: "First 2 hours: answer the people who reply to you",
+        paragraphs: [
+          "Replying works both ways. **First 2 hours**, new in version 2.8.0, looks at your own new post: for two hours after it goes out, it lists the people who replied and still wait for your answer, newest first, with likely bots at the end. It also keeps how many you answered and how long that took.",
+          "It is free when you open the page or press **Check now**. With **Premium**, GrowX watches every new post by itself and tells you when someone replies. GrowX AI can draft the answers as the writer of the post, and it leaves a blank such as \"[the price]\" where only you know the fact. A draft with a blank can't be sent, and every answer goes out on your click.",
+        ],
+      },
+      {
         heading: "AI reply buttons right in X (Premium)",
         paragraphs: [
           "Since version 2.5.0, a row of one-click buttons sits right beside **X's own reply box**, under a post and in X's reply dialog: AI Reply (your usual tone), Insightful, Friendly, Witty, Supportive, Curious and Professional, plus a button to swap in another reply and **More options**, which shows three replies to pick from with the tone, length, approach and language. Only reply boxes get them, never the box for a new post. More on these [one-click AI replies](/features/x-reply-buttons).",
@@ -1192,12 +1235,14 @@ export const featurePages: FeaturePage[] = [
         "Fresh posts from your sources, VIPs and accounts you add",
         "Ranking by freshness and how fast posts take off",
         "Reply and like from GrowX when you press the button",
+        "First 2 hours: who replied to your new post and still waits, checked by hand",
         "People: tags, notes, VIPs, watch flags, mutuals and fans",
       ],
       premium: [
         "AI Reply Assistant: drafts in your tone, length, approach and language",
         "Approve several and send them one at a time (up to 10 at once, 80 a day)",
         "AI reply buttons beside X's own reply box",
+        "First 2 hours by itself: an alert when someone replies, and drafts for your answers",
         "VIP alerts when a VIP posts",
         "All included in the free 14-day Premium trial, no credit card",
       ],
@@ -1232,6 +1277,7 @@ export const featurePages: FeaturePage[] = [
     limits: [
       { label: "Fresh posts from sources, VIPs and accounts you add", free: "Included", premium: "Included" },
       { label: "Reply and like when you press the button", free: "Included", premium: "Included" },
+      { label: "First 2 hours: replies to your new post", free: "Checked by hand", premium: "Watched for you, with alerts and drafts" },
       { label: "AI reply drafts (tone, length, approach, language)", free: "-", premium: "Included, on your computer by default" },
       { label: "Send approved replies", free: "-", premium: "One at a time, 45-90 s apart, up to 10 at once, 80 a day" },
       { label: "AI reply buttons beside X's reply box", free: "-", premium: "Included" },
@@ -1353,15 +1399,16 @@ export const featurePages: FeaturePage[] = [
     related: ["twitter-auto-follow", "twitter-unfollow-tool", "twitter-unfollower-tracker"],
   },
   {
-    // All Tools (2.6.0): the extension's page of eleven tools (docs/PRODUCT_FACTS.md, "All Tools" and "Background jobs").
+    // All Tools (2.6.0): the extension's page of twelve tools (Account Health since 2.7.0; docs/PRODUCT_FACTS.md, "All Tools" and "Background jobs").
     slug: "twitter-toolkit",
     since: FEATURE_VERSIONS.allTools.since,
+    newer: ["accountHealth"],
     nav: "All Tools",
-    blurb: "Eleven Twitter tools in one place: watch accounts, track mentions, remove bot followers, delete old posts, export lists and pick giveaway winners.",
+    blurb: "Twelve Twitter tools in one place: see what X held back, watch accounts, track mentions, remove bot followers, delete old posts, export lists and pick giveaway winners.",
     icon: "layers",
-    seoTitle: "Twitter Tools Extension: 11 X Tools in One Place",
+    seoTitle: "Twitter Tools Extension: 12 X Tools in One Place",
     description:
-      "GrowX All Tools: a Twitter tools extension with eleven X tools. Watch accounts, track mentions, remove bot followers, delete old tweets and export lists.",
+      "GrowX All Tools: a Twitter tools extension with twelve X tools. Watch accounts, track mentions, remove bot followers, delete old tweets and export lists.",
     keywords: [
       "Twitter tools extension",
       "X tools Chrome extension",
@@ -1372,22 +1419,22 @@ export const featurePages: FeaturePage[] = [
       "export Twitter followers",
       "GrowX",
     ],
-    eyebrow: "New in version 2.6.0",
-    h1: "One Twitter tools extension for eleven everyday X jobs",
+    eyebrow: "All Tools · Twelve tools in one place",
+    h1: "One Twitter tools extension for twelve everyday X jobs",
     lead:
-      "All Tools is the page in the GrowX Twitter tools extension that holds eleven tools: List follow, Audience exporter, Giveaway picker, My X Circle, Export center, Followers cleanup, Delete and clean history, Account watcher, Mention and keyword monitor, X List manager and Bookmarks manager. Ten are free with limits, and every change they make on X goes through one safety engine.",
+      "All Tools is the page in the GrowX Twitter tools extension that holds twelve tools: List follow, Audience exporter, Account Health, Giveaway picker, My X Circle, Export center, Followers cleanup, Delete and clean history, Account watcher, Mention and keyword monitor, X List manager and Bookmarks manager. Eleven are free with limits, and every change they make on X goes through one safety engine.",
     image: {
       src: "/screens/tools-260.webp",
       alt: "The GrowX All Tools page: List follow, Audience exporter, Giveaway picker and My X Circle tiles with their plan badges",
     },
     highlights: [
       {
-        title: "Eleven tools, one page",
-        text: "List follow, Audience exporter, Giveaway picker, My X Circle, Export center, Followers cleanup, Delete and clean history, Account watcher, Mention and keyword monitor, X List manager and Bookmarks manager.",
+        title: "Twelve tools, one page",
+        text: "List follow, Audience exporter, Account Health, Giveaway picker, My X Circle, Export center, Followers cleanup, Delete and clean history, Account watcher, Mention and keyword monitor, X List manager and Bookmarks manager.",
       },
       {
         title: "Free with limits",
-        text: "Ten tiles carry a Free with limits badge: you can use each of them on the free plan, at a smaller size. The Audience exporter is Premium.",
+        text: "Eleven tiles carry a Free with limits badge: you can use each of them on the free plan, at a smaller size. The Audience exporter is Premium.",
       },
       {
         title: "One safety engine",
@@ -1427,6 +1474,7 @@ export const featurePages: FeaturePage[] = [
         bullets: [
           "**List follow**: follow the accounts on your own list, pasted or from a CSV or TXT file. See [List follow](/features/twitter-list-follow).",
           "**Audience exporter** (Premium): the followers or following of any public account as a CSV of up to 50,000 rows, or straight into List follow.",
+          "**Account Health**: what X held back last month and why, in plain words, and what to do about it.",
           "**Giveaway picker**: random winners from a post's replies, reposts, quotes and likes, with your rules and a draw receipt. See the [Twitter giveaway picker](/features/twitter-giveaway-picker).",
           "**My X Circle**: a shareable image of the people you interact with most. See the [Twitter circle generator](/features/twitter-circle-generator).",
           "**Export center**: any people list as a CSV file for Excel, Google Sheets or Numbers. See how to [export Twitter followers](/features/export-twitter-followers).",
@@ -1439,6 +1487,13 @@ export const featurePages: FeaturePage[] = [
         ],
       },
       {
+        heading: "Account Health: what X held back, in plain words",
+        paragraphs: [
+          "X makes a report about each account once a month, with the labels it put on your posts and on your account. **Account Health**, new in version 2.7.0, reads that report and explains every label: who still sees the post, why X did it and what helps. To do that, GrowX opens X's own report page in a background tab for a few seconds, reads it and closes the tab.",
+          "**Right now**, on the same page, shows what X shows at this moment: a warning on your profile, posts X limits, a drop in views, and habits that look like spam to X, such as the same reply again and again. An account under a year old, or with fewer than 10 posts in the month, gets no report from X, and the page says so. Checking by hand is free. With Premium, GrowX reads each new report by itself, tells you when X held something back and keeps every month. For a quick look without the extension, try the free [shadowban checker](/tools/twitter-shadowban-checker).",
+        ],
+      },
+      {
         heading: "One safety engine for every change on X",
         paragraphs: [
           "Every tool that changes something on your account uses the same safety engine. Each action has its own pace: removing a follower waits 45 to 100 seconds between accounts, takes a 12-minute break every 12 and stops at 25 an hour and 150 a day, while deleting a post waits 25 to 60 seconds, with at most 60 an hour and 500 a day.",
@@ -1448,21 +1503,22 @@ export const featurePages: FeaturePage[] = [
       {
         heading: "Background jobs: what runs while Chrome is open",
         paragraphs: [
-          "Five jobs can run in the background: the daily follower check, the account watcher, the mention and keyword monitor, Auto-delete and My X Circle. They run only after you set them up, only while Chrome is open and you are signed in to x.com, and one at a time through a single queue at X's pace, never during a follow or a delete. Any warning from X pauses every job.",
+          "Nine jobs can run in the background: the daily follower check, First 2 hours, Rising in your niche, the account watcher, the mention and keyword monitor, Auto-delete, My X Circle, the check for new followers and, once a month, Account Health. The watcher, the monitor, Auto-delete and My X Circle start only after you set them up. All of them run only while Chrome is open and you are signed in to x.com, and one at a time through a single queue at X's pace, never during a follow or a delete. Any warning from X pauses every job.",
           "**Settings > Background jobs** shows what runs and when each job runs next, with Run now, a switch per job, one switch to pause everything, quiet hours for alerts and the storage each tool uses. The daily follower check is the one behind the [unfollower tracker](/features/twitter-unfollower-tracker).",
         ],
       },
       {
         heading: "Free with limits, or Premium",
         paragraphs: [
-          "Ten of the eleven tiles say **Free with limits**: the tool works on the free plan, at a smaller size, such as 50 followers per cleanup run or the first 500 rows of an export. The Audience exporter says **Premium**, and Auto-delete inside Delete and clean history is Premium too.",
+          "Eleven of the twelve tiles say **Free with limits**: the tool works on the free plan, at a smaller size, such as 50 followers per cleanup run or the first 500 rows of an export. The Audience exporter says **Premium**, and Auto-delete inside Delete and clean history is Premium too.",
           "[Premium](/pricing) raises every limit at once, and every new GrowX account gets a 14-day Premium trial with no card. The table below lists each tool's free and Premium size.",
         ],
       },
     ],
     plans: {
       free: [
-        "Ten of the eleven tools, free with limits",
+        "Eleven of the twelve tools, free with limits",
+        "Account Health: check X's latest monthly report by hand",
         "Followers cleanup: 50 per run; deletes from your profile: 100 per run",
         "Account watcher: 3 accounts every 24 hours; 2 mention monitors checked hourly",
         "Export center: the first 500 rows of any list",
@@ -1470,6 +1526,7 @@ export const featurePages: FeaturePage[] = [
       ],
       premium: [
         "The Audience exporter: any public account's followers or following, up to 50,000 rows",
+        "Account Health every month by itself, with an alert when X held something back",
         "Auto-delete for posts older than an age you choose",
         "Bigger runs: 1,000 per cleanup run, 5,000 deletes, 10,000 with your X archive",
         "50 watched accounts every 6 hours with Smart follows; 25 monitors every 15 minutes",
@@ -1479,15 +1536,15 @@ export const featurePages: FeaturePage[] = [
     faq: [
       {
         q: "What is GrowX All Tools?",
-        a: "A page in the GrowX Chrome extension, new in version 2.6.0, that holds eleven tools: List follow, Audience exporter, Giveaway picker, My X Circle, Export center, Followers cleanup, Delete and clean history, Account watcher, Mention and keyword monitor, X List manager and Bookmarks manager.",
+        a: "A page in the GrowX Chrome extension, that holds twelve tools: List follow, Audience exporter, Account Health, Giveaway picker, My X Circle, Export center, Followers cleanup, Delete and clean history, Account watcher, Mention and keyword monitor, X List manager and Bookmarks manager.",
       },
       {
         q: "Are the tools free?",
-        a: "Ten of the eleven are free with limits: they work on the free plan at a smaller size, for example 50 followers per cleanup run, 100 deletes per run, 3 watched accounts or the first 500 rows of an export. The Audience exporter and Auto-delete are Premium. Every new GrowX account gets a 14-day Premium trial with no card.",
+        a: "Eleven of the twelve are free with limits: they work on the free plan at a smaller size, for example 50 followers per cleanup run, 100 deletes per run, 3 watched accounts or the first 500 rows of an export. The Audience exporter and Auto-delete are Premium. Every new GrowX account gets a 14-day Premium trial with no card.",
       },
       {
         q: "Do the tools run when Chrome is closed?",
-        a: "No. Background jobs such as the account watcher, the mention monitor, My X Circle and Auto-delete run only while Chrome is open and you are signed in to x.com. Nothing runs while Chrome is closed or your computer is off.",
+        a: "No. Background jobs such as the account watcher, the mention monitor, My X Circle and Auto-delete run only while Chrome is open and you are signed in to x.com. No tool runs while Chrome is closed or your computer is off.",
       },
       {
         q: "Is it safe to remove followers or delete posts with GrowX?",
@@ -1498,12 +1555,13 @@ export const featurePages: FeaturePage[] = [
         a: "In your browser, in Chrome's own storage on your computer. Exports are files you download, and GrowX never asks for your X password. The only new outside calls in 2.6.0 go to X itself: its poll card service and its image hosts for profile photos.",
       },
       {
-        q: "Where did List follow go?",
-        a: "List follow moved from the sidebar into All Tools in version 2.6.0, as the first tile, and old links still open it. When your list is done, the autopilot can take over: it is a switch on the List follow page, on by default.",
+        q: "Can I see if X is limiting my account?",
+        a: "Yes, with Account Health, new in version 2.7.0. It reads the report X makes about your account once a month and says in plain words what X held back, why and what helps. X makes no report for accounts under a year old or with fewer than 10 posts in the month.",
       },
     ],
     xHeading: "X tools in one place: watch, clean up, export and more",
     limits: [
+      { label: "Account Health", free: "Check by hand, the latest month", premium: "Every month by itself, with alerts" },
       { label: "Followers cleanup", free: "50 per run", premium: "1,000 per run" },
       { label: "Delete from your profile", free: "100 per run", premium: "5,000 per run" },
       { label: "Delete with your X archive", free: "200 per run", premium: "10,000 per run" },

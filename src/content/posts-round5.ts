@@ -583,7 +583,7 @@ export const round5Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-22",
+    dateModified: "2026-12-28",
     linksModified: "2026-12-25",
     readMinutes: 8,
     related: ["best-twitter-growth-tools", "twitter-analytics-tools", "typefully-vs-tweet-hunter"],
@@ -611,7 +611,7 @@ export const round5Posts: Post[] = [
             "**Cleanup**: find accounts that don't follow back or are inactive and unfollow them at a safe pace.",
           ),
           p(`GrowX has a free plan forever. Premium costs ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime, ` + byCard("prepaid with no automatic renewal", "by card (renewing until you cancel) or prepaid in crypto") + ", and every Premium feature can be tried free for 14 days without a card. See [pricing](/pricing)."),
-          note("Honest limits: because GrowX works in your browser, scheduled posts and auto follow need the computer on with Chrome open. GrowX is built only for X, so it won't post to other networks. And no tool can promise zero risk on X; GrowX slows down by itself after any warning and stops if your account needs attention."),
+          note("Honest limits: because GrowX works in your browser, auto follow and most scheduled posts need the computer on with Chrome open. The exception is single posts on Premium, which X's own scheduler sends. GrowX is built only for X, so it won't post to other networks. And no tool can promise zero risk on X; GrowX slows down by itself after any warning and stops if your account needs attention."),
         ],
       },
       {

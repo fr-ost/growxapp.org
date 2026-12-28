@@ -109,7 +109,7 @@ export const page: JobPage = {
     {
       heading: "When your imported posts go out",
       paragraphs: [
-        "GrowX posts from Chrome on your computer, inside the x.com session you are signed in to, so posts go out only while Chrome is open. If the computer was off and a post is more than 6 hours late, GrowX never posts it by itself: it waits as \"missed\" so you can decide whether it still makes sense.",
+        "On the free plan GrowX posts from Chrome on your computer, inside the x.com session you are signed in to, so posts go out only while Chrome is open. With Premium, you can send imported single posts to X's own scheduler with one click, and X posts them at their time, even when your computer is off. Threads and polls still need Chrome open. If the computer was off and a post is more than 6 hours late, GrowX never posts it by itself: it waits as \"missed\" so you can decide whether it still makes sense.",
         "Imported posts follow the same posting safety as the rest of the [post scheduler](/features/twitter-post-scheduler): a daily cap (20 by default), at least 5 minutes between posts and a pause after any warning from X. Each post goes out only as the X account it was written for.",
         "On Free, two limits apply: 10 rows per import and up to 10 posts or threads waiting at once. Premium imports up to 1,000 rows and schedules without the waiting limit. A [Twitter content calendar](/blog/twitter-content-calendar) makes those rows easier to fill.",
       ],
@@ -119,7 +119,7 @@ export const page: JobPage = {
     question: "Is it safe to bulk schedule tweets with GrowX?",
     points: [
       "However many rows you import, posting keeps a daily cap (20 by default), at least 5 minutes between posts and a pause after any warning from X.",
-      "Posts go out only while Chrome is open on your computer. A post more than 6 hours late is never posted by itself; it waits as missed.",
+      "Posts go out while Chrome is open on your computer; with Premium, X's own scheduler can send the single posts. A post more than 6 hours late is never posted by itself; it waits as missed.",
       "Each post goes out only as the X account it was written for, from your signed-in x.com session. GrowX never asks for your X password.",
       "Every row is checked before anything is added, and past dates and duplicates are refused.",
       "Keep the defaults and spread a big batch over several days: a steady rhythm looks less automated than a burst.",

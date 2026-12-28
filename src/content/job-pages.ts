@@ -1339,7 +1339,7 @@ const corePages: JobPage[] = [
       },
       {
         q: "Can GrowX post at my best time automatically?",
-        a: "Yes. Move your queue slots to your best hours, and every post you add to the queue goes out in the next free slot. Chrome must be running at that time.",
+        a: "Yes. Move your queue slots to your best hours, and every post you add to the queue goes out in the next free slot. On the free plan Chrome must be running at that time; with Premium, X's own scheduler sends single posts, even when your computer is off.",
       },
       {
         q: "Is it real-time analytics?",

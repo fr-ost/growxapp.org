@@ -1,4 +1,4 @@
-import { EXTENSION_KIND, MAX_PURCHASED_X_ACCOUNT_SLOTS, PLATFORM_LINE, PRICES, X_ACCOUNT_SLOT_PRICE_LABEL } from "@/config/site-facts";
+import { EXTENSION_KIND, MAX_PURCHASED_X_ACCOUNT_SLOTS, OFFLINE_POSTS_ANSWER, PLATFORM_LINE, PRICES, X_ACCOUNT_SLOT_PRICE_LABEL } from "@/config/site-facts";
 import { TRIAL_DAYS, getTier, type PaidPlanId } from "@/config/pricing";
 import type { FeatureSlug } from "./feature-slugs";
 import { byCard } from "@/config/payment-copy";
@@ -96,7 +96,7 @@ const GROWX = {
   connect: "Works in the x.com tab you are already signed in to. Never asks for your X password; no X OAuth",
   welcomeDm: "Free: [New follower DM](/features/twitter-auto-dm) sends your own welcome to people who just followed you, 20 a day by default (50 at most) and at most 6 an hour. Never cold DMs",
   followBack: "Free: [Auto follow back](/features/twitter-auto-follow-back) follows back new followers one at a time, at most 15 an hour, inside your daily follow limit, skipping likely bots",
-  offline: "No. Chrome must be running at the scheduled time; a post more than 6 hours late waits as missed",
+  offline: "Single posts on Premium: yes, X's own scheduler sends them. Threads, polls, long posts and the free plan need Chrome running; a post more than 6 hours late waits as missed",
   billing: byCard("Prepaid in crypto. Nothing renews by itself; when Premium ends you are back on the free plan", "By card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews). When Premium ends you are back on the free plan"),
 };
 
@@ -152,7 +152,7 @@ export const alternativePages: AlternativePage[] = [
     ],
     pickThem: [
       "You want a big library of popular posts to borrow ideas and structures from.",
-      "Your scheduled posts must go out while your computer is off.",
+      "Your scheduled threads, not only single posts, must go out while your computer is off.",
       "You prefer a web app to a browser extension, or you don't use desktop Chrome.",
       "You want writing, scheduling and automation in one X content suite, and reach is not your main problem.",
     ],
@@ -181,8 +181,8 @@ export const alternativePages: AlternativePage[] = [
       {
         heading: "Scheduling: an X app connection versus your own Chrome",
         paragraphs: [
-          "Tweet Hunter posts for you through its X app connection, so a post scheduled for 3 a.m. goes out even with your laptop closed. GrowX posts through your signed-in x.com tab, which keeps your X login on your computer but means Chrome has to be running at the scheduled time.",
-          "GrowX makes up for it with posting safety and planning: queue slots (09:00, 13:00 and 18:30 by default), a best time to post heat map built from your own posts, a calendar, drafts, a daily cap (20 by default), a 5-minute minimum gap and a pause on any X warning. The free plan keeps up to 10 posts waiting; Premium removes the limit. See the [X post scheduler](/features/twitter-post-scheduler).",
+          "Tweet Hunter posts for you through its X app connection, so a post scheduled for 3 a.m. goes out even with your laptop closed. GrowX keeps your X login on your computer. With Premium it hands single posts to X's own scheduler, so those go out with the laptop closed too. Threads, polls and everything on the free plan need Chrome running at the scheduled time.",
+          "On top of that come posting safety and planning: queue slots (09:00, 13:00 and 18:30 by default), a best time to post heat map built from your own posts, a calendar, drafts, a daily cap (20 by default), a 5-minute minimum gap and a pause on any X warning. The free plan keeps up to 10 posts waiting; Premium removes the limit. See the [X post scheduler](/features/twitter-post-scheduler).",
         ],
       },
       {
@@ -218,7 +218,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "Does GrowX post when my computer is off?",
-        a: "No. GrowX posts through your signed-in x.com tab in Chrome, so Chrome must be running. A post more than 6 hours late is never posted by itself and waits for you as missed.",
+        a: OFFLINE_POSTS_ANSWER,
       },
     ],
     relatedPosts: ["typefully-vs-tweet-hunter", "best-twitter-growth-tools", "how-to-schedule-tweets"],
@@ -267,7 +267,7 @@ export const alternativePages: AlternativePage[] = [
     ],
     pickThem: [
       "You post to several networks (Instagram, Facebook, Threads, LinkedIn, TikTok, Bluesky and X) and want one scheduler for all of them.",
-      "Your scheduled posts must go out while your computer is off, and you are happy to set up an X developer app and pay X for posting.",
+      "Your scheduled threads, not only single posts, must go out while your computer is off, and you are happy to set up an X developer app and pay X for posting.",
       "You want keyword auto DMs: a DM with your link to anyone who comments a word you choose.",
     ],
     pickGrowx: [
@@ -293,7 +293,7 @@ export const alternativePages: AlternativePage[] = [
         paragraphs: [
           "The GrowX composer writes posts and threads up to 25 parts with up to 4 images, counts characters the way X does, and posts now, at a time you pick or into queue slots (09:00, 13:00 and 18:30 by default). The free plan keeps up to 10 posts waiting; Premium removes the limit and adds **evergreen recycling** and **auto-plug**.",
           "Around the queue you get a **best time to post** from your own posts, a calendar, drafts and 52 templates. **GrowX AI** (Premium) writes, improves and threads posts on your own computer by default, with no API key.",
-          "Posting has its own safety rules: a daily cap (20 by default), a 5-minute minimum gap and a pause on any warning from X. One honest limit: GrowX posts from your own Chrome, so the computer has to be on with Chrome open at the scheduled time. A post that would go out more than 6 hours late is never posted by itself; it waits as missed. See the [X post scheduler](/features/twitter-post-scheduler).",
+          "Posting has its own safety rules: a daily cap (20 by default), a 5-minute minimum gap and a pause on any warning from X. With Premium, X's own scheduler sends your single posts, even when the computer is off. One honest limit: threads, polls and everything on the free plan go out from your own Chrome, so the computer has to be on with Chrome open. A post that would go out more than 6 hours late is never posted by itself; it waits as missed. See the [X post scheduler](/features/twitter-post-scheduler).",
         ],
       },
       {
@@ -339,7 +339,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Posting to X through Hypefury: what it costs",
         paragraphs: [
           "Hypefury's pricing page says X connects through your own X developer app, and that X bills you for posting. That cost comes on top of your Hypefury plan. Under X's pay-per-use API, X listed $0.015 for each post and $0.20 for a post with a link from 20 April 2026, according to [its developer announcement](https://devcommunity.x.com/t/x-api-pricing-update-owned-reads-now-0-001-other-changes-effective-april-20-2026/263025). X changes these prices from time to time, so check its pricing page.",
-          "For a few posts a day the fee is small, but links, threads and evergreen reposts all count as posts. GrowX posts through your signed-in x.com tab instead, so X sends you no bill for posting. The trade-off is that Chrome has to be open at the scheduled time.",
+          "For a few posts a day the fee is small, but links, threads and evergreen reposts all count as posts. GrowX posts through your signed-in x.com tab instead, so X sends you no bill for posting. The trade-off is that Chrome has to be open at the scheduled time, except for single posts on Premium, which X's own scheduler sends.",
         ],
       },
       {
@@ -373,7 +373,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "Does GrowX post when my computer is off?",
-        a: "No. GrowX posts through your signed-in x.com tab in Chrome, so Chrome must be running. A post more than 6 hours late is never posted by itself and waits for you as missed.",
+        a: OFFLINE_POSTS_ANSWER,
       },
     ],
     relatedPosts: ["how-to-schedule-tweets", "typefully-vs-tweet-hunter", "twitter-analytics-tools"],
@@ -427,7 +427,7 @@ export const alternativePages: AlternativePage[] = [
     pickThem: [
       "Writing is the part you want to get better at, and you care about the editor itself.",
       "You publish the same ideas to X and other networks.",
-      "Scheduled posts must go out while your computer is off.",
+      "Scheduled threads, not only single posts, must go out while your computer is off.",
       "You prefer a web app to a browser extension, or you don't use desktop Chrome.",
     ],
     pickGrowx: [
@@ -454,7 +454,7 @@ export const alternativePages: AlternativePage[] = [
       {
         heading: "Scheduling and when posts go out",
         paragraphs: [
-          "Typefully publishes scheduled drafts for you, so your computer can be off. GrowX posts through your signed-in x.com tab, so Chrome has to be running at the scheduled time; a post more than 6 hours late is never posted by itself and waits as missed.",
+          "Typefully publishes scheduled drafts for you, so your computer can be off. GrowX Premium does the same for single posts through X's own scheduler. Threads, polls and everything on the free plan go out from your own Chrome, which has to be running; a post more than 6 hours late is never posted by itself and waits as missed.",
           "In return your X login never leaves your computer, and GrowX plans your week from your own numbers: queue slots, a best time to post heat map from your posts and your followers' activity, a calendar, a daily cap and a minimum gap between posts. See the [X post scheduler](/features/twitter-post-scheduler).",
         ],
       },
@@ -484,7 +484,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "Does GrowX post when my computer is off?",
-        a: "No. GrowX posts through your signed-in x.com tab in Chrome, so Chrome must be running. A post more than 6 hours late is never posted by itself and waits for you as missed.",
+        a: OFFLINE_POSTS_ANSWER,
       },
     ],
     relatedPosts: ["typefully-vs-tweet-hunter", "how-to-write-a-twitter-thread", "best-twitter-growth-tools"],
@@ -602,7 +602,7 @@ export const alternativePages: AlternativePage[] = [
     }),
     pickThem: [
       "You manage X from a phone or tablet most of the time, or on a computer where you can't install Chrome extensions.",
-      "Your scheduled posts must go out while your computer is off.",
+      "Your scheduled threads, not only single posts, must go out while your computer is off.",
       "You need to schedule for several networks, such as Facebook, Instagram or LinkedIn, from one place.",
       "You manage accounts for clients as a team or agency.",
       ...byCard(["You need to pay by card rather than crypto."], []),
@@ -663,7 +663,7 @@ export const alternativePages: AlternativePage[] = [
         paragraphs: [
           "Circleboom handles scheduling in **Circleboom Publish**, a separate product that supports several social networks. That is a real advantage if you post beyond X.",
           "GrowX's scheduler is built only for X and is part of the same plan: posts and threads up to 25 parts, up to 4 images, X's own character counting, queue slots, a calendar, drafts, 52 templates and a best time to post heat map from your own posts. Premium adds unlimited scheduling, evergreen recycling and auto-plug. **GrowX AI** (Premium) writes, improves and threads posts with the AI built into Chrome on your own computer, so drafts are not sent to a server unless you pick OpenAI with your own key. See the [X post scheduler](/features/twitter-post-scheduler).",
-          "One practical difference: GrowX posts from your own Chrome, so the computer must be on with Chrome open at the scheduled time. A post that would go out more than 6 hours late is never posted by itself; it waits as missed. Circleboom posts from its servers.",
+          "One practical difference: Circleboom posts everything from its servers. With GrowX Premium, X's own scheduler sends single posts, even when the computer is off, but threads, polls and everything on the free plan need the computer on with Chrome open. A post that would go out more than 6 hours late is never posted by itself; it waits as missed.",
         ],
       },
       {
@@ -1016,7 +1016,7 @@ export const alternativePages: AlternativePage[] = [
       "You publish to several networks, such as Bluesky, LinkedIn or Instagram, not only X.",
       "You want a free scheduler with threads and polls and do not need growth tools.",
       "You need audience research: demographics, segmentation, competitor analysis or listening.",
-      "Your scheduled posts must go out while your computer is off.",
+      "Your scheduled threads, not only single posts, must go out while your computer is off.",
       byCard("You need to pay by card, or you work as a team with several users.", "You work as a team with several users."),
     ],
     pickGrowx: [
@@ -1074,7 +1074,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "Does GrowX post while my computer is off?",
-        a: "No. GrowX posts from your own Chrome, so Chrome must be running at the scheduled time. A post more than 6 hours late waits as missed instead of going out late.",
+        a: OFFLINE_POSTS_ANSWER,
       },
       {
         q: "Can I use GrowX and Fedica together?",
@@ -1143,7 +1143,7 @@ export const alternativePages: AlternativePage[] = [
       "You manage several networks, such as Instagram, TikTok or LinkedIn, next to X.",
       "You work as a team and need approvals, permissions and reports.",
       "You run prize campaigns or need mention monitoring and competitor analysis.",
-      "Your scheduled posts must go out while your computer is off.",
+      "Your scheduled threads, not only single posts, must go out while your computer is off.",
       byCard("You prefer to follow and unfollow by hand from a list, or need to pay by card.", "You prefer to follow and unfollow by hand from a list."),
     ],
     pickGrowx: [

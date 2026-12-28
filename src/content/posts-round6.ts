@@ -476,7 +476,7 @@ export const round6Posts: Post[] = [
     category: "Insights",
     keywords: ["circleboom pricing", "circleboom price", "circleboom plans", "circleboom free plan", "circleboom cost", "circleboom alternative", "GrowX"],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2026-12-28",
     readMinutes: 8,
     related: ["best-twitter-growth-tools", "who-unfollowed-me-on-twitter", "unfollow-inactive-accounts-twitter"],
     takeaways: [
@@ -587,7 +587,7 @@ export const round6Posts: Post[] = [
         blocks: [
           p("Yes, depending on what you need. Circleboom has real strengths: it is a web app that also works on a phone, it can post while your computer is off, it calls itself an Official X Enterprise Developer, and Publish covers 10 networks. If you need those, the price may be worth it."),
           p(`If you mainly want unfollower tracking, cleanup of non-followers, auto follow and scheduling for X, a browser extension can cost much less. GrowX, which we make, has a free plan forever that includes the [unfollow tool](/features/twitter-unfollow-tool) (up to 200 unfollows per run), who unfollowed you with 7 days of history, auto follow at the Slow pace and scheduling with up to 10 posts waiting. Premium costs ${PRICES.monthly} for 30 days, ${PRICES.yearly} a year or ${PRICES.lifetime} once for lifetime, with a ${PRICES.trialDays}-day free trial and no credit card.`),
-          p(`The trade-offs are real too. GrowX needs desktop Chrome open on your computer, because it works in your own signed-in x.com tab. It can't post while your computer is off, and it has no phone app. Every GrowX account links ${BASE_X_ACCOUNT_SLOTS} X accounts for free. Our [GrowX vs Circleboom comparison](/alternatives/circleboom) sets out the differences side by side, with the date each fact was checked.`),
+          p(`The trade-offs are real too. GrowX needs desktop Chrome open on your computer, because it works in your own signed-in x.com tab. While your computer is off, only single scheduled posts on Premium go out, sent by X's own scheduler, and there is no phone app. Every GrowX account links ${BASE_X_ACCOUNT_SLOTS} X accounts for free. Our [GrowX vs Circleboom comparison](/alternatives/circleboom) sets out the differences side by side, with the date each fact was checked.`),
         ],
       },
     ],
@@ -606,7 +606,7 @@ export const round6Posts: Post[] = [
       },
       {
         q: "Is there a cheaper alternative to Circleboom?",
-        a: `For X alone, yes. GrowX has a free plan forever and Premium from ${PRICES.monthly} for 30 days, but it needs desktop Chrome open and can't post while your computer is off. Our GrowX vs Circleboom page compares the two side by side.`,
+        a: `For X alone, yes. GrowX has a free plan forever and Premium from ${PRICES.monthly} for 30 days, but it needs desktop Chrome open, and while your computer is off only single scheduled posts on Premium go out. Our GrowX vs Circleboom page compares the two side by side.`,
       },
       {
         q: "Does Circleboom auto follow back new followers?",

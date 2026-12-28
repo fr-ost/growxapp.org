@@ -63,7 +63,7 @@ const faqs = [
   },
   {
     q: "What does GrowX not do that web apps do?",
-    a: "GrowX posts through your signed-in x.com tab, so Chrome must be running at the scheduled time. Web apps that post from their own servers can post while your computer is off. GrowX is also built only for X and runs in desktop Chrome 116 or newer.",
+    a: "Web apps post everything from their own servers. With GrowX, only single posts on Premium go out while your computer is off, sent by X's own scheduler. Threads, polls and the free plan need Chrome running at the scheduled time. GrowX is also built only for X and runs in desktop Chrome 116 or newer.",
   },
   {
     q: "Are these comparisons fair?",
@@ -181,7 +181,7 @@ export default function AlternativesPage() {
                 <RichText text="**Do you post to several networks?** GrowX is built only for X. Tools that cover several networks fit people who publish the same ideas everywhere." />
               </li>
               <li>
-                <RichText text="**Must posts go out while your computer is off?** Web apps that post from their servers can. GrowX posts from your own Chrome, so Chrome must be running at the time." />
+                <RichText text="**Must posts go out while your computer is off?** Web apps that post from their servers can. GrowX Premium can too for single posts, which X's own scheduler sends. Threads, polls and the free plan need Chrome running at the time." />
               </li>
               <li>
                 <RichText

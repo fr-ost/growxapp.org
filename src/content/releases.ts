@@ -19,6 +19,68 @@ export { CURRENT_VERSION, LANGUAGES } from "@/config/site-facts";
 
 export const releases: Release[] = [
   {
+    version: "2.8.0",
+    date: "2026-12-25",
+    title: "Fast replies and rising posts",
+    intro: "See who replied to your new post while they are still around, find the posts taking off in your niche, and see what your free trial brought you.",
+    groups: [
+      {
+        title: "New",
+        items: [
+          "First 2 hours: who replied to your new post and still waits for your answer. Check it by hand for free. With Premium, GrowX watches every new post by itself and tells you when someone replies. [See First 2 hours](/features/twitter-reply-targets)",
+          "GrowX AI (Premium) drafts those answers as the writer of the post, and leaves a blank where only you know the answer. You check and send every one",
+          "Rising in your niche: posts from the accounts you watch and the topics you follow that do far better than usual for the person who wrote them. Free shows the top 3 and 1 topic, Premium all of them and 6 topics. [See Rising in your niche](/features/ai-tweet-writer)",
+          "Trial results: Home shows the new followers, follow-backs and posts since your free trial began, what you haven't tried yet and, in the last days, what changes on Free",
+        ],
+      },
+      {
+        title: "Better",
+        items: [
+          "Backups now also hold your people and notes, templates, drafts, evergreen posts and every kind of source",
+          "GrowX opens its own x.com tab less often: tools that are due at the same time share one",
+          "Long lists of people and big X archives open fast",
+          "Search with Ctrl+K finds pages and actions in your language",
+          "About 430 older texts are now translated in all 20 other languages",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "Nothing is posted twice, and a thread that stopped half way goes on where it stopped",
+          "Unfollow back runs to its end, and Alt+Shift+S stops it",
+          "Two X accounts in one browser each keep their own numbers, lists and follow-backs",
+          "A background tool that has to wait no longer holds up the others",
+          "Many smaller fixes on phones, small screens and in Arabic",
+        ],
+      },
+    ],
+  },
+  {
+    version: "2.7.0",
+    date: "2026-12-25",
+    title: "Posts that go out with the computer off",
+    intro: "X itself can now send your scheduled posts, Account Health shows what X held back, and Post check looks at a post before you send it.",
+    groups: [
+      {
+        title: "New",
+        items: [
+          "Posts go out with the computer off (Premium): GrowX hands scheduled posts to X's own scheduler, and X sends them at their time. Threads, polls and long posts still need Chrome open. [See the post scheduler](/features/twitter-post-scheduler)",
+          "Account Health: what X held back last month, in plain words, why, and what to do about it. With Premium, GrowX reads every new report by itself and tells you when X held something back. [See Account Health in the toolkit](/features/twitter-toolkit)",
+          "Right now, on the same page: a warning on your profile, posts X limits and habits that look like spam to X",
+          "Post check: what could hold a post back, before you send it, with one-click fixes for some of it. With Premium it also compares the draft with your own posts",
+        ],
+      },
+      {
+        title: "Better",
+        items: [
+          "Edit, move or delete a scheduled post in GrowX and X's copy changes too. What you change on X shows up in GrowX",
+          "More human, under Improve: takes the AI sound out of a post",
+          "On phones, the buttons under a post fit in every language",
+        ],
+      },
+    ],
+  },
+  {
     version: "2.6.4",
     date: "2026-12-22",
     title: "GrowX AI writes in 54 languages",

@@ -246,7 +246,7 @@ export const useCases: UseCase[] = [
         heading: "What should a new account post, and how often?",
         paragraphs: [
           "Post once a day if you can keep it up, and reply more than you post: replies to fresh posts from bigger accounts in your niche are how strangers find a small account. The [AI Reply Assistant](/features/twitter-reply-targets) lists posts younger than 120 minutes from your sources and anyone you add, and replying by hand is free. Add an example, a next step or a sharp question, never just \"great post\".",
-          "For your own posts, write several in one sitting and press **Add to queue**: GrowX fills your next free slot (09:00, 13:00 and 18:30 by default), with up to 10 posts waiting on the free plan. The [52 tweet templates](/tools/tweet-templates) help when you are stuck. Keep Chrome running, because GrowX posts from your browser.",
+          "For your own posts, write several in one sitting and press **Add to queue**: GrowX fills your next free slot (09:00, 13:00 and 18:30 by default), with up to 10 posts waiting on the free plan. The [52 tweet templates](/tools/tweet-templates) help when you are stuck. Keep Chrome running, because on the free plan GrowX posts from your browser. With Premium, X itself sends single posts, even when your computer is off.",
         ],
       },
       {
