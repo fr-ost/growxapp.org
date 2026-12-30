@@ -205,6 +205,31 @@ with checks(item, ok) as (
                 'withdrawal_requests_address_idx','withdrawal_requests_hold_idx','withdrawal_requests_status_idx',
                 'premium_extension_events_ref_key','premium_extension_events_user_idx']) i
   union all
+  -- deleting an account (*_admin_delete_user.sql; docs/ADMIN.md, "Deleting an account")
+  select 'service_role (only) can execute public.' || f,
+         to_regprocedure('public.' || f) is not null
+         and has_function_privilege('service_role', to_regprocedure('public.' || f), 'EXECUTE')
+         and not has_function_privilege('authenticated', to_regprocedure('public.' || f), 'EXECUTE')
+         and not has_function_privilege('anon', to_regprocedure('public.' || f), 'EXECUTE')
+  from unnest(array['admin_delete_check(uuid,uuid)','admin_delete_user(uuid,uuid,text,text)']) f
+  union all
+  select 'public.' || t || '.user_id: empty only after a deletion (nullable, but a new row needs an account)',
+         exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = t and column_name = 'user_id' and is_nullable = 'YES')
+         and exists (select 1 from pg_trigger where tgrelid = to_regclass('public.' || t) and tgname = t || '_require_account' and tgenabled = 'O')
+  from unnest(array['payments','checkout_orders','trials']) t
+  union all
+  select 'an account with ' || t || ' can be deleted only by admin_delete_user (foreign key ON DELETE RESTRICT)',
+         exists (select 1 from pg_constraint where conname = t || '_user_id_fkey' and conrelid = to_regclass('public.' || t) and confdeltype = 'r')
+  from unnest(array['payments','checkout_orders']) t
+  union all
+  select 'admin_actions allows delete_account, admin_log_action does not',
+         exists (select 1 from pg_constraint where conname = 'admin_actions_action_check'
+                   and conrelid = 'public.admin_actions'::regclass and position('delete_account' in pg_get_constraintdef(oid)) > 0)
+         and coalesce(position('delete_account' in pg_get_functiondef(to_regprocedure('public.admin_log_action(uuid,uuid,text,text,jsonb)'))) = 0, false)
+  union all
+  select 'referral_verify counts the trial of a deleted account',
+         coalesce(position('user_id <> p_user' in pg_get_functiondef(to_regprocedure('public.referral_verify(uuid)'))) = 0, false)
+  union all
   select 'every auth user has a profile',
          to_regclass('public.profiles') is not null
          and not exists (select 1 from auth.users u where not exists (select 1 from public.profiles p where p.id = u.id))

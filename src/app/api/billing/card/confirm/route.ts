@@ -25,7 +25,8 @@ export async function POST(request: NextRequest) {
   try {
     const r = await syncFreemiusLicense(createAdminClient(), parsed.data.licenseId, { strictPayments: false });
     if (r.status === "ok" && r.userId === auth.user.id) return jsonResponse({ status: "ok", orderId: r.orderId });
-    return jsonResponse({ status: r.status === "ok" ? "pending" : r.status }, 202);
+    // Someone else's purchase, or a deleted account's: say nothing about it.
+    return jsonResponse({ status: r.status === "ok" || r.status === "account_deleted" ? "pending" : r.status }, 202);
   } catch (e) {
     console.error(JSON.stringify({ event: "freemius_confirm_failed", message: e instanceof Error ? e.message.slice(0, 160) : "unknown" }));
     return errorResponse(502, "provider_error", "Your payment is being confirmed. Check your dashboard in a minute.");

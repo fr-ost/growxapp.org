@@ -15,7 +15,7 @@ Pages (admins only; everyone else gets a 404). Every page has the same section t
 * `/admin/payments`: all payments with a status filter, orders that need a manual refund (`refund_required`), open checkouts, and the invoices GrowX issues for crypto payments (Freemius invoices card payments itself, as merchant of record). Read-only, except **Re-sync from Freemius** on a card payment whose amount is missing: it re-reads that license from Freemius through the normal sync (`POST /api/admin/payments/freemius-sync`, audited as `freemius_resync`) and never takes an amount or status from the admin.
 * `/admin/x-accounts`: find a user by email and correct (change) or unlink their linked X usernames, with that user's binding history. Audited.
 * `/admin/early-bird`: the Lifetime Early Bird offer (on/off, remaining, campaign allocation), its inventory history and recent early-bird purchases.
-* `/admin/audit`: one timeline of every admin change: account controls, Premium gifts, slot gifts, X-account corrections and early-bird edits.
+* `/admin/audit`: one timeline of every admin change: account controls, deleted accounts, Premium gifts, slot gifts, X-account corrections and early-bird edits.
 
 Account controls (`POST /api/admin/users/:id/actions`; reason required, explicit confirmation, logged in `admin_actions` with the admin, time, reason and details):
 * **Sign out everywhere**: deletes the user's Supabase Auth sessions (and so their refresh tokens) and active-session slots; the website and the extension are signed out. The user can sign in again. If the database refuses to touch `auth.sessions`, the action reports `auth_sessions_denied`.
@@ -24,7 +24,64 @@ Account controls (`POST /api/admin/users/:id/actions`; reason required, explicit
   * The reset email sent from here works only with the recommended *Reset password* template in `docs/GO_LIVE.md` (`/auth/confirm?token_hash=…`). The server sends it without a browser, so a link built from Supabase's default template carries its tokens after `#`. The site cannot read those, and the link ends on "That sign-in link is invalid". "Forgot password" on the site works with either template.
 * Not on your own account. Against another admin only "lift suspension" and "confirm email" are allowed (remove them from `public.admins` first).
 
-Deliberately not available: deleting accounts (payments and orders block it, and deleting would erase the trial record and reopen a free trial), creating payments or marking orders as paid, editing subscriptions or trials, and granting X-account slots without a payment. To give Premium, use a gift.
+**Delete account** is on the same panel, with its own rules: see "Deleting an account" below.
+
+Deliberately not available: creating payments or marking orders as paid, editing subscriptions or trials, and granting X-account slots without a payment. To give Premium, use a gift.
+
+## Deleting an account
+Migration: `supabase/migrations/20261230120000_admin_delete_user.sql`. **Not applied to production yet** (written on
+2026-12-30; it needs the owner's go-ahead, see docs/SUPABASE_PRODUCTION.md). Until then the user page says that deleting
+accounts "is not switched on yet" and the API answers `503 not_installed`; everything else works as before.
+
+How: `/admin/users/:id`, Controls, **Delete account…**. Pick a reason (the user asked for it, duplicate account, spam or
+abuse), type the account's email address, press **Delete forever**. It cannot be undone. When a user asks, check that the
+request came from the account's own email address: anyone can write an email that names someone else's account.
+API: `POST /api/admin/users/:id/delete` with `{email, reason}`. The work is one database transaction
+(`admin_delete_user`): all of it happens, or nothing does. Never delete a user in the Supabase dashboard instead: that
+skips the checks and the clean-up below. (For an account with payments or checkouts the database refuses it anyway.)
+
+What must be done first. The page lists what still stands in the way, and the database refuses until it is done:
+* **A monthly or yearly card plan that still renews.** Cancel it in the Freemius dashboard, or ask the user to cancel it
+  under Card billing on their dashboard. Otherwise the card of someone without an account would be charged again. A plan
+  with a failed renewal counts until 30 days after its paid time ended, because Freemius tries again.
+* **An open withdrawal request.** Pay or reject it (Withdrawals tab).
+* **An open checkout or a crypto payment on its way.** An unused checkout closes after an hour; a stuck payment counts for
+  a day.
+* Your own account and other administrators can never be deleted here. Remove an administrator from `public.admins` first.
+
+Read before you confirm (the form warns about these, but does not refuse): an order marked as needing a refund (pay it back
+first: afterwards the order no longer shows whose it was), a referral balance that would be lost (Terms 7.13: ask the user
+to withdraw it first), a paid plan that ends without a refund, and a suspended account (after the deletion the same person
+can sign up again; to keep someone out, leave the account suspended).
+
+| Deleted | Kept |
+|---|---|
+| Sign-in, email address, sessions, Google link, half-finished sign-ins | Payments where money arrived, and their orders, for accounting: without the account and the email |
+| Profile, X username, country, newsletter choice | Commission, balance and payout records, for accounting. A payout record keeps its receiving address, transaction hash and what was typed when it was rejected |
+| Plan, trial, gifts and gifted or bought X account slots | The X username that used the free trial and its dates, without the account: it cannot start another trial and does not count as a new friend for a referral |
+| Linked X accounts and their whole history | The referral code, so nobody else can take it |
+| Checkouts and payment attempts that never brought money | Audit and history entries, with the old internal id but without typed reasons and email addresses |
+
+The deletion itself is in the audit log: who did it, when, one of the three reasons, and how many payments and orders were
+kept. It never names the person. In the lists, the payments, orders, gifts and requests of the account say "(deleted
+account)", and an invoice is billed to "(deleted account)".
+
+By hand, outside GrowX:
+* **Resend**: remove the address from the newsletter contacts.
+* **Freemius and NOWPayments** keep their own payment records, with the email the buyer gave them.
+* **Supabase backups**: the project is on the free plan, which has none. On a paid plan the daily backups still hold a
+  deleted account until they expire (7 days on Pro). A backup you restore brings deleted accounts back: delete them again.
+* **Supabase's auth audit log** (`auth.audit_log_entries`) is empty in this project. If you ever turn on writing it to the
+  database, its rows hold email addresses: add it to the function.
+* **Google Analytics** keeps the feature usage people chose to share. It holds a scrambled id, never an email.
+
+Afterwards:
+* The website and the extension are signed out: the next request finds no account. The same email can sign up again as a
+  new account. It sees nothing of the old one. The X usernames are free to link again.
+* A late refund or chargeback is still recorded on the kept payment, and takes back the commission somebody earned from it.
+* Two log events need a person: `freemius_deleted_account_renews` (a card plan of a deleted account is still running: cancel
+  it in Freemius) and `nowpayments_payment_needs_review` (crypto arrived for an order whose account is gone: send it back).
+  `admin_delete_user_failed` holds the database error code of a deletion that did not happen.
 
 ## Premium gifts and Early Bird (applied 2026-10-16)
 
@@ -85,7 +142,7 @@ Pages: `/admin/gifts` (give a gift), `/admin/gifts/history` (extend, revoke, his
 * `/admin/referrals`: stats ("Premium days given" counts the old program only), top referrers with fraud flags, a searchable referrals list with **Cancel** (reason required: reverses all of that friend's commission and takes back Premium days the referral brought under the old program from the referrer's remaining bonus), and the latest referral issues. Shows a notice while crypto runs in sandbox mode (sandbox payments never earn commission).
 * User page: a "Referrals and balance" panel (codes, referred by, friends, balance, ledger, withdrawals, bonus days and their history). The plan source reads "Bonus days" when bonus days are what keeps the account on Premium.
 * Audit log: withdrawal start, release, paid, reject and correct, and referral cancellations (`admin_log_action`).
-* Deletion: ledger, commission and payout records have no foreign keys and are kept. Before deleting an account, ask the user to withdraw an available balance of at least $10 and finish or reject any open request; a balance left on a deleted account is forfeited (Terms 7.13). Do not start payouts for suspended accounts.
+* Deletion: ledger, commission and payout records are kept. Ask the user to withdraw an available balance of at least $10 first: a balance left on a deleted account is forfeited (Terms 7.13). An open request blocks the deletion until it is paid or rejected ("Deleting an account" above). Do not start payouts for suspended accounts.
 
 ## Country (applied 2026-12-02)
 * Shown next to every user: the Users table, the overview's newest users, and the user page (with when it was last

@@ -135,8 +135,8 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "How do I delete my GrowX account?",
-        a: "Account deletion is not self-service yet. Email support from your account email to request it. Data inside the extension stays in your browser and is removed when you uninstall the extension.",
-        more: { href: "/privacy", label: "Privacy policy" },
+        a: `Email support from your account email and ask us to delete it. We then delete the account and its data for good, and your plan ends.${byCard("", " If your plan renews by card, cancel it first under Card billing on your dashboard.")} Payment records stay for accounting, without your email address. Data inside the extension stays in your browser and is removed when you uninstall the extension.`,
+        more: { href: "/privacy#delete-account", label: "What we delete and what we keep" },
       },
     ],
   },

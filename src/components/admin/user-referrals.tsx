@@ -16,6 +16,7 @@ import {
   withdrawalTone,
 } from "./referral-view";
 import { CancelReferral } from "./referrals-admin";
+import { UserLink } from "./user-link";
 import { Badge, Notice } from "@/components/ui/primitives";
 import { REFERRAL_MIGRATION } from "@/config/referrals";
 import type { AdminUserReferrals } from "@/lib/admin/referrals";
@@ -68,7 +69,7 @@ export function UserReferralsPanel({ load, userId, viewerId }: { load: UserRefer
             by ? (
               <span key="by" className="space-y-1">
                 <span className="block">
-                  <Link href={`/admin/users/${by.referrerId}`} className="text-accent-ink hover:underline">{by.email ?? by.referrerId}</Link> with <span className="font-mono">{by.code}</span>{" "}
+                  <UserLink id={by.referrerId} email={by.email} className="" /> with <span className="font-mono">{by.code}</span>{" "}
                   <Badge tone={referralTone(by.status)}>{REFERRAL_STATUS_LABELS[by.status] ?? by.status}</Badge>
                 </span>
                 <span className="block text-xs text-text-2">
@@ -109,7 +110,7 @@ export function UserReferralsPanel({ load, userId, viewerId }: { load: UserRefer
           {r.friends.map((f) => (
             <li key={f.userId} className="flex flex-wrap justify-between gap-2 py-2">
               <span>
-                <Link href={`/admin/users/${f.userId}`} className="font-semibold text-accent-ink hover:underline">{f.email ?? f.userId}</Link>{" "}
+                <UserLink id={f.userId} email={f.email} />{" "}
                 <Badge tone={referralTone(f.status)}>{REFERRAL_STATUS_LABELS[f.status] ?? f.status}</Badge>
               </span>
               <span className="text-text-2">

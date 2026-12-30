@@ -3,6 +3,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { readEarlyBirdStatus, type EarlyBirdStatus } from "@/lib/billing/early-bird";
 import { getBillable, isBillableId } from "@/lib/billing/catalog";
 import { INVOICE_STATUSES, invoiceNumber } from "@/lib/invoices";
+import { DELETED_ACCOUNT } from "./deletion";
+import { emailsFor } from "./emails";
 
 /** Admin-only reads (service role). Callers MUST have checked isAdmin() for the verified session user first. */
 
@@ -37,13 +39,6 @@ export interface AuditRow {
   createdAt: string;
 }
 
-async function emailsFor(admin: SupabaseClient, ids: (string | null | undefined)[]): Promise<Map<string, string>> {
-  const unique = [...new Set(ids.filter((x): x is string => !!x))];
-  if (!unique.length) return new Map();
-  const { data } = await admin.from("profiles").select("id, email").in("id", unique);
-  return new Map(((data ?? []) as { id: string; email: string | null }[]).map((r) => [r.id, r.email ?? r.id]));
-}
-
 export async function loadGifts(admin: SupabaseClient, now = Date.now()): Promise<{ gifts: GiftRow[]; audit: AuditRow[] }> {
   const [g, e] = await Promise.all([
     admin.from("premium_gifts").select("id, user_id, granted_by, duration, starts_at, expires_at, status, reason, revoked_at, revoked_by, revoke_reason, created_at").order("created_at", { ascending: false }).limit(200),
@@ -75,7 +70,7 @@ export async function loadGifts(admin: SupabaseClient, now = Date.now()): Promis
       id: x.id,
       action: x.action,
       admin: emails.get(x.admin_id) ?? x.admin_id,
-      recipient: emails.get(x.user_id) ?? x.user_id,
+      recipient: emails.get(x.user_id) ?? DELETED_ACCOUNT,
       duration: x.duration,
       prevExpiresAt: x.prev_expires_at,
       newExpiresAt: x.new_expires_at,
@@ -139,7 +134,7 @@ export async function loadSlotGifts(admin: SupabaseClient): Promise<{ gifts: Slo
       id: x.id,
       action: x.action,
       admin: emails.get(x.admin_id) ?? x.admin_id,
-      recipient: emails.get(x.user_id) ?? x.user_id,
+      recipient: emails.get(x.user_id) ?? DELETED_ACCOUNT,
       slots: x.slots,
       reason: x.reason,
       createdAt: x.created_at,
@@ -181,7 +176,7 @@ export async function loadEarlyBirdAdmin(admin: SupabaseClient): Promise<{ statu
   const events = (ev.data ?? []) as V[];
   const sl = (slots.data ?? []) as S[];
   const pays = sl.length
-    ? (((await admin.from("payments").select("id, user_id, amount_minor, status").in("id", sl.map((s) => s.payment_id))).data ?? []) as { id: string; user_id: string; amount_minor: number; status: string }[])
+    ? (((await admin.from("payments").select("id, user_id, amount_minor, status").in("id", sl.map((s) => s.payment_id))).data ?? []) as { id: string; user_id: string | null; amount_minor: number; status: string }[])
     : [];
   const payById = new Map(pays.map((p) => [p.id, p]));
   const emails = await emailsFor(admin, [...events.map((x) => x.admin_id), ...pays.map((p) => p.user_id)]);
@@ -203,7 +198,7 @@ export async function loadEarlyBirdAdmin(admin: SupabaseClient): Promise<{ statu
     })),
     sales: sl.map((s) => {
       const p = payById.get(s.payment_id);
-      return { slot: s.slot, claimedAt: s.claimed_at, buyer: p ? (emails.get(p.user_id) ?? null) : null, amountMinor: p?.amount_minor ?? null, paymentStatus: p?.status ?? null };
+      return { slot: s.slot, claimedAt: s.claimed_at, buyer: p ? (emails.get(p.user_id ?? "") ?? DELETED_ACCOUNT) : null, amountMinor: p?.amount_minor ?? null, paymentStatus: p?.status ?? null };
     }),
   };
 }
@@ -211,7 +206,7 @@ export async function loadEarlyBirdAdmin(admin: SupabaseClient): Promise<{ statu
 export interface InvoiceListRow {
   paymentId: string;
   number: string;
-  customer: string | null;
+  customer: string;
   product: string;
   amountMinor: number;
   refundedMinor: number;
@@ -224,12 +219,12 @@ export interface InvoiceListRow {
 export async function loadInvoices(admin: SupabaseClient, limit = 100): Promise<InvoiceListRow[]> {
   const { data, error } = await admin.from("payments").select("id, user_id, product, amount_minor, refunded_minor, currency, status, created_at").in("status", [...INVOICE_STATUSES]).neq("provider", "freemius").order("created_at", { ascending: false }).limit(limit);
   if (error) throw new Error(`invoice read failed: ${error.code ?? "unknown"}`);
-  const rows = (data ?? []) as { id: string; user_id: string; product: string; amount_minor: number; refunded_minor: number; currency: string; status: string; created_at: string }[];
+  const rows = (data ?? []) as { id: string; user_id: string | null; product: string; amount_minor: number; refunded_minor: number; currency: string; status: string; created_at: string }[];
   const emails = await emailsFor(admin, rows.map((r) => r.user_id));
   return rows.map((r) => ({
     paymentId: r.id,
     number: invoiceNumber(r.id, r.created_at),
-    customer: emails.get(r.user_id) ?? null,
+    customer: emails.get(r.user_id ?? "") ?? DELETED_ACCOUNT,
     product: isBillableId(r.product) ? getBillable(r.product).name : r.product,
     amountMinor: Number(r.amount_minor),
     refundedMinor: Number(r.refunded_minor ?? 0),

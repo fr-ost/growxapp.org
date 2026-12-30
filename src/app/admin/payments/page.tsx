@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdminHeader, fmtDate, fmtMoney } from "@/components/admin/admin-nav";
 import { FreemiusResyncButton } from "@/components/admin/freemius-resync-button";
+import { UserLink } from "@/components/admin/user-link";
 import { AppShell, Panel } from "@/components/app-shell";
 import { IconAlert, IconList, IconMail } from "@/components/icons";
 import { Badge, Notice } from "@/components/ui/primitives";
@@ -44,7 +45,7 @@ export default async function AdminPaymentsPage({ searchParams }: { searchParams
               <ul className="divide-y divide-border text-sm" aria-label="Refunds to make">
                 {data.refundRequired.map((o) => (
                   <li key={o.id} className="flex flex-wrap justify-between gap-2 py-2">
-                    <span><Link href={`/admin/users/${o.userId}`} className="font-semibold text-accent-ink hover:underline">{o.buyer}</Link> · {o.product} <Badge tone="warn">Refund required</Badge></span>
+                    <span><UserLink id={o.userId} email={o.buyer} /> · {o.product} <Badge tone="warn">Refund required</Badge>{o.userId ? null : ` · ${o.provider} ${o.providerRef}`}</span>
                     <span className="text-text-2">{fmtMoney(o.amountMinor, o.currency)} · {fmtDate(o.createdAt)}</span>
                   </li>
                 ))}
@@ -82,13 +83,13 @@ export default async function AdminPaymentsPage({ searchParams }: { searchParams
                   <tbody className="divide-y divide-border">
                     {data.payments.map((p) => (
                       <tr key={p.id}>
-                        <td className="py-2.5 pr-3"><Link href={`/admin/users/${p.userId}`} className="font-semibold text-accent-ink hover:underline">{p.buyer}</Link></td>
+                        <td className="py-2.5 pr-3"><UserLink id={p.userId} email={p.buyer} /></td>
                         <td className="py-2.5 pr-3">
                           {p.status === "succeeded" || p.status === "refunded" ? <a href={`/invoices/${p.id}`} className="hover:underline">{p.product}</a> : p.product}
                         </td>
                         <td className="py-2.5 pr-3">
                           {fmtMoney(p.amountMinor, p.currency)}{p.refundedMinor ? <span className="text-text-2"> (refunded {fmtMoney(p.refundedMinor, p.currency)})</span> : null}
-                          {p.provider === "freemius" && !p.amountMinor ? <FreemiusResyncButton paymentId={p.id} /> : null}
+                          {p.provider === "freemius" && !p.amountMinor && p.userId ? <FreemiusResyncButton paymentId={p.id} /> : null}
                         </td>
                         <td className="py-2.5 pr-3"><Badge tone={p.status === "succeeded" ? "ok" : p.status === "refunded" || p.status === "disputed" ? "warn" : "neutral"}>{p.status.replace("_", " ")}</Badge></td>
                         <td className="py-2.5 text-text-2">{fmtDate(p.createdAt)}</td>
@@ -112,7 +113,7 @@ export default async function AdminPaymentsPage({ searchParams }: { searchParams
                     <li key={i.paymentId} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5">
                       <span>
                         <a href={`/invoices/${i.paymentId}`} className="font-mono font-semibold text-accent hover:underline">{i.number}</a>{" "}
-                        <span className="text-text-2">· {i.customer ?? "?"} · {i.product}</span>
+                        <span className="text-text-2">· {i.customer} · {i.product}</span>
                       </span>
                       <span className="text-text-2">
                         {fmtMoney(i.amountMinor, i.currency)}{i.refundedMinor > 0 ? ` (refunded ${fmtMoney(i.refundedMinor, i.currency)})` : ""} · {i.status === "succeeded" ? "Paid" : i.status} · {fmtDate(i.createdAt)}
@@ -133,7 +134,7 @@ export default async function AdminPaymentsPage({ searchParams }: { searchParams
               <ul className="divide-y divide-border text-sm" aria-label="Open checkouts">
                 {data.openOrders.map((o) => (
                   <li key={o.id} className="flex flex-wrap justify-between gap-2 py-2">
-                    <span><Link href={`/admin/users/${o.userId}`} className="font-semibold text-accent-ink hover:underline">{o.buyer}</Link> · {o.product} · {o.status}</span>
+                    <span><UserLink id={o.userId} email={o.buyer} /> · {o.product} · {o.status}</span>
                     <span className="text-text-2">{fmtMoney(o.amountMinor, o.currency)} · {fmtDate(o.createdAt)}</span>
                   </li>
                 ))}

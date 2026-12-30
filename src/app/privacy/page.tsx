@@ -200,12 +200,31 @@ export default function PrivacyPage() {
       </p>
       <h2>Retention and your rights</h2>
       <p>
-        We keep account data while your account exists. Trial and payment records are kept as long as needed for fraud prevention, accounting and legal obligations (typically up to 7 years for payment records). Referral balance history and payout records are kept for accounting after account deletion. Depending on where you live you may have rights to access, correct or
-        delete your data. Account deletion is not yet self-service; contact us to request it. Trial and payment
-        records may be retained where needed for fraud prevention and accounting. You can remove GrowX&apos;s access to your
-        Google account at any time in your Google Account settings
+        We keep account data while your account exists. Payment, balance and payout records are kept as long as accounting and the law need them
+        (typically up to 7 years for payment records). Depending on where you live you may have rights to access, correct or delete your data. You
+        can remove GrowX&apos;s access to your Google account at any time in your Google Account settings
         (<a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>); your GrowX account stays, and you
         can still sign in with your email after setting a password.
+      </p>
+      <h2 id="delete-account">Deleting your account</h2>
+      <p>
+        To delete your account, email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> from the address on your account. We then
+        delete the account and its data from our database for good: your sign-in, email address, profile and country, your plan, trial and gifts,
+        and your linked X accounts and their history. We also take your address off the newsletter list. Your plan ends, and this cannot be undone.
+      </p>
+      <p>What we keep:</p>
+      <ul>
+        <li>Records of your payments and refunds, for accounting, without your email address.</li>
+        <li>
+          If you used the affiliate program: your commission, balance and payout records, for accounting (a payout record includes the receiving
+          address and transaction hash), and your referral code, so that nobody else can take it.
+        </li>
+        <li>The X username that used the free trial and the dates of that trial, no longer tied to an account, so that it cannot get a second one.</li>
+        <li>Log entries, for example that a gift was given or that the account was deleted. They name you only by an internal number.</li>
+      </ul>
+      <p>
+        The payment companies named above keep their own records of your payments. Usage data the extension sent is not deleted with the account; it
+        holds no email address and no X account.
       </p>
       <h2 id="cookies">Cookies</h2>
       <p>

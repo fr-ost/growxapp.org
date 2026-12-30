@@ -21,11 +21,11 @@ It also relies on `20261014000100_active_sessions.sql` (single active login), ap
 | Piece | Where |
 |---|---|
 | `x_account_bindings` (one row per link; `status active/released`) | migration. **Partial unique index on `normalized_username` where `status = 'active'`** enforces global uniqueness for every path (UI, extension, support, direct SQL) |
-| `x_account_binding_events` (append-only audit: linked / released / account_deleted, actor, reason) | migration; triggers refuse UPDATE/DELETE |
+| `x_account_binding_events` (append-only audit: linked / released / account_deleted, actor, reason) | migration; triggers refuse UPDATE/DELETE. One exception: `admin_delete_user` removes the rows of the account it deletes (docs/ADMIN.md, "Deleting an account") |
 | `account_slot_grants` (one row per paid slot order; unique per order and per payment) | migration; written only by `billing_apply` |
 | `register_x_account(user, username)` | service role only. Normalises, validates, takes a per-user advisory lock (concurrent requests cannot exceed capacity), checks capacity, inserts; a concurrent link of the same name by another account fails on the unique index and returns `taken` |
 | `support_change_x_account(binding, 'release'/'replace', 'support:<name>', reason, new_username)` | **no API role can execute it** (not anon, authenticated or service_role): only a project member in the Supabase SQL Editor |
-| Guard trigger | even a role with table privileges cannot insert/edit/delete bindings outside the two functions; a binding row disappears only when the whole account is deleted (audited) |
+| Guard trigger | even a role with table privileges cannot insert/edit/delete bindings outside the two functions; a binding row disappears only when the whole account is deleted, and its username is free to link again |
 | RLS | users can SELECT only their own bindings, events and grants; nobody can write through the API |
 | `GET/POST /api/x-accounts` | `src/app/api/x-accounts/route.ts` (cookie or extension Bearer, active-session check, CORS allowlist) |
 | `POST /api/x-accounts/slots/checkout` | `src/app/api/x-accounts/slots/checkout/route.ts` -> `src/lib/billing/invoice.ts` (shared with Premium checkout) |

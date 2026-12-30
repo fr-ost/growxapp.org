@@ -139,6 +139,10 @@ you decide to rotate it, regenerate it in the Freemius dashboard (Settings, API 
 - A `refund_required` order (early bird bought after the spots were gone, or a product/currency mismatch): refund it
   in the Freemius dashboard.
 - A deleted license keeps access already granted until a refund or chargeback is recorded.
+- A deleted GrowX account (docs/ADMIN.md, "Deleting an account"): its order and payment stay without an account, and the
+  sync answers `account_deleted`. Refunds and chargebacks are still recorded and commission is still taken back; nothing is
+  granted or credited. `freemius_deleted_account_renews` in the logs means that its card plan is still running: cancel it
+  in Freemius, because someone without an account is being charged.
 
 ## Where the code lives
 

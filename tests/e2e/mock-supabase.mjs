@@ -106,7 +106,8 @@ const banned = (u) => !!u.banned_until && new Date(u.banned_until).getTime() > D
 const adminIds = new Set([ADMIN_USER.id]);
 // One confirmed early-bird payment of the admin account (for invoices).
 const INVOICE_PAYMENT_ID = "eeeeeeee-0000-4000-8000-000000000001";
-const mockPayments = [{ id: INVOICE_PAYMENT_ID, user_id: ADMIN_USER.id, provider: "nowpayments", provider_payment_id: "5599001", product: "PRO_LIFETIME_EARLY", amount_minor: 2999, currency: "USD", status: "succeeded", refunded_minor: 0, asset: "bnbbsc", order_id: null, created_at: "2026-10-18T15:50:00Z", updated_at: "2026-10-18T15:51:00Z" }];
+const mockPayments = [{ id: INVOICE_PAYMENT_ID, user_id: ADMIN_USER.id, provider: "nowpayments", provider_payment_id: "5599001", product: "PRO_LIFETIME_EARLY", amount_minor: 2999, currency: "USD", status: "succeeded", refunded_minor: 0, asset: "bnbbsc", order_id: null, created_at: "2026-10-18T15:50:00Z", updated_at: "2026-10-18T15:51:00Z" },
+  { id: "eeeeeeee-0000-4000-8000-000000000002", user_id: SUPPORT_TARGET.id, provider: "nowpayments", provider_payment_id: "5599002", product: "PRO_MONTHLY", amount_minor: 499, currency: "USD", status: "refunded", refunded_minor: 499, asset: "bnbbsc", order_id: null, created_at: "2026-10-02T09:00:00Z", updated_at: "2026-10-03T09:00:00Z" }]; // kept without its buyer once the account is deleted
 const paymentsFor = (url, userId) => { const id = (url.searchParams.get("id") || "").replace("eq.", ""); return mockPayments.filter((p) => (!userId || p.user_id === userId) && (!id || p.id === id)); };
 const gifts = []; const giftEvents = []; const ebEvents = [];
 // public.account_slot_gifts + events: extra X account slots gifted by an admin (capacity = 2 + active gifts here).
@@ -147,6 +148,22 @@ const adminRpc = {
     let m = 0; for (const k of [...active.keys()]) if (k.startsWith(p_user)) { active.delete(k); m++; }
     adminActions.unshift({ id: adminActions.length + 1, admin_id: p_admin, target_user_id: p_user, action: "revoke_sessions", reason: p_reason, details: { auth_sessions: n, active_slots: m }, created_at: new Date().toISOString() });
     return { status: "ok", sessions: n };
+  },
+  admin_delete_check: ({ p_admin, p_user }) => userById(p_user)
+    ? { status: "ok", blocks: [p_user === p_admin ? "self" : adminIds.has(p_user) ? "target_is_admin" : null, withdrawals.some((w) => w.user_id === p_user && ["pending", "processing"].includes(w.status)) ? "payout_open" : null].filter(Boolean) }
+    : { status: "user_not_found" },
+  admin_delete_user: ({ p_admin, p_user, p_email, p_reason }) => {
+    const check = adminRpc.admin_delete_check({ p_admin, p_user });
+    if (check.status !== "ok") return check;
+    if (check.blocks.length) return { status: "blocked", blocks: check.blocks };
+    if (String(p_email).trim().toLowerCase() !== emailOf(p_user)) return { status: "email_mismatch" };
+    users.delete(emailOf(p_user)); trials.delete(p_user);
+    for (const [id, uid] of [...sessions]) if (uid === p_user) revokeSession(id);
+    for (const [k, b] of [...xbindings]) if (b.user_id === p_user) xbindings.delete(k);
+    for (const pay of mockPayments) if (pay.user_id === p_user) pay.user_id = null;
+    for (const a of adminActions) if (a.target_user_id === p_user) a.reason = null;
+    logAdmin(p_admin, p_user, "delete_account", p_reason, {});
+    return { status: "deleted" };
   },
   admin_log_action: ({ p_admin, p_target, p_action, p_reason, p_details }) => {
     adminActions.unshift({ id: adminActions.length + 1, admin_id: p_admin, target_user_id: p_target, action: p_action, reason: p_reason, details: p_details ?? {}, created_at: new Date().toISOString() });
@@ -766,7 +783,7 @@ http.createServer(async (req, res) => {
     if (table === "premium_extensions") return send(res, 200, extensions.has(eqId) ? [{ user_id: eqId, ...extensions.get(eqId) }] : []);
     if (table === "active_sessions") return send(res, 200, [...active].filter(([k]) => k.startsWith(eqId)).map(([k]) => ({ slot: k.split(":")[1], activated_at: new Date().toISOString() })));
     if (table === "payments") return send(res, 200, paymentsFor(url, eqId || null));
-    if (table === "profiles") { const ids = (url.searchParams.get("id") || "").replace(/^eq\./, "").replace(/^in\.\(|\)$/g, "").split(",").filter(Boolean); return send(res, 200, ids.map((id) => ({ id, email: emailOf(id) }))); }
+    if (table === "profiles") { const ids = (url.searchParams.get("id") || "").replace(/^eq\./, "").replace(/^in\.\(|\)$/g, "").split(",").filter(Boolean); return send(res, 200, ids.filter(userById).map((id) => ({ id, email: emailOf(id) }))); }
     return send(res, 200, []); // health-check probes and empty tables
   }
   if (!u) return send(res, 401, { code: "PGRST301", message: "JWT required" });

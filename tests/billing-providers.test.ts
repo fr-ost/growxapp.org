@@ -228,6 +228,16 @@ describe("NOWPayments IPN handler", () => {
     expect(err.mock.calls.map((c) => String(c[0])).join()).toContain("nowpayments_payment_needs_review");
     err.mockRestore();
   });
+  it("funds for an order that no longer exists (its account was deleted) are flagged for manual review", async () => {
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    const flagged = () => err.mock.calls.map((c) => String(c[0])).filter((l) => l.includes("nowpayments_payment_needs_review")).length;
+    const r = await handleNowPaymentsIpn(raw, nsig(payload), { admin: fakeAdmin("unlinked").admin, env: ENV, fetchPayment: apiPayment });
+    expect([r.status, flagged()]).toEqual([200, 1]);
+    const waiting = ipn({ payment_status: "waiting", actually_paid: 0 });
+    await handleNowPaymentsIpn(JSON.stringify(waiting), nsig(waiting), { admin: fakeAdmin("unlinked").admin, env: ENV, fetchPayment: () => Promise.resolve(waiting as never) });
+    expect(flagged()).toBe(1); // nothing was sent: nothing to review
+    err.mockRestore();
+  });
   it("fulfilled / refund_required orders are never re-bound; expired ones can be (late payment)", async () => {
     for (const status of ["fulfilled", "refund_required", "canceled"]) {
       const f = fakeAdmin("applied", null, { order: { provider_ref: null, status } });

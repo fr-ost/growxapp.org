@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PrintButton } from "@/components/print-button";
 import { LinkButton } from "@/components/ui/button";
 import { isAdmin } from "@/lib/admin/auth";
+import { DELETED_ACCOUNT } from "@/lib/admin/deletion";
 import { SELLER, loadInvoice, money, type Invoice } from "@/lib/invoices";
 import { pageMetadata } from "@/lib/seo";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -30,8 +31,8 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
   if (!inv && (await isAdmin(user.id))) {
     const admin = createAdminClient();
     const { data: p } = await admin.from("payments").select("user_id").eq("id", id).maybeSingle();
-    const uid = (p as { user_id?: string } | null)?.user_id;
-    const email = uid ? ((await admin.from("profiles").select("email").eq("id", uid).maybeSingle()).data as { email?: string } | null)?.email ?? null : null;
+    const uid = (p as { user_id: string | null } | null)?.user_id;
+    const email = uid ? ((await admin.from("profiles").select("email").eq("id", uid).maybeSingle()).data as { email?: string } | null)?.email ?? null : DELETED_ACCOUNT;
     inv = await loadInvoice(admin, id, email);
   }
   if (!inv) notFound();

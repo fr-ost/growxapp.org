@@ -70,8 +70,11 @@ export default function ContactPage() {
           ) : null}
           <div className="reveal">
             <Notice tone="info" title="Account deletion">
-              To delete your account and data, email us from the address on your account. Trial and payment records may be
-              kept where needed to prevent abuse and for accounting.
+              To delete your account and its data for good, email us from the address on your account. Payment records stay for accounting, without
+              your email address.{" "}
+              <a href="/privacy#delete-account" className="font-semibold underline underline-offset-4">
+                What we delete and what we keep
+              </a>
             </Notice>
           </div>
         </Container>

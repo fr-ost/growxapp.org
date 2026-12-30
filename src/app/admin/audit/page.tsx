@@ -68,7 +68,7 @@ export default async function AdminAuditPage() {
   return (
     <AppShell email={user.email} admin active="/admin">
       <AdminHeader title="Audit log" current="/admin/audit">
-        Every change an administrator made, newest first. These records cannot be edited or deleted.
+        Every change an administrator made, newest first. Records cannot be edited or removed. Only deleting an account takes out what was typed about that person.
       </AdminHeader>
       <Panel title="All admin changes" icon={<IconShield size={17} />}>
         {failed ? <div className="mb-4"><Notice tone="warn">Part of the log could not be loaded, so some entries may be missing.</Notice></div> : null}

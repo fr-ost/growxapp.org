@@ -73,6 +73,14 @@ describe("admin Freemius re-sync", () => {
     expect(sync).not.toHaveBeenCalled();
   });
 
+  it("a payment whose account was deleted cannot be re-synced", async () => {
+    payment = { ...payment!, user_id: null };
+    const res = await call({ paymentId: PAY });
+    expect([res.status, (await res.json()).error.code]).toEqual([409, "account_deleted"]);
+    expect(sync).not.toHaveBeenCalled();
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
   it("re-syncs the payment's license from Freemius, audits before and after, and answers the new amount", async () => {
     const res = await call({ paymentId: PAY });
     expect(res.status).toBe(200);

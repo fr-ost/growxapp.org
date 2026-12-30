@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { AdminNav, fmtDate, fmtMoney } from "@/components/admin/admin-nav";
 import { Country } from "@/components/admin/country";
+import { DeleteAccount } from "@/components/admin/delete-account";
 import { GiftList, type GiftView } from "@/components/admin/gifts-admin";
 import { isReferralAdminAction, referralActionText } from "@/components/admin/referral-view";
 import { UserReferralsPanel, type UserReferralsLoad } from "@/components/admin/user-referrals";
@@ -13,7 +14,8 @@ import { AppShell, Panel } from "@/components/app-shell";
 import { IconAt, IconGift, IconLock, IconMail, IconShield, IconUser, IconUsers } from "@/components/icons";
 import { Badge, Notice } from "@/components/ui/primitives";
 import { isAdmin } from "@/lib/admin/auth";
-import { isSuspended, loadUserDetail } from "@/lib/admin/console";
+import { isSuspended, loadDeletionCheck, loadUserDetail } from "@/lib/admin/console";
+import { deletionWarnings } from "@/lib/admin/deletion";
 import { AdminRpcError, adminUserReferrals } from "@/lib/admin/referrals";
 import { pageMetadata } from "@/lib/seo";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -55,7 +57,7 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const admin = createAdminClient();
-  const [u, referrals] = await Promise.all([loadUserDetail(admin, id).catch(() => null), loadReferrals(admin, viewer.id, id)]);
+  const [u, referrals, deletion] = await Promise.all([loadUserDetail(admin, id).catch(() => null), loadReferrals(admin, viewer.id, id), loadDeletionCheck(admin, viewer.id, id)]);
   if (!u) notFound();
 
   const suspended = isSuspended(u.bannedUntil);
@@ -114,6 +116,19 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
 
       <Panel title="Controls" icon={<IconShield size={17} />}>
         <UserActions userId={u.id} email={u.email} suspended={suspended} emailConfirmed={!!u.emailConfirmedAt} isSelf={u.id === viewer.id} isAdmin={u.isAdmin} />
+        {u.id !== viewer.id ? (
+          <DeleteAccount
+            userId={u.id}
+            email={u.email}
+            check={deletion}
+            warnings={deletionWarnings({
+              refundsDue: u.orders.filter((o) => o.status === "refund_required").length,
+              balance: referrals.status === "ok" && referrals.data ? referrals.data.balance : null,
+              paidPlan: ent?.isPremium && ent.source === "subscription" ? PLAN_NAMES[ent.plan] ?? ent.plan : null,
+              suspended,
+            })}
+          />
+        ) : null}
       </Panel>
 
       <Panel title="Plan and access" icon={<IconLock size={17} />}>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdminHeader, fmtDate } from "@/components/admin/admin-nav";
 import { GiftList, SlotGiftList } from "@/components/admin/gifts-admin";
+import { UserLink } from "@/components/admin/user-link";
 import { AppShell, Panel } from "@/components/app-shell";
 import { IconClock } from "@/components/icons";
 import { LinkButton } from "@/components/ui/button";
@@ -123,7 +124,7 @@ export default async function AdminGiftHistoryPage({ searchParams }: { searchPar
                 <li key={e.key} className="space-y-0.5 py-3 text-sm" data-testid="revoked-row">
                   <p className="font-semibold">
                     <Badge tone="neutral">{e.kind}</Badge>{" "}
-                    <Link href={`/admin/users/${e.userId}`} className="text-accent-ink hover:underline">{e.recipient ?? "(deleted account)"}</Link> · {e.what}
+                    <UserLink id={e.userId} email={e.recipient} className="" /> · {e.what}
                   </p>
                   <p className="text-text-2">Revoked {fmtDate(e.revokedAt)} by {e.revokedBy ?? "?"}{e.revokeReason ? ` (${e.revokeReason})` : ""}</p>
                   <p className="text-muted">Granted {fmtDate(e.grantedAt)} by {e.grantedBy ?? "?"}{e.reason ? ` · Reason: ${e.reason}` : ""}</p>

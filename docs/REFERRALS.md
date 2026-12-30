@@ -13,6 +13,8 @@ Migration for it: `supabase/migrations/20261224032650_affiliate_commission_only.
 re-created; its header lists them). **Applied to production on 2026-12-24**, right after the website went live: 10
 existing referrals (4 verified, 6 pending) keep `reward_days_promised = 7`; trials, bonus days, history and balances were
 the same before and after. The website works with both versions of the functions.
+`20261230120000_admin_delete_user.sql` (docs/ADMIN.md, "Deleting an account") re-creates `referral_verify` once more, with
+one comparison changed: start from that version when you change it again.
 
 The design and the contract every part of the referral program follows: database, server, dashboard, admin, copy
 and tests. Five implementers (DB, lib/server, UI, admin, copy) and an E2E agent build from this file in parallel, so
@@ -86,8 +88,9 @@ GrowX and takes the commission back when they are not. A referral is verified wh
 1. The friend's email is confirmed.
 2. The friend's FIRST linked X account (earliest `x_account_bindings` row of any status with `linked_by = 'self'`) is
    new to GrowX: no `x_account_binding_events` row with `action = 'linked'` for that `normalized_username` whose
-   `user_id` differs from the friend's (deleted accounts included; the friend's own release and re-link does NOT
-   count), and no `trials.x_username_normalized` row of another account.
+   `user_id` differs from the friend's (the friend's own release and re-link does NOT count), and no
+   `trials.x_username_normalized` row of another account. Deleting an account removes its link history, so of a deleted
+   account only the X username that used the free trial still counts here (docs/ADMIN.md, "Deleting an account").
 3. Timing rule: verification runs only on calls that carry a Bearer token: right after `POST /api/x-accounts`
    returns linked or already_linked, and on `GET /api/entitlement` when the account has at least one linked X
    account. In practice the extension links the X account when the autopilot starts for the first time.
@@ -180,10 +183,11 @@ and later purchases earn nothing. X account age is not checked (the server has n
   With one paying friend the referrer can still infer that a purchase happened; the disclosure says so.
 
 ### 1.11 Account deletion, suspension, program end (defaults; owner to confirm, section 10)
-- Deletion (by request, as today): ledger, commission, reversal and withdrawal rows have no foreign keys and are kept
-  for accounting. A balance left on a deleted account is forfeited; support asks the user to withdraw an available
-  balance of at least $10 first, and finishes or rejects an open request before deleting. A deleted referrer's
-  friends keep their referral row (status unchanged) but nobody earns from it any more.
+- Deletion (by an administrator, on request: docs/ADMIN.md, "Deleting an account"): ledger, commission, reversal and
+  withdrawal rows have no foreign keys and are kept for accounting. A balance left on a deleted account is forfeited;
+  support asks the user to withdraw an available balance of at least $10 first. An open request blocks the deletion until
+  it is paid or rejected. A deleted referrer's friends keep their referral row (status unchanged) but nobody earns from it
+  any more. A deleted friend's referral row goes with the account; commission already earned from that friend stays.
 - Suspension (admin suspend, `auth.users.banned_until`): the user cannot sign in, so no requests or purchases; admins
   see a `suspended` flag and do not start payouts. A balance canceled for abuse is not paid.
 - Program end: announced at least 30 days ahead on the Terms page; pending commission still becomes available and

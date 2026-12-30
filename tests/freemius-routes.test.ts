@@ -137,6 +137,9 @@ describe("POST /api/billing/card/confirm", () => {
     sync.mockResolvedValue({ status: "ok", orderId: "ord-9", userId: "someone-else" });
     r = await confirm.POST(post("/api/billing/card/confirm", { licenseId: 900 }));
     expect([r.status, await r.json()]).toEqual([202, { status: "pending" }]);
+    sync.mockResolvedValue({ status: "account_deleted", licenseId: "900" }); // somebody else's: not told either
+    r = await confirm.POST(post("/api/billing/card/confirm", { licenseId: 900 }));
+    expect([r.status, await r.json()]).toEqual([202, { status: "pending" }]);
   });
   it("rejects anything but a numeric license id; a failed sync is a 502", async () => {
     for (const b of [{ licenseId: "abc" }, { licenseId: "1", userId: "x" }, {}]) expect((await confirm.POST(post("/api/billing/card/confirm", b))).status).toBe(400);

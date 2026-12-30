@@ -16,7 +16,7 @@ import { requireUser } from "@/lib/supabase/require-user";
 export const metadata = pageMetadata({ title: "Admin: users", description: "GrowX administration.", path: "/admin/users", noindex: true });
 export const dynamic = "force-dynamic";
 
-type SP = Promise<{ q?: string; filter?: string; page?: string }>;
+type SP = Promise<{ q?: string; filter?: string; page?: string; deleted?: string }>;
 
 /** User directory: search by email, user id or linked X username; filter by plan and state; newest first. */
 export default async function AdminUsersPage({ searchParams }: { searchParams: SP }) {
@@ -44,6 +44,12 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: S
       <AdminHeader title="Users" current="/admin/users">
         Search by email, user id or X username. Open a user for their plan, payments, gifts, X accounts and controls.
       </AdminHeader>
+
+      {sp.deleted === "1" ? (
+        <Notice tone="success">
+          The account and its data were deleted forever. The deletion is in the <Link href="/admin/audit" className="font-semibold underline">audit log</Link>.
+        </Notice>
+      ) : null}
 
       <Panel title="Find users" icon={<IconUsers size={17} />}>
         <form method="get" action="/admin/users" className="flex flex-col gap-2 sm:flex-row" role="search">

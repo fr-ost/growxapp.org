@@ -17,7 +17,7 @@
 3. **Rate limiting** on `/api/entitlement`, `/login`, `/signup` (Vercel Firewall or an edge limiter). Not implemented.
 4. **Content-Security-Policy**: a production CSP is set in `next.config.ts` (`script-src 'self' 'unsafe-inline'`). A nonce-based CSP would be stricter but makes every page dynamic; revisit.
 5. Password reset is implemented (`/forgot-password`, `/reset-password`): add `https://www.growxapp.org/**` to Supabase Redirect URLs and use the token-hash email templates in GO_LIVE.md. Email-change handling is not built.
-6. Decide account deletion/data export procedure (GDPR/CCPA); privacy policy and terms need legal review.
+6. Account deletion: by an administrator, on request (docs/ADMIN.md, "Deleting an account"). Still open: a data export procedure (GDPR/CCPA) and a legal review of the privacy policy and terms.
 7. Trial abuse is only mitigated: self-reported usernames and throwaway emails can't be fully prevented. Consider CAPTCHA, disposable-email blocking, or IP/device signals; review privacy implications first.
 8. Payments: implemented (see `BILLING.md`): signatures verified on the raw body, idempotent atomic processing, server-owned prices, secrets only in env. Still to do: sandbox end-to-end run, rate limits on `/api/billing/*` and webhook paths, reconcile job for stuck orders, tax/refund policy, live-mode approval.
 9. Dependency audit (`npm audit`), Dependabot/Renovate, and secret scanning in CI.

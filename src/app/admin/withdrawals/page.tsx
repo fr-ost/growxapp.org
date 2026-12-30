@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { AdminHeader, fmtDate } from "@/components/admin/admin-nav";
 import { FlagBadges, WITHDRAWAL_STATUS_LABELS, explorerUrl, networkLabel, shortAddress, usd, withdrawalTone } from "@/components/admin/referral-view";
 import { WithdrawalActions, WithdrawalFlash, type WithdrawalActionView } from "@/components/admin/referrals-admin";
+import { UserLink } from "@/components/admin/user-link";
 import { AppShell, Panel } from "@/components/app-shell";
 import { IconSend } from "@/components/icons";
 import { Badge, Notice } from "@/components/ui/primitives";
@@ -167,7 +168,7 @@ function WithdrawalRow({ w, viewerId }: { w: AdminWithdrawalRow; viewerId: strin
     <tbody className="border-b border-border" data-testid="withdrawal-row" data-status={w.status}>
       <tr>
         <td className="py-2.5 pr-3">
-          <Link href={`/admin/users/${w.userId}`} className="font-semibold text-accent-ink hover:underline">{w.email ?? w.userId}</Link>
+          <UserLink id={w.userId} email={w.email} />
           <span className="block text-xs text-text-2">Available {usd(w.availableMinor)}</span>
         </td>
         <td className="py-2.5 pr-3 font-semibold tabular-nums">{usd(w.amountMinor)}</td>

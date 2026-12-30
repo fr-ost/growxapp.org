@@ -11,7 +11,7 @@ import { fetchFreemiusPayments, freemiusTime, type FreemiusPayment } from "./pay
 /** What syncing one Freemius license did. Never contains keys or personal data beyond ids. */
 export type LicenseSync =
   | { status: "ok"; licenseId: string; orderId: string; userId: string; product: BillableId; results: Record<string, string> }
-  | { status: "not_found" | "unmapped_plan" | "sandbox_ignored" | "user_not_found" | "conflict" | "invalid_request"; licenseId: string };
+  | { status: "not_found" | "unmapped_plan" | "sandbox_ignored" | "user_not_found" | "conflict" | "invalid_request" | "account_deleted"; licenseId: string };
 
 const RECURRING = new Set<BillableId>(["PRO_MONTHLY", "PRO_YEARLY"]);
 const REVERSALS: Record<string, "refund" | "chargeback"> = { refund: "refund", chargeback: "chargeback", lost_dispute: "chargeback" };
@@ -50,6 +50,8 @@ export function firstLicenseCharge(payments: FreemiusPayment[], licenseId: strin
  *   4. one 'adjustment' per refund or chargeback Freemius recorded on the license (revokes access);
  *   5. referral commission: every live charge (type payment) and every refund or chargeback of one is recorded
  *      (referral_freemius_charge / referral_freemius_reversal; idempotent, never fails the sync).
+ * A license whose account was deleted (docs/ADMIN.md) keeps its order without an account: only step 4 and the referral
+ * reversals still run, so the books stay right; nothing is granted or credited, and the answer is 'account_deleted'.
  * A sandbox license (test card) counts only while the site itself is in sandbox mode; a live purchase always counts.
  * Fetching the license's payments from Freemius fails the sync when Freemius does not answer properly (the webhook then
  * answers 500 and Freemius retries), so a refund that revokes access is never silently skipped. That is the default
@@ -93,8 +95,8 @@ export async function syncFreemiusLicense(admin: SupabaseClient, licenseIdIn: st
     p_currency: "USD",
   });
   if (error) throw new Error(`freemius_bind_order failed: ${error.code ?? "unknown"}`);
-  const b = bound as { status: string; code?: string; order_id?: string; user_id?: string };
-  if (b.status !== "ok" || !b.order_id || !b.user_id) {
+  const b = bound as { status: string; code?: string; order_id?: string; user_id?: string | null };
+  if (b.status !== "ok" || !b.order_id) {
     const code = (b.code ?? "invalid_request") as "user_not_found" | "conflict" | "invalid_request";
     console.error(JSON.stringify({ event: "freemius_bind_failed", license_id: licenseId, code }));
     return { status: code, licenseId };
@@ -114,6 +116,18 @@ export async function syncFreemiusLicense(admin: SupabaseClient, licenseIdIn: st
   } catch (e) {
     paymentsError = e;
   }
+  const ofLicense = (payments ?? []).filter((p) => String(p.license_id ?? "") === licenseId);
+
+  if (!b.user_id) {
+    // An administrator can only delete an account whose card plan no longer renews. If one runs on after all, someone
+    // without an account is being charged: cancel it in Freemius.
+    if (recurring && !purchase.canceled && (purchase.expiration?.getTime() ?? 0) > Date.now()) console.error(JSON.stringify({ event: "freemius_deleted_account_renews", license_id: licenseId }));
+    if (!payments && strictPayments) throw paymentsError;
+    await recordReversals(admin, licenseId, recurring, ofLicense, results);
+    log("freemius_license_synced", { license_id: licenseId, product, order_id: b.order_id, account_deleted: true, results });
+    return { status: "account_deleted", licenseId };
+  }
+
   const charge = !recurring && payments ? firstLicenseCharge(payments, licenseId, { sandbox: sandboxLicense, currency }) : null;
   const amountMinor = charge ? toMinor(charge.gross) : toMinor(purchase.initialAmount);
 
@@ -166,8 +180,6 @@ export async function syncFreemiusLicense(admin: SupabaseClient, licenseIdIn: st
   // Only fills a 0: never lowers or overwrites an amount. Never fails the sync.
   if (charge) results.amount = await fillPaymentAmount(admin, licenseId, toMinor(charge.gross), currency);
 
-  const ofLicense = payments.filter((p) => String(p.license_id ?? "") === licenseId);
-
   // Referral commission on every live charge (first payment, renewals, upgrades). Charges before reversals.
   for (const p of ofLicense) {
     const chargedAt = freemiusTime(p.created);
@@ -181,7 +193,14 @@ export async function syncFreemiusLicense(admin: SupabaseClient, licenseIdIn: st
     });
   }
 
-  // Refunds and chargebacks recorded at Freemius for this license (refunds may arrive without any license event).
+  await recordReversals(admin, licenseId, recurring, ofLicense, results);
+
+  log("freemius_license_synced", { license_id: licenseId, product, order_id: b.order_id, results });
+  return { status: "ok", licenseId, orderId: b.order_id, userId: b.user_id, product, results };
+}
+
+/** Refunds and chargebacks recorded at Freemius for this license (refunds may arrive without any license event). */
+async function recordReversals(admin: SupabaseClient, licenseId: string, recurring: boolean, ofLicense: FreemiusPayment[], results: Record<string, string>): Promise<void> {
   for (const p of ofLicense) {
     const action = p.type ? REVERSALS[p.type] : undefined;
     if (!action || !p.id) continue;
@@ -210,9 +229,6 @@ export async function syncFreemiusLicense(admin: SupabaseClient, licenseIdIn: st
       kind: action,
     });
   }
-
-  log("freemius_license_synced", { license_id: licenseId, product, order_id: b.order_id, results });
-  return { status: "ok", licenseId, orderId: b.order_id, userId: b.user_id, product, results };
 }
 
 async function fillPaymentAmount(admin: SupabaseClient, licenseId: string, amountMinor: number, currency: string): Promise<string> {

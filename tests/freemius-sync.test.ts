@@ -230,6 +230,45 @@ describe("syncFreemiusLicense", () => {
   });
 });
 
+describe("a license whose account was deleted (the order is kept without an account)", () => {
+  const detached = { status: "ok", order_id: "ord-1", user_id: null, bound: "existing" };
+  const refunded = [
+    { id: "p1", license_id: "900", type: "payment", gross: 59.99, currency: "usd", created: "2026-12-02 10:00:05" },
+    { id: "r1", license_id: "900", type: "refund", gross: -59.99, currency: "usd", bound_payment_id: "p1", created: "2026-12-03 10:00:00" },
+  ];
+
+  it("grants and records nothing new, but still books a refund and takes back its commission", async () => {
+    payments = refunded;
+    const { admin, calls, effects } = fakeAdmin(detached);
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(await syncFreemiusLicense(admin, "900")).toEqual({ status: "account_deleted", licenseId: "900" });
+    expect(effects().map((e) => [e.p_event_id, (e.p_effect as { kind: string }).kind])).toEqual([["fs:900:adj:r1", "adjustment"]]);
+    expect(calls.map((c) => c[0])).toEqual(["freemius_bind_order", "billing_apply", "referral_freemius_reversal"]);
+    expect(error).not.toHaveBeenCalled(); // an expected state, not a failure
+    error.mockRestore();
+  });
+
+  it("a subscription never gets a plan again; one that still renews is reported, because Freemius keeps charging the card", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const monthly = (canceled: boolean, days: number) => purchase({ planId: "83159", pricingId: "125961", initialAmount: 2.99, currency: "usd", expiration: new Date(Date.now() + days * 86_400_000), canceled, subscriptionId: "s1" });
+    for (const [canceled, days, reports] of [[true, 1, 0], [false, -1, 0], [false, 1, 1]] as const) {
+      error.mockClear();
+      sdk.purchase.retrievePurchase.mockResolvedValue(monthly(canceled, days));
+      const { admin, effects } = fakeAdmin(detached);
+      expect((await syncFreemiusLicense(admin, "900")).status).toBe("account_deleted");
+      expect(effects()).toHaveLength(0);
+      expect(error.mock.calls.map((c) => String(c[0]))).toEqual(Array(reports).fill(JSON.stringify({ event: "freemius_deleted_account_renews", license_id: "900" })));
+    }
+    error.mockRestore();
+  });
+
+  it("a payments list that does not load is retried for webhooks, like for any other license", async () => {
+    paymentsStatus = 500;
+    await expect(syncFreemiusLicense(fakeAdmin(detached).admin, "900")).rejects.toThrow(/freemius_payments_failed/);
+    expect(await syncFreemiusLicense(fakeAdmin(detached).admin, "900", { strictPayments: false })).toEqual({ status: "account_deleted", licenseId: "900" });
+  });
+});
+
 describe("Freemius payments: paging, errors and referral commission", () => {
   const referralCalls = (calls: Call[]) => calls.filter((c) => c[0].startsWith("referral_"));
 

@@ -89,8 +89,9 @@ export async function handleNowPaymentsIpn(
   const effect = mapNowPayment({ ...payment, order_id: orderId }, product, { sandbox: cfg.environment === "sandbox" });
   const result = await applyBillingEffect(deps.admin, "nowpayments", nowEventId(payment), `payment.${String(payment.payment_status)}`, payment.updated_at ?? null, effect);
   log("nowpayments_ipn_processed", { payment_id: paymentId, status: payment.payment_status, result });
-  if (moneyMoved && result.startsWith("rejected:")) {
-    // Funds arrived but cannot be applied automatically (e.g. a customer paid twice on one invoice). Needs a manual refund/review.
+  if (moneyMoved && (result.startsWith("rejected:") || result === "unlinked")) {
+    // Funds arrived but cannot be applied automatically (e.g. a customer paid twice on one invoice, or the account was
+    // deleted: 'unlinked'). Needs a manual refund/review.
     console.error(JSON.stringify({ event: "nowpayments_payment_needs_review", payment_id: paymentId, order_id: orderId ?? null, status: payment.payment_status, result }));
   }
   return { status: 200, body: { ok: true, result } };

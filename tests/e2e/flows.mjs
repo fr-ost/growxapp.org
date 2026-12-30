@@ -1161,6 +1161,38 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("admin console: audit log merges account, gift, slot gift, X-account and early-bird changes", /Suspended/.test(audit) && /support-target@example\.com/.test(audit) && /Gift/.test(audit) && /Slot gift/.test(audit) && /3 extra X account slots/.test(audit) && /X account/.test(audit) && /Early bird/.test(audit), audit.replace(/\s+/g, " ").slice(0, 300));
   await ap.goto(BASE + "/admin/payments");
   ok("admin console: payments page lists payments with buyers", /admin@example\.com/.test(await ap.locator("[data-testid=payments-table]").innerText()));
+
+  // ---- deleting an account for good: the typed email, then what is left of it
+  const dctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
+  const dp = await signIn(dctx, "support-target@example.com");
+  await ap.goto(userUrl);
+  const del = ap.locator("[data-testid=delete-account]");
+  await del.getByRole("button", { name: "Delete account…" }).click();
+  const forever = del.getByRole("button", { name: "Delete forever" });
+  const untyped = await forever.isDisabled();
+  await del.getByRole("textbox").fill("admin@example.com");
+  const wrong = await forever.isDisabled();
+  await del.getByRole("textbox").fill("Support-Target@example.com");
+  await forever.click();
+  await ap.waitForURL("**/admin/users?deleted=1", { timeout: 10000 });
+  ok("delete account: only with the account's email typed, then back to the users list", untyped && wrong && /deleted forever/.test(await ap.locator("main").innerText()), `${untyped} ${wrong}`);
+  ok("delete account: the person is signed out at once", (await dp.evaluate(async () => (await fetch("/api/entitlement", { cache: "no-store" })).status)) === 401);
+  await dp.goto(BASE + "/login"); await dp.fill("#email", "support-target@example.com"); await dp.fill("#password", "correct-horse-1"); await dp.click(SUBMIT);
+  ok("delete account: the person cannot sign in again", await dp.waitForURL("**/dashboard", { timeout: 4000 }).then(() => false, () => true));
+  await dctx.close();
+  const gone = (await ap.goto(userUrl)).status();
+  await ap.goto(BASE + "/admin/users?q=support-target");
+  ok("delete account: its admin page is gone and the search finds nobody", gone === 404 && /^0 users/.test(await ap.locator("[data-testid=user-count]").innerText()), String(gone));
+  await ap.goto(BASE + "/admin/payments");
+  const keptRow = ap.locator("[data-testid=payments-table] tr", { hasText: "(deleted account)" });
+  ok("delete account: the payment stays, without its buyer", (await keptRow.count()) === 1 && /4\.99 USD/.test(await keptRow.innerText()) && (await keptRow.locator("a[href*='/admin/users/']").count()) === 0 && !/support-target/.test(await ap.locator("main").innerText()));
+  await ap.goto(BASE + "/admin/audit");
+  const after = await ap.locator("[aria-label='Audit log']").innerText();
+  ok("delete account: the audit log has the deletion and its reason, without what was typed before", /Deleted the account and its data · \(deleted account\)/.test(after) && /The user asked for it/.test(after) && !/Spam reports in a test/.test(after), after.replace(/\s+/g, " ").slice(0, 300));
+  await ap.goto(BASE + "/admin/users?q=admin@example.com");
+  await ap.click("[data-testid=user-table] a:has-text('admin@example.com')");
+  await ap.waitForURL("**/admin/users/*");
+  ok("delete account: not offered for the administrator's own account", /This is your own account/.test(await ap.locator("main").innerText()) && (await del.count()) === 0);
   ok("admin pages: no runtime errors", aerrs.length === 0, aerrs.join(" | "));
   await uctx.close(); await actx.close();
 }

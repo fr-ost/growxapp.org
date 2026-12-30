@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Spinner } from "@/components/auth-form";
 import { Button } from "@/components/ui/button";
 import { Badge, Notice } from "@/components/ui/primitives";
+import { DELETED_ACCOUNT } from "@/lib/admin/deletion";
 import { GIFT_DURATIONS, MAX_SLOT_GIFT, SLOT_GIFT_CHOICES, durationLabel, slotsLabel, type GiftDuration } from "@/lib/admin/durations";
 
 const fmt = (iso: string | null) => (iso ? new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(new Date(iso)) + " UTC" : "Never (lifetime)");
@@ -29,7 +30,7 @@ export interface GiftView {
 
 /** The recipient's email, linked to their admin page when the id is known. */
 function Recipient({ email, userId }: { email: string | null; userId?: string }) {
-  const text = email ?? "(deleted account)";
+  const text = email ?? DELETED_ACCOUNT;
   return userId ? <Link href={`/admin/users/${userId}`} className="text-accent-ink hover:underline">{text}</Link> : <>{text}</>;
 }
 

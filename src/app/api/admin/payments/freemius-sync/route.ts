@@ -31,12 +31,13 @@ export async function POST(request: NextRequest) {
   if (!parsed.success) return errorResponse(400, "invalid_request", "Choose a payment.");
 
   const admin = createAdminClient();
-  type Row = { id: string; user_id: string; provider: string; provider_payment_id: string | null; amount_minor: number; currency: string };
+  type Row = { id: string; user_id: string | null; provider: string; provider_payment_id: string | null; amount_minor: number; currency: string };
   const read = async () =>
     admin.from("payments").select("id, user_id, provider, provider_payment_id, amount_minor, currency").eq("id", parsed.data.paymentId).maybeSingle<Row>();
   const { data: before, error } = await read();
   if (error) return errorResponse(503, "unavailable", "Payments could not be read. Try again.");
   if (!before || before.provider !== "freemius" || !before.provider_payment_id) return errorResponse(404, "not_found", "That is not a Freemius payment.");
+  if (!before.user_id) return errorResponse(409, "account_deleted", "The account behind this payment was deleted. Refunds still arrive by themselves.");
 
   let sync: Awaited<ReturnType<typeof syncFreemiusLicense>>;
   try {

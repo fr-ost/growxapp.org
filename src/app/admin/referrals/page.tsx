@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { AdminHeader, fmtDate } from "@/components/admin/admin-nav";
 import { FlagBadges, REFERRAL_STATUS_LABELS, REWARD_NOTE_LABELS, referralTone, usd } from "@/components/admin/referral-view";
 import { CancelReferral } from "@/components/admin/referrals-admin";
+import { UserLink } from "@/components/admin/user-link";
 import { AppShell, Panel } from "@/components/app-shell";
 import { IconAlert, IconChart, IconStar, IconUsers } from "@/components/icons";
 import { Badge, Notice } from "@/components/ui/primitives";
@@ -94,7 +95,7 @@ export default async function AdminReferralsPage({ searchParams }: { searchParam
                 {loaded.data.topReferrers.map((t) => (
                   <li key={t.userId} className="flex flex-wrap items-center justify-between gap-2 py-2">
                     <span className="flex min-w-0 flex-wrap items-center gap-2">
-                      <Link href={`/admin/users/${t.userId}`} className="font-semibold text-accent-ink hover:underline">{t.email ?? t.userId}</Link>
+                      <UserLink id={t.userId} email={t.email} />
                       <FlagBadges flags={t.flags} />
                     </span>
                     <span className="text-text-2">
@@ -245,11 +246,11 @@ function ReferralRow({ r, viewerId }: { r: AdminReferralRow; viewerId: string })
   return (
     <tr data-testid="referral-row" data-status={r.status}>
       <td className="py-2.5 pr-3">
-        <Link href={`/admin/users/${r.referredUserId}`} className="font-semibold text-accent-ink hover:underline">{friend}</Link>
+        <UserLink id={r.referredUserId} email={r.referredEmail} />
         <span className="block text-xs text-text-2">{r.source === "late" ? "Entered on the dashboard" : "At sign-up"}</span>
       </td>
       <td className="py-2.5 pr-3">
-        <Link href={`/admin/users/${r.referrerId}`} className="text-accent-ink hover:underline">{r.referrerEmail ?? r.referrerId}</Link>
+        <UserLink id={r.referrerId} email={r.referrerEmail} className="" />
       </td>
       <td className="py-2.5 pr-3 font-mono text-xs">{r.code}</td>
       <td className="py-2.5 pr-3">

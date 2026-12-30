@@ -230,7 +230,7 @@ extension-reference/  notes for wiring the extension (reference only; not applie
 ## ⚠️ Known limitations
 
 - Legal pages are published with default wording chosen while drafting (14-day refunds, Bangladesh law, a 12-month liability cap) and have not been reviewed by a lawyer. Adjust them in `src/app/terms`, `src/app/privacy` and `src/app/refund-policy`.
-- Account deletion is manual on purpose. Deleting an account would also delete trial records and allow a repeat trial, and payment records have to be kept.
+- Users cannot delete their account themselves: they ask by email, and an administrator does it in the admin console ([`docs/ADMIN.md`](docs/ADMIN.md), "Deleting an account"). Payment records and the X username that used the free trial are kept.
 - There is no app-level rate limiting yet. Use Vercel Firewall (see [`docs/GO_LIVE.md`](docs/GO_LIVE.md)). A production Content-Security-Policy is set, but it allows inline scripts because Next.js hydration needs them ([`docs/SECURITY.md`](docs/SECURITY.md)).
 - Trial abuse is reduced, not removed. A self-reported X username cannot prove ownership.
 - RLS and migration tests run on PGlite, not a real Supabase project.

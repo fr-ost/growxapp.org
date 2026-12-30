@@ -3,6 +3,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { loadEntitlement } from "@/lib/entitlement/load";
 import type { Entitlement } from "@/lib/entitlement/types";
 import { getBillable, isBillableId } from "@/lib/billing/catalog";
+import { DELETED_ACCOUNT, deleteReasonLabel, type DeletionCheck } from "./deletion";
+import { emailsFor } from "./emails";
 
 /**
  * Admin console reads (service role). Callers MUST have checked isAdmin() for the verified session user first; the
@@ -33,6 +35,7 @@ export const ADMIN_ACTION_LABELS: Record<string, string> = {
   confirm_email: "Confirmed email",
   send_password_reset: "Sent password reset",
   change_email: "Changed email",
+  delete_account: "Deleted the account and its data",
   // Referral program (docs/REFERRALS.md section 7)
   withdrawal_start: "Started a payout",
   withdrawal_release: "Released a payout",
@@ -176,11 +179,16 @@ export async function loadStats(admin: SupabaseClient, adminId: string): Promise
   return data as AdminStats;
 }
 
-async function emailsFor(admin: SupabaseClient, ids: (string | null | undefined)[]): Promise<Map<string, string>> {
-  const unique = [...new Set(ids.filter((x): x is string => !!x))];
-  if (!unique.length) return new Map();
-  const { data } = await admin.from("profiles").select("id, email").in("id", unique);
-  return new Map(((data ?? []) as { id: string; email: string | null }[]).map((r) => [r.id, r.email ?? r.id]));
+/** What stands in the way of deleting this account. Never throws, so the rest of the user page still shows. */
+export async function loadDeletionCheck(admin: SupabaseClient, adminId: string, userId: string): Promise<DeletionCheck> {
+  try {
+    const { data, error } = await admin.rpc("admin_delete_check", { p_admin: adminId, p_user: userId });
+    if (error) return { status: error.code === "PGRST202" ? "not_installed" : "error" };
+    const r = data as { status?: string; blocks?: string[] } | null;
+    return r?.status === "ok" && Array.isArray(r.blocks) ? { status: "ok", blocks: r.blocks } : { status: "error" };
+  } catch {
+    return { status: "error" };
+  }
 }
 
 export interface AdminActionRow {
@@ -188,6 +196,7 @@ export interface AdminActionRow {
   action: string;
   label: string;
   admin: string;
+  /** Null for a deleted account too: there is no page to link to. */
   targetUserId: string | null;
   target: string | null;
   reason: string | null;
@@ -208,9 +217,9 @@ export async function loadAdminActions(admin: SupabaseClient, opts: { userId?: s
     action: r.action,
     label: ADMIN_ACTION_LABELS[r.action] ?? r.action,
     admin: emails.get(r.admin_id) ?? r.admin_id,
-    targetUserId: r.target_user_id,
-    target: r.target_user_id ? emails.get(r.target_user_id) ?? r.target_user_id : null,
-    reason: r.reason,
+    targetUserId: r.target_user_id && emails.has(r.target_user_id) ? r.target_user_id : null,
+    target: r.target_user_id ? emails.get(r.target_user_id) ?? DELETED_ACCOUNT : null,
+    reason: r.action === "delete_account" ? deleteReasonLabel(r.reason) : r.reason,
     details: r.details ?? {},
     createdAt: r.created_at,
   }));
@@ -306,25 +315,29 @@ export async function loadUserDetail(admin: SupabaseClient, userId: string, now 
 export const PAYMENT_STATUSES = ["all", "succeeded", "pending", "confirming", "partially_paid", "failed", "expired", "refunded", "disputed"] as const;
 export type PaymentStatusFilter = (typeof PAYMENT_STATUSES)[number];
 
-/** Recent payments and checkout orders, with buyer emails. Orders that need a manual refund are listed separately. */
+/**
+ * Recent payments and checkout orders, with buyer emails (null once the account was deleted). Orders that need a manual
+ * refund are listed separately, with the provider's payment reference.
+ */
 export async function loadPaymentsAdmin(admin: SupabaseClient, status: PaymentStatusFilter) {
   let pq = admin.from("payments").select("id, user_id, product, amount_minor, currency, status, refunded_minor, provider, created_at").order("created_at", { ascending: false }).limit(200);
   if (status !== "all") pq = pq.eq("status", status);
   const [p, refund, open] = await Promise.all([
     pq,
-    admin.from("checkout_orders").select("id, user_id, product, expected_amount_minor, currency, status, created_at").eq("status", "refund_required").order("created_at", { ascending: false }).limit(100),
-    admin.from("checkout_orders").select("id, user_id, product, expected_amount_minor, currency, status, created_at").in("status", ["created", "pending"]).order("created_at", { ascending: false }).limit(100),
+    admin.from("checkout_orders").select("id, user_id, provider, provider_ref, product, expected_amount_minor, currency, status, created_at").eq("status", "refund_required").order("created_at", { ascending: false }).limit(100),
+    admin.from("checkout_orders").select("id, user_id, provider, provider_ref, product, expected_amount_minor, currency, status, created_at").in("status", ["created", "pending"]).order("created_at", { ascending: false }).limit(100),
   ]);
   if (p.error) throw new Error(`payments read failed: ${p.error.code ?? "unknown"}`);
-  type P = { id: string; user_id: string; product: string; amount_minor: number | null; currency: string; status: string; refunded_minor: number | null; provider: string; created_at: string };
-  type O = { id: string; user_id: string; product: string; expected_amount_minor: number | null; currency: string; status: string; created_at: string };
+  type P = { id: string; user_id: string | null; product: string; amount_minor: number | null; currency: string; status: string; refunded_minor: number | null; provider: string; created_at: string };
+  type O = { id: string; user_id: string | null; provider: string; provider_ref: string | null; product: string; expected_amount_minor: number | null; currency: string; status: string; created_at: string };
   const pays = (p.data ?? []) as P[];
   const refunds = (refund.data ?? []) as O[];
   const opens = (open.data ?? []) as O[];
   const emails = await emailsFor(admin, [...pays, ...refunds, ...opens].map((x) => x.user_id));
-  const order = (o: O) => ({ id: o.id, userId: o.user_id, buyer: emails.get(o.user_id) ?? o.user_id, product: productName(o.product), amountMinor: o.expected_amount_minor, currency: o.currency, status: o.status, createdAt: o.created_at });
+  const buyer = (id: string | null) => ({ userId: id, buyer: id ? emails.get(id) ?? null : null });
+  const order = (o: O) => ({ id: o.id, ...buyer(o.user_id), provider: o.provider, providerRef: o.provider_ref, product: productName(o.product), amountMinor: o.expected_amount_minor, currency: o.currency, status: o.status, createdAt: o.created_at });
   return {
-    payments: pays.map((x) => ({ id: x.id, userId: x.user_id, buyer: emails.get(x.user_id) ?? x.user_id, product: productName(x.product), amountMinor: x.amount_minor, currency: x.currency, status: x.status, refundedMinor: x.refunded_minor ?? 0, provider: x.provider, createdAt: x.created_at })),
+    payments: pays.map((x) => ({ id: x.id, ...buyer(x.user_id), product: productName(x.product), amountMinor: x.amount_minor, currency: x.currency, status: x.status, refundedMinor: x.refunded_minor ?? 0, provider: x.provider, createdAt: x.created_at })),
     refundRequired: refunds.map(order),
     openOrders: opens.map(order),
   };
@@ -342,5 +355,5 @@ export async function loadSupportXEvents(admin: SupabaseClient, limit = 200) {
   type X = { id: number; user_id: string; action: string; username: string; actor: string; reason: string | null; created_at: string };
   const rows = (data ?? []) as X[];
   const emails = await emailsFor(admin, rows.map((r) => r.user_id));
-  return rows.map((r) => ({ id: r.id, userId: r.user_id, user: emails.get(r.user_id) ?? r.user_id, action: r.action, username: r.username, admin: r.actor.replace(/^support:/, ""), reason: r.reason, createdAt: r.created_at }));
+  return rows.map((r) => ({ id: r.id, userId: emails.has(r.user_id) ? r.user_id : null, user: emails.get(r.user_id) ?? DELETED_ACCOUNT, action: r.action, username: r.username, admin: r.actor.replace(/^support:/, ""), reason: r.reason, createdAt: r.created_at }));
 }

@@ -32,3 +32,5 @@ where u.email_confirmed_at is not null
 ```
 
 Nothing sends this list to Resend by itself: add the people to a Resend segment before a broadcast. Resend keeps the unsubscribes, so never re-add someone who unsubscribed. Its docs do not say what an import does to a person who unsubscribed and is in the file again (checked 2026-12-26). The file has no status column, but look after every import: in Resend, Contacts, filter by Unsubscribed, and check that nobody has left that list.
+
+When you delete an account (docs/ADMIN.md, "Deleting an account"), delete its contact in Resend too: the privacy policy promises it.
