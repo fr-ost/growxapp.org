@@ -29,9 +29,9 @@ Account controls (`POST /api/admin/users/:id/actions`; reason required, explicit
 Deliberately not available: creating payments or marking orders as paid, editing subscriptions or trials, and granting X-account slots without a payment. To give Premium, use a gift.
 
 ## Deleting an account
-Migration: `supabase/migrations/20261230120000_admin_delete_user.sql`. **Not applied to production yet** (written on
-2026-12-30; it needs the owner's go-ahead, see docs/SUPABASE_PRODUCTION.md). Until then the user page says that deleting
-accounts "is not switched on yet" and the API answers `503 not_installed`; everything else works as before.
+Migration: `supabase/migrations/20261230113654_admin_delete_user.sql`. **Applied to production on 2026-12-30** and tried
+there on a made-up account, in a transaction that was undone (docs/SUPABASE_PRODUCTION.md). On a database without it the
+user page says that deleting accounts "is not switched on yet" and the API answers `503 not_installed`.
 
 How: `/admin/users/:id`, Controls, **Delete account…**. Pick a reason (the user asked for it, duplicate account, spam or
 abuse), type the account's email address, press **Delete forever**. It cannot be undone. When a user asks, check that the

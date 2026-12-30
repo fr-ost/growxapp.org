@@ -13,8 +13,8 @@ Migration for it: `supabase/migrations/20261224032650_affiliate_commission_only.
 re-created; its header lists them). **Applied to production on 2026-12-24**, right after the website went live: 10
 existing referrals (4 verified, 6 pending) keep `reward_days_promised = 7`; trials, bonus days, history and balances were
 the same before and after. The website works with both versions of the functions.
-`20261230120000_admin_delete_user.sql` (docs/ADMIN.md, "Deleting an account") re-creates `referral_verify` once more, with
-one comparison changed: start from that version when you change it again.
+`20261230113654_admin_delete_user.sql` (docs/ADMIN.md, "Deleting an account"; applied on 2026-12-30) re-creates
+`referral_verify` once more, with one comparison changed: start from that version when you change it again.
 
 The design and the contract every part of the referral program follows: database, server, dashboard, admin, copy
 and tests. Five implementers (DB, lib/server, UI, admin, copy) and an E2E agent build from this file in parallel, so
