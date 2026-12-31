@@ -18,7 +18,7 @@ import "./globals.css";
 /** The site's own two font files (src/fonts/README.md): one for text, one for headings. Until they are there, a system font
  *  scaled to the same width stands in, so nothing moves when they arrive. */
 const text = localFont({ src: "../fonts/inter-text.woff2", weight: "400 800", variable: "--font-text", display: "swap" });
-const heading = localFont({ src: "../fonts/growx-display.woff2", weight: "800", variable: "--font-heading", display: "swap" });
+const heading = localFont({ src: "../fonts/jakarta-headings.woff2", weight: "700 800", variable: "--font-heading", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

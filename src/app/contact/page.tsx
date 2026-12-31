@@ -40,7 +40,7 @@ export default function ContactPage() {
           <div className="mt-12 grid gap-x-5 gap-y-9 md:grid-cols-2">
             {X_PROFILE_URL ? (
               <section className="border-t-[3px] border-accent pt-4">
-                <h2 className="font-sans text-lg font-bold tracking-normal">GrowX on X</h2>
+                <h2 className="text-lg font-bold">GrowX on X</h2>
                 <p className="mt-2 leading-relaxed text-text-2">
                   GrowX is on X too: follow{" "}
                   <a href={X_PROFILE_URL} target="_blank" rel="me noopener" className="text-link">
@@ -51,7 +51,7 @@ export default function ContactPage() {
               </section>
             ) : null}
             <section className="border-t-[3px] border-accent pt-4">
-              <h2 className="font-sans text-lg font-bold tracking-normal">Account deletion</h2>
+              <h2 className="text-lg font-bold">Account deletion</h2>
               <p className="mt-2 leading-relaxed text-text-2">
                 To delete your account and its data for good, email us from the address on your account. Payment records stay for accounting, without
                 your email address.{" "}

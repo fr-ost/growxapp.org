@@ -158,7 +158,7 @@ export default function PressPage() {
                 src/config/site.ts stay hidden. */}
             {sameAsLinks.length ? (
               <>
-                <h2 className="mt-9 font-sans text-lg font-bold tracking-normal">Find GrowX on</h2>
+                <h2 className="mt-9 text-lg font-bold">Find GrowX on</h2>
                 <ul className="mt-3 space-y-2">
                   {sameAsLinks.map((l) => (
                     <li key={l.url}>

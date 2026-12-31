@@ -12,7 +12,7 @@ export const OG_TYPE = "image/png";
 
 /** The site's own two fonts, as plain files (src/fonts/README.md). */
 const FONTS = [
-  { name: "GrowX Display", weight: 800 as const, data: readFileSync(join(process.cwd(), "src/fonts/growx-display.ttf")) },
+  { name: "Plus Jakarta Sans", weight: 800 as const, data: readFileSync(join(process.cwd(), "src/fonts/jakarta-800.ttf")) },
   { name: "Inter", weight: 500 as const, data: readFileSync(join(process.cwd(), "src/fonts/inter-500.ttf")) },
   { name: "Inter", weight: 700 as const, data: readFileSync(join(process.cwd(), "src/fonts/inter-700.ttf")) },
 ];
@@ -68,8 +68,8 @@ function paceTrack() {
 
 /** The largest size at which the title keeps to about three lines beside what else is on the card. */
 function titleSize(title: string, narrow: boolean): number {
-  if (narrow) return title.length > 64 ? 46 : title.length > 40 ? 52 : 60;
-  return title.length > 70 ? 54 : title.length > 40 ? 62 : title.length > 24 ? 70 : 76;
+  if (narrow) return title.length > 64 ? 50 : title.length > 40 ? 56 : 64;
+  return title.length > 70 ? 58 : title.length > 40 ? 66 : title.length > 24 ? 76 : 84;
 }
 
 /** The picture shown when a link to the site is shared: white, with the logo, a large title and the running track. */
@@ -110,9 +110,9 @@ export function ogImage({ kicker, title, subtitle, chips, art, paces }: OgCard) 
             {kicker ? <div style={{ display: "flex", paddingLeft: 26, borderLeft: "2px solid #e3c8cd", fontSize: 30, lineHeight: 1.3, color: TEXT_2 }}>{kicker}</div> : null}
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", fontFamily: "GrowX Display", fontWeight: 800, fontSize: size, lineHeight: 1.06, letterSpacing: -0.02 * size, textWrap: "balance" }}>{title}</div>
+            <div style={{ display: "flex", fontFamily: "Plus Jakarta Sans", fontWeight: 800, fontSize: size, lineHeight: 1.06, letterSpacing: -0.025 * size, textWrap: "balance" }}>{title}</div>
             {subtitle ? <div style={{ display: "flex", marginTop: 20, fontSize: 28, lineHeight: 1.36, color: TEXT_2, textWrap: "balance" }}>{subtitle}</div> : null}
-            {chips?.length && size >= 70 ? (
+            {chips?.length && size >= 76 ? (
               <div style={{ display: "flex", gap: 26, marginTop: 24, fontSize: 23, fontWeight: 700 }}>
                 {chips.map((c) => (
                   <div key={c} style={{ display: "flex", alignItems: "center", gap: 9 }}>

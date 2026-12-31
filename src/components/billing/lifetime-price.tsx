@@ -21,7 +21,7 @@ export function LifetimePrice() {
   return (
     <div>
       <p className="mt-4">
-        <span className="flex flex-wrap items-baseline gap-x-2 font-display text-[2.75rem] font-extrabold leading-none">
+        <span className="flex flex-wrap items-baseline gap-x-2 font-display text-5xl font-extrabold leading-none">
           {showEarly ? (
             <>
               <s className="font-sans text-xl font-bold text-muted tabular-nums decoration-2" aria-label={`Regular price ${tier.priceLabel}`}>{tier.priceLabel}</s> {tier.earlyBird!.priceLabel}

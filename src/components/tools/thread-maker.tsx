@@ -63,7 +63,7 @@ export function ThreadMaker() {
       </div>
       <div className="rounded-3xl bg-tint p-5 sm:p-7">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-sans text-sm font-bold tracking-normal">
+          <h2 className="text-sm font-bold">
             Your thread <span className="font-semibold tabular-nums text-muted">({parts.length} {parts.length === 1 ? "post" : "posts"})</span>
           </h2>
           <button

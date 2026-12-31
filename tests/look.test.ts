@@ -24,14 +24,13 @@ const sources = files("src", /\.tsx?$/);
 describe("fonts", () => {
   it("are two files of the site's own, small enough to be there before the first paint", () => {
     const fonts = files("src/fonts", /\.woff2$/);
-    expect(fonts.map((f) => path.basename(f)).sort()).toEqual(["growx-display.woff2", "inter-text.woff2"]);
-    expect(fonts.reduce((n, f) => n + statSync(path.join(root, f)).size, 0)).toBeLessThan(45_000);
+    expect(fonts.map((f) => path.basename(f)).sort()).toEqual(["inter-text.woff2", "jakarta-headings.woff2"]);
+    expect(fonts.reduce((n, f) => n + statSync(path.join(root, f)).size, 0)).toBeLessThan(40_000);
     for (const f of sources) expect(read(f), f).not.toContain("next/font/google");
   });
 
-  it("come with their licences, and the changed one does not use the name its makers keep for themselves", () => {
-    for (const f of ["OFL-growx-display.txt", "OFL-inter-text.txt"]) expect(read(`src/fonts/${f}`)).toContain("SIL OPEN FONT LICENSE Version 1.1");
-    expect(sources.filter((f) => /["'`]Mona/.test(read(f)))).toEqual([]);
+  it("come with their licences", () => {
+    for (const f of ["OFL-inter.txt", "OFL-plus-jakarta-sans.txt"]) expect(read(`src/fonts/${f}`)).toContain("SIL OPEN FONT LICENSE Version 1.1");
   });
 });
 

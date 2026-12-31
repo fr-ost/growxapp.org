@@ -41,12 +41,12 @@ docs               this documentation
 One bold thing per page: the running track. Its four lanes are the four follow paces of GrowX and every dot is one follow, so it is not decoration. Everything around it is quiet: white, a light tint, flat cards with a thin border.
 - **The track** on the home page is one SVG and one CSS animation (`src/components/home/track.ts`, `hero.tsx`, `hero.module.css`). Lanes, dots and the popup's numbers all come from `src/config/paces.ts`. Other pages use it small: `.track-edge` (top of a page), `.lap` (the closing call to action), `.lanes-table` (pace and price tables). The share pictures (`src/lib/og.tsx`) draw the same track.
 - **Colours and sizes** are tokens at the top of `src/app/globals.css`. Dark and red panels get the class `on-ink`: links, bold words, code and the focus ring then switch to their light versions.
-- **Fonts** are the site's own two files, about 42 KB together (`src/fonts/README.md`). `h1` and `h2` use the display font by default; that default stands in `@layer base`, so a small title can ask for `font-sans`.
+- **Fonts** are the site's own two files, about 39 KB together (`src/fonts/README.md`): Plus Jakarta Sans for headings and prices, Inter for text. The owner likes this heading font and asked for it back after a wide one was tried, so keep it. `h1`, `h2` and `h3` use it by default; that default stands in `@layer base`, so a title can ask for `font-sans`.
 - **Avoid**: capital-letter labels above headings, one coloured word in a headline, numbers in front of things that are not steps, soft shadows and gradients as decoration, arrows on links.
 - **Product pictures** go through `Screenshot` with their size in `PRODUCT_PICTURES`. It is a plain `<img>` with the sizes of the image service: `next/image` does the same with 6 KB of code on every page.
 
 ## Performance and motion
-`tests/look.test.ts` and the last part of `tests/e2e/flows.mjs` guard this: at most 185 KB of scripts, 22 KB of styles and 45 KB of fonts on the home page, enough contrast for all text, no animation without an end on any public page.
+`tests/look.test.ts` and the last part of `tests/e2e/flows.mjs` guard this: at most 185 KB of scripts, 22 KB of styles and 40 KB of fonts on the home page, enough contrast for all text, no animation without an end on any public page.
 - **Nothing moves by itself for long.** One runner crosses the home page once; other motion answers a click or a hover. The old site had endless loops and text that faded in on scroll; removing them and their code made the home page show 40% sooner on a slow phone and halved the work for its processor (measured in December 2026).
 - **All text is there at once**, also with scripts off. No reveals on scroll, no count-ups.
 - **Reduced motion** (a setting of the visitor's device) turns off what is left; the runner does not run and the popup shows the picked pace at once.

@@ -96,7 +96,7 @@ export function HomeView({ posts, release, definition }: { posts: PostSummary[];
         <Section key={r.title} far={r.far} className="overflow-clip pt-0 sm:pt-0">
           <Container className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <div>
-              <h3 className="font-display text-[1.625rem] font-extrabold leading-[1.12] sm:text-[2.125rem]">{r.title}</h3>
+              <h3 className="font-display text-[1.75rem] font-extrabold leading-[1.12] sm:text-[2.25rem]">{r.title}</h3>
               <p className="mt-4 text-[1.0625rem] leading-relaxed text-text-2">{r.body}</p>
               <Ticks items={r.points} className="mt-5 space-y-2.5 text-text-2" />
               <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
@@ -229,7 +229,7 @@ export function HomeView({ posts, release, definition }: { posts: PostSummary[];
             <div className="flex flex-col border border-hairline-strong p-7 max-sm:rounded-t-3xl max-sm:border-b-0 sm:rounded-l-3xl sm:border-r-0">
               <h3 className="text-lg font-bold">Free</h3>
               <p className="mt-2">
-                <span className="font-display text-[2.75rem] font-extrabold leading-none tabular-nums">{PRICES.free}</span> <span className="text-text-2">forever</span>
+                <span className="font-display text-5xl font-extrabold leading-none">{PRICES.free}</span> <span className="text-text-2">forever</span>
               </p>
               <Ticks items={free} className="mb-8 mt-6 space-y-2.5 text-[0.9375rem] text-text-2" />
               <LinkButton href="/signup" variant="secondary" className="mt-auto w-full">
@@ -239,7 +239,7 @@ export function HomeView({ posts, release, definition }: { posts: PostSummary[];
             <div className="on-ink flex flex-col bg-accent p-7 text-white">
               <h3 className="text-lg font-bold">Premium</h3>
               <p className="mt-2">
-                <span className="font-display text-[2.75rem] font-extrabold leading-none tabular-nums">{getTier("PRO_YEARLY").priceLabel}</span> a year
+                <span className="font-display text-5xl font-extrabold leading-none">{getTier("PRO_YEARLY").priceLabel}</span> a year
               </p>
               <p className="mt-2 text-[0.9375rem] tabular-nums">
                 {PRICES.yearlySavingPct} less than {PRICES.monthly} every 30 days. Lifetime {PRICES.lifetime}.

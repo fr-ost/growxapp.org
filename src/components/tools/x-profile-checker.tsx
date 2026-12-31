@@ -74,7 +74,7 @@ export function XProfileChecker() {
             <Stat tone="accent" label="Profile score" value={`${r.score} / 100`} sub={r.fixes.length ? `${r.fixes.length} fix${r.fixes.length > 1 ? "es" : ""} to make` : "Nothing to fix. Nice work."} />
             {r.fixes.length ? (
               <div className="rounded-3xl border border-hairline bg-white p-5">
-                <h2 className="font-sans text-sm font-bold tracking-normal">Fix these first</h2>
+                <h2 className="text-sm font-bold">Fix these first</h2>
                 <ol className="mt-3 space-y-3">
                   {r.fixes.map((f) => (
                     <li key={f.area} className="flex gap-3 text-sm">
@@ -89,7 +89,7 @@ export function XProfileChecker() {
             ) : null}
             {r.good.length ? (
               <div className="rounded-3xl bg-tint p-5">
-                <h2 className="font-sans text-sm font-bold tracking-normal">Already good</h2>
+                <h2 className="text-sm font-bold">Already good</h2>
                 <ul className="mt-3 space-y-2 text-sm text-text-2">
                   {r.good.map((g) => (
                     <li key={g} className="flex gap-2">

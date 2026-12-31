@@ -132,7 +132,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <div className="mb-12 lg:hidden"><TableOfContents post={post} id="toc-mobile" /></div>
               {post.takeaways?.length ? (
                 <aside aria-labelledby="key-takeaways" className="mb-12 rounded-3xl bg-tint p-6 sm:p-8">
-                  <h2 id="key-takeaways" className="font-sans text-xl font-bold tracking-tight">Key takeaways</h2>
+                  <h2 id="key-takeaways" className="text-xl font-extrabold">Key takeaways</h2>
                   <ul className="mt-3 list-disc space-y-2 pl-5 text-pretty text-[1.0625rem] leading-relaxed text-text-2 marker:text-accent">
                     {post.takeaways.map((t) => <li key={t}><RichText text={t} /></li>)}
                   </ul>

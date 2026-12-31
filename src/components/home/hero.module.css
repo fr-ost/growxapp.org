@@ -8,9 +8,9 @@
   overflow: clip;
 }
 .body { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 60px; height: 756px; }
-.text { padding-top: 48px; }
-.text h1 { font-size: clamp(2.6rem, 4.2vw, 3.8rem); line-height: 1.03; letter-spacing: -0.028em; }
-.lead { margin-top: 20px; max-width: 36em; font-size: 1.1875rem; line-height: 1.5; color: var(--text-2); }
+.text { padding-top: 44px; }
+.text h1 { font-size: clamp(2.8rem, 4.35vw, 3.9375rem); line-height: 1.04; letter-spacing: -0.04em; }
+.lead { margin-top: 22px; max-width: 36em; font-size: 1.1875rem; line-height: 1.5; color: var(--text-2); }
 .popup { padding-top: 32px; }
 
 /* --------------------------------------------------------------- track */
@@ -134,7 +134,7 @@
   .hero { --edge: 1.75rem; --start: 16.5rem; }
   .body { display: block; height: auto; padding-bottom: 268px; }
   .text { padding-top: 40px; }
-  .text h1 { max-width: 13em; font-size: clamp(2.4375rem, 7vw, 3.4rem); }
+  .text h1 { max-width: 12em; font-size: clamp(2.625rem, 7.5vw, 3.6875rem); }
   .popup { padding-top: 36px; }
   .popup .gx { margin-left: auto; }
   /* The lanes bend out of the picture at the right edge. */
@@ -147,8 +147,9 @@
   .hero::before { content: ""; position: absolute; z-index: 1; right: -15vw; top: -15vw; width: 30vw; height: 30vw; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 3.2vw var(--lane-1), 0 0 0 3.7vw #fff, 0 0 0 6.9vw var(--lane-2), 0 0 0 7.4vw #fff, 0 0 0 10.6vw var(--lane-3), 0 0 0 11.1vw #fff, 0 0 0 14.3vw var(--lane-4); }
   .body { padding-bottom: 204px; }
   .text { padding-top: 28px; }
-  .text h1 { font-size: 2.4375rem; line-height: 1.04; }
-  .lead { margin-top: 16px; font-size: 1.0625rem; }
+  /* Four lines on every phone: the first ends before the bend, and the widest, "(Twitter) growth", always fits. */
+  .text h1 { max-width: 8em; font-size: min(2.625rem, (100vw - 2.5rem) / 7.7); line-height: 1.05; }
+  .lead { margin-top: 18px; font-size: 1.0625rem; }
   .popup { padding-top: 32px; }
   .popup .gx { width: 100%; max-width: 372px; margin-inline: auto; box-shadow: 0 0 0 1px rgba(92, 6, 21, 0.1), 0 16px 28px -22px rgba(70, 0, 14, 0.55); }
   /* 45 / 58: a lane and its line are 45px here, so the whole drawing is that much smaller. The bend starts where the names

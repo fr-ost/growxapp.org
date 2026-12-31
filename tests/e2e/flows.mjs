@@ -1525,7 +1525,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
       const sum = (sel, attr) => Math.round([...new Set([...document.querySelectorAll(sel)].map((e) => e[attr]))].reduce((n, u) => n + (size.get(u) ?? NaN), 0) / 1024);
       return { scripts: sum("script[src]:not([nomodule])", "src"), styles: sum("link[rel=stylesheet]", "href"), fonts: sum("link[rel=preload][as=font]", "href") };
     });
-    ok("speed /: at most 185 KB of scripts, 22 KB of styles and 45 KB of fonts", kb.scripts > 0 && kb.scripts <= 185 && kb.styles <= 22 && kb.fonts <= 45, JSON.stringify(kb));
+    ok("speed /: at most 185 KB of scripts, 22 KB of styles and 40 KB of fonts", kb.scripts > 0 && kb.scripts <= 185 && kb.styles <= 22 && kb.fonts <= 40, JSON.stringify(kb));
     await p.close();
   }
   // Without any script (blocked, or still on its way) every page can be read from top to bottom

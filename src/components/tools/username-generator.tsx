@@ -42,7 +42,7 @@ export function UsernameGenerator() {
         <p className="text-xs text-muted">This tool checks only length and characters. Whether a username is free, only X can tell: look it up on X before you decide.</p>
       </div>
       <div className="rounded-3xl bg-tint p-5 sm:p-7" aria-live="polite">
-        <h2 className="font-sans text-sm font-bold tracking-normal">
+        <h2 className="text-sm font-bold">
           Username ideas <span className="font-semibold tabular-nums text-muted">({ideas.length})</span>
         </h2>
         {ideas.length ? (

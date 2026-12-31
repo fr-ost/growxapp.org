@@ -37,7 +37,7 @@ export function BioGenerator() {
         ))}
       </div>
       <div className="rounded-3xl bg-tint p-5 sm:p-7" aria-live="polite">
-        <h2 className="font-sans text-sm font-bold tracking-normal">
+        <h2 className="text-sm font-bold">
           Bio ideas <span className="font-semibold tabular-nums text-muted">({bios.length})</span>
         </h2>
         {bios.length ? (

@@ -22,7 +22,7 @@ export function CtaBand({
   return (
     <section className="sec overflow-clip">
       <div className="lap">
-        <h2 className="mx-auto max-w-2xl text-section font-extrabold sm:text-[2.75rem] sm:leading-[1.08]">{title}</h2>
+        <h2 className="mx-auto max-w-2xl text-section font-extrabold sm:text-5xl sm:leading-[1.08]">{title}</h2>
         <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-text-2">{body}</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
           <CwsButton campaign={campaign} content="end-cta" since={since} size="lg">

@@ -2,7 +2,7 @@
 Makes the font files of the site (src/fonts/README.md): two for the browser, three for the pictures shown when a link is
 shared, whose maker (next/og) reads neither WOFF2 nor fonts with a range of weights.
 
-    python scripts/make-fonts.py <folder with MonaSans.woff2 and Inter.woff2> src/fonts
+    python scripts/make-fonts.py <folder with PlusJakartaSans.woff2 and Inter.woff2> src/fonts
 
 Needs: pip install fonttools brotli
 """
@@ -46,16 +46,10 @@ def cut(font, features, *files):
         print(name, os.path.getsize(out), "bytes")
 
 
-# Headings: one wide, heavy cut. A changed font may not be called "Mona" (its reserved name), so it gets its own.
-display = instancer.instantiateVariableFont(TTFont(os.path.join(SOURCE, "MonaSans.woff2")), {"wdth": 118, "wght": 800})
-names = display["name"]
-for name_id, value in {1: "GrowX Display", 2: "ExtraBold", 3: "GrowX Display ExtraBold", 4: "GrowX Display ExtraBold", 6: "GrowXDisplay-ExtraBold"}.items():
-    names.setName(value, name_id, 3, 1, 0x409)
-for name_id in (16, 17, 21, 22, 25):
-    names.removeNames(nameID=name_id)
-display["OS/2"].usWeightClass = 800
-# No "tnum": its zero is slashed, which looks wrong in a price.
-cut(display, ["kern", "ccmp", "locl", "mark", "liga"], "growx-display.ttf", "growx-display.woff2")
+# Headings: extra bold for page and section headings, bold for smaller titles. The pictures only need extra bold.
+FEATURES = ["kern", "ccmp", "locl", "mark", "liga", "calt"]
+for weights, name in (({"wght": (700, 800, 800)}, "jakarta-headings.woff2"), ({"wght": 800}, "jakarta-800.ttf")):
+    cut(instancer.instantiateVariableFont(TTFont(os.path.join(SOURCE, "PlusJakartaSans.woff2")), weights), FEATURES, name)
 
 # Text: the weights the site uses.
 text = instancer.instantiateVariableFont(TTFont(os.path.join(SOURCE, "Inter.woff2")), {"wght": (400, 400, 800)})

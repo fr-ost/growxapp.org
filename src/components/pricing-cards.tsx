@@ -31,7 +31,7 @@ export function PricingCards() {
               <LifetimePrice />
             ) : (
               <p className="mt-4">
-                <span className="block font-display text-[2.75rem] font-extrabold leading-none">{t.priceLabel}</span>{" "}
+                <span className="block font-display text-5xl font-extrabold leading-none">{t.priceLabel}</span>{" "}
                 <span className={`mt-1.5 block font-semibold ${hot ? "" : "text-text-2"}`}>{t.cadence}</span>
               </p>
             )}
