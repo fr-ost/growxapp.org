@@ -41,7 +41,7 @@ export function FaqBrowser({ groups, supportEmail }: { groups: FaqGroup[]; suppo
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search questions"
             autoComplete="off"
-            className="h-12 w-full rounded-full border border-hairline-strong bg-white pl-11 pr-10 text-[0.95rem] shadow-[var(--shadow-hair)] outline-none placeholder:text-muted focus:border-accent/50 focus:ring-4 focus:ring-accent/10 [&::-webkit-search-cancel-button]:hidden"
+            className="h-12 w-full rounded-full border border-hairline-strong bg-white pl-11 pr-10 text-[0.95rem] outline-none placeholder:text-muted focus:border-accent/50 focus:ring-4 focus:ring-accent/10 [&::-webkit-search-cancel-button]:hidden"
           />
           {query ? (
             <button
@@ -54,7 +54,7 @@ export function FaqBrowser({ groups, supportEmail }: { groups: FaqGroup[]; suppo
             </button>
           ) : null}
         </div>
-        <p className="mt-3 px-1 text-sm text-text-2" aria-live="polite" data-testid="faq-count">
+        <p className="mt-3 px-4 text-sm text-text-2" aria-live="polite" data-testid="faq-count">
           {searching ? `${count} matching question${count === 1 ? "" : "s"}` : `${count} questions`}
         </p>
         <nav aria-label="FAQ topics" className="mt-5">
@@ -66,10 +66,10 @@ export function FaqBrowser({ groups, supportEmail }: { groups: FaqGroup[]; suppo
                   <a
                     href={`#${g.id}`}
                     aria-disabled={n === 0 || undefined}
-                    className={`flex items-center justify-between gap-3 rounded-full border border-hairline bg-white px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors hover:border-accent/30 hover:text-accent-ink lg:rounded-xl lg:border-transparent lg:bg-transparent lg:px-3 lg:py-2 lg:hover:bg-tint ${n === 0 ? "pointer-events-none opacity-40" : "text-text-2"}`}
+                    className={`flex items-center justify-between gap-3 whitespace-nowrap rounded-full border border-hairline-strong px-4 py-2 text-[0.9375rem] font-semibold hover:bg-tint hover:text-text lg:border-transparent ${n === 0 ? "pointer-events-none opacity-40" : "text-text-2"}`}
                   >
                     {g.title}
-                    <span className="rounded-full bg-surface-2 px-2 py-px text-xs tabular-nums text-muted">{n}</span>
+                    <span className="text-sm font-medium tabular-nums text-muted">{n}</span>
                   </a>
                 </li>
               );
@@ -81,7 +81,7 @@ export function FaqBrowser({ groups, supportEmail }: { groups: FaqGroup[]; suppo
       <div className="min-w-0 space-y-14">
         {shown.map((g) => (
           <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="scroll-mt-24">
-            <h2 id={`${g.id}-h`} className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h2 id={`${g.id}-h`} className="text-section font-extrabold">
               {g.title}
             </h2>
             <div className="mt-6">
@@ -90,15 +90,15 @@ export function FaqBrowser({ groups, supportEmail }: { groups: FaqGroup[]; suppo
           </section>
         ))}
         {count === 0 ? (
-          <div className="rounded-3xl border border-hairline bg-white p-8 text-center shadow-[var(--shadow-hair)]" data-testid="faq-empty">
+          <div className="rounded-3xl bg-tint p-8 text-center" data-testid="faq-empty">
             <p className="text-lg font-bold">No question matches &ldquo;{query}&rdquo;.</p>
             <p className="mt-2 text-text-2">
               Try a shorter word, or ask us directly at{" "}
-              <a className="font-semibold text-accent-ink hover:underline" href={`mailto:${supportEmail}`}>
+              <a className="text-link" href={`mailto:${supportEmail}`}>
                 {supportEmail}
               </a>{" "}
               or on the{" "}
-              <Link className="font-semibold text-accent-ink hover:underline" href="/contact">
+              <Link className="text-link" href="/contact">
                 support page
               </Link>
               .

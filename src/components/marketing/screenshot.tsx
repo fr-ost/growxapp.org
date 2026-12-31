@@ -1,83 +1,70 @@
-import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
-
-const SIZES: Record<string, [number, number]> = {
-  "/screens/overview-251.webp": [1280, 614],
-  "/screens/promo-260.webp": [1400, 560],
-  "/screens/ai-writer-264.webp": [1280, 707],
+/** Every product picture and the size it was drawn for, in CSS px (the "-280" files hold twice as many pixels). */
+export const PRODUCT_PICTURES: Record<string, readonly [width: number, height: number]> = {
+  // GrowX 2.8.0
+  "/screens/overview-280.webp": [1280, 800],
+  "/screens/grow-280.webp": [898, 600],
+  "/screens/studio-280.webp": [898, 622],
+  "/screens/calendar-280.webp": [898, 594],
+  "/screens/analytics-280.webp": [898, 600],
+  "/screens/followers-280.webp": [898, 600],
+  "/screens/cleanup-280.webp": [898, 626],
+  "/screens/growth-280.webp": [984, 600],
   "/screens/tools-280.webp": [938, 293],
+  // Older versions; these parts of GrowX still look the same
+  "/screens/ai-writer-264.webp": [1280, 707],
+  "/screens/ai-reply-264.webp": [1280, 560],
+  "/screens/newdm-263.webp": [1280, 560],
+  "/screens/followback-263.webp": [1280, 560],
+  "/screens/audience-260.webp": [1280, 560],
+  "/screens/bookmarks-260.webp": [1280, 560],
+  "/screens/bulk-csv-260.webp": [1280, 560],
+  "/screens/circle-260.webp": [1280, 560],
+  "/screens/delete-260.webp": [1280, 560],
+  "/screens/exports-260.webp": [1280, 560],
+  "/screens/fcleanup-260.webp": [1280, 560],
+  "/screens/giveaway-260.webp": [1280, 560],
+  "/screens/listfollow-260.webp": [1280, 560],
+  "/screens/monitor-260.webp": [1280, 560],
+  "/screens/watcher-260.webp": [1280, 560],
+  "/screens/xlists-260.webp": [1280, 560],
+  "/screens/promo-260.webp": [1400, 560],
 };
 
-/** Shots whose right-hand callout column (incl. "Always safe") is cropped away. */
-const RIGHT_CROPPED = new Set(["/screens/grow-251.webp", "/screens/studio-251.webp", "/screens/analytics-251.webp", "/screens/followers-251.webp"]);
+/** The widths the image service makes: images.deviceSizes in next.config.ts. */
+const WIDTHS = [640, 828, 1080, 1280, 1920];
+const made = (src: string, width: number) => `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=75`;
 
-/** Shots that end in the middle of a card: a bottom mask fade, no other crop. */
-const BOTTOM_FADED = new Set(["/screens/tools-280.webp"]);
-
-type CropMode = "top" | "right" | "none";
-
-const BOTTOM_FADE: CSSProperties = {
-  maskImage: "linear-gradient(#000 86%, transparent)",
-  WebkitMaskImage: "linear-gradient(#000 86%, transparent)",
-};
-const RIGHT_FADE: CSSProperties = {
-  maskImage: "linear-gradient(90deg, #000 84%, transparent)",
-  WebkitMaskImage: "linear-gradient(90deg, #000 84%, transparent)",
-};
-
-function cropMode(src: string, crop: "auto" | "none"): CropMode {
-  if (crop === "none") return "none";
-  if (src === "/screens/overview-251.webp") return "top";
-  return RIGHT_CROPPED.has(src) ? "right" : "none";
-}
-
-/**
- * A product screenshot in a soft stage frame. Screenshots use demo data.
- * crop "auto" keeps the baked-in marketing callouts (result badges, "Always safe") out of view:
- * - overview: a 1280/520 frame, top-aligned, with a bottom mask fade;
- * - grow / studio / analytics / followers: a 960/560 frame, left-aligned, with a right mask fade.
- * `children` render in an absolute overlay with container-type: inline-size, so annotations can be
- * placed in percentages of the visible (cropped) frame. The image's opacity is never animated.
- */
-export function Screenshot({
-  src,
-  alt,
-  priority = false,
-  sizes,
-  className = "",
-  crop = "auto",
-  children,
-}: {
+interface Props {
   src: string;
   alt: string;
+  /** The first picture of a page: fetched at once. The others wait until the reader comes near. */
   priority?: boolean;
   sizes?: string;
   className?: string;
-  crop?: "auto" | "none";
-  children?: ReactNode;
-}) {
-  const [width, height] = SIZES[src] ?? [1280, 560];
-  const mode = cropMode(src, crop);
-  const frame = mode === "top" ? "aspect-[1280/520]" : mode === "right" ? "aspect-[960/560]" : "";
-  const fit = mode === "top" ? "size-full object-cover object-top" : mode === "right" ? "size-full object-cover object-left" : "h-auto w-full";
-  const resolvedSizes = sizes ?? (mode === "right" ? "(min-width: 1024px) 760px, 133vw" : "(min-width: 1024px) 560px, 100vw");
+  /** The picture comes in from the right edge of the screen (.run-off) instead of standing in a frame of its own. */
+  edge?: boolean;
+}
+
+/**
+ * A product picture with demo data: the plain picture in a thin border, never cropped and never faded in. A replaced
+ * picture needs a new file name (browsers keep /screens for a year). A plain <img> with the sizes of Next.js's image
+ * service: the next/image component does the same with 6 KB of code in every visitor's browser.
+ */
+export function Screenshot({ src, alt, priority = false, sizes = "(min-width: 1024px) 640px, 100vw", className = "", edge = false }: Props) {
+  const [width, height] = PRODUCT_PICTURES[src] ?? [1280, 560];
   return (
-    <figure className={`stage relative overflow-clip rounded-3xl ${className}`}>
-      <div className={`relative ${frame}`}>
-        <Image
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          sizes={resolvedSizes}
-          preload={priority}
-          fetchPriority={priority ? "high" : undefined}
-          loading={priority ? undefined : "lazy"}
-          className={`block ${fit}`}
-          style={mode === "top" || BOTTOM_FADED.has(src) ? BOTTOM_FADE : mode === "right" ? RIGHT_FADE : undefined}
-        />
-      </div>
-      {children ? <div className="pointer-events-none absolute inset-0 [container-type:inline-size]">{children}</div> : null}
-    </figure>
+    // eslint-disable-next-line @next/next/no-img-element -- see above
+    <img
+      alt={alt}
+      width={width}
+      height={height}
+      loading={priority ? undefined : "lazy"}
+      fetchPriority={priority ? "high" : undefined}
+      decoding="async"
+      sizes={sizes}
+      srcSet={WIDTHS.map((w) => `${made(src, w)} ${w}w`).join(", ")}
+      src={made(src, 1280)}
+      className={`${edge ? "run-off" : "block h-auto w-full rounded-3xl border border-hairline-strong bg-surface-2"} ${className}`}
+    />
   );
 }

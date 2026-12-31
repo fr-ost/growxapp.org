@@ -28,7 +28,7 @@ export default function Page() {
       name="Twitter username generator"
       title={
         <>
-          Twitter username <span className="text-gradient">generator</span>
+          Twitter username generator
         </>
       }
       lead="This free Twitter username generator builds X handle ideas from your name and a few niche words, and checks each one for length (4 to 15 characters) and characters (letters, numbers and underscores) in your browser. It cannot see whether a name is taken: look up your favorites on X before you decide."
@@ -39,7 +39,7 @@ export default function Page() {
         body: "GrowX brings the right people to your new profile with auto follow, and helps you post steadily with a scheduler and an on-device AI writer. Free to start, with a 14-day Premium trial and no card.",
       }}
     >
-      <h2 className="h-rule">What makes a good X username</h2>
+      <h2>What makes a good X username</h2>
       <ul>
         <li>
           <strong>Short and easy to say.</strong> People type it when they mention you, so fewer characters and no tricky spelling help.
@@ -54,12 +54,12 @@ export default function Page() {
           <strong>Room to grow.</strong> A niche word is clear today but can feel narrow later. Name-based handles age well.
         </li>
       </ul>
-      <h2 className="h-rule">What this tool checks, and what it cannot</h2>
+      <h2>What this tool checks, and what it cannot</h2>
       <p>
         Every idea has 4 to 15 characters and uses only letters, numbers and underscores. That is all the tool checks. It cannot see which names are already taken, and X
         has the final word on its own rules, so open an idea on X before you settle on it.
       </p>
-      <h2 className="h-rule">After you pick a name</h2>
+      <h2>After you pick a name</h2>
       <p>
         Write a bio that says what you do with the free <Link href="/tools/twitter-bio-generator">bio generator</Link>, then score your whole profile with the{" "}
         <Link href="/tools/x-profile-checker">X profile checker</Link>. Read <Link href="/blog/personal-branding-on-twitter">personal branding on Twitter</Link> for

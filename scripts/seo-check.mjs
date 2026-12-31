@@ -6,7 +6,7 @@
  *   node scripts/seo-check.mjs --verbose  # also prints every page's title and description lengths
  *
  * Fails (exit 1) on any indexable page with: a missing or duplicate title or description, a title over 60
- * characters, a description outside 140-160 characters, an <img> without descriptive alt text, not exactly one <h1>, a skipped heading level, a missing or wrong canonical, invalid JSON-LD,
+ * characters, a description outside 140-160 characters, an <img> without descriptive alt text, a link that only says "learn more", not exactly one <h1>, a skipped heading level, a missing or wrong canonical, invalid JSON-LD,
  * review/rating markup, an FAQPage whose questions are not visible on the page, or an @id reference that resolves to
  * nothing. Also fails when a sitemap URL has no page, or the 404 page has the wrong title. Sitemap pages that render per
  * request (no prerendered HTML) are fetched from a running `next start` (BASE_URL, default http://localhost:3000).
@@ -242,6 +242,11 @@ for (const { route, html } of pages) {
     const alt = m[0].match(/\salt=(?:"([^"]*)"|'([^']*)')/);
     if (!alt) fail(route, `image without alt: ${src}`);
     else if (decode(alt[1] ?? alt[2] ?? "").trim().length < 5) fail(route, `image with empty or too short alt: ${src}`);
+  }
+  // Every link says where it leads: Google and screen readers read a link by its own words.
+  for (const m of html.replace(/<script[\s\S]*?<\/script>/g, "").matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) {
+    const words = decode(m[2].replace(/<[^>]+>/g, "")).trim().toLowerCase();
+    if (/^(learn|read|see|find out|show|view)? ?more$|^(click )?here$|^(this|link|go|details|start|continue)$/.test(words)) fail(route, `link "${words}" does not say where it leads (${(m[1].match(/href="([^"]*)"/) ?? [])[1]})`);
   }
   if (meta(html, "name", "twitter:card") !== "summary_large_image") fail(route, "twitter:card is not summary_large_image");
   if (!/<link rel="alternate" type="application\/rss\+xml"[^>]*href="[^"]*\/blog\/feed\.xml"/.test(html)) fail(route, "no RSS alternate link");

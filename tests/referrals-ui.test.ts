@@ -469,6 +469,7 @@ describe("the affiliate program is commission only, everywhere it is described",
     const rows = [...out.slice(out.indexOf('data-testid="earn-amounts"'), out.indexOf("</table>")).matchAll(/<tr>(.*?)<\/tr>/g)].map((m) => text(m[1]).trim());
     const life = getTier("PRO_LIFETIME");
     expect(rows).toEqual([
+      "Plan They pay You earn",
       `Premium Monthly ${formatUsd(299)} $0.29 each payment`,
       `Premium Yearly ${formatUsd(1999)} $1.99 each payment`,
       `${life.name} $59.99 $5.99 one payment`,

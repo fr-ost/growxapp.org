@@ -17,17 +17,19 @@ export function ConsentBanner() {
   return (
     <Panel label="Cookie consent">
       <p className="text-sm leading-relaxed text-text-2">
-        With your OK, GrowX uses cookies to measure visits and the results of its ads.{" "}
-        <Link href="/privacy#cookies" className="font-semibold text-accent-ink underline underline-offset-4">
-          Cookie details
-        </Link>
+        With your OK, GrowX uses cookies to measure visits and the results of its ads. See the{" "}
+        <Link href="/privacy#cookies" className="text-link">
+          cookie details
+        </Link>{" "}
+        or{" "}
+        <button type="button" onClick={openConsentSettings} className="text-link">
+          manage your choices
+        </button>
+        .
       </p>
       <div className="mt-3 grid grid-cols-2 gap-2">
         <AcceptReject />
       </div>
-      <button type="button" onClick={openConsentSettings} className="mt-2 w-full rounded-full py-1.5 text-sm font-semibold text-text-2 underline underline-offset-4 hover:text-text">
-        Manage choices
-      </button>
     </Panel>
   );
 }
@@ -35,10 +37,10 @@ export function ConsentBanner() {
 function AcceptReject() {
   return (
     <>
-      <Button type="button" variant="dark" size="sm" onClick={() => chooseConsent({ ads: false, analytics: false })}>
+      <Button type="button" variant="secondary" size="sm" onClick={() => chooseConsent({ ads: false, analytics: false })}>
         Reject all
       </Button>
-      <Button type="button" variant="dark" size="sm" onClick={() => chooseConsent({ ads: true, analytics: true })}>
+      <Button type="button" variant="secondary" size="sm" onClick={() => chooseConsent({ ads: true, analytics: true })}>
         Accept all
       </Button>
     </>
@@ -50,7 +52,7 @@ function Panel({ label, children }: { label: string; children: React.ReactNode }
     <section
       aria-label={label}
       data-consent=""
-      className="fixed inset-x-3 bottom-3 z-40 max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-2xl border border-hairline-strong bg-white p-4 shadow-[var(--shadow-float)] sm:right-auto sm:w-80"
+      className="fixed inset-x-3 bottom-3 z-40 max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-2xl bg-white p-4 shadow-float sm:left-auto sm:w-80"
     >
       {children}
     </section>

@@ -228,9 +228,9 @@ function ReferralList({ data, status, q, page, link, viewerId }: { data: AdminRe
       )}
       {pages > 1 ? (
         <nav aria-label="Pages" className="flex items-center justify-between text-sm">
-          {page > 1 ? <Link href={link({ page: page - 1 })} className="font-semibold text-accent-ink hover:underline">← Newer</Link> : <span />}
+          {page > 1 ? <Link href={link({ page: page - 1 })} className="text-link">← Newer</Link> : <span />}
           <span className="text-muted">Page {page} of {pages}</span>
-          {page < pages ? <Link href={link({ page: page + 1 })} className="font-semibold text-accent-ink hover:underline">Older →</Link> : <span />}
+          {page < pages ? <Link href={link({ page: page + 1 })} className="text-link">Older →</Link> : <span />}
         </nav>
       ) : null}
       <p className="text-xs text-muted">
@@ -250,7 +250,7 @@ function ReferralRow({ r, viewerId }: { r: AdminReferralRow; viewerId: string })
         <span className="block text-xs text-text-2">{r.source === "late" ? "Entered on the dashboard" : "At sign-up"}</span>
       </td>
       <td className="py-2.5 pr-3">
-        <UserLink id={r.referrerId} email={r.referrerEmail} className="" />
+        <UserLink id={r.referrerId} email={r.referrerEmail} />
       </td>
       <td className="py-2.5 pr-3 font-mono text-xs">{r.code}</td>
       <td className="py-2.5 pr-3">

@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { IconCheck } from "@/components/icons";
-import { BorderBeam } from "@/components/motion/border-beam";
 import { CopyButton, inputClass } from "@/components/tools/ui";
 import { HANDLE_MAX, HANDLE_MIN, checkHandle, usernameIdeas } from "@/lib/username";
 
@@ -15,9 +14,8 @@ export function UsernameGenerator() {
   const check = useMemo(() => checkHandle(own), [own]);
 
   return (
-    <div className="grid gap-6 text-left lg:grid-cols-[1fr_1.15fr]">
-      <div className="group relative space-y-4 rounded-3xl bg-white p-5 shadow-float ring-1 ring-hairline sm:p-7">
-        <BorderBeam mode="focus" />
+    <div className="grid gap-6 lg:grid-cols-[1fr_1.15fr]">
+      <div className="space-y-4 rounded-3xl border border-hairline-strong bg-white p-5 sm:p-7">
         <div>
           <label htmlFor="un-name" className="text-sm font-bold">
             Your name or brand
@@ -43,14 +41,14 @@ export function UsernameGenerator() {
         </div>
         <p className="text-xs text-muted">This tool checks only length and characters. Whether a username is free, only X can tell: look it up on X before you decide.</p>
       </div>
-      <div className="rounded-3xl border border-hairline bg-surface-2 p-5 sm:p-7" aria-live="polite">
-        <h2 className="text-sm font-bold">
+      <div className="rounded-3xl bg-tint p-5 sm:p-7" aria-live="polite">
+        <h2 className="font-sans text-sm font-bold tracking-normal">
           Username ideas <span className="font-semibold tabular-nums text-muted">({ideas.length})</span>
         </h2>
         {ideas.length ? (
           <ul className="mt-4 grid gap-2 sm:grid-cols-2" data-testid="username-list">
             {ideas.map((u) => (
-              <li key={u} className="flex items-center justify-between gap-2 rounded-2xl border border-hairline bg-white px-4 py-2.5 shadow-[var(--shadow-hair)]">
+              <li key={u} className="flex items-center justify-between gap-2 rounded-2xl border border-hairline bg-white px-4 py-2.5">
                 <span className="min-w-0 truncate font-semibold">
                   <IconCheck size={14} className="mr-1 inline text-ok" aria-hidden="true" />@{u}
                 </span>

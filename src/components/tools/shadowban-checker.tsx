@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
-import { IconAlert, IconArrowRight, IconCheck, IconInfo, IconSearch, IconX } from "@/components/icons";
+import { IconAlert, IconCheck, IconInfo, IconSearch, IconX } from "@/components/icons";
 import { CopyButton, inputClass } from "@/components/tools/ui";
 import { site } from "@/config/site";
 import {
@@ -182,8 +182,8 @@ export function ShadowbanChecker() {
   const answered = CHECK_IDS.filter((id) => answers[id]).length;
 
   return (
-    <div className="text-left">
-      <form onSubmit={start} noValidate className="mx-auto max-w-2xl rounded-3xl border border-hairline bg-white p-5 shadow-[var(--shadow-soft)] sm:p-6">
+    <div>
+      <form onSubmit={start} noValidate className="max-w-3xl rounded-3xl border border-hairline-strong bg-white p-5 sm:p-7">
         <label htmlFor={inputId} className="text-sm font-bold">
           Your X (Twitter) username
         </label>
@@ -208,9 +208,9 @@ export function ShadowbanChecker() {
           </div>
           <button
             type="submit"
-            className="btn-shine inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 font-semibold text-accent-contrast shadow-[var(--shadow-red)] hover:bg-accent-hover active:scale-[.98]"
+            className="btn btn-primary btn-md"
           >
-            {user ? "Update" : "Start the test"} <IconArrowRight size={17} className="nudge" />
+            {user ? "Update" : "Start the test"}
           </button>
         </div>
         {error ? (
@@ -226,7 +226,7 @@ export function ShadowbanChecker() {
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start">
         <div>
-          <div className="flex items-start gap-3 rounded-2xl border border-accent/20 bg-tint px-4 py-3 text-sm text-text-2">
+          <div className="flex items-start gap-3 rounded-2xl bg-tint px-4 py-3.5 text-[0.9375rem] leading-relaxed text-text-2">
             <IconInfo size={18} className="mt-0.5 shrink-0 text-accent-ink" />
             <p>
               <b className="text-text">Check from a second X account</b>, or ask a friend who doesn&apos;t follow you. X only shows search to signed-in
@@ -240,7 +240,7 @@ export function ShadowbanChecker() {
               const link = links && c.link ? c.link(links) : null;
               const a = answers[id];
               return (
-                <li key={id} className="rounded-3xl border border-hairline bg-white p-5 shadow-[var(--shadow-hair)] sm:p-6">
+                <li key={id} className="rounded-3xl border border-hairline-strong bg-white p-5 sm:p-6">
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="flex items-center gap-3 text-lg font-bold">
                       <span
@@ -259,7 +259,7 @@ export function ShadowbanChecker() {
                         rel="noopener noreferrer"
                         className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border-strong bg-white px-3.5 py-1.5 text-sm font-semibold hover:border-accent hover:text-accent-ink"
                       >
-                        {link.label} <IconArrowRight size={14} className="-rotate-45" />
+                        {link.label}
                         <span className="sr-only">(opens X in a new tab)</span>
                       </a>
                     ) : null}
@@ -306,13 +306,13 @@ export function ShadowbanChecker() {
         <aside className="lg:sticky lg:top-24">
           <div aria-live="polite" data-testid="sb-result" data-level={verdict.level} className={`rounded-3xl p-6 ring-1 ${style.box}`}>
             <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-text-2">{user ? `Result for @${user}` : "Your result"}</p>
+              <p className="text-sm font-bold text-text-2">{user ? `Result for @${user}` : "Your result"}</p>
               <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums ${style.chip}`}>
                 {answered} / {CHECK_IDS.length} checked
               </span>
             </div>
             <div className="mt-4 flex items-start gap-3">
-              <span className={`grid size-11 shrink-0 place-items-center rounded-2xl ${style.chip} shadow-[var(--shadow-hair)]`}>{style.icon}</span>
+              <span className={`grid size-11 shrink-0 place-items-center rounded-2xl ${style.chip}`}>{style.icon}</span>
               <div>
                 <p className="font-display text-xl font-extrabold leading-snug tracking-tight text-text">{verdict.title}</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-text-2">{verdict.summary}</p>
@@ -321,7 +321,7 @@ export function ShadowbanChecker() {
             {verdict.issues.length ? (
               <ul className="mt-5 space-y-3">
                 {verdict.issues.map((id) => (
-                  <li key={id} className="rounded-2xl bg-white p-4 text-sm shadow-[var(--shadow-hair)]">
+                  <li key={id} className="rounded-2xl bg-white p-4 text-sm">
                     <p className="font-bold text-text">{ISSUE_INFO[id].label}</p>
                     <p className="mt-1 leading-relaxed text-text-2">{ISSUE_INFO[id].fix}</p>
                   </li>
@@ -343,7 +343,7 @@ export function ShadowbanChecker() {
           </div>
           <p className="mt-4 px-1 text-sm text-text-2">
             Full guide:{" "}
-            <Link href="/blog/twitter-shadowban" className="font-semibold text-accent-ink hover:underline">
+            <Link href="/blog/twitter-shadowban" className="text-link">
               why shadowbans happen and how to fix them
             </Link>
             .

@@ -118,7 +118,7 @@ export function XAccountsManager({
           ...(summary.giftedExtraSlots ? [["Extra gifted", String(summary.giftedExtraSlots)]] : []),
         ].map(([k, v]) => (
           <div key={k} className="rounded-xl border border-border px-4 py-3">
-            <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{k}</dt>
+            <dt className="text-sm text-muted">{k}</dt>
             <dd className="mt-1 text-lg font-bold">{v}</dd>
           </div>
         ))}
@@ -189,7 +189,7 @@ export function XAccountsManager({
                 Each account can buy up to {MAX_PURCHASED_X_ACCOUNT_SLOTS} extra slots.
               </p>
               <div className="flex flex-wrap items-start gap-3">
-                {cardAvailable ? <StartCardCheckout product="X_ACCOUNT_SLOT" returnTo="/dashboard#x-accounts" label={`Pay by card (${priceLabel})`} size="md" className="" /> : null}
+                {cardAvailable ? <StartCardCheckout product="X_ACCOUNT_SLOT" returnTo="/dashboard#x-accounts" label={`Pay by card (${priceLabel})`} size="md" /> : null}
                 {checkoutAvailable ? (
                   <Button onClick={buySlot} disabled={busy !== null} variant={cardAvailable ? "secondary" : "primary"}>
                     {busy === "buy" ? <Spinner /> : null}

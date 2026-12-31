@@ -28,7 +28,7 @@ export default function Page() {
       name="Twitter growth calculator"
       title={
         <>
-          Twitter growth <span className="text-gradient">calculator</span>
+          Twitter growth calculator
         </>
       }
       lead="This free Twitter growth calculator estimates how long it takes to reach a follower goal. Enter your followers now, your goal, how many accounts you follow a day and your own follow-back rate, and it shows the follows needed and the days to get there. It is an estimate, and it runs in your browser."
@@ -39,7 +39,7 @@ export default function Page() {
         body: "GrowX's Who followed back page shows everyone who followed you back, how long it took and which source worked best, so your next estimate starts from real numbers. Free to start, with a 14-day Premium trial and no card.",
       }}
     >
-      <h2 className="h-rule">The formula</h2>
+      <h2>The formula</h2>
       <p>The calculator uses three steps, with your numbers:</p>
       <ul>
         <li>
@@ -56,7 +56,7 @@ export default function Page() {
         Example: from 500 to 1,500 followers is 1,000 to gain. At a 10% follow-back rate that takes 10,000 follows, and at 100 follows a day, about 100 days. These
         are example numbers, not a typical result.
       </p>
-      <h2 className="h-rule">What the estimate leaves out</h2>
+      <h2>What the estimate leaves out</h2>
       <ul>
         <li>
           <strong>Unfollows.</strong> Some people unfollow later; a <Link href="/features/twitter-follower-tracker">follower tracker</Link> shows how many.
@@ -72,7 +72,7 @@ export default function Page() {
           <strong>Your rate changes.</strong> A better profile and better sources raise it; a weak source lowers it.
         </li>
       </ul>
-      <h2 className="h-rule">How to raise your follow-back rate</h2>
+      <h2>How to raise your follow-back rate</h2>
       <p>
         The rate is the lever that matters most. Follow people who are likely to care: the newest followers of accounts in your niche, or the people replying to posts on
         your topic. GrowX&apos;s <Link href="/features/follow-followers-of-any-account">follow the followers of any X account</Link> and{" "}

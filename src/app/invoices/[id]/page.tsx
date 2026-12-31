@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { PrintButton } from "@/components/print-button";
 import { LinkButton } from "@/components/ui/button";
@@ -42,15 +41,16 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
   return (
     <div className="flex-1 bg-surface-2 py-8 print:bg-white print:py-0">
       <div className="no-print mx-auto mb-4 flex max-w-3xl flex-wrap justify-between gap-3 px-4">
-        <LinkButton href="/dashboard" variant="ghost" size="sm">← Back to dashboard</LinkButton>
+        <LinkButton href="/dashboard" variant="ghost" size="sm">Back to dashboard</LinkButton>
         <PrintButton />
       </div>
 
-      <article className="invoice-doc mx-auto max-w-3xl rounded-2xl border border-border bg-white p-6 shadow-[var(--shadow-soft)] sm:p-10 print:max-w-none print:rounded-none print:border-0 print:p-0 print:shadow-none" data-testid="invoice">
+      <article className="invoice-doc mx-auto max-w-3xl rounded-2xl border border-border bg-white p-6 sm:p-10 print:max-w-none print:rounded-none print:border-0 print:p-0 print:shadow-none" data-testid="invoice">
         <header className="flex flex-wrap items-start justify-between gap-6 border-b border-border pb-6">
           <div>
             {/* The logo pack's horizontal lockup (473 x 125), shown 40px tall, with half the icon's height (20px) of clear space below. */}
-            <Image src="/brand/growx-logo-horizontal-onlight.svg" alt="GrowX" width={151} height={40} className="h-10 w-auto" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- a small drawing */}
+            <img src="/brand/growx-logo-horizontal-onlight.svg" alt="GrowX" width={151} height={40} className="h-10 w-auto" />
             <p className="mt-5 text-xs text-muted">{SELLER.website}</p>
           </div>
           <div className="text-right">

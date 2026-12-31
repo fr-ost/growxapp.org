@@ -47,7 +47,7 @@ export function DashboardOptIn({ optedIn, card = false }: { optedIn: boolean; ca
   );
   if (!card) return content;
   return (
-    <section aria-label="Newsletter" data-testid="newsletter-box" className="animate-fade-up rounded-2xl border border-hairline bg-white px-5 py-4 shadow-hair sm:px-6">
+    <section aria-label="Newsletter" data-testid="newsletter-box" className="rounded-2xl border border-hairline bg-white px-5 py-4 sm:px-6">
       {content}
     </section>
   );

@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BorderBeam } from "@/components/motion/border-beam";
 import { CopyGlyph, copyButtonClass } from "@/components/tools/ui";
 import { LONG_POST_LIMIT, POST_LIMIT, countLinks, weightedLength } from "@/lib/tweet-text";
 
@@ -48,8 +47,7 @@ export function CharacterCounter() {
   };
 
   return (
-    <div className="group relative rounded-3xl bg-white p-5 shadow-float ring-1 ring-hairline sm:p-7">
-      <BorderBeam mode="focus" />
+    <div className="rounded-3xl border border-hairline-strong bg-white p-5 sm:p-7">
       <label htmlFor="cc-text" className="text-sm font-bold">
         Your post
       </label>
@@ -65,7 +63,7 @@ export function CharacterCounter() {
         <div className="flex items-center gap-3" aria-live="polite">
           <Ring used={stats.used} limit={limit} />
           <div>
-            <p className={`font-display text-2xl font-extrabold tabular-nums ${over ? "text-danger" : ""}`}>
+            <p className={`text-2xl font-extrabold tabular-nums ${over ? "text-danger" : ""}`}>
               {stats.used.toLocaleString("en")} <span className="text-base font-semibold text-muted">/ {limit.toLocaleString("en")}</span>
             </p>
             <p className={`text-sm font-semibold tabular-nums ${over ? "text-danger" : "text-text-2"}`}>
@@ -90,9 +88,9 @@ export function CharacterCounter() {
           ["Words", stats.words],
           ["Links", stats.links],
         ].map(([k, v]) => (
-          <div key={k as string} className="rounded-2xl bg-surface-2 px-4 py-3 ring-1 ring-hairline">
-            <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{k}</dt>
-            <dd className="mt-1 font-display text-xl font-extrabold tabular-nums">{(v as number).toLocaleString("en")}</dd>
+          <div key={k as string} className="rounded-2xl bg-tint px-4 py-3">
+            <dt className="text-sm font-semibold text-text-2">{k}</dt>
+            <dd className="mt-1 text-xl font-extrabold tabular-nums">{(v as number).toLocaleString("en")}</dd>
           </div>
         ))}
       </dl>

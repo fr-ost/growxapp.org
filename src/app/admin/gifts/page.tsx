@@ -57,7 +57,7 @@ export default async function AdminGiftsPage() {
           ))}
         </ul>
         <p className="mt-4 text-sm text-text-2">
-          Extend or revoke a gift, see revoked gifts and the full log on the <Link href="/admin/gifts/history" className="font-semibold text-accent-ink hover:underline">gift history</Link> page.
+          Extend or revoke a gift, see revoked gifts and the full log on the <Link href="/admin/gifts/history" className="text-link">gift history</Link> page.
         </p>
       </Panel>
 

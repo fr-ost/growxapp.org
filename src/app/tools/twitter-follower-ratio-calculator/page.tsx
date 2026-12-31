@@ -25,24 +25,24 @@ export default function Page() {
     <ToolPage
       path={PATH}
       name="Twitter follower ratio calculator"
-      title={<>Twitter follower ratio <span className="text-gradient">calculator</span></>}
+      title="Twitter follower ratio calculator"
       lead="This free Twitter follower ratio calculator shows your followers-to-following ratio and how close you are to X's following limit. Enter your followers and following to see your ratio, your estimated following cap and how many more accounts you can follow on X."
       tool={<RatioCalculator />}
       faqs={faqs}
     >
-      <h2 className="h-rule">Why your follower ratio matters</h2>
+      <h2>Why your follower ratio matters</h2>
       <p>
         Your ratio is one of the first things people notice on your profile. A healthy balance between followers and following makes an account look
         credible, and it keeps room under X&apos;s following limit so you can keep following new, relevant people. Read our full guide to the{" "}
         <Link href="/blog/twitter-follower-ratio">Twitter follower ratio</Link>.
       </p>
-      <h2 className="h-rule">How the following cap works</h2>
+      <h2>How the following cap works</h2>
       <ul>
         <li>X does not publish an exact number for its following limit, so this calculator uses a common working estimate.</li>
         <li>By that estimate: up to <strong>5,000</strong> following for everyone, and above that about <strong>10% above your follower count</strong>.</li>
         <li>Separately, X limits how many accounts you can follow per day, and following in bursts can trigger temporary limits.</li>
       </ul>
-      <h2 className="h-rule">Improve your ratio with GrowX</h2>
+      <h2>Improve your ratio with GrowX</h2>
       <p>
         GrowX&apos;s <Link href="/features/twitter-unfollow-tool">unfollow tool</Link> finds accounts that don&apos;t follow you back so you can
         review and unfollow them at a safe pace. It can also{" "}

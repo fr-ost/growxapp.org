@@ -57,11 +57,10 @@ export default function FeaturesPage() {
         ]}
       />
       <PageHero
-        eyebrow="Features"
-        title={<>Every tool you need to <span className="text-gradient">grow on X.</span></>}
+        title="Every tool you need to grow on X."
         actions={
           <>
-            <CwsButton campaign="features" content="hero" size="lg" data-magnetic="6">
+            <CwsButton campaign="features" content="hero" size="lg">
               Add to Chrome, free
             </CwsButton>
             <LinkButton href="/pricing" variant="secondary" size="lg">
@@ -73,7 +72,7 @@ export default function FeaturesPage() {
         <p>
           Auto follow, List follow, a post scheduler, the GrowX AI writer, the AI Reply Assistant, analytics, an unfollower tracker and
           cleanup tools, grouped by the job you want done: everything in the GrowX Chrome extension, and what is Free versus Premium.{" "}
-          <Link href="/whats-new" className="link-draw font-semibold text-accent-ink">
+          <Link href="/whats-new" className="text-link">
             What&apos;s new in {CURRENT_VERSION}
           </Link>
           .

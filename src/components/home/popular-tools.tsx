@@ -21,13 +21,13 @@ export function PopularTools() {
     <section aria-labelledby="popular-tools" className="pb-14 sm:pb-16">
       <Container>
         <div className="border-t border-hairline pt-8">
-          <h2 id="popular-tools" className="text-base font-bold">
+          <h2 id="popular-tools" className="font-sans text-base font-bold tracking-normal">
             Popular tools
           </h2>
           <ul className="mt-4 grid gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2 lg:grid-cols-4">
             {POPULAR.map((t) => (
               <li key={t.href}>
-                <IntentLink href={t.href} className="link-draw font-semibold text-text-2 hover:text-accent-ink">
+                <IntentLink href={t.href} className="font-semibold text-text-2 hover:text-accent-ink">
                   {t.label}
                 </IntentLink>
               </li>

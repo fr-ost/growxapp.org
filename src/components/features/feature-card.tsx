@@ -1,47 +1,20 @@
-import { IntentLink } from "@/components/ui/intent-link";
 import { FeatureIcon } from "@/components/feature-icon";
-import { IconArrowRight } from "@/components/icons";
+import { IntentLink } from "@/components/ui/intent-link";
 import type { FeatureIcon as IconName } from "@/content/feature-types";
 
-/**
- * Icon tile for feature link cards: a tinted tile whose solid red layer fades in on the
- * parent .group hover/focus (opacity only) while the icon turns white instantly.
- */
-export function FeatureTile({ name, size = 19 }: { name: IconName; size?: number }) {
-  return (
-    <span className="ftile">
-      <span
-        aria-hidden="true"
-        className="ftile-fill"
-      />
-      <FeatureIcon name={name} size={size} className="relative" />
-    </span>
-  );
-}
-
-/**
- * A feature link card (features index, "More from GrowX"). Lift + pointer spotlight; the
- * label's arrow fades in and nudges on hover. Put the reveal on the parent <li>, not here,
- * so the reveal owns `translate` on the li and `lift` owns it on the card.
- */
+/** A feature link: icon, name and one line about it (features page, "More from GrowX", related features). */
 export function FeatureLinkCard({ href, icon, label, blurb, badge }: { href: string; icon: IconName; label: string; blurb: string; badge?: string }) {
   return (
-    <IntentLink
-      href={href}
-      data-spotlight=""
-      className="lift group fcard"
-    >
-      <FeatureTile name={icon} />
+    <IntentLink href={href} className="fcard">
+      <span className="ftile">
+        <FeatureIcon name={icon} size={19} />
+      </span>
       <span className="min-w-0">
-        <span className="flex items-center gap-1 font-bold">
+        <span className="font-bold">
           {label}
-          {badge ? <span className="rounded-full bg-accent px-2 py-px text-[10px] font-bold uppercase tracking-wider text-white">{badge}</span> : null}
-          <IconArrowRight
-            size={14}
-            className="nudge fcard-arrow"
-          />
+          {badge ? <span className="ml-1.5 rounded-full bg-accent px-2 py-0.5 text-xs text-white">{badge}</span> : null}
         </span>
-        <span className="mt-0.5 block text-sm leading-snug text-muted">{blurb}</span>
+        <span className="mt-0.5 block text-[0.9375rem] leading-snug text-text-2">{blurb}</span>
       </span>
     </IntentLink>
   );

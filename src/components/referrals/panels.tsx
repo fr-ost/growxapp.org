@@ -15,7 +15,7 @@ import { Withdraw, type OpenWithdrawal } from "./withdraw";
 export const REFERRAL_LOAD_ERROR = "Referral details could not be loaded right now.";
 
 const statClass = "rounded-xl border border-border px-4 py-3";
-const dtClass = "text-xs font-semibold uppercase tracking-wider text-muted";
+const dtClass = "text-sm text-muted";
 
 /** The "Your affiliate link" panel body (docs/REFERRALS.md section 6). Never shows a person's purchases or per-person money. */
 export function ReferFriends({ o }: { o: ReferralOverview }) {

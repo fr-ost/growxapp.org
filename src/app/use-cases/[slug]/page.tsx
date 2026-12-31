@@ -5,10 +5,8 @@ import { formatPostDate } from "@/components/blog/format-date";
 import { FeatureLinkCard } from "@/components/features/feature-card";
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
-import { IconArrowRight } from "@/components/icons";
 import { dateOfUseCase } from "@/app/sitemap";
 import { JsonLd, breadcrumbLd, faqLd, softwareLdFor, webPageLd } from "@/components/json-ld";
-import { stagger } from "@/components/motion/stagger";
 import { RichText } from "@/components/rich-text";
 import { CwsButton } from "@/components/cws-link";
 import { TrustStrip } from "@/components/trust-strip";
@@ -78,26 +76,26 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
         </p>
         <TrustStrip campaign={campaign} className="mt-4" />
         <p className="mt-2 text-sm text-muted">
-          Free plan forever · Premium from {getTier("PRO_MONTHLY").priceLabel} for 30 days · Last updated{" "}
-          <time dateTime={updated}>{formatPostDate(updated)}</time>
+          Free plan forever, Premium from {getTier("PRO_MONTHLY").priceLabel} for 30 days. Last updated{" "}
+          <time dateTime={updated}>{formatPostDate(updated)}</time>.
         </p>
       </PageHero>
 
-      <Section className="pt-4 sm:pt-6">
-        <Container className="max-w-3xl space-y-12">
+      <Section>
+        <Container className="split-list">
           {u.sections.map((s) => (
-            <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className="scroll-mt-24">
-              <h2 id={`${s.id}-h`} className="reveal-heading text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className="split scroll-mt-24">
+              <h2 id={`${s.id}-h`} className="dd-h2">
                 {s.heading}
               </h2>
-              <div className="mt-4 space-y-4 text-[1.05rem] leading-8 text-text-2 [&_a]:font-semibold [&_a]:text-accent-ink [&_a:hover]:underline">
+              <div className="dd-body">
                 {s.paragraphs.map((p) => (
                   <p key={p}>
                     <RichText text={p} />
                   </p>
                 ))}
                 {s.bullets ? (
-                  <ul className="list-disc space-y-2 pl-6 marker:text-accent">
+                  <ul>
                     {s.bullets.map((b) => (
                       <li key={b}>
                         <RichText text={b} />
@@ -111,19 +109,17 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
         </Container>
       </Section>
 
-      <Section className="bg-surface-2">
-        <Container className="max-w-3xl">
-          <SectionHeading eyebrow="Your plan" title="How to do it with GrowX" />
-          <ol className="mt-8 space-y-4">
+      <Section className="bg-tint">
+        <Container className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <SectionHeading title="How to do it with GrowX" />
+          <ol className="steps">
             {u.workflow.map((w, i) => (
-              <li key={w.title} className="reveal flex gap-4 rounded-3xl border border-hairline bg-white p-5 shadow-hair" style={stagger(i)}>
-                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink font-mono text-sm font-bold text-white">{i + 1}</span>
-                <span>
-                  <span className="block font-bold">{w.title}</span>
-                  <span className="mt-1 block text-text-2 [&_a]:font-semibold [&_a]:text-accent-ink">
-                    <RichText text={w.text} />
-                  </span>
-                </span>
+              <li key={w.title}>
+                <span aria-hidden="true">{i + 1}</span>
+                <h3 className="pt-2 text-xl font-bold">{w.title}</h3>
+                <p className="mt-2 leading-relaxed text-text-2">
+                  <RichText text={w.text} />
+                </p>
               </li>
             ))}
           </ol>
@@ -132,21 +128,21 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
 
       <Section>
         <Container>
-          <SectionHeading eyebrow="Features" title="The GrowX features this uses" center />
-          <ul data-spotlight-group="" className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((f, i) => (
-              <li key={f.slug} className="reveal" style={stagger(i % 3)}>
+          <SectionHeading title="The GrowX features this uses" />
+          <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((f) => (
+              <li key={f.slug}>
                 <FeatureLinkCard href={`/features/${f.slug}`} icon={f.icon} label={f.nav} blurb={f.blurb} />
               </li>
             ))}
           </ul>
           {tools.length ? (
-            <p className="mt-8 text-center text-text-2">
+            <p className="mt-8 text-text-2">
               Free tools that help:{" "}
               {tools.map((t, i) => (
                 <span key={t.href}>
                   {i ? ", " : ""}
-                  <IntentLink href={t.href} className="font-semibold text-accent-ink underline-offset-4 hover:underline">
+                  <IntentLink href={t.href} className="text-link">
                     {t.label}
                   </IntentLink>
                 </span>
@@ -157,29 +153,27 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
         </Container>
       </Section>
 
-      <Section className="bg-surface-2">
-        <Container className="max-w-3xl">
-          <SectionHeading eyebrow="FAQ" title="Questions" center />
-          <div className="reveal mt-10">
-            <Faq items={u.faq} />
-          </div>
+      <Section className="bg-tint">
+        <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <SectionHeading title="Questions" />
+          <Faq items={u.faq} />
         </Container>
       </Section>
 
       {posts.length ? (
         <Section>
           <Container>
-            <SectionHeading eyebrow="Guides" title="Read next" center />
-            <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <SectionHeading title="Read next" />
+            <ul className="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {posts.map((p) => (
                 <li key={p.slug}>
                   <PostCard post={p} headingLevel="h3" />
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-center">
-              <IntentLink href="/use-cases" className="inline-flex items-center gap-1 font-semibold text-accent-ink">
-                All use cases <IconArrowRight size={15} className="nudge" />
+            <p className="mt-8">
+              <IntentLink href="/use-cases" className="text-link">
+                All use cases
               </IntentLink>
             </p>
           </Container>

@@ -7,7 +7,7 @@ import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, BROWSERS, BROWSER_SUPPORT_ANSWER
 /**
  * The /faq page: every common question in one place, grouped by topic. Answers are plain text (they are also
  * rendered as FAQPage structured data) and must match docs/PRODUCT_FACTS.md, the pricing page and the refund
- * policy. `more` adds a "Learn more" link under the answer on the page only.
+ * policy. `more` adds a link under the answer on the page only.
  */
 export interface FaqItem {
   q: string;

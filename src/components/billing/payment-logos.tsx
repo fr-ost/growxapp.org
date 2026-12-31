@@ -19,9 +19,9 @@ const CARD_BRANDS = [
 
 const COINS = [
   { file: "eth", name: "Ethereum (ETH)", label: "ETH" },
-  { file: "usdt", name: "Tether (USDT) on BNB Smart Chain", label: "USDT · BEP20" },
-  { file: "bnb", name: "BNB Smart Chain (BEP20)", label: "BNB Smart Chain · BEP20" },
-  { file: "usdc", name: "USD Coin (USDC) on Base", label: "USDC · Base" },
+  { file: "usdt", name: "Tether (USDT) on BNB Smart Chain", label: "USDT (BEP20)" },
+  { file: "bnb", name: "BNB Smart Chain (BEP20)", label: "BNB Smart Chain (BEP20)" },
+  { file: "usdc", name: "USD Coin (USDC) on Base", label: "USDC (Base)" },
 ] as const;
 
 const chip = "inline-flex h-8 items-center rounded-md border border-hairline-strong bg-white px-2";
@@ -45,7 +45,7 @@ export function CoinLogos({ className = "" }: { className?: string }) {
   return (
     <ul aria-label="Crypto accepted" className={`flex flex-wrap items-center gap-1.5 ${className}`} data-testid="coin-logos">
       {COINS.map((c) => (
-        <li key={c.file} className={`${chip} gap-1.5 font-mono text-[11px] font-semibold text-text-2`} title={c.name}>
+        <li key={c.file} className={`${chip} gap-1.5 text-xs font-semibold text-text-2`} title={c.name}>
           {/* The alt names the coin for screen readers (and image search); the short visible label repeats it. */}
           {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SVG; next/image adds nothing here */}
           <img src={`/payment-logos/${c.file}.svg`} alt={c.name} width={18} height={18} loading="lazy" decoding="async" />

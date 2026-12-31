@@ -1,146 +1,62 @@
 "use client";
 
-import { APP_LANGUAGE_COUNT, BROWSER_REQUIREMENT_LINE, PRICES } from "@/config/site-facts";
 import Link from "next/link";
-import { IntentLink } from "@/components/ui/intent-link";
-import type { ComponentType, ReactNode } from "react";
 import { PostCardView, type PostSummary } from "@/components/blog/post-card";
-import { Bento } from "@/components/home/bento";
 import { CtaBand } from "@/components/home/cta-band";
-import { FactStrip } from "@/components/home/fact-strip";
 import { Faq } from "@/components/home/faq";
-import { PaceConsole } from "@/components/home/pace-console";
+import { Hero } from "@/components/home/hero";
 import { PopularTools } from "@/components/home/popular-tools";
-import { PrivacyMap } from "@/components/home/privacy-map";
-import { showcaseSteps } from "@/components/home/showcase-chapter";
-import {
-  IconActivity,
-  IconArrowRight,
-  IconCalendar,
-  IconCheck,
-  IconClock,
-  IconGauge,
-  IconKeyboard,
-  IconLock,
-  IconMoon,
-  IconShield,
-  IconSparkles,
-  IconWand,
-  IconZap,
-} from "@/components/icons";
-import { Screenshot } from "@/components/marketing/screenshot";
-import { Backdrop } from "@/components/motion/backdrop";
-import { BorderBeam } from "@/components/motion/border-beam";
-import { InkStage } from "@/components/motion/ink-stage";
+import { alsoInGrowX, featureRows } from "@/components/home/features";
+import { IconCheck } from "@/components/icons";
+import { PACE_PRESETS } from "@/config/paces";
 import { Kbd } from "@/components/motion/kbd";
-import { Marquee } from "@/components/motion/marquee";
-import { ScrollStory } from "@/components/motion/scroll-story";
-import { SettleWords } from "@/components/motion/settle-words";
-import { Stage3D } from "@/components/motion/stage";
-import { cssVars, stagger } from "@/components/motion/stagger";
-import { StepRail } from "@/components/motion/step-rail";
-import { ToolGlyph, toolKey } from "@/components/motion/tool-glyph";
-import { WordRoll } from "@/components/motion/word-roll";
-import { PhoneHandoff } from "@/components/phone-handoff";
-import { CwsButton, IconBrowser } from "@/components/cws-link";
+import { Screenshot } from "@/components/marketing/screenshot";
+import { Testimonials } from "@/components/testimonials";
 import { LinkButton } from "@/components/ui/button";
-import { Container, Eyebrow, IconBubble, Section, SectionHeading } from "@/components/ui/primitives";
+import { IntentLink } from "@/components/ui/intent-link";
+import { Container, Section, SectionHeading } from "@/components/ui/primitives";
 import { toolNav } from "@/config/nav";
 import { getTier, TRIAL_DAYS } from "@/config/pricing";
-import { TrustStrip } from "@/components/trust-strip";
-import { Testimonials } from "@/components/testimonials";
-
+import { APP_LANGUAGE_COUNT, PRICES } from "@/config/site-facts";
 import { faqs } from "@/content/home-faqs";
 
-type Icon = ComponentType<{ size?: number; className?: string }>;
-
-const steps: { icon: Icon; title: string; body: string }[] = [
-  { icon: IconBrowser, title: "Add GrowX to your browser", body: "Install the free extension. It works inside your own x.com session and never asks for your X password." },
-  { icon: IconGauge, title: "Add sources, pick a pace", body: "Name a few accounts in your niche, or let GrowX find them. Pick a pace (Slow is free forever) and press Start." },
-  { icon: IconCalendar, title: "Post, reply and measure", body: "Queue a few posts for your best times, reply early to fresh posts and see what brings followers." },
+const steps = [
+  { title: "Add GrowX to your browser", body: "Install the free extension. It works inside your own x.com session and never asks for your X password." },
+  { title: "Add sources, pick a pace", body: "Name a few accounts in your niche, or let GrowX find them. Pick a pace (Slow is free forever) and press Start." },
+  { title: "Post, reply and measure", body: "Queue a few posts for your best times, reply early to fresh posts and see what brings followers." },
 ];
 
-const safety: { icon: Icon; t: string }[] = [
-  { icon: IconClock, t: "Random delays and regular breaks" },
-  { icon: IconGauge, t: "Rolling hourly and daily caps" },
-  { icon: IconMoon, t: "Optional active hours and warm-up" },
-  { icon: IconShield, t: "Slows down by itself after any X warning" },
-  { icon: IconCheck, t: "Checks that follows really stick" },
-  { icon: IconZap, t: "Posting cap and gap between posts" },
-  { icon: IconKeyboard, t: "Emergency stop: Alt + Shift + S" },
-  { icon: IconActivity, t: "Runs in the background, resumes after restarts" },
+const safety = [
+  "Random delays and regular breaks",
+  "Rolling hourly and daily caps",
+  "Optional active hours and warm-up",
+  "Slows down by itself after any X warning",
+  "Checks that follows really stick",
+  "Posting cap and gap between posts",
+  "Runs in the background, resumes after restarts",
+  "Emergency stop from any tab",
 ];
 
-const privacy: { id: "session" | "storage" | "ai"; micro: string; icon: Icon; t: string; b: string }[] = [
-  { id: "session", micro: "x.com session", icon: IconLock, t: "No X password", b: "GrowX works in the x.com session already signed in to Chrome. No password, no X OAuth." },
-  { id: "storage", micro: "chrome.storage", icon: IconShield, t: "Stored in your browser", b: "Your queue, history, posts and analytics live in Chrome's storage on your computer. Export a backup any time." },
-  { id: "ai", micro: "Chrome's built-in AI", icon: IconSparkles, t: "AI on your computer", b: "GrowX AI uses the model built into Chrome by default, with no API key. Prefer OpenAI? Add your own key. Your drafts are never sent to GrowX." },
+const privacy = [
+  { title: "No X password", body: "GrowX works in the x.com session already signed in to Chrome. No password, no X OAuth." },
+  { title: "Stored in your browser", body: "Your queue, history, posts and analytics live in Chrome's storage on your computer. Export a backup any time." },
+  { title: "AI on your computer", body: "GrowX AI uses the model built into Chrome by default, with no API key. Prefer OpenAI? Add your own key. Your drafts are never sent to GrowX." },
 ];
 
-const moreInGrowX = [
-  "Post check",
-  "Trial results on Home",
-  "Account watcher",
-  "Mention and keyword monitor",
-  "Followers cleanup",
-  "Delete old posts",
-  "Auto-delete (Premium)",
-  "Export center · CSV",
-  "X List manager",
-  "Bookmarks manager",
-  "Giveaway picker",
-  "My X Circle",
-  "Polls and CSV scheduling",
-  "Audience analytics",
-  "Command palette · Ctrl+K",
-  "8 colour themes",
-  "Dark mode",
-  "Daily goals and streaks",
-  "Workspace per X account (Premium)",
-  "Chrome sync",
-  "Backup and restore",
-  "Evergreen recycling (Premium)",
-  "Auto-plug (Premium)",
-  "Weekly report (Premium)",
-  "VIP alerts (Premium)",
-  `Extension in ${APP_LANGUAGE_COUNT} languages`,
-  "AI reply buttons on X (Premium)",
-  "One device per X account slot",
-  "List follow (CSV or TXT)",
-  "List import (Premium)",
-  "Emergency stop · Alt+Shift+S",
-  BROWSER_REQUIREMENT_LINE,
-] as const;
+const free = ["Slow auto follow, about 100 a day", "Schedule up to 10 posts at a time", "Who followed back and your Growth Score", "Who unfollowed you (7 days)", "Fresh posts to reply to, cleanup scan"];
+const premium = ["Everything in Free", "Balanced, Turbo and X Premium paces", "GrowX AI writer, AI replies, unlimited scheduling", "Full analytics, weekly report, follower quality", "Bulk unfollow and automatic cleanup"];
 
-
-/** A glass fact chip over the hero stage edge (md+, aria-hidden via Stage3D, static once popped in). */
-function HeroChip({ i, icon, title, sub, premium = false, className }: { i: number; icon: ReactNode; title: string; sub?: string; premium?: boolean; className: string }) {
+function Ticks({ items, className = "", tick = "text-accent" }: { items: readonly string[]; className?: string; tick?: string }) {
   return (
-    <span
-      className={`chip-in absolute flex max-w-[15rem] items-center gap-2.5 rounded-2xl border border-hairline bg-white/90 px-3 py-2.5 text-left text-sm shadow-[var(--shadow-float)] ${className}`}
-      style={stagger(i)}
-    >
-      <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-ink ring-1 ring-accent/15">{icon}</span>
-      <span className="grid min-w-0 gap-0.5 leading-tight">
-        <span className="flex flex-wrap items-center gap-1.5 font-semibold text-text">
-          {title}
-          {premium ? (
-            <span className="rounded-full bg-accent-soft px-1.5 py-px text-[10px] font-bold uppercase tracking-[0.08em] text-accent-ink">Premium</span>
-          ) : null}
-        </span>
-        {sub ? <span className="text-xs text-text-2 tabular-nums">{sub}</span> : null}
-      </span>
-    </span>
+    <ul className={className}>
+      {items.map((t) => (
+        <li key={t} className="flex gap-2.5">
+          <IconCheck size={18} className={`mt-[0.2em] shrink-0 ${tick}`} /> <span>{t}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
-
-const heroChips = (
-  <>
-    <HeroChip i={0} className="-left-3 top-[26%] lg:-left-6 xl:-left-10" icon={<IconGauge size={16} />} title="Slow pace, free forever" sub="50-120 s between follows" />
-    <HeroChip i={1} className="-right-3 top-[14%] lg:-right-6 xl:-right-10" icon={<IconCalendar size={16} />} title="Queue slots" sub="09:00 · 13:00 · 18:30" />
-    <HeroChip i={2} className="-right-3 top-[64%] lg:-right-6 xl:-right-10" icon={<IconWand size={16} />} title="GrowX AI runs on your computer" premium />
-  </>
-);
 
 /**
  * The home page body. A client component with plain-data props (like PostCardView and FeatureBody): the server still
@@ -148,342 +64,229 @@ const heroChips = (
  * of the whole rendered page. Only the JSON-LD stays on the server (src/app/page.tsx).
  */
 export function HomeView({ posts, release, definition }: { posts: PostSummary[]; release: { version: string; title: string }; definition: string }) {
-  const yearly = getTier("PRO_YEARLY");
   return (
     <>
-
-      {/* HERO: settles in (never fades), then the stage straightens with scroll */}
-      <section className="relative overflow-clip">
-        <Backdrop variant="hero" beams={2} travel={1100} />
-        <Container className="relative pb-12 pt-14 text-center sm:pt-20">
-          <div className="hero-settle" style={stagger(0)}>
-            <Link
-              href="/whats-new"
-              className="group inline-flex max-w-full items-center gap-2 rounded-3xl border border-hairline-strong bg-white/85 sm:rounded-full py-1 pl-1 pr-3 text-sm font-semibold text-text-2 shadow-[var(--shadow-hair)] hover:border-accent/30"
-            >
-              <span className="relative shrink-0 overflow-clip rounded-full bg-brand-deep px-2.5 py-0.5 text-xs font-bold text-white">
-                New
-                <span aria-hidden="true" data-decor="" className="stage-sweep" />
-              </span>
-              <span className="min-w-0 text-left sm:whitespace-nowrap">New in {release.version}: {release.title}</span>
-              <IconArrowRight size={15} className="nudge shrink-0 text-accent-ink" />
+      <Hero
+        definition={definition}
+        news={
+          <p>
+            <Link href="/whats-new" className="text-link">
+              New in {release.version}: {release.title}
             </Link>
-          </div>
-          <h1 className="mx-auto mt-7 max-w-5xl text-display font-extrabold [text-wrap:balance]" style={stagger(1)}>
-            <SettleWords text="GrowX, the Chrome extension for" />{" "}
-            <span className="settle-word" style={cssVars({ "--w": 5 })}>
-              <span className="text-gradient text-sheen">X (Twitter) growth</span>
-            </span>
-          </h1>
-          <p className="hero-settle mt-5 font-display text-[clamp(1.125rem,0.95rem+1vw,1.6rem)] font-semibold text-text" style={stagger(2)}>
-            Built to{" "}
-            <WordRoll
-              align="center"
-              className="text-accent-ink max-sm:grid"
-              phrases={[
-                "follow the right people",
-                "schedule posts and threads",
-                "write with on-device AI",
-                "see which posts work",
-                "spot who unfollowed you",
-                "reply early to fresh posts",
-                "clean up your following",
-              ]}
-              srText="follow the right people, schedule posts and threads, write with on-device AI, see which posts work, spot who unfollowed you, reply early to fresh posts and clean up your following."
-            />
           </p>
-          <p className="hero-settle mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-text-2 [text-wrap:pretty] sm:text-xl" style={stagger(3)}>
-            {definition}
-          </p>
-          <div className="hero-settle mt-9 flex flex-col justify-center gap-3 sm:flex-row" style={stagger(4)}>
-            <CwsButton campaign="home" content="hero" size="lg" data-magnetic="6">
-              Add to Chrome, it&apos;s free
-            </CwsButton>
-            <LinkButton href="/signup" variant="secondary" size="lg">
-              Create free account <IconArrowRight size={18} className="nudge" />
-            </LinkButton>
-          </div>
-          <PhoneHandoff className="mt-6" />
-          <TrustStrip campaign="home" className="hero-settle mt-6 flex justify-center" style={stagger(5)} />
-          <ul className="hero-settle mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-text-2" style={stagger(5)}>
-            {["Free plan forever", `${TRIAL_DAYS}-day Premium trial, no credit card`, "Never asks for your X password"].map((t) => (
-              <li key={t} className="flex items-center gap-1.5">
-                <IconCheck size={16} className="text-accent" /> {t}
+        }
+      />
+
+      {/* WHAT IT DOES: the dashboard, then one row per job. Every picture runs off the right edge of the screen, like the lanes. */}
+      <Section>
+        <Container>
+          <SectionHeading title="Seven growth tools. One simple dashboard.">
+            Stop juggling a follow tool, a scheduler, an analytics app and a tweet deleter. GrowX does the daily work of growing on X in one place.
+          </SectionHeading>
+          <Screenshot
+            src="/screens/overview-280.webp"
+            alt="The GrowX dashboard: 42 of 100 follows done today, a Growth Score of 91, a 13-day streak, the next posts on X and this week's new followers (demo data)"
+            sizes="(min-width: 1240px) 1184px, 100vw"
+            className="mt-10 max-sm:rounded-2xl"
+          />
+          <p className="mt-3 text-sm text-muted">All pictures of GrowX show demo data.</p>
+        </Container>
+      </Section>
+      {featureRows.map((r) => (
+        <Section key={r.title} far={r.far} className="overflow-clip pt-0 sm:pt-0">
+          <Container className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <div>
+              <h3 className="font-display text-[1.625rem] font-extrabold leading-[1.12] sm:text-[2.125rem]">{r.title}</h3>
+              <p className="mt-4 text-[1.0625rem] leading-relaxed text-text-2">{r.body}</p>
+              <Ticks items={r.points} className="mt-5 space-y-2.5 text-text-2" />
+              <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                {r.links.map((l) => (
+                  <IntentLink key={l.href} href={l.href} className="text-link">
+                    {l.label}
+                  </IntentLink>
+                ))}
+              </p>
+            </div>
+            <Screenshot edge src={r.image} alt={r.alt} sizes="(min-width: 1024px) 58vw, 38rem" />
+          </Container>
+        </Section>
+      ))}
+      <Section far={[1750, 900, 560]} className="pt-0 sm:pt-0">
+        <Container>
+          <h2 className="text-2xl font-extrabold sm:text-3xl">Also in GrowX</h2>
+          <ul className="mt-8 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+            {alsoInGrowX.map((t) => (
+              <li key={t.title} className="border-t-[3px] border-accent pt-4">
+                <h3 className="font-bold">
+                  <IntentLink href={t.href} className="hover:text-accent-ink hover:underline underline-offset-4">
+                    {t.title}
+                  </IntentLink>
+                </h3>
+                {t.since ? <p className="mt-0.5 text-sm font-medium text-accent-ink">{t.since}</p> : null}
+                <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-text-2">{t.text}</p>
               </li>
             ))}
           </ul>
-          <div className="relative mx-auto mt-14 max-w-5xl">
-            <Stage3D variant="hero" caption="Screenshots show demo data." chips={heroChips}>
-              <Screenshot
-                src="/screens/overview-251.webp"
-                alt="GrowX dashboard: today's follows and goals, posts up next on X, this week's numbers and the popup with the Balanced pace running (demo data)"
-                priority
-                sizes="(min-width: 1280px) 1024px, 100vw"
-              />
-            </Stage3D>
-          </div>
-        </Container>
-      </section>
-
-      <FactStrip />
-
-      {/* PILLARS */}
-      <Section far={[4996, 3476, 2101]}>
-        <Container>
-          <SectionHeading eyebrow="Everything in one extension" title="Seven growth tools. One simple dashboard." center>
-            Stop juggling a follow tool, a scheduler, an analytics app and a tweet deleter. GrowX does the daily work of growing on X in one place.
-          </SectionHeading>
-          <Bento />
-          <Marquee
-            className="mt-12"
-            label="More in GrowX"
-            items={moreInGrowX.map((t) => (
-              <span key={t} className="mq-chip">
-                {t}
-              </span>
-            ))}
-          />
+          <p className="mt-10 max-w-3xl leading-relaxed text-text-2">
+            And the small things: post check, polls and CSV scheduling, evergreen posts, an audience report, a command palette (Ctrl + K), daily goals and
+            streaks, a workspace for each X account, dark mode and 8 colour themes, Chrome sync, backups, and the extension itself in {APP_LANGUAGE_COUNT} languages.{" "}
+            <Link href="/features" className="text-link">
+              See all features
+            </Link>
+          </p>
         </Container>
       </Section>
 
-      {/* SHOWCASE: sticky scroll story at lg, alternating rows elsewhere */}
-      <Section className="bg-surface-2">
-        <Container>
-          <SectionHeading eyebrow="See it in action" title="Built for the way you actually grow on X." center>
-            Each part of GrowX handles one job well, and they all share what they learn.
-          </SectionHeading>
-          <ScrollStory className="mt-16" caption="Screenshots show demo data." rowsCaption={false} steps={showcaseSteps()} />
+      <Testimonials />
+
+      {/* SAFETY: the paces as four straight lanes */}
+      <Section far={[1000, 730, 500]} className="on-ink bg-ink text-white" aria-labelledby="safety-title">
+        <Container className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div>
+            <h2 id="safety-title" className="text-section font-extrabold">
+              Paced like a careful person, not a bot
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-white/80">
+              GrowX respects the limits X signals. When X shows a warning it backs off by itself, and it stops completely when your account needs your
+              attention. It never clicks through a challenge.
+            </p>
+            <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 font-semibold">
+              Emergency stop: <Kbd tone="ink">Alt</Kbd> + <Kbd tone="ink">Shift</Kbd> + <Kbd tone="ink">S</Kbd>
+            </p>
+            <p className="mt-6 text-white/80">No tool can promise zero risk. Start with the free Slow pace.</p>
+          </div>
+          <div>
+            <table className="lanes-table">
+              <thead>
+                <tr>
+                  <th scope="col">Pace</th>
+                  <th scope="col">Seconds between follows</th>
+                  <th scope="col" className="max-sm:hidden">Follows an hour</th>
+                  <th scope="col">Follows a day, about</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PACE_PRESETS.map((p) => (
+                  <tr key={p.id}>
+                    <th scope="row">
+                      {p.name} <span>{p.premium ? "Premium" : "Free forever"}</span>
+                    </th>
+                    <td>
+                      {p.delay[0]} to {p.delay[1]}
+                    </td>
+                    <td className="max-sm:hidden">{p.perHour}</td>
+                    <td>{p.perDay}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <Ticks items={safety} tick="text-accent-on-ink" className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2" />
+          </div>
         </Container>
       </Section>
 
       {/* HOW IT WORKS */}
-      <Section far={[1080, 614, 605]}>
+      <Section far={[690, 480, 430]}>
         <Container>
-          <SectionHeading eyebrow="How it works" title="Set up in five minutes." center>
-            A setup wizard walks you through it. After that, GrowX works in the background.
-          </SectionHeading>
-          <StepRail
-            className="mt-14"
-            orientation="responsive"
-            itemClassName="reveal"
-            steps={steps.map((s, i) => ({
-              key: s.title,
-              marker: i + 1,
-              content: (
-                <div className="rounded-3xl border border-hairline bg-white p-6 shadow-[var(--shadow-hair)] sm:p-7">
-                  <div className="flex items-center gap-3">
-                    <IconBubble>
-                      <s.icon size={20} />
-                    </IconBubble>
-                    <span className="font-display text-sm font-extrabold text-accent-ink">Step {i + 1}</span>
-                  </div>
-                  <h3 className="mt-4 text-xl font-bold">{s.title}</h3>
-                  <p className="mt-2 leading-relaxed text-text-2 [text-wrap:pretty]">{s.body}</p>
-                </div>
-              ),
-            }))}
-          />
-          <div className="reveal mt-10 text-center">
-            <LinkButton href="/how-it-works" variant="secondary">
-              See the full walkthrough <IconArrowRight size={16} className="nudge" />
-            </LinkButton>
-          </div>
+          <SectionHeading title="Set up in five minutes">A setup wizard walks you through it. After that, GrowX works in the background.</SectionHeading>
+          <ol className="steps steps-row mt-12">
+            {steps.map((s, i) => (
+              <li key={s.title}>
+                <span aria-hidden="true">{i + 1}</span>
+                <h3 className="text-xl font-bold">{s.title}</h3>
+                <p className="mt-2 leading-relaxed text-text-2">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+          <LinkButton href="/how-it-works" variant="secondary" className="mt-10">
+            See the full walkthrough
+          </LinkButton>
         </Container>
       </Section>
 
-      {/* SAFETY: an ink chapter whose background opens like a curtain */}
-      <InkStage curtain className="py-20 sm:py-28" aria-labelledby="safety-title">
+      {/* PRIVACY */}
+      <Section far={[530, 270, 220]} className="bg-tint">
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
-            <div>
-              <div className="reveal" style={stagger(0)}>
-                <Eyebrow tone="light">Safety first</Eyebrow>
-              </div>
-              <h2 id="safety-title" className="reveal-heading mt-4 text-section font-extrabold [text-wrap:balance]" style={stagger(1)}>
-                Paced like a careful person, not a bot.
-              </h2>
-              <p className="reveal mt-4 max-w-[60ch] text-lg leading-relaxed text-white/70 [text-wrap:pretty]" style={stagger(2)}>
-                GrowX respects the limits X signals. When X shows a warning it backs off by itself, and it stops completely when your account
-                needs your attention. It never clicks through a challenge.
-              </p>
-              <p className="reveal mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold text-white" style={stagger(3)}>
-                Emergency stop
-                <span className="inline-flex items-center gap-1.5 text-white/75">
-                  <Kbd tone="ink" press i={0}>
-                    Alt
-                  </Kbd>
-                  +
-                  <Kbd tone="ink" press i={1}>
-                    Shift
-                  </Kbd>
-                  +
-                  <Kbd tone="ink" press i={2}>
-                    S
-                  </Kbd>
-                </span>
-              </p>
-              <p className="reveal mt-5 text-sm text-white/75" style={stagger(4)}>
-                No tool can promise zero risk. Start with the free Slow pace.
-              </p>
-            </div>
-            <div className="reveal" style={stagger(1)}>
-              <PaceConsole />
-            </div>
-          </div>
-          <ul data-spotlight-group="" className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {safety.map((s, i) => (
-              <li
-                key={s.t}
-                data-spotlight="ink"
-                className="reveal safe-item"
-                style={stagger(i % 4)}
-              >
-                <span className="bg-brand-deep safe-ic">
-                  <s.icon size={18} />
-                </span>
-                <span className="text-sm font-semibold text-white/90">{s.t}</span>
+          <h2 className="text-section font-extrabold">Your data stays with you</h2>
+          <ul className="mt-9 grid gap-x-12 gap-y-8 md:grid-cols-3">
+            {privacy.map((p) => (
+              <li key={p.title}>
+                <h3 className="text-xl font-bold">{p.title}</h3>
+                <p className="mt-2 leading-relaxed text-text-2">{p.body}</p>
               </li>
             ))}
           </ul>
         </Container>
-      </InkStage>
-
-      {/* PRIVATE BY DESIGN */}
-      <Section far={[1488, 969, 857]}>
-        <Container>
-          <SectionHeading eyebrow="Private by design" title="Your data stays with you." center />
-          <div className="mt-12">
-            <PrivacyMap>
-              <ul data-spotlight-group="" className="grid gap-5 md:grid-cols-3">
-                {privacy.map((c, i) => (
-                  <li
-                    key={c.t}
-                    data-spotlight="ok"
-                    data-privacy={c.id}
-                    className="reveal rounded-3xl border border-hairline bg-white p-7 shadow-[var(--shadow-hair)]"
-                    style={stagger(i)}
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(180deg,#fff,var(--ok-soft))] text-ok shadow-[inset_0_1px_0_#fff,var(--shadow-hair)] ring-1 ring-ok/20">
-                        <c.icon size={21} />
-                      </span>
-                      <span className="font-mono text-[11px] font-semibold text-muted">{c.micro}</span>
-                    </div>
-                    <h3 className="mt-5 text-lg font-bold">{c.t}</h3>
-                    <p className="mt-2 leading-relaxed text-text-2 [text-wrap:pretty]">{c.b}</p>
-                  </li>
-                ))}
-              </ul>
-            </PrivacyMap>
-          </div>
-        </Container>
       </Section>
 
-      {/* PRICING TEASER: prices never move */}
-      <Section far={[1145, 681, 687]} className="bg-surface-2">
-        <Container>
-          <SectionHeading eyebrow="Pricing" title="Free forever. Premium when you want more." center>
+      {/* PRICES */}
+      <Section far={[1100, 650, 530]}>
+        <Container className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <SectionHeading title="Free forever. Premium when you want more.">
             Start free and try every Premium feature for {TRIAL_DAYS} days. No credit card needed.
           </SectionHeading>
-          <div className="mx-auto mt-12 grid max-w-4xl gap-5 md:grid-cols-2">
-            <div className="lift rounded-3xl border border-hairline bg-white p-8 shadow-[var(--shadow-hair)]">
+          <div className="grid overflow-clip rounded-3xl sm:grid-cols-2">
+            <div className="flex flex-col border border-hairline-strong p-7 max-sm:rounded-t-3xl max-sm:border-b-0 sm:rounded-l-3xl sm:border-r-0">
               <h3 className="text-lg font-bold">Free</h3>
-              <p className="mt-3">
-                <span className="font-display text-5xl font-extrabold tabular-nums">$0</span> <span className="text-muted">forever</span>
+              <p className="mt-2">
+                <span className="font-display text-[2.75rem] font-extrabold leading-none tabular-nums">{PRICES.free}</span> <span className="text-text-2">forever</span>
               </p>
-              <ul className="mt-6 space-y-3 text-sm text-text-2">
-                {["Slow auto follow, about 100 a day", "Schedule up to 10 posts at a time", "Who followed back & Growth Score", "Who unfollowed you (7 days)", "Fresh posts to reply to, cleanup scan"].map((t, i) => (
-                  <li key={t} className="reveal flex gap-2" style={stagger(i)}>
-                    <IconCheck size={18} className="shrink-0 text-ok" /> {t}
-                  </li>
-                ))}
-              </ul>
-              <LinkButton href="/signup" variant="secondary" className="mt-8 w-full">
+              <Ticks items={free} className="mb-8 mt-6 space-y-2.5 text-[0.9375rem] text-text-2" />
+              <LinkButton href="/signup" variant="secondary" className="mt-auto w-full">
                 Get started free
               </LinkButton>
             </div>
-            <div className="relative">
-              <div aria-hidden="true" data-decor="" className="glow-soft -bottom-10 left-[10%] right-[10%] h-28 [--glow:rgba(225,29,46,0.3)]" />
-              <div className="relative rounded-3xl border border-accent/30 bg-white p-8 shadow-[var(--shadow-glow)]">
-                <BorderBeam mode="loop" />
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-lg font-bold">Premium</h3>
-                  <span className="reveal-scale bg-brand-deep inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold text-white">
-                    Best value: yearly
-                  </span>
-                </div>
-                <p className="mt-3">
-                  <span className="font-display text-5xl font-extrabold tabular-nums">{yearly.priceLabel}</span> <span className="text-muted">/ year</span>
-                </p>
-                <p className="mt-1 text-sm text-muted tabular-nums">save {PRICES.yearlySavingPct} vs {PRICES.monthly} / 30 days · lifetime {PRICES.lifetime}</p>
-                <ul className="mt-6 space-y-3 text-sm text-text-2">
-                  {["Everything in Free", "Balanced, Turbo & X Premium paces", "GrowX AI writer, AI replies, unlimited scheduling", "Full analytics, weekly report, follower quality", "Bulk unfollow and automatic cleanup"].map((t, i) => (
-                    <li key={t} className="reveal flex gap-2" style={stagger(i)}>
-                      <IconCheck size={18} className="shrink-0 text-accent-ink" /> {t}
-                    </li>
-                  ))}
-                </ul>
-                <LinkButton href="/pricing" className="mt-8 w-full">
-                  See plans <IconArrowRight size={16} className="nudge" />
-                </LinkButton>
-              </div>
+            <div className="on-ink flex flex-col bg-accent p-7 text-white">
+              <h3 className="text-lg font-bold">Premium</h3>
+              <p className="mt-2">
+                <span className="font-display text-[2.75rem] font-extrabold leading-none tabular-nums">{getTier("PRO_YEARLY").priceLabel}</span> a year
+              </p>
+              <p className="mt-2 text-[0.9375rem] tabular-nums">
+                {PRICES.yearlySavingPct} less than {PRICES.monthly} every 30 days. Lifetime {PRICES.lifetime}.
+              </p>
+              <Ticks items={premium} tick="text-white" className="mb-8 mt-5 space-y-2.5 text-[0.9375rem]" />
+              <LinkButton href="/pricing" variant="white" className="mt-auto w-full">
+                See plans
+              </LinkButton>
             </div>
           </div>
         </Container>
       </Section>
 
       {/* FREE TOOLS */}
-      <Section far={[1871, 1350, 692]}>
-        <Container>
-          <SectionHeading eyebrow="Free tools" title="Free X (Twitter) tools, right in your browser." center>
-            No sign-up, nothing to install, nothing you type leaves your computer.
-          </SectionHeading>
-          <ul data-spotlight-group="" className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {/* seven tools + "All free tools" fill two rows of four */}
-            {toolNav.slice(0, 7).map((t, i) => (
-              <li key={t.href} className="reveal" style={stagger(i % 4)}>
-                <IntentLink
-                  href={t.href}
-                  data-spotlight=""
-                  className="group lift tool-card"
-                >
-                  <ToolGlyph tool={toolKey(t.href)} />
-                  <h3 className="mt-4 font-bold leading-snug">{t.label}</h3>
-                  <p className="mt-1.5 flex-1 text-sm text-text-2">{t.blurb}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent-ink">
-                    Open tool <IconArrowRight size={15} className="nudge" />
-                  </span>
+      <Section far={[780, 610, 380]} className="pt-0 sm:pt-0">
+        <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div>
+            <SectionHeading title="Free X (Twitter) tools, right in your browser">No sign-up, nothing to install, nothing you type leaves your computer.</SectionHeading>
+            <LinkButton href="/tools" variant="secondary" className="mt-7">
+              All {toolNav.length} free tools
+            </LinkButton>
+          </div>
+          <ul className="border-t border-hairline">
+            {toolNav.slice(0, 7).map((t) => (
+              <li key={t.href} className="border-b border-hairline">
+                <IntentLink href={t.href} className="group grid gap-x-6 py-3.5 sm:grid-cols-[14rem_1fr] sm:items-baseline">
+                  <h3 className="font-bold group-hover:text-accent-ink group-hover:underline group-hover:underline-offset-4">{t.label}</h3>
+                  <p className="text-[0.9375rem] text-text-2">{t.blurb}</p>
                 </IntentLink>
               </li>
             ))}
-            <li className="reveal" style={stagger(3)}>
-              <IntentLink
-                href="/tools"
-                data-spotlight="ink"
-                className="group lift on-ink flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-ink p-5 text-white"
-              >
-                <span className="bg-brand-deep flex size-14 items-center justify-center rounded-2xl text-white">
-                  <IconArrowRight size={20} className="nudge" />
-                </span>
-                <span className="mt-4 font-bold">All free tools</span>
-              </IntentLink>
-            </li>
           </ul>
         </Container>
       </Section>
 
       {/* BLOG */}
-      <Section far={[1684, 863, 633]} className="bg-surface-2">
+      <Section far={[1390, 540, 510]} className="bg-tint">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading eyebrow="Guides" title="Learn to grow on X" />
-            <LinkButton href="/blog" variant="secondary">
-              All articles <IconArrowRight size={16} className="nudge" />
-            </LinkButton>
+            <h2 className="text-section font-extrabold">Learn to grow on X</h2>
+            <Link href="/blog" className="text-link">
+              All articles
+            </Link>
           </div>
-          <ul data-spotlight-group="" className="mt-10 grid gap-6 md:grid-cols-3">
-            {posts.map((p, i) => (
-              <li key={p.slug} className="relative" style={stagger(i % 3)}>
+          <ul className="mt-9 grid gap-6 md:grid-cols-3">
+            {posts.map((p) => (
+              <li key={p.slug}>
                 <PostCardView post={p} headingLevel="h3" />
               </li>
             ))}
@@ -492,28 +295,23 @@ export function HomeView({ posts, release, definition }: { posts: PostSummary[];
       </Section>
 
       {/* FAQ */}
-      <Section far={[825, 893, 585]}>
-        <Container className="grid gap-10 lg:grid-cols-[1fr_1.5fr]">
-          <div className="lg:sticky lg:top-24 lg:self-start">
-            <SectionHeading eyebrow="FAQ" title="Questions, answered.">
-              More answers in the{" "}
-              <Link href="/faq" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
-                full FAQ
-              </Link>
-              , or{" "}
-              <Link href="/contact" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
-                contact support
-              </Link>
-              .
-            </SectionHeading>
-          </div>
-          <div className="reveal">
-            <Faq items={faqs} />
-          </div>
+      <Section far={[720, 650, 530]}>
+        <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <SectionHeading title="Questions, answered">
+            More answers in the{" "}
+            <Link href="/faq" className="text-link">
+              full FAQ
+            </Link>
+            , or{" "}
+            <Link href="/contact" className="text-link">
+              contact support
+            </Link>
+            .
+          </SectionHeading>
+          <Faq items={faqs} />
         </Container>
       </Section>
 
-      <Testimonials />
       <CtaBand campaign="home" />
       <PopularTools />
     </>

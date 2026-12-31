@@ -1,8 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BorderBeam } from "@/components/motion/border-beam";
-import { stagger } from "@/components/motion/stagger";
 import { CopyButton, entryClass, inputClass } from "@/components/tools/ui";
 import { POST_LIMIT, weightedLength } from "@/lib/tweet-text";
 import { TEMPLATE_CATEGORIES, TWEET_TEMPLATES, fieldLabel, fillTemplate, templateFields, type TemplateCategory, type TweetTemplate } from "@/content/tweet-templates";
@@ -15,7 +13,7 @@ function Preview({ text }: { text: string }) {
     <div className="space-y-2">
       {ps.map((p, i) => (
         <div key={i} className={ps.length > 1 ? "rounded-xl border border-hairline bg-surface-2 px-3 py-2" : ""}>
-          {ps.length > 1 ? <p className="mb-1 text-[11px] font-bold uppercase tracking-wider text-muted">Post {i + 1}</p> : null}
+          {ps.length > 1 ? <p className="mb-1 text-sm font-semibold text-muted">Post {i + 1}</p> : null}
           <p className="whitespace-pre-wrap text-[0.95rem] leading-relaxed">{p}</p>
         </div>
       ))}
@@ -50,7 +48,7 @@ function Editor({ t }: { t: TweetTemplate }) {
         <Preview text={out} />
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className={`font-semibold tabular-nums ${counts.some((c) => c > POST_LIMIT) ? "text-danger" : "text-muted"}`}>
-            {counts.map((c, i) => `${counts.length > 1 ? `Post ${i + 1}: ` : ""}${c} / ${POST_LIMIT}`).join(" · ")}
+            {counts.map((c, i) => `${counts.length > 1 ? `Post ${i + 1}: ` : ""}${c} / ${POST_LIMIT}`).join(", ")}
           </span>
           <CopyButton value={done ? out.replace(/\n[ \t]*---[ \t]*\n/g, "\n\n---\n\n") : ""} label={done ? "Copy post" : "Fill every field"} />
         </div>
@@ -69,49 +67,44 @@ export function TemplateLibrary() {
     setCat(c);
     setFiltered(true);
   };
-  // Colours switch instantly; press feedback (scale) is the only motion.
   const chip = (on: boolean) =>
-    `inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-semibold active:scale-[.97] motion-ok:transition-[scale] motion-ok:duration-[120ms] motion-ok:ease-glide ${
-      on ? "border-transparent bg-brand-deep text-white shadow-[var(--shadow-red)]" : "border-hairline-strong bg-white text-text-2 hover:border-accent/40 hover:text-accent-ink"
+    `inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-[0.9375rem] font-semibold ${
+      on ? "border-transparent bg-accent text-white" : "border-hairline-strong bg-white text-text-2 hover:border-text hover:text-text"
     }`;
   const count = (on: boolean) => `tabular-nums ${on ? "text-white" : "text-muted"}`;
 
   return (
-    <div className="text-left">
-      <div className="group relative rounded-3xl bg-white p-3 shadow-float ring-1 ring-hairline sm:p-4">
-        <BorderBeam mode="focus" />
-        <div role="group" aria-label="Template categories" className="flex flex-wrap justify-center gap-2">
-          <button type="button" aria-pressed={cat === "all"} onClick={() => pick("all")} className={chip(cat === "all")}>
-            All <span className={count(cat === "all")}>{TWEET_TEMPLATES.length}</span>
+    <div>
+      <div role="group" aria-label="Template categories" className="flex flex-wrap gap-2">
+        <button type="button" aria-pressed={cat === "all"} onClick={() => pick("all")} className={chip(cat === "all")}>
+          All <span className={count(cat === "all")}>{TWEET_TEMPLATES.length}</span>
+        </button>
+        {TEMPLATE_CATEGORIES.map((c) => (
+          <button key={c.id} type="button" aria-pressed={cat === c.id} title={c.hint} onClick={() => pick(c.id)} className={chip(cat === c.id)}>
+            {c.name} <span className={count(cat === c.id)}>{TWEET_TEMPLATES.filter((t) => t.cat === c.id).length}</span>
           </button>
-          {TEMPLATE_CATEGORIES.map((c) => (
-            <button key={c.id} type="button" aria-pressed={cat === c.id} title={c.hint} onClick={() => pick(c.id)} className={chip(cat === c.id)}>
-              {c.name} <span className={count(cat === c.id)}>{TWEET_TEMPLATES.filter((t) => t.cat === c.id).length}</span>
-            </button>
-          ))}
-        </div>
+        ))}
       </div>
       <h2 className="sr-only">Templates</h2>
-      <ul className="mt-8 grid gap-4 md:grid-cols-2" data-testid="template-list">
-        {list.map((t, i) => {
+      <ul className="mt-7 grid gap-4 md:grid-cols-2" data-testid="template-list">
+        {list.map((t) => {
           const category = TEMPLATE_CATEGORIES.find((c) => c.id === t.cat);
           return (
             <li
               // Keyed by filter so every card in a new selection is a fresh element and gets @starting-style.
               key={filtered ? `${cat}:${t.id}` : t.id}
-              className={`rounded-3xl border border-hairline bg-white p-5 shadow-[var(--shadow-hair)] ${filtered ? entryClass : ""}`}
-              style={filtered ? stagger(Math.min(i, 6)) : undefined}
+              className={`rounded-3xl border border-hairline-strong bg-white p-5 ${filtered ? entryClass : ""}`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-accent-ink">{category?.name}</p>
+                  <p className="text-sm font-semibold text-accent-ink">{category?.name}</p>
                   <h3 className="mt-1 text-balance text-lg font-bold">{t.title}</h3>
                 </div>
                 <button
                   type="button"
                   aria-expanded={open === t.id}
                   onClick={() => setOpen((o) => (o === t.id ? null : t.id))}
-                  className="shrink-0 rounded-full bg-ink px-4 py-1.5 text-sm font-semibold text-white hover:bg-ink-2 active:scale-[.97] motion-ok:transition-[scale] motion-ok:duration-[120ms] motion-ok:ease-glide"
+                  className="btn btn-dark h-9 shrink-0 px-4 text-sm"
                 >
                   {open === t.id ? "Close" : "Fill in"}
                 </button>

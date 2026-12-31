@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { LOCKUP_WHITE_SVG } from "@/lib/brand-svg";
+import { LOCKUP_SVG } from "@/lib/brand-svg";
 
 const pub = (f: string) => readFileSync(new URL(`../public/${f}`, import.meta.url), "utf8");
 
 describe("logo pack files", () => {
-  it("the social cards draw the same white lockup as public/brand", () => {
-    expect(LOCKUP_WHITE_SVG).toBe(pub("brand/growx-logo-horizontal-white.svg"));
+  it("the pictures of shared links draw the same lockup as public/brand", () => {
+    expect(LOCKUP_SVG).toBe(pub("brand/growx-logo-horizontal-onlight.svg"));
   });
 
   it("the favicon SVG and logo.svg are the pack's icon, and no logo file carries scripts or outside links", () => {

@@ -6,25 +6,20 @@ type Variant = "primary" | "secondary" | "ghost" | "white" | "dark";
 type Size = "sm" | "md" | "lg";
 
 /**
- * Only translate/scale transition, so colour and shadow changes are instant (no transition-all).
- * Hover lifts 2px, press scales to .98, and the focus ring keeps the pill radius.
- * Magnetic pull (fine pointers only): add data-magnetic="6" (hero primary + CTA band primary only);
- * MotionRuntime writes a translate3d transform that composes with the translate/scale utilities.
- * Trailing arrow icons can take className="nudge" to slide 3px on hover.
+ * The class names; the styles live in globals.css (.btn and friends), so each button costs a few bytes per page. One plain
+ * colour each: red for the one thing a page wants, ink or an outline for the rest.
  */
-/** The class names; the styles live in globals.css (.btn and friends), so each button costs a few bytes per page. */
-const base = "btn";
 const variants: Record<Variant, string> = {
-  primary: "btn-shine btn-primary",
+  primary: "btn-primary",
   secondary: "btn-secondary",
   ghost: "btn-ghost",
-  white: "btn-shine btn-white",
+  white: "btn-white",
   dark: "btn-dark",
 };
 const sizes: Record<Size, string> = { sm: "btn-sm", md: "btn-md", lg: "btn-lg" };
 
 export function buttonClasses(variant: Variant = "primary", size: Size = "md", extra = "") {
-  return `${base} ${variants[variant]} ${sizes[size]} ${extra}`.trim();
+  return `btn ${variants[variant]} ${sizes[size]} ${extra}`.trim();
 }
 
 export function Button({

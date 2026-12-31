@@ -11,14 +11,12 @@ import { usePathname } from "next/navigation";
 import { IntentLink } from "@/components/ui/intent-link";
 import { Logo } from "@/components/logo";
 import { IconMail, IconXLogo } from "@/components/icons";
-import { Aurora } from "@/components/motion/aurora";
-import { MotionToggle } from "@/components/motion/motion-toggle";
-import { Wordmark } from "@/components/motion/wordmark";
 import { Container } from "@/components/ui/primitives";
 import { AD_LANDING_PATH, featureMenu, featureNav, toolNav } from "@/config/nav";
 import { FEATURE_SLUGS } from "@/content/feature-slugs";
 import { X_PROFILE_URL, site } from "@/config/site";
 import { CURRENT_VERSION } from "@/content/releases";
+import { TRIAL_DAYS } from "@/config/pricing";
 import { BROWSER_BADGE } from "@/config/site-facts";
 import { FooterStoreLink } from "@/components/footer-store-link";
 import { byCard } from "@/config/payment-copy";
@@ -92,7 +90,7 @@ function SlimFooter() {
     <footer className="on-ink mt-auto bg-ink py-8 text-sm text-white/70">
       <Container className="flex flex-col items-center justify-between gap-4 text-center lg:flex-row lg:text-left">
         <p suppressHydrationWarning>
-          &copy; {new Date().getFullYear()} GrowX · {site.author} · Independent, not affiliated with or endorsed by X Corp.
+          &copy; {new Date().getFullYear()} GrowX, made by {site.author}. Independent, not affiliated with or endorsed by X Corp.
         </p>
         <nav aria-label="Policies and support" className="flex flex-wrap justify-center gap-x-5 gap-y-2">
           {[
@@ -102,11 +100,11 @@ function SlimFooter() {
             { href: "/refund-policy", label: "Refund policy" },
             { href: "/contact", label: "Support" },
           ].map((l) => (
-            <Link key={l.href} href={l.href} className="ft-link underline-offset-4 hover:underline">
+            <Link key={l.href} href={l.href} className="ft-link">
               {l.label}
             </Link>
           ))}
-          <CookieSettingsButton className="ft-link underline-offset-4 hover:underline" />
+          <CookieSettingsButton className="ft-link" />
         </nav>
       </Container>
     </footer>
@@ -116,41 +114,34 @@ function SlimFooter() {
 export function SiteFooter() {
   if (usePathname() === AD_LANDING_PATH) return <SlimFooter />;
   return (
-    <footer className="relative mt-auto overflow-clip bg-ink text-white/70 on-ink">
-      <Aurora tone="ink" />
-      <div className="grain pointer-events-none absolute inset-0" aria-hidden="true" data-decor="" />
-      <div
-        className="draw-x absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#ff5a68,transparent)]"
-        aria-hidden="true"
-        data-decor=""
-      />
-      <Container className="relative grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(6,1fr)]">
-        <div>
+    <footer className="on-ink mt-auto bg-ink text-white/75">
+      <Container className="grid grid-cols-2 gap-x-8 gap-y-12 pb-14 pt-16 md:grid-cols-3 lg:grid-cols-[1.5fr_repeat(6,1fr)] lg:pt-20">
+        <div className="col-span-full lg:col-span-1">
           <Logo tone="light" />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
-            {site.definition}
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <FooterStoreLink className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink transition-[translate] duration-200 ease-glide hover:-translate-y-0.5" />
-            <a
-              href={`mailto:${site.supportEmail}`}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white hover:border-white/40"
-            >
-              <IconMail size={16} /> Email us
-            </a>
-            {X_PROFILE_URL ? (
-              <a
-                href={X_PROFILE_URL}
-                target="_blank"
-                rel="me noopener"
-                aria-label={`GrowX on X, ${site.profiles.x} (opens in a new tab)`}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white hover:border-white/40"
-              >
-                <IconXLogo size={14} /> {site.profiles.x}
+          <p className="mt-5 max-w-sm text-sm leading-relaxed">{site.definition}</p>
+          <ul className="mt-6 space-y-2.5 text-sm font-semibold text-white">
+            <li>
+              <FooterStoreLink className="inline-flex items-center gap-2 underline-offset-4 hover:underline" />
+            </li>
+            <li>
+              <a href={`mailto:${site.supportEmail}`} className="inline-flex items-center gap-2 underline-offset-4 hover:underline">
+                <IconMail size={16} /> Email us
               </a>
+            </li>
+            {X_PROFILE_URL ? (
+              <li>
+                <a
+                  href={X_PROFILE_URL}
+                  target="_blank"
+                  rel="me noopener"
+                  aria-label={`GrowX on X, ${site.profiles.x} (opens in a new tab)`}
+                  className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
+                >
+                  <IconXLogo size={14} /> {site.profiles.x}
+                </a>
+              </li>
             ) : null}
-          </div>
-          <p className="mt-6 max-w-xs text-xs leading-relaxed text-white/60">GrowX is independent and not affiliated with or endorsed by X Corp.</p>
+          </ul>
         </div>
         {cols.map((c) => (
           <nav key={c.title} aria-label={c.title}>
@@ -158,31 +149,30 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2.5">
               {c.links.map((l) => (
                 <li key={l.href}>
-                  <IntentLink href={l.href} className="link-draw ft-link">
+                  <IntentLink href={l.href} className="ft-link">
                     {l.label}
                   </IntentLink>
                 </li>
               ))}
               {c.title === "Company" ? (
                 <li>
-                  <CookieSettingsButton className="link-draw ft-link" />
+                  <CookieSettingsButton className="ft-link" />
                 </li>
               ) : null}
             </ul>
           </nav>
         ))}
       </Container>
-      <div className="relative border-t border-white/10">
-        <Container className="flex flex-col items-center justify-between gap-3 py-6 text-center text-xs text-white/60 lg:flex-row lg:text-left">
-          <p suppressHydrationWarning>&copy; {new Date().getFullYear()} GrowX · {site.author}</p>
-          <p>Free plan forever · 14-day Premium trial, no credit card · {byCard("Premium paid in crypto via NOWPayments", "Premium paid by card or crypto")}</p>
-          <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
-            <span className="rounded-full border border-white/15 px-2.5 py-1 font-mono text-[11px] text-white/70">v{CURRENT_VERSION} · {BROWSER_BADGE}</span>
-            <MotionToggle />
-          </div>
-        </Container>
-      </div>
-      <Wordmark className="pointer-events-none relative px-4 text-center" />
+      <Container>
+        <div className="space-y-1 border-t border-white/15 py-7 text-sm">
+          <p suppressHydrationWarning>
+            &copy; {new Date().getFullYear()} GrowX, made by {site.author}. Independent, not affiliated with or endorsed by X Corp.
+          </p>
+          <p>
+            Free plan forever. {TRIAL_DAYS}-day Premium trial, no credit card. {byCard("Premium is paid in crypto via NOWPayments", "Premium is paid by card or crypto")}. Version {CURRENT_VERSION} for {BROWSER_BADGE.replace(" · ", " and ")}.
+          </p>
+        </div>
+      </Container>
     </footer>
   );
 }

@@ -9,8 +9,8 @@ import type { Block, Post } from "@/content/posts";
 export { formatPostDate } from "@/components/blog/format-date";
 
 /** A post teaser card (see PostCardView). Pass a full Post; only the summary fields reach the browser. */
-export function PostCard({ post, headingLevel = "h2", reveal = true }: { post: Post; headingLevel?: "h2" | "h3"; reveal?: boolean }) {
-  return <PostCardView post={postSummary(post)} headingLevel={headingLevel} reveal={reveal} />;
+export function PostCard({ post, headingLevel = "h2" }: { post: Post; headingLevel?: "h2" | "h3" }) {
+  return <PostCardView post={postSummary(post)} headingLevel={headingLevel} />;
 }
 
 function BlockView({ block }: { block: Block }) {
@@ -31,18 +31,18 @@ function BlockView({ block }: { block: Block }) {
       );
     case "note":
       return (
-        <aside className="flex gap-3 rounded-r-xl border-l-[3px] border-warn/50 bg-warn-soft px-4 py-3 text-sm text-warn">
+        <aside className="flex gap-3 rounded-2xl bg-warn-soft px-5 py-4 text-base leading-relaxed text-warn">
           <IconInfo size={18} className="mt-0.5 shrink-0" />
           <p><RichText text={block.text} /></p>
         </aside>
       );
     case "table":
       return (
-        <div className="overflow-x-auto rounded-2xl border border-hairline bg-white shadow-hair">
-          <table className="w-full min-w-[34rem] border-separate border-spacing-0 text-left text-sm leading-relaxed">
+        <div className="overflow-x-auto rounded-2xl border border-hairline-strong">
+          <table className="w-full min-w-[34rem] border-separate border-spacing-0 text-left text-[0.9375rem] leading-relaxed">
             <caption className="sr-only">{block.caption}</caption>
             <thead>
-              <tr className="[&>th]:shadow-[inset_0_-1px_0_var(--hairline-strong)]">
+              <tr className="[&>th]:border-b [&>th]:border-hairline-strong [&>th]:bg-tint">
                 {block.head.map((h) => (
                   <th key={h} scope="col" className="px-4 py-3 font-bold text-text">{h}</th>
                 ))}
@@ -68,18 +68,17 @@ function BlockView({ block }: { block: Block }) {
 }
 
 /**
- * The article body. Static by design: long-form copy never animates. The wrapper opts the
- * header progress bar into reading progress; only the h2 accent bar draws with scroll.
+ * The post's sections. `afterIntro` is placed right after the first section (the intro), `end` after the last one.
+ * data-progress-article drives the reading line under the header.
  */
-/** The post's sections. `afterIntro` is placed right after the first section (the intro), `end` after the last one. */
 export function PostBody({ post, afterIntro, end }: { post: Post; afterIntro?: ReactNode; end?: ReactNode }) {
   return (
     <div data-progress-article="" className="space-y-12">
       {post.sections.map((s, i) => (
         <Fragment key={s.id}>
           <section id={s.id} className="scroll-mt-28">
-            <h2 className="h-rule text-balance text-2xl font-extrabold tracking-tight sm:text-3xl">{s.heading}</h2>
-            <div className="mt-4 space-y-4 text-pretty text-[1.05rem] leading-8 text-text-2">
+            <h2 className="dd-h2">{s.heading}</h2>
+            <div className="mt-4 space-y-4 text-pretty text-[1.0625rem] leading-8 text-text-2">
               {s.blocks.map((b, j) => <BlockView key={j} block={b} />)}
             </div>
           </section>
@@ -91,26 +90,20 @@ export function PostBody({ post, afterIntro, end }: { post: Post; afterIntro?: R
   );
 }
 
-/**
- * In-article navigation. ScrollSpy marks the section being read with aria-current="location":
- * the link turns accent-ink and semibold, and a 2px indicator scales in on the rail.
- */
+/** The article's contents. ScrollSpy marks the part being read (aria-current="location"): red and bold, with a bar on the line. */
 export function TableOfContents({ post, id, className = "" }: { post: Post; id: string; className?: string }) {
   return (
     <>
-      <nav id={id} aria-label="Table of contents" className={`rounded-3xl border border-hairline bg-white p-5 shadow-hair ${className}`}>
-        <p className="text-sm font-bold">In this article</p>
-        <ol className="mt-3 space-y-0.5 border-l border-hairline text-sm">
-          {post.sections.map((s, i) => (
+      <nav id={id} aria-label="Table of contents" className={className}>
+        <p className="font-bold">In this article</p>
+        <ol className="mt-3 border-l-[3px] border-hairline text-[0.9375rem]">
+          {post.sections.map((s) => (
             <li key={s.id}>
               <a
                 href={`#${s.id}`}
-                className="relative -ml-px flex gap-2.5 rounded-r-lg py-1.5 pl-4 pr-1 text-text-2 before:absolute before:inset-y-1 before:left-0 before:w-0.5 before:origin-top before:scale-y-0 before:rounded-full before:bg-accent hover:text-text aria-[current=location]:font-semibold aria-[current=location]:text-accent-ink aria-[current=location]:before:scale-y-100 motion-ok:before:transition-[scale] motion-ok:before:duration-[var(--dur-2)] motion-ok:before:ease-glide"
+                className="-ml-[3px] block border-l-[3px] border-transparent py-1.5 pl-4 pr-1 leading-snug text-text-2 hover:text-text aria-[current=location]:border-accent aria-[current=location]:font-semibold aria-[current=location]:text-accent-ink"
               >
-                <span aria-hidden="true" className="mt-px shrink-0 font-mono text-[11px] tabular-nums text-muted">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span>{s.heading}</span>
+                {s.heading}
               </a>
             </li>
           ))}

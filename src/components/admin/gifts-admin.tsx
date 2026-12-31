@@ -31,7 +31,7 @@ export interface GiftView {
 /** The recipient's email, linked to their admin page when the id is known. */
 function Recipient({ email, userId }: { email: string | null; userId?: string }) {
   const text = email ?? DELETED_ACCOUNT;
-  return userId ? <Link href={`/admin/users/${userId}`} className="text-accent-ink hover:underline">{text}</Link> : <>{text}</>;
+  return userId ? <Link href={`/admin/users/${userId}`} className="text-link">{text}</Link> : <>{text}</>;
 }
 
 async function call(url: string, method: string, body?: unknown): Promise<{ ok: boolean; json: { error?: { message?: string }; [k: string]: unknown } }> {

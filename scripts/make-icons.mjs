@@ -8,11 +8,11 @@
  *   public/icon-192.png, icon-512.png, icon-maskable-512.png png/favicon android-chrome-192/512, maskable-icon-512
  *   public/logo.svg, public/icon.png (128 px)                 svg/icon/growx-icon.svg
  *   public/brand/                                             lockups, wordmarks, icons and the press kit PNGs
- *   src/lib/brand-svg.ts                                      the white lockup inlined for the social cards (next/og)
+ *   src/lib/brand-svg.ts                                      the lockup inlined for the share pictures (next/og)
  *   public/badges/growx-badge.svg                             the embeddable badge, nesting the white lockup
  *
- * If the lockup's proportions change, update the image sizes that hard-code them (Logo, auth panel, invoice, press kit,
- * the .wordmark__art aspect ratio) and re-render the promo banner (public/screens/promo-*.webp).
+ * If the lockup's proportions change, update the image sizes that hard-code them (Logo, invoice, press kit,
+ * .icon and .word in src/components/home/hero.module.css) and re-render the promo banner (public/screens/promo-*.webp).
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -47,20 +47,22 @@ copy("png/logo/growx-logo-stacked-onlight.png", "brand/growx-logo-stacked-onligh
 
 await sharp(join(pub, "brand/growx-icon.svg"), { density: 288 }).resize(128, 128).png({ compressionLevel: 9 }).toFile(join(pub, "icon.png"));
 
-// The white lockup, for brand-color backgrounds (the social cards and the badge).
+// The white lockup, for brand-color backgrounds (the badge).
 const lockup = readFileSync(join(pub, "brand/growx-logo-horizontal-white.svg"), "utf8");
 const box = lockup.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
 if (!box) throw new Error("growx-logo-horizontal-white.svg: no viewBox starting at 0 0");
 const [vw, vh] = [Number(box[1]), Number(box[2])];
 
+const onLight = readFileSync(join(pub, "brand/growx-logo-horizontal-onlight.svg"), "utf8");
+if (!onLight.includes(box[0])) throw new Error("the lockups for light and for colored backgrounds differ in size");
 writeFileSync(
   join(root, "src/lib/brand-svg.ts"),
   `/**
- * The logo pack's white horizontal lockup (${vw} x ${vh}), byte for byte the same as public/brand/growx-logo-horizontal-white.svg
- * (tests/brand.test.ts checks). Written by scripts/make-icons.mjs. Inlined so the social cards (next/og) can draw it
- * without a network fetch.
+ * The logo pack's horizontal lockup for light backgrounds (${vw} x ${vh}), byte for byte the same as
+ * public/brand/growx-logo-horizontal-onlight.svg (tests/brand.test.ts checks). Written by scripts/make-icons.mjs. Inlined
+ * so the pictures shown when a link is shared (src/lib/og.tsx) can draw it without a network fetch.
  */
-export const LOCKUP_WHITE_SVG = ${JSON.stringify(lockup)};
+export const LOCKUP_SVG = ${JSON.stringify(onLight)};
 
 /** Width over height of the lockup. */
 export const LOCKUP_RATIO = ${vw} / ${vh};

@@ -3,9 +3,7 @@ import { IntentLink } from "@/components/ui/intent-link";
 import { PostCard, formatPostDate } from "@/components/blog";
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
-import { IconArrowRight } from "@/components/icons";
 import { JsonLd, abs, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
-import { stagger } from "@/components/motion/stagger";
 import { RichText } from "@/components/rich-text";
 import { CwsButton } from "@/components/cws-link";
 import { LinkButton } from "@/components/ui/button";
@@ -103,12 +101,7 @@ export default function AlternativesPage() {
       />
 
       <PageHero
-        eyebrow="Alternatives"
-        title={
-          <>
-            Looking for an alternative? <span className="text-gradient">Compare GrowX.</span>
-          </>
-        }
+        title="Looking for an alternative? Compare GrowX."
         actions={
           <>
             <CwsButton campaign="alternatives" content="hero" size="lg">
@@ -126,26 +119,19 @@ export default function AlternativesPage() {
         </p>
       </PageHero>
 
-      <Section className="pt-12 sm:pt-16">
+      <Section>
         <Container>
-          <SectionHeading eyebrow="Comparisons" title="Pick the tool you are comparing" center>
+          <SectionHeading title="Pick the tool you are comparing">
             {checkedDates[0] === checkedDates[checkedDates.length - 1]
               ? `Facts about every other tool were checked on its own site on ${formatPostDate(checkedDates[0])}. Each page links its source.`
               : `Facts about other tools were checked on their own sites between ${formatPostDate(checkedDates[0])} and ${formatPostDate(checkedDates[checkedDates.length - 1])}. Each page shows its own date and source.`}
           </SectionHeading>
-          <ul data-spotlight-group="" className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {alternativePages.map((a, i) => (
-              <li key={a.slug} className="reveal" style={stagger(i)}>
-                <IntentLink
-                  href={`/alternatives/${a.slug}`}
-                  data-spotlight=""
-                  className="group lift flex h-full flex-col rounded-3xl border border-hairline bg-white p-6 shadow-[var(--shadow-hair)]"
-                >
-                  <h3 className="text-xl font-bold group-hover:text-accent-ink">{a.name} alternative</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-text-2">{a.blurb}</p>
-                  <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-accent-ink">
-                    {a.name} vs GrowX <IconArrowRight size={15} className="nudge" />
-                  </span>
+          <ul className="mt-10 border-b border-hairline-strong">
+            {alternativePages.map((a) => (
+              <li key={a.slug} className="border-t border-hairline-strong">
+                <IntentLink href={`/alternatives/${a.slug}`} className="group grid gap-x-16 gap-y-1 py-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+                  <h3 className="text-xl font-bold group-hover:text-accent-ink sm:text-2xl">{a.name} alternative</h3>
+                  <p className="leading-relaxed text-text-2">{a.blurb}</p>
                 </IntentLink>
               </li>
             ))}
@@ -153,76 +139,83 @@ export default function AlternativesPage() {
         </Container>
       </Section>
 
-      {/* long-form copy: static */}
-      <Section className="border-y border-hairline bg-surface-2">
-        <Container className="max-w-[68ch]">
-          <h2 className="h-rule text-2xl font-extrabold tracking-tight sm:text-3xl">What makes GrowX different</h2>
-          <p className="mt-4 text-[1.05rem] leading-8 text-text-2">
-            Most X tools are web apps for writing and scheduling. GrowX is a Chrome extension that does the daily work of growing an account, with a
-            scheduler and an AI writer built in. Four differences come up in every comparison:
-          </p>
-          <div className="mt-8 space-y-8">
-            {differences.map((d) => (
-              <section key={d.title}>
-                <h3 className="text-lg font-bold">{d.title}</h3>
-                <p className="mt-2 text-[1.05rem] leading-8 text-text-2">{d.text}</p>
-              </section>
-            ))}
-          </div>
+      <Section className="bg-tint">
+        <Container className="split-list">
+          <section className="split">
+            <div>
+              <h2 className="dd-h2">What makes GrowX different</h2>
+              <p className="mt-4 leading-relaxed text-text-2">
+                Most X tools are web apps for writing and scheduling. GrowX is a Chrome extension that does the daily work of growing an account, with a
+                scheduler and an AI writer built in. Four differences come up in every comparison:
+              </p>
+            </div>
+            <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+              {differences.map((d) => (
+                <section key={d.title}>
+                  <h3 className="text-lg font-bold">{d.title}</h3>
+                  <p className="mt-2 leading-relaxed text-text-2">{d.text}</p>
+                </section>
+              ))}
+            </div>
+          </section>
 
-          <h2 className="h-rule mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">How to choose an X tool</h2>
-          <div className="mt-4 space-y-4 text-[1.05rem] leading-8 text-text-2 [text-wrap:pretty]">
-            <p>Four honest questions usually settle it:</p>
-            <ol className="list-decimal space-y-2 pl-6 marker:font-semibold marker:text-accent">
-              <li>
-                <RichText text="**Is your problem writing or reach?** If drafting is hard, a writing-first app helps. If you write fine but few people see it, you need growth: following the right people, replying early and posting at your best times." />
-              </li>
-              <li>
-                <RichText text="**Do you post to several networks?** GrowX is built only for X. Tools that cover several networks fit people who publish the same ideas everywhere." />
-              </li>
-              <li>
-                <RichText text="**Must posts go out while your computer is off?** Web apps that post from their servers can. GrowX Premium can too for single posts, which X's own scheduler sends. Threads, polls and the free plan need Chrome running at the time." />
-              </li>
-              <li>
-                <RichText
-                  text={`**What does a year cost?** Compare a full year, not one month. GrowX has a free plan forever and yearly Premium is ${yearly.priceLabel}, ${byCard("prepaid with no automatic renewal", "by card (renews until you cancel) or prepaid in crypto with no automatic renewal")}. For other tools, check their current pricing pages.`}
-                />
-              </li>
-            </ol>
-            <p>
-              No tool can promise zero risk on X. GrowX slows down by itself after any warning from X and stops completely if your account needs attention.
-              Start with the free Slow pace.
-            </p>
-          </div>
+          <section className="split">
+            <h2 className="dd-h2">How to choose an X tool</h2>
+            <div className="dd-body">
+              <p>Four honest questions usually settle it:</p>
+              <ol>
+                <li>
+                  <RichText text="**Is your problem writing or reach?** If drafting is hard, a writing-first app helps. If you write fine but few people see it, you need growth: following the right people, replying early and posting at your best times." />
+                </li>
+                <li>
+                  <RichText text="**Do you post to several networks?** GrowX is built only for X. Tools that cover several networks fit people who publish the same ideas everywhere." />
+                </li>
+                <li>
+                  <RichText text="**Must posts go out while your computer is off?** Web apps that post from their servers can. GrowX Premium can too for single posts, which X's own scheduler sends. Threads, polls and the free plan need Chrome running at the time." />
+                </li>
+                <li>
+                  <RichText
+                    text={`**What does a year cost?** Compare a full year, not one month. GrowX has a free plan forever and yearly Premium is ${yearly.priceLabel}, ${byCard("prepaid with no automatic renewal", "by card (renews until you cancel) or prepaid in crypto with no automatic renewal")}. For other tools, check their current pricing pages.`}
+                  />
+                </li>
+              </ol>
+              <p>
+                No tool can promise zero risk on X. GrowX slows down by itself after any warning from X and stops completely if your account needs attention.
+                Start with the free Slow pace.
+              </p>
+            </div>
+          </section>
 
-          <h2 className="h-rule mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">Try GrowX next to what you use now</h2>
-          <div className="mt-4 space-y-4 text-[1.05rem] leading-8 text-text-2 [text-wrap:pretty]">
-            <p>
-              You don&apos;t have to switch everything at once. Install the free extension, keep your current tool for drafting, and add a few source
-              accounts in your niche on the free Slow pace. Let only one tool post any given post, so nothing goes out twice.
-            </p>
-            <p>
-              After two weeks, open Analytics: who followed you back, which topics and formats worked, your best time to post, and who followed or unfollowed you. Every Premium
-              feature can be tried free for {TRIAL_DAYS} days, no credit card. See{" "}
-              <Link href="/features" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
-                all features
-              </Link>{" "}
-              and{" "}
-              <Link href="/pricing" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
-                pricing
-              </Link>
-              .
-            </p>
-          </div>
+          <section className="split">
+            <h2 className="dd-h2">Try GrowX next to what you use now</h2>
+            <div className="dd-body">
+              <p>
+                You don&apos;t have to switch everything at once. Install the free extension, keep your current tool for drafting, and add a few source
+                accounts in your niche on the free Slow pace. Let only one tool post any given post, so nothing goes out twice.
+              </p>
+              <p>
+                After two weeks, open Analytics: who followed you back, which topics and formats worked, your best time to post, and who followed or unfollowed you. Every Premium
+                feature can be tried free for {TRIAL_DAYS} days, no credit card. See{" "}
+                <Link href="/features" className="text-link">
+                  all features
+                </Link>{" "}
+                and{" "}
+                <Link href="/pricing" className="text-link">
+                  pricing
+                </Link>
+                .
+              </p>
+            </div>
+          </section>
         </Container>
       </Section>
 
       <Section>
         <Container>
-          <h2 className="reveal-heading text-2xl font-extrabold tracking-tight">Comparison guides</h2>
-          <ul data-spotlight-group="" className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {guides.map((p, i) => (
-              <li key={p.slug} className="relative" style={stagger(i % 4)}>
+          <h2 className="text-2xl font-extrabold">Comparison guides</h2>
+          <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {guides.map((p) => (
+              <li key={p.slug} className="relative">
                 <PostCard post={p} headingLevel="h3" />
               </li>
             ))}
@@ -230,14 +223,10 @@ export default function AlternativesPage() {
         </Container>
       </Section>
 
-      <Section className="border-t border-hairline bg-surface-2">
-        <Container className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHeading eyebrow="FAQ" title="Comparison questions" />
-          </div>
-          <div className="reveal">
-            <Faq items={faqs} />
-          </div>
+      <Section className="bg-tint">
+        <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <SectionHeading title="Comparison questions" />
+          <Faq items={faqs} />
         </Container>
       </Section>
 

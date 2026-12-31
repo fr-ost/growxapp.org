@@ -18,6 +18,8 @@ export interface Feature {
 export interface FeatureGroup {
   id: "grow" | "create" | "ai" | "engage" | "insights" | "cleanup" | "tools" | "more";
   title: string;
+  /** The same in one or two words, for the bar on /features. */
+  short: string;
   summary: string;
   /** Longer, factual explanation shown on the features page. */
   detail: string[];
@@ -30,6 +32,7 @@ export const featureGroups: readonly FeatureGroup[] = [
   {
     id: "grow",
     title: "Grow: smart auto follow",
+    short: "Auto follow",
     summary: "Follows the newest followers of accounts in your niche, the people most likely to follow you back, at a safe pace.",
     detail: [
       "Add source profiles, or press Find sources for me. GrowX reads each source's newest followers every hour and follows the most recent ones first. Everyone else is ranked by a follow-back score from 1 to 99 and must pass your filters.",
@@ -58,6 +61,7 @@ export const featureGroups: readonly FeatureGroup[] = [
   {
     id: "create",
     title: "AI Creator Studio: posts and threads",
+    short: "Posts and threads",
     summary: "Write posts and threads with images, then post now, schedule or fill your queue slots.",
     detail: [
       "The composer counts characters the way X does, splits long text into threads and keeps drafts. Add to queue takes the next free slot; GrowX suggests your best time to post from your own posts and when your followers are active.",
@@ -88,6 +92,7 @@ export const featureGroups: readonly FeatureGroup[] = [
   {
     id: "ai",
     title: "GrowX AI writer",
+    short: "AI writer",
     summary: "Ideas, rewrites, hooks, threads and replies, written by AI on your computer or by OpenAI with your own key.",
     detail: [
       "By default GrowX AI uses the AI model built into Chrome: private, free to run and no API key. Since 2.6.1 you can pick OpenAI instead, with your own API key, which OpenAI bills you for. Your drafts are never sent to GrowX. It writes in your voice and niche from Settings and is built not to make up facts.",
@@ -105,6 +110,7 @@ export const featureGroups: readonly FeatureGroup[] = [
   {
     id: "engage",
     title: "AI Creator Studio: AI Reply Assistant and people",
+    short: "Replies",
     summary: "Fresh posts from the accounts you care about, ranked so you can reply early, with GrowX AI drafting replies you approve.",
     detail: [
       "The AI Reply Assistant collects new posts from your sources, VIPs and anyone you add, ranked by how fresh they are and how fast they take off. Reply and like by hand for free; with Premium, GrowX AI drafts a reply to each post in your tone and the post's own language, on your computer or with OpenAI and your own key.",
@@ -126,6 +132,7 @@ export const featureGroups: readonly FeatureGroup[] = [
   {
     id: "insights",
     title: "Analytics: follow-backs, growth and followers",
+    short: "Analytics",
     summary: "Who followed you back, your Growth Score and what to do next, every post's numbers, and who followed or unfollowed you.",
     detail: [
       "Analytics opens on who followed you back after GrowX followed them, with how long it took and the source. Growth Score 2.0 turns six parts of your own numbers into one score from 0 to 100, and the AI Growth Coach lists the most useful next steps.",
@@ -150,6 +157,7 @@ export const featureGroups: readonly FeatureGroup[] = [
   {
     id: "cleanup",
     title: "Cleanup: unfollow tool",
+    short: "Cleanup",
     summary: "Find accounts that don't follow you back or went quiet, review them, then unfollow at a safe pace.",
     detail: [
       "The scan reads who you follow and your followers, then sorts accounts into not following back and inactive (no post in 30, 90, 180 or 365 days). Unknown activity is never called inactive, and partial scans are marked unverified.",
@@ -166,6 +174,7 @@ export const featureGroups: readonly FeatureGroup[] = [
   {
     id: "tools",
     title: "All Tools: twelve tools in one place",
+    short: "All Tools",
     summary: "See what X held back, watch accounts, monitor mentions, clean up followers, delete old posts, export lists and pick giveaway winners, each with a Free with limits or Premium badge.",
     detail: [
       "New in 2.7.0: Account Health reads the report X makes about your account once a month and says in plain words what X held back, why, and what to do about it.",
@@ -193,6 +202,7 @@ export const featureGroups: readonly FeatureGroup[] = [
   {
     id: "more",
     title: "Everything else",
+    short: "Everything else",
     summary: "The little things that make GrowX pleasant to use every day.",
     detail: [
       `The extension is available in ${APP_LANGUAGE_COUNT} languages and picks your browser's language by itself. A setup wizard, 8 colour themes and dark mode, a command palette (Ctrl+K), phone and tablet layouts, a quick post box in the popup, backup and restore, and optional sync of your settings through Chrome.`,

@@ -3,11 +3,9 @@ import { PostCard, formatPostDate } from "@/components/blog";
 import { postCover } from "@/components/blog/cover-art";
 import { PostCover } from "@/components/blog/post-cover";
 import { CtaBand } from "@/components/home/cta-band";
-import { IconArrowRight, IconClock } from "@/components/icons";
 import { JsonLd, ORG_ID, abs, breadcrumbLd, webPageLd } from "@/components/json-ld";
 import { ScrollSpy } from "@/components/motion/scroll-spy";
-import { stagger } from "@/components/motion/stagger";
-import { Badge, Container, PageHero, Section } from "@/components/ui/primitives";
+import { Container, PageHero } from "@/components/ui/primitives";
 import { latestFirst, type Post } from "@/content/posts";
 import { pageMetadata } from "@/lib/seo";
 
@@ -28,33 +26,22 @@ const ORDER: { cat: Post["category"]; label: string }[] = [
   { cat: "Roadmap", label: "What's new" },
 ];
 
-/** The newest post as a wide card: cover left at lg, copy right. Whole card links via the title. */
+/** The newest post, large: its cover on the left, the words on the right. The whole of it is one link, through the title. */
 function FeaturedPost({ post }: { post: Post }) {
   return (
-    <article
-      data-spotlight=""
-      className="reveal lift group relative grid overflow-clip rounded-3xl border border-hairline bg-white shadow-hair lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
-    >
-      <PostCover eager cover={postCover(post)} className="aspect-[16/7] border-b border-hairline lg:aspect-auto lg:min-h-80 lg:border-b-0 lg:border-r" />
-      <div className="flex flex-col p-6 sm:p-8 lg:p-10">
-        <div className="flex items-center gap-3">
-          <Badge tone="accent">{post.category}</Badge>
-          <span className="flex items-center gap-1 text-xs tabular-nums text-muted">
-            <IconClock size={13} /> {post.readMinutes} min read
-          </span>
-        </div>
-        <h3 className="mt-5 text-balance text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
+    <article className="group relative grid items-center gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      <PostCover eager cover={postCover(post)} className="aspect-[16/8] rounded-3xl" />
+      <div>
+        <p className="text-[0.9375rem] text-muted">
+          <span className="font-semibold text-accent-ink">{post.category}</span>, <time dateTime={post.datePublished}>{formatPostDate(post.datePublished)}</time>
+        </p>
+        <h3 className="mt-3 font-display text-3xl font-extrabold leading-[1.12] tracking-[-0.02em] sm:text-4xl">
           <IntentLink href={`/blog/${post.slug}`} className="after:absolute after:inset-0 group-hover:text-accent-ink">
             {post.title}
           </IntentLink>
         </h3>
-        <p className="mt-4 flex-1 text-pretty leading-relaxed text-text-2">{post.excerpt}</p>
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-5 text-sm">
-          <time dateTime={post.datePublished} className="tabular-nums text-muted">{formatPostDate(post.datePublished)}</time>
-          <span className="inline-flex items-center gap-1.5 font-semibold text-accent-ink">
-            Read the guide <IconArrowRight size={16} className="nudge" />
-          </span>
-        </div>
+        <p className="mt-4 text-pretty text-lg leading-relaxed text-text-2">{post.excerpt}</p>
+        <p className="mt-4 text-[0.9375rem] text-muted">{post.readMinutes} min read</p>
       </div>
     </article>
   );
@@ -62,8 +49,8 @@ function FeaturedPost({ post }: { post: Post }) {
 
 export default function BlogIndexPage() {
   const posts = latestFirst();
-  const groups = ORDER.map((o) => ({ cat: o.label, id: o.cat.toLowerCase().replace(/\s+/g, "-"), posts: posts.filter((p) => p.category === o.cat) })).filter((g) => g.posts.length);
-  const latest = posts[0];
+  const [latest, ...older] = posts;
+  const groups = ORDER.map((o) => ({ cat: o.label, id: o.cat.toLowerCase().replace(/\s+/g, "-"), posts: older.filter((p) => p.category === o.cat) })).filter((g) => g.posts.length);
   return (
     <>
       <JsonLd
@@ -86,66 +73,59 @@ export default function BlogIndexPage() {
           }),
         ]}
       />
-      <PageHero eyebrow="Blog" title={<>Learn to grow on X, <span className="text-gradient">one guide at a time.</span></>}>
+      <PageHero title="Learn to grow on X, one guide at a time.">
         <p>Practical, honest guides on growing an X (Twitter) account: who to follow, what and when to post, how to reply and how to read your numbers.</p>
       </PageHero>
-      <Section className="pt-10 sm:pt-12 lg:pt-14">
-        <Container>
-          {/* Sticky chip bar. Glass without backdrop-filter; scrolls sideways inside itself on small screens. */}
-          <nav
-            id="blog-categories"
-            aria-label="Blog categories"
-            className="sticky top-16 z-30 -mx-1 overflow-x-auto rounded-2xl border border-hairline bg-white/[0.94] shadow-hair [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            <ul className="mx-auto flex w-max min-w-full justify-center gap-1.5 p-1.5">
-              {groups.map((g) => (
-                <li key={g.cat} className="shrink-0">
-                  <a
-                    href={`#${g.id}`}
-                    className="group/chip flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold text-text-2 hover:bg-surface-2 hover:text-text aria-[current=true]:bg-ink aria-[current=true]:text-white"
-                  >
-                    {g.cat} <span className="tabular-nums text-muted group-aria-[current=true]/chip:text-white/70">({g.posts.length})</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <ScrollSpy navId="blog-categories" />
+      {latest ? (
+        <section id="latest" aria-labelledby="latest-h" className="scroll-mt-20 pt-12 sm:pt-16">
+          <Container>
+            <h2 id="latest-h" className="sr-only">Latest guide</h2>
+            <FeaturedPost post={latest} />
+          </Container>
+        </section>
+      ) : null}
 
-          {latest ? (
-            <section id="latest" aria-labelledby="latest-h" className="mt-14 scroll-mt-36">
-              <h2 id="latest-h" className="reveal-heading h-rule text-2xl font-extrabold tracking-tight sm:text-3xl">Latest guide</h2>
-              <div className="mt-6">
-                <FeaturedPost post={latest} />
-              </div>
-            </section>
-          ) : null}
-
-          <div className="mt-20 space-y-20">
+      <div className="mt-12 sm:mt-16">
+        <nav
+          id="blog-categories"
+          aria-label="Blog categories"
+          className="sticky top-16 z-30 overflow-x-auto overscroll-x-contain border-y border-hairline bg-white [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <ul className="mx-auto flex w-max gap-1 px-5 py-2.5 sm:px-7">
             {groups.map((g) => (
-              <section key={g.cat} id={g.id} aria-labelledby={`${g.id}-h`} className="scroll-mt-36">
-                <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-                  <h2 id={`${g.id}-h`} className="reveal-heading h-rule text-2xl font-extrabold tracking-tight sm:text-3xl">{g.cat}</h2>
-                  <p className="reveal text-sm tabular-nums text-muted" style={stagger(1)}>
-                    {g.posts.length} {g.posts.length === 1 ? "article" : "articles"}
-                  </p>
-                </div>
-                <ul data-spotlight-group="" className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {/* no per-card scroll reveal here: a long list of cards each animating in made scrolling stutter */}
-                  {g.posts.map((p) => (
-                    <li key={p.slug} className="relative">
-                      <PostCard post={p} headingLevel="h3" reveal={false} />
-                    </li>
-                  ))}
-                </ul>
-              </section>
+              <li key={g.cat}>
+                <a href={`#${g.id}`} className="chip">
+                  {g.cat}
+                </a>
+              </li>
             ))}
-          </div>
-          <p className="mt-16 text-center text-sm text-muted">
-            Subscribe with the <a className="font-semibold text-accent-ink underline decoration-accent-ink/40 underline-offset-4 hover:decoration-accent-ink" href="/blog/feed.xml">RSS feed</a>.
+          </ul>
+        </nav>
+        <ScrollSpy navId="blog-categories" />
+
+        <Container className="space-y-20 py-14 sm:py-20">
+          {groups.map((g) => (
+            <section key={g.cat} id={g.id} aria-labelledby={`${g.id}-h`} className="scroll-mt-36">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                <h2 id={`${g.id}-h`} className="text-section font-extrabold">{g.cat}</h2>
+                <p className="text-muted">
+                  {g.posts.length} {g.posts.length === 1 ? "article" : "articles"}
+                </p>
+              </div>
+              <ul className="mt-7 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {g.posts.map((p) => (
+                  <li key={p.slug} className="relative">
+                    <PostCard post={p} headingLevel="h3" />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+          <p className="text-text-2">
+            Subscribe with the <a className="text-link" href="/blog/feed.xml">RSS feed</a>.
           </p>
         </Container>
-      </Section>
+      </div>
       <CtaBand campaign="blog" />
     </>
   );

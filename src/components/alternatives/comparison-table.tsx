@@ -4,63 +4,46 @@ import { isNotListed } from "@/content/compare-shared";
 
 /**
  * A side-by-side table: the other tool (or doing it by hand) and GrowX. "Check their site" cells are muted, never guessed.
- * By default the table keeps its columns and scrolls sideways on a phone. With `stack`, each row becomes a small card
- * below the md breakpoint (label, then the two answers, each named), so the GrowX column is never off-screen.
+ * On a phone each row becomes a small block (label, then the two answers, each named), so the GrowX column is never
+ * off-screen.
  */
 export function ComparisonTable({
   name,
   rows,
   caption,
   firstColumn = "Feature",
-  stack = false,
 }: {
   name: string;
   rows: readonly ComparisonRow[];
   caption: string;
   /** Header of the row-label column. */
   firstColumn?: string;
-  /** Stack each row on small screens instead of scrolling sideways. */
-  stack?: boolean;
 }) {
-  const s = (classes: string) => (stack ? classes : "");
   return (
-    <div className={`rounded-3xl border border-hairline bg-white shadow-hair ${stack ? "md:overflow-x-auto" : "overflow-x-auto"}`}>
-      <table className={`w-full border-separate border-spacing-0 text-left text-sm ${stack ? "max-md:block md:min-w-[40rem]" : "min-w-[40rem]"}`}>
+    <div className="overflow-clip rounded-3xl border border-hairline-strong">
+      <table className="vs-table vs-stack">
         <caption className="sr-only">{caption}</caption>
-        <thead className={s("max-md:sr-only")}>
-          <tr className="[&>th]:shadow-[inset_0_-1px_0_var(--hairline-strong)]">
-            <th scope="col" className="w-[24%] px-5 py-4 font-bold">
+        <thead>
+          <tr>
+            <th scope="col" className="w-[24%]">
               {firstColumn}
             </th>
-            <th scope="col" className="w-[33%] px-5 py-4 font-bold">
+            <th scope="col" className="w-[35%]">
               {name}
             </th>
-            <th scope="col" className="bg-[linear-gradient(rgb(255_240_241/0.4),rgb(255_240_241/0.4))] px-5 py-4 font-bold text-accent-ink">
-              GrowX
-            </th>
+            <th scope="col">GrowX</th>
           </tr>
         </thead>
-        <tbody className={s("max-md:block")}>
+        <tbody>
           {rows.map((r) => (
-            <tr
-              key={r.label}
-              className={`align-top [&>*]:border-t [&>*]:border-hairline first:[&>*]:border-t-0 ${s(
-                "max-md:block max-md:border-t max-md:border-hairline max-md:p-5 max-md:first:border-t-0 max-md:[&>*]:border-t-0",
-              )}`}
-            >
-              <th scope="row" className={`px-5 py-4 font-semibold ${s("max-md:block max-md:p-0 max-md:text-base")}`}>
-                {r.label}
-              </th>
-              <td
-                className={`px-5 py-4 leading-relaxed ${isNotListed(r.them) ? "italic text-muted" : "text-text-2"} ${s(
-                  "max-md:block max-md:px-0 max-md:pb-0 max-md:pt-2",
-                )}`}
-              >
-                {stack ? <span className="font-semibold not-italic text-text md:hidden">{name}: </span> : null}
+            <tr key={r.label}>
+              <th scope="row">{r.label}</th>
+              <td className={isNotListed(r.them) ? "text-muted" : undefined}>
+                <span className="font-semibold text-text md:hidden">{name}: </span>
                 {r.them}
               </td>
-              <td className={`bg-accent-soft/40 px-5 py-4 leading-relaxed text-text ${s("max-md:mt-3 max-md:block max-md:rounded-2xl max-md:px-4 max-md:py-3")}`}>
-                {stack ? <span className="font-semibold text-accent-ink md:hidden">GrowX: </span> : null}
+              <td>
+                <span className="font-semibold text-accent-ink md:hidden">GrowX: </span>
                 <RichText text={r.growx} />
               </td>
             </tr>

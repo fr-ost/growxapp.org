@@ -7,12 +7,12 @@ export function Testimonials() {
   return (
     <Section>
       <Container>
-        <SectionHeading eyebrow="What users say" title="In their own words." center>
+        <SectionHeading title="What users say, in their own words">
           Posted publicly by GrowX users. Each one links to where it was written.
         </SectionHeading>
         <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((t) => (
-            <li key={t.url} className="flex h-full flex-col rounded-3xl border border-hairline bg-white p-6 shadow-[var(--shadow-hair)]">
+            <li key={t.url} className="flex h-full flex-col rounded-3xl border border-hairline bg-white p-6">
               <blockquote className="flex-1 text-pretty leading-relaxed text-text-2">&ldquo;{t.text}&rdquo;</blockquote>
               <p className="mt-5 text-sm font-semibold text-text">
                 {t.name}

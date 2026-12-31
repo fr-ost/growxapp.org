@@ -441,7 +441,7 @@ export const releases: Release[] = [
       {
         title: "New: List follow",
         items: [
-          "Follow exactly the accounts on your own list, with its own page in the sidebar and its own Start button. [Learn more](/features/twitter-list-follow)",
+          "[Follow exactly the accounts on your own list](/features/twitter-list-follow), with its own page in the sidebar and its own Start button",
           "Add accounts by pasting names, @mentions or links, or with a CSV or TXT file (upload it or drop it in)",
           "See every account as waiting, followed, requested or skipped (with the reason); retry, export, and Stop keeps your progress",
           "Same pace and safety as the autopilot, and only one of them runs at a time. Free: 50 accounts at a time; Premium: up to 5,000",

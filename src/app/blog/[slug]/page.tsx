@@ -8,15 +8,11 @@ import { FeatureLinkCard } from "@/components/features/feature-card";
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
 import { RichText } from "@/components/rich-text";
-import { IconArrowRight, IconClock } from "@/components/icons";
 import { JsonLd, ORG_ID, WEBSITE_ID, abs, authorLd, breadcrumbLd, faqLd } from "@/components/json-ld";
-import { Backdrop } from "@/components/motion/backdrop";
-import { BorderBeam } from "@/components/motion/border-beam";
-import { stagger } from "@/components/motion/stagger";
 import { CwsButton } from "@/components/cws-link";
 import { EXTENSION_KIND } from "@/config/site-facts";
 import { LinkButton } from "@/components/ui/button";
-import { Badge, Container, Eyebrow, Section } from "@/components/ui/primitives";
+import { Container, Eyebrow, Section } from "@/components/ui/primitives";
 import { getFeaturePage } from "@/content/feature-pages";
 import { featuresForPost, toolForPost } from "@/content/post-features";
 import { ExtensionCta } from "@/components/blog/extension-cta";
@@ -105,43 +101,39 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         ]}
       />
       <article>
-        <header className="relative overflow-clip border-b border-hairline">
-          <Backdrop variant="page" beams={0} />
-          <Container className="relative grid max-w-6xl items-end py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-12">
-            <div className="mx-auto w-full max-w-3xl">
-              <nav aria-label="Breadcrumb" className="hero-settle mb-6 text-sm text-muted" style={stagger(0)}>
+        <header className="border-b border-hairline-strong">
+          <Container className="grid items-center gap-x-14 gap-y-8 py-10 sm:py-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]">
+            <div>
+              <nav aria-label="Breadcrumb" className="mb-6 text-[0.9375rem] text-muted">
                 <ol className="flex flex-wrap items-center gap-2">
                   <li><IntentLink href="/" className="hover:text-accent-ink">Home</IntentLink></li>
                   <li aria-hidden="true">/</li>
                   <li><IntentLink href="/blog" className="hover:text-accent-ink">Blog</IntentLink></li>
                 </ol>
               </nav>
-              <div className="hero-settle flex flex-wrap items-center gap-3" style={stagger(1)}>
-                <Eyebrow>{post.category}</Eyebrow>
-                <span className="flex items-center gap-1 text-sm tabular-nums text-muted"><IconClock size={14} /> {post.readMinutes} min read</span>
-              </div>
-              <h1 className="hero-settle mt-5 text-balance text-3xl font-extrabold leading-[1.12] tracking-tight sm:text-4xl lg:text-5xl" style={stagger(2)}>{post.title}</h1>
-              <p className="hero-settle mt-5 text-pretty text-lg leading-relaxed text-text-2" style={stagger(3)}>{post.excerpt}</p>
-              <p className="hero-settle mt-6 text-sm text-muted" style={stagger(4)}>
-                By <IntentLink href="/about" className="font-semibold text-text hover:text-accent-ink">{site.author}</IntentLink> ·{" "}
-                <time dateTime={post.datePublished}>{formatPostDate(post.datePublished)}</time> · Updated{" "}
-                <time dateTime={post.dateModified}>{formatPostDate(post.dateModified)}</time>
+              <Eyebrow>{post.category}</Eyebrow>
+              <h1 className="text-page font-extrabold">{post.title}</h1>
+              <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-text-2">{post.excerpt}</p>
+              <p className="mt-6 text-[0.9375rem] text-muted">
+                By <IntentLink href="/about" className="font-semibold text-text hover:text-accent-ink">{site.author}</IntentLink>,{" "}
+                <time dateTime={post.datePublished}>{formatPostDate(post.datePublished)}</time>. Updated{" "}
+                <time dateTime={post.dateModified}>{formatPostDate(post.dateModified)}</time>. {post.readMinutes} min read.
               </p>
             </div>
             <div className="hidden lg:block">
-              <PostCover cover={postCover(post)} className="aspect-square rounded-3xl shadow-float ring-1 ring-hairline" />
+              <PostCover cover={postCover(post)} className="aspect-square rounded-3xl" />
             </div>
           </Container>
         </header>
 
         <Section className="pt-10 sm:pt-14">
-          <Container className="grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_17rem]">
-            <div className="mx-auto w-full max-w-3xl">
+          <Container className="grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_19rem]">
+            <div className="w-full max-w-[72ch]">
               <div className="mb-12 lg:hidden"><TableOfContents post={post} id="toc-mobile" /></div>
               {post.takeaways?.length ? (
-                <aside aria-labelledby="key-takeaways" className="mb-10 rounded-3xl border border-hairline bg-white p-5 shadow-hair sm:p-6">
-                  <h2 id="key-takeaways" className="font-display text-lg font-extrabold tracking-tight">Key takeaways</h2>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-pretty leading-relaxed text-text-2 marker:text-accent">
+                <aside aria-labelledby="key-takeaways" className="mb-12 rounded-3xl bg-tint p-6 sm:p-8">
+                  <h2 id="key-takeaways" className="font-sans text-xl font-bold tracking-tight">Key takeaways</h2>
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-pretty text-[1.0625rem] leading-relaxed text-text-2 marker:text-accent">
                     {post.takeaways.map((t) => <li key={t}><RichText text={t} /></li>)}
                   </ul>
                 </aside>
@@ -153,39 +145,36 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               />
               {post.faq?.length ? (
                 <section id="faq" className="mt-14 scroll-mt-28">
-                  <h2 className="h-rule text-2xl font-extrabold tracking-tight sm:text-3xl">Frequently asked questions</h2>
+                  <h2 className="dd-h2">Frequently asked questions</h2>
                   <div className="mt-6"><Faq items={post.faq} /></div>
                 </section>
               ) : null}
-              <div className="mt-14 flex flex-wrap gap-2">
-                {post.keywords.map((k) => <Badge key={k}>{k}</Badge>)}
-              </div>
+              <p className="mt-12 text-sm leading-relaxed text-muted">Topics: {post.keywords.join(", ")}</p>
             </div>
             {/* The contents and the GrowX card stay on screen together: a long list scrolls inside its own card. The free
                 tools come after them, beside the end of the article. */}
-            <aside className="hidden gap-5 lg:flex lg:flex-col">
+            <aside className="hidden gap-8 lg:flex lg:flex-col">
               <div className="grow">
-                <div className="sticky top-24 flex max-h-[calc(100vh-7.5rem)] flex-col gap-5">
+                <div className="sticky top-24 flex max-h-[calc(100vh-7.5rem)] flex-col gap-6">
                   <TableOfContents post={post} id="toc" className="min-h-40 overflow-y-auto [scrollbar-width:thin]" />
-                  <div data-spotlight="ink" className="on-ink relative shrink-0 rounded-3xl bg-ink p-5 text-white">
-                    <BorderBeam mode="scroll" tone="white" />
-                    <p className="font-display text-lg font-extrabold leading-snug">Grow on X with GrowX</p>
-                    <p className="mt-2 text-sm text-white/70">Auto follow, scheduler, AI writer and analytics in one free {EXTENSION_KIND}.</p>
-                    <div className="mt-4 grid gap-2">
-                      <CwsButton campaign={`blog-${post.slug}`} content="inline-cta" since={post.since} size="sm">
+                  <div className="on-ink shrink-0 rounded-3xl bg-accent p-6 text-white">
+                    <p className="font-display text-xl font-extrabold leading-snug">Grow on X with GrowX</p>
+                    <p className="mt-2 text-[0.9375rem] leading-relaxed">Auto follow, scheduler, AI writer and analytics in one free {EXTENSION_KIND}.</p>
+                    <div className="mt-5 grid gap-2">
+                      <CwsButton campaign={`blog-${post.slug}`} content="inline-cta" since={post.since} size="sm" variant="white">
                         Add to Chrome
                       </CwsButton>
-                      <LinkButton href="/signup" variant="white" size="sm">Start free</LinkButton>
+                      <LinkButton href="/signup" size="sm" className="bg-ink hover:bg-ink-2">Start free</LinkButton>
                     </div>
                   </div>
                 </div>
               </div>
-              <nav aria-label="Free tools" className="rounded-3xl border border-hairline bg-white p-5 shadow-hair">
-                <p className="text-sm font-bold">Free X tools</p>
-                <ul className="mt-3 space-y-2 text-sm">
+              <nav aria-label="Free tools" className="border-t-[3px] border-accent pt-4">
+                <p className="font-bold">Free X tools</p>
+                <ul className="mt-3 space-y-2 text-[0.9375rem]">
                   {toolNav.map((t) => (
                     <li key={t.href}>
-                      <IntentLink href={t.href} className="link-draw text-text-2 hover:text-accent-ink">{t.label}</IntentLink>
+                      <IntentLink href={t.href} className="text-text-2 hover:text-accent-ink">{t.label}</IntentLink>
                     </li>
                   ))}
                 </ul>
@@ -196,27 +185,27 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       </article>
 
       {related.length ? (
-        <Section className="bg-surface-2">
+        <Section className="bg-tint">
           <Container>
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="reveal-heading h-rule text-2xl font-extrabold tracking-tight sm:text-3xl">Related guides</h2>
-              <IntentLink href="/blog" className="inline-flex items-center gap-1 text-sm font-semibold text-accent-ink">
-                All articles <IconArrowRight size={15} className="nudge" />
+              <h2 className="text-section font-extrabold">Related guides</h2>
+              <IntentLink href="/blog" className="text-link">
+                All articles
               </IntentLink>
             </div>
-            <ul data-spotlight-group="" className="mt-8 grid gap-6 md:grid-cols-3">
-              {related.map((p, i) => (
-                <li key={p.slug} className="relative" style={stagger(i % 3)}>
+            <ul className="mt-8 grid gap-6 md:grid-cols-3">
+              {related.map((p) => (
+                <li key={p.slug} className="relative">
                   <PostCard post={p} headingLevel="h3" />
                 </li>
               ))}
             </ul>
             {features.length ? (
               <>
-                <h2 className="reveal-heading mt-14 text-xl font-extrabold tracking-tight sm:text-2xl">GrowX features for this</h2>
-                <ul data-spotlight-group="" className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                  {features.map((f, i) => (
-                    <li key={f.slug} className="reveal" style={stagger(i % 3)}>
+                <h2 className="mt-14 text-2xl font-extrabold">GrowX features for this</h2>
+                <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {features.map((f) => (
+                    <li key={f.slug}>
                       <FeatureLinkCard href={`/features/${f.slug}`} icon={f.icon} label={f.nav} blurb={f.blurb} />
                     </li>
                   ))}
@@ -225,7 +214,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             ) : null}
             {cases.length ? (
               <>
-                <h2 className="reveal-heading mt-14 text-xl font-extrabold tracking-tight sm:text-2xl">Use cases</h2>
+                <h2 className="mt-14 text-2xl font-extrabold">Use cases</h2>
                 <UseCaseLinks cases={cases} />
               </>
             ) : null}

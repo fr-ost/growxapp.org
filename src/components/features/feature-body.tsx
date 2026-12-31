@@ -9,15 +9,13 @@ import { FeatureLinkCard } from "@/components/features/feature-card";
 import { LimitsTable } from "@/components/features/limits-table";
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
-import { IconArrowRight, IconCheck, IconStar } from "@/components/icons";
+import { IconCheck, IconStar } from "@/components/icons";
 import { Screenshot } from "@/components/marketing/screenshot";
-import { BorderBeam } from "@/components/motion/border-beam";
-import { StepRail } from "@/components/motion/step-rail";
-import { stagger } from "@/components/motion/stagger";
 import { RichText } from "@/components/rich-text";
 import { LinkButton } from "@/components/ui/button";
 import { Badge, Container, Section, SectionHeading, type FarHeight } from "@/components/ui/primitives";
 import { UseCaseLinks } from "@/components/use-case-links";
+import { plainText } from "@/lib/plain-text";
 import type { FeatureIcon, PageSection } from "@/content/feature-types";
 import type { UseCase } from "@/content/use-cases";
 
@@ -47,14 +45,34 @@ export interface FeatureBodyData {
   posts: PostSummary[];
 }
 
-/** The usual height of the long text and its pictures, from its length (within 7% on every feature page when this was written). */
-function textHeight(sections: FeatureBodyData["sections"]): FarHeight {
-  const blocks = sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])]);
-  const chars = blocks.join("").length;
-  const gaps = 110 * sections.length + 25 * blocks.length;
-  const pictures = sections.filter((s) => s.image).length;
-  const wide = Math.round(0.45 * chars + gaps + 350 * pictures);
-  return [Math.round(0.78 * chars + gaps + 200 * pictures), wide, wide];
+/**
+ * The height each part usually has (phone, tablet, computer), from how much it holds. Measured on all 36 feature pages in
+ * December 2026: within about 12% of the real one, so the scrollbar hardly moves when a part is laid out.
+ */
+type Counted = [count: number, phone: number, tablet: number, desktop: number];
+const add = (...parts: Counted[]) => [1, 2, 3].map((at) => Math.round(parts.reduce((sum, p) => sum + p[0] * p[at], 0))) as unknown as FarHeight;
+const letters = (texts: string[]) => plainText(texts.join("")).length;
+
+function heights(d: FeatureBodyData) {
+  const text = d.sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])]);
+  const lists = [d.jobs, d.related, d.cases, d.tools, d.posts];
+  const threes = lists.map((l) => Math.ceil(l.length / 3));
+  return {
+    steps: [557, 326, 278] as FarHeight,
+    byHand: add([d.comparison?.length ?? 0, 297, 150, 107], [1, -109, 16, 115]),
+    text: add([letters(text), 0.79, 0.38, 0.42], [d.sections.length, 135, 107, 62], [text.length, 27, 25, 25], [d.sections.filter((s) => s.image).length, 283, 496, 540]),
+    safety: add([letters([d.safety.question, ...d.safety.points]), 0.5, 0.3, 0.33], [d.safety.points.length, 92, 32, 37], [1, 62, 138, 0]),
+    plans: add([d.limits.length, 174, 65, 57], [(d.plans?.free.length ?? 0) + (d.plans?.premium.length ?? 0), 76, 44, 31], [1, 316, 316, 319]),
+    faq: [540, 470, 400] as FarHeight,
+    more: add(
+      [lists.filter((l) => l.length).length, 50, 71, 108],
+      [d.jobs.length, 167, 0, 0], [threes[0], 0, 223, 147],
+      [d.related.length, 157, 0, 0], [d.related.length === 4 ? 2 : threes[1], 0, 254, 0], [d.related.length === 4 ? 1 : threes[1], 0, 0, 174],
+      [d.cases.length, 165, 0, 0], [threes[2], 0, 318, 97],
+      [d.tools.length, 120, 0, 0], [threes[3], 0, 286, 252],
+      [d.posts.length, 495, 0, 0], [threes[4], 0, 286, 252],
+    ),
+  };
 }
 
 /**
@@ -63,31 +81,27 @@ function textHeight(sections: FeatureBodyData["sections"]): FarHeight {
  * second copy of the whole rendered tree (that second copy was most of a feature page's weight).
  */
 export function FeatureBody({ d }: { d: FeatureBodyData }) {
+  const far = heights(d);
   return (
     <>
       {/* HIGHLIGHTS */}
       <Section>
         <Container>
-          <SectionHeading eyebrow="What you get" title={d.xHeading} center />
-          <ul data-spotlight-group="" className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {d.highlights.map((h, i) => (
-              <li key={h.title} className="reveal" style={stagger(i % 3)}>
-                <div data-spotlight="" className="lift h-full card-hair p-6">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="icon-box">
-                      <IconCheck size={18} />
-                    </span>
-                    {h.premium ? (
-                      <Badge tone="accent">
-                        <IconStar size={12} /> Premium
-                      </Badge>
-                    ) : null}
-                  </div>
-                  <h3 className="mt-4 text-lg font-bold">{h.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-text-2">
-                    <RichText text={h.text} />
-                  </p>
-                </div>
+          <SectionHeading title={d.xHeading} />
+          <ul className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+            {d.highlights.map((h) => (
+              <li key={h.title} className="border-t-[3px] border-accent pt-4">
+                <h3 className="flex items-start justify-between gap-3 text-lg font-bold">
+                  {h.title}{" "}
+                  {h.premium ? (
+                    <Badge tone="accent">
+                      <IconStar size={12} /> Premium
+                    </Badge>
+                  ) : null}
+                </h3>
+                <p className="mt-2 leading-relaxed text-text-2">
+                  <RichText text={h.text} />
+                </p>
               </li>
             ))}
           </ul>
@@ -95,49 +109,44 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
       </Section>
 
       {/* STEPS */}
-      <Section far={[595, 403, 357]} className="border-y border-hairline bg-surface-2">
+      <Section far={far.steps} className="bg-tint">
         <Container>
-          <SectionHeading eyebrow="How it works" title="Three steps." center />
-          <StepRail
-            orientation="responsive"
-            className="mx-auto mt-14 max-w-5xl"
-            steps={d.steps.map((s, i) => ({
-              key: s.title,
-              marker: i + 1,
-              content: (
-                <div className="reveal md:pr-6">
-                  <h3 className="text-xl font-bold">{s.title}</h3>
-                  <p className="mt-2 leading-relaxed text-text-2 [text-wrap:pretty]">
-                    <RichText text={s.text} />
-                  </p>
-                </div>
-              ),
-            }))}
-          />
+          <SectionHeading title="Three steps." />
+          <ol className="steps steps-row mt-12">
+            {d.steps.map((s, i) => (
+              <li key={s.title}>
+                <span aria-hidden="true">{i + 1}</span>
+                <h3 className="text-xl font-bold">{s.title}</h3>
+                <p className="mt-2 leading-relaxed text-text-2">
+                  <RichText text={s.text} />
+                </p>
+              </li>
+            ))}
+          </ol>
         </Container>
       </Section>
 
       {/* GROWX VS DOING IT BY HAND (feature pages) */}
       {d.comparison ? (
-        <Section far={[1080, 636, 628]}>
-          <Container className="max-w-5xl">
-            <SectionHeading eyebrow="Compared" title={`${d.nav} or doing it by hand?`} center>
+        <Section far={far.byHand}>
+          <Container>
+            <SectionHeading title={`${d.nav} or doing it by hand?`}>
               What changes when GrowX does the repetitive part. You still decide what to keep, post and follow.
             </SectionHeading>
-            <div className="reveal mt-10">
-              <ComparisonTable name="By hand" firstColumn="Task" stack rows={d.comparison} caption={`${d.nav}: doing it by hand and with GrowX compared`} />
+            <div className="mt-10">
+              <ComparisonTable name="By hand" firstColumn="Task" rows={d.comparison} caption={`${d.nav}: doing it by hand and with GrowX compared`} />
             </div>
           </Container>
         </Section>
       ) : null}
 
       {/* DEEP DIVE (long-form copy: static) */}
-      <Section far={textHeight(d.sections)}>
-        <Container className="max-w-[68ch]">
-          <div className="space-y-14">
+      <Section far={far.text}>
+        <Container>
+          <div className="split-list">
             {d.sections.map((s) => (
-              <section key={s.heading}>
-                <h2 className="h-rule dd-h2">{s.heading}</h2>
+              <section key={s.heading} className="split">
+                <h2 className="dd-h2">{s.heading}</h2>
                 <div className="dd-body">
                   {s.paragraphs.map((p, i) => (
                     <Fragment key={p}>
@@ -148,7 +157,7 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
                     </Fragment>
                   ))}
                   {s.bullets?.length ? (
-                    <ul className="list-disc space-y-2 pl-6 marker:text-accent">
+                    <ul>
                       {s.bullets.map((b) => (
                         <li key={b}>
                           <RichText text={b} />
@@ -164,48 +173,50 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
       </Section>
 
       {/* SAFETY AND LIMITS */}
-      <Section far={[718, 525, 553]} className="border-t border-hairline">
-        <Container className="max-w-3xl">
-          <SectionHeading eyebrow="Safety and limits" title={d.safety.question} center />
-          <ul className="reveal mx-auto mt-10 space-y-3 text-[1.05rem] leading-relaxed text-text-2">
+      <Section far={far.safety} className="on-ink bg-ink text-white">
+        <Container className="grid gap-x-16 gap-y-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div>
+            <h2 className="text-section font-extrabold">{d.safety.question}</h2>
+            <p className="mt-5 leading-relaxed text-white/80">
+              No tool can promise zero risk on X. GrowX is independent and not affiliated with X Corp. Read{" "}
+              <IntentLink href="/how-it-works" className="text-link">
+                how GrowX works
+              </IntentLink>{" "}
+              for the full safety model.
+            </p>
+          </div>
+          <ul className="space-y-4 text-[1.0625rem] leading-relaxed">
             {d.safety.points.map((t) => (
               <li key={t} className="flex gap-3">
-                <IconCheck size={20} className="mt-1 shrink-0 text-ok" />{" "}
+                <IconCheck size={20} className="mt-1 shrink-0 text-accent-on-ink" />{" "}
                 <span>
                   <RichText text={t} />
                 </span>
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-center text-sm text-muted [text-wrap:pretty]">
-            No tool can promise zero risk on X. GrowX is independent and not affiliated with X Corp. Read{" "}
-            <IntentLink href="/how-it-works" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
-              how GrowX works
-            </IntentLink>{" "}
-            for the full safety model.
-          </p>
         </Container>
       </Section>
 
-      {/* PLANS (prices never move: only the bullet lists reveal) */}
-      <Section far={[774, 631, 634]} className="border-y border-hairline bg-surface-2">
-        <Container className="max-w-4xl">
-          <SectionHeading eyebrow="Plans" title="What's free, what's Premium" center>
+      {/* PLANS */}
+      <Section far={far.plans}>
+        <Container>
+          <SectionHeading title="What's free, what's Premium">
             Every Premium feature is included in the free {d.trialDays}-day trial. No credit card.
           </SectionHeading>
-          <div className="reveal mt-10">
+          <div className="mt-9">
             <LimitsTable name={d.nav} rows={d.limits} />
           </div>
           {d.plans ? (
-            <div className="mt-12 grid gap-5 md:grid-cols-2">
-              <div className="lift h-full card-hair p-7">
-                <h3 className="flex items-center justify-between text-lg font-bold">
-                  Free <Badge tone="ok">$0 forever</Badge>
+            <div className="mt-8 grid overflow-clip rounded-3xl md:grid-cols-2">
+              <div className="border border-hairline-strong p-7 max-md:rounded-t-3xl max-md:border-b-0 md:rounded-l-3xl md:border-r-0">
+                <h3 className="text-lg font-bold">
+                  Free, <span className="tabular-nums">$0</span> forever
                 </h3>
-                <ul className="reveal mt-5 space-y-3 text-sm text-text-2" style={stagger(0)}>
+                <ul className="mt-5 space-y-3 text-text-2">
                   {d.plans.free.map((t) => (
-                    <li key={t} className="flex gap-2">
-                      <IconCheck size={18} className="shrink-0 text-ok" />{" "}
+                    <li key={t} className="flex gap-2.5">
+                      <IconCheck size={18} className="mt-1 shrink-0 text-accent" />{" "}
                       <span>
                         <RichText text={t} />
                       </span>
@@ -213,63 +224,53 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
                   ))}
                 </ul>
               </div>
-              <div className="relative">
-                <div aria-hidden="true" data-decor="" className="glow-soft -bottom-8 left-[12%] right-[12%] h-20 [--glow:rgba(225,29,46,0.22)]" />
-                <div className="relative h-full rounded-3xl border border-accent/25 bg-white p-7 shadow-[var(--shadow-float)]">
-                  <BorderBeam mode="scroll" />
-                  <h3 className="flex items-center justify-between text-lg font-bold">
-                    Premium <Badge tone="solid">{d.prices.yearly} a year</Badge>
-                  </h3>
-                  <ul className="reveal mt-5 space-y-3 text-sm text-text-2" style={stagger(1)}>
-                    {d.plans.premium.map((t) => (
-                      <li key={t} className="flex gap-2">
-                        <IconStar size={18} className="shrink-0 text-accent" />{" "}
-                        <span>
-                          <RichText text={t} />
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              <div className="on-ink bg-accent p-7 text-white">
+                <h3 className="text-lg font-bold">
+                  Premium, <span className="tabular-nums">{d.prices.yearly}</span> a year
+                </h3>
+                <ul className="mt-5 space-y-3">
+                  {d.plans.premium.map((t) => (
+                    <li key={t} className="flex gap-2.5">
+                      <IconCheck size={18} className="mt-1 shrink-0" />{" "}
+                      <span>
+                        <RichText text={t} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           ) : (
-            <p className="mt-8 text-center text-text-2">
+            <p className="mt-7 text-text-2">
               {byCard(
                 <>Free plan forever. Premium from {d.prices.monthly} for 30 days, {d.prices.yearly} for 365 days or {d.prices.lifetime} lifetime, prepaid.</>,
                 <>Free plan forever. Premium from {d.prices.monthly} a month, {d.prices.yearly} a year or {d.prices.lifetime} lifetime, by card or crypto.</>,
               )}
             </p>
           )}
-          <div className="mt-10 text-center">
-            <LinkButton href="/pricing" variant="secondary">
-              See all plans <IconArrowRight size={16} className="nudge" />
-            </LinkButton>
-          </div>
+          <LinkButton href="/pricing" variant="secondary" className="mt-8">
+            See all plans
+          </LinkButton>
         </Container>
       </Section>
 
       {/* FAQ */}
-      <Section far={[622, 536, 382]}>
-        <Container className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHeading eyebrow="FAQ" title={`${d.nav}: your questions`} />
-          </div>
-          <div className="reveal">
-            <Faq items={d.faq} />
-          </div>
+      <Section far={far.faq} className="bg-tint">
+        <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <SectionHeading title={`${d.nav}: your questions`} />
+          <Faq items={d.faq} />
         </Container>
       </Section>
 
       {/* MORE */}
-      <Section far={[2250, 1290, 1110]} className="border-t border-hairline bg-surface-2">
+      <Section far={far.more}>
         <Container>
           {d.jobs.length ? (
             <>
-              <h2 className="reveal-heading text-2xl font-extrabold tracking-tight">What you can do with {d.nav}</h2>
-              <ul data-spotlight-group="" className="mt-6 grid gap-4 md:grid-cols-3">
-                {d.jobs.map((j, i) => (
-                  <li key={j.href} className="reveal" style={stagger(i % 3)}>
+              <h2 className="text-2xl font-extrabold">What you can do with {d.nav}</h2>
+              <ul className="mt-6 grid gap-4 md:grid-cols-3">
+                {d.jobs.map((j) => (
+                  <li key={j.href}>
                     <FeatureLinkCard href={j.href} icon={j.icon} label={j.label} blurb={j.blurb} />
                   </li>
                 ))}
@@ -278,10 +279,10 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
           ) : null}
           {d.related.length ? (
             <>
-              <h2 className={`reveal-heading text-2xl font-extrabold tracking-tight ${d.jobs.length ? "mt-14" : ""}`}>More from GrowX</h2>
-              <ul data-spotlight-group="" className={`mt-6 grid gap-4 ${d.related.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
-                {d.related.map((r, i) => (
-                  <li key={r.href} className="reveal" style={stagger(i % 3)}>
+              <h2 className={`text-2xl font-extrabold ${d.jobs.length ? "mt-14" : ""}`}>More from GrowX</h2>
+              <ul className={`mt-6 grid gap-4 ${d.related.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
+                {d.related.map((r) => (
+                  <li key={r.href}>
                     <FeatureLinkCard href={r.href} icon={r.icon} label={r.label} blurb={r.blurb} />
                   </li>
                 ))}
@@ -290,22 +291,19 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
           ) : null}
           {d.cases.length ? (
             <>
-              <h2 className="reveal-heading mt-14 text-2xl font-extrabold tracking-tight">Use cases</h2>
+              <h2 className="mt-14 text-2xl font-extrabold">Use cases</h2>
               <UseCaseLinks cases={d.cases} />
             </>
           ) : null}
           {d.tools.length ? (
             <>
-              <h2 className="reveal-heading mt-14 text-2xl font-extrabold tracking-tight">Free tools for this job</h2>
+              <h2 className="mt-14 text-2xl font-extrabold">Free tools for this job</h2>
               <ul className="mt-6 grid gap-4 md:grid-cols-3">
-                {d.tools.map((t, i) => (
-                  <li key={t.href} className="reveal" style={stagger(i % 3)}>
-                    <IntentLink href={t.href} className="group lift flex h-full flex-col card-hair p-5">
-                      <span className="font-bold group-hover:text-accent-ink">{t.label}</span>
-                      <span className="mt-1 flex-1 text-sm text-text-2">{t.blurb}. Free, no sign-up.</span>
-                      <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent-ink">
-                        Open tool <IconArrowRight size={15} className="nudge" />
-                      </span>
+                {d.tools.map((t) => (
+                  <li key={t.href}>
+                    <IntentLink href={t.href} className="tool-card">
+                      <span className="font-bold">{t.label}</span>
+                      <span className="mt-1 text-[0.9375rem] text-text-2">{t.blurb}. Free, no sign-up.</span>
                     </IntentLink>
                   </li>
                 ))}
@@ -314,10 +312,10 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
           ) : null}
           {d.posts.length ? (
             <>
-              <h2 className="reveal-heading mt-14 text-2xl font-extrabold tracking-tight">Related guides</h2>
-              <ul data-spotlight-group="" className="mt-6 grid gap-6 md:grid-cols-3">
-                {d.posts.map((p, i) => (
-                  <li key={p.slug} className="relative" style={stagger(i % 3)}>
+              <h2 className="mt-14 text-2xl font-extrabold">Related guides</h2>
+              <ul className="mt-6 grid gap-6 md:grid-cols-3">
+                {d.posts.map((p) => (
+                  <li key={p.slug} className="relative">
                     <PostCardView post={p} headingLevel="h3" />
                   </li>
                 ))}

@@ -35,8 +35,8 @@ const corePages: JobPage[] = [
     lead:
       "To follow the followers of any X account, add that account to GrowX as a source. GrowX reads its newest followers every hour, follows the most recent ones first, ranks the rest with a follow-back score from 1 to 99 and works at a human pace. It is free on the Slow pace, about 100 follows a day.",
     image: {
-      src: "/screens/grow-251.webp",
-      alt: "GrowX Grow page with Find sources for me, the Slow (free forever), Balanced, Turbo, X Premium and Custom pace presets and safety badges",
+      src: "/screens/grow-280.webp",
+      alt: "GrowX Grow page: the Slow pace is chosen, about 100 follows a day and free forever, next to Balanced, Turbo, X Premium and Custom (demo data)",
     },
     xHeading: "Auto follow the audience of an account you choose",
     highlights: [
@@ -146,8 +146,8 @@ const corePages: JobPage[] = [
       "To follow people who liked or replied to a post on X, add the post to GrowX as a source. GrowX collects the people who reposted it, replied to it and liked it, checks each one against your filters and its follow-back score, then follows them one at a time at a human pace. Post sources are part of Premium.",
     // TODO: a screenshot of Grow, Sources with a post source (demo data); this one shows the Grow page.
     image: {
-      src: "/screens/grow-251.webp",
-      alt: "GrowX Grow page with Find sources for me, the Slow (free forever), Balanced, Turbo, X Premium and Custom pace presets and safety badges",
+      src: "/screens/grow-280.webp",
+      alt: "GrowX Grow page: the Slow pace is chosen, about 100 follows a day and free forever, next to Balanced, Turbo, X Premium and Custom (demo data)",
     },
     xHeading: "Turn one post into a list of people to follow",
     highlights: [
@@ -258,8 +258,8 @@ const corePages: JobPage[] = [
       "To follow Twitter users by hashtag or keyword, add the #hashtag or the search to GrowX as a source. Someone who posts under a niche tag today is active and interested in that topic. GrowX checks each person against your filters and its follow-back score from 1 to 99, then follows them one at a time with breaks and caps. It is part of Premium.",
     // TODO: a screenshot of Grow, Sources with a search source (demo data); this one shows the Grow page.
     image: {
-      src: "/screens/grow-251.webp",
-      alt: "GrowX Grow page with Find sources for me, the Slow (free forever), Balanced, Turbo, X Premium and Custom pace presets and safety badges",
+      src: "/screens/grow-280.webp",
+      alt: "GrowX Grow page: the Slow pace is chosen, about 100 follows a day and free forever, next to Balanced, Turbo, X Premium and Custom (demo data)",
     },
     xHeading: "Follow the people talking about your topic",
     highlights: [
@@ -504,10 +504,9 @@ const corePages: JobPage[] = [
     h1: "Twitter auto unfollow for non-followers who never follow back",
     lead:
       "GrowX's Twitter auto unfollow for non-followers removes the people it followed for you who did not follow back after 2, 5 or 7 days. Automatic cleanup runs only during the autopilot's breaks, 40 to 90 seconds apart, within 30 unfollows an hour and 200 a day, and never touches accounts you followed yourself or imported. It is part of Premium.",
-    // TODO: a real screenshot of Cleanup (demo data); this one shows the follower list with select boxes.
     image: {
-      src: "/screens/followers-251.webp",
-      alt: "GrowX follower list with a select checkbox per account, an unfollow back button and follower quality (demo data)",
+      src: "/screens/cleanup-280.webp",
+      alt: "GrowX Cleanup page: 656 accounts that do not follow back, each with its follower count and last activity (demo data)",
     },
     xHeading: "Auto unfollow on Twitter without lifting a finger",
     highlights: [
@@ -623,10 +622,9 @@ const corePages: JobPage[] = [
     h1: "Unfollow inactive Twitter accounts with a cleanup tool",
     lead:
       "To unfollow inactive Twitter accounts, run a Cleanup scan in GrowX. It lists the accounts you follow whose latest post is older than 30, 90, 180 or 365 days, lets you review and select them, then unfollows at a safe pace and re-checks each account first. The free plan unfollows up to 200 per run.",
-    // TODO: a real screenshot of Cleanup, Inactive (demo data); this one shows the follower list with select boxes.
     image: {
-      src: "/screens/followers-251.webp",
-      alt: "GrowX follower list with a select checkbox per account, an unfollow back button and follower quality (demo data)",
+      src: "/screens/cleanup-280.webp",
+      alt: "GrowX Cleanup page with two lists, 448 inactive accounts and 656 not following back, sorted by the most inactive first (demo data)",
     },
     xHeading: "Clear out the accounts that went quiet",
     highlights: [
@@ -757,10 +755,9 @@ const corePages: JobPage[] = [
     h1: "Mass unfollow on Twitter, in safe batches",
     lead:
       "To mass unfollow on Twitter safely, run a Cleanup scan in GrowX, select the accounts you want gone and start a run. GrowX unfollows one account at a time with pauses, checks each account first and stops at the first warning from X. The free plan handles up to 200 accounts per run; Premium selects all, up to 5,000 per run.",
-    // TODO: a real screenshot of Cleanup with a bulk selection (demo data); this one shows the follower list with select boxes.
     image: {
-      src: "/screens/followers-251.webp",
-      alt: "GrowX follower list with a select checkbox on every account, an unfollow back button and follower quality (demo data)",
+      src: "/screens/cleanup-280.webp",
+      alt: "GrowX Cleanup page: four accounts are selected, with the buttons Select all 656 and Review and unfollow below the list (demo data)",
     },
     xHeading: "Mass unfollow on X without the burst",
     highlights: [
@@ -888,10 +885,9 @@ const corePages: JobPage[] = [
     h1: "A Twitter follow back checker that shows who doesn't follow you back",
     lead:
       "GrowX works as a Twitter follow back checker in Chrome. Its free Cleanup scan compares who you follow with who follows you and lists every account that does not follow you back, and the Who followed back page in Analytics shows who did follow back after GrowX followed them, with how long it took.",
-    // TODO: a real screenshot of Cleanup, Not following back (demo data); this one shows the follower list.
     image: {
-      src: "/screens/followers-251.webp",
-      alt: "GrowX Analytics, Followers page with new followers, unfollowers and an unfollow back button, next to the follow back checker lists (demo data)",
+      src: "/screens/cleanup-280.webp",
+      alt: "GrowX follow back checker: the Cleanup scan lists 656 accounts that do not follow back, with their followers and last activity (demo data)",
     },
     xHeading: "Who doesn't follow me back on Twitter? Two clear lists",
     highlights: [
@@ -1006,8 +1002,8 @@ const corePages: JobPage[] = [
     lead:
       "GrowX is a Twitter follower tracker that checks your follower list once a day. It shows who followed you and who unfollowed you since the last check, and its Who followed back page lists everyone who followed back after GrowX followed them, with how long it took. The free plan keeps 7 days of history.",
     image: {
-      src: "/screens/followers-251.webp",
-      alt: "GrowX Twitter follower tracker, Analytics Followers page: new followers, unfollowers, an unfollow back button and follower quality (demo data)",
+      src: "/screens/followers-280.webp",
+      alt: "GrowX Twitter follower tracker: 26 new followers and 6 unfollowers in 7 days, and a list of who unfollowed you and when (demo data)",
     },
     xHeading: "Know who joined, who left and who followed back",
     highlights: [
@@ -1132,8 +1128,8 @@ const corePages: JobPage[] = [
     lead:
       "GrowX is a Twitter thread scheduler: write the thread in its composer, up to 25 posts with up to 4 images each, then pick a time or add it to your queue. GrowX posts the thread from your own Chrome at that time, counting characters the way X does. Up to 10 posts or threads can wait in the free queue.",
     image: {
-      src: "/screens/studio-251.webp",
-      alt: "GrowX AI Creator Studio with the post composer, AI ideas and queue slots (demo data)",
+      src: "/screens/studio-280.webp",
+      alt: "GrowX composer with the Thread it and Add post buttons, a date and time to schedule, Add to queue and Post now, and a preview of the post on X (demo data)",
     },
     xHeading: "Threads, written once and posted on time",
     highlights: [
@@ -1253,8 +1249,8 @@ const corePages: JobPage[] = [
     lead:
       "GrowX is a best time to post on X tool: it builds a week-by-hour heat map from your own posts' engagement and the hours your followers are active. It suggests your next best time when you schedule, and your queue slots post at the times you choose. It is free and runs in Chrome, with no app to connect.",
     image: {
-      src: "/screens/analytics-251.webp",
-      alt: "GrowX Analytics, Posts page with post stats, a best time to post heat map and engagement by format (demo data)",
+      src: "/screens/analytics-280.webp",
+      alt: "GrowX Analytics: a heat map of the best time to post for every day and hour, and the formats that work best (demo data)",
     },
     xHeading: "Your audience's clock, not a generic chart",
     highlights: [
@@ -1632,8 +1628,8 @@ const corePages: JobPage[] = [
     lead:
       "GrowX shows your top fans on X: the people who like and reply to your posts most. Next to them, the People list keeps your tags, notes and VIP flags, and shows the fans you don't follow back yet. It is free, and on Premium you can get a notification when a VIP posts.",
     image: {
-      src: "/screens/followers-251.webp",
-      alt: "GrowX Analytics, Followers page with new followers, unfollowers, an unfollow back button and a follower quality breakdown (demo data)",
+      src: "/screens/followers-280.webp",
+      alt: "GrowX follower page: 26 new followers and 6 unfollowers in 7 days, follower quality 84 of 100 and the list of follower changes (demo data)",
     },
     xHeading: "The people who already show up for you",
     highlights: [
@@ -1765,8 +1761,8 @@ const corePages: JobPage[] = [
       `To manage multiple X accounts with GrowX, link them to your GrowX account: every account links 2 X usernames for free, and each extra slot costs ${SLOT}, once, up to ${MAX_SLOTS} extra slots (${MAX_X_ACCOUNTS} X accounts in total). On Premium, each X account gets its own workspace with its own sources, queue and posts, and GrowX posts only as the account a post was written for.`,
     // TODO: a screenshot of the X accounts section of the dashboard (demo data); this one shows the GrowX Home dashboard.
     image: {
-      src: "/screens/overview-251.webp",
-      alt: "GrowX Home dashboard with daily goals, upcoming posts, this week on X and the popup with pace controls (demo data)",
+      src: "/screens/overview-280.webp",
+      alt: "GrowX Home dashboard for one X account: a Growth Score of 91, 42 of 100 follows done today, daily goals and the posts that go out next (demo data)",
     },
     xHeading: "Several X accounts, kept cleanly apart",
     highlights: [

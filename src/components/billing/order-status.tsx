@@ -69,7 +69,7 @@ export function OrderStatus({ orderId, canceled }: { orderId: string; canceled: 
   const byCard = order.provider === "freemius";
 
   return (
-    <section className="animate-fade-up space-y-5 rounded-2xl border border-border bg-white p-6 shadow-[var(--shadow-soft)]">
+    <section className="space-y-5 rounded-2xl border border-border bg-white p-6">
       <p className="text-sm text-text-2">Order: <span className="font-semibold text-text">{name}</span></p>
 
       {order.status === "fulfilled" ? (

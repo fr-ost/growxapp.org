@@ -1,19 +1,15 @@
-import { IntentLink } from "@/components/ui/intent-link";
 import type { ReactNode } from "react";
 import { CtaBand } from "@/components/home/cta-band";
-import { campaignFor } from "@/lib/cws";
 import { Faq } from "@/components/home/faq";
-import { IconArrowRight } from "@/components/icons";
 import { JsonLd, abs, breadcrumbLd, faqLd } from "@/components/json-ld";
-import { Backdrop } from "@/components/motion/backdrop";
-import { stagger } from "@/components/motion/stagger";
-import { toolKey } from "@/components/motion/tool-glyph";
-import { MiniGlyph } from "@/components/tools/mini-glyph";
-import { Container, Eyebrow, Section, SectionHeading } from "@/components/ui/primitives";
+import { ToolGlyph, toolKey } from "@/components/motion/tool-glyph";
+import { IntentLink } from "@/components/ui/intent-link";
+import { Container, Section, SectionHeading } from "@/components/ui/primitives";
 import { toolNav } from "@/config/nav";
 import { site } from "@/config/site";
+import { campaignFor } from "@/lib/cws";
 
-/** Shared layout for the free web tools: hero, the tool, an explainer and a FAQ. */
+/** Shared layout for the free web tools: the tool itself right under its headline, then an explainer and a FAQ. */
 export function ToolPage({
   path,
   name,
@@ -63,68 +59,47 @@ export function ToolPage({
           ...extraLd,
         ]}
       />
-      <section className="relative overflow-clip border-b border-hairline">
-        <Backdrop variant="page" beams={0} />
-        <Container className="relative py-12 sm:py-16">
-          <nav aria-label="Breadcrumb" className="hero-settle text-center text-sm text-muted" style={stagger(0)}>
-            <IntentLink href="/tools" className="link-draw hover:text-accent-ink">
+      <section className="track-edge track-straight">
+        <Container className="py-10 sm:py-14">
+          <nav aria-label="Breadcrumb" className="text-[0.9375rem] text-muted">
+            <IntentLink href="/tools" className="hover:text-accent-ink">
               Free tools
             </IntentLink>{" "}
             <span aria-hidden="true">/</span> {name}
           </nav>
-          <div className="hero-settle mt-4 flex items-center justify-center gap-2.5" style={stagger(1)}>
-            <MiniGlyph tool={toolKey(path)} px={32} />
-            <Eyebrow>Free tool · no sign-up</Eyebrow>
-          </div>
-          <h1 className="hero-settle mx-auto mt-5 max-w-3xl text-center text-page font-extrabold" style={stagger(2)}>
-            {title}
-          </h1>
-          <p className="hero-settle mx-auto mt-5 max-w-2xl text-pretty text-center text-lg leading-relaxed text-text-2" style={stagger(3)}>
-            {lead}
-          </p>
-          {/* The tool is interactive: translate-only settle (no de-blur on fields or outputs), never opacity. */}
-          <div className="hero-settle-plain mx-auto mt-10 max-w-5xl" style={stagger(4)}>
-            {tool}
-          </div>
-          <p className="mt-4 text-center text-xs text-muted">Runs entirely in your browser. Nothing you type is sent anywhere.</p>
+          <h1 className="mt-4 max-w-3xl text-page font-extrabold">{title}</h1>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-text-2">{lead}</p>
+          <div className="mt-9">{tool}</div>
+          <p className="mt-4 text-sm text-muted">Free, no sign-up. Runs entirely in your browser: nothing you type is sent anywhere.</p>
         </Container>
       </section>
 
       <Section>
-        <Container className="max-w-3xl">
-          <div className="space-y-5 text-pretty text-[1.05rem] leading-8 text-text-2 [&_h2]:mt-14 [&_h2]:text-balance [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-text sm:[&_h2]:text-3xl [&_h2:first-child]:mt-0 [&_li]:ml-6 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul_li]:marker:text-accent [&_a]:font-semibold [&_a]:text-accent-ink [&_a:hover]:underline [&_code]:rounded-md [&_code]:bg-surface-2 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.9em] [&_code]:text-text">
+        <Container>
+          <div className="max-w-[68ch] space-y-5 text-[1.0625rem] leading-8 text-text-2 [&_h2]:mt-14 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:text-text sm:[&_h2]:text-3xl [&_h2:first-child]:mt-0 [&_li]:ml-6 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul_li]:marker:text-accent [&_a]:font-semibold [&_a]:text-accent-ink [&_a]:underline [&_a]:decoration-accent/35 [&_a]:underline-offset-4 [&_code]:rounded-md [&_code]:bg-surface-2 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.9em] [&_code]:text-text">
             {children}
           </div>
         </Container>
       </Section>
 
-      <Section className="bg-surface-2">
-        <Container className="grid gap-10 lg:grid-cols-[1fr_1.5fr]">
-          <div>
-            <SectionHeading eyebrow="FAQ" title="Common questions" />
-            {others.length ? (
-              <div className="reveal mt-8" style={stagger(2)}>
-                <p className="text-sm font-bold">More free tools</p>
-                <ul className="mt-3 space-y-1">
-                  {others.map((t) => (
-                    <li key={t.href}>
-                      <IntentLink
-                        href={t.href}
-                        className="group -mx-2 inline-flex items-center gap-2.5 rounded-xl px-2 py-1.5 font-semibold text-accent-ink hover:bg-white"
-                      >
-                        <MiniGlyph tool={toolKey(t.href)} px={28} />
-                        <span className="link-draw">{t.label}</span>
-                        <IconArrowRight size={15} className="nudge" />
-                      </IntentLink>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </div>
-          <div className="reveal" style={stagger(1)}>
-            <Faq items={faqs} />
-          </div>
+      <Section className="bg-tint">
+        <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <SectionHeading title="Common questions" />
+          <Faq items={faqs} />
+        </Container>
+      </Section>
+      <Section className="pb-0!">
+        <Container>
+          <h2 className="text-2xl font-extrabold sm:text-3xl">More free tools</h2>
+          <ul className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {others.map((t) => (
+              <li key={t.href}>
+                <IntentLink href={t.href} className="flex h-full flex-col gap-4 rounded-2xl border border-hairline-strong p-4 font-semibold leading-snug hover:border-text">
+                  <ToolGlyph tool={toolKey(t.href)} /> {t.label}
+                </IntentLink>
+              </li>
+            ))}
+          </ul>
         </Container>
       </Section>
       <CtaBand

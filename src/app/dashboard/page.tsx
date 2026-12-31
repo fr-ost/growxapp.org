@@ -174,17 +174,15 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
       {promo ? <PromoBanner optedIn={hasOptedIn(user.user_metadata)} /> : null}
 
-      <section className="bg-brand animate-fade-up relative overflow-hidden rounded-3xl p-6 text-white shadow-[0_30px_60px_-30px_rgba(159,18,57,0.8)] sm:p-8">
-        <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(rgba(255,255,255,.6)_1px,transparent_1px)] [background-size:22px_22px]" aria-hidden="true" />
-        <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <section className="on-ink rounded-3xl bg-accent p-6 text-white sm:p-8">
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-sm font-semibold text-white/80">Dashboard</p>
-            <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">Welcome, {name}</h1>
-            <p className="mt-2 text-white/85">
+            <h1 className="text-3xl font-extrabold sm:text-4xl">Welcome, {name}</h1>
+            <p className="mt-2">
               {entitlement?.isPremium ? "Premium is active on your account." : `You're on the Free plan. Try Premium free for ${TRIAL_DAYS} days.`}
             </p>
           </div>
-          <ol className="space-y-2.5 rounded-2xl bg-white p-5 text-text shadow-lg md:min-w-72">
+          <ol className="space-y-2.5 rounded-2xl bg-white p-5 text-text md:min-w-72">
             <Step done={emailConfirmed}>Confirm your email</Step>
             <Step done={!!entitlement?.trial.used || !!entitlement?.isPremium}>Premium trial</Step>
             <Step done={linked.length > 0}>Run the autopilot (links your X account)</Step>
@@ -344,7 +342,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                   ["Available", usdMinor(overview.balance.availableMinor)],
                 ].map(([k, v]) => (
                   <div key={k} className="rounded-xl border border-border px-4 py-3">
-                    <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{k}</dt>
+                    <dt className="text-sm text-muted">{k}</dt>
                     <dd className="mt-1 break-all text-lg font-bold">{v}</dd>
                   </div>
                 ))}
@@ -362,15 +360,15 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       <Panel title="Account" icon={<IconUser size={17} />}>
         <dl className="grid gap-5 sm:grid-cols-3">
           <div className="min-w-0">
-            <dt className="text-xs font-semibold uppercase tracking-wider text-muted">Email</dt>
+            <dt className="text-sm text-muted">Email</dt>
             <dd className="mt-1.5 break-all font-semibold">{user.email}</dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-muted">Email status</dt>
+            <dt className="text-sm text-muted">Email status</dt>
             <dd className="mt-1.5">{emailConfirmed ? <Badge tone="ok">Confirmed</Badge> : <Badge tone="warn">Not confirmed</Badge>}</dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-muted">Member since</dt>
+            <dt className="text-sm text-muted">Member since</dt>
             <dd className="mt-1.5 font-semibold">{formatDate(user.created_at)?.replace(/,? \d{1,2}:\d{2}.*$/, "")}</dd>
           </div>
         </dl>

@@ -79,7 +79,7 @@ export default async function AdminAuditPage() {
                 <p>
                   <span className="mr-2 rounded-full bg-surface-2 px-2 py-0.5 text-xs font-semibold text-text-2">{e.kind}</span>
                   <strong>{e.what}</strong>
-                  {e.user ? <> · {e.userId ? <Link href={`/admin/users/${e.userId}`} className="text-accent-ink hover:underline">{e.user}</Link> : e.user}</> : null}
+                  {e.user ? <> · {e.userId ? <Link href={`/admin/users/${e.userId}`} className="text-link">{e.user}</Link> : e.user}</> : null}
                 </p>
                 <p className="mt-0.5 text-xs text-text-2">{fmtDate(e.at)} · by {e.admin}{e.reason ? ` · "${e.reason}"` : ""}</p>
               </li>

@@ -124,7 +124,7 @@ export default async function AdminGiftHistoryPage({ searchParams }: { searchPar
                 <li key={e.key} className="space-y-0.5 py-3 text-sm" data-testid="revoked-row">
                   <p className="font-semibold">
                     <Badge tone="neutral">{e.kind}</Badge>{" "}
-                    <UserLink id={e.userId} email={e.recipient} className="" /> · {e.what}
+                    <UserLink id={e.userId} email={e.recipient} /> · {e.what}
                   </p>
                   <p className="text-text-2">Revoked {fmtDate(e.revokedAt)} by {e.revokedBy ?? "?"}{e.revokeReason ? ` (${e.revokeReason})` : ""}</p>
                   <p className="text-muted">Granted {fmtDate(e.grantedAt)} by {e.grantedBy ?? "?"}{e.reason ? ` · Reason: ${e.reason}` : ""}</p>

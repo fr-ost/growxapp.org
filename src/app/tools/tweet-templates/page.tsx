@@ -27,17 +27,17 @@ export default function Page() {
     <ToolPage
       path={PATH}
       name="Tweet templates"
-      title={<>52 free <span className="text-gradient">tweet templates</span></>}
+      title="52 free tweet templates"
       lead="These 52 free tweet templates give you proven formats for hooks, threads, lists, stories, questions, build in public and replies. Pick a template, fill in the blanks with your own details and copy the post into X. Every template is free, with no sign-up."
       tool={<TemplateLibrary />}
       faqs={faqs}
     >
-      <h2 className="h-rule">Why templates work</h2>
+      <h2>Why templates work</h2>
       <p>
         Most posts that get read share a few structures: a hook that makes a promise, a list that is easy to save, a story with a turning point, a
         question that invites replies. Templates give you that structure, so you can spend your energy on the part only you can add: the insight.
       </p>
-      <h2 className="h-rule">Which template to use when</h2>
+      <h2>Which template to use when</h2>
       <ul>
         <li><strong>Hooks</strong> for the first line of any post or thread.</li>
         <li><strong>Threads and lists</strong> for teaching something step by step.</li>
@@ -46,7 +46,7 @@ export default function Page() {
         <li><strong>Build in public</strong> for progress updates and launches.</li>
         <li><strong>Replies</strong> as starters when you reply to bigger accounts.</li>
       </ul>
-      <h2 className="h-rule">Go further</h2>
+      <h2>Go further</h2>
       <p>
         Need ideas, not just structure? See our <Link href="/blog/tweet-ideas">75 tweet ideas</Link> and{" "}
         <Link href="/blog/how-to-write-a-twitter-thread">how to write a Twitter thread</Link>. In the GrowX extension, these templates sit next to the{" "}

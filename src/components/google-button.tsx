@@ -13,7 +13,7 @@ export async function GoogleButton({ next, referral = false }: { next?: string; 
   return (
     <div className="space-y-5" data-testid="google-sign-in-block">
       {referral ? <GoogleSignUpForm action={googleSignUpAction} next={next} /> : <GoogleSignInForm action={googleAction} next={next} />}
-      <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-muted" aria-hidden="true">
+      <div className="flex items-center gap-3 text-sm text-muted" aria-hidden="true">
         <span className="h-px flex-1 bg-border" />
         or
         <span className="h-px flex-1 bg-border" />

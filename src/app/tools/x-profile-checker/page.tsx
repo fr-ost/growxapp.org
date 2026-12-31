@@ -38,7 +38,7 @@ export default function Page() {
       name="X profile checker"
       title={
         <>
-          X profile <span className="text-gradient">checker</span>
+          X profile checker
         </>
       }
       lead="This free X profile checker scores your Twitter profile from six answers: your photo, header, bio, pinned post, link and how often you post. You get a score out of 100 and a list of fixes, biggest first. It is a self-check in your browser: nothing is fetched from X."
@@ -49,7 +49,7 @@ export default function Page() {
         body: "GrowX follows people likely to follow you back, at a human pace, and helps you post steadily with a scheduler and your best time to post. Free to start, with a 14-day Premium trial and no card.",
       }}
     >
-      <h2 className="h-rule">How the score works</h2>
+      <h2>How the score works</h2>
       <p>Each part of your profile is worth a share of 100 points. These are GrowX&apos;s own weights, not a rule from X:</p>
       <ul>
         {parts.map(([name, points, why]) => (
@@ -61,14 +61,14 @@ export default function Page() {
           </li>
         ))}
       </ul>
-      <h2 className="h-rule">Fix the biggest gap first</h2>
+      <h2>Fix the biggest gap first</h2>
       <p>
         The list of fixes is sorted by points, so start at the top. Most profiles gain the most from a clearer bio and a steadier posting rhythm. For the bio, try the
         free <Link href="/tools/twitter-bio-generator">bio generator</Link> and our <Link href="/blog/twitter-bio-ideas">Twitter bio ideas</Link>; for the pinned post,
         see <Link href="/blog/pinned-tweet-ideas">pinned tweet ideas</Link>; for rhythm, read <Link href="/blog/how-often-to-post-on-twitter">how often to post</Link>{" "}
         and find your <Link href="/features/best-time-to-post-on-twitter">best time to post on X</Link>.
       </p>
-      <h2 className="h-rule">Then bring the right people to it</h2>
+      <h2>Then bring the right people to it</h2>
       <p>
         A good profile turns visits into follows, but people still have to find it. GrowX&apos;s <Link href="/features/twitter-auto-follow">auto follow</Link> follows people
         likely to follow you back, at a human pace, and <Link href="/features/bulk-follow-twitter">bulk follow</Link> works through a list you already have. Before a big

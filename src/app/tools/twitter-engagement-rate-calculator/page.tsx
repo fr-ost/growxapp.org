@@ -25,12 +25,12 @@ export default function Page() {
     <ToolPage
       path={PATH}
       name="Twitter engagement rate calculator"
-      title={<>Twitter engagement rate <span className="text-gradient">calculator</span></>}
+      title="Twitter engagement rate calculator"
       lead="This free Twitter engagement rate calculator shows how well a post landed with the people who saw it. Enter the views, likes, reposts, replies and bookmarks from X, and you get the engagement rate per view and per follower. Nothing is stored or sent anywhere."
       tool={<EngagementCalculator />}
       faqs={faqs}
     >
-      <h2 className="h-rule">The Twitter engagement rate formula</h2>
+      <h2>The Twitter engagement rate formula</h2>
       <p>Add up everything people did with the post, divide by the views and multiply by 100:</p>
       <p>
         <strong>Engagement rate = (likes + reposts + replies + bookmarks + quotes) / views x 100</strong>
@@ -44,7 +44,7 @@ export default function Page() {
         <li>Rate by followers: 100 / 1,250 x 100 = <strong>8%</strong>.</li>
       </ul>
       <p>Type the same numbers into the calculator above and you get the same two rates.</p>
-      <h2 className="h-rule">Engagement rate by views or by followers?</h2>
+      <h2>Engagement rate by views or by followers?</h2>
       <p>
         The two rates answer different questions, so never compare one with the other.
       </p>
@@ -62,7 +62,7 @@ export default function Page() {
         Many tools show only one of the two and don&apos;t say which. Before you compare your number with one from somewhere else, check what it was
         divided by.
       </p>
-      <h2 className="h-rule">How to raise your engagement rate</h2>
+      <h2>How to raise your engagement rate</h2>
       <p>
         Lead with a clear hook, write for replies (ask a real question, take a position), use images and threads where they fit, and post when
         your followers are online. Then measure: repeat what beats your usual rate and drop what does not. Our guides on{" "}
@@ -70,7 +70,7 @@ export default function Page() {
         <Link href="/blog/how-to-get-more-likes-on-twitter">how to get more likes on Twitter</Link> and{" "}
         <Link href="/blog/twitter-analytics-guide">reading Twitter analytics</Link> go deeper.
       </p>
-      <h2 className="h-rule">Let GrowX track it for every post</h2>
+      <h2>Let GrowX track it for every post</h2>
       <p>
         Typing numbers in by hand is fine for one post. For all of them, the GrowX extension&apos;s free{" "}
         <Link href="/features/twitter-analytics">Twitter analytics</Link> read your recent posts&apos; views, likes, reposts, replies and bookmarks,

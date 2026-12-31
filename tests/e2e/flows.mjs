@@ -14,7 +14,7 @@ const ok = (name, cond, extra = "") => { results.push(`${cond ? "PASS" : "FAIL"}
 const SUBMIT = "form:has(#email) button[type=submit]";
 const b = await chromium.launch({ executablePath });
 
-// ---------- motion helpers (redesign): step-scroll a page, then find text left invisible inside <main>
+// ---------- helpers for the look: scroll a page step by step, find text nobody can see or read
 const scrollToBottom = async (page) => {
   await page.evaluate(async () => {
     const pause = () => new Promise((r) => setTimeout(r, 60));
@@ -60,6 +60,44 @@ const invisibleText = (page) =>
     return bad;
   });
 
+/** Text whose contrast with the plain colour behind it is too low (4.5 to 1, large text 3 to 1). */
+const weakText = (page) =>
+  page.evaluate(() => {
+    const cx = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+    const rgba = (c) => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = c; cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+    const over = (f, g) => [0, 1, 2].map((i) => f[i] * f[3] + g[i] * (1 - f[3])).concat(1);
+    const light = (c) => { const [r, g, b] = c.map((v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const bad = new Set();
+    const range = document.createRange();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const el = n.parentElement;
+      if (!n.textContent.trim() || el.closest("script, style, noscript, option, svg, [data-decor], .sr-only, [aria-disabled=true], :disabled")) continue;
+      range.selectNodeContents(n);
+      const box = range.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      if (box.width < 2 || box.height < 2 || cs.visibility === "hidden") continue;
+      const layers = [];
+      let opacity = 1, picture = false;
+      for (let a = el; a; a = a.parentElement) {
+        const st = getComputedStyle(a);
+        opacity *= Number(st.opacity);
+        if (st.backgroundImage !== "none") { picture = true; break; }
+        const c = rgba(st.backgroundColor);
+        if (c[3] > 0) layers.push(c);
+        if (c[3] === 1) break;
+      }
+      if (picture || opacity < 0.05) continue;
+      const back = layers.reverse().reduce((g, f) => over(f, g), [255, 255, 255, 1]);
+      const [r, g, bl, al] = rgba(cs.color);
+      const [hi, lo] = [light(over([r, g, bl, al * opacity], back)), light(back)].sort((x, y) => y - x);
+      const px = parseFloat(cs.fontSize);
+      const ratio = (hi + 0.05) / (lo + 0.05);
+      if (ratio < (px >= 24 || (px >= 18.66 && Number(cs.fontWeight) >= 700) ? 3 : 4.5)) bad.add(`${ratio.toFixed(2)} "${n.textContent.trim().slice(0, 30)}"`);
+    }
+    return [...bad];
+  });
+
 // ---------- public crawl, desktop + mobile
 const pages = ["/", "/alternatives", "/alternatives/tweet-hunter", "/alternatives/hypefury", "/alternatives/typefully", "/alternatives/circleboom", "/use-cases", "/use-cases/crypto-twitter", "/featured", "/features", "/features/twitter-auto-follow", "/features/twitter-post-scheduler", "/features/ai-tweet-writer", "/features/twitter-analytics", "/features/twitter-unfollower-tracker", "/features/twitter-unfollow-tool", "/features/twitter-reply-targets", "/features/twitter-list-follow", "/tools", "/tools/tweet-character-counter", "/tools/twitter-thread-maker", "/tools/twitter-engagement-rate-calculator", "/tools/twitter-follower-ratio-calculator", "/tools/twitter-bold-text-generator", "/tools/tweet-templates", "/tools/twitter-bio-generator", "/tools/twitter-shadowban-checker", "/press", "/how-it-works", "/pricing", "/about", "/blog", "/blog/mass-follow-twitter-limits", "/blog/how-to-get-more-followers-on-twitter", "/blog/how-to-schedule-tweets", "/blog/who-unfollowed-me-on-twitter", "/blog/twitter-algorithm-explained", "/blog/twitter-bio-ideas", "/faq", "/earn", "/whats-new", "/contact", "/privacy", "/terms", "/refund-policy", "/login", "/signup", "/forgot-password", "/does-not-exist"];
 const links = new Set();
@@ -87,14 +125,23 @@ await Promise.all([["desktop", { width: 1366, height: 900 }], ["mobile", { width
     ok(`${label} ${path} has exactly one h1`, h1 === 1, String(h1));
     for (const href of await p.$$eval("a[href^='/']", (as) => as.map((a) => a.getAttribute("href")))) links.add(href.split("#")[0]);
     await p.screenshot({ path: OUT + `shot-${label}${path.replaceAll("/", "_") || "_home"}.png`, fullPage: true });
-    // redesign: entrance animations are progressive enhancement; nothing may stay invisible once scrolled
+    // All text is there from the start: nothing waits until it is scrolled to, nothing is too pale to read
+    const hidden = await invisibleText(p);
+    ok(`${label} ${path} all text is visible before anything is scrolled`, hidden.length === 0, hidden.slice(0, 4).join(" | "));
     await scrollToBottom(p);
-    await p.waitForTimeout(800);
     const invisible = await invisibleText(p);
     ok(`${label} ${path} no text left invisible after scrolling`, invisible.length === 0, invisible.slice(0, 4).join(" | "));
-    // the same for decorations: a line that starts as nothing and the wordmark on the last strip of the page were never seen
-    const waiting = await p.evaluate(() => [...document.querySelectorAll(".reveal-pending:not(.reveal-in), .inview-pending:not(.inview)")].filter((e) => e.getClientRects().length).map((e) => String(e.className.baseVal ?? e.className).slice(0, 40)));
-    ok(`${label} ${path} nothing still waits to be shown at the end of the page`, waiting.length === 0, waiting.slice(0, 4).join(" | "));
+    const weak = await weakText(p);
+    ok(`${label} ${path} all text has enough contrast`, weak.length === 0, weak.slice(0, 6).join(" | "));
+    const stars = await p.$$eval("a[href*='/reviews']", (links) => links.filter((l) => l.querySelector("svg") && l.getClientRects().length).map((l) => {
+      const words = document.createRange(); words.selectNodeContents(l.lastChild);
+      const star = l.querySelector("svg").getBoundingClientRect(), line = words.getClientRects()[0];
+      return Math.round(Math.abs(star.top + star.bottom - line.top - line.bottom) * 5) / 10;
+    }));
+    if (stars.length) ok(`${label} ${path} the stars stand on the first line of the rating`, stars.every((d) => d <= 2), `${stars.join(", ")} px off`);
+    // Things move once, on arrival or as an answer, and stop: an endless animation costs battery and attention
+    const endless = await p.evaluate(() => document.getAnimations().filter((a) => a.effect?.getTiming().iterations === Infinity).map((a) => `${a.animationName} on ${a.effect.target?.tagName}`));
+    ok(`${label} ${path} nothing moves without end`, endless.length === 0, endless.slice(0, 4).join(" | "));
   }
   ok(`${label} no console errors on public pages`, errs.filter((e) => !e.includes("404")).length === 0, errs.join(" | ").slice(0, 300));
   await ctx.close();
@@ -113,7 +160,7 @@ for (const l of links) {
   const sp = await b.newPage();
   for (const path of SEO_PAGES) {
     await sp.goto(BASE + path, { waitUntil: "networkidle" });
-    // Far-away sections are laid out just after loading; innerText leaves out the ones that are not (motion/far-sections.ts)
+    // Far-away sections are laid out just after loading; innerText leaves out the ones that are not (far-sections.ts)
     await sp.waitForFunction(() => [...document.querySelectorAll(".cv-auto")].every((e) => e.innerText.trim()), null, { timeout: 9000 }).catch(() => {});
     const m = await sp.evaluate(() => {
       const q = (s, a) => document.querySelector(s)?.getAttribute(a) ?? null;
@@ -237,7 +284,8 @@ for (const l of links) {
   ok("tweet templates: fill-in shows the finished post", (await p.locator('[data-testid="template-list"]').innerText()).includes("Best advice you ever got about cold email?"));
 
   await p.goto(BASE + "/whats-new", { waitUntil: "networkidle" });
-  ok("whats-new: latest release first and 21 languages listed", (await p.locator("article").first().innerText()).includes(`v${CURRENT_VERSION}`) && (await p.locator('[data-testid="language-list"] > li').count()) === 21 && (await p.locator('[data-testid="language-list"] [lang="ar"][dir="rtl"]').count()) === 1);
+  const newest = (await p.locator("article").first().innerText()).trim();
+  ok("whats-new: latest release first and 21 languages listed", newest.startsWith(CURRENT_VERSION) && newest.includes("The latest version") && (await p.locator('[data-testid="language-list"] > li').count()) === 21 && (await p.locator('[data-testid="language-list"] [lang="ar"][dir="rtl"]').count()) === 1);
   // the SoftwareApplication is defined once, on the home page; other pages refer to it by @id
   await p.goto(BASE + "/", { waitUntil: "networkidle" });
   const swLangs = await p.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap((s) => JSON.parse(s.textContent)["@graph"] ?? []).find((d) => d["@type"] === "SoftwareApplication")?.inLanguage?.length ?? 0);
@@ -845,7 +893,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   ok("invoice page explains the customer picks the coin on the next page", /choose the cryptocurrency/i.test(inv) && /do not renew automatically/i.test(inv));
   ok("Freemius in sandbox: no card checkout for a non-admin (crypto only, unchanged)", (await mp.locator("[data-testid=card-checkout]").count()) === 0 && !/Pay by card|Freemius/.test(inv));
   ok("checkout shows the accepted coins (ETH, USDT BEP20, BNB Smart Chain, USDC Base) with their logos, and keeps the Telegram help while crypto is the only option",
-    (await mp.locator("[data-testid=coin-logos] img").count()) === 4 && (await mp.locator("[data-testid=card-brands]").count()) === 0 && /USDT · BEP20/.test(inv) && /USDC · Base/.test(inv) && /USDC on Base/.test(inv) &&
+    (await mp.locator("[data-testid=coin-logos] img").count()) === 4 && (await mp.locator("[data-testid=card-brands]").count()) === 0 && /USDT \(BEP20\)/.test(inv) && /USDC \(Base\)/.test(inv) && /USDC on Base/.test(inv) &&
       (await mp.locator("[data-testid=coin-logos] img[alt='USD Coin (USDC) on Base']").count()) === 1 && /Message us on Telegram/.test(inv));
   await mp.click("button:has-text('Continue to payment')");
   await mp.waitForURL("https://nowpayments.io/**", { timeout: 15000 });
@@ -939,7 +987,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   const csp = (await ap.request.get(BASE + "/")).headers()["content-security-policy"] ?? "";
   ok("CSP allows the Freemius checkout overlay frame and nothing else new", /frame-src [^;]*https:\/\/checkout\.freemius\.com/.test(csp) && !/script-src [^;]*freemius/.test(csp), csp.slice(0, 200));
   const pricing = await (await ap.request.get(BASE + "/pricing")).text();
-  ok("public wording stays crypto-only while Freemius is in sandbox", !/Freemius|Pay by card/.test(pricing) && /Premium paid in crypto via NOWPayments/.test(pricing));
+  ok("public wording stays crypto-only while Freemius is in sandbox", !/Freemius|Pay by card/.test(pricing) && /Premium is paid in crypto via NOWPayments/.test(pricing));
   await ap.goto(BASE + "/admin");
   const at = await ap.locator("main").innerText();
   ok("admin overview: numbers, newest users and actions; gifts, invoices, X accounts and the early bird moved to their own pages",
@@ -1305,7 +1353,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   const op = await fresh();
   await op.goto(BASE + "/earn");
   const ot = await mainText(op);
-  ok("signed out: Earn explains the program with sign-up and log-in links back to /earn", /Earn 10% with the GrowX affiliate program/.test(ot) && /\$1\.99/.test(await op.locator("[data-testid=earn-amounts]").innerText()) && !/days of Premium/.test(ot) && (await op.locator("a[href='/signup?next=/earn']").count()) === 1 && (await op.locator("a[href='/login?next=/earn']").count()) === 1 && (await op.locator("[data-testid=refer-friends]").count()) === 0, ot.slice(0, 200).replace(/\s+/g, " "));
+  ok("signed out: Earn explains the program with sign-up and log-in links back to /earn", /Earn 10% with the GrowX affiliate program/.test(ot) && /\$1\.99/.test(await op.locator("[data-testid=earn-amounts]").innerText()) && !/days of Premium/.test(ot) && (await op.locator("main a[href='/signup?next=/earn']").count()) === 2 && (await op.locator("main a[href='/login?next=/earn']").count()) === 1 && (await op.locator("[data-testid=refer-friends]").count()) === 0, ot.slice(0, 200).replace(/\s+/g, " "));
 
   // payouts: request, admin start (user cancel refused), mark paid; request again, admin reject
   const rp = await signIn("referrer@example.com");
@@ -1419,7 +1467,7 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
   for (const c of contexts) await c.close();
 }
 
-// ---------- motion and redesign (LCP, reveals, reduced motion, keyboard menu, motion toggle)
+// ---------- speed, motion and the running track (first paint, weight, reduced motion, page changes, keyboard menu, hero)
 {
   const opacityProbe = () => {
     const h1 = document.querySelector("h1");
@@ -1468,73 +1516,50 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
     ok("motion /: home hero h1 has opacity 1 within 300 ms of navigation", !!r.first && r.first.opaque && r.opaqueAt !== null && r.opaqueAt - r.responseStart <= 300, JSON.stringify(r));
     await p.close();
   }
-  // 2. nothing stuck invisible after a step-scroll (instant scrolling; smooth scrolling makes it async)
+  // 2. what a first visit downloads: scripts, styles and fonts named in the home page's HTML, compressed
   {
     const p = await b.newPage({ viewport: { width: 1366, height: 900 } });
-    for (const path of ["/", "/features/twitter-auto-follow"]) {
-      await p.goto(BASE + path, { waitUntil: "networkidle" });
-      await p.addStyleTag({ content: "html{scroll-behavior:auto!important}" });
-      await scrollToBottom(p);
-      await p.waitForTimeout(1000);
-      const m = await p.evaluate(async () => {
-        const hidden = () => [...document.querySelectorAll(".reveal, .reveal-heading, .reveal-scale, .reveal-clip")].filter((el) => parseFloat(getComputedStyle(el).opacity) < 0.99);
-        // Sections with content-visibility: auto pause their (already started) reveal while off screen, so judge
-        // each remaining element the way a visitor sees it: once it is on screen again.
-        let stuck = 0;
-        for (const el of hidden()) {
-          el.scrollIntoView({ block: "center", behavior: "instant" });
-          await new Promise((r) => setTimeout(r, 900));
-          if (parseFloat(getComputedStyle(el).opacity) < 0.99) stuck++;
-        }
-        return {
-          stuck,
-          counts: [...document.querySelectorAll("[data-count]")].filter((el) => el.textContent.trim() !== el.getAttribute("data-count")).map((el) => `${el.textContent}/${el.getAttribute("data-count")}`),
-        };
-      });
-      ok(`motion ${path}: every reveal is opaque after scrolling`, m.stuck === 0, `${m.stuck} stuck`);
-      ok(`motion ${path}: every counter shows its true value after scrolling`, m.counts.length === 0, m.counts.join(","));
-    }
+    await p.goto(BASE + "/", { waitUntil: "load" });
+    const kb = await p.evaluate(() => {
+      const size = new Map(performance.getEntriesByType("resource").map((e) => [e.name, e.encodedBodySize]));
+      const sum = (sel, attr) => Math.round([...new Set([...document.querySelectorAll(sel)].map((e) => e[attr]))].reduce((n, u) => n + (size.get(u) ?? NaN), 0) / 1024);
+      return { scripts: sum("script[src]:not([nomodule])", "src"), styles: sum("link[rel=stylesheet]", "href"), fonts: sum("link[rel=preload][as=font]", "href") };
+    });
+    ok("speed /: at most 185 KB of scripts, 22 KB of styles and 45 KB of fonts", kb.scripts > 0 && kb.scripts <= 185 && kb.styles <= 22 && kb.fonts <= 45, JSON.stringify(kb));
     await p.close();
   }
-  // same check without CSS scroll-driven animations (Chromium always ships them, so simulate a browser
-  // without them: MotionRuntime sees no support and the CSS reveal animations are switched off)
+  // Without any script (blocked, or still on its way) every page can be read from top to bottom
   {
-    const ctx = await b.newContext({ viewport: { width: 1366, height: 900 } });
-    await ctx.addInitScript(() => {
-      const supports = CSS.supports.bind(CSS);
-      CSS.supports = (...a) => (String(a.join(":")).includes("animation-timeline") ? false : supports(...a));
-    });
+    const ctx = await b.newContext({ viewport: { width: 1366, height: 900 }, javaScriptEnabled: false });
     const p = await ctx.newPage();
-    for (const path of ["/", "/features/twitter-auto-follow", "/how-it-works"]) {
+    for (const path of ["/", "/features/twitter-auto-follow", "/how-it-works", "/pricing"]) {
       await p.goto(BASE + path, { waitUntil: "networkidle" });
-      await p.addStyleTag({ content: "html{scroll-behavior:auto!important} .reveal,.reveal-heading,.reveal-scale,.reveal-clip{animation:none!important}" });
-      const pending = await p.locator(".reveal-pending").count();
-      await scrollToBottom(p);
-      await p.waitForTimeout(1000);
+      await p.evaluate(() => document.querySelectorAll(".cv-auto").forEach((e) => (e.style.contentVisibility = "visible")));
       const invisible = await invisibleText(p);
-      ok(`fallback ${path} no text left invisible after scrolling`, invisible.length === 0, `${pending} pending at load; ` + invisible.slice(0, 4).join(" | "));
-      ok(`fallback ${path}: every pending reveal was revealed`, (await p.locator(".reveal-pending:not(.reveal-in)").count()) === 0, `${pending} pending at load`);
+      ok(`no scripts ${path}: all text is visible`, invisible.length === 0, invisible.slice(0, 4).join(" | "));
     }
     await ctx.close();
   }
-  // 3. reduced motion: no running animations, every reveal visible without scrolling
+  // 3. reduced motion: nothing moves, also not after picking a lane on the home page
   {
     const ctx = await b.newContext({ viewport: { width: 1366, height: 900 }, reducedMotion: "reduce" });
     const p = await ctx.newPage();
+    const running = () => p.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").map((a) => a.animationName ?? a.transitionProperty));
+    for (const path of ["/", "/features", "/pricing"]) {
+      await p.goto(BASE + path, { waitUntil: "networkidle" });
+      const moving = await running();
+      ok(`motion reduced: no running animations on ${path}`, moving.length === 0, moving.join(","));
+      const invisible = await invisibleText(p);
+      ok(`motion reduced ${path}: no text left invisible`, invisible.length === 0, invisible.slice(0, 4).join(" | "));
+    }
     await p.goto(BASE + "/", { waitUntil: "networkidle" });
-    await p.waitForTimeout(1200);
-    const m = await p.evaluate(() => ({
-      running: document.getAnimations().filter((a) => a.playState === "running").length,
-      hidden: [...document.querySelectorAll(".reveal, .reveal-heading, .reveal-scale, .reveal-clip")].filter((el) => getComputedStyle(el).opacity !== "1").length,
-    }));
-    ok("motion reduced: no running animations on /", m.running === 0, `${m.running} running`);
-    ok("motion reduced: every reveal visible without scrolling on /", m.hidden === 0, `${m.hidden} hidden`);
-    const invisible = await invisibleText(p);
-    ok("reduced / no text left invisible without scrolling", invisible.length === 0, invisible.slice(0, 4).join(" | "));
+    await p.click("fieldset label:nth-of-type(3)");
+    await p.waitForTimeout(100);
+    const popup = await p.locator("[role=img][aria-label^='The GrowX popup']").getAttribute("aria-label");
+    ok("motion reduced /: a picked lane shows its pace at once, with no runner", popup.includes("Turbo pace") && (await running()).length === 0, popup);
     await ctx.close();
   }
-  // 3b. smoothness: endless loops only run on screen, hover effects wait while the page scrolls, dense link lists
-  // (the footer) prefetch on intent instead of when they scroll into view
+  // 3b. smoothness: dense link lists (the footer) prefetch on intent instead of when they scroll into view
   {
     const p = await b.newPage({ viewport: { width: 1366, height: 900 } });
     const prefetches = [];
@@ -1542,34 +1567,6 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
       const h = r.headers();
       if (h["next-router-prefetch"] || h["rsc"]) prefetches.push(new URL(r.url()).pathname);
     });
-    await p.goto(BASE + "/", { waitUntil: "networkidle" });
-    await p.waitForTimeout(1500);
-    const loops = () =>
-      p.evaluate(() => {
-        const out = { onScreen: 0, offScreen: [] };
-        for (const a of document.getAnimations()) {
-          if (a.playState !== "running" || a.effect.getTiming().iterations !== Infinity) continue;
-          const r = a.effect.target.getBoundingClientRect();
-          if (r.bottom > -200 && r.top < innerHeight + 200) out.onScreen++;
-          else out.offScreen.push(`${a.animationName}@${Math.round(r.top)}`);
-        }
-        return out;
-      });
-    let l = await loops();
-    ok("smooth /: the hero's ambient loops run on screen", l.onScreen > 0, JSON.stringify(l));
-    ok("smooth /: no endless loop runs off screen (they start only once visible)", l.offScreen.length === 0, l.offScreen.join(","));
-    await p.evaluate(() => window.scrollTo({ top: 3200, behavior: "instant" }));
-    await p.waitForTimeout(800);
-    l = await loops();
-    ok("smooth /: the hero's loops stop once it is scrolled away", l.offScreen.length === 0, l.offScreen.join(","));
-    await p.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-    await p.waitForTimeout(600);
-    // html[data-scrolling] while a wheel scroll runs, gone shortly after
-    await p.mouse.move(683, 450);
-    await p.mouse.wheel(0, 400);
-    const during = await p.waitForFunction(() => document.documentElement.hasAttribute("data-scrolling"), null, { timeout: 1500 }).then(() => true, () => false);
-    const cleared = await p.waitForFunction(() => !document.documentElement.hasAttribute("data-scrolling"), null, { timeout: 2000 }).then(() => true, () => false);
-    ok("smooth /: html[data-scrolling] is set while the page scrolls and cleared after", during && cleared, JSON.stringify({ during, cleared }));
     // the footer's links don't prefetch when they come into view, only on hover; the click still navigates
     await p.goto(BASE + "/pricing", { waitUntil: "networkidle" });
     prefetches.length = 0;
@@ -1752,30 +1749,19 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
     const heading = await p.evaluate(() => { const h = document.querySelector("#emails"), r = h.getBoundingClientRect(); return { top: Math.round(r.top), seen: h.contains(document.elementFromPoint(r.left + 10, r.bottom - 10)) }; });
     ok("legal pages: a link to a section shows its heading below the header", heading.seen && heading.top < 300, JSON.stringify(heading));
 
-    // The demos arrive as their own chunks, after the motion code has started: each one still plays once it is on screen
-    await p.goto(BASE + "/", { waitUntil: "networkidle" });
-    const demos = await p.locator("[data-demo]").count();
-    let played = 0;
-    for (let i = 0; i < demos; i++) {
-      await p.evaluate((n) => document.querySelectorAll("[data-demo]")[n].scrollIntoView({ block: "center", behavior: "instant" }), i);
-      played += await p.waitForFunction((n) => document.querySelectorAll("[data-demo]")[n].hasAttribute("data-demo-play"), i, { timeout: 2000 }).then(() => 1, () => 0);
+    // The height that stands in for a section while it is skipped is close to its real one: the scrollbar hardly moves
+    for (const path of ["/", "/features", "/features/twitter-post-scheduler", "/features/twitter-giveaway-picker"]) for (const [width, name] of [[390, "--far"], [820, "--far-md"], [1366, "--far-lg"]]) {
+      await p.setViewportSize({ width, height: 844 });
+      await p.goto(BASE + path, { waitUntil: "load" });
+      const off = await p.evaluate((v) => [...document.querySelectorAll(".cv-auto")].map((e) => {
+        e.style.contentVisibility = "visible";
+        const cs = getComputedStyle(e);
+        const real = e.getBoundingClientRect().height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        return Math.round((parseFloat(cs.getPropertyValue(v)) / real - 1) * 100);
+      }), name);
+      const mean = off.reduce((n, x) => n + Math.abs(x), 0) / off.length;
+      ok(`page change ${path} at ${width}px: the heights kept free for skipped sections fit`, off.length > 3 && mean < 15 && off.every((x) => Math.abs(x) < 45), `${off.join(" ")} %`);
     }
-    ok("motion /: every demo plays once it is on screen", demos > 0 && played === demos, `${played} of ${demos}`);
-
-    // A line is drawn over time (it popped in: a browser cannot animate from an inset to none), also on a phone, where it
-    // starts outside the banner it is drawn in
-    await p.setViewportSize({ width: 390, height: 844 });
-    await p.goto(BASE + "/", { waitUntil: "networkidle" });
-    const states = await p.evaluate(async () => {
-      const line = document.querySelector("main svg.draw-x");
-      scrollTo({ top: line.parentElement.getBoundingClientRect().top + scrollY - innerHeight - 40, behavior: "instant" });
-      await new Promise((r) => setTimeout(r, 700));
-      scrollBy({ top: 300, behavior: "instant" });
-      const seen = new Set();
-      for (const end = performance.now() + 1300; performance.now() < end; await new Promise(requestAnimationFrame)) seen.add(getComputedStyle(line).clipPath);
-      return seen.size;
-    });
-    ok("motion /: the line in the red banner is drawn step by step", states > 10, `${states} steps`);
     await p.close();
   }
   // 4. keyboard-operable features menu
@@ -1812,22 +1798,76 @@ ok("no runtime page errors in auth flows", errs.length === 0, errs.join(" | ").s
     ok("header: Escape closes the mobile menu and returns focus to the toggle", closed && focused, JSON.stringify({ closed, focused }));
     await p.close();
   }
-  // 5. site-wide Reduce motion toggle (persists across reloads)
+  // 5. the running track on the home page: the runner stays on its lane, ends out of sight and is counted in the popup
   {
-    const ctx = await b.newContext({ viewport: { width: 1366, height: 900 } });
-    const p = await ctx.newPage();
-    await p.goto(BASE + "/", { waitUntil: "networkidle" });
-    const toggle = p.locator("footer button:has-text('Reduce motion')");
-    await toggle.click();
-    const on = await p.evaluate(() => document.documentElement.dataset.motion);
-    ok("motion toggle: sets html[data-motion=reduce] and aria-pressed", on === "reduce" && (await toggle.getAttribute("aria-pressed")) === "true", String(on));
-    await p.reload({ waitUntil: "networkidle" });
-    const kept = await p.waitForFunction(() => document.documentElement.dataset.motion === "reduce", null, { timeout: 5000 }).then(() => true, () => false);
-    ok("motion toggle: the choice persists across a reload", kept && (await toggle.getAttribute("aria-pressed")) === "true");
-    await toggle.click();
-    const off = await p.evaluate(() => document.documentElement.hasAttribute("data-motion"));
-    ok("motion toggle: clicking again removes the attribute", !off && (await toggle.getAttribute("aria-pressed")) === "false");
-    await ctx.close();
+    const PACES = [["Slow", 43], ["Balanced", 85], ["Turbo", 121], ["X Premium", 181]]; // three hours of follows at that pace, and the runner
+    const popup = "[role=img][aria-label^='The GrowX popup']";
+    const ready = (p) => p.waitForFunction(() => Object.keys(document.querySelector("input[name=pace]")).some((k) => k.startsWith("__react")), null, { timeout: 15000 });
+    for (const width of [1440, 1024, 820, 390, 320]) {
+      const ctx = await b.newContext({ viewport: { width, height: 900 } });
+      await ctx.addCookies([{ name: "gx_consent", value: "a0m0", url: BASE }]); // no cookie box over the lanes
+      const p = await ctx.newPage();
+      await p.goto(BASE + "/", { waitUntil: "load" });
+      await ready(p);
+      const wrong = [];
+      for (const lane of [0, 1, 2, 3]) {
+        if (lane) await p.evaluate((i) => document.querySelectorAll("input[name=pace]")[i].click(), lane);
+        await p.waitForTimeout(60);
+        const r = await p.evaluate((i) => {
+          scrollTo({ top: document.querySelector("fieldset").getBoundingClientRect().bottom + scrollY - innerHeight, behavior: "instant" });
+          const runner = document.querySelector("[class*=runner]"), path = document.querySelectorAll("[class*=track] path")[i];
+          const run = runner.getAnimations()[0];
+          if (!run) return { why: "does not run" };
+          run.pause();
+          const m = path.getScreenCTM();
+          const middle = Array.from({ length: 1200 }, (_, k) => { const q = path.getPointAtLength((path.getTotalLength() * k) / 1199); return [q.x * m.a + m.e, q.y * m.d + m.f]; });
+          const { delay, duration } = run.effect.getTiming();
+          const at = (t) => { run.currentTime = delay + duration * t; const q = runner.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2, q.width / 2 - 1]; };
+          // Out of sight: every point of its edge is off the screen, or under the lane's name, the popup or the header
+          const gone = ([x, y, r]) => [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].every(([dx, dy]) => {
+            if (x + dx < 0 || x + dx >= innerWidth || y + dy < 0 || y + dy >= innerHeight) return true;
+            return !!document.elementsFromPoint(x + dx, y + dy)[0]?.closest("header, label, [role=img]");
+          });
+          let off = 0, seen = 0;
+          for (let t = 0; t < 1; t += 0.04) {
+            const now = at(t);
+            if (gone(now)) continue;
+            seen++;
+            off = Math.max(off, Math.min(...middle.map(([x, y]) => Math.hypot(x - now[0], y - now[1]))));
+          }
+          const start = gone(at(0)), end = gone(at(0.999));
+          run.finish();
+          return off > 3 || seen < 4 || !start || !end ? { why: `${Math.round(off)}px off its lane, seen ${seen} times, hidden at the start ${start}, at the end ${end}` } : {};
+        }, lane);
+        if (r.why) wrong.push(`lane ${lane + 1}: ${r.why}`);
+        const [pace, done] = PACES[lane];
+        const counted = await p.waitForFunction(([sel, text]) => document.querySelector(sel).getAttribute("aria-label").includes(text), [popup, `with the ${pace} pace running: ${done} of`], { timeout: 3000 }).then(() => true, () => false);
+        if (!counted) wrong.push(`lane ${lane + 1}: ${await p.locator(popup).getAttribute("aria-label")}`);
+      }
+      ok(`track at ${width}px: the runner stays on its lane, disappears and is counted, for all four paces`, wrong.length === 0, wrong.join(" | "));
+      // The popup is a picture made of text: nothing sticks out of it, no line breaks
+      const fit = await p.evaluate((sel) => {
+        const box = document.querySelector(sel), right = box.getBoundingClientRect().right;
+        const lines = (e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((q) => Math.round(q.top))).size; };
+        return { out: [...box.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > right + 0.5).length, broken: [...box.querySelectorAll("p, small, b")].filter((e) => !e.children.length && lines(e) > 1).map((e) => e.textContent.slice(0, 24)) };
+      }, popup);
+      ok(`track at ${width}px: the popup's texts fit`, fit.out === 0 && fit.broken.length === 0, JSON.stringify(fit));
+      await ctx.close();
+    }
+    // A lane picked while the page's code is still on its way counts
+    const p = await b.newPage({ viewport: { width: 1366, height: 900 } });
+    await p.route("**/_next/static/chunks/**/*.js", async (r) => {
+      await new Promise((f) => setTimeout(f, 900));
+      await r.continue().catch(() => {});
+    });
+    await p.goto(BASE + "/", { waitUntil: "commit" });
+    await p.waitForSelector("input[name=pace]");
+    await p.evaluate(() => document.querySelectorAll("input[name=pace]")[2].click());
+    await ready(p);
+    await p.waitForTimeout(300);
+    const early = await p.locator(popup).getAttribute("aria-label");
+    ok("track: a lane picked before the page's code is there counts", early.includes("Turbo pace"), early);
+    await p.close();
   }
 }
 

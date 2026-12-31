@@ -117,7 +117,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: S
                     {result.rows.map((u) => (
                       <tr key={u.id}>
                         <td className="py-2.5 pr-3">
-                          <Link href={`/admin/users/${u.id}`} className="font-semibold text-accent-ink hover:underline">{u.email ?? u.id}</Link>
+                          <Link href={`/admin/users/${u.id}`} className="text-link">{u.email ?? u.id}</Link>
                           <span className="mt-1 flex flex-wrap gap-1">
                             {u.isAdmin ? <Badge tone="solid">Admin</Badge> : null}
                             {isSuspended(u.bannedUntil) ? <Badge tone="warn">Suspended</Badge> : null}
@@ -143,9 +143,9 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: S
             )}
             {result.pages > 1 ? (
               <nav aria-label="Pages" className="mt-4 flex items-center justify-between text-sm">
-                {result.page > 1 ? <Link href={link({ page: result.page - 1 })} className="font-semibold text-accent-ink hover:underline">← Newer</Link> : <span />}
+                {result.page > 1 ? <Link href={link({ page: result.page - 1 })} className="text-link">← Newer</Link> : <span />}
                 <span className="text-muted">Page {result.page} of {result.pages}</span>
-                {result.page < result.pages ? <Link href={link({ page: result.page + 1 })} className="font-semibold text-accent-ink hover:underline">Older →</Link> : <span />}
+                {result.page < result.pages ? <Link href={link({ page: result.page + 1 })} className="text-link">Older →</Link> : <span />}
               </nav>
             ) : null}
           </div>

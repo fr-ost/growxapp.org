@@ -6,9 +6,8 @@ import { PostCard, formatPostDate } from "@/components/blog";
 import { FeatureLinkCard } from "@/components/features/feature-card";
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
-import { IconArrowRight, IconCheck } from "@/components/icons";
+import { IconCheck } from "@/components/icons";
 import { JsonLd, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
-import { stagger } from "@/components/motion/stagger";
 import { RichText } from "@/components/rich-text";
 import { CwsButton } from "@/components/cws-link";
 import { LinkButton } from "@/components/ui/button";
@@ -40,6 +39,18 @@ function Prose({ text }: { text: string }) {
   );
 }
 
+function Bullets({ items, as: List = "ul" }: { items: readonly string[]; as?: "ul" | "ol" }) {
+  return (
+    <List>
+      {items.map((t) => (
+        <li key={t}>
+          <RichText text={t} />
+        </li>
+      ))}
+    </List>
+  );
+}
+
 /** A fair "[tool] alternative" page: what the other tool does well, where GrowX differs, a table and who should pick which. No review markup. */
 export default async function AlternativePage({ params }: { params: Promise<{ slug: string }> }) {
   const page = getAlternative((await params).slug);
@@ -65,7 +76,6 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
       />
 
       <PageHero
-        eyebrow={`${page.name} alternative`}
         title={page.h1}
         actions={
           <>
@@ -81,39 +91,39 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
         <p className="font-semibold text-text">{page.answer}</p>
         <p className="mt-4">{page.lead}</p>
         <p className="mt-4 text-sm text-muted">
-          <Link href="/alternatives" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
-            All comparisons
-          </Link>{" "}
-          · {page.name} facts checked on <time dateTime={page.factsChecked}>{formatPostDate(page.factsChecked)}</time> on{" "}
-          <a href={page.pricingUrl} target="_blank" rel="nofollow noopener" className="underline-offset-2 hover:underline">
+          {page.name} facts checked on <time dateTime={page.factsChecked}>{formatPostDate(page.factsChecked)}</time> on{" "}
+          <a href={page.pricingUrl} target="_blank" rel="nofollow noopener" className="text-link">
             {page.site}
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
+          .{" "}
           {updated ? (
             <>
-              {" "}
-              · Last updated <time dateTime={updated}>{formatPostDate(updated)}</time>
+              Last updated <time dateTime={updated}>{formatPostDate(updated)}</time>.{" "}
             </>
           ) : null}
+          See{" "}
+          <Link href="/alternatives" className="text-link">
+            all comparisons
+          </Link>
+          .
         </p>
       </PageHero>
 
       {/* RENEWALS, CANCELING, REFUNDS (only where the other tool's own terms were read) */}
       {page.billingTerms ? (
-        <Section id="billing" className="scroll-mt-24 border-b border-hairline bg-surface-2">
-          <Container className="max-w-5xl">
-            <SectionHeading eyebrow="Billing" title={page.billingTerms.heading} center>
-              {page.billingTerms.intro}
-            </SectionHeading>
-            <div className="reveal mt-10">
-              <ComparisonTable name={page.name} rows={page.billingTerms.rows} caption={`${page.name} and GrowX: renewals, canceling and refunds`} firstColumn="Billing" stack />
+        <Section id="billing" className="scroll-mt-24 bg-tint">
+          <Container>
+            <SectionHeading title={page.billingTerms.heading}>{page.billingTerms.intro}</SectionHeading>
+            <div className="mt-10">
+              <ComparisonTable name={page.name} rows={page.billingTerms.rows} caption={`${page.name} and GrowX: renewals, canceling and refunds`} firstColumn="Billing" />
             </div>
-            <p className="mt-4 text-center text-sm text-muted">
-              Checked on <time dateTime={page.billingTerms.checked}>{formatPostDate(page.billingTerms.checked)}</time> · Sources:{" "}
+            <p className="mt-4 text-sm text-text-2">
+              Checked on <time dateTime={page.billingTerms.checked}>{formatPostDate(page.billingTerms.checked)}</time>. Sources:{" "}
               {page.billingTerms.sources.map((s, i) => (
                 <span key={s.href}>
                   {i ? ", " : ""}
-                  <a href={s.href} target="_blank" rel="nofollow noopener" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
+                  <a href={s.href} target="_blank" rel="nofollow noopener" className="text-link">
                     {s.label}
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
@@ -124,63 +134,53 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
         </Section>
       ) : null}
 
-      {/* SHORT ANSWER + STRENGTHS (long-form copy: static) */}
-      <Section className="pt-12 sm:pt-16">
-        <Container className="max-w-[68ch]">
-          <h2 className="h-rule text-2xl font-extrabold tracking-tight sm:text-3xl">The short answer</h2>
-          <div className="mt-4 space-y-4 text-[1.05rem] leading-8 text-text-2 [text-wrap:pretty]">
-            {page.summary.map((t) => (
-              <Prose key={t} text={t} />
-            ))}
-          </div>
-
-          <h2 className="h-rule mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">What {page.name} does well</h2>
-          <ul className="mt-4 list-disc space-y-2 pl-6 text-[1.05rem] leading-8 text-text-2 marker:text-accent">
-            {page.theyDoWell.map((t) => (
-              <li key={t}>
-                <RichText text={t} />
-              </li>
-            ))}
-          </ul>
-
-          <h2 className="h-rule mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">Where GrowX is different</h2>
-          <ul className="mt-4 list-disc space-y-2 pl-6 text-[1.05rem] leading-8 text-text-2 marker:text-accent">
-            {page.growxDiffers.map((t) => (
-              <li key={t}>
-                <RichText text={t} />
-              </li>
-            ))}
-          </ul>
+      {/* SHORT ANSWER + STRENGTHS */}
+      <Section>
+        <Container className="split-list">
+          <section className="split">
+            <h2 className="dd-h2">The short answer</h2>
+            <div className="dd-body">
+              {page.summary.map((t) => (
+                <Prose key={t} text={t} />
+              ))}
+            </div>
+          </section>
+          <section className="split">
+            <h2 className="dd-h2">What {page.name} does well</h2>
+            <div className="dd-body">
+              <Bullets items={page.theyDoWell} />
+            </div>
+          </section>
+          <section className="split">
+            <h2 className="dd-h2">Where GrowX is different</h2>
+            <div className="dd-body">
+              <Bullets items={page.growxDiffers} />
+            </div>
+          </section>
         </Container>
       </Section>
 
       {/* TABLE */}
-      <Section className="border-y border-hairline bg-surface-2">
-        <Container className="max-w-5xl">
-          <SectionHeading eyebrow="Side by side" title={`${page.name} vs GrowX`} center>
+      <Section className="bg-tint">
+        <Container>
+          <SectionHeading title={`${page.name} vs GrowX`}>
             Every {page.name} fact below comes from {page.site}. Where its site does not say, the table says &ldquo;Not listed on{" "}
             {page.site}&rdquo; rather than guess.
           </SectionHeading>
-          <div className="reveal mt-10">
+          <div className="mt-10">
             <ComparisonTable name={page.name} rows={page.table} caption={`${page.name} and GrowX compared`} />
           </div>
-          <p className="mt-4 text-center text-sm text-muted">
-            {page.name} facts checked on <time dateTime={page.factsChecked}>{formatPostDate(page.factsChecked)}</time> · Source:{" "}
-            <a
-              href={page.pricingUrl}
-              target="_blank"
-              rel="nofollow noopener"
-              className="font-semibold text-accent-ink underline-offset-4 hover:underline"
-            >
+          <p className="mt-4 text-sm text-text-2">
+            {page.name} facts checked on <time dateTime={page.factsChecked}>{formatPostDate(page.factsChecked)}</time>. Source:{" "}
+            <a href={page.pricingUrl} target="_blank" rel="nofollow noopener" className="text-link">
               {page.name} pricing<span className="sr-only"> (opens in a new tab)</span>
             </a>
-            {" · "}
-            GrowX details from our{" "}
-            <Link href="/whats-new" className="underline-offset-2 hover:underline">
+            . GrowX details from our{" "}
+            <Link href="/whats-new" className="text-link">
               release notes
             </Link>{" "}
             and{" "}
-            <Link href="/pricing" className="underline-offset-2 hover:underline">
+            <Link href="/pricing" className="text-link">
               pricing
             </Link>
             .
@@ -190,109 +190,87 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
 
       {/* WHO SHOULD PICK WHICH */}
       <Section>
-        <Container className="max-w-5xl">
-          <SectionHeading eyebrow="Choose" title="Who should pick which" center />
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
-            <div className="h-full rounded-3xl border border-hairline bg-white p-7 shadow-[var(--shadow-hair)]">
-              <h3 className="text-lg font-bold">When to choose {page.name} instead</h3>
-              <ul className="reveal mt-5 space-y-3 text-sm text-text-2" style={stagger(0)}>
+        <Container>
+          <SectionHeading title="Who should pick which" />
+          <div className="mt-10 grid overflow-clip rounded-3xl md:grid-cols-2">
+            <div className="border border-hairline-strong p-7 max-md:rounded-t-3xl max-md:border-b-0 sm:p-9 md:rounded-l-3xl md:border-r-0">
+              <h3 className="text-xl font-bold">When to choose {page.name} instead</h3>
+              <ul className="mt-5 space-y-3 text-text-2">
                 {page.pickThem.map((t) => (
-                  <li key={t} className="flex gap-2">
-                    <IconCheck size={18} className="shrink-0 text-muted" /> <span>{t}</span>
+                  <li key={t} className="flex gap-2.5">
+                    <IconCheck size={18} className="mt-1 shrink-0 text-muted" /> <span>{t}</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="h-full rounded-3xl border border-accent/25 bg-white p-7 shadow-[var(--shadow-float)]">
-              <h3 className="text-lg font-bold">When to choose GrowX</h3>
-              <ul className="reveal mt-5 space-y-3 text-sm text-text-2" style={stagger(1)}>
+            <div className="on-ink bg-accent p-7 text-white sm:p-9">
+              <h3 className="text-xl font-bold">When to choose GrowX</h3>
+              <ul className="mt-5 space-y-3">
                 {page.pickGrowx.map((t) => (
-                  <li key={t} className="flex gap-2">
-                    <IconCheck size={18} className="shrink-0 text-accent" /> <span>{t}</span>
+                  <li key={t} className="flex gap-2.5">
+                    <IconCheck size={18} className="mt-1 shrink-0" /> <span>{t}</span>
                   </li>
                 ))}
               </ul>
-              <LinkButton href="/pricing" variant="secondary" className="mt-7 w-full">
-                See GrowX plans <IconArrowRight size={16} className="nudge" />
+              <LinkButton href="/pricing" variant="white" className="mt-7">
+                See GrowX plans
               </LinkButton>
             </div>
           </div>
         </Container>
       </Section>
 
-      {/* DEEP DIVE (long-form copy: static) */}
-      <Section className="border-t border-hairline">
-        <Container className="max-w-[68ch]">
-          <div className="space-y-14">
-            {page.sections.map((s) => (
-              <section key={s.heading}>
-                <h2 className="h-rule text-2xl font-extrabold tracking-tight [text-wrap:balance] sm:text-3xl">{s.heading}</h2>
-                <div className="mt-4 space-y-4 text-[1.05rem] leading-8 text-text-2 [text-wrap:pretty]">
-                  {s.paragraphs.map((t) => (
-                    <Prose key={t} text={t} />
-                  ))}
-                  {s.bullets?.length ? (
-                    <ul className="list-disc space-y-2 pl-6 marker:text-accent">
-                      {s.bullets.map((b) => (
-                        <li key={b}>
-                          <RichText text={b} />
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                  {s.steps?.length ? (
-                    <ol className="list-decimal space-y-2 pl-6 marker:font-semibold marker:text-accent">
-                      {s.steps.map((b) => (
-                        <li key={b}>
-                          <RichText text={b} />
-                        </li>
-                      ))}
-                    </ol>
-                  ) : null}
-                </div>
-              </section>
-            ))}
-          </div>
+      {/* DEEP DIVE */}
+      <Section className="pt-0 sm:pt-0">
+        <Container className="split-list">
+          {page.sections.map((s) => (
+            <section key={s.heading} className="split">
+              <h2 className="dd-h2">{s.heading}</h2>
+              <div className="dd-body">
+                {s.paragraphs.map((t) => (
+                  <Prose key={t} text={t} />
+                ))}
+                {s.bullets?.length ? <Bullets items={s.bullets} /> : null}
+                {s.steps?.length ? <Bullets as="ol" items={s.steps} /> : null}
+              </div>
+            </section>
+          ))}
         </Container>
       </Section>
 
       {/* FAQ */}
-      <Section className="border-t border-hairline bg-surface-2">
-        <Container className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHeading eyebrow="FAQ" title={`${page.name} alternative: questions`} />
-          </div>
-          <div className="reveal">
-            <Faq items={page.faq} />
-          </div>
+      <Section className="bg-tint">
+        <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <SectionHeading title={`${page.name} alternative: questions`} />
+          <Faq items={page.faq} />
         </Container>
       </Section>
 
       {/* MORE */}
       <Section>
         <Container>
-          <h2 className="reveal-heading text-2xl font-extrabold tracking-tight">GrowX features in this comparison</h2>
-          <ul data-spotlight-group="" className="mt-6 grid gap-4 md:grid-cols-3">
-            {features.map((f, i) => (
-              <li key={f.slug} className="reveal" style={stagger(i % 3)}>
+          <h2 className="text-2xl font-extrabold">GrowX features in this comparison</h2>
+          <ul className="mt-6 grid gap-4 md:grid-cols-3">
+            {features.map((f) => (
+              <li key={f.slug}>
                 <FeatureLinkCard href={`/features/${f.slug}`} icon={f.icon} label={f.nav} blurb={f.blurb} />
               </li>
             ))}
           </ul>
-          <h2 className="reveal-heading mt-14 text-2xl font-extrabold tracking-tight">Related guides</h2>
-          <ul data-spotlight-group="" className="mt-6 grid gap-6 md:grid-cols-3">
-            {posts.map((p, i) => (
-              <li key={p.slug} className="relative" style={stagger(i % 3)}>
+          <h2 className="mt-14 text-2xl font-extrabold">Related guides</h2>
+          <ul className="mt-6 grid gap-6 md:grid-cols-3">
+            {posts.map((p) => (
+              <li key={p.slug} className="relative">
                 <PostCard post={p} headingLevel="h3" />
               </li>
             ))}
           </ul>
-          <h2 className="reveal-heading mt-14 text-2xl font-extrabold tracking-tight">More comparisons</h2>
+          <h2 className="mt-14 text-2xl font-extrabold">More comparisons</h2>
           <ul className="mt-6 flex flex-wrap gap-3">
             {others.map((o) => (
               <li key={o.slug}>
                 <LinkButton href={`/alternatives/${o.slug}`} variant="secondary">
-                  {o.name} alternative <IconArrowRight size={16} className="nudge" />
+                  {o.name} alternative
                 </LinkButton>
               </li>
             ))}

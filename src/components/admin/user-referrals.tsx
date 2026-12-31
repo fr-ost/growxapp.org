@@ -69,7 +69,7 @@ export function UserReferralsPanel({ load, userId, viewerId }: { load: UserRefer
             by ? (
               <span key="by" className="space-y-1">
                 <span className="block">
-                  <UserLink id={by.referrerId} email={by.email} className="" /> with <span className="font-mono">{by.code}</span>{" "}
+                  <UserLink id={by.referrerId} email={by.email} /> with <span className="font-mono">{by.code}</span>{" "}
                   <Badge tone={referralTone(by.status)}>{REFERRAL_STATUS_LABELS[by.status] ?? by.status}</Badge>
                 </span>
                 <span className="block text-xs text-text-2">
@@ -141,7 +141,7 @@ export function UserReferralsPanel({ load, userId, viewerId }: { load: UserRefer
                 </span>
                 <span className="text-text-2">
                   {fmtDate(str(w.createdAt))}
-                  {explorer ? <> · <a href={explorer} target="_blank" rel="noopener noreferrer" className="text-accent-ink hover:underline">transaction</a></> : null}
+                  {explorer ? <> · <a href={explorer} target="_blank" rel="noopener noreferrer" className="text-link">transaction</a></> : null}
                 </span>
               </li>
             );
@@ -151,7 +151,7 @@ export function UserReferralsPanel({ load, userId, viewerId }: { load: UserRefer
         <Empty>No withdrawal requests.</Empty>
       )}
       {r.withdrawals.some((w) => w.status === "pending" || w.status === "processing") ? (
-        <p className="mt-2 text-sm"><Link href="/admin/withdrawals" className="font-semibold text-accent-ink hover:underline">Handle open requests on the Withdrawals tab →</Link></p>
+        <p className="mt-2 text-sm"><Link href="/admin/withdrawals" className="text-link">Handle open requests on the Withdrawals tab →</Link></p>
       ) : null}
 
       <H>Balance ledger (latest 50)</H>

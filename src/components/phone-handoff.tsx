@@ -44,7 +44,7 @@ export function PhoneHandoff({ className = "" }: { className?: string }) {
     }
   };
   return (
-    <div className={`mx-auto hidden max-w-md rounded-3xl border border-hairline-strong bg-white p-5 text-center shadow-[var(--shadow-hair)] pointer-coarse:block ${className}`}>
+    <div className={`hidden max-w-md rounded-3xl bg-tint p-5 pointer-coarse:block ${className}`}>
       <p className="font-bold">GrowX installs on a computer</p>
       <p className="mt-1 text-sm text-text-2">It is an extension for {BROWSERS} on a computer. Send yourself the link and add it when you are at your computer.</p>
       <div className="mt-4 grid gap-2">

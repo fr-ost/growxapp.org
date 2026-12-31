@@ -45,7 +45,7 @@ function Ring({ value, max, label }: { value: number; max: number; label: string
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="font-display text-2xl font-extrabold leading-none">{value}</span>
-        <span className="text-[10px] font-semibold uppercase text-muted">days left</span>
+        <span className="text-xs text-muted">days left</span>
       </div>
     </div>
   );
@@ -96,7 +96,7 @@ export function PlanSummary({ e, bonusWaitsForCard = false }: { e: Entitlement; 
         {left !== null ? (
           <Ring value={left} max={Math.max(ringMax, left)} label={`${left} days of Premium left`} />
         ) : e.plan === "PRO_LIFETIME" ? (
-          <span className="bg-brand flex h-24 w-24 items-center justify-center rounded-full text-white shadow-[var(--shadow-red)]">
+          <span className="bg-accent flex h-24 w-24 items-center justify-center rounded-full text-white">
             <IconInfinity size={36} />
           </span>
         ) : (
@@ -106,13 +106,13 @@ export function PlanSummary({ e, bonusWaitsForCard = false }: { e: Entitlement; 
         )}
         <dl className="grid flex-1 gap-4 sm:grid-cols-3">
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-muted">Current plan</dt>
+            <dt className="text-sm text-muted">Current plan</dt>
             <dd className="mt-1.5 flex flex-wrap items-center gap-2 text-lg font-bold">
               {PLAN_LABEL[e.plan]}{e.gift?.effective ? " (gift)" : bonus?.effective ? " (bonus days)" : ""} <Badge tone={e.isPremium ? "solid" : "neutral"}>{e.isPremium ? "Premium" : "Free"}</Badge>
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{e.isPremium && !e.expiresAt ? "Access" : "Premium until"}</dt>
+            <dt className="text-sm text-muted">{e.isPremium && !e.expiresAt ? "Access" : "Premium until"}</dt>
             <dd className="mt-1.5 text-base font-bold">{e.isPremium && !e.expiresAt ? "Never expires" : (formatDate(e.expiresAt) ?? "-")}</dd>
             {bonus && extra > 0 ? (
               <dd className="mt-0.5 text-sm font-semibold text-accent" data-testid="bonus-days">
@@ -121,7 +121,7 @@ export function PlanSummary({ e, bonusWaitsForCard = false }: { e: Entitlement; 
             ) : null}
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-muted">Free trial</dt>
+            <dt className="text-sm text-muted">Free trial</dt>
             <dd className="mt-1.5 text-base font-bold">{e.trial.active ? "Active" : e.trial.used ? "Used" : "Available"}</dd>
           </div>
         </dl>

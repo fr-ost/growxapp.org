@@ -15,7 +15,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
   const user = await requireUser(`/checkout/${id}`);
   return (
     <AppShell email={user.email}>
-      <div className="animate-fade-up">
+      <div>
         <h1 className="text-3xl font-extrabold tracking-tight">Payment status</h1>
         <p className="mt-1 text-text-2">This page updates automatically.</p>
       </div>

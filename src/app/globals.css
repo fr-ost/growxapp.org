@@ -2,85 +2,63 @@
 @import "tailwindcss" source("..");
 
 /* ============================================================ variants
-   motion-ok: OS allows motion AND the site toggle (html[data-motion="reduce"]) is off.
-   fx: motion-ok + a fine, hovering pointer (mouse/trackpad), and the page is not scrolling right now
-   (MotionRuntime sets html[data-scrolling] while it scrolls, so cards sliding under a resting pointer don't
-   each start their hover transitions).
+   motion-ok: the visitor's device allows motion.
    edge: the visitor uses Microsoft Edge (EDGE_SCRIPT marks html[data-browser="edge"] before the first paint). */
-@custom-variant motion-ok {
-  @media (prefers-reduced-motion: no-preference) {
-    &:where(html:not([data-motion="reduce"]) *) { @slot; }
-  }
-}
+@custom-variant motion-ok (@media (prefers-reduced-motion: no-preference));
 @custom-variant edge (html[data-browser="edge"] &);
-@custom-variant fx {
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    /* the html condition sits in front of the element (":where(html…) .x"), not inside it (".x:where(html… *)"):
-       written that way, Chrome restyles only the fx elements when data-scrolling flips, not the whole document */
-    :where(html:not([data-motion="reduce"]):not([data-scrolling])) & { @slot; }
-  }
-}
 
-/* ============================================================== tokens */
+/* ============================================================== tokens
+   The look: a white page and one red running track. Its four lanes are the four paces of GrowX (src/components/home/track.ts),
+   and the same four reds colour everything else. Text is the extension's own dark wine. */
 :root {
-  --bg: #fffcfb;
+  --lane-1: #e11d2e;
+  --lane-2: #c8152b;
+  --lane-3: #ab0f25;
+  --lane-4: #8a0a1d;
+
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f8f5f5;
-  --tint: #fff5f6;
-  --border: #ebe6e8;
-  --border-strong: #d9d3d6;
-  --hairline: rgba(22, 13, 18, 0.08);
-  --hairline-strong: rgba(22, 13, 18, 0.14);
-  --ink-line: rgba(255, 255, 255, 0.1);
-  --text: #141015;
-  --text-2: #4a4550;
-  --muted: #6e6973;
-  --ink: #160d12;
-  --ink-2: #241820;
-  --accent: #e11d2e;
-  --accent-hover: #c8102e;
-  --accent-deep: #9f1239;
-  --accent-ink: #c8102e;
-  --accent-on-ink: #ff5a68;
-  --accent-soft: #fff0f1;
+  --surface-2: #fff6f7;
+  --tint: #fff0f2;
+  --border: #f2e1e4;
+  --border-strong: #e3c8cd;
+  --text: #1c0a0e;
+  --text-2: #57404a;
+  --muted: #775f67;
+  --ink: #5c0615;
+  --ink-2: #75091c;
+  --accent: var(--lane-1);
+  --accent-hover: var(--lane-2);
+  --accent-ink: #c4122a;
+  --accent-on-ink: #ffb3ba;
+  --accent-soft: #ffecee;
   --accent-ring: rgba(225, 29, 46, 0.18);
   --accent-contrast: #ffffff;
-  --ok: #0f7a3d;
+  --ok: #0b7a42;
   --ok-soft: #e8f7ee;
   --warn: #8a5300;
   --warn-soft: #fff6e0;
   --danger: #b4141f;
   --danger-soft: #ffeef0;
-  --spot-rgb: 255 75 92;
-  /* motion (raw copies so CSS modules and inline styles can always use them) */
-  --dur-1: 120ms;
+  /* motion */
   --dur-2: 200ms;
-  --dur-3: 320ms;
-  --dur-4: 560ms;
-  --dur-5: 900ms;
   --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
-  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-spring: linear(0, 0.25 7%, 0.7 18%, 0.96 30%, 1.02 40%, 1.01 52%, 1);
-  --stagger: 60ms;
-  --rise: 16px;
-  --beam-travel: 760px;
   color-scheme: light;
-}
-@media (max-width: 639px) {
-  :root { --rise: 12px; --curtain: 1.5%; }
 }
 
 @theme inline {
+  --color-lane-1: var(--lane-1);
+  --color-lane-2: var(--lane-2);
+  --color-lane-3: var(--lane-3);
+  --color-lane-4: var(--lane-4);
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-tint: var(--tint);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
-  --color-hairline: var(--hairline);
-  --color-hairline-strong: var(--hairline-strong);
+  --color-hairline: var(--border);
+  --color-hairline-strong: var(--border-strong);
   --color-text: var(--text);
   --color-text-2: var(--text-2);
   --color-muted: var(--muted);
@@ -88,7 +66,6 @@
   --color-ink-2: var(--ink-2);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --color-accent-deep: var(--accent-deep);
   --color-accent-ink: var(--accent-ink);
   --color-accent-on-ink: var(--accent-on-ink);
   --color-accent-soft: var(--accent-soft);
@@ -99,525 +76,295 @@
   --color-warn-soft: var(--warn-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-heading), var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --container-6xl: 77.5rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.25rem;
   --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
-  --ease-spring: linear(0, 0.25 7%, 0.7 18%, 0.96 30%, 1.02 40%, 1.01 52%, 1);
-  --text-display: clamp(2.75rem, 1.4rem + 5.2vw, 5.5rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.04em;
-  --text-page: clamp(2.4rem, 1.5rem + 3.6vw, 4rem);
-  --text-page--line-height: 1.05;
-  --text-page--letter-spacing: -0.035em;
-  --text-section: clamp(2rem, 1.4rem + 2.2vw, 3rem);
-  --text-section--line-height: 1.08;
-  --text-section--letter-spacing: -0.03em;
-  --shadow-soft: 0 1px 2px rgba(20, 16, 21, 0.04), 0 6px 20px -10px rgba(20, 16, 21, 0.1);
-  --shadow-hair: 0 1px 2px rgba(22, 13, 18, 0.04), 0 8px 24px -16px rgba(22, 13, 18, 0.16);
-  --shadow-lift: 0 2px 4px rgba(20, 16, 21, 0.04), 0 28px 56px -28px rgba(20, 16, 21, 0.24);
-  --shadow-float: 0 2px 4px rgba(22, 13, 18, 0.04), 0 24px 48px -24px rgba(22, 13, 18, 0.22);
-  --shadow-red: 0 10px 28px -10px rgba(225, 29, 46, 0.5);
-  --shadow-glow: 0 30px 60px -30px rgba(225, 29, 46, 0.55);
-  --shadow-stage: 0 50px 100px -40px rgba(120, 14, 40, 0.35), 0 20px 40px -20px rgba(20, 16, 21, 0.18);
+  --text-display: clamp(2.375rem, 1.4rem + 3.3vw, 3.875rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.026em;
+  --text-page: clamp(2.125rem, 1.45rem + 2.5vw, 3.25rem);
+  --text-page--line-height: 1.07;
+  --text-page--letter-spacing: -0.024em;
+  --text-section: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+  --text-section--line-height: 1.12;
+  --text-section--letter-spacing: -0.02em;
+  --shadow-float: 0 0 0 1px rgba(92, 6, 21, 0.06), 0 24px 48px -20px rgba(92, 6, 21, 0.3);
 }
 
 /* ================================================================ base */
 /* No scroll-behavior here: page-wide smooth scrolling also slid every page change and Back through the page for more than a
-   second. The motion runtime turns it on for a link to a place on the same page only. */
+   second. PageRuntime turns it on for a link to a place on the same page only. */
 html { -webkit-text-size-adjust: 100%; }
-body { background: var(--bg); color: var(--text); font-family: var(--font-sans); font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-h1,
-h2,
-h3,
-.font-display { font-family: var(--font-display); letter-spacing: -0.025em; word-spacing: 0.06em; }
-h1,
-h2,
-h3 { text-wrap: balance; }
-p { text-wrap: pretty; }
-h3 { letter-spacing: -0.012em; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+/* In the base layer, so font-sans, tracking-* and the letter spacing of the text sizes still win. */
+@layer base {
+  h1,
+  h2,
+  .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+  h1,
+  h2,
+  h3 { text-wrap: balance; }
+  h3 { letter-spacing: -0.012em; }
+  p { text-wrap: pretty; }
+}
 ::selection { background: var(--accent); color: #fff; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-:where(.bg-ink, .on-ink, .bg-brand-deep) :focus-visible { outline-color: #fff; }
+:where(.bg-ink, .on-ink) :focus-visible { outline-color: #fff; }
 
-/* =========================================================== surfaces */
-.text-gradient { background: linear-gradient(100deg, #e8283a 0%, #e11d2e 45%, #9f1239 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.text-sheen { background-image: linear-gradient(100deg, #e8283a 0%, #e11d2e 22.5%, #9f1239 50%, #ff4b5c 62%, #9f1239 78%, #e11d2e 100%); background-size: 200% 100%; background-position: 0 0; }
 /* Long pages: while the page loads, the browser skips style, layout and paint for a section far below the fold. No visual
-   change. Until the section comes near or the browser is idle (motion/far-sections.ts), its usual height stands in for it
+   change. Until the section comes near or the browser is idle (far-sections.ts), its usual height stands in for it
    (farHeight(): phone, tablet, desktop), afterwards its real one (auto). */
 .cv-auto { content-visibility: auto; contain-intrinsic-block-size: auto var(--far); }
 @media (min-width: 768px) { .cv-auto { contain-intrinsic-block-size: auto var(--far-md); } }
 @media (min-width: 1024px) { .cv-auto { contain-intrinsic-block-size: auto var(--far-lg); } }
 /* An address with a place in it (/features#engage): nothing is skipped, or the browser would jump there by estimates. */
 main:has(:target) .cv-auto { content-visibility: visible; contain: content; }
-/* Directory badges keep their official markup and classes; only their transitions are switched off when motion is reduced. */
-@media (prefers-reduced-motion: reduce) { .featured-badge * { transition: none !important; } }
-html[data-motion="reduce"] .featured-badge * { transition: none !important; }
-.bg-brand { background: linear-gradient(135deg, #ff4b5c 0%, #e11d2e 45%, #9f1239 100%); }
-.bg-brand-deep { background: linear-gradient(135deg, #e11d2e 0%, #be123c 55%, #9f1239 100%); }
-.bg-grid { background-image: radial-gradient(rgba(20, 16, 21, 0.09) 1px, transparent 1px); background-size: 22px 22px; mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 35%, transparent 100%); }
-.bg-hero { background: radial-gradient(60rem 30rem at 50% -10%, rgba(255, 75, 92, 0.13), transparent 70%), radial-gradient(30rem 20rem at 90% 10%, rgba(159, 18, 57, 0.07), transparent 70%), var(--bg); }
-.hairline-grid { background-image: linear-gradient(to right, var(--hairline) 1px, transparent 1px), linear-gradient(to bottom, var(--hairline) 1px, transparent 1px); background-size: 72px 72px; background-position: calc(50% - 36px) 0; mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 100%); }
-.grain { position: relative; }
-.grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0.035; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
-:where(.bg-ink, .on-ink).grain::after,
-:where(.bg-ink, .on-ink) .grain::after { opacity: 0.06; }
-.glow { position: absolute; border-radius: 9999px; filter: blur(70px); pointer-events: none; }
-.glow-soft { position: absolute; pointer-events: none; border-radius: 9999px; background: radial-gradient(closest-side, var(--glow, rgba(225, 29, 46, 0.35)), transparent 72%); }
-.stage { border-radius: 1.5rem; box-shadow: var(--shadow-stage); outline: 1px solid rgba(20, 16, 21, 0.06); background: #fff; }
-.on-ink { --spot-rgb: 255 90 104; }
-.lift { transition: translate var(--dur-3) var(--ease-glide); }
-:where(html:not([data-scrolling])) :is(.lift, .card-hover):hover { box-shadow: var(--shadow-float); }
-.card-hover { transition: translate var(--dur-3) var(--ease-glide); }
-.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
-.btn-shine::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.35) 50%, transparent 75%); transform: translateX(-120%); transition: transform 0.7s ease; }
-.btn-shine:hover::after { transform: translateX(120%); }
 
-/* Shared component classes (Task 6, page weight): the same utilities the components used inline, written once here so
-   a page carries a short class name instead of a long list on every button, card and FAQ row. In the components layer,
-   so utilities passed through className still win. */
+/* Shared component classes: the utilities the components would repeat inline, written once here so a page carries a short
+   class name instead of a long list on every button, card and FAQ row. In the components layer, so utilities passed
+   through className still win. */
 @layer components {
+  .wrap-x { @apply mx-auto w-full px-5 sm:px-7; }
+  .sec { @apply relative py-16 sm:py-24; }
+
+  /* A pill is the shape of a running track. One plain colour each; pressing one pushes it in a little. */
   .btn {
-    @apply inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition-[translate,scale] duration-150 ease-glide active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55 aria-disabled:pointer-events-none aria-disabled:opacity-55;
+    @apply inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition-[scale] duration-150 ease-glide active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55 aria-disabled:pointer-events-none aria-disabled:opacity-55;
   }
-  .btn-primary {
-    @apply bg-accent text-accent-contrast shadow-[inset_0_1px_0_rgba(255,255,255,0.22),var(--shadow-red)] hover:-translate-y-0.5 hover:bg-accent-hover;
-  }
-  .btn-secondary {
-    @apply border border-hairline-strong bg-white bg-[linear-gradient(180deg,#fff,rgba(248,245,245,0.7))] text-text shadow-[var(--shadow-hair)] hover:-translate-y-0.5 hover:border-text/30 hover:shadow-[var(--shadow-float)];
-  }
-  .btn-ghost {
-    @apply text-text-2 hover:bg-surface-2 hover:text-text;
-  }
-  .btn-white {
-    @apply bg-white text-accent-ink shadow-lg hover:-translate-y-0.5;
-  }
-  .btn-dark {
-    @apply bg-ink text-white shadow-[0_10px_24px_-12px_rgba(20,16,21,0.6)] hover:-translate-y-0.5 hover:bg-ink-2;
-  }
-  .btn-sm {
-    @apply h-9 px-4 text-sm;
-  }
-  .btn-md {
-    @apply h-11 px-5 text-sm;
-  }
-  .btn-lg {
-    @apply h-13 px-7 text-base;
-  }
-  .ft-link {
-    @apply text-sm text-white/60 hover:text-white;
-  }
-  .fcard {
-    @apply flex h-full items-start gap-3 rounded-3xl border border-hairline bg-white p-5 shadow-[var(--shadow-hair)];
-  }
-  .fcard-arrow {
-    @apply shrink-0 text-accent-ink opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-ok:transition-[opacity,translate] motion-ok:duration-200 motion-ok:ease-glide;
-  }
-  .ftile {
-    @apply relative grid size-10 shrink-0 place-items-center overflow-clip rounded-xl bg-accent-soft text-accent-ink ring-1 ring-accent/10 group-hover:text-white group-focus-visible:text-white;
-  }
-  .ftile-fill {
-    @apply absolute inset-0 bg-accent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-ok:transition-opacity motion-ok:duration-300 motion-ok:ease-glide;
-  }
-  .faq-list {
-    @apply divide-y divide-hairline overflow-clip rounded-3xl border border-hairline bg-white shadow-[var(--shadow-hair)];
-  }
-  .faq-item {
-    @apply relative before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:origin-top before:scale-y-0 before:bg-[linear-gradient(180deg,#e11d2e,#9f1239)] before:content-[''] open:before:scale-y-100 motion-ok:before:transition-[scale] motion-ok:before:duration-200 motion-ok:before:ease-glide;
-  }
-  .faq-q {
-    @apply flex cursor-pointer items-center justify-between gap-4 px-5 py-5 text-left font-semibold hover:bg-tint focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:px-6;
-  }
-  .faq-icon {
-    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-ink;
-  }
-  .card-hair {
-    @apply rounded-3xl border border-hairline bg-white shadow-[var(--shadow-hair)];
-  }
-  .icon-box {
-    @apply flex h-9 w-9 items-center justify-center rounded-xl bg-accent-soft text-accent-ink ring-1 ring-accent/10;
-  }
-  .dd-h2 {
-    @apply text-2xl font-extrabold tracking-tight [text-wrap:balance] sm:text-3xl;
-  }
-  .dd-body {
-    @apply mt-4 space-y-4 text-[1.05rem] leading-8 text-text-2 [text-wrap:pretty];
-  }
-  .pcard {
-    @apply relative flex h-full flex-col overflow-clip rounded-3xl border border-hairline bg-white p-6 shadow-hair;
-  }
-  .pcard-cover {
-    @apply -mx-6 -mt-6 mb-5 aspect-[16/7] border-b border-hairline;
-  }
-  .pcard-title {
-    @apply mt-4 text-balance text-xl font-bold leading-snug tracking-tight;
-  }
-  .pcard-excerpt {
-    @apply mt-3 flex-1 text-pretty text-sm leading-relaxed text-text-2;
-  }
-  .pcard-foot {
-    @apply mt-5 flex items-center justify-between border-t border-hairline pt-4 text-sm;
-  }
-}
+  .btn-primary { @apply bg-accent text-accent-contrast hover:bg-accent-hover; }
+  .btn-secondary { @apply bg-white text-text shadow-[inset_0_0_0_1.5px_var(--border-strong)] hover:shadow-[inset_0_0_0_1.5px_var(--text)]; }
+  .btn-ghost { @apply text-text-2 hover:bg-tint hover:text-text; }
+  .btn-white { @apply bg-white text-accent-ink hover:bg-tint; }
+  .btn-dark { @apply bg-text text-white hover:bg-ink; }
+  .btn-sm { @apply h-10 px-4.5 text-[0.9375rem]; }
+  .btn-md { @apply h-12 px-6 text-base; }
+  .btn-lg { @apply h-14 px-7 text-[1.0625rem]; }
 
-/* Icons (src/components/icons.tsx): the stroke style every icon shares, as one class instead of five attributes. In the
-   components layer, so utilities such as fill-current still win. */
-@layer components {
-  .ic {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-}
+  .nav-pill { @apply rounded-full px-3 py-2 text-[0.9375rem] font-semibold hover:bg-tint hover:text-text; }
+  .ft-link { @apply text-sm text-white/75 hover:text-white hover:underline underline-offset-4; }
+  .text-link { @apply font-semibold text-accent-ink underline decoration-accent/35 decoration-[1.5px] underline-offset-4 hover:decoration-accent; }
+  .on-ink .text-link { @apply text-white decoration-white/50 hover:decoration-white; }
 
-/* Short names for the longest class lists repeated in the HTML: the same utilities as before, written once here instead
-   of in every element (each byte of a class list is in the page HTML for every element that uses it). In the components
-   layer, so a utility on the same element still wins. */
-@layer components {
-  .wrap-x { @apply mx-auto w-full px-4 sm:px-6 lg:px-8; }
-  .sec { @apply relative py-16 sm:py-24 lg:py-28; }
-  .eyebrow { @apply inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.12em]; }
-  .eyebrow-accent { @apply bg-white/70 text-accent-ink shadow-[var(--shadow-hair)] ring-1 ring-accent/15; }
-  .eyebrow-light { @apply bg-white/10 text-white ring-1 ring-white/20; }
-  .nav-pill { @apply relative isolate rounded-full px-3.5 py-2 text-sm font-semibold before:absolute before:inset-0 before:-z-10 before:rounded-full before:bg-surface-2 before:opacity-0 before:scale-[.94] hover:before:scale-100 hover:before:opacity-100 fx:before:transition-[opacity,scale] fx:before:duration-150 fx:before:ease-glide; }
-  .mq-chip { @apply inline-flex whitespace-nowrap rounded-full border border-hairline bg-white px-3 py-1 text-sm text-text-2 shadow-[var(--shadow-hair)]; }
-  .anno-ring { @apply absolute rounded-xl shadow-[0_0_0_4px_rgba(225,29,46,0.08)] ring-2 ring-accent/80; }
-  .anno-chip { @apply absolute inline-flex max-w-[60%] -translate-y-full items-center gap-1.5 whitespace-nowrap rounded-full border border-hairline bg-white/95 px-2.5 py-1 text-[clamp(10.5px,1.6cqi,13px)] font-semibold text-accent-ink shadow-[var(--shadow-float)]; }
-  .check-dot { @apply mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-ink ring-1 ring-accent/15; }
-  .tglyph { @apply relative grid shrink-0 place-items-center overflow-clip bg-[linear-gradient(180deg,#fff,var(--tint))] font-display font-extrabold text-accent-ink ring-1 ring-hairline-strong shadow-[var(--shadow-hair)]; }
-  .kbd { @apply inline-flex min-w-[1.6em] items-center justify-center rounded-md border px-1.5 py-0.5 font-mono text-[12px] font-semibold leading-none tabular-nums; }
-  .stat-num { @apply w-fit font-display text-[clamp(2.25rem,1.7rem+1.8vw,3.25rem)] font-extrabold leading-none tracking-[-0.04em] tabular-nums; }
-  .safe-item { @apply flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4; }
-  .safe-ic { @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white; }
-  .tool-card { @apply flex h-full flex-col rounded-3xl border border-hairline bg-white p-5 shadow-[var(--shadow-hair)]; }
-}
+  /* Bold words and code in written text (RichText). On the dark and red panels they are white. */
+  .rt-b { @apply font-semibold text-text; }
+  .rt-code { @apply rounded bg-surface-2 px-1.5 py-0.5 text-[0.9em] ring-1 ring-border; }
+  .on-ink .rt-b { @apply text-inherit; }
+  .on-ink .rt-code { @apply bg-white/10 ring-white/30; }
 
-@layer components {
-  /* ----------------------------------------------------- static motion bases
-     Every base below IS the final, fully visible state. Motion only ever starts
-     from a different state inside the guarded block further down. */
-  .settle-word { display: inline-block; }
-  .word-roll { display: inline-grid; height: 1lh; overflow: clip; vertical-align: top; justify-items: start; }
-  .word-roll[data-align="center"] { justify-items: center; }
-  .word-roll__track { display: flex; flex-direction: column; }
-  .word-roll__track > span { height: 1lh; white-space: nowrap; }
-  .border-beam {
+  /* The running track, seen from above: four lanes along the bottom of a page's first part, up its right side where there
+     is room. One element: each lane is a ring of the same shadow. */
+  .track-edge { @apply relative overflow-clip; --lane: 7px; padding-bottom: calc(var(--lane) * 4 + 6px); }
+  .track-edge::after {
+    content: "";
     position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1.5px;
+    left: -99px;
+    top: -99px;
+    right: -99px;
+    bottom: calc(var(--lane) * 4 + 6px);
     pointer-events: none;
-    overflow: clip;
-    container-type: size;
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    box-shadow:
+      0 0 0 var(--lane) var(--lane-1),
+      0 0 0 calc(var(--lane) + 2px) #fff,
+      0 0 0 calc(var(--lane) * 2 + 2px) var(--lane-2),
+      0 0 0 calc(var(--lane) * 2 + 4px) #fff,
+      0 0 0 calc(var(--lane) * 3 + 4px) var(--lane-3),
+      0 0 0 calc(var(--lane) * 3 + 6px) #fff,
+      0 0 0 calc(var(--lane) * 4 + 6px) var(--lane-4);
   }
-  .border-beam > i { position: absolute; left: 50%; top: 50%; width: hypot(100cqw, 100cqh); aspect-ratio: 1; translate: -50% -50%; background: conic-gradient(from 0deg, transparent 0 68%, #ff4b5c 80%, #e11d2e 86%, transparent 94%); }
-  .border-beam[data-inset="2"] { inset: -2px; }
-  .border-beam[data-mode="focus"] { opacity: 0; transition: opacity var(--dur-3) var(--ease-glide); }
-  .group:focus-within .border-beam[data-mode="focus"] { opacity: 1; }
-  .border-beam[data-tone="white"] > i { background: conic-gradient(from 0deg, transparent 0 68%, rgba(255, 255, 255, 0.9) 82%, transparent 94%); }
-  [data-spotlight] { position: relative; isolation: isolate; }
-  [data-spotlight]::before,
-  [data-spotlight]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; }
-  [data-spotlight]::before { z-index: -1; background: radial-gradient(480px circle at var(--mx, 50%) var(--my, -20%), rgb(var(--spot-rgb) / 0.09), transparent 60%); }
-  [data-spotlight]::after { padding: 1px; background: radial-gradient(240px circle at var(--mx, 50%) var(--my, -20%), rgb(var(--spot-rgb) / 0.55), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-  [data-spotlight="ok"] { --spot-rgb: 15 122 61; }
-  [data-spotlight="ink"] { --spot-rgb: 255 90 104; }
-  .scroll-progress { position: absolute; inset-inline: 0; bottom: -1px; height: 2px; transform-origin: 0 50%; background: linear-gradient(90deg, #ff4b5c, #e11d2e 55%, #9f1239); display: none; }
+  @media (min-width: 768px) { .track-edge { --lane: 10px; } }
+  @media (min-width: 1400px) { .track-edge:not(.track-straight)::after { right: calc(50% - 41.5rem); border-bottom-right-radius: 8rem; } }
+
+  /* The whole lap, seen from above: the four lanes around a white middle. */
+  .lap {
+    --lane: 6px;
+    --all: calc(var(--lane) * 4 + 6px);
+    @apply relative mx-auto max-w-[64rem] rounded-[4.5rem] bg-white px-6 py-14 text-center sm:rounded-[999px] sm:px-28 sm:py-20;
+    width: calc(100% - 2 * var(--all) - 1.5rem);
+    margin-block: var(--all);
+    box-shadow:
+      0 0 0 var(--lane) var(--lane-1),
+      0 0 0 calc(var(--lane) + 2px) #fff,
+      0 0 0 calc(var(--lane) * 2 + 2px) var(--lane-2),
+      0 0 0 calc(var(--lane) * 2 + 4px) #fff,
+      0 0 0 calc(var(--lane) * 3 + 4px) var(--lane-3),
+      0 0 0 calc(var(--lane) * 3 + 6px) #fff,
+      0 0 0 var(--all) var(--lane-4);
+  }
+  @media (min-width: 768px) { .lap { --lane: 16px; } }
+
+  /* A product picture that comes in from the right edge of the screen. On phones it keeps a size one can read and the
+     edge cuts it off; on very wide screens it stays in its column. */
+  .run-off { @apply block h-auto rounded-l-3xl border border-r-0 border-hairline-strong bg-surface-2; width: max(38rem, 100% + 1.75rem); max-width: none; }
+  @media (min-width: 1024px) { .run-off { width: calc(100% + max(1.75rem, (100vw - 74rem) / 2)); } }
+  @media (min-width: 2000px) { .run-off { @apply w-full rounded-3xl border-r; } }
+
+  /* The four paces as a table: each row is a lane of the track. */
+  .lanes-table { @apply w-full border-separate text-left tabular-nums; border-spacing: 0 3px; }
+  .lanes-table thead th { @apply px-3 pb-1.5 align-bottom text-sm font-medium leading-tight text-white/80 sm:px-5; }
+  .lanes-table tbody :is(th, td) { @apply h-14 whitespace-nowrap px-3 text-[0.9375rem] font-semibold sm:px-5 sm:text-base; }
+  .lanes-table tbody th { @apply font-bold sm:text-lg; }
+  .lanes-table tbody th span { @apply block text-[0.8125rem] font-medium leading-tight sm:text-sm; }
+  .lanes-table tbody tr:nth-child(1) { background: var(--lane-1); }
+  .lanes-table tbody tr:nth-child(2) { background: var(--lane-2); }
+  .lanes-table tbody tr:nth-child(3) { background: var(--lane-3); }
+  .lanes-table tbody tr:nth-child(4) { background: var(--lane-4); }
+  /* With many columns: on phones each lane is a block, and every value carries its column's name. */
+  @media (max-width: 767.98px) {
+    .lanes-stack,
+    .lanes-stack tbody { @apply block; }
+    .lanes-stack thead { @apply sr-only; }
+    .lanes-stack tbody tr { @apply grid grid-cols-2 gap-x-4 gap-y-3 p-5; }
+    .lanes-stack tbody tr + tr { @apply mt-1; }
+    .lanes-stack tbody :is(th, td) { @apply block h-auto whitespace-normal p-0; }
+    .lanes-stack tbody th { @apply col-span-2 text-xl; }
+    .lanes-stack tbody td:last-child { @apply col-span-2; }
+    .lanes-stack td::before { content: attr(data-label); @apply block text-sm font-normal; }
+  }
+
+  /* Side by side: the GrowX (or Premium) column stands on a soft red, its name on red. On phones each row is a small block. */
+  .vs-table { @apply w-full border-separate border-spacing-0 text-left text-[0.9375rem]; }
+  .vs-table :is(th, td) { @apply px-5 py-4 align-top; }
+  .vs-table thead th { @apply border-b border-hairline-strong font-bold; }
+  .vs-table thead th:last-child { @apply border-accent bg-accent text-white; }
+  .vs-table tbody tr:not(:first-child) > * { @apply border-t border-hairline; }
+  .vs-table tbody th { @apply font-semibold; }
+  .vs-table tbody td { @apply leading-relaxed; }
+  .vs-table tbody td:not([class]) { @apply text-text-2; }
+  .vs-table tbody td:last-child { @apply bg-tint text-text; }
+  @media (max-width: 767.98px) {
+    .vs-stack,
+    .vs-stack tbody { @apply block; }
+    .vs-stack thead { @apply sr-only; }
+    .vs-stack tr { @apply block p-5; }
+    .vs-stack tbody tr:not(:first-child) { @apply border-t border-hairline-strong; }
+    .vs-stack.vs-table tbody tr > :is(th, td) { @apply block border-0 p-0; }
+    .vs-stack tbody th { @apply text-base font-bold; }
+    .vs-stack.vs-table tbody tr > td { @apply pt-2; }
+    .vs-stack.vs-table tbody tr > td:last-child { @apply mt-3 rounded-2xl px-4 py-3; }
+  }
+
+  /* Every plan in one white table; on phones each plan is a block, and every value carries its column's name. */
+  .plans-table { @apply w-full rounded-3xl border-separate border-spacing-0 bg-white text-left text-[0.9375rem]; }
+  .plans-table :is(th, td) { @apply px-5 py-4 align-top; }
+  .plans-table thead th { @apply border-b border-hairline-strong font-bold; }
+  .plans-table tbody th { @apply font-semibold; }
+  .plans-table tbody td { @apply leading-relaxed tabular-nums; }
+  .plans-table tbody td:last-child { @apply text-text-2; }
+  .plans-table tbody tr + tr > * { @apply border-t border-hairline; }
+  @media (max-width: 767.98px) {
+    .plans-table,
+    .plans-table tbody { @apply block; }
+    .plans-table thead { @apply sr-only; }
+    .plans-table tbody tr { @apply grid grid-cols-2 gap-x-4 gap-y-3 p-5; }
+    .plans-table tbody tr + tr { @apply border-t border-hairline-strong; }
+    .plans-table tbody tr > :is(th, td) { @apply block border-0 p-0; }
+    .plans-table tbody th { @apply col-span-2 text-lg font-bold; }
+    .plans-table tbody td:nth-last-child(-n + 2) { @apply col-span-2; }
+    .plans-table td::before { content: attr(data-label); @apply block text-sm text-muted; }
+  }
+
+  /* A long text in parts: the heading on the left, its text on the right; one above the other on small screens. */
+  .split { @apply grid gap-x-16 gap-y-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]; }
+  .split-list > :not(:first-child) { @apply mt-12 border-t border-hairline-strong pt-12; }
+
+  /* Steps in their order, joined by a lane line: top to bottom, or side by side from tablets up (.steps-row). */
+  .steps { @apply grid gap-9; }
+  .steps > li { @apply relative scroll-mt-28 pl-16; }
+  .steps > li > span:first-child { @apply absolute left-0 top-0 z-1 grid size-11 place-items-center rounded-full bg-accent font-display text-lg font-extrabold text-white; }
+  .steps > li:not(:last-child)::before { content: ""; @apply absolute -bottom-9 left-5 top-0 w-1 bg-accent; }
+  @media (min-width: 768px) {
+    .steps-row { @apply grid-cols-3 gap-x-10; }
+    .steps-row > li { @apply pl-0 pt-16; }
+    .steps-row > li:not(:last-child)::before { @apply -right-10 bottom-auto left-0 top-5 h-1 w-auto; }
+  }
+
+  /* The free trial as a ticket (pricing page): two notches cut out where it tears. */
+  .ticket {
+    --notch: calc(100% - 5rem);
+    mask: radial-gradient(circle 0.9rem at 0 var(--notch), #0000 97%, #000), radial-gradient(circle 0.9rem at 100% var(--notch), #0000 97%, #000);
+    mask-composite: intersect;
+  }
+
+  /* A row of links to the parts of a long page; the part on screen is marked (ScrollSpy). */
+  .chip { @apply flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-[0.9375rem] font-semibold text-text-2 hover:bg-tint hover:text-text aria-[current=true]:bg-ink aria-[current=true]:text-white; }
+
+  .fcard { @apply flex h-full items-start gap-3 rounded-3xl border border-hairline bg-white p-5 hover:border-hairline-strong; }
+  .ftile { @apply grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-ink; }
+  .tool-card { @apply flex h-full flex-col rounded-3xl border border-hairline bg-white p-5 hover:border-hairline-strong; }
+
+  .faq-list { @apply divide-y divide-hairline border-y border-hairline; }
+  .faq-q { @apply flex cursor-pointer items-center justify-between gap-4 rounded-xl py-5 text-left font-semibold hover:text-accent-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent; }
+  .faq-icon { @apply flex shrink-0 text-accent-ink; }
+
+  .dd-h2 { @apply text-2xl font-extrabold [text-wrap:balance] sm:text-3xl; }
+  .dd-body { @apply space-y-4 text-[1.0625rem] leading-8 text-text-2 [text-wrap:pretty]; }
+  .dd-body ul { @apply list-disc space-y-2 pl-6 marker:text-accent; }
+  .dd-body ol { @apply list-decimal space-y-2 pl-6 marker:font-semibold marker:text-accent-ink; }
+
+  .pcard { @apply relative flex h-full flex-col overflow-clip rounded-3xl border border-hairline bg-white p-6 hover:border-hairline-strong; }
+  .pcard-cover { @apply -mx-6 -mt-6 mb-5 aspect-[16/7] border-b border-hairline; }
+  .pcard-title { @apply mt-2 text-balance font-sans text-xl font-bold leading-snug tracking-[-0.015em]; }
+  .pcard-excerpt { @apply mt-3 flex-1 text-pretty text-[0.9375rem] leading-relaxed text-text-2; }
+
+  .tglyph { @apply relative grid shrink-0 place-items-center overflow-clip bg-tint font-sans font-extrabold text-accent-ink ring-1 ring-hairline; }
+  .kbd { @apply inline-flex min-w-[1.6em] items-center justify-center rounded-md border px-1.5 py-0.5 font-sans text-[13px] font-semibold leading-none tabular-nums; }
+
+  /* Icons (src/components/icons.tsx): the stroke style every icon shares, as one class instead of five attributes. */
+  .ic { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
   /* PageWait: hidden for 150ms (a page that is ready never shows it) and again after 10s. */
-  .wait-line { position: absolute; inset-inline: 0; bottom: -1px; height: 2px; overflow: hidden; background: #ffd5d9; animation: wait-in 1ms 150ms both, wait-out 1ms 10s forwards; }
-  .wait-line::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 20%, #e11d2e 50%, transparent 80%); animation: wait-run 1.1s linear infinite; }
-  .h-rule::before { content: ""; display: block; width: 2.5rem; height: 3px; margin-bottom: 0.9rem; border-radius: 2px; background: linear-gradient(90deg, #e11d2e, #ff4b5c); }
-  .link-draw { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; }
-  .link-draw:hover,
-  .link-draw:focus-visible { background-size: 100% 1px; }
-  /* links inside running text get a faint resting underline, so they are not told apart by colour alone */
-  p .link-draw { text-decoration: underline 1px color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
-  p .link-draw:hover,
-  p .link-draw:focus-visible { text-decoration-color: transparent; }
-  .nudge { transition: translate var(--dur-2) var(--ease-glide); }
-  :is(a, button):hover > .nudge,
-  :where(html:not([data-scrolling])) .group:hover .nudge { translate: 3px 0; }
-
-
-  /* ----------------------------------------------------- decorative layers
-     Static bases are the resting look; the guarded block adds motion. Every
-     decorative element also carries data-decor (hidden in print) and aria-hidden. */
-  .aurora { position: absolute; inset: 0; overflow: clip; contain: strict; pointer-events: none; }
-  .aurora > i { position: absolute; width: min(72vmax, 58rem); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, var(--c), transparent 72%); }
-  .aurora > i:nth-child(1) { --c: rgb(255 75 92 / 0.14); left: 50%; top: -62%; margin-left: max(-36vmax, -29rem); }
-  .aurora > i:nth-child(2) { --c: rgb(159 18 57 / 0.08); right: -18%; top: -40%; }
-  .aurora[data-tone="ink"] > i:nth-child(1) { --c: rgb(225 29 46 / 0.45); left: -12%; top: -45%; margin-left: 0; }
-  .aurora[data-tone="ink"] > i:nth-child(2) { --c: rgb(159 18 57 / 0.5); top: auto; bottom: -45%; }
-  .beam { position: absolute; top: 0; left: calc(50% + var(--x, 0px)); width: 1px; height: 140px; background: linear-gradient(to bottom, transparent, #ff4b5c 60%, transparent); opacity: 0.6; translate: 0 -160px; }
-  .stage-sweep { position: absolute; inset-block: 0; left: 0; width: 35%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent); translate: -120% 0; }
-  .marquee-track { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
-  .marquee-dup { display: none; }
-  /* The logo pack's white wordmark file (319 x 76.9), faded into the ink; its bottom edge runs off the footer. */
-  .wordmark { --wm-w: clamp(18.5rem, 65vw, 52rem); line-height: 0; user-select: none; }
-  .wordmark__art {
-    display: inline-block;
-    width: var(--wm-w);
-    aspect-ratio: 319 / 76.9;
-    margin-bottom: calc(var(--wm-w) * -0.035);
-    background: url("/brand/growx-wordmark-white.svg") center / contain no-repeat;
-    opacity: 0.12;
-    -webkit-mask-image: linear-gradient(180deg, #000 10%, transparent 85%);
-    mask-image: linear-gradient(180deg, #000 10%, transparent 85%);
-  }
-  .rail-fill-x,
-  .rail-fill-y { transform-origin: 0 0; }
-  .ink-stage { position: relative; isolation: isolate; color: #fff; }
-  .ink-stage__bg { position: absolute; inset: 0; z-index: -1; background: var(--ink); border-radius: inherit; }
+  .wait-line { position: absolute; inset-inline: 0; bottom: -1px; height: 3px; overflow: hidden; background: #ffd5d9; animation: wait-in 1ms 150ms both, wait-out 1ms 10s forwards; }
+  .wait-line::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 20%, var(--accent) 50%, transparent 80%); animation: wait-run 1.1s linear infinite; }
 }
 
 /* ============================================================ keyframes */
-@keyframes settle { from { translate: 0 0.32em; } }
-@keyframes settle-plain { from { translate: 0 0.32em; } }
-@keyframes settle-sm { from { translate: 0 14px; } }
-@keyframes reveal-up { from { opacity: 0; translate: 0 var(--rise); } }
-@keyframes reveal-blur { from { opacity: 0; translate: 0 var(--rise); filter: blur(6px); } }
-@keyframes reveal-scale { from { opacity: 0; scale: 0.96; } }
-@keyframes reveal-clip { from { clip-path: inset(18% 0 0 0 round 1.5rem); translate: 0 var(--rise); } }
-@keyframes straighten { from { transform: perspective(1600px) rotateX(16deg) scale(0.95); } }
-@keyframes turn-in { from { transform: perspective(1600px) rotateY(-10deg) rotateX(4deg) scale(0.94); } }
-@keyframes draw-x { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-1px); } }
-@keyframes draw-y { from { clip-path: inset(0 0 100% 0); } }
-@keyframes fill-x { from { scale: 0 1; } }
-@keyframes fill-y { from { scale: 1 0; } }
-@keyframes progress-x { from { scale: 0 1; } to { scale: 1 1; } }
-@keyframes beam-fall { from { translate: 0 -160px; } to { translate: 0 var(--beam-travel); } }
-@keyframes beam-sweep { from { translate: -120% 0; } to { translate: 220% 0; } }
-@keyframes beam-spin { to { rotate: 1turn; } }
-@keyframes sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
-@keyframes aurora-a { to { translate: 8% 6%; scale: 1.08; } }
-@keyframes aurora-b { to { translate: -7% 5%; scale: 0.94; } }
-@keyframes rise-in { from { translate: 0 35%; } }
-@keyframes pop-in { from { scale: 0.6; } }
-@keyframes chip-in { from { opacity: 0; scale: 0.88; translate: 0 8px; } }
-@keyframes faq-in { from { opacity: 0; translate: 0 8px; } }
-@keyframes key-press { 50% { translate: 0 1.5px; } }
-@keyframes caret { 50% { opacity: 0; } }
-@keyframes curtain { from { clip-path: inset(0 var(--curtain, 3%) round 2.5rem); } }
-@keyframes story-first { 0%, 72% { opacity: 1; } 80%, 100% { opacity: 0; translate: 0 -12px; } }
-@keyframes story-mid { 0%, 20% { opacity: 0; translate: 0 24px; scale: 0.98; } 28%, 72% { opacity: 1; translate: 0 0; scale: 1; } 80%, 100% { opacity: 0; translate: 0 -12px; } }
-@keyframes story-last { 0%, 20% { opacity: 0; translate: 0 24px; scale: 0.98; } 28%, 100% { opacity: 1; translate: 0 0; scale: 1; } }
-@keyframes roll-4 { 0%, 20.5% { translate: 0 0; } 25%, 45.5% { translate: 0 -20%; } 50%, 70.5% { translate: 0 -40%; } 75%, 95.5% { translate: 0 -60%; } 100% { translate: 0 -80%; } }
-@keyframes roll-5 { 0%, 16.4% { translate: 0 0; } 20%, 36.4% { translate: 0 -16.67%; } 40%, 56.4% { translate: 0 -33.33%; } 60%, 76.4% { translate: 0 -50%; } 80%, 96.4% { translate: 0 -66.67%; } 100% { translate: 0 -83.33%; } }
-@keyframes roll-6 { 0%, 13.67% { translate: 0 0; } 16.67%, 30.33% { translate: 0 -14.29%; } 33.33%, 47% { translate: 0 -28.57%; } 50%, 63.67% { translate: 0 -42.86%; } 66.67%, 80.33% { translate: 0 -57.14%; } 83.33%, 97% { translate: 0 -71.43%; } 100% { translate: 0 -85.71%; } }
-@keyframes roll-7 { 0%, 11.71% { translate: 0 0; } 14.29%, 26% { translate: 0 -12.5%; } 28.57%, 40.29% { translate: 0 -25%; } 42.86%, 54.57% { translate: 0 -37.5%; } 57.14%, 68.86% { translate: 0 -50%; } 71.43%, 83.14% { translate: 0 -62.5%; } 85.71%, 97.43% { translate: 0 -75%; } 100% { translate: 0 -87.5%; } }
-/* legacy (dashboard, checkout, admin, order status) */
-@keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-@keyframes drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -20px) scale(1.08); } }
-@keyframes ping-soft { 0% { transform: scale(1); opacity: 0.6; } 80%, 100% { transform: scale(2.4); opacity: 0; } }
-@keyframes fill { from { transform: scaleX(0); } }
-@keyframes marquee { to { transform: translateX(-50%); } }
-@keyframes slide-in-row { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
-@keyframes pop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
-@keyframes shimmer { to { background-position: 200% 0; } }
 @keyframes wait-in { from { visibility: hidden; } }
 @keyframes wait-out { to { visibility: hidden; } }
 @keyframes wait-run { from { translate: -80% 0; } to { translate: 80% 0; } }
+@keyframes faq-in { from { opacity: 0; translate: 0 6px; } }
+@keyframes read { from { scale: 0 1; } }
+/* answers to an action (a message that appears, a payment that went through) and the loading boxes */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes shimmer { to { background-position: 200% 0; } }
 
 .animate-fade-in { animation: fade-in 0.8s ease both; }
-.animate-float { animation: float 6s ease-in-out infinite; }
-.animate-drift { animation: drift 14s ease-in-out infinite; }
-.animate-ping-soft { animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
-.animate-fill { transform-origin: left; animation: fill 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.animate-marquee { animation: marquee 38s linear infinite; }
-.animate-row { animation: slide-in-row 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .animate-pop { animation: pop 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.skeleton { background: linear-gradient(90deg, #f3f3f5 0%, #fafafa 50%, #f3f3f5 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
-.marquee-pause:hover .animate-marquee { animation-play-state: paused; }
+.skeleton { background: linear-gradient(90deg, #f8eeef 0%, #fdf7f8 50%, #f8eeef 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
 
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
 details[open] .faq-chevron { rotate: 180deg; }
 
-/* ===================================================== guarded motion layer */
+/* Motion only answers what a visitor does (opening a question, reading on), or follows one thing on arrival. */
 @media (prefers-reduced-motion: no-preference) {
-  :where(html:not([data-motion="reduce"])) {
-    /* above the fold: opacity is never animated */
-    & .hero-settle,
-    & .settle-word { animation: settle var(--dur-5) var(--ease-expo) both; animation-delay: calc(var(--i, 0) * 70ms + var(--w, 0) * 40ms); }
-    & .hero-settle-plain { animation: settle-plain var(--dur-5) var(--ease-expo) both; animation-delay: calc(var(--i, 0) * 70ms + var(--w, 0) * 40ms); }
-    /* one element may carry both: settle (translate/filter) and sheen (background-position) run together */
-    & .settle-word.text-sheen { animation: settle var(--dur-5) var(--ease-expo) both, sheen 1.6s var(--ease-glide) 0.5s 1 both; animation-delay: calc(var(--i, 0) * 70ms + var(--w, 0) * 40ms), 0.5s; }
-    @media (max-width: 639px) {
-      & .hero-settle,
-      & .settle-word { animation-name: settle-plain; }
-      & .settle-word.text-sheen { animation-name: settle-plain, sheen; }
-    }
-    & .animate-fade-up { animation: settle-sm 0.6s var(--ease-glide) both; }
-    & .text-sheen:not(.settle-word) { animation: sheen 1.6s var(--ease-glide) 0.5s 1 both; }
-    & .chip-in { animation: chip-in var(--dur-4) var(--ease-spring) both; animation-delay: calc(900ms + var(--i, 0) * 120ms); }
-    & .faq-body { animation: faq-in 240ms var(--ease-glide) both; }
-    & .faq-chevron { transition: rotate var(--dur-2) var(--ease-glide); }
-    & .word-roll__track { animation: var(--roll) calc(var(--n, 7) * 2.6s) var(--ease-expo) 0.9s 2 both; }
-    & .stage-sweep { animation: beam-sweep 1.4s var(--ease-glide) 0.5s 1 both; }
-    & .draw-once { animation: draw-x var(--dur-5) var(--ease-expo) 0.3s both; }
-    & .marquee { overflow: clip; mask-image: linear-gradient(90deg, transparent, #000 10% 90%, transparent); }
-    & .marquee-track { flex-wrap: nowrap; justify-content: flex-start; width: max-content; gap: 0; animation: marquee var(--marquee-d, 48s) linear infinite; }
-    & .marquee-track > ul { padding-inline-end: 0.75rem; }
-    & .marquee-dup { display: flex; }
-    & .marquee:hover .marquee-track,
-    & .marquee:focus-within .marquee-track { animation-play-state: paused; }
-    @media (min-width: 768px) {
-      & .aurora:not([data-still]) > i:nth-child(1) { animation: aurora-a 28s var(--ease-io) infinite alternate; }
-      & .aurora:not([data-still]) > i:nth-child(2) { animation: aurora-b 34s var(--ease-io) infinite alternate; }
-    }
-    @media (min-width: 1024px) {
-      & .beam { animation: beam-fall var(--d, 8s) linear var(--delay, 0s) infinite; }
-    }
-    /* infinite loops: only inside [data-ambient], which run only while MotionRuntime marks them data-live */
-    & .border-beam[data-mode="loop"] > i { animation: beam-spin 7s linear infinite; }
-    & .group:focus-within .border-beam[data-mode="focus"] > i { animation: beam-spin 3.5s linear infinite; }
-    /* [data-ambient] starts OFF and runs only while it is on screen (MotionRuntime adds data-live). Endless
-       background loops have no animation (and no GPU layer) until then; finite ones hold their frame. Starting off
-       matters: a loop that began before it could be paused, inside a far-away content-visibility: auto section, went
-       on running there unseen and kept the main thread producing a frame every vsync. */
-    & [data-ambient]:not([data-live]),
-    & [data-ambient]:not([data-live]) * { animation-play-state: paused !important; }
-    & [data-ambient]:not([data-live]) :is(.aurora > i, .beam, .border-beam > i, .marquee-track),
-    & :is(.aurora, .border-beam)[data-ambient]:not([data-live]) > i,
-    & .marquee[data-ambient]:not([data-live]) .marquee-track { animation: none !important; }
-    /* scroll-driven: only a few elements (progress bar, hero and side stages). Everything that just
-       enters the viewport plays ONCE on a time-based transition (see "in-view reveals" below), so its
-       compositor layer is released when it finishes instead of staying active for the whole visit. */
-    @supports (animation-timeline: view()) {
-      & .scroll-progress { display: block; animation: progress-x linear both; animation-timeline: scroll(root); }
-      @media (min-width: 768px) {
-        & .stage-3d--hero { animation: straighten linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
-      }
-      @media (min-width: 1024px) {
-        & .stage-3d--side { animation: turn-in linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
-      }
-    }
-  }
-}
-/* No :root:has() here: it made every text change on the page restyle the whole document. */
-:root { timeline-scope: --article; }
-[data-progress-article] { view-timeline: --article block; }
-.scroll-progress[data-article] { animation-timeline: --article; animation-range: contain 0% contain 100%; }
+  .faq-body { animation: faq-in 240ms var(--ease-glide) both; }
+  .faq-chevron { transition: rotate var(--dur-2) var(--ease-glide); }
 
-
-/* ===================================================== ScrollStory layout
-   CSS picks the mode before first paint: sticky story (lg + motion + support)
-   or the plain alternating rows. No JS, no layout change after hydration. */
-@layer components {
-  .story__steps { display: grid; gap: 5rem; }
-  .story__step { display: grid; gap: 2.5rem; align-items: center; }
-  .story__stage { display: none; }
-  @media (min-width: 1024px) {
-    .story__step { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; }
-    .story__step:nth-child(even) .story__inline { order: -1; }
-  }
-}
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  @supports (timeline-scope: --a) and (animation-timeline: view()) {
-    :where(html:not([data-motion="reduce"])) {
-      & .story { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); column-gap: 4rem; timeline-scope: --story-0, --story-1, --story-2, --story-3, --story-4, --story-5; }
-      & .story__steps { gap: 0; }
-      & .story__step { display: flex; min-height: 80vh; align-items: center; }
-      & .story__inline,
-      & .story__rows-caption { display: none; }
-      & .story__stage { display: block; position: sticky; top: max(6rem, calc(50vh - 17rem)); align-self: start; }
-      & .story__slot { position: absolute; inset: 0; animation: story-mid linear both; animation-range: cover 0% cover 100%; }
-      & .story__slot:first-child { animation-name: story-first; }
-      & .story__slot:last-child { animation-name: story-last; }
-      & .story__rail-fill { transform-origin: 50% 0; animation: fill-y linear both; animation-range: cover 20% cover 80%; }
-      & .story__pop { animation: chip-in linear both; animation-range: cover 24% cover 34%; }
-    }
+  /* Long articles: a line under the header shows how far one has read. */
+  @supports (animation-timeline: --article) {
+    :root { timeline-scope: --article; }
+    [data-progress-article] { view-timeline: --article block; }
+    .read-line { position: absolute; inset-inline: 0; bottom: -2px; height: 3px; background: var(--accent); transform-origin: left; animation: read linear both; animation-timeline: --article; animation-range: contain 0% contain 100%; }
   }
 }
 
-/* pointer effects: fine pointers only, values written by MotionRuntime. Hover effects are off while the page
-   scrolls (html[data-scrolling]): otherwise every card passing under a resting pointer lights up and lifts. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :where(html:not([data-motion="reduce"])) {
-    & [data-tilt] { transform: perspective(1600px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 500ms var(--ease-glide); }
-    & [data-magnetic] { transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0); transition: transform 250ms var(--ease-glide); }
-  }
-  :where(html:not([data-motion="reduce"]):not([data-scrolling])) {
-    & [data-spotlight]:hover::before,
-    & [data-spotlight]:hover::after,
-    & [data-spotlight-group]:hover [data-spotlight]::after { opacity: 1; transition: opacity var(--dur-3) var(--ease-glide); }
-    & .lift:hover,
-    & .card-hover:hover { translate: 0 -2px; }
-  }
-}
-
-/* In-view reveals. MotionRuntime marks elements that start below the fold .reveal-pending (hidden
-   start state) and adds .reveal-in once when they scroll into view; the transition then runs once and
-   ends. Server HTML never carries these classes, so content is visible without JS, with motion off and
-   in print. Only transform, opacity and (small) clip-path move. */
-.reveal-pending:not(.reveal-in) { opacity: 0; translate: 0 var(--rise); }
-.reveal-scale.reveal-pending:not(.reveal-in) { translate: none; scale: 0.96; }
-.reveal-clip.reveal-pending:not(.reveal-in) { opacity: 1; clip-path: inset(18% 0 0 0 round 1.5rem); }
-.reveal-pending.reveal-in { transition: opacity var(--dur-4) var(--ease-glide), translate var(--dur-4) var(--ease-glide), scale var(--dur-4) var(--ease-glide), clip-path var(--dur-4) var(--ease-glide); transition-delay: calc(min(var(--i, 0), 6) * var(--stagger)); }
-/* decorative one-shots: .inview-pending holds the start state until .inview is added. A drawing ends at an inset too (just
-   outside its box): a browser cannot animate from an inset to none, so the drawing popped in instead. One that starts as
-   nothing (clipped or scaled to 0) belongs in FROM_NOTHING in motion/runtime.ts, or it may wait for ever. */
-.inview-pending:not(.inview):is(.rail-fill-x, .fill-x) { scale: 0 1; }
-.inview-pending:not(.inview).draw-x { clip-path: inset(0 100% 0 0); }
-.inview-pending:not(.inview).fill-up { clip-path: inset(100% 0 0 0); }
-.inview-pending.inview:is(.draw-x, .fill-up) { clip-path: inset(-1px); }
-.inview-pending:not(.inview).marker-sweep { background-position: 100% 92%; }
-.inview-pending:not(.inview):is(.rail-fill-y, .fill-y) { scale: 1 0; }
-.inview-pending:not(.inview):is(.wordmark, .rise-in) { translate: 0 35%; }
-.inview-pending:not(.inview).rail-node-lit { opacity: 0; scale: 0.96; }
-.inview-pending:not(.inview).h-rule::before { scale: 0 1; }
-.inview-pending:not(.inview).stage-3d--inline { transform: perspective(1600px) rotateY(-10deg) rotateX(4deg) scale(0.94); }
-.inview-pending:not(.inview).ink-stage__bg[data-curtain] { scale: 0.97 1; }
-.inview-pending:is(.rail-fill-x, .fill-x, .rail-fill-y, .fill-y) { transform-origin: 0 0; }
-.inview-pending.h-rule::before { transform-origin: 0 50%; }
-.inview-pending.inview,
-.inview-pending.inview.h-rule::before { transition: opacity var(--dur-5) var(--ease-expo), scale var(--dur-5) var(--ease-expo), translate var(--dur-5) var(--ease-expo), transform var(--dur-5) var(--ease-expo), clip-path var(--dur-5) var(--ease-expo); transition-delay: calc(min(var(--i, 0), 6) * var(--stagger)); }
-.inview-pending.inview.marker-sweep { transition: background-position 1.1s var(--ease-glide) 0.15s; }
-.inview-pending.inview.key-press { animation: key-press 360ms var(--ease-glide) calc(200ms + var(--i, 0) * 120ms) 1 both; }
-.border-beam.inview-pending.inview > i { animation: beam-spin 1.6s var(--ease-expo) 1 both; }
-
-/* ================================================ reduced motion + toggle */
+/* ========================================================= reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
-  .reveal,
-  .reveal-heading,
-  .reveal-scale,
-  .reveal-clip,
-  .scroll-progress { animation: none !important; }
+  /* The waiting line keeps its delays: it says that a page is on its way, and it does not move then. */
   .wait-line { animation-delay: 150ms, 10s !important; }
 }
-html[data-motion="reduce"] *,
-html[data-motion="reduce"] *::before,
-html[data-motion="reduce"] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
-/* The waiting line keeps its delays (it does not move with motion reduced). */
-html[data-motion="reduce"] .wait-line { animation-delay: 150ms, 10s !important; }
 
 /* =============================================================== print */
 @media print {
-  .reveal,
-  .reveal-heading,
-  .reveal-scale,
-  .reveal-clip,
-  .reveal-pending,
-  .settle-word,
-  .hero-settle,
-  .hero-settle-plain { opacity: 1 !important; translate: none !important; filter: none !important; clip-path: none !important; animation: none !important; }
   [data-decor],
-  .scroll-progress,
-  .marquee-dup,
-  .grain::after { display: none !important; }
-  [data-demo] * { animation: none !important; }
+  .track-edge::after { display: none !important; }
 }
 
 /* Invoices print as a clean document: no site chrome, no buttons. */

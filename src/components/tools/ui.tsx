@@ -7,15 +7,10 @@ export { parseCount } from "@/lib/x-math";
 
 /** Inputs never transition: colour and ring changes are instant. */
 export const inputClass =
-  "h-12 w-full rounded-2xl border border-border-strong bg-white px-4 text-base font-semibold tabular-nums focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/10";
+  "h-12 w-full rounded-xl border border-border-strong bg-white px-4 text-base font-semibold tabular-nums focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/10";
 
-/**
- * Card-entry classes for list items that appear in place (template cards, thread posts).
- * @starting-style: a short rise + fade on first render only, motion-ok guarded so reduced
- * motion shows them instantly. The text inside never animates on later updates.
- */
-export const entryClass =
-  "motion-ok:transition-[opacity,translate] motion-ok:duration-200 motion-ok:ease-glide motion-ok:delay-[calc(var(--i,0)*20ms)] motion-ok:starting:translate-y-1.5 motion-ok:starting:opacity-0";
+/** Items that appear in place (template cards, thread posts) fade in once; the text inside never animates later. */
+export const entryClass = "motion-ok:transition-[opacity] motion-ok:duration-200 motion-ok:starting:opacity-0";
 
 /** Pill button base for copy actions: instant colours, press feedback only. */
 export const copyButtonClass =
@@ -45,25 +40,14 @@ export function NumberField({ id, label, value, onChange, hint }: { id: string; 
   );
 }
 
-/** A result tile. The accent tone is solid white on bg-brand-deep (AA on every stop). Values never tween. */
+/** A result tile: the answer in the big type, on red for the one that matters most. Values never tween. */
 export function Stat({ label, value, sub, tone = "default" }: { label: string; value: string; sub?: string; tone?: "default" | "accent" }) {
   const accent = tone === "accent";
   return (
-    <div
-      className={`relative overflow-clip rounded-2xl px-5 py-4 ${
-        accent ? "bg-brand-deep text-white shadow-[var(--shadow-red)]" : "bg-surface-2 ring-1 ring-hairline"
-      }`}
-    >
-      {accent ? (
-        <span
-          aria-hidden="true"
-          data-decor=""
-          className="pointer-events-none absolute -right-10 -top-14 size-40 rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.16),transparent)]"
-        />
-      ) : null}
-      <p className={`relative text-xs font-semibold uppercase tracking-wider ${accent ? "text-white" : "text-muted"}`}>{label}</p>
-      <p className="relative mt-1 font-display text-3xl font-extrabold tabular-nums">{value}</p>
-      {sub ? <p className={`relative mt-0.5 text-sm ${accent ? "text-white" : "text-text-2"}`}>{sub}</p> : null}
+    <div className={`rounded-2xl px-5 py-4 ${accent ? "bg-accent text-white" : "bg-tint"}`}>
+      <p className={`text-sm font-semibold ${accent ? "" : "text-text-2"}`}>{label}</p>
+      <p className="mt-1 font-display text-3xl font-extrabold">{value}</p>
+      {sub ? <p className={`mt-0.5 text-sm ${accent ? "" : "text-text-2"}`}>{sub}</p> : null}
     </div>
   );
 }

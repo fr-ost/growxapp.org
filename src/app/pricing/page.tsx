@@ -1,10 +1,9 @@
-import { PRICES } from "@/config/site-facts";
 import Link from "next/link";
 import { TierBadge } from "@/components/feature-lists";
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
 import { TrialTicket } from "@/components/conversion/trial-ticket";
-import { IconCheck, IconInfo, IconSend } from "@/components/icons";
+import { IconCheck, IconSend } from "@/components/icons";
 import { PricingCards } from "@/components/pricing-cards";
 import { JsonLd, breadcrumbLd, faqLd, softwareLdFor, webPageLd } from "@/components/json-ld";
 import { LastUpdated, dateModifiedFor } from "@/components/last-updated";
@@ -27,7 +26,7 @@ const save = yearlySavings();
 
 export const metadata = pageMetadata({
   title: "GrowX Pricing: Free Plan, Premium & 14-Day Trial",
-  description: `GrowX is free forever. Premium Yearly is ${yearly.priceLabel}, ${save.pct}% less than paying monthly. Lifetime is ${lifetime.priceLabel} once. Free 14-day trial, no card.`,
+  description: `GrowX is free forever. Premium Yearly is ${yearly.priceLabel}, ${save.pct}% less than paying monthly. Lifetime is ${lifetime.priceLabel} once. Try Premium free for ${TRIAL_DAYS} days, no credit card.`,
   path: "/pricing", defaultImage: false,
   keywords: ["GrowX pricing", "GrowX Premium", "free Twitter growth tool", "free Twitter scheduler", "Twitter growth tool pricing", "free X auto follow"],
 });
@@ -62,7 +61,7 @@ export default function PricingPage() {
           softwareLdFor(),
         ]}
       />
-      <PageHero eyebrow="Pricing" title={<>Simple pricing. <span className="text-gradient">Free forever.</span></>} aside={<TrialTicket />}>
+      <PageHero title="Simple pricing. Free forever." aside={<TrialTicket />}>
         Start free, try Premium for {TRIAL_DAYS} days, upgrade when it makes sense.
         <span className="mt-3 block font-semibold text-text">The {TRIAL_DAYS}-day Premium trial is completely free. No credit card needed.</span>
         <span className="mt-3 block text-text-2">
@@ -72,13 +71,17 @@ export default function PricingPage() {
         <LastUpdated path="/pricing" />
       </PageHero>
 
-      <Section className="pt-14 sm:pt-16">
-        <Container className="space-y-6">
-          <div className="reveal mx-auto flex max-w-3xl gap-4 rounded-2xl border border-hairline bg-white px-5 py-4 text-sm text-text-2 shadow-hair sm:items-center">
-            <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-ink ring-1 ring-accent/15 sm:mt-0">
-              <IconInfo size={18} />
-            </span>
-            <div className="min-w-0 flex-1">
+      <Section className="pt-12 sm:pt-16">
+        <Container>
+          {/* The plan cards use h3 names; this keeps the outline h1 > h2 > h3. */}
+          <h2 className="sr-only">Plans and prices</h2>
+          <PricingCards />
+          <div className="mt-10 flex flex-col gap-5">
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              {CARD_PAYMENTS_LIVE ? <CardBrandLogos /> : null}
+              <CoinLogos />
+            </div>
+            <div className="max-w-[76ch] leading-relaxed text-text-2">
               <p>
                 {byCard(
                   <>
@@ -90,149 +93,131 @@ export default function PricingPage() {
                 )}
               </p>
               {CARD_PAYMENTS_LIVE ? null : (
-                <p className="mt-3 flex items-start gap-2.5 rounded-xl bg-accent-soft px-3.5 py-2.5 font-bold text-accent-ink ring-1 ring-accent/25">
-                  <IconSend size={17} className="mt-0.5 shrink-0" />
+                <p className="mt-3 flex items-start gap-2.5 font-semibold text-text">
+                  <IconSend size={18} className="mt-1 shrink-0 text-accent" />
                   <span>
                     No crypto? Don&apos;t worry:{" "}
-                    <a href={site.telegram[0].href} target="_blank" rel="noopener noreferrer" className="underline decoration-2 underline-offset-4 hover:text-accent">
+                    <a href={site.telegram[0].href} target="_blank" rel="noopener noreferrer" className="text-link">
                       message us on Telegram
                     </a>{" "}
                     and we&apos;ll help you pay another way.
                   </span>
                 </p>
               )}
-              <div className="mt-2.5 flex flex-wrap gap-1.5">
-                {CARD_PAYMENTS_LIVE ? <CardBrandLogos /> : null}
-                <CoinLogos />
-              </div>
             </div>
           </div>
-          <div className="pt-8">
-            {/* The plan cards use h3 names; this keeps the outline h1 > h2 > h3. */}
-            <h2 className="sr-only">Plans and prices</h2>
-            <PricingCards />
-          </div>
+        </Container>
+      </Section>
 
-          {/* What a year of Premium costs each way: real prices only, no countdowns or invented urgency. */}
-          <section aria-labelledby="year-cost" className="reveal mx-auto max-w-3xl rounded-3xl border border-hairline bg-white p-6 shadow-hair sm:p-8">
-            <h2 id="year-cost" className="text-xl font-extrabold tracking-tight sm:text-2xl">
-              What a year of Premium costs
-            </h2>
-            <p className="mt-1 text-sm text-text-2">Same Premium features on every plan. The only difference is how much you pay for them.</p>
-            <ul className="mt-6 space-y-5">
+      {/* What a year of Premium costs each way: real prices only, no countdowns or invented urgency. */}
+      <Section className="bg-tint">
+        <Container className="grid gap-x-16 gap-y-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <SectionHeading title="What a year of Premium costs">
+            Same Premium features on every plan. The only difference is how much you pay for them.
+          </SectionHeading>
+          <div>
+            <ul className="space-y-7">
               <li>
-                <div className="flex items-baseline justify-between gap-3 text-sm">
-                  <span className="font-semibold">Monthly, 12 payments of {monthly.priceLabel}</span>
-                  <span className="font-display text-lg font-extrabold tabular-nums">{formatUsd(save.yearOfMonthlyCents)}</span>
-                </div>
-                <div aria-hidden="true" className="mt-2 h-3 rounded-full bg-text/25" />
+                <Cost name={`Monthly, 12 payments of ${monthly.priceLabel}`} price={formatUsd(save.yearOfMonthlyCents)} />
+                <div aria-hidden="true" className="mt-2.5 h-4 rounded-full bg-lane-4" />
               </li>
               <li>
-                <div className="flex items-baseline justify-between gap-3 text-sm">
-                  <span className="font-semibold">Yearly, one payment</span>
-                  <span className="font-display text-lg font-extrabold tabular-nums text-accent-ink">{yearly.priceLabel}</span>
-                </div>
-                <div aria-hidden="true" className="mt-2 h-3 overflow-clip rounded-full bg-surface-2 ring-1 ring-hairline">
-                  <div className="bg-brand-deep h-full rounded-full" style={{ width: `${Math.round((100 * (yearly.priceCents ?? 0)) / save.yearOfMonthlyCents)}%` }} />
-                </div>
-                <p className="mt-1.5 text-sm font-semibold text-accent-ink">
+                <Cost name="Yearly, one payment" price={yearly.priceLabel} />
+                <div aria-hidden="true" className="mt-2.5 h-4 rounded-full bg-lane-1" style={{ width: `${Math.round((100 * (yearly.priceCents ?? 0)) / save.yearOfMonthlyCents)}%` }} />
+                <p className="mt-2.5 font-semibold text-accent-ink">
                   You keep {formatUsd(save.savedCents)}, {save.pct}% less than Monthly.
                 </p>
               </li>
-              <li className="border-t border-hairline pt-5">
-                <div className="flex items-baseline justify-between gap-3 text-sm">
-                  <span className="font-semibold">Lifetime, one payment</span>
-                  <span className="font-display text-lg font-extrabold tabular-nums">
-                    {lifetime.priceLabel}
-                  </span>
-                </div>
-                <p className="mt-1.5 text-sm text-text-2">
+              <li className="border-t border-hairline-strong pt-6">
+                <Cost name="Lifetime, one payment" price={lifetime.priceLabel} />
+                <p className="mt-1 text-text-2">
                   Then <strong className="text-text">$0 every year after</strong>. It costs about {monthsOfMonthly(lifetime.priceCents ?? 0)} months of Monthly.
                 </p>
               </li>
             </ul>
-            <p className="mt-6 text-xs text-muted">{byCard("Every plan is prepaid in crypto and never renews by itself.", "Card plans renew until you cancel; crypto plans are prepaid and never renew by themselves.")} Try every Premium feature free for {TRIAL_DAYS} days first.</p>
-          </section>
-
-          <PlansTable />
-        </Container>
-      </Section>
-
-      <Section className="bg-surface-2">
-        <Container>
-          <SectionHeading eyebrow="Compare" title="Free vs Premium" center>
-            Premium includes everything in Free.
-          </SectionHeading>
-          <div className="reveal mt-10 overflow-x-auto rounded-3xl border border-hairline bg-white shadow-hair lg:overflow-visible">
-            <table className="w-full border-separate border-spacing-0 text-left text-sm sm:min-w-[36rem] [&_tbody:last-child_tr:last-child>*:first-child]:rounded-bl-3xl [&_tbody:last-child_tr:last-child>*:last-child]:rounded-br-3xl">
-              <caption className="sr-only">Free and Premium feature comparison</caption>
-              <thead className="bg-white lg:sticky lg:top-16 lg:z-10">
-                <tr className="[&>th]:shadow-[inset_0_-1px_0_var(--hairline-strong)]">
-                  <th scope="col" className="rounded-tl-3xl bg-white px-5 py-4 font-bold">Feature</th>
-                  <th scope="col" className="hidden w-28 bg-white px-5 py-4 text-center font-bold sm:table-cell">Free</th>
-                  <th scope="col" className="hidden w-28 rounded-tr-3xl bg-white bg-[linear-gradient(rgb(255_240_241/0.4),rgb(255_240_241/0.4))] px-5 py-4 text-center font-bold text-accent-ink sm:table-cell">Premium</th>
-                </tr>
-              </thead>
-              {featureGroups.map((g) => (
-                <tbody key={g.id}>
-                  <tr className="bg-tint">
-                    <th colSpan={3} scope="colgroup" className="px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-accent-ink shadow-[inset_3px_0_0_var(--accent)]">
-                      {g.title}
-                    </th>
-                  </tr>
-                  {g.features.map((f) => (
-                    <tr key={f.id} className="align-top hover:bg-surface-2 [&>*]:border-t [&>*]:border-hairline">
-                      <th scope="row" className="px-5 py-4 font-semibold">
-                        <span className="flex flex-wrap items-center gap-2">
-                          {f.title} <span className="sm:hidden"><TierBadge tier={f.tier} /></span>
-                        </span>
-                        <span className="mt-1 block text-xs font-normal leading-relaxed text-muted">{f.description}</span>
-                      </th>
-                      <td className="hidden px-5 py-4 text-center sm:table-cell">
-                        {f.tier === "free" ? (
-                          <>
-                            <IconCheck size={20} className="mx-auto text-ok" />
-                            <span className="sr-only">Included</span>
-                          </>
-                        ) : (
-                          <>
-                            <span aria-hidden="true" className="text-muted">-</span>
-                            <span className="sr-only">Not included</span>
-                          </>
-                        )}
-                      </td>
-                      <td className="hidden bg-accent-soft/40 px-5 py-4 text-center sm:table-cell">
-                        <IconCheck size={20} className="mx-auto text-accent" />
-                        <span className="sr-only">Included</span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              ))}
-            </table>
+            <p className="mt-7 text-sm text-text-2">{byCard("Every plan is prepaid in crypto and never renews by itself.", "Card plans renew until you cancel; crypto plans are prepaid and never renew by themselves.")} Try every Premium feature free for {TRIAL_DAYS} days first.</p>
           </div>
         </Container>
       </Section>
 
       <Section>
-        <Container className="max-w-3xl">
-          <SectionHeading eyebrow="FAQ" title="Pricing questions" center />
-          <div className="reveal mt-10">
-            <Faq items={faqs} />
+        <Container>
+          <SectionHeading title="Free vs Premium">Premium includes everything in Free.</SectionHeading>
+          <table className="vs-table mt-10 rounded-3xl border border-hairline-strong">
+            <caption className="sr-only">Free and Premium feature comparison</caption>
+            <thead className="max-sm:sr-only lg:sticky lg:top-16 lg:z-10">
+              <tr>
+                <th scope="col" className="rounded-tl-3xl bg-white">Feature</th>
+                <th scope="col" className="hidden w-32 bg-white text-center sm:table-cell">Free</th>
+                <th scope="col" className="hidden w-32 rounded-tr-3xl text-center sm:table-cell">Premium</th>
+              </tr>
+            </thead>
+            {featureGroups.map((g) => (
+              <tbody key={g.id} className="last:[&>tr:last-child>*:first-child]:rounded-bl-3xl last:[&>tr:last-child>*:last-child]:rounded-br-3xl">
+                <tr>
+                  <th colSpan={3} scope="colgroup" className="border-t border-hairline-strong pb-3 pt-9 text-xl">
+                    {g.title}
+                  </th>
+                </tr>
+                {g.features.map((f) => (
+                  <tr key={f.id}>
+                    <th scope="row">
+                      <span className="flex flex-wrap items-center gap-2">
+                        {f.title} <span className="sm:hidden"><TierBadge tier={f.tier} /></span>
+                      </span>
+                      <span className="mt-1 block max-w-[72ch] text-sm font-normal leading-relaxed text-text-2">{f.description}</span>
+                    </th>
+                    <td className="hidden text-center sm:table-cell">
+                      {f.tier === "free" ? (
+                        <>
+                          <IconCheck size={20} className="mx-auto text-text-2" />
+                          <span className="sr-only">Included</span>
+                        </>
+                      ) : (
+                        <>
+                          <span aria-hidden="true" className="text-muted">-</span>
+                          <span className="sr-only">Not included</span>
+                        </>
+                      )}
+                    </td>
+                    <td className="hidden text-center sm:table-cell">
+                      <IconCheck size={20} className="mx-auto text-accent" />
+                      <span className="sr-only">Included</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
+        </Container>
+      </Section>
+
+      <Section className="bg-tint">
+        <Container>
+          <PlansTable />
+        </Container>
+      </Section>
+
+      <Section>
+        <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div>
+            <SectionHeading title="Pricing questions" />
+            <p className="mt-5 leading-relaxed text-text-2">
+              More questions?{" "}
+              <Link href="/faq" className="text-link">
+                Read the full FAQ
+              </Link>
+              .
+            </p>
+            <p className="mt-3 max-w-md leading-relaxed text-text-2">
+              Already recommend GrowX to others? Join the free{" "}
+              <Link href="/earn" className="text-link">
+                affiliate program
+              </Link>
+              , earn {REFERRAL.commissionBps / 100}% on what they buy, and use it to pay for your own Premium.
+            </p>
           </div>
-          <p className="mt-6 text-center text-text-2">
-            More questions?{" "}
-            <Link href="/faq" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
-              Read the full FAQ
-            </Link>
-          </p>
-          <p className="mt-3 text-center text-text-2">
-            Already recommend GrowX to others? Join the free{" "}
-            <Link href="/earn" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
-              affiliate program
-            </Link>
-            , earn {REFERRAL.commissionBps / 100}% on what they buy, and use it to pay for your own Premium.
-          </p>
+          <Faq items={faqs} />
         </Container>
       </Section>
       <CtaBand campaign="pricing" />
@@ -240,3 +225,11 @@ export default function PricingPage() {
   );
 }
 
+function Cost({ name, price }: { name: string; price: string }) {
+  return (
+    <p className="flex items-baseline justify-between gap-3">
+      <span className="font-semibold">{name}</span>
+      <span className="font-display text-2xl font-extrabold">{price}</span>
+    </p>
+  );
+}

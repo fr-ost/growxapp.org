@@ -191,7 +191,7 @@ export const softwareLd = {
   browserRequirements: `Requires ${SOFTWARE_REQUIREMENTS}`,
   url: site.url,
   image: abs("/opengraph-image"),
-  screenshot: abs("/screens/overview-251.webp"),
+  screenshot: abs("/screens/overview-280.webp"),
   downloadUrl: HAS_EDGE ? [CWS_URL, EDGE_STORE_URL] : CWS_URL,
   installUrl: HAS_EDGE ? [CWS_URL, EDGE_STORE_URL] : CWS_URL,
   author: { "@id": PERSON_ID },

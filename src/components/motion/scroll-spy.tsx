@@ -39,7 +39,7 @@ export function ScrollSpy({
       if (nav.scrollWidth > nav.clientWidth + 1 || nav.scrollHeight > nav.clientHeight + 1) {
         const n = nav.getBoundingClientRect();
         const r = a.getBoundingClientRect();
-        const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches && document.documentElement.dataset.motion !== "reduce";
+        const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
         nav.scrollTo({
           left: nav.scrollLeft + (r.left - n.left) - (n.width - r.width) / 2,
           top: nav.scrollTop + (r.top - n.top) - (n.height - r.height) / 2,

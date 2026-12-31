@@ -1,21 +1,21 @@
+import { IconCheck, IconStar } from "@/components/icons";
+import { Screenshot } from "@/components/marketing/screenshot";
 import { IntentLink } from "@/components/ui/intent-link";
-import type { ComponentType, ReactNode } from "react";
-import f from "@/components/features/feature-groups.module.css";
-import { IconArrowRight, IconBroom, IconChart, IconCheck, IconLayers, IconMessage, IconPen, IconSparkles, IconStar, IconTarget, IconWand } from "@/components/icons";
-import { stagger } from "@/components/motion/stagger";
-import { Badge, Container, farHeight, IconBubble } from "@/components/ui/primitives";
+import { Badge, Container, farHeight } from "@/components/ui/primitives";
 import { StickyColumn } from "@/components/ui/sticky-column";
 import { featureGroups, type Feature, type FeatureGroup } from "@/config/features";
+import { featureMenu } from "@/config/nav";
 
-const groupIcons: Record<FeatureGroup["id"], ComponentType<{ size?: number }>> = {
-  grow: IconTarget,
-  create: IconPen,
-  ai: IconWand,
-  engage: IconMessage,
-  insights: IconChart,
-  cleanup: IconBroom,
-  tools: IconLayers,
-  more: IconSparkles,
+/** GrowX at the job each group is about (demo data). */
+const pictures: Record<FeatureGroup["id"], { src: string; alt: string }> = {
+  grow: { src: "/screens/grow-280.webp", alt: "The GrowX Grow page with the autopilot running at the Slow pace, and the other paces to choose from" },
+  create: { src: "/screens/studio-280.webp", alt: "The GrowX post writer: a draft with its preview, the post check, and the buttons Schedule, Add to queue and Post now" },
+  ai: { src: "/screens/ai-writer-264.webp", alt: "The GrowX AI voice settings: what your account is about, how you write, Write like me, and the language of posts and replies" },
+  engage: { src: "/screens/ai-reply-264.webp", alt: "The AI Reply Assistant settings in GrowX: the AI engine, tone, length and approach of the replies, and the button Draft replies for all" },
+  insights: { src: "/screens/analytics-280.webp", alt: "GrowX Analytics with a heat map of the best times to post and what works by format" },
+  cleanup: { src: "/screens/cleanup-280.webp", alt: "The GrowX Cleanup list of accounts that do not follow back, with four selected" },
+  tools: { src: "/screens/tools-280.webp", alt: "The GrowX All Tools page: List follow, Audience exporter and Account Health tiles with their plan badges" },
+  more: { src: "/screens/overview-280.webp", alt: "The GrowX dashboard with today's follows, the Growth Score and the next posts" },
 };
 
 export function TierBadge({ tier }: { tier: Feature["tier"] }) {
@@ -30,92 +30,54 @@ export function TierBadge({ tier }: { tier: Feature["tier"] }) {
   );
 }
 
-/** Giant outlined numeral with a gradient copy that fills bottom-up on scroll (decorative). */
-function GroupNumeral({ n }: { n: number }) {
-  const label = String(n).padStart(2, "0");
-  return (
-    <span aria-hidden="true" className={f.numeral}>
-      <span className={f.outline}>{label}</span>
-      <span className={`fill-up text-gradient ${f.fill}`}>{label}</span>
-    </span>
-  );
-}
+/** What each feature page is called in the menu: the link to it says the same. */
+const pageName = new Map(featureMenu.flatMap((m) => m.items.map((i) => [i.slug as string, i.label])));
 
-/**
- * Every feature group: a sticky story column at lg (icon, numeral, heading, copy and an
- * illustrative demo passed in by the page) beside the group's Free / Premium feature cards.
- * Demos come in through `demos` so pages that only need TierBadge never import them.
- */
-export function FeatureGroups({ demos = {} }: { demos?: Partial<Record<FeatureGroup["id"], ReactNode>> }) {
+/** Every feature group: what it does and how it looks at the left (it stays while you read), its features at the right. */
+export function FeatureGroups() {
   return (
     // Each group is skipped until it comes near (farHeight), which clips it to its own box: so it is as wide as the page, and
-    // the space below it is its own padding, where the shadows of its cards and its demo fall.
-    <div className="-mt-4">
-      {featureGroups.map((g, gi) => {
-        const Icon = groupIcons[g.id];
-        const demo = demos[g.id];
+    // the space around it is its own padding.
+    <div>
+      {featureGroups.map((g) => {
         const rows = Math.ceil(g.features.length / 2);
         return (
           <section
             key={g.id}
             id={g.id}
             aria-labelledby={`g-${g.id}`}
-            className="cv-auto scroll-mt-32 pb-20 pt-4 lg:pb-28"
-            style={farHeight([740 + 200 * g.features.length, 500 + 200 * rows, Math.max(880, 235 * rows)])}
+            className="cv-auto scroll-mt-28 py-12 sm:py-16"
+            style={farHeight([700 + 164 * g.features.length, 850 + 160 * rows, 690 + 60 * rows])}
           >
-            <Container className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+            <Container className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
               <StickyColumn>
-                <div className="reveal flex items-end gap-4" style={stagger(0)}>
-                  <IconBubble className="mb-2 h-14 w-14">
-                    <Icon size={26} />
-                  </IconBubble>
-                  <GroupNumeral n={gi + 1} />
-                </div>
-                <h2 id={`g-${g.id}`} className="reveal-heading mt-5 text-3xl font-extrabold tracking-tight [text-wrap:balance]" style={stagger(1)}>
+                <h2 id={`g-${g.id}`} className="text-section font-extrabold">
                   {g.title}
                 </h2>
-                <p className="reveal mt-3 text-lg leading-relaxed text-text [text-wrap:pretty]" style={stagger(2)}>
-                  {g.summary}
-                </p>
+                <p className="mt-4 text-lg leading-relaxed">{g.summary}</p>
                 {g.detail.map((d) => (
-                  <p key={d} className="mt-4 leading-relaxed text-text-2 [text-wrap:pretty]">
+                  <p key={d} className="mt-4 leading-relaxed text-text-2">
                     {d}
                   </p>
                 ))}
                 {g.page ? (
-                  <IntentLink href={`/features/${g.page}`} className="group mt-6 inline-flex items-center gap-1.5 font-semibold text-accent-ink">
-                    <span className="link-draw">Learn more</span> <IconArrowRight size={16} className="nudge" />
-                  </IntentLink>
+                  <p className="mt-5">
+                    <IntentLink href={`/features/${g.page}`} className="text-link">
+                      {pageName.get(g.page)}
+                    </IntentLink>
+                  </p>
                 ) : null}
-                {demo ? (
-                  <div className="reveal-scale mt-8 hidden lg:block" style={stagger(3)}>
-                    {demo}
-                  </div>
-                ) : null}
+                <Screenshot {...pictures[g.id]} sizes="(min-width: 1024px) 470px, 92vw" className="mt-7" />
               </StickyColumn>
-              <ul className="grid content-start gap-4 sm:grid-cols-2">
-                {g.features.map((ft, i) => {
-                  const premium = ft.tier === "premium";
-                  return (
-                    <li key={ft.id} className="reveal" style={stagger(i % 2)}>
-                      <div
-                        className={`relative h-full rounded-3xl border p-6 shadow-[var(--shadow-hair)] ${
-                          premium ? "border-transparent bg-[linear-gradient(180deg,var(--tint),#fff_70%)]" : "border-hairline bg-white"
-                        }`}
-                      >
-                        {premium ? (
-                          <>
-                            <span aria-hidden="true" className={f.ring} />
-                            <IconStar aria-hidden="true" size={18} className="absolute right-5 top-5 fill-accent/10 text-accent/35" />
-                          </>
-                        ) : null}
-                        <TierBadge tier={ft.tier} />
-                        <h3 className="mt-4 text-lg font-bold">{ft.title}</h3>
-                        <p className="mt-2 text-sm leading-relaxed text-text-2">{ft.description}</p>
-                      </div>
-                    </li>
-                  );
-                })}
+              <ul className="grid content-start gap-x-10 sm:grid-cols-2">
+                {g.features.map((ft) => (
+                  <li key={ft.id} className="border-t border-hairline-strong py-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="font-bold leading-snug">{ft.title}</h3> <TierBadge tier={ft.tier} />
+                    </div>
+                    <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-text-2">{ft.description}</p>
+                  </li>
+                ))}
               </ul>
             </Container>
           </section>

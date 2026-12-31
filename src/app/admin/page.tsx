@@ -50,7 +50,7 @@ export default async function AdminPage() {
               {recent.rows.slice(0, 8).map((r) => (
                 <li key={r.id} className="flex flex-wrap justify-between gap-2 py-2">
                   <span className="min-w-0">
-                    <Link href={`/admin/users/${r.id}`} className="font-semibold text-accent-ink hover:underline">{r.email ?? r.id}</Link>
+                    <Link href={`/admin/users/${r.id}`} className="text-link">{r.email ?? r.id}</Link>
                     <Country code={r.country} className="ml-2 text-xs text-text-2" />
                   </span>
                   <span className="text-text-2">{planLabel(r)} · {fmtAdminDate(r.createdAt)}</span>
@@ -66,7 +66,7 @@ export default async function AdminPage() {
             <ul className="space-y-1.5 text-sm" aria-label="Recent admin actions">
               {actions.map((a) => (
                 <li key={a.id}>
-                  <strong>{isReferralAdminAction(a.action) ? referralActionText(a.action, a.details, a.label) : a.label}</strong>{a.target ? <> · {a.targetUserId ? <Link href={`/admin/users/${a.targetUserId}`} className="text-accent-ink hover:underline">{a.target}</Link> : a.target}</> : null}
+                  <strong>{isReferralAdminAction(a.action) ? referralActionText(a.action, a.details, a.label) : a.label}</strong>{a.target ? <> · {a.targetUserId ? <Link href={`/admin/users/${a.targetUserId}`} className="text-link">{a.target}</Link> : a.target}</> : null}
                   <span className="block text-xs text-text-2">{fmtAdminDate(a.createdAt)} · by {a.admin}</span>
                 </li>
               ))}

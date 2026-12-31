@@ -78,8 +78,8 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
 
   return (
     <AppShell email={viewer.email} admin active="/admin">
-      <div className="animate-fade-up space-y-4">
-        <p className="text-sm"><Link href="/admin/users" className="font-semibold text-accent-ink hover:underline">← All users</Link></p>
+      <div className="space-y-4">
+        <p className="text-sm"><Link href="/admin/users" className="text-link">← All users</Link></p>
         <h1 className="break-all text-3xl font-extrabold tracking-tight" data-testid="admin-user-email">{u.email ?? u.id}</h1>
         <div className="flex flex-wrap gap-2">
           {u.isAdmin ? <Badge tone="solid">Admin</Badge> : null}
@@ -180,7 +180,7 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
               <li key={p.id} className="flex flex-wrap justify-between gap-2 py-2">
                 <span>
                   {p.status === "succeeded" || p.status === "refunded" ? (
-                    <a href={`/invoices/${p.id}`} className="font-semibold text-accent-ink hover:underline">{p.product}</a>
+                    <a href={`/invoices/${p.id}`} className="text-link">{p.product}</a>
                   ) : (
                     <strong>{p.product}</strong>
                   )}{" "}

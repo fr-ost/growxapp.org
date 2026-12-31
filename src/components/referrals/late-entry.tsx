@@ -22,7 +22,7 @@ export function LateEntryBox({ open, line, prefill }: { open: boolean; line: str
   const [code, setCode] = useState(prefill ?? "");
   if (!open && !state.message) return null;
   return (
-    <section className="animate-fade-up rounded-2xl border border-accent/30 bg-accent-soft/40 p-5 shadow-hair sm:p-6" aria-labelledby="late-entry-title" data-testid="late-entry">
+    <section className="rounded-2xl border border-accent/30 bg-accent-soft/40 p-5 sm:p-6" aria-labelledby="late-entry-title" data-testid="late-entry">
       <h2 id="late-entry-title" className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight">
         <IconUsers size={17} /> Have a referral code?
       </h2>

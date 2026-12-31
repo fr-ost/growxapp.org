@@ -4,9 +4,18 @@
  */
 import type { PostCoverData } from "@/components/blog/post-cover";
 import { COVERS } from "@/components/blog/covers";
-import { hash } from "@/components/motion/demos/seed";
 import type { Post } from "@/content/posts";
 import { svgMarkup } from "@/lib/svg-markup";
+
+/** A short fingerprint of a text (FNV-1a). */
+function hash(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
 
 /** A post without its own drawing stops the build here, so two posts can never share a picture. */
 function coverOf(slug: string) {

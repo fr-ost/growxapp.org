@@ -1,0 +1,168 @@
+/* The home page's first screen (hero.tsx): the text and the popup on white, the running track below and behind them. */
+.hero {
+  --edge: max(1.75rem, calc(50% - 37rem)); /* where the text starts: the same edge as every section below */
+  --start: 18.75rem; /* the part of the lanes that carries their names */
+  --lane: 54px;
+  --line: 4px;
+  position: relative;
+  overflow: clip;
+}
+.body { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 60px; height: 756px; }
+.text { padding-top: 48px; }
+.text h1 { font-size: clamp(2.6rem, 4.2vw, 3.8rem); line-height: 1.03; letter-spacing: -0.028em; }
+.lead { margin-top: 20px; max-width: 36em; font-size: 1.1875rem; line-height: 1.5; color: var(--text-2); }
+.popup { padding-top: 32px; }
+
+/* --------------------------------------------------------------- track */
+/* A box of the drawing's size: everything in it is placed in the drawing's own px (track.ts). --from is where the runner
+   waits: just behind the names of the lanes. */
+.track { --from: max(248px, 868px - 50vw); position: absolute; z-index: 1; right: calc(50% - 720px); bottom: 0; pointer-events: none; }
+.track svg { display: block; overflow: visible; fill: none; }
+.track path { stroke-width: 54; }
+.track path:nth-child(1) { stroke: var(--lane-1); }
+.track path:nth-child(2) { stroke: var(--lane-2); }
+.track path:nth-child(3) { stroke: var(--lane-3); }
+.track path:nth-child(4) { stroke: var(--lane-4); }
+.track .dots { stroke: #fff; stroke-width: 8; stroke-linecap: round; opacity: 0.4; }
+.track .on { opacity: 1; }
+
+/* The start of the lanes: the four paces to choose from. */
+.lanes { position: absolute; z-index: 2; left: 0; bottom: 0; width: calc(var(--edge) + var(--start)); display: grid; gap: var(--line); }
+.lanes label { display: flex; align-items: center; gap: 12px; height: var(--lane); padding-left: calc(100% - var(--start)); color: #fff; white-space: nowrap; cursor: pointer; }
+.lanes label:nth-of-type(1) { background: var(--lane-1); }
+.lanes label:nth-of-type(2) { background: var(--lane-2); }
+.lanes label:nth-of-type(3) { background: var(--lane-3); }
+.lanes label:nth-of-type(4) { background: var(--lane-4); }
+.lanes b { min-width: 92px; font-size: 1.0625rem; }
+.lanes input { appearance: none; flex: none; width: 20px; height: 20px; margin: 0; border-radius: 50%; border: 2px solid #fff; cursor: inherit; }
+.lanes input:checked { border-width: 6px; }
+.lanes input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.lanes label:hover b { text-decoration: underline; text-underline-offset: 4px; }
+
+/* The next person. It runs along the middle of its lane: straight on, round the bend and up. Every step below is the same
+   chain, "to the turning point, turn, out to the lane, turn back", so the browser moves it without drawing anything again.
+   It starts behind the names and ends behind the popup (first lane), the header, or the edge of a small screen. */
+.runner { position: absolute; left: -19px; top: -19px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--accent-ink); font-weight: 800; font-size: 0.9375rem; transform: translate(var(--from), var(--y)) rotate(0deg) translate(0, var(--r)) rotate(0deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .runner { animation: straight 1.9s linear 0.35s both; }
+  .round { animation: round calc(3.1s - var(--i) * 0.5s) linear 0.1s both; }
+  @media (max-width: 1023px) {
+    .runner { animation: out calc(1.5s - var(--i) * 0.2s) linear 0.1s both; }
+  }
+}
+@keyframes straight {
+  from { transform: translate(var(--from), var(--y)) rotate(0deg) translate(0, var(--r)) rotate(0deg); }
+  to { transform: translate(var(--x), var(--y)) rotate(0deg) translate(0, var(--r)) rotate(0deg); }
+}
+@keyframes round {
+  from { transform: translate(var(--from), var(--y)) rotate(0deg) translate(0, var(--r)) rotate(0deg); }
+  40% { transform: translate(var(--x), var(--y)) rotate(0deg) translate(0, var(--r)) rotate(0deg); }
+  78% { transform: translate(var(--x), var(--y)) rotate(-90deg) translate(0, var(--r)) rotate(90deg); }
+  to { transform: translate(var(--x), -40px) rotate(-90deg) translate(0, var(--r)) rotate(90deg); }
+}
+@keyframes out {
+  from { transform: translate(var(--from), var(--y)) rotate(0deg) translate(0, var(--r)) rotate(0deg); }
+  25% { transform: translate(var(--x), var(--y)) rotate(0deg) translate(0, var(--r)) rotate(0deg); }
+  to { transform: translate(var(--x), var(--y)) rotate(-54deg) translate(0, var(--r)) rotate(54deg); }
+}
+
+.note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; padding-top: 18px; font-size: 0.9375rem; color: var(--text-2); }
+
+/* --------------------------------------------------------------- popup: the GrowX 2.8.0 toolbar popup, in HTML */
+.gx { width: 372px; display: grid; gap: 7px; padding: 10px 12px 12px; border-radius: 20px; background: #fff5f6; font-size: 13px; line-height: 1.35; box-shadow: 0 0 0 1px rgba(92, 6, 21, 0.1), 0 34px 60px -22px rgba(70, 0, 14, 0.55); }
+.gx small { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.row { display: flex; align-items: center; gap: 8px; }
+.icon { width: 32px; height: 32px; background: url("/brand/growx-logo-horizontal-onlight.svg") 0 0 / auto 32px no-repeat; }
+.brand { flex: 1; display: grid; gap: 1px; line-height: 1.15; }
+.word { width: 61px; height: 16px; background: url("/brand/growx-logo-horizontal-onlight.svg") -28px -4px / auto 24px no-repeat; }
+.brand small { white-space: nowrap; }
+.brand em { font-style: normal; font-weight: 700; color: var(--accent-ink); }
+.tool { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--text-2); }
+.card { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
+.me { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #ffdfe2; color: #a3122c; font-weight: 800; }
+.who { flex: 1; display: grid; line-height: 1.2; }
+.who b { font-size: 14px; }
+.count { display: grid; text-align: right; line-height: 1.15; }
+.count b { font-size: 16px; }
+.count small { color: var(--ok); }
+
+.run { padding: 11px 14px 14px; border-radius: 18px; color: #fff; background: linear-gradient(135deg, #e11d2e 25%, #8e0f28); }
+.run small { color: #fff; }
+.run > .row { justify-content: space-between; }
+.pill { display: inline-flex; align-items: center; gap: 7px; height: 27px; padding: 0 11px; border-radius: 99px; background: rgba(255, 255, 255, 0.18); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: #7cffb2; }
+.pace { width: 152px; }
+.pace svg:last-child { margin-left: auto; }
+.main { display: flex; align-items: center; gap: 14px; margin-top: 9px; }
+.ring { position: relative; flex: none; width: 92px; height: 92px; }
+.ring svg { position: absolute; inset: 0; overflow: visible; rotate: -90deg; fill: none; stroke: rgba(255, 255, 255, 0.25); stroke-width: 8; }
+.ring circle + circle { stroke: #fff; stroke-linecap: round; transition: stroke-dasharray 0.4s var(--ease-glide); }
+.ring span { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1.05; }
+.ring b { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+.ring small { font-size: 10.5px; }
+.side { flex: 1; min-width: 0; display: grid; gap: 5px; }
+.side > b { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+.bar { display: block; height: 5px; border-radius: 9px; overflow: hidden; background: rgba(255, 255, 255, 0.25); }
+.bar i { display: block; height: 100%; border-radius: 9px; background: #fff; }
+.next { display: flex; align-items: center; gap: 8px; margin-top: 5px; padding: 6px 8px; border-radius: 11px; background: rgba(255, 255, 255, 0.15); }
+.next > span:first-child { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, 0.28); font-size: 11px; font-weight: 700; }
+.next > span:last-child { display: grid; line-height: 1.15; }
+.next b { font-size: 12.5px; }
+.next small { font-size: 11px; font-weight: 500; }
+.run p { margin-top: 7px; font-size: 12.5px; }
+.meters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.meters > span { display: grid; grid-template-columns: 1fr auto; gap: 4px; }
+.meters b { font-size: 12px; }
+.meters .bar { grid-column: 1 / -1; }
+.controls { display: flex; gap: 8px; margin-top: 11px; }
+.controls span { flex: 1; height: 40px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; background: rgba(255, 255, 255, 0.2); font-weight: 700; }
+.controls span:first-child { background: #fff; color: #9f1239; }
+
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tiles > span { display: grid; gap: 1px; padding: 5px 8px 7px; border: 1px solid var(--border); border-top: 2px solid #eb6d78; border-radius: 13px; background: #fff; }
+.tiles b { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.tiles small { font-size: 10.5px; }
+.write { padding: 7px; gap: 6px; }
+.write > span:first-child { flex: 1; height: 34px; display: flex; align-items: center; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 10px; color: var(--muted); }
+.streak { height: 34px; display: flex; align-items: center; gap: 3px; padding: 0 9px; border-radius: 10px; background: #ffeee1; color: #b04800; }
+.streak b { color: var(--text); }
+.links { display: flex; gap: 8px; }
+.links span { flex: 1; height: 34px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid #f7cdd2; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; }
+
+/* --------------------------------------------------------------- one column: tablets and phones */
+@media (max-width: 1023px) {
+  .hero { --edge: 1.75rem; --start: 16.5rem; }
+  .body { display: block; height: auto; padding-bottom: 268px; }
+  .text { padding-top: 40px; }
+  .text h1 { max-width: 13em; font-size: clamp(2.4375rem, 7vw, 3.4rem); }
+  .popup { padding-top: 36px; }
+  .popup .gx { margin-left: auto; }
+  /* The lanes bend out of the picture at the right edge. */
+  .track { --from: calc(1292px - 100vw); right: -260px; }
+}
+@media (max-width: 639px) {
+  .hero { --edge: 1.25rem; --start: 15rem; --lane: 42px; --line: 3px; }
+  /* The popup and the track are below the first screen of a phone: here the bend looks in at the top corner. The circle in
+     the middle is wider than all lanes together, or the rings of its shadow would not be round. */
+  .hero::before { content: ""; position: absolute; z-index: 1; right: -15vw; top: -15vw; width: 30vw; height: 30vw; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 3.2vw var(--lane-1), 0 0 0 3.7vw #fff, 0 0 0 6.9vw var(--lane-2), 0 0 0 7.4vw #fff, 0 0 0 10.6vw var(--lane-3), 0 0 0 11.1vw #fff, 0 0 0 14.3vw var(--lane-4); }
+  .body { padding-bottom: 204px; }
+  .text { padding-top: 28px; }
+  .text h1 { font-size: 2.4375rem; line-height: 1.04; }
+  .lead { margin-top: 16px; font-size: 1.0625rem; }
+  .popup { padding-top: 32px; }
+  .popup .gx { width: 100%; max-width: 372px; margin-inline: auto; box-shadow: 0 0 0 1px rgba(92, 6, 21, 0.1), 0 16px 28px -22px rgba(70, 0, 14, 0.55); }
+  /* 45 / 58: a lane and its line are 45px here, so the whole drawing is that much smaller. The bend starts where the names
+     end (260px), or later on a wide phone. 667px is the turning point in this size. */
+  .track { --bend: max(260px, 100vw - 141px); --from: calc(820px - (var(--bend) - 260px) / 0.7759); left: calc(var(--bend) - 667.3px); right: auto; transform: scale(0.7759); transform-origin: 0 100%; }
+  .lanes label { gap: 10px; font-size: 0.875rem; }
+  .lanes b { min-width: 80px; font-size: 0.9375rem; }
+}
+/* The popup is 372px wide in the browser, and so are its texts: on a narrower phone the whole picture gets smaller. */
+@media (max-width: 411px) { .popup .gx { zoom: 0.93; } }
+@media (max-width: 389px) { .popup .gx { zoom: 0.89; } }
+@media (max-width: 374px) { .popup .gx { zoom: 0.85; } }
+/* The smallest phones: also a smaller bend, clear of the headline. */
+@media (max-width: 345px) {
+  .popup .gx { zoom: 0.74; }
+  .hero::before { transform: scale(0.7); }
+}

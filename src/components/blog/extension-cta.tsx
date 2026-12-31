@@ -1,4 +1,3 @@
-import { IconArrowRight } from "@/components/icons";
 import { CwsButton } from "@/components/cws-link";
 import { EdgeNote } from "@/components/edge-note";
 import { IntentLink } from "@/components/ui/intent-link";
@@ -32,20 +31,20 @@ export function ExtensionCta({
   if (!f) return null;
   const t = tool ? toolNav.find((x) => x.href === tool) : undefined;
   return (
-    <aside aria-label={`GrowX ${f.nav}`} className="rounded-3xl border border-hairline bg-tint p-6 shadow-hair">
-      <p className="text-xs font-bold uppercase tracking-wider text-accent-ink">{placement === "end-cta" ? "Put it into practice" : "Do this with GrowX"}</p>
-      <p className="mt-2 font-display text-lg font-extrabold leading-snug text-text">
-        {f.nav}: <span className="font-semibold text-text-2">{f.blurb}</span>
+    <aside aria-label={`GrowX ${f.nav}`} className="rounded-3xl border-2 border-accent p-6 sm:p-7">
+      <p className="text-xl font-bold leading-snug tracking-tight">
+        {placement === "end-cta" ? "Put it into practice" : "Do this with GrowX"}: {f.nav.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}
       </p>
-      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+      <p className="mt-1.5 text-text-2">{f.blurb}</p>
+      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.9375rem]">
         <CwsButton campaign={campaign} content={placement} since={since} size="sm">
           Add to Chrome, free
         </CwsButton>
-        <IntentLink href={`/features/${f.slug}`} className="inline-flex items-center gap-1 font-semibold text-accent-ink">
-          How {f.nav.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())} works <IconArrowRight size={15} className="nudge" />
+        <IntentLink href={`/features/${f.slug}`} className="text-link">
+          How {f.nav.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())} works
         </IntentLink>
         {t ? (
-          <IntentLink href={t.href} className="font-semibold text-text-2 underline-offset-4 hover:text-accent-ink hover:underline">
+          <IntentLink href={t.href} className="text-link">
             Free tool: {t.label}
           </IntentLink>
         ) : null}

@@ -1,13 +1,13 @@
 import { IconSprite } from "@/components/icons";
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/config/site";
 import { baseKeywords, TWITTER_HANDLES } from "@/lib/seo";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { GoogleTag } from "@/components/google-tag";
 import { NewSignupConversion } from "@/components/new-signup-conversion";
-import { MotionRuntime } from "@/components/motion/motion-runtime";
+import { PageRuntime } from "@/components/page-runtime";
 import { ConsentBanner } from "@/components/consent/consent-banner";
 import { ConsentedAnalytics } from "@/components/consent/consented-scripts";
 import { SiteAnalytics } from "@/components/site-analytics";
@@ -15,8 +15,10 @@ import { EdgeMark } from "@/components/edge-mark";
 import { EDGE_SCRIPT } from "@/lib/edge-store";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", weight: ["600", "700", "800"], display: "swap" });
+/** The site's own two font files (src/fonts/README.md): one for text, one for headings. Until they are there, a system font
+ *  scaled to the same width stands in, so nothing moves when they arrive. */
+const text = localFont({ src: "../fonts/inter-text.woff2", weight: "400 800", variable: "--font-text", display: "swap" });
+const heading = localFont({ src: "../fonts/growx-display.woff2", weight: "800", variable: "--font-heading", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -60,7 +62,7 @@ export const viewport: Viewport = { themeColor: site.themeColor, colorScheme: "l
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // suppressHydrationWarning: the script adds an attribute that is not in the server's HTML.
-    <html lang="en" className={`${inter.variable} ${jakarta.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${text.variable} ${heading.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: EDGE_SCRIPT }} />
       </head>
@@ -78,7 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <SiteFooter />
         <EdgeMark />
-        <MotionRuntime />
+        <PageRuntime />
         <GoogleTag />
         <NewSignupConversion />
         {/* Vercel Web Analytics only exists on Vercel deployments (its script is served by Vercel). */}

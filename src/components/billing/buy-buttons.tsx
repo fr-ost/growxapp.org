@@ -11,26 +11,26 @@ export function payLabel(card: boolean, crypto: boolean): string {
 }
 
 /** Purchase control for one product. Enabled when the server reports card (live) or crypto checkout as available. */
-export function BuyButtons({ product, primary = false }: { product: ProductId; primary?: boolean }) {
+export function BuyButtons({ product, variant = "secondary" }: { product: ProductId; variant?: "primary" | "secondary" | "white" }) {
   const opts = useBillingOptions();
 
-  if (opts === undefined) return <Button variant="secondary" className="w-full" disabled>Checking…</Button>;
+  if (opts === undefined) return <Button variant={variant} className="w-full" disabled>Checking…</Button>;
   const crypto = !!opts?.crypto.products.includes(product);
   const card = !!opts?.card?.products.includes(product);
 
   if (!opts || (!crypto && !card)) {
     return (
-      <Button variant="secondary" className="w-full" disabled aria-disabled="true" title="Checkout is temporarily unavailable">
+      <Button variant={variant} className="w-full" disabled aria-disabled="true" title="Checkout is temporarily unavailable">
         Currently unavailable
       </Button>
     );
   }
   return (
     <div className="grid gap-2">
-      <LinkButton href={`/checkout?plan=${product}`} variant={primary ? "primary" : "secondary"} className="w-full">
+      <LinkButton href={`/checkout?plan=${product}`} variant={variant} className="w-full">
         {payLabel(card, crypto)}
       </LinkButton>
-      {crypto && opts.crypto.environment === "sandbox" ? <p className="text-center text-[11px] font-semibold uppercase tracking-wider text-warn">Test mode: no real charges</p> : null}
+      {crypto && opts.crypto.environment === "sandbox" ? <p className="text-center text-xs font-semibold">Test mode: no real charges</p> : null}
     </div>
   );
 }

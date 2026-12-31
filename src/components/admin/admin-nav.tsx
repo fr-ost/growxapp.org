@@ -43,7 +43,7 @@ export function AdminNav({ current }: { current: AdminTab }) {
 /** Page title, an optional one-line description and the section tabs. */
 export function AdminHeader({ title, current, back, children }: { title: string; current: AdminTab; back?: { href: string; label: string }; children?: ReactNode }) {
   return (
-    <div className="animate-fade-up space-y-4">
+    <div className="space-y-4">
       <div>
         {back ? (
           <Link href={back.href} className="text-sm font-semibold text-accent-ink hover:underline">

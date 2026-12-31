@@ -12,5 +12,5 @@ export async function generateImageMetadata({ params }: { params: Promise<{ slug
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const page = getLanding((await params).slug)?.page;
-  return ogImage({ kicker: page?.eyebrow ?? "Features", title: page?.h1 ?? "GrowX features", subtitle: page?.blurb });
+  return ogImage({ kicker: page?.eyebrow.split(" · ")[0] ?? "Features", title: page?.h1 ?? "GrowX features", subtitle: page?.blurb });
 }

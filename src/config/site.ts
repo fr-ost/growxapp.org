@@ -97,7 +97,7 @@ export const site = {
     { label: "Shahriar Ahmed", href: "https://t.me/igfrostt" },
   ],
   /** Browser and installed-app theme colour (meta theme-color and the web manifest): the page background behind the header. */
-  themeColor: "#fffcfb",
+  themeColor: "#ffffff",
   /** Shown in legal drafts. Provided by the owner. */
   legalName: "Shahriar Ahmed Tushar",
   legalAddress: "Rajshahi, Bangladesh",

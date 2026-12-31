@@ -1,16 +1,8 @@
-import { Aurora } from "@/components/motion/aurora";
-import { BorderBeam } from "@/components/motion/border-beam";
-import { GrowthLine } from "@/components/motion/growth-line";
-import { stagger } from "@/components/motion/stagger";
 import { CwsButton } from "@/components/cws-link";
 import { EdgeNote } from "@/components/edge-note";
 import { LinkButton } from "@/components/ui/button";
-import { Container } from "@/components/ui/primitives";
 
-/**
- * The closing ink panel (shared site-wide). Layers: a drifting ink aurora (2 loops, paused
- * off-screen), grain, the GrowX growth line drawing with scroll and a scroll-driven white border beam.
- */
+/** The last thing on a page: the whole lap of the running track, with the way to start in the middle (.lap in globals.css). */
 export function CtaBand({
   campaign,
   title = "Start growing on X today.",
@@ -28,37 +20,22 @@ export function CtaBand({
   since?: string;
 }) {
   return (
-    <section className="py-16 sm:py-24">
-      <Container>
-        <div
-          data-spotlight="ink"
-          className="on-ink relative isolate overflow-clip rounded-[2rem] bg-ink px-6 py-14 text-center text-white sm:px-12 sm:py-20"
-        >
-          <Aurora tone="ink" />
-          <div className="grain pointer-events-none absolute inset-0" aria-hidden="true" data-decor="" />
-          <GrowthLine mode="scroll" className="pointer-events-none absolute -right-8 bottom-0 h-[115%] w-auto text-white/10" />
-          <BorderBeam mode="scroll" tone="white" />
-          <div className="relative">
-            <h2 className="reveal-heading mx-auto max-w-2xl text-3xl font-extrabold leading-tight tracking-tight [text-wrap:balance] sm:text-5xl" style={stagger(0)}>
-              {title}
-            </h2>
-            <p className="reveal mx-auto mt-5 max-w-xl text-lg text-white/75 [text-wrap:pretty]" style={stagger(1)}>
-              {body}
-            </p>
-            <div className="reveal mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap" style={stagger(2)}>
-              <CwsButton campaign={campaign} content="end-cta" since={since} size="lg" data-magnetic="6">
-                Add to Chrome, free
-              </CwsButton>
-              {signup ? (
-                <LinkButton href="/signup" variant="white" size="lg">
-                  Create free account
-                </LinkButton>
-              ) : null}
-            </div>
-            <EdgeNote since={since} tone="ink" className="mt-4 justify-center" />
-          </div>
+    <section className="sec overflow-clip">
+      <div className="lap">
+        <h2 className="mx-auto max-w-2xl text-section font-extrabold sm:text-[2.75rem] sm:leading-[1.08]">{title}</h2>
+        <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-text-2">{body}</p>
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
+          <CwsButton campaign={campaign} content="end-cta" since={since} size="lg">
+            Add to Chrome, free
+          </CwsButton>
+          {signup ? (
+            <LinkButton href="/signup" variant="secondary" size="lg">
+              Create free account
+            </LinkButton>
+          ) : null}
         </div>
-      </Container>
+        <EdgeNote since={since} className="mt-4 justify-center" />
+      </div>
     </section>
   );
 }

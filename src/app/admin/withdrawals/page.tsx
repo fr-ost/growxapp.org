@@ -134,9 +134,9 @@ function WithdrawalList({ list, status, page, link, viewerId }: { list: AdminWit
       )}
       {pages > 1 ? (
         <nav aria-label="Pages" className="flex items-center justify-between text-sm">
-          {page > 1 ? <Link href={link({ page: page - 1 })} className="font-semibold text-accent-ink hover:underline">← Newer</Link> : <span />}
+          {page > 1 ? <Link href={link({ page: page - 1 })} className="text-link">← Newer</Link> : <span />}
           <span className="text-muted">Page {page} of {pages}</span>
-          {page < pages ? <Link href={link({ page: page + 1 })} className="font-semibold text-accent-ink hover:underline">Older →</Link> : <span />}
+          {page < pages ? <Link href={link({ page: page + 1 })} className="text-link">Older →</Link> : <span />}
         </nav>
       ) : null}
       <p className="text-xs text-muted">

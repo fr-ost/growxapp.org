@@ -1,8 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BorderBeam } from "@/components/motion/border-beam";
-import { stagger } from "@/components/motion/stagger";
 import { CopyGlyph, copyButtonClass, entryClass } from "@/components/tools/ui";
 import { MAX_THREAD_PARTS, POST_LIMIT, splitThread, weightedLength } from "@/lib/tweet-text";
 
@@ -36,13 +34,12 @@ export function ThreadMaker() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <div className="group relative rounded-3xl bg-white p-5 shadow-float ring-1 ring-hairline sm:p-7">
-        <BorderBeam mode="focus" />
+      <div className="rounded-3xl border border-hairline-strong bg-white p-5 sm:p-7">
         <div className="flex items-center justify-between gap-3">
           <label htmlFor="tm-text" className="text-sm font-bold">
             Your long text
           </label>
-          <button type="button" onClick={() => setText(SAMPLE)} className="link-draw text-sm font-semibold text-accent-ink">
+          <button type="button" onClick={() => setText(SAMPLE)} className="text-sm font-semibold text-accent-ink">
             Try an example
           </button>
         </div>
@@ -60,13 +57,13 @@ export function ThreadMaker() {
             Number the posts (1/n)
           </label>
           <span className="tabular-nums text-muted">
-            {weightedLength(text).toLocaleString("en")} characters · up to {MAX_THREAD_PARTS} posts
+            {weightedLength(text).toLocaleString("en")} characters, up to {MAX_THREAD_PARTS} posts
           </span>
         </div>
       </div>
-      <div className="rounded-3xl border border-hairline bg-surface-2 p-5 sm:p-7">
+      <div className="rounded-3xl bg-tint p-5 sm:p-7">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-sm font-bold">
+          <h2 className="font-sans text-sm font-bold tracking-normal">
             Your thread <span className="font-semibold tabular-nums text-muted">({parts.length} {parts.length === 1 ? "post" : "posts"})</span>
           </h2>
           <button
@@ -81,11 +78,11 @@ export function ThreadMaker() {
         {parts.length ? (
           <ol className="mt-4 space-y-3" aria-live="polite">
             {parts.map((p, i) => (
-              <li key={i} className={`rounded-2xl border border-hairline bg-white p-4 shadow-[var(--shadow-hair)] ${entryClass}`} style={stagger(Math.min(i, 6))}>
+              <li key={i} className={`rounded-2xl border border-hairline bg-white p-4 ${entryClass}`}>
                 <p className="whitespace-pre-wrap text-[0.95rem] leading-relaxed">{p}</p>
                 <div className="mt-3 flex items-center justify-between text-xs">
                   <span className="font-semibold tabular-nums text-muted">
-                    Post {i + 1} · {weightedLength(p)} / {POST_LIMIT}
+                    Post {i + 1}: {weightedLength(p)} / {POST_LIMIT}
                   </span>
                   <button type="button" onClick={() => copy(p, i)} className="inline-flex items-center gap-1 rounded-full font-semibold text-accent-ink hover:underline active:scale-[.97] motion-ok:transition-[scale] motion-ok:duration-[120ms]">
                     <CopyGlyph copied={copied === i} size={13} /> {copied === i ? "Copied" : "Copy"}

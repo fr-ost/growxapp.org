@@ -198,11 +198,11 @@ export function Withdraw({
         </p>
         <dl className="space-y-2 text-sm">
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-muted">Network</dt>
+            <dt className="text-sm text-muted">Network</dt>
             <dd className="mt-0.5 font-semibold">{label}</dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-muted">Address</dt>
+            <dt className="text-sm text-muted">Address</dt>
             <dd className="mt-0.5 break-all font-mono text-sm font-semibold">{confirm.display}</dd>
           </div>
         </dl>

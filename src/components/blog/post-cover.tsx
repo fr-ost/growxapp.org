@@ -9,7 +9,6 @@ export interface PostCoverData {
 /**
  * A post's cover illustration: one small SVG file that fills the frame at any shape. Loaded lazily, so a page listing
  * many posts stays light; `eager` is for a cover at the top of its page, which the browser should fetch right away.
- * With a fine pointer, hovering the parent `.group` zooms the picture a little.
  */
 export function PostCover({ cover, className = "aspect-[16/7]", eager = false }: { cover: PostCoverData; className?: string; eager?: boolean }) {
   return (
@@ -23,7 +22,7 @@ export function PostCover({ cover, className = "aspect-[16/7]", eager = false }:
         loading={eager ? "eager" : "lazy"}
         fetchPriority={eager ? "high" : undefined}
         decoding="async"
-        className="absolute inset-0 size-full fx:transition-[scale] fx:duration-[var(--dur-3)] fx:ease-glide fx:group-hover:scale-[1.04]"
+        className="absolute inset-0 size-full"
       />
     </div>
   );

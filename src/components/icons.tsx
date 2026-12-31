@@ -2,7 +2,7 @@ import type { SVGProps } from "react";
 
 type IconProps = SVGProps<SVGSVGElement> & { size?: number };
 
-/** Paths of the icons drawn most often (arrow, check, star, Chrome, clock): drawn once in IconSprite, then referenced. */
+/** Paths of the icons drawn most often (check, star, Chrome, clock): drawn once in IconSprite, then referenced. */
 const SPRITE: Record<string, React.ReactNode> = {};
 
 /**
@@ -20,7 +20,6 @@ function make(paths: React.ReactNode, sprite?: string) {
   };
 }
 
-export const IconZap = make(<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />);
 export const IconTarget = make(
   <>
     <circle cx="12" cy="12" r="10" />
@@ -46,12 +45,6 @@ export const IconChart = make(
     <path d="m7 15 4-4 3 3 5-6" />
   </>,
 );
-export const IconSparkles = make(
-  <>
-    <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" />
-    <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />
-  </>,
-);
 export const IconLock = make(
   <>
     <rect x="4" y="11" width="16" height="10" rx="2" />
@@ -67,7 +60,6 @@ export const IconClock = make(
 );
 export const IconCheck = make(<path d="M20 6 9 17l-5-5" />, "check");
 export const IconX = make(<path d="M18 6 6 18M6 6l12 12" />);
-export const IconArrowRight = make(<path d="M5 12h14m-6-6 6 6-6 6" />, "arrow");
 export const IconMail = make(
   <>
     <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -104,8 +96,6 @@ export const IconSearch = make(
     <path d="m20 20-3.5-3.5" />
   </>,
 );
-export const IconActivity = make(<path d="M22 12h-4l-3 9L9 3l-3 9H2" />);
-export const IconFilter = make(<path d="M22 3H2l8 9.5V19l4 2v-8.5z" />);
 export const IconList = make(
   <>
     <path d="M9 6h11M9 12h11M9 18h11" />
@@ -144,19 +134,6 @@ export const IconEdge = make(
     <path d="M11 17c-2 0-3-1.2-3-3s1.4-3 3.5-3" />
   </>,
 );
-export const IconHand = make(
-  <>
-    <path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8" />
-    <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
-  </>,
-);
-export const IconMoon = make(<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" />);
-export const IconKeyboard = make(
-  <>
-    <rect x="2" y="5" width="20" height="14" rx="2" />
-    <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h.01M12 13h.01M16 13h.01M7 16h10" />
-  </>,
-);
 export const IconLayout = make(
   <>
     <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -182,12 +159,6 @@ export const IconAt = make(
   </>,
 );
 
-export const IconPen = make(
-  <>
-    <path d="M12 20h9" />
-    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-  </>,
-);
 export const IconWand = make(
   <>
     <path d="m15 4-1 1" />
@@ -231,20 +202,6 @@ export const IconEye = make(
     <circle cx="12" cy="12" r="3" />
   </>,
 );
-export const IconRepeat = make(
-  <>
-    <path d="m17 2 4 4-4 4" />
-    <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
-    <path d="m7 22-4-4 4-4" />
-    <path d="M21 13v1a4 4 0 0 1-4 4H3" />
-  </>,
-);
-export const IconBell = make(
-  <>
-    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-  </>,
-);
 export const IconBookmark = make(<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z" />);
 export const IconLayers = make(
   <>
@@ -253,44 +210,12 @@ export const IconLayers = make(
     <path d="m2 12 10 5 10-5" />
   </>,
 );
-export const IconPalette = make(
-  <>
-    <circle cx="13.5" cy="6.5" r="1" />
-    <circle cx="17.5" cy="10.5" r="1" />
-    <circle cx="8.5" cy="7.5" r="1" />
-    <circle cx="6.5" cy="12.5" r="1" />
-    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.55C21.97 6.01 17.46 2 12 2Z" />
-  </>,
-);
-export const IconCloud = make(<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />);
-export const IconTrending = make(
-  <>
-    <path d="m22 7-8.5 8.5-5-5L2 17" />
-    <path d="M16 7h6v6" />
-  </>,
-);
-export const IconHeart = make(<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />);
-export const IconBook = make(
-  <>
-    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-  </>,
-);
-export const IconPlay = make(<polygon points="6 3 20 12 6 21 6 3" />);
 export const IconCopy = make(
   <>
     <rect x="9" y="9" width="13" height="13" rx="2" />
     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
   </>,
 );
-export const IconHash = make(
-  <>
-    <path d="M4 9h16" />
-    <path d="M4 15h16" />
-    <path d="M10 3 8 21" />
-    <path d="M16 3l-2 18" />
-  </>,
-);
-export const IconTool = make(<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />);
 
 /** The shared icon sprite, once per page (root layout). Its <symbol>s carry no styles: the `ic` class on each icon does. */
 export function IconSprite() {

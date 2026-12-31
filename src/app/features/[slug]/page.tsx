@@ -4,19 +4,13 @@ import { formatPostDate } from "@/components/blog";
 import { postSummary } from "@/components/blog/post-summary";
 import { FeatureBody, type FeatureBodyData } from "@/components/features/feature-body";
 import { notFound } from "next/navigation";
-import { FeatureIcon } from "@/components/feature-icon";
 import { JsonLd, abs, breadcrumbLd, faqLd, softwareLdFor, webPageLd } from "@/components/json-ld";
 import { Screenshot } from "@/components/marketing/screenshot";
-import { Backdrop } from "@/components/motion/backdrop";
-import { FEATURE_DEMO } from "@/components/motion/demos/demo-map";
-import { LazyDemo } from "@/components/motion/demos/lazy-demo";
-import { Stage3D } from "@/components/motion/stage";
-import { stagger } from "@/components/motion/stagger";
 import { RichText } from "@/components/rich-text";
 import { CwsButton } from "@/components/cws-link";
 import { EdgeNote } from "@/components/edge-note";
 import { LinkButton } from "@/components/ui/button";
-import { Container, Eyebrow } from "@/components/ui/primitives";
+import { Container } from "@/components/ui/primitives";
 import { toolNav } from "@/config/nav";
 import { TRIAL_DAYS, getTier } from "@/config/pricing";
 import { getFeaturePage } from "@/content/feature-pages";
@@ -27,7 +21,7 @@ import { MANUAL_COMPARISONS, SAFETY } from "@/content/feature-extras";
 import { useCases } from "@/content/use-cases";
 import { lastModifiedFor } from "@/app/sitemap";
 import { pageMetadata } from "@/lib/seo";
-import { TrustStrip } from "@/components/trust-strip";
+import { FEATURE_FACTS, TrustStrip } from "@/components/trust-strip";
 
 export const dynamicParams = false;
 
@@ -49,7 +43,6 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
   // safety block and skip the by-hand table and the plan cards.
   const job = found.kind === "job" ? found.page : null;
   const parent = job ? getFeaturePage(job.parent) : undefined;
-  const demoSlug = found.kind === "feature" ? found.page.slug : found.page.parent;
   const posts = page.relatedPosts.map((s) => getPost(s)).filter((p): p is NonNullable<typeof p> => !!p).slice(0, 3);
   const related = (job ? [job.parent, ...job.related.filter((s) => s !== job.parent)] : found.page.related)
     .map((s) => landingCard(s))
@@ -109,75 +102,41 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
         ]}
       />
 
-      {/* HERO */}
-      <section className="relative overflow-clip border-b border-hairline">
-        <Backdrop variant="page" beams={1} />
-        <Container className="relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
-          <div className="min-w-0">
-            <nav aria-label="Breadcrumb" className="hero-settle text-sm text-muted" style={stagger(0)}>
-              <IntentLink href="/features" className="link-draw hover:text-text">Features</IntentLink> <span aria-hidden="true">/</span>{" "}
+      <section className="track-edge track-straight">
+        <Container className="grid items-center gap-x-14 gap-y-10 py-10 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div>
+            <nav aria-label="Breadcrumb" className="text-[0.9375rem] text-muted">
+              <IntentLink href="/features" className="hover:text-accent-ink">Features</IntentLink> <span aria-hidden="true">/</span>{" "}
               {parent ? (
                 <>
-                  <IntentLink href={`/features/${parent.slug}`} className="link-draw hover:text-text">{parent.nav}</IntentLink> <span aria-hidden="true">/</span>{" "}
+                  <IntentLink href={`/features/${parent.slug}`} className="hover:text-accent-ink">{parent.nav}</IntentLink> <span aria-hidden="true">/</span>{" "}
                 </>
               ) : null}
               {page.nav}
             </nav>
-            <div className="hero-settle mt-5 flex items-center gap-3" style={stagger(1)}>
-              <span className="bg-brand-deep flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-[var(--shadow-red)]">
-                <FeatureIcon name={page.icon} size={22} />
-              </span>
-              <Eyebrow>{page.eyebrow}</Eyebrow>
-            </div>
-            <h1 className="hero-settle mt-5 text-page font-extrabold [text-wrap:balance] lg:text-[3.4rem]" style={stagger(2)}>
-              {page.h1}
-            </h1>
-            <p className="hero-settle mt-5 max-w-xl text-lg leading-relaxed text-text-2 [text-wrap:pretty]" style={stagger(3)}>
+            <h1 className="mt-4 text-page font-extrabold">{page.h1}</h1>
+            <p className="mt-5 text-lg leading-relaxed text-text-2">
               <RichText text={page.lead} />
             </p>
-            <div className="hero-settle mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={stagger(4)}>
-              <CwsButton campaign={`feature-${page.slug}`} content="hero" since={page.since} size="lg" data-magnetic="6">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <CwsButton campaign={`feature-${page.slug}`} content="hero" since={page.since} size="lg">
                 Add to Chrome, free
               </CwsButton>
               <LinkButton href="/signup" variant="secondary" size="lg">
                 Try Premium free for {TRIAL_DAYS} days
               </LinkButton>
             </div>
-            <EdgeNote since={page.since} newer={page.newer} className="hero-settle mt-4" />
-            <TrustStrip variant="feature" campaign={`feature-${page.slug}`} className="hero-settle mt-5" style={stagger(5)} />
-            {updated || parent ? (
-              <p className="hero-settle mt-3 text-sm text-muted" style={stagger(6)}>
-                {updated ? (
-                  <>
-                    Last updated <time dateTime={updated}>{formatPostDate(updated)}</time>
-                  </>
-                ) : null}
-                {updated && parent ? <span aria-hidden="true"> · </span> : null}
-                {parent ? (
-                  <>
-                    Part of{" "}
-                    <IntentLink href={`/features/${parent.slug}`} className="font-semibold text-accent-ink underline-offset-4 hover:underline">
-                      {parent.nav}
-                    </IntentLink>
-                  </>
-                ) : null}
+            <EdgeNote since={page.since} newer={page.newer} className="mt-4" />
+            <TrustStrip campaign={`feature-${page.slug}`} facts={FEATURE_FACTS} className="mt-5" />
+            {updated ? (
+              <p className="mt-3 text-sm text-muted">
+                Last updated <time dateTime={updated}>{formatPostDate(updated)}</time>
               </p>
             ) : null}
           </div>
-          <div className="min-w-0">
-            <Stage3D
-              variant="side"
-              className="lg:pb-10"
-              caption={<span className="block lg:text-right">Screenshot shows demo data.</span>}
-            >
-              <Screenshot src={page.image.src} alt={page.image.alt} priority sizes="(min-width: 1024px) 600px, 100vw" />
-              {/* The demo is decorative extra on large screens only; it loads in the browser (no HTML, no RSC payload). */}
-              {FEATURE_DEMO[demoSlug] ? (
-                <div className="absolute -bottom-8 -left-6 z-10 hidden w-[19rem] lg:block">
-                  <LazyDemo name={FEATURE_DEMO[demoSlug]} size="sm" minWidth={1024} reserve={false} />
-                </div>
-              ) : null}
-            </Stage3D>
+          <div>
+            <Screenshot edge src={page.image.src} alt={page.image.alt} priority sizes="(min-width: 1024px) 50vw, 38rem" />
+            <p className="mt-3 text-sm text-muted">Screenshot shows demo data.</p>
           </div>
         </Container>
       </section>

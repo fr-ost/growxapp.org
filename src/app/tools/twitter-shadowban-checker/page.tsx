@@ -48,7 +48,7 @@ export default function Page() {
     <ToolPage
       path={PATH}
       name="Twitter shadowban checker"
-      title={<>Free Twitter <span className="text-gradient">shadowban checker</span></>}
+      title="Free Twitter shadowban checker"
       lead="This free Twitter shadowban checker tests whether X is hiding your account. Enter your username below to check for a search ban, a search suggestion ban and hidden replies in a few minutes. No login is required, there is no sign-up and nothing to install."
       tool={<ShadowbanChecker />}
       faqs={faqs}
@@ -69,7 +69,7 @@ export default function Page() {
         },
       ]}
     >
-      <h2 id="how-it-works" className="h-rule">How this free Twitter shadowban test works</h2>
+      <h2 id="how-it-works">How this free Twitter shadowban test works</h2>
       <p>
         X only shows search results, search suggestions and most replies to people who are signed in. A website can&apos;t see them without signing
         in to X itself, and we don&apos;t think you should hand your login to anyone. So instead of asking for it, this checker builds the five checks
@@ -87,7 +87,7 @@ export default function Page() {
         tell you what everyone else sees.
       </p>
 
-      <h2 className="h-rule">What is a shadowban on X?</h2>
+      <h2>What is a shadowban on X?</h2>
       <p>
         A <strong>Twitter shadowban</strong> is the feeling that X is hiding you without saying so. X doesn&apos;t use the word, but it has described
         limiting the visibility of some accounts and posts, sometimes called visibility filtering. The limits people call a shadowban are:
@@ -103,7 +103,7 @@ export default function Page() {
         with the free <Link href="/tools/twitter-engagement-rate-calculator">engagement rate calculator</Link> before blaming a shadowban.
       </p>
 
-      <h2 className="h-rule">What usually causes it</h2>
+      <h2>What usually causes it</h2>
       <p>X acts on patterns its spam and platform manipulation rules describe. The most common ones:</p>
       <ul>
         <li>Following many accounts quickly and unfollowing them soon after.</li>
@@ -113,7 +113,7 @@ export default function Page() {
         <li>Many reports or blocks in a short time.</li>
       </ul>
 
-      <h2 className="h-rule">How to fix a shadowban</h2>
+      <h2>How to fix a shadowban</h2>
       <ul>
         <li><strong>Pause automation</strong> and bulk actions for a few days, whatever tool you use.</li>
         <li><strong>Stop the pattern</strong>: no follow and unfollow churn, mass tagging or copy-and-paste replies.</li>
@@ -125,7 +125,7 @@ export default function Page() {
         Our full guide explains each step: <Link href="/blog/twitter-shadowban">Twitter shadowban: how to check and fix it</Link>.
       </p>
 
-      <h2 className="h-rule">Grow without tripping limits</h2>
+      <h2>Grow without tripping limits</h2>
       <p>
         If you use a growth tool, how it behaves when X pushes back matters more than its top speed. GrowX&apos;s{" "}
         <Link href="/features/twitter-auto-follow">smart auto follow</Link> works one account at a time with random delays, breaks, hourly and daily

@@ -1,11 +1,11 @@
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
-import { IconCalendar, IconChart, IconCheck, IconSparkles, IconTarget } from "@/components/icons";
+import { IconCheck } from "@/components/icons";
 import { Screenshot } from "@/components/marketing/screenshot";
 import { CwsButton } from "@/components/cws-link";
 import { PhoneHandoff } from "@/components/phone-handoff";
 import { TrustStrip } from "@/components/trust-strip";
-import { Container, IconBubble, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
+import { Container, Eyebrow, Section, SectionHeading } from "@/components/ui/primitives";
 import { AD_LANDING_PATH } from "@/config/nav";
 import { TRIAL_DAYS } from "@/config/pricing";
 import { EXTENSION_KIND, SOFTWARE_REQUIREMENTS } from "@/config/site-facts";
@@ -22,10 +22,10 @@ export const metadata = pageMetadata({
 });
 
 const jobs = [
-  { icon: IconCalendar, title: "Schedule posts and threads", text: "Write when you have time and queue posts for your best hours. The free plan holds 10 waiting posts." },
-  { icon: IconSparkles, title: "Write with AI", text: `Draft posts, hooks and threads in your own voice with GrowX AI. Part of Premium, free to try for ${TRIAL_DAYS} days.` },
-  { icon: IconChart, title: "See what works", text: "Who followed back, who unfollowed you, and which posts did best, in one dashboard." },
-  { icon: IconTarget, title: "Follow people in your niche", text: "Name a few accounts your audience follows. GrowX follows people from there one at a time, at a careful pace you choose." },
+  { title: "Schedule posts and threads", text: "Write when you have time and queue posts for your best hours. The free plan holds 10 waiting posts." },
+  { title: "Write with AI", text: `Draft posts, hooks and threads in your own voice with GrowX AI. Part of Premium, free to try for ${TRIAL_DAYS} days.` },
+  { title: "See what works", text: "Who followed back, who unfollowed you, and which posts did best, in one dashboard." },
+  { title: "Follow people in your niche", text: "Name a few accounts your audience follows. GrowX follows people from there one at a time, at a careful pace you choose." },
 ];
 
 const steps = [
@@ -39,64 +39,64 @@ const QUESTIONS = ["Is GrowX free?", "Do I need to give GrowX my X password?", "
 export default function GetPage() {
   return (
     <>
-      <PageHero
-        eyebrow={`Free ${EXTENSION_KIND} for X (Twitter)`}
-        title="Grow your X account without doing it all by hand"
-        actions={
-          <div className="flex flex-col justify-center gap-3 pointer-coarse:hidden sm:flex-row">
-            <CwsButton campaign="get" content="hero" size="lg" data-magnetic="6">
-              Add to Chrome, it&apos;s free
-            </CwsButton>
+      <section className="track-edge track-straight">
+        <Container className="grid items-center gap-x-14 gap-y-10 py-10 sm:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+          <div>
+            <Eyebrow>{`Free ${EXTENSION_KIND} for X (Twitter)`}</Eyebrow>
+            <h1 className="text-page font-extrabold">Grow your X account without doing it all by hand</h1>
+            <p className="mt-5 text-lg leading-relaxed text-text-2">
+              Schedule posts and threads, write with AI, see what works and follow people in your niche at a careful pace. All from one extension in your own browser.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 pointer-coarse:hidden sm:flex-row">
+              <CwsButton campaign="get" content="hero" size="lg">
+                Add to Chrome, it&apos;s free
+              </CwsButton>
+            </div>
+            <PhoneHandoff className="mt-8" />
+            <TrustStrip campaign="get" className="mt-6" />
+            <ul className="mt-5 space-y-2 font-medium text-text-2">
+              {["Free plan forever", `${TRIAL_DAYS}-day Premium trial, no credit card`, "Never asks for your X password"].map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <IconCheck size={18} className="shrink-0 text-accent" /> {t}
+                </li>
+              ))}
+            </ul>
           </div>
-        }
-      >
-        <p>Schedule posts and threads, write with AI, see what works and follow people in your niche at a careful pace. All from one extension in your own browser.</p>
-      </PageHero>
+          <div>
+            <Screenshot
+              edge
+              src="/screens/overview-280.webp"
+              alt="The GrowX dashboard: Growth Score 91, 42 of 100 follows done today, today's goals and the posts that go out next (demo data)"
+              priority
+              sizes="(min-width: 1024px) 56vw, 38rem"
+            />
+            <p className="mt-3 text-sm text-muted">Screenshot shows demo data.</p>
+          </div>
+        </Container>
+      </section>
 
-      <Section className="pt-8 sm:pt-10">
+      <Section>
         <Container>
-          <PhoneHandoff className="mb-8" />
-          <TrustStrip campaign="get" className="flex justify-center text-center" />
-          <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-text-2">
-            {["Free plan forever", `${TRIAL_DAYS}-day Premium trial, no credit card`, "Never asks for your X password"].map((t) => (
-              <li key={t} className="flex items-center gap-1.5">
-                <IconCheck size={16} className="text-accent" /> {t}
-              </li>
-            ))}
-          </ul>
-          <Screenshot
-            className="mx-auto mt-10 max-w-5xl"
-            src="/screens/overview-251.webp"
-            alt="GrowX dashboard: today's follows and goals, posts up next on X and this week's numbers (demo data)"
-            priority
-            sizes="(min-width: 1280px) 1024px, 100vw"
-          />
-          <p className="mt-3 text-center text-xs text-muted">Screenshot shows demo data.</p>
-          <ul className="mt-14 grid gap-5 md:grid-cols-2">
+          <ul className="grid gap-x-16 gap-y-10 md:grid-cols-2">
             {jobs.map((j) => (
-              <li key={j.title} className="rounded-3xl border border-hairline bg-white p-7 shadow-[var(--shadow-hair)]">
-                <IconBubble>
-                  <j.icon size={20} />
-                </IconBubble>
-                <h2 className="mt-5 text-lg font-bold">{j.title}</h2>
-                <p className="mt-2 leading-relaxed text-text-2">{j.text}</p>
+              <li key={j.title} className="border-t-[3px] border-accent pt-5">
+                <h2 className="text-2xl font-extrabold">{j.title}</h2>
+                <p className="mt-2.5 text-[1.0625rem] leading-relaxed text-text-2">{j.text}</p>
               </li>
             ))}
           </ul>
         </Container>
       </Section>
 
-      <Section className="bg-surface-2">
-        <Container className="max-w-3xl">
-          <SectionHeading title="Running in about five minutes" center />
-          <ol className="mt-10 space-y-4">
+      <Section className="bg-tint">
+        <Container>
+          <SectionHeading title="Running in about five minutes" />
+          <ol className="steps steps-row mt-12">
             {steps.map((s, i) => (
-              <li key={s.title} className="flex gap-4 rounded-3xl border border-hairline bg-white p-5 shadow-hair">
-                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink font-mono text-sm font-bold text-white">{i + 1}</span>
-                <span>
-                  <span className="block font-bold">{s.title}</span>
-                  <span className="mt-1 block text-text-2">{s.text}</span>
-                </span>
+              <li key={s.title}>
+                <span aria-hidden="true">{i + 1}</span>
+                <h3 className="text-xl font-bold">{s.title}</h3>
+                <p className="mt-2 leading-relaxed text-text-2">{s.text}</p>
               </li>
             ))}
           </ol>
@@ -104,11 +104,9 @@ export default function GetPage() {
       </Section>
 
       <Section>
-        <Container className="max-w-3xl">
-          <SectionHeading title="Before you install" center />
-          <div className="mt-10">
-            <Faq items={faqs.filter((f) => QUESTIONS.includes(f.q))} />
-          </div>
+        <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <SectionHeading title="Before you install" />
+          <Faq items={faqs.filter((f) => QUESTIONS.includes(f.q))} />
         </Container>
       </Section>
 

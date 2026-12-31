@@ -9,6 +9,6 @@ export default function Image() {
     kicker: "Features",
     title: "Every tool you need to grow on X",
     subtitle: "One Chrome extension: follow, post, engage, measure and clean up.",
-    chips: ["Smart auto follow", "Post scheduler", "GrowX AI writer", "Analytics", "Unfollower tracker"],
+    chips: ["Smart auto follow", "Post scheduler", "GrowX AI writer", "Analytics"],
   });
 }

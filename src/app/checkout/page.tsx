@@ -46,7 +46,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
 
   return (
     <AppShell email={user.email}>
-      <div className="animate-fade-up">
+      <div>
         <h1 className="text-3xl font-extrabold tracking-tight">Checkout</h1>
         <p className="mt-1 text-text-2">{showCard ? "Review your order, then pay by card or with crypto." : "Review your order, then pay on the secure NOWPayments invoice page."}</p>
       </div>
@@ -116,7 +116,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
             {showCard ? "By card, Premium activates as soon as Freemius confirms the payment. " : ""}With crypto, Premium activates automatically once the payment is confirmed on the network; network fees are paid by you. See the{" "}
             <a href="/refund-policy" className="font-semibold text-accent underline">refund policy</a>.
           </p>
-          <LinkButton href="/pricing" variant="ghost" size="sm">← Back to pricing</LinkButton>
+          <LinkButton href="/pricing" variant="ghost" size="sm">Back to pricing</LinkButton>
         </div>
       </Panel>
     </AppShell>

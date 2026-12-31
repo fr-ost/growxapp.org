@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { AppShell, Panel } from "@/components/app-shell";
-import { IconCopy, IconDollar, IconSend, IconUsers } from "@/components/icons";
+import { IconDollar, IconSend } from "@/components/icons";
 import { lateEntryLine } from "@/components/referrals/format";
 import { LateEntryBox } from "@/components/referrals/late-entry";
 import { BalancePanel, REFERRAL_LOAD_ERROR, ReferFriends } from "@/components/referrals/panels";
 import { LinkButton } from "@/components/ui/button";
-import { Card, Container, Notice, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
+import { Container, Notice, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { Faq } from "@/components/home/faq";
 import { JsonLd, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
 import { faqGroups } from "@/content/faq";
@@ -64,7 +64,7 @@ export default async function EarnPage() {
 
   return (
     <AppShell email={user.email} admin={admin} active="/earn">
-      <section className="animate-fade-up">
+      <section>
         <p className="text-sm font-semibold text-muted">Earn</p>
         <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight">Affiliate program</h1>
         <p className="mt-2 max-w-2xl text-text-2">
@@ -95,17 +95,14 @@ export default async function EarnPage() {
 
 const steps = [
   {
-    icon: <IconCopy size={20} />,
     title: "Get your link",
     body: "Create a free GrowX account. Your own link and code are on this page right away. There is nothing to apply for.",
   },
   {
-    icon: <IconSend size={20} />,
     title: "Share it",
     body: "Put it in a post, a video, a newsletter or a message, and say that you earn a commission. Nothing is posted until you post it.",
   },
   {
-    icon: <IconDollar size={20} />,
     title: `Earn ${pct}%`,
     body: `When someone signs up with your link and buys, you earn ${pct}% of every payment they make in their first ${REFERRAL.commissionMonths} months.`,
   },
@@ -164,99 +161,82 @@ function EarnIntro() {
 
       <Section>
         <Container>
-          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {facts.map(([k, v]) => (
-              <Card key={k}>
-                <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{k}</dt>
-                <dd className="mt-1 text-xl font-bold">{v}</dd>
-              </Card>
+          <SectionHeading title="Three steps" />
+          <ol className="steps steps-row mt-12">
+            {steps.map((s, i) => (
+              <li key={s.title}>
+                <span aria-hidden="true">{i + 1}</span>
+                <h3 className="text-xl font-bold">{s.title}</h3>
+                <p className="mt-2 leading-relaxed text-text-2">{s.body}</p>
+              </li>
             ))}
-          </dl>
+          </ol>
+        </Container>
+      </Section>
 
-          <div className="mt-14">
-            <SectionHeading eyebrow="How it works" title="Three steps" center />
-            <ol className="mt-8 grid gap-4 md:grid-cols-3">
-              {steps.map((s, i) => (
-                <li key={s.title}>
-                  <Card className="h-full">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent-ink">{s.icon}</span>
-                    <h3 className="mt-4 font-display text-lg font-extrabold">
-                      {i + 1}. {s.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-text-2">{s.body}</p>
-                  </Card>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <section aria-labelledby="earn-amounts" className="mx-auto mt-14 max-w-3xl">
-            <h2 id="earn-amounts" className="text-center font-display text-2xl font-extrabold tracking-tight">
+      <Section className="on-ink bg-ink text-white">
+        <Container className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <section aria-labelledby="earn-amounts">
+            <h2 id="earn-amounts" className="text-section font-extrabold">
               What one sale earns you
             </h2>
-            <div className="mt-6 overflow-hidden rounded-2xl border border-hairline bg-white shadow-hair">
-              <table className="w-full border-separate border-spacing-0 text-left text-sm" data-testid="earn-amounts">
-                <caption className="sr-only">What a customer pays for each GrowX plan and the commission you earn</caption>
-                <thead>
-                  <tr className="[&>th]:border-b [&>th]:border-hairline-strong [&>th]:px-4 [&>th]:py-3 [&>th]:font-bold sm:[&>th]:px-5">
-                    <th scope="col">Plan</th>
-                    <th scope="col">They pay</th>
-                    <th scope="col">You earn</th>
-                  </tr>
-                </thead>
-                <tbody className="[&_td]:px-4 [&_td]:py-3 [&_th]:px-4 [&_th]:py-3 sm:[&_td]:px-5 sm:[&_th]:px-5 [&_tr+tr>*]:border-t [&_tr+tr>*]:border-hairline [&_td]:align-top [&_th]:align-top">
-                  {earnings.map((e) => (
-                    <tr key={e.name}>
-                      <th scope="row" className="font-semibold">{e.name}</th>
-                      <td className="tabular-nums text-text-2">{formatUsd(e.paid)}</td>
-                      <td className="tabular-nums">
-                        <strong>{formatUsd(commissionCents(e.paid))}</strong> <span className="text-muted">{e.when}</span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-3 text-center text-sm text-muted">{pct}% of the price before tax, rounded down to the cent. Extra X account slots count too.</p>
+            <dl className="mt-7 divide-y divide-white/20 border-y border-white/20">
+              {facts.map(([k, v]) => (
+                <div key={k} className="flex items-baseline justify-between gap-6 py-3.5">
+                  <dt className="text-white/80">{k}</dt>
+                  <dd className="text-right text-lg font-bold">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </section>
-
-          <div className="mt-14 grid gap-4 md:grid-cols-2">
-            <Card>
-              <h2 className="flex items-center gap-2 font-display text-lg font-extrabold">
-                <IconUsers size={18} className="text-accent" /> Who counts
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-text-2">
-                Everyone who creates a new GrowX account with your link or code. If the first X account they link was already used with GrowX, they do not count and the commission is
-                taken back.
-              </p>
-            </Card>
-            <Card>
-              <h2 className="flex items-center gap-2 font-display text-lg font-extrabold">
-                <IconDollar size={18} className="text-accent" /> Your balance
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-text-2">
-                Commission stays pending for {REFERRAL.pendingDays} days, then becomes available. Withdraw it from {formatUsd(REFERRAL.minWithdrawalCents)} in{" "}
-                {PAYOUT_NETWORKS.map((n) => n.label).join(", ")}, or use it to buy Premium. We pay the network fee.
-              </p>
-            </Card>
+          <div>
+            <table className="lanes-table [&_tbody_:is(th,td)]:h-[4.5rem]" data-testid="earn-amounts">
+              <caption className="sr-only">What a customer pays for each GrowX plan and the commission you earn</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Plan</th>
+                  <th scope="col">They pay</th>
+                  <th scope="col">You earn</th>
+                </tr>
+              </thead>
+              <tbody>
+                {earnings.map((e) => (
+                  <tr key={e.name}>
+                    <th scope="row">{e.name}</th>
+                    <td>{formatUsd(e.paid)}</td>
+                    <td>
+                      <strong className="text-xl font-extrabold sm:text-2xl">{formatUsd(commissionCents(e.paid))}</strong>{" "}
+                      <span className="block text-[0.8125rem] font-medium leading-tight sm:text-sm">{e.when}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-4 text-white/80">{pct}% of the price before tax, rounded down to the cent. Extra X account slots count too.</p>
           </div>
+        </Container>
+      </Section>
 
-          <div className="mx-auto mt-14 max-w-[68ch] space-y-10 text-[1.05rem] leading-8 text-text-2">
-            <section aria-labelledby="earn-what">
-              <h2 id="earn-what" className="font-display text-2xl font-extrabold text-text">What the GrowX affiliate program is</h2>
-              <p className="mt-3">
+      <Section>
+        <Container className="split-list">
+          <section aria-labelledby="earn-what" className="split">
+            <h2 id="earn-what" className="dd-h2">What the GrowX affiliate program is</h2>
+            <div className="dd-body">
+              <p>
                 GrowX is a Chrome extension that helps you grow an X (Twitter) account. The affiliate program pays you a commission when people you bring to GrowX buy something.
                 Every GrowX account, free or paid, gets its own link and code on this page as soon as you sign up. There is nothing to apply for and no minimum number of followers.
               </p>
-              <p className="mt-3">
+              <p>
                 It is built for people who already use GrowX and talk about growing on X: creators, founders, coaches and anyone who gets asked which tools they use. You share the
                 link where it fits, for example in a post, a video, a newsletter or a message to a friend.
               </p>
-            </section>
+            </div>
+          </section>
 
-            <section aria-labelledby="earn-how">
-              <h2 id="earn-how" className="font-display text-2xl font-extrabold text-text">How the program works</h2>
-              <ol className="mt-3 list-decimal space-y-2 pl-6 marker:text-accent">
+          <section aria-labelledby="earn-how" className="split">
+            <h2 id="earn-how" className="dd-h2">How the program works</h2>
+            <div className="dd-body">
+              <ol>
                 <li>Sign up for a free GrowX account and open this page to copy your link or code.</li>
                 <li>
                   Someone opens your link and signs up. Their browser remembers your link for {REFERRAL.cookieDays} days, or until they open another affiliate link.
@@ -268,27 +248,41 @@ function EarnIntro() {
                   When they buy, you earn {pct}% of what they pay, before tax. Renewals count too, for {REFERRAL.commissionMonths} months after they sign up.
                 </li>
               </ol>
-              <p className="mt-3">
+              <p>
                 Someone who signed up inside the extension can still enter your code on their dashboard within {REFERRAL.attachWindowDays} days, before they link an X account.
               </p>
-            </section>
+            </div>
+          </section>
 
-            <section aria-labelledby="earn-payouts">
-              <h2 id="earn-payouts" className="font-display text-2xl font-extrabold text-text">How payouts work</h2>
-              <p className="mt-3">
+          <section aria-labelledby="earn-who" className="split">
+            <h2 id="earn-who" className="dd-h2">Who counts</h2>
+            <div className="dd-body">
+              <p>
+                Everyone who creates a new GrowX account with your link or code. If the first X account they link was already used with GrowX, they do not count and the commission is
+                taken back.
+              </p>
+            </div>
+          </section>
+
+          <section aria-labelledby="earn-payouts" className="split">
+            <h2 id="earn-payouts" className="dd-h2">Your balance and payouts</h2>
+            <div className="dd-body">
+              <p>
                 Commission is pending for {REFERRAL.pendingDays} days, which is the refund window. After that it moves to your available balance. You can withdraw the balance once
                 it reaches {formatUsd(REFERRAL.minWithdrawalCents)}, or spend it on Premium Monthly or Yearly at the regular price.
               </p>
-              <p className="mt-3">
+              <p>
                 Withdrawals are paid in {PAYOUT_NETWORKS.map((n) => n.label).join(", ")}. We pay the network fee, so you receive the full amount. Payouts are sent by hand. The first
                 payout to a new address waits {REFERRAL.newAddressHoldHours} hours as a safety check. You can have one open request at a time and cancel it until it shows
                 &ldquo;Being paid&rdquo;.
               </p>
-            </section>
+            </div>
+          </section>
 
-            <section aria-labelledby="earn-rules">
-              <h2 id="earn-rules" className="font-display text-2xl font-extrabold text-text">The main rules</h2>
-              <ul className="mt-3 list-disc space-y-2 pl-6 marker:text-accent">
+          <section aria-labelledby="earn-rules" className="split">
+            <h2 id="earn-rules" className="dd-h2">The main rules</h2>
+            <div className="dd-body">
+              <ul>
                 <li>Say that you earn a commission wherever you share your link.</li>
                 <li>Do not spam, and do not promise followers, growth or income.</li>
                 <li>Signing up through your own link does not count.</li>
@@ -297,20 +291,24 @@ function EarnIntro() {
                 <li>Purchases made before your code was added to the account earn nothing.</li>
                 <li>Sharing your link never posts anything by itself. You decide what to post and where.</li>
               </ul>
-            </section>
-          </div>
-
-          <div className="mx-auto mt-14 max-w-3xl">
-            <SectionHeading eyebrow="Questions" title="Affiliate program FAQ" center />
-            <div className="mt-8">
-              <Faq items={EARN_FAQ} />
+              <p>
+                Full rules: <Link href="/terms" className="text-link">terms, section 7</Link> and the{" "}
+                <Link href="/faq#referrals" className="text-link">FAQ</Link>.
+              </p>
             </div>
-          </div>
+          </section>
+        </Container>
+      </Section>
 
-          <p className="mt-8 text-center text-sm text-muted">
-            Full rules: <Link href="/terms" className="font-semibold text-accent underline-offset-2 hover:underline">terms, section 7</Link> and the{" "}
-            <Link href="/faq#referrals" className="font-semibold text-accent underline-offset-2 hover:underline">FAQ</Link>.
-          </p>
+      <Section className="bg-tint">
+        <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div>
+            <SectionHeading title="Affiliate program FAQ" />
+            <LinkButton href="/signup?next=/earn" size="lg" className="mt-7">
+              Create a free account
+            </LinkButton>
+          </div>
+          <Faq items={EARN_FAQ} />
         </Container>
       </Section>
     </>

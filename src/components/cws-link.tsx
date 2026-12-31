@@ -1,7 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 import { IconChrome, IconEdge } from "@/components/icons";
 import { ExternalButton } from "@/components/ui/button";
-import { HAS_EDGE } from "@/config/browsers";
 import { cwsReviewsUrl, cwsUrl, type CwsLinkSpec } from "@/lib/cws";
 import { edgeUrl, storeClass } from "@/lib/edge-store";
 
@@ -37,14 +36,6 @@ export function CwsButton({ campaign, content, since, children, size = "md", cla
     </>
   );
 }
-
-/** The browser the visitor is using: the Chrome icon, or the Edge icon in Microsoft Edge. */
-export const IconBrowser = ({ className = "", ...props }: ComponentProps<typeof IconChrome>) => (
-  <>
-    <IconChrome className={`${className} ${storeClass.chrome}`.trim()} {...props} />
-    {HAS_EDGE ? <IconEdge className={`${className} ${storeClass.edge}`.trim()} {...props} /> : null}
-  </>
-);
 
 type LinkProps = Omit<ComponentProps<"a">, "href" | "target" | "rel"> & CwsLinkSpec & { reviews?: boolean; children: ReactNode };
 

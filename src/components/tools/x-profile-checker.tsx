@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { IconCheck } from "@/components/icons";
-import { BorderBeam } from "@/components/motion/border-beam";
 import { Stat, inputClass } from "@/components/tools/ui";
 import { BIO_LIMIT, bioLength } from "@/lib/bio";
 import { profileCheck, type Banner, type Frequency, type LinkChoice, type Photo, type Pinned } from "@/lib/profile-check";
@@ -52,9 +51,8 @@ export function XProfileChecker() {
   const n = bioLength(bio.trim());
 
   return (
-    <div className="grid gap-6 text-left lg:grid-cols-[1.15fr_1fr]">
-      <div className="group relative space-y-5 rounded-3xl bg-white p-5 shadow-float ring-1 ring-hairline sm:p-7">
-        <BorderBeam mode="focus" />
+    <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr]">
+      <div className="space-y-5 rounded-3xl border border-hairline-strong bg-white p-5 sm:p-7">
         <Choice name="photo" legend="1. Profile photo" value={photo} onChange={setPhoto} options={[{ value: "face", label: "A clear photo of my face" }, { value: "logo", label: "A logo or illustration" }, { value: "none", label: "No photo (default avatar)" }]} />
         <Choice name="banner" legend="2. Header image" value={banner} onChange={setBanner} options={[{ value: "custom", label: "Says what I do" }, { value: "generic", label: "Generic or stock image" }, { value: "none", label: "No header image" }]} />
         <div>
@@ -75,8 +73,8 @@ export function XProfileChecker() {
           <>
             <Stat tone="accent" label="Profile score" value={`${r.score} / 100`} sub={r.fixes.length ? `${r.fixes.length} fix${r.fixes.length > 1 ? "es" : ""} to make` : "Nothing to fix. Nice work."} />
             {r.fixes.length ? (
-              <div className="rounded-3xl border border-hairline bg-white p-5 shadow-[var(--shadow-hair)]">
-                <h2 className="text-sm font-bold">Fix these first</h2>
+              <div className="rounded-3xl border border-hairline bg-white p-5">
+                <h2 className="font-sans text-sm font-bold tracking-normal">Fix these first</h2>
                 <ol className="mt-3 space-y-3">
                   {r.fixes.map((f) => (
                     <li key={f.area} className="flex gap-3 text-sm">
@@ -90,8 +88,8 @@ export function XProfileChecker() {
               </div>
             ) : null}
             {r.good.length ? (
-              <div className="rounded-3xl border border-hairline bg-surface-2 p-5">
-                <h2 className="text-sm font-bold">Already good</h2>
+              <div className="rounded-3xl bg-tint p-5">
+                <h2 className="font-sans text-sm font-bold tracking-normal">Already good</h2>
                 <ul className="mt-3 space-y-2 text-sm text-text-2">
                   {r.good.map((g) => (
                     <li key={g} className="flex gap-2">

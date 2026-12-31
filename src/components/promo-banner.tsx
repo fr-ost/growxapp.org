@@ -8,7 +8,7 @@ export function PromoBanner({ optedIn }: { optedIn: boolean }) {
     <section
       aria-labelledby="promo-title"
       data-testid="promo-banner"
-      className="animate-fade-up grid gap-5 rounded-2xl border border-accent/25 bg-accent-soft p-5 sm:p-6 md:grid-cols-[1fr_auto] md:items-center"
+      className="grid gap-5 rounded-2xl border border-accent/25 bg-accent-soft p-5 sm:p-6 md:grid-cols-[1fr_auto] md:items-center"
     >
       <div className="min-w-0">
         <h2 id="promo-title" className="font-display text-xl font-extrabold tracking-tight">

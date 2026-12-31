@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BorderBeam } from "@/components/motion/border-beam";
 import { NumberField, Stat, fmtNum, inputClass, parseCount } from "@/components/tools/ui";
 import { growthEstimate, parseRate } from "@/lib/growth-calc";
 import { BASE_FOLLOWING_CAP } from "@/lib/x-math";
@@ -30,8 +29,7 @@ export function GrowthCalculator() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
-      <div className="group relative space-y-4 rounded-3xl bg-white p-5 shadow-float ring-1 ring-hairline sm:p-7">
-        <BorderBeam mode="focus" />
+      <div className="space-y-4 rounded-3xl border border-hairline-strong bg-white p-5 sm:p-7">
         <NumberField id="gc-current" label="Followers now" value={current} onChange={setCurrent} />
         <NumberField id="gc-goal" label="Follower goal" value={goal} onChange={setGoal} />
         <NumberField id="gc-daily" label="Follows per day" value={daily} onChange={setDaily} hint="For scale: GrowX's free Slow pace is about 100 a day." />
@@ -57,7 +55,7 @@ export function GrowthCalculator() {
         <Stat label="New followers a day" value={ok ? fmtDec(ok.gainedPerDay) : "-"} sub="From follow-backs only" />
         <Stat label="Followers to gain" value={ok ? fmtNum(ok.needed) : "-"} sub="Goal minus followers now" />
         {ok && ok.follows > BASE_FOLLOWING_CAP ? (
-          <p className="rounded-2xl bg-surface-2 px-5 py-4 text-sm text-text-2 ring-1 ring-hairline sm:col-span-2">
+          <p className="rounded-2xl bg-tint px-5 py-4 text-sm text-text-2 sm:col-span-2">
             That is more than {fmtNum(BASE_FOLLOWING_CAP)} follows. X limits how many accounts you can follow and does not publish an exact number (a common estimate is 5,000, then about 10% above your follower count), so plan to unfollow accounts that don&apos;t follow back along the way.
           </p>
         ) : null}
