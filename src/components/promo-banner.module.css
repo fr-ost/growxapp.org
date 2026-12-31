@@ -1,0 +1,40 @@
+/* The coupon in the look of its campaign picture: a dark red night, gold fireworks and a white ticket with the code. */
+.night {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(105deg, var(--lane-3), var(--lane-4) 45%, var(--ink));
+}
+.greeting { color: #ffe096; }
+
+.firework { position: absolute; z-index: -1; }
+.gold { width: 150px; top: -56px; right: -70px; color: #ffc46b; opacity: 0.5; }
+.pink { display: none; width: 150px; bottom: -58px; right: -44px; color: #ff9aa6; opacity: 0.4; }
+
+/* The ticket: a round bite on each side, at the ends of the dashed line. */
+.ticket {
+  --bite: 34px;
+  text-align: center;
+  color: var(--text-2);
+  background: #fff;
+  border-radius: 14px;
+  mask:
+    radial-gradient(circle 8px at 0 var(--bite), #0000 96%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 8px at 100% var(--bite), #0000 96%, #000) right / 51% 100% no-repeat;
+}
+.label { height: var(--bite); display: grid; place-items: center; font-size: 0.875rem; font-weight: 600; }
+.code {
+  margin: 0 18px;
+  padding: 8px 0 12px;
+  border-top: 2px dashed #f3b3bd;
+  color: var(--lane-2);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+@media (min-width: 768px) {
+  .gold { width: 230px; top: -84px; right: 150px; }
+  .pink { display: block; }
+  .ticket { rotate: -4deg; }
+}

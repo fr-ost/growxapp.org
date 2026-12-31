@@ -19,10 +19,10 @@ const { PromoBanner } = await import("@/components/promo-banner");
 const { PROMO, PROMO_PRICE, PROMO_REGULAR_PRICE, promoActive, showPromo } = await import("@/config/promo");
 const { hasOptedIn, OPT_IN_AT_KEY, OPT_IN_FIELD, OPT_IN_LABEL, OPT_IN_VIA_KEY } = await import("@/lib/marketing/opt-in");
 
-const during = Date.parse("2026-12-28T12:00:00Z");
+const during = Date.parse("2027-01-02T12:00:00Z");
 const render = (optedIn = false) => renderToStaticMarkup(createElement(PromoBanner, { optedIn })).replace(/<!-- -->/g, "");
 
-describe("who sees the DEC26 banner", () => {
+describe("who sees the coupon banner", () => {
   const free = { now: during, plan: "FREE", cardOpen: true, earlyBirdOn: false };
 
   it("every signed-in plan except Lifetime", () => {
@@ -37,19 +37,22 @@ describe("who sees the DEC26 banner", () => {
   });
 
   it("stops by itself after the last day", () => {
-    expect(promoActive(Date.parse("2027-01-02T23:59:59Z"))).toBe(true);
-    expect(promoActive(Date.parse("2027-01-03T00:00:00Z"))).toBe(false);
-    expect(showPromo({ ...free, now: Date.parse("2027-01-03T00:00:00Z") })).toBe(false);
+    expect(promoActive(Date.parse("2027-01-08T23:59:59Z"))).toBe(true);
+    expect(promoActive(Date.parse("2027-01-09T00:00:00Z"))).toBe(false);
+    expect(showPromo({ ...free, now: Date.parse("2027-01-09T00:00:00Z") })).toBe(false);
     const last = new Date(Date.parse(PROMO.endsAt) - 1);
     expect(last.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })).toBe(PROMO.lastDay);
   });
 });
 
 describe("what the banner says", () => {
-  it("code, price, Lifetime only, last day, how to use it, and the link to the Lifetime plan", () => {
+  it("greeting, code, price, Lifetime only, last day, how to use it, and the link to the Lifetime plan", () => {
     const html = render();
-    expect([PROMO_REGULAR_PRICE, PROMO_PRICE]).toEqual(["$59.99", "$53.99"]);
-    for (const text of ["10% off Premium Lifetime", ">DEC26<", "Pay $53.99 once instead of $59.99", "Lifetime plan only, until January 2, 2027.", "choose Pay by card", "does not work for crypto payments"]) expect(html).toContain(text);
+    const words = html.replace(/<[^>]+>/g, "");
+    expect([PROMO_REGULAR_PRICE, PROMO_PRICE]).toEqual(["$59.99", "$43.79"]);
+    expect(html).toContain(">NEW27<");
+    for (const text of ["Happy New Year 2027", "27% off Premium Lifetime", "Pay $43.79 once instead of $59.99", "Lifetime plan only, until January 8, 2027.", "choose Pay by card", "does not work for crypto payments"]) expect(words).toContain(text);
+    expect(html).toMatch(/<span class="whitespace-nowrap">January 8, 2027<\/span>/); // the date never breaks in two
     expect(html).toContain('href="/checkout?plan=PRO_LIFETIME"');
   });
 
@@ -63,7 +66,7 @@ describe("what the banner says", () => {
 
   it("does not ask again once the account has agreed", () => {
     expect(render(true)).not.toContain("checkbox");
-    expect(render(true)).toContain(">DEC26<");
+    expect(render(true)).toContain(`>${PROMO.code}<`);
   });
 
   it("the dashboard shows it through the rule above", () => {

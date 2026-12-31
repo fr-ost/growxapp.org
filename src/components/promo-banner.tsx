@@ -1,30 +1,48 @@
 import { DashboardOptIn } from "@/components/dashboard-opt-in";
 import { LinkButton } from "@/components/ui/button";
 import { PROMO, PROMO_PRICE, PROMO_REGULAR_PRICE } from "@/config/promo";
+import s from "./promo-banner.module.css";
 
-/** The coupon on the dashboard, with the marketing consent box beside it. Who sees it: showPromo (src/config/promo.ts). */
+/** A firework: two rings of rays and a ring of dots, each of them one dashed circle. */
+function Firework({ className }: { className: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="-50 -50 100 100" fill="none" stroke="currentColor" className={`${s.firework} ${className}`}>
+      <circle r="18" strokeWidth="12" pathLength="12" strokeDasharray=".16 .84" strokeDashoffset=".08" />
+      <circle r="34" strokeWidth="12" pathLength="12" strokeDasharray=".09 .91" strokeDashoffset=".045" />
+      <circle r="45.5" strokeWidth="5" pathLength="12" strokeDasharray="0 1" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** The coupon on the dashboard, with the marketing consent box below it. Who sees it: showPromo (src/config/promo.ts). */
 export function PromoBanner({ optedIn }: { optedIn: boolean }) {
   return (
-    <section
-      aria-labelledby="promo-title"
-      data-testid="promo-banner"
-      className="grid gap-5 rounded-2xl border border-accent/25 bg-accent-soft p-5 sm:p-6 md:grid-cols-[1fr_auto] md:items-center"
-    >
-      <div className="min-w-0">
-        <h2 id="promo-title" className="font-display text-xl font-extrabold tracking-tight">
-          {PROMO.percentOff}% off Premium Lifetime with code{" "}
-          <span className="select-all rounded-md border border-dashed border-accent/50 bg-white px-2 py-0.5 font-mono text-accent-ink">{PROMO.code}</span>
-        </h2>
-        <p className="mt-2 text-sm text-text-2">
-          Pay {PROMO_PRICE} once instead of {PROMO_REGULAR_PRICE}. Lifetime plan only, until {PROMO.lastDay}.
-        </p>
-        <p className="mt-1 text-sm text-text-2">
-          At checkout, choose Pay by card and enter the code under &ldquo;Have a promotional code?&rdquo;. It does not work for crypto payments.
-        </p>
+    <section aria-labelledby="promo-title" data-testid="promo-banner" className="overflow-hidden rounded-3xl bg-accent-soft">
+      <div className={`on-ink ${s.night} grid gap-6 p-6 sm:p-8 md:grid-cols-[1fr_14rem] md:items-center md:gap-12`}>
+        <Firework className={s.gold} />
+        <Firework className={s.pink} />
+        <div className="min-w-0">
+          <p className={`font-semibold ${s.greeting}`}>{PROMO.greeting}</p>
+          <h2 id="promo-title" className="mt-1 text-3xl font-extrabold sm:text-4xl">
+            {PROMO.percentOff}% off Premium Lifetime
+          </h2>
+          <p className="mt-3">
+            Pay {PROMO_PRICE} once instead of {PROMO_REGULAR_PRICE}. Lifetime plan only, until <span className="whitespace-nowrap">{PROMO.lastDay}</span>.
+          </p>
+          <p className="mt-2 text-sm text-white/85">
+            At checkout, choose Pay by card and enter the code under &ldquo;Have a promotional code?&rdquo;. It does not work for crypto payments.
+          </p>
+        </div>
+        <div className="grid gap-5">
+          <div className={s.ticket}>
+            <p className={s.label}>Your code</p>
+            <p className={`font-display select-all ${s.code}`}>{PROMO.code}</p>
+          </div>
+          <LinkButton href="/checkout?plan=PRO_LIFETIME" variant="white" className="w-full">
+            Get Lifetime
+          </LinkButton>
+        </div>
       </div>
-      <LinkButton href="/checkout?plan=PRO_LIFETIME" className="w-full md:w-auto">
-        Get Lifetime
-      </LinkButton>
       <DashboardOptIn optedIn={optedIn} />
     </section>
   );

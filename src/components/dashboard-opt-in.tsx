@@ -17,12 +17,13 @@ export function DashboardOptIn({ optedIn, card = false }: { optedIn: boolean; ca
   const [state, action, pending] = useActionState(marketingOptInAction, initial);
   const [checked, setChecked] = useState(false);
   if (optedIn && !state.ok) return null;
+  const strip = card ? "" : "px-6 py-4 sm:px-8"; // the strip under the coupon; the card has its own space
   const content = state.ok ? (
-    <p role="status" className="text-sm font-semibold text-ok md:col-span-2">
+    <p role="status" className={`text-sm font-semibold text-ok ${strip}`}>
       {state.message}
     </p>
   ) : (
-    <form action={action} className={`flex flex-wrap items-center gap-x-4 gap-y-3 ${card ? "" : "border-t border-accent/15 pt-4 md:col-span-2"}`}>
+    <form action={action} className={`flex flex-wrap items-center gap-x-4 gap-y-3 ${strip}`}>
       <label className="flex min-w-0 cursor-pointer items-start gap-2.5 text-sm text-text-2">
         <input
           type="checkbox"
