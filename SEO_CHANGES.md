@@ -855,7 +855,8 @@ replacement. The facts about other tools were read on their own sites on 1 Janua
 9. **After a fresh review of all of the above.** Every page about a tool that follows or unfollows for you quotes X's rule
    under its safety question, every comparison page says under its table that X does not allow automated following, and every
    text that offers about 800 follows a day also names X's own limit of 400. Five comparison pages no longer open with "the
-   best ... alternative is GrowX". The Circleboom page tells one story about its post planner.
+   best ... alternative is GrowX". The Circleboom page tells one story about its post planner. The follow for follow guide
+   now says that agreeing to swap follows is against X's Authenticity policy.
 
 ## Links to the pages that earn visitors
 

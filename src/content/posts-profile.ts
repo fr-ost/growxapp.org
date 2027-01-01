@@ -399,8 +399,7 @@ export const profilePosts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-20",
-    linksModified: "2027-01-01",
+    dateModified: "2027-01-01",
     readMinutes: 5,
     related: ["mass-follow-twitter-limits", "unfollow-inactive-accounts-twitter", "twitter-follower-ratio"],
     sections: [
@@ -409,7 +408,7 @@ export const profilePosts: Post[] = [
         heading: "What does follow for follow mean on Twitter?",
         blocks: [
           p("**Follow for follow**, or **F4F**, is a simple deal: I follow you, you follow me back. On Twitter it shows up in bios as \"F4F\", \"IFB\" (I follow back), \"follow back\" or \"mutuals\", and in posts that invite people to drop their handle in the replies and follow everyone else who does. The goal is a bigger follower count, fast."),
-          p("Following back someone who follows you is completely normal on X. Problems start when the whole strategy becomes a trade of follows, often in bulk. X's rules on platform manipulation and spam cover attempts to artificially inflate follower counts, and aggressive follow and unfollow churn is one of the patterns that gets accounts limited. So the real question is not only whether F4F works, but what kind of audience it builds."),
+          p("Following back someone who follows you is completely normal on X. Problems start when the whole strategy becomes a trade of follows, often in bulk. X's [Authenticity policy](https://help.x.com/en/rules-and-policies/authenticity) does not allow people to agree to swap follows, and it does not allow follow churn: following many accounts and unfollowing them later to raise your own count. So the real question is not only whether F4F works, but what kind of audience it builds."),
         ],
       },
       {
@@ -479,7 +478,7 @@ export const profilePosts: Post[] = [
             "**Automatic cleanup (Premium)**: GrowX unfollows its own follows that did not follow back after 2, 5 or 7 days, only during autopilot breaks and 40 to 90 seconds apart, within the same caps. It never touches accounts you followed yourself or imported.",
           ),
           p("Give people a few days before you unfollow. Following and unfollowing within hours is exactly the churn X frowns on. And keep the accounts you follow for their content, whether or not they follow you back. The [Twitter follow back checker](/features/twitter-follow-back-checker) shows who is on that list, and the [Twitter unfollow tool](/features/twitter-unfollow-tool) page has the details."),
-          p("The other half of F4F is following back the people who follow you. You don't need to check by hand: GrowX can [auto follow back new followers](/features/twitter-auto-follow-back) one at a time, skipping accounts that look like bots and anyone on your never-follow list. Every follow-back counts toward your daily follow limit, so it never adds risk on top of your pace. It is free and off until you turn it on in Settings, and our [guide to auto follow back on X](/blog/auto-follow-back-twitter) walks through the setup."),
+          p("The other half of F4F is following back the people who follow you. You don't need to check by hand: GrowX can [auto follow back new followers](/features/twitter-auto-follow-back) one at a time, skipping accounts that look like bots and anyone on your never-follow list. Every follow-back counts toward your daily follow limit. X does not allow automated following, so this carries some risk too, and following back by hand is the safest way. It is free and off until you turn it on in Settings, and our [guide to auto follow back on X](/blog/auto-follow-back-twitter) walks through the setup."),
         ],
       },
       {
@@ -510,7 +509,7 @@ export const profilePosts: Post[] = [
       },
       {
         q: "Is follow for follow against X's rules?",
-        a: "Following people back is normal. Schemes to artificially inflate follower counts and aggressive follow and unfollow churn can break X's platform manipulation and spam rules, so keep it gradual and relevant.",
+        a: "Yes, when people agree to swap follows. X's Authenticity policy does not allow trading follows or any other engagement, and it does not allow follow churn: following many accounts and unfollowing them later. Following back someone who followed you is normal. Do it because you like what they post.",
       },
       {
         q: "How long should I wait before unfollowing someone who didn't follow back?",

@@ -99,6 +99,13 @@ describe("what X allows, said the same way everywhere (round 5, Part 3)", () => 
     expect(plainText(answerTo(getPost("auto-follow-back-twitter")?.faq, "Can you auto follow back on Twitter (X)?"))).toContain(`X's Help Center says ${RULE}`);
   });
 
+  it("the follow for follow guide says that X does not allow swapping follows by agreement", () => {
+    const guide = getPost("follow-for-follow-twitter")!;
+    expect(answerTo(guide.faq, "Is follow for follow against X's rules?")).toMatch(/^Yes, when people agree to swap follows\./);
+    expect(JSON.stringify(guide.sections)).toContain("https://help.x.com/en/rules-and-policies/authenticity");
+    expect(plainText(JSON.stringify(guide.sections))).toMatch(/follow-back[^.]*\. X does not allow automated following/);
+  });
+
   it("the use cases answer 'is it safe' with the shared answer", () => {
     expect(answerTo(useCases.find((u) => u.slug === "crypto-twitter")?.faq, "Is it safe to use GrowX on a crypto account?")).toBe(GROWX_SAFE_ANSWER);
     const html = renderToStaticMarkup(UseCasesPage()).replace(/<script[\s\S]*?<\/script>/g, "").replace(/&#x27;/g, "'").replace(/&quot;/g, '"');
@@ -150,6 +157,7 @@ describe("no page promises that following or unfollowing with a tool is safe", (
   it.each([
     ["a safe pace, safe pacing, safe batches, safe auto follow", /\b(?:safe,? (?:human )?pace|safe pacing|Safe pacing|safe batches|safe auto follow|safe(?:,)? follows|Safe Follows|safe bulk following|Safe Bulk Following)\b/g],
     ["what X is used to", /X is used to/g],
+    ["that a tool never adds risk", /(?:never|doesn't|does not) adds? (?:any )?risk/g],
     ["following or unfollowing safely", /\b(?:un)?follow(?:ing|s|ers)?\b[^.?!"`]{0,45}\bsafely\b|\bsafely\b[^.?!"`]{0,25}\b(?:un)?follow/gi],
   ])("%s", (_, pattern) => {
     const found = copyFiles().flatMap((f) => [...f.text.matchAll(pattern)].map((m) => `${f.path}: ${m[0]}`));
