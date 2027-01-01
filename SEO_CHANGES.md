@@ -257,7 +257,7 @@ URL, so a request on either host reaches the final page in one hop. No target re
 
 | From | To | Why |
 |---|---|---|
-| /blog/circleboom-alternatives | https://www.growxapp.org/alternatives/circleboom | A4 cluster A |
+| /blog/circleboom-alternatives | https://www.growxapp.org/alternatives/circleboom | A4 cluster A. Removed on 1 January 2027: the page is back as a list of options (round 5) |
 | /blog/circleboom-vs-growx | https://www.growxapp.org/alternatives/circleboom | A4 cluster A |
 | /blog/growx-vs-circleboom-cost | https://www.growxapp.org/alternatives/circleboom | A4 cluster A |
 | /blog/hypefury-alternatives | https://www.growxapp.org/alternatives/hypefury | A4 cluster B |
@@ -632,6 +632,7 @@ Baseline: local production build of `main` at eca5745 (102 indexable URLs; home 
 X's own limits: the brief allows only what X's Help Center says. help.x.com could not be read from this environment
 (a bot check page, and the fetch tool cannot reach it), so copy about X's daily follow limit and following cap says "X
 does not publish an exact number" instead of quoting figures; GrowX's own caps and estimates stay, labelled as GrowX's.
+(Corrected on 1 January 2027: X does publish them, 400 follows a day and a ratio rule after 5,000. See round 5.)
 
 ## Status (29 Nov 2026)
 
@@ -794,7 +795,7 @@ scope and still weigh 130 to 205 KB; the same change would roughly halve their p
    `twitter:site`.
 5. **X Help Center.** Open https://help.x.com/en/rules-and-policies/x-limits. If it states a daily follow limit or the
    5,000 following rule, send me the wording and the date, and I will quote it with a link in place of "X does not
-   publish an exact number".
+   publish an exact number". (Done on 1 January 2027, see round 5.)
 6. **IndexNow.** After the deploy, run `INDEXNOW_KEY=<key> node scripts/indexnow.ts --since 2026-11-29` (the same key as
    in Vercel) to send the changed URLs to Bing and the other IndexNow engines.
 
@@ -818,3 +819,63 @@ stops the build. The old image addresses redirect to the new ones. A post's soci
   18 Nov (6), 29 Nov (1) and 20 Dec (4). They were not spread out by hand: readers and Google take them as fact. Cards no
   longer show a date; the newest guide on /blog, every post page, the RSS feed, the sitemap and the structured data do.
 - To get a natural spread from now on, publish new posts on different days.
+
+# SEO and GEO round 5 (1 January 2027)
+
+Goal: be the page that Google and AI answers name when someone looks for a Circleboom alternative or a Tweet Hunter
+replacement. The facts about other tools were read on their own sites on 1 January 2027.
+
+## What changed
+
+1. **/blog/circleboom-alternatives is back** as a list by job (seven tools in one table, prices checked on each site). It
+   was merged into /alternatives/circleboom on 27 November, but Google and Bing still showed the old address. Two
+   questions, two pages: the list answers "what are my options?", the comparison answers "GrowX or Circleboom?". The other
+   two merged Circleboom addresses still redirect. All three Circleboom pages read one file,
+   `src/content/circleboom-facts.ts`, so their prices and dates cannot disagree again.
+2. **Tweet Hunter closes on 31 January 2027.** /alternatives/tweet-hunter, /blog/typefully-vs-tweet-hunter and every other
+   mention say so, with the steps to take before. The dates live in `src/content/tweet-hunter-facts.ts`; its comment says
+   what to change after the closing day.
+3. **What X allows, in X's own words.** `src/config/site-facts.ts` holds X's rule on automated following, the answer to
+   "Does X allow auto follow tools?" and X's published follow limits (400 a day, a ratio rule after 5,000). About 30
+   sentences that said "X does not publish an exact number" were wrong and now quote X. "Safe" next to following and
+   unfollowing became "careful" or "paced"; page titles that rank were left alone.
+4. **Links.** Twelve tools on the home page, a pricing sentence, new keyword links, and links by hand until each weak page
+   had at least six. `scripts/check-internal-links.ts` now fails when one of them drops below its minimum.
+5. **2027.** Seven guides were read from start to end, corrected and only then dated 2027
+   (`tests/guides-2027.test.ts` holds the year of a title to the year of its last check). Five guides no longer send
+   readers into X Communities, which X closed on 30 May 2026.
+6. **AI answers.** /llms.txt has a Comparisons section, /alternatives names all seven tools and says that we make GrowX,
+   /faq answers whether this is the same GrowX as other apps with that name, GoodFirms joined the profiles, and
+   `docs/ai-visibility-prompts.md` holds the results of 1 January 2027. The founder's X account is @shahriar_bmb now
+   (was @0x_nation), in its own commit.
+7. **/pricing: 310 KB to 206 KB of HTML.** Two thirds of the hidden data was the Free vs Premium table, sent twice. It is
+   now drawn by a client component from plain data (`src/components/plan-comparison.tsx`), the same fix as the home page.
+8. **Posts with the computer off.** Three guides, the CSV page and a use case still said no; since 2.7.0 X's own scheduler
+   sends single posts on Premium. One shared answer, and a test that reads every paragraph.
+
+## Links to the pages that earn visitors
+
+Number of pages that link to each page from inside `<main>`:
+
+| Page | Before | After |
+|---|---|---|
+| /blog/circleboom-alternatives | 0 (redirect) | 11 |
+| /alternatives/circleboom | 9 | 11 |
+| /alternatives/tweet-hunter | 8 | 11 |
+| /blog/circleboom-pricing | 4 | 6 |
+| /blog/how-to-get-verified-on-twitter | 1 | 6 |
+| /blog/how-to-get-more-views-on-twitter | 2 | 7 |
+| /blog/how-to-go-viral-on-twitter | 4 | 6 |
+| /blog/grow-on-twitter-in-your-language | 2 | 6 |
+| /use-cases | 3 | 6 |
+| /features/manage-multiple-x-accounts | 4 | 6 |
+| /features/bulk-schedule-tweets | 4 | 6 |
+| /features/twitter-bookmarks-manager | 4 | 6 |
+| /features/twitter-giveaway-picker | 10 | 11 |
+| /features/export-twitter-followers | 17 | 18 |
+
+## Look again later
+
+- **1 February 2027:** "closes" becomes "closed" on the Tweet Hunter pages (see the comment in `tweet-hunter-facts.ts`).
+- **When Edge gets version 2.8.0:** change `EDGE_VERSION`; the small "comes with the next update" notes then go away.
+- **X's rules and limits:** read both Help Center pages again before changing a word of the quotes.
