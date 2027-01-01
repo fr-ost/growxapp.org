@@ -36,15 +36,19 @@ function BlockView({ block }: { block: Block }) {
           <p><RichText text={block.text} /></p>
         </aside>
       );
-    case "table":
+    case "table": {
+      // Six columns or more: smaller type so the table fits the article, and on phones the first column stays in view.
+      const wide = block.head.length > 5;
+      const pad = wide ? "px-2.5 py-3" : "px-4 py-3";
+      const first = wide ? " max-lg:sticky max-lg:left-0 max-lg:bg-white" : "";
       return (
         <div className="overflow-x-auto rounded-2xl border border-hairline-strong">
-          <table className="w-full min-w-[34rem] border-separate border-spacing-0 text-left text-[0.9375rem] leading-relaxed">
+          <table className={`w-full border-separate border-spacing-0 text-left ${wide ? "min-w-[52rem] text-sm leading-snug lg:min-w-0 lg:text-[0.8125rem]" : "min-w-[34rem] text-[0.9375rem] leading-relaxed"}`}>
             <caption className="sr-only">{block.caption}</caption>
             <thead>
               <tr className="[&>th]:border-b [&>th]:border-hairline-strong [&>th]:bg-tint">
-                {block.head.map((h) => (
-                  <th key={h} scope="col" className="px-4 py-3 font-bold text-text">{h}</th>
+                {block.head.map((h, i) => (
+                  <th key={h} scope="col" className={`${pad} font-bold text-text${wide && i === 0 ? " max-lg:sticky max-lg:left-0" : ""}`}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -53,9 +57,9 @@ function BlockView({ block }: { block: Block }) {
                 <tr key={row[0]} className="align-top [&>*]:border-t [&>*]:border-hairline first:[&>*]:border-t-0">
                   {row.map((cell, i) =>
                     i === 0 ? (
-                      <th key={i} scope="row" className="px-4 py-3 font-semibold text-text"><RichText text={cell} /></th>
+                      <th key={i} scope="row" className={`${pad} font-semibold text-text${first}`}><RichText text={cell} /></th>
                     ) : (
-                      <td key={i} className="px-4 py-3 text-text-2"><RichText text={cell} /></td>
+                      <td key={i} className={`${pad} text-text-2`}><RichText text={cell} /></td>
                     ),
                   )}
                 </tr>
@@ -64,6 +68,7 @@ function BlockView({ block }: { block: Block }) {
           </table>
         </div>
       );
+    }
   }
 }
 

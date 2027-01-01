@@ -13,6 +13,8 @@ export const HAS_EDGE = EDGE_STORE_URL.length > 0;
 
 /** "Chrome" or "Chrome and Microsoft Edge", for copy. */
 export const BROWSERS = HAS_EDGE ? "Chrome and Microsoft Edge" : "Chrome";
+/** "Chrome" or "Chrome or Microsoft Edge", for sentences about the one browser you use. */
+export const ANY_BROWSER = HAS_EDGE ? "Chrome or Microsoft Edge" : "Chrome";
 
 /**
  * The version live on Microsoft Edge Add-ons. It can be behind the Chrome Web Store (CURRENT_VERSION in site-facts.ts).

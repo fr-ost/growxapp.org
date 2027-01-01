@@ -1,4 +1,6 @@
-import { BASE_X_ACCOUNT_SLOTS, FEATURE_VERSIONS, PRICES } from "@/config/site-facts";
+import { ANY_BROWSER, BASE_X_ACCOUNT_SLOTS, FEATURE_VERSIONS, PRICES } from "@/config/site-facts";
+import { CIRCLEBOOM } from "./circleboom-facts";
+import { longDate } from "./compare-shared";
 import type { Block, Post } from "./posts";
 
 /**
@@ -13,9 +15,9 @@ const ol = (...items: string[]): Block => ({ type: "ol", items });
 
 const DATE = "2026-12-20";
 
-/** Circleboom's X (Twitter) plans, read from circleboom.com on this date (the pricing page and the plan data it loads). */
-const CB_CHECKED = "20 December 2026";
-const CB_PRICING = "https://circleboom.com/twitter-management-tool/plans-and-pricing";
+/** Circleboom's X (Twitter) plans: every price and the date come from circleboom-facts.ts. */
+const CB = CIRCLEBOOM;
+const CB_CHECKED = longDate(CB.checked);
 
 export const round6Posts: Post[] = [
   {
@@ -467,20 +469,19 @@ export const round6Posts: Post[] = [
   },
   {
     slug: "circleboom-pricing",
-    seoTitle: "Circleboom Pricing in 2026: Every Plan Explained",
-    title: "Circleboom Pricing in 2026: Every Plan Explained",
+    seoTitle: "Circleboom Pricing in 2027: Every Plan Explained",
+    title: "Circleboom Pricing in 2027: Every Plan Explained",
     description:
-      "Circleboom pricing in 2026: every X (Twitter) plan from Free to Elite, what each includes, what costs extra, and cheaper options. Checked on circleboom.com.",
-    excerpt:
-      "Circleboom's X plans run from a free preview to Elite at $99.99 a month. Here is every plan and price as shown on circleboom.com on 20 December 2026, what costs extra, and which plan fits which account.",
+      "Circleboom pricing in 2027: every X (Twitter) plan from Free to Elite, what each includes, what costs extra, and cheaper options. Checked on circleboom.com.",
+    excerpt: `Circleboom's X plans run from a free preview to Elite at ${CB.elite.yearly} a month. Here is every plan and price as shown on circleboom.com on ${CB_CHECKED}, what costs extra, and which plan fits which account.`,
     category: "Insights",
     keywords: ["circleboom pricing", "circleboom price", "circleboom plans", "circleboom free plan", "circleboom cost", "circleboom alternative", "GrowX"],
     datePublished: DATE,
-    dateModified: "2026-12-28",
+    dateModified: "2027-01-01",
     readMinutes: 8,
-    related: ["best-twitter-growth-tools", "who-unfollowed-me-on-twitter", "unfollow-inactive-accounts-twitter"],
+    related: ["circleboom-alternatives", "best-twitter-growth-tools", "who-unfollowed-me-on-twitter"],
     takeaways: [
-      `Circleboom's X plans start at $12.99 a month billed yearly (Limited) and $23.99 a month billed yearly (Pro), as shown on ${CB_CHECKED}.`,
+      `Circleboom's X plans start at ${CB.limited.yearly} a month billed yearly (Limited) and ${CB.pro.yearly} a month billed yearly (Pro), as shown on ${CB_CHECKED}.`,
       "Every paid plan covers one X account, and the plan you need depends on your follower count.",
       "Scheduling, deletion and exports are add-ons on Pro and higher, and Circleboom Publish is a separate product.",
       "For Pro, yearly billing costs about a third less than 12 monthly payments.",
@@ -488,10 +489,10 @@ export const round6Posts: Post[] = [
     sections: [
       {
         id: "answer",
-        heading: "How much does Circleboom cost in 2026?",
+        heading: "How much does Circleboom cost in 2027?",
         blocks: [
-          p(`**Circleboom pricing** for X (Twitter) starts at $12.99 a month billed yearly for the Limited plan, which is mainly for deleting tweets, and at $23.99 a month billed yearly for Pro, the first plan with unfollower tracking and follow tools. Every paid plan covers one X account. We checked these prices on circleboom.com on ${CB_CHECKED}.`),
-          p(`Below is every plan, what each includes, what costs extra and which plan fits which account, followed by a fair look at cheaper options. Prices are in US dollars as shown on [Circleboom's pricing page](${CB_PRICING}). Circleboom changes its offers often, so check that page before you buy.`),
+          p(`**Circleboom pricing** for X (Twitter) starts at ${CB.limited.yearly} a month billed yearly for the Limited plan, which is mainly for deleting tweets, and at ${CB.pro.yearly} a month billed yearly for Pro, the first plan with unfollower tracking and follow tools. Every paid plan covers one X account. We checked these prices on circleboom.com on ${CB_CHECKED}.`),
+          p(`Below is every plan, what each includes, what costs extra and which plan fits which account, followed by a fair look at cheaper options. Prices are in US dollars as shown on [Circleboom's pricing page](${CB.pricingUrl}). Circleboom changes its offers often, so check that page before you buy.`),
         ],
       },
       {
@@ -504,14 +505,14 @@ export const round6Posts: Post[] = [
             head: ["Plan", "For accounts with", "Billed monthly", "Billed yearly"],
             rows: [
               ["Free", "One profile (a preview)", "$0", "$0"],
-              ["Limited", "Any number of followers", "$29.99 a month", "$12.99 a month ($155.88 a year)"],
-              ["Pro", "Up to 25,000 followers", "$35.99 a month", "$23.99 a month ($287.91 a year)"],
-              ["Plus", "Up to 100,000 followers", "$44.24 a month", "$29.99 a month ($359.91 a year)"],
-              ["Premium", "Up to 300,000 followers", "$52.49 a month", "$35.24 a month ($422.91 a year)"],
-              ["Elite", "Up to 3,000,000 followers", "Not offered", "$99.99 a month ($1,199.88 a year)"],
+              ["Limited", "Any number of followers", `${CB.limited.monthly} a month`, `${CB.limited.yearly} a month (${CB.limited.year} a year)`],
+              ["Pro", "Up to 25,000 followers", `${CB.pro.monthly} a month`, `${CB.pro.yearly} a month (${CB.pro.year} a year)`],
+              ["Plus", "Up to 100,000 followers", `${CB.plus.monthly} a month`, `${CB.plus.yearly} a month (${CB.plus.year} a year)`],
+              ["Premium", "Up to 300,000 followers", `${CB.premium.monthly} a month`, `${CB.premium.yearly} a month (${CB.premium.year} a year)`],
+              ["Elite", "Up to 3,000,000 followers", "Not offered", `${CB.elite.yearly} a month (${CB.elite.year} a year)`],
             ],
           },
-          p("When we checked, the page took 25% off Pro, Plus and Premium and showed the full price struck through: Pro at $47.99 monthly or $31.99 a month yearly, Plus at $58.99 or $39.99, and Premium at $69.99 or $46.99. Limited and Elite had no discount. The page headline read \"Use Circleboom Twitter up to 6 months free with the Annual Plan\". Offers like these change, so the price you see may differ."),
+          p(`When we checked, the page showed a higher price struck through next to four of the plans: Limited at ${CB.limited.struck[0]} monthly or ${CB.limited.struck[1]} a month yearly, Pro at ${CB.pro.struck[0]} or ${CB.pro.struck[1]}, Plus at ${CB.plus.struck[0]} or ${CB.plus.struck[1]}, and Premium at ${CB.premium.struck[0]} or ${CB.premium.struck[1]}. Elite had none. The page headline read "Use Circleboom Twitter up to 6 months free with the Annual Plan". Offers like these change, so the price you see may differ.`),
         ],
       },
       {
@@ -543,15 +544,15 @@ export const round6Posts: Post[] = [
             "**Search tokens:** from $3.99 for 10 to $24.99 for 250.",
             "**More X accounts:** each paid plan covers one X account by default; more are sold as add-ons, with no price shown on the pricing page.",
           ),
-          p("Circleboom Publish, its scheduler for 10 social networks, is a separate product with its own prices: Pro at $24.99 a month billed yearly or $29.99 monthly for 5 accounts, Premium at $34.99 or $44.99 for 10, Business at $79.99 or $89.99 for 30 and Enterprise at $209.99 or $249.99 for 100. It also has a free plan."),
+          p(`Circleboom Publish, its scheduler for 10 social networks, is a separate product with its own prices: Pro at ${CB.publish.pro.yearly} a month billed yearly or ${CB.publish.pro.monthly} monthly for ${CB.publish.pro.accounts} accounts, Premium at ${CB.publish.premium.yearly} or ${CB.publish.premium.monthly} for ${CB.publish.premium.accounts}, Business at ${CB.publish.business.yearly} or ${CB.publish.business.monthly} for ${CB.publish.business.accounts} and Enterprise at ${CB.publish.enterprise.yearly} or ${CB.publish.enterprise.monthly} for ${CB.publish.enterprise.accounts}. When we checked, its page offered the first 90 days free.`),
         ],
       },
       {
         id: "billing",
         heading: "Is monthly or yearly billing cheaper?",
         blocks: [
-          p("Yearly is much cheaper if you will use Circleboom all year. At the prices we saw, 12 monthly payments for Pro come to $431.88, against $287.91 billed yearly, about a third less. For Limited, 12 monthly payments come to $359.88, against $155.88 billed yearly. Elite is sold yearly only."),
-          p("Monthly billing makes sense if you need Circleboom for one job, such as a one-off cleanup of non-followers or old tweets, and plan to cancel after a month or two. Check how cancellation works on your account page before you rely on that."),
+          p(`Yearly is much cheaper if you will use Circleboom all year. At the prices we saw, 12 monthly payments for Pro come to ${CB.pro.twelveMonths}, against ${CB.pro.year} billed yearly, about a third less. For Limited, 12 monthly payments come to ${CB.limited.twelveMonths}, against ${CB.limited.year} billed yearly. Elite is sold yearly only.`),
+          p("Monthly billing makes sense if you need Circleboom for one job, such as a one-off cleanup of non-followers or old tweets, and plan to cancel after a month or two. Plans renew by themselves, and Circleboom's terms say subscriptions are non-refundable, so cancel before the next payment. Our comparison lists [how renewals, canceling and refunds work](/alternatives/circleboom#billing)."),
         ],
       },
       {
@@ -587,14 +588,14 @@ export const round6Posts: Post[] = [
         blocks: [
           p("Yes, depending on what you need. Circleboom has real strengths: it is a web app that also works on a phone, it can post while your computer is off, it calls itself an Official X Enterprise Developer, and Publish covers 10 networks. If you need those, the price may be worth it."),
           p(`If you mainly want unfollower tracking, cleanup of non-followers, auto follow and scheduling for X, a browser extension can cost much less. GrowX, which we make, has a free plan forever that includes the [unfollow tool](/features/twitter-unfollow-tool) (up to 200 unfollows per run), who unfollowed you with 7 days of history, auto follow at the Slow pace and scheduling with up to 10 posts waiting. Premium costs ${PRICES.monthly} for 30 days, ${PRICES.yearly} a year or ${PRICES.lifetime} once for lifetime, with a ${PRICES.trialDays}-day free trial and no credit card.`),
-          p(`The trade-offs are real too. GrowX needs desktop Chrome open on your computer, because it works in your own signed-in x.com tab. While your computer is off, only single scheduled posts on Premium go out, sent by X's own scheduler, and there is no phone app. Every GrowX account links ${BASE_X_ACCOUNT_SLOTS} X accounts for free. Our [GrowX vs Circleboom comparison](/alternatives/circleboom) sets out the differences side by side, with the date each fact was checked.`),
+          p(`The trade-offs are real too. GrowX needs ${ANY_BROWSER} open on your computer, because it works in your own signed-in x.com tab. While your computer is off, only single scheduled posts on Premium go out, sent by X's own scheduler, and there is no phone app. Every GrowX account links ${BASE_X_ACCOUNT_SLOTS} X accounts for free. Our [GrowX vs Circleboom comparison](/alternatives/circleboom) sets out the differences side by side, with the date each fact was checked. For other tools, see our list of [Circleboom alternatives by job](/blog/circleboom-alternatives).`),
         ],
       },
     ],
     faq: [
       {
         q: "How much is Circleboom per month?",
-        a: `On ${CB_CHECKED}, Circleboom's X plans cost $29.99 monthly or $12.99 a month billed yearly for Limited, and $35.99 monthly or $23.99 a month billed yearly for Pro, with Plus, Premium and Elite above that. Check circleboom.com for current prices.`,
+        a: `On ${CB_CHECKED}, Circleboom's X plans cost ${CB.limited.monthly} monthly or ${CB.limited.yearly} a month billed yearly for Limited, and ${CB.pro.monthly} monthly or ${CB.pro.yearly} a month billed yearly for Pro, with Plus, Premium and Elite above that. Check circleboom.com for current prices.`,
       },
       {
         q: "Does Circleboom have a free plan?",
@@ -606,7 +607,7 @@ export const round6Posts: Post[] = [
       },
       {
         q: "Is there a cheaper alternative to Circleboom?",
-        a: `For X alone, yes. GrowX has a free plan forever and Premium from ${PRICES.monthly} for 30 days, but it needs desktop Chrome open, and while your computer is off only single scheduled posts on Premium go out. Our GrowX vs Circleboom page compares the two side by side.`,
+        a: `For X alone, yes. GrowX has a free plan forever and Premium from ${PRICES.monthly} for 30 days, but it needs ${ANY_BROWSER} open on a computer, and while it is off only single scheduled posts on Premium go out. Our GrowX vs Circleboom page compares the two side by side.`,
       },
       {
         q: "Does Circleboom auto follow back new followers?",

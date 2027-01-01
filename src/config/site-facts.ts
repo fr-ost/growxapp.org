@@ -1,4 +1,4 @@
-import { BROWSERS, EDGE_SOON, EDGE_STORE_URL, EDGE_VERSION, HAS_EDGE, edgeSoon, onEdge } from "@/config/browsers";
+import { ANY_BROWSER, BROWSERS, EDGE_SOON, EDGE_STORE_URL, EDGE_VERSION, HAS_EDGE, edgeSoon, onEdge } from "@/config/browsers";
 import { CWS_URL } from "@/lib/cws";
 import { BASE_X_ACCOUNT_SLOTS, TRIAL_DAYS, X_ACCOUNT_SLOT_PRICE_LABEL, YEARLY_PER_MONTH, getTier, yearlySavings } from "@/config/pricing";
 import { MAX_PURCHASED_X_ACCOUNT_SLOTS } from "@/config/x-account-slots";
@@ -25,7 +25,7 @@ export const MIN_CHROME_VERSION = 116;
 export { CWS_URL };
 
 /** The Edge Add-ons listing, the version live there and "Chrome" or "Chrome and Microsoft Edge": see browsers.ts. */
-export { BROWSERS, EDGE_SOON, EDGE_STORE_URL, EDGE_VERSION, HAS_EDGE, edgeSoon, onEdge };
+export { ANY_BROWSER, BROWSERS, EDGE_SOON, EDGE_STORE_URL, EDGE_VERSION, HAS_EDGE, edgeSoon, onEdge };
 
 /** How many languages GrowX AI writes posts and replies in (since 2.6.4). The list is AI_LANGUAGES in src/content/ai-languages.ts. */
 export const AI_LANGUAGE_COUNT = 54;
@@ -93,7 +93,21 @@ export const INSTALL_FROM = HAS_EDGE ? "the Chrome Web Store or Microsoft Edge A
  * them). Said the same way in every FAQ and comparison (docs/PRODUCT_FACTS.md, "Posts with the computer off").
  */
 export const OFFLINE_POSTS_ANSWER =
-  "With Premium, single posts do, since version 2.7.0: GrowX hands them to X's own scheduler, and X sends them at their time. Threads, polls, long posts and everything on the free plan go out from your own Chrome, so the computer must be on with Chrome open. A post that is more than 6 hours late is never posted by itself; it waits for you as missed.";
+  "With Premium, single posts do, since version 2.7.0: GrowX hands them to X's own scheduler, and X sends them at their time. Threads, polls, long posts and everything on the free plan go out from your own browser, so the computer must be on with the browser open. A post that is more than 6 hours late is never posted by itself; it waits for you as missed.";
+
+/**
+ * What X says about tools that follow for you. Both pages were read on 1 January 2027; read them again before you change a
+ * word. Every page that talks about following by a tool says it in these words, so no two pages disagree.
+ */
+export const X_RULES_URL = "https://help.x.com/en/rules-and-policies/x-rules-and-best-practices";
+export const X_AUTOMATION_URL = "https://help.x.com/en/rules-and-policies/x-automation";
+/** X's rule in one line, for pages where following or unfollowing is only part of the story. */
+export const X_FOLLOW_RULE = `X's Help Center says "Automated proactive following and automated un-following are not allowed."`;
+/** The full answer, opened in the words that fit the question ("No.", "Yes."). */
+export const xFollowAnswer = (opening: string) =>
+  `${opening} ${X_FOLLOW_RULE} GrowX is an independent extension that X has not approved, so auto follow puts your account at some risk, including limits or suspension. GrowX lowers that risk with a slow default pace, breaks, hourly and daily caps and a slow-down after any warning from X, but it cannot remove it. Following by hand is the safest choice.`;
+/** "Does X allow auto follow tools?" */
+export const X_ALLOWS_AUTO_FOLLOW_ANSWER = xFollowAnswer("No.");
 
 /** Limits of the All Tools pages that the copy repeats (docs/PRODUCT_FACTS.md, All Tools). */
 export const TOOL_LIMITS = {

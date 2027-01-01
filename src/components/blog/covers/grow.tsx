@@ -1,4 +1,5 @@
 /** Covers for the growth and strategy posts. One scene per post, keyed by slug (see kit.tsx for the canvas). */
+import type { ReactNode } from "react";
 import {
   At, Box, C, Dot, Fill, Line, Oval, Person, Smile, arcD, around, bubbleD, checkD, cloudD, heartD, leafD, pinD, raysD, scallopD, sparkleD, spokesD, starD,
   type Covers, type Pt,
@@ -30,7 +31,54 @@ const Queen = ({ c, shade }: { c: string; shade: string }) => (
   </>
 );
 
+/** One arrow of the signpost, nailed to the post at (0, 0) and pointing right (way 1) or left (way -1). */
+const Sign = ({ y, way, deg, c, children }: { y: number; way: 1 | -1; deg: number; c: string; children: ReactNode }) => (
+  <At x={160} y={y} deg={deg}>
+    <Fill d={`M${-16 * way} -9H${66 * way}L${79 * way} 0L${66 * way} 9H${-16 * way}Z`} c={c} />
+    <Dot x={-4} y={0} r={1.8} c={C.ink} o={0.45} />
+    <Dot x={4} y={0} r={1.8} c={C.ink} o={0.45} />
+    {children}
+  </At>
+);
+
 export const growCovers: Covers = {
+  "circleboom-alternatives": {
+    bg: C.lime,
+    alt: "a wooden signpost with five coloured arrows pointing both ways where a road splits in two, with a small yellow bird on top",
+    art: (
+      <>
+        <Dot x={56} y={-34} r={26} c={C.sun} />
+        <Fill d={cloudD(20, 48, 1) + cloudD(246, 34, 0.9) + cloudD(150, -42, 1.3)} c={C.white} />
+        <Fill d="M-20 108Q60 78 160 100T340 88V230H-20Z" c={C.leaf} />
+        <Fill d="M-20 230V124Q70 108 160 124T340 116V230Z" c={C.green} />
+        <Fill d="M96 230Q142 176 126 148Q98 122 -10 115V103Q118 108 160 130Q200 104 330 93V105Q224 118 196 148Q180 176 232 230Z" c={C.sand} />
+        <Line d="M163 222Q162 190 161 158" c={C.white} w={4} dash="10 13" />
+        <Box x={154} y={22} w={12} h={112} r={3} c={C.brown} />
+        <Sign y={34} way={1} deg={-3} c={C.red}>
+          <Fill d={heartD(38, 0, 4.6)} c={C.white} />
+        </Sign>
+        <Sign y={54} way={-1} deg={3} c={C.blue}>
+          <Line d={checkD(-38, 0, 5)} c={C.white} w={3} />
+        </Sign>
+        <Sign y={74} way={1} deg={2} c={C.orange}>
+          <Fill d={starD(38, 0.5, 6.5)} c={C.white} />
+        </Sign>
+        <Sign y={94} way={-1} deg={-2} c={C.violet}>
+          <Box x={-42} y={-6.5} w={8} h={13} r={2} c={C.white} />
+          <Dot x={-38} y={3.8} r={1.1} c={C.violet} />
+        </Sign>
+        <Sign y={114} way={1} deg={-2} c={C.aqua}>
+          <Line d={arcD(37, -1, 4, 0, 359) + "M40 2L43 5"} c={C.white} w={2.4} />
+        </Sign>
+        <Fill d="M147 18Q150 6 161 8Q170 9 169 17Q168 23 158 23Q150 23 147 18Z" c={C.sun} />
+        <Fill d="M168 12L175 15L168 17Z" c={C.orange} />
+        <Dot x={164} y={12.5} r={1.4} c={C.ink} />
+        <Fill d="M152 16Q157 13 161 17Q157 21 152 16Z" c={C.amber} />
+        <Fill d={leafD(152, 137, 15, 236) + leafD(154, 138, 17, 262) + leafD(166, 138, 16, 282) + leafD(168, 137, 14, 308)} c={C.forest} />
+      </>
+    ),
+  },
+
   "twitter-growth-hacks": {
     bg: C.orange,
     alt: "a white rabbit peeking out of a black top hat, next to a magic wand with a star on its tip",

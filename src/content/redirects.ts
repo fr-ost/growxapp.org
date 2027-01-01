@@ -4,6 +4,8 @@
  * llms.txt and every internal link. Used by next.config.ts (redirects), scripts/check-redirects.ts and tests.
  *
  * Rules: a `to` is never itself a `from` (no chains), and every `to` is a live page in the sitemap.
+ * /blog/circleboom-alternatives redirected here from 27 Nov 2026 to 1 Jan 2027. It is a page again: the list answers
+ * "what are my options?", the comparison page "GrowX or Circleboom?" (docs/keyword-map.md).
  */
 export interface MergedUrl {
   from: string;
@@ -13,9 +15,8 @@ export interface MergedUrl {
 }
 
 export const MERGED_URLS: readonly MergedUrl[] = [
-  { from: "/blog/circleboom-alternatives", to: "/alternatives/circleboom", why: "Three Circleboom posts competed for one intent; now one comparison page." },
-  { from: "/blog/circleboom-vs-growx", to: "/alternatives/circleboom", why: "Three Circleboom posts competed for one intent; now one comparison page." },
-  { from: "/blog/growx-vs-circleboom-cost", to: "/alternatives/circleboom", why: "Three Circleboom posts competed for one intent; now one comparison page." },
+  { from: "/blog/circleboom-vs-growx", to: "/alternatives/circleboom", why: "Two Circleboom posts answered the comparison page's question: GrowX or Circleboom?" },
+  { from: "/blog/growx-vs-circleboom-cost", to: "/alternatives/circleboom", why: "Two Circleboom posts answered the comparison page's question: GrowX or Circleboom?" },
   { from: "/blog/hypefury-alternatives", to: "/alternatives/hypefury", why: "Same intent as the Hypefury comparison page." },
   { from: "/blog/how-to-grow-on-twitter-x", to: "/blog/how-to-get-more-followers-on-twitter", why: "Same intent as the growth pillar post." },
   { from: "/blog/bulk-follow-twitter-safely", to: "/blog/mass-follow-twitter-limits", why: "Same intent: the Twitter (X) follow limit per day." },

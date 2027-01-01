@@ -22,7 +22,7 @@ export const round7Posts: Post[] = [
     description:
       "A short verdict on 20 Twitter growth hacks in 2026: ten that still work, ten to stop using, and the reason for each one, with links to X's own sources.",
     excerpt:
-      "Ten growth hacks that still work on X, ten to stop using and one honest reason for each, checked against X's own pages.",
+      "Ten Twitter growth hacks that still work on X, ten to stop using and one honest reason for each, checked against X's own pages.",
     category: "Guides",
     keywords: ["Twitter growth hacks", "Twitter growth hack", "growth hacking Twitter", "Twitter growth hacking", "X growth hacks", "GrowX"],
     datePublished: DATE,

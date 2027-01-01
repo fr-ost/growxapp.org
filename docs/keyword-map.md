@@ -9,7 +9,8 @@ followers", "Twitter?" matches "twitter"), and the small words "on", "for" and "
 in the title, the H1, the first paragraph and the meta description; its second row's keyword sits in an H2 (and, where
 the action says so, in the title as a variant or in an FAQ).
 
-Created 29 Nov 2026 (branch `seo-keywords`). Current title = the live title before this change. Rows 26 to 36: the All Tools pages added for extension 2.6.0 (3 Dec 2026). Rows 37 and 38: Auto follow back (2.6.3) and New follower DM (2.6.2), added 17 Dec 2026.
+Created 29 Nov 2026 (branch `seo-keywords`). Current title = the live title before this change. Rows 26 to 36: the All Tools pages added for extension 2.6.0 (3 Dec 2026). Rows 37 and 38: Auto follow back (2.6.3) and New follower DM (2.6.2), added 17 Dec 2026. Row 39: added 25 Dec 2026. Row 40: added 1 Jan 2027, when the list of Circleboom alternatives came back
+(it redirected to /alternatives/circleboom from 27 Nov 2026).
 
 | # | Primary keyword | Secondary keywords | Owner page | Action | Current title | New title |
 |---|---|---|---|---|---|---|
@@ -51,6 +52,8 @@ Created 29 Nov 2026 (branch `seo-keywords`). Current title = the live title befo
 | 36 | twitter circle generator | x circle generator, twitter interaction circle | /features/twitter-circle-generator | New page (2.6.0) | (new) | Twitter Circle Generator: Your Top Interactions \| GrowX |
 | 37 | twitter auto follow back | auto follow back on x, follow back new followers automatically | /features/twitter-auto-follow-back | New page (2.6.3) | (new) | Twitter Auto Follow Back: Follow Back New Followers \| GrowX |
 | 38 | twitter auto dm | auto dm new followers on x, twitter welcome message for new followers | /features/twitter-auto-dm | New page (2.6.2) | (new) | Twitter Auto DM for New Followers: Welcome Messages \| GrowX |
+| 39 | twitter growth hacks | twitter growth hack, growth hacking twitter, twitter growth hacking | /blog/twitter-growth-hacks | New post (25 Dec 2026) | (new; Google showed /blog) | Twitter Growth Hacks in 2026: What Works, What Backfires \| GrowX |
+| 40 | circleboom alternatives | best circleboom alternatives, free circleboom alternative, circleboom alternatives for twitter | /blog/circleboom-alternatives | Bring back the post (1 Jan 2027) | (redirected to /alternatives/circleboom) | Best Circleboom Alternatives for X (Twitter) in 2027 \| GrowX |
 
 ## Other owners kept on purpose
 
@@ -58,6 +61,10 @@ Created 29 Nov 2026 (branch `seo-keywords`). Current title = the live title befo
   and FAQs also cover "on X" and "for free". The new /blog/how-to-grow-on-x does not target it.
 - "best time to post on twitter": /blog/best-time-to-post-on-twitter. The feature page
   /features/best-time-to-post-on-twitter targets "best time to post on x tool" instead.
+- "circleboom alternatives" and "circleboom alternative": two questions, so two pages. The plural (row 40) asks "what are
+  my options?" and belongs to the list, /blog/circleboom-alternatives. The singular ("circleboom alternative for x",
+  "growx vs circleboom") asks "GrowX or Circleboom?" and belongs to /alternatives/circleboom, which keeps its title and H1
+  and links to the list. The checker matches whole words, so the two never count as the same keyword.
 
 ## Rank log
 
@@ -104,4 +111,9 @@ position here. "-" means not in the data yet.
 | 36 | twitter circle generator | - | - | - | - |
 | 37 | twitter auto follow back | - | - | - | - |
 | 38 | twitter auto dm | - | - | - | - |
-| 39 | twitter growth hacks | twitter growth hack, growth hacking twitter, twitter growth hacking | /blog/twitter-growth-hacks | New post (25 Dec 2026) | (new; Google showed /blog) | Twitter Growth Hacks in 2026: What Works, What Backfires \| GrowX |
+| 39 | twitter growth hacks | - | - | - | - |
+| 40 | circleboom alternatives | - | - | - | - |
+
+From the round 5 audit, Google US on 1 January 2027: /features/twitter-auto-follow was number 4 for "twitter auto follow
+extension", the old address of /blog/circleboom-alternatives was number 7 for "circleboom alternative for twitter", and
+GrowX was not in the first 19 results for "circleboom alternative".

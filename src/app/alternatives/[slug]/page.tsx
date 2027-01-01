@@ -13,7 +13,8 @@ import { CwsButton } from "@/components/cws-link";
 import { LinkButton } from "@/components/ui/button";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { TRIAL_DAYS } from "@/config/pricing";
-import { alternativePages, getAlternative } from "@/content/alternatives";
+import { edgePendingLine } from "@/config/site-facts";
+import { GROWX_COLUMN_NEWER, alternativePages, getAlternative } from "@/content/alternatives";
 import { lastModifiedFor } from "@/app/sitemap";
 import { getFeaturePage } from "@/content/feature-pages";
 import { getPost } from "@/content/posts";
@@ -60,6 +61,7 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
   const features = page.relatedFeatures.map((s) => getFeaturePage(s)).filter((f): f is NonNullable<typeof f> => !!f);
   const others = alternativePages.filter((a) => a.slug !== page.slug);
   const updated = lastModifiedFor(path);
+  const edgeLine = edgePendingLine(page.newer ?? GROWX_COLUMN_NEWER);
 
   return (
     <>
@@ -90,8 +92,13 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
       >
         <p className="font-semibold text-text">{page.answer}</p>
         <p className="mt-4">{page.lead}</p>
+        {page.more ? (
+          <p className="mt-4">
+            <RichText text={page.more} />
+          </p>
+        ) : null}
         <p className="mt-4 text-sm text-muted">
-          {page.name} facts checked on <time dateTime={page.factsChecked}>{formatPostDate(page.factsChecked)}</time> on{" "}
+          We make GrowX. {page.name} facts checked on <time dateTime={page.factsChecked}>{formatPostDate(page.factsChecked)}</time> on{" "}
           <a href={page.pricingUrl} target="_blank" rel="nofollow noopener" className="text-link">
             {page.site}
             <span className="sr-only"> (opens in a new tab)</span>
@@ -183,7 +190,7 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
             <Link href="/pricing" className="text-link">
               pricing
             </Link>
-            .
+            .{edgeLine ? ` ${edgeLine}` : ""}
           </p>
         </Container>
       </Section>
