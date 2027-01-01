@@ -1,3 +1,5 @@
+import { X_FOLLOW_RULE_LINKED, X_RULES_CHECKED } from "@/config/site-facts";
+import { longDate } from "./compare-shared";
 import type { Block, Post } from "./posts";
 
 /**
@@ -11,23 +13,23 @@ const ul = (...items: string[]): Block => ({ type: "ul", items });
 const ol = (...items: string[]): Block => ({ type: "ol", items });
 
 const DATE = "2026-12-25";
-const CHECKED = "25 December 2026";
+/** X's developer pages were read again on this day; help.x.com refuses automatic readers, so its text comes from a search index. */
+const CHECKED = longDate(X_RULES_CHECKED);
 const GUIDELINES = "https://docs.x.com/developer-guidelines";
 
 export const round7Posts: Post[] = [
   {
     slug: "twitter-growth-hacks",
-    seoTitle: "Twitter Growth Hacks in 2026: What Works, What Backfires",
-    title: "Twitter Growth Hacks in 2026: What Still Works and What Gets You Limited",
+    seoTitle: "Twitter Growth Hacks in 2027: What Works, What Backfires",
+    title: "Twitter Growth Hacks in 2027: What Still Works and What Gets You Limited",
     description:
-      "A short verdict on 20 Twitter growth hacks in 2026: ten that still work, ten to stop using, and the reason for each one, with links to X's own sources.",
+      "A short verdict on 20 Twitter growth hacks in 2027: ten that still work, ten to stop using, and the reason for each one, with links to X's own sources.",
     excerpt:
       "Ten Twitter growth hacks that still work on X, ten to stop using and one honest reason for each, checked against X's own pages.",
     category: "Guides",
     keywords: ["Twitter growth hacks", "Twitter growth hack", "growth hacking Twitter", "Twitter growth hacking", "X growth hacks", "GrowX"],
     datePublished: DATE,
-    dateModified: DATE,
-    linksModified: "2027-01-01",
+    dateModified: "2027-01-01",
     readMinutes: 8,
     related: ["how-to-grow-on-x", "how-to-get-more-followers-on-twitter", "why-twitter-auto-follow-tools-broke"],
     takeaways: [
@@ -39,9 +41,9 @@ export const round7Posts: Post[] = [
     sections: [
       {
         id: "answer",
-        heading: "Which Twitter growth hacks still work in 2026?",
+        heading: "Which Twitter growth hacks still work in 2027?",
         blocks: [
-          p("The **Twitter growth hacks** that still work in 2026 are small habits done on purpose: early replies, strong first lines, reused best posts, a fresh pinned post and slow, relevant follows. The ones to stop are shortcuts that fake attention, such as follow churn, reply bots and bought followers, because X can limit your account for them."),
+          p("The **Twitter growth hacks** that still work in 2027 are small habits done on purpose: early replies, strong first lines, reused best posts, a fresh pinned post and slow, relevant follows. The ones to stop are shortcuts that fake attention, such as follow churn, reply bots and bought followers, because X can limit your account for them."),
           p("This page gives a short verdict on each hack and the reason for it. It isn't a full plan. For the basics step by step, read [how to grow on X](/blog/how-to-grow-on-x). For more tactics to test, read [30 ways to get more followers on Twitter](/blog/how-to-get-more-followers-on-twitter)."),
           p("One question sorts most hacks: would it still feel fine if your readers and X could see exactly how you did it? If yes, it is probably worth a test. If no, leave it."),
         ],
@@ -56,8 +58,8 @@ export const round7Posts: Post[] = [
             "**Run your best post again as something new.** Verdict: works. In the [code X published](https://github.com/xai-org/x-algorithm) for its For you feed, posts older than 48 hours are no longer picked, so a good idea deserves a second life. Turn a post into a thread or a picture. Don't paste the same text again. See how to [repurpose content for Twitter](/blog/repurpose-content-for-twitter).",
             "**Change your pinned post every month.** Verdict: works. People who like your reply may open your profile, and the pinned post is the first thing they read. An old launch post wastes that visit. Here are some [pinned tweet ideas](/blog/pinned-tweet-ideas).",
             "**Stay for 30 minutes after you post.** Verdict: works. In the ranking weights X published in August 2026, a likely reply counts for much more than a likely like. Answering people keeps the talk going. Our guide to [the Twitter algorithm](/blog/twitter-algorithm-explained) explains what is known and what is a guess.",
-            "**Follow the new followers of a similar account, slowly.** Verdict: works with care. Someone who followed an account like yours today is interested in your topic today. Pick a few people you would really like to read, and follow them at a calm pace. The risk starts when you do it in bulk.",
-            "**Post inside X Communities.** Verdict: works when you take part. You reach people who chose the topic, even if they don't follow you yet. Posts that only drop a link get ignored. Start with our [X Communities guide](/blog/x-communities-guide).",
+            "**Follow the new followers of a similar account, slowly.** Verdict: works with care. Someone who followed an account like yours today is interested in your topic today. Pick a few people you would really like to read, and follow them at a calm pace. The risk starts when you do it in bulk or let a tool do it.",
+            "**Join one group chat of your niche.** Verdict: works when you take part. X closed Communities in May 2026, and a group chat with a public join link is the closest thing now. You meet the regulars there, but strangers don't see it, so keep replying in public too. Our [X Communities guide](/blog/x-communities-guide) shows what replaced them.",
             "**Make one picture that explains something.** Verdict: works. A chart, a screenshot or a before and after can be understood in a second. One idea per picture is enough. See [how to get more likes on Twitter](/blog/how-to-get-more-likes-on-twitter) for sizes and text.",
             "**Run a small giveaway where a reply is the entry.** Verdict: works in small doses. People who answer a question start a conversation, and you learn what they want. Offer something only your readers would like, so prize hunters stay away. A [Twitter giveaway picker](/features/twitter-giveaway-picker) can draw the winner fairly.",
             "**Drop your weakest format every Friday.** Verdict: works slowly, but for everyone. Compare your posts with the free [engagement rate calculator](/tools/twitter-engagement-rate-calculator), stop the format that does worst and use the time for the one that does best.",
@@ -93,7 +95,7 @@ export const round7Posts: Post[] = [
             "**February 2026:** automated replies through the self-serve plans are limited to people who asked for them.",
             "**April 2026:** following, likes and quote posts are announced for removal from every self-serve plan, unfollowing included.",
           ),
-          p("The larger Enterprise plans are a separate contract. If your old tool went quiet this year, [why most auto follow tools stopped working](/blog/why-twitter-auto-follow-tools-broke) has the full timeline and a list of things to check."),
+          p("The larger Enterprise plans are a separate contract. If your old tool went quiet in 2026, [why most auto follow tools stopped working](/blog/why-twitter-auto-follow-tools-broke) has the full timeline and a list of things to check."),
           p("The ranking changed too. X now publishes much of the code behind the For you feed, and it scores how likely each reader is to reply, share, follow or press \"not interested\". A trick that brings the wrong readers can work against you."),
         ],
       },
@@ -117,7 +119,7 @@ export const round7Posts: Post[] = [
         heading: "Where does GrowX fit in?",
         blocks: [
           p("GrowX is a browser extension that makes some of the good hacks quicker. It finds fresh posts worth a reply, shows which of your posts did well, picks giveaway winners and, on Premium, brings your best posts back in new words. You write or approve every reply yourself, and it never sells followers or likes."),
-          p(`It also has a [smart auto follow](/features/twitter-auto-follow) that follows people from your niche slowly, with daily caps, random breaks and a slow-down after any warning from X. Be aware of the trade-off: X's [developer guidelines](${GUIDELINES}) say \"No bulk, aggressive, or automated following\" for apps built on its API. GrowX doesn't use the API, but X decides what it accepts on its site. Following by hand is the safest choice, and no tool can promise zero risk.`),
+          p(`It also has a [smart auto follow](/features/twitter-auto-follow) that follows people from your niche slowly, with daily caps, random breaks and a slow-down after any warning from X. Be aware of the trade-off. ${X_FOLLOW_RULE_LINKED} That covers every tool, GrowX included, so auto follow puts your account at some risk. Following by hand is the safest choice, and no tool can promise zero risk.`),
           p("GrowX is independent and not affiliated with X Corp. It is free to install, and you can [create a free account](/signup) to try the rest."),
         ],
       },
@@ -129,10 +131,10 @@ export const round7Posts: Post[] = [
       },
       {
         q: "Is growth hacking on Twitter allowed?",
-        a: "Yes, as long as the attention is real. Better posts, replies and careful follows are fine. Buying followers, trading likes, bulk following and posting the same text from several accounts break X's rules and can get your account limited.",
+        a: "Yes, as long as the attention is real. Better posts, replies and careful follows are fine. Buying followers, trading likes, bulk or automated following and posting the same text from several accounts break X's rules and can get your account limited.",
       },
       {
-        q: "Do follow and unfollow tricks still work in 2026?",
+        q: "Do follow and unfollow tricks still work in 2027?",
         a: "They are a bad idea. X names following people and dropping those who don't follow back as an example of aggressive behaviour. You also end up with a count that says nothing about who reads you.",
       },
       {

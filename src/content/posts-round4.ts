@@ -244,8 +244,7 @@ export const round4Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-17",
-    linksModified: "2026-12-25",
+    dateModified: "2027-01-01",
     readMinutes: 6,
     related: ["how-to-increase-twitter-engagement", "twitter-reply-strategy", "follow-for-follow-twitter"],
     sections: [
@@ -294,7 +293,7 @@ export const round4Posts: Post[] = [
             "**Build real peer circles.** A handful of people in the same niche who genuinely read each other and comment when they have something to add. The difference from a pod is that nobody is obliged and nothing is coordinated. A [Twitter circle generator](/features/twitter-circle-generator) shows who is already in yours.",
             "**Post at your best times** so your real followers see you while they are online.",
             "**Write posts that invite replies**: questions, opinions and specific stories from your own experience.",
-            "**Join X Communities** for your topic and contribute there. See our [X Communities guide](/blog/x-communities-guide).",
+            "**Join a group chat where people talk** instead of trading likes. X closed Communities in May 2026, and our [X Communities guide](/blog/x-communities-guide) shows what replaced them.",
           ),
         ],
       },
@@ -577,7 +576,7 @@ export const round4Posts: Post[] = [
   },
   {
     slug: "grow-on-twitter-in-your-language",
-    newer: ["aiLanguages", "writeLikeMe", "openAi", "templateLanguages"],
+    newer: ["openAi", "aiLanguages", "writeLikeMe", "templateLanguages", "xSchedule"],
     seoTitle: "Growing on X (Twitter) in Your Own Language",
     title: "Growing on X (Twitter) in Your Own Language: A Guide for Non-English Creators",
     description:
@@ -595,8 +594,7 @@ export const round4Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-28",
-    linksModified: "2026-12-25",
+    dateModified: "2027-01-01",
     readMinutes: 8,
     related: ["how-to-get-more-followers-on-twitter", "best-time-to-post-on-twitter", "how-to-find-your-niche-on-twitter"],
     sections: [
@@ -628,7 +626,7 @@ export const round4Posts: Post[] = [
           ol(
             "**Search your niche in your language** and note which accounts lead the conversation. These are your reply targets and growth sources.",
             "**Use the hashtags your audience uses**, which are often different from the English ones. Keep to one or two. See our [hashtags guide](/blog/twitter-hashtags-guide).",
-            "**Join X Communities** in your language and contribute there.",
+            "**Find a group chat in your language** and take part. X closed Communities in May 2026; our [X Communities guide](/blog/x-communities-guide) shows what replaced them.",
             "**Reply early** to the biggest accounts in your language: replies are where new readers discover you.",
           ),
         ],

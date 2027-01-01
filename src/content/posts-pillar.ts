@@ -1,11 +1,11 @@
-import { SOFTWARE_REQUIREMENTS, X_FOLLOW_LIMITS, X_LIMITS_URL } from "@/config/site-facts";
+import { SOFTWARE_REQUIREMENTS, X_FOLLOW_LIMITS, X_FOLLOW_RULE, X_FOLLOW_RULE_LINKED, X_LIMITS_URL } from "@/config/site-facts";
 import type { Block, Post } from "./posts";
 
 /**
  * The "how to grow on X" pillar guide (docs/keyword-map.md, row 24): one answer-first post that owns "how to grow on
  * X" and sends readers to the followers pillar (how-to-get-more-followers-on-twitter), the 30-day plan and the follow
  * limit guide instead of repeating them. It does not target "how to get more followers".
- * Rules as in posts.ts: GrowX claims match docs/PRODUCT_FACTS.md (extension v2.6.0) and src/config/features.ts. X's
+ * Rules as in posts.ts: GrowX claims match docs/PRODUCT_FACTS.md (read again on 1 January 2027) and src/config/features.ts. X's
  * own limits come from site-facts.ts (X's Help Center, read on 1 January 2027). No invented statistics, testimonials or
  * result promises; made-up examples are labelled as made up. Questions live in the post's `faq` field (rendered once
  * by the page, with FAQPage structured data).
@@ -21,33 +21,33 @@ const DATE = "2026-11-29";
 export const pillarPosts: Post[] = [
   {
     slug: "how-to-grow-on-x",
-    seoTitle: "How to Grow on X in 2026: A Simple, Safe Plan",
-    title: "How to Grow on X in 2026: A Simple, Safe Plan for Your Profile, Posts, Replies and Follows",
+    newer: ["xSchedule"],
+    seoTitle: "How to Grow on X in 2027: A Simple, Safe Plan",
+    title: "How to Grow on X in 2027: A Simple, Careful Plan for Your Profile, Posts, Replies and Follows",
     description:
-      "Learn how to grow on X in 2026 with a simple plan for your profile, niche, posts, replies and follows, plus a weekly routine of about 30 minutes a day.",
+      "Learn how to grow on X in 2027 with a simple plan for your profile, niche, posts, replies and follows, plus a weekly routine of about 30 minutes a day.",
     excerpt:
       "Growing on X is mostly a set of small, steady habits. This guide shows how to grow on X step by step, then turns the steps into a simple weekly plan of about 30 minutes a day.",
     category: "Guides",
     keywords: [
       "how to grow on X",
-      "how to grow on X 2026",
+      "how to grow on X 2027",
       "how to grow on X fast",
       "how to grow X account",
       "X growth tips",
-      "grow on Twitter in 2026",
+      "grow on Twitter in 2027",
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-28",
-    linksModified: "2027-01-01",
+    dateModified: "2027-01-01",
     readMinutes: 11,
     related: ["twitter-growth-plan", "how-to-get-more-followers-on-twitter", "mass-follow-twitter-limits"],
     sections: [
       {
         id: "short-answer",
-        heading: "How do you grow on X in 2026?",
+        heading: "How do you grow on X in 2027?",
         blocks: [
-          p("Here is how to grow on X in 2026: make your profile say what you post and who it is for, pick one niche, post at a pace you can keep, reply early to bigger accounts in your niche, follow relevant people slowly, and check your numbers once a week. It is simple, but it is not instant."),
+          p("Here is how to grow on X in 2027: make your profile say what you post and who it is for, pick one niche, post at a pace you can keep, reply early to bigger accounts in your niche, follow relevant people slowly, and check your numbers once a week. It is simple, but it is not instant."),
           p("None of these steps is a trick. Growth on X, which many people still call Twitter, comes from being clear, consistent and useful to one group of people. No honest guide can promise you a number of followers, because results depend on your niche, your posts and the time you put in."),
           p("This guide takes each step in order, then turns them into a simple weekly plan. When the basics are in place, our [30 tactics to get more followers on Twitter](/blog/how-to-get-more-followers-on-twitter) give you more ideas to test."),
         ],
@@ -116,7 +116,7 @@ export const pillarPosts: Post[] = [
         id: "follows",
         heading: "Who should you follow, and how fast?",
         blocks: [
-          p("Following relevant people still works if you do it slowly. When you follow someone, they may look at your profile, and some will follow back if it matches their interests. That only pays off when your profile and recent posts reward the visit."),
+          p("Following relevant people still works if you do it slowly. When you follow someone, they may look at your profile, and some will follow back if it matches their interests. That only pays off when your profile and recent posts reward the visit. A follow in both directions also counts for more than it used to: since July 2026 X gives posts between two people who follow each other more weight in the For you feed. Our guide to [the Twitter algorithm](/blog/twitter-algorithm-explained) has the source."),
           ul(
             "**Follow people who are active in your niche.** Good picks are people who reply to the accounts you admire, and people who recently followed accounts in your niche, because they care about your topic right now.",
             "**Keep a slow, human pace.** Spread follows across the day instead of doing them in bursts, and go even slower on a new account.",
@@ -125,7 +125,7 @@ export const pillarPosts: Post[] = [
           ),
           p(`How many follows a day is too many? [X's Help Center](${X_LIMITS_URL}) gives a technical limit of 400 a day. That is a ceiling, not a target, and X can refuse follows sooner. Our guide to the [Twitter follow limit per day](/blog/mass-follow-twitter-limits) explains how X's limits work and how to stay well inside them.`),
           p("If following by hand takes too long, a [Twitter auto follow extension](/features/twitter-auto-follow) can do the repetitive part. GrowX follows the newest followers of accounts you choose in your niche. On the free Slow pace it makes about 100 follows a day, 50 to 120 seconds apart, with a 20-minute rest every 10 follows. It slows down after any warning from X, and Alt+Shift+S stops it at once."),
-          note("No tool can promise zero risk on X. Start slowly, turn on GrowX's warm-up on a new account (it starts the daily cap at 60 and adds 20 a day), and watch how your account responds before you go faster."),
+          note(`No tool can promise zero risk on X. ${X_FOLLOW_RULE_LINKED} So auto follow puts your account at some risk with any tool, and following by hand is the safest choice. Here is [what X allows and how GrowX lowers the risk](/features/twitter-auto-follow#does-x-allow-auto-follow). If you use it, turn on the warm-up on a new account (it starts the daily cap at 60 and adds 20 a day) and watch how your account responds before you go faster.`),
         ],
       },
       {
@@ -183,7 +183,7 @@ export const pillarPosts: Post[] = [
         blocks: [
           p(`GrowX is a browser extension for X that needs ${SOFTWARE_REQUIREMENTS}. It works in your own signed-in x.com session and never asks for your X password. It takes over the repetitive parts of this plan, while the writing, the replies and the judgment stay with you. To see how it compares by job, read about the [best Chrome extensions for Twitter](/blog/best-chrome-extensions-for-twitter).`),
           ul(
-            "**Posts:** the [Twitter scheduler extension](/features/twitter-post-scheduler) queues posts and threads for your best hours, with up to 10 posts waiting on the free plan. On the free plan posts go out from your own Chrome, so keep the computer on and Chrome open when they are due. With Premium, X itself sends single posts, even when the computer is off.",
+            "**Posts:** the [Twitter scheduler extension](/features/twitter-post-scheduler) queues posts and threads for your best hours, with up to 10 posts waiting on the free plan. On the free plan posts go out from your own browser, so keep the computer on and the browser open when they are due. With Premium, X itself sends single posts, even when the computer is off.",
             "**Replies:** the [AI Twitter reply generator](/features/twitter-reply-targets) lists fresh posts from your sources, your VIPs and anyone you add, ranked so you can reply early. Replying and liking by hand are free. AI reply drafts are Premium, and GrowX never replies by itself: you read and approve every reply.",
             "**Cleanup:** the [Twitter unfollow tool](/features/twitter-unfollow-tool) finds accounts that never followed you back or have gone quiet. On the free plan you can unfollow up to 200 per run at a careful pace.",
           ),
@@ -196,7 +196,7 @@ export const pillarPosts: Post[] = [
       { q: "How long does it take to grow on X?", a: "There is no fixed timeline, and anyone who promises one is guessing. It depends on your niche, how often you post and reply, and how well your profile turns visits into follows. Give a plan at least four weeks, compare your numbers with where you started, and judge the trend rather than a single day." },
       { q: "How fast can I follow people on X?", a: `${X_FOLLOW_LIMITS} Newer accounts tend to be treated more strictly. Spread follows across the day, stay slow on a new account, and stop for the day if X says you can't follow more. GrowX's free Slow pace aims for about 100 follows a day.` },
       { q: "Can I grow on X without posting every day?", a: "Yes. Consistency matters more than volume, so three good posts a week that you keep up for months are worth more than a daily streak that stops after ten days. Write a few posts when you have time, schedule them for the hours your followers are online, and keep replying on the days you don't post." },
-      { q: "Is it safe to use a growth tool on X?", a: "No tool can promise zero risk on X. Pick one that works in your own browser session, never asks for your X password, keeps a slow, human pace and stops when X shows a warning. Read X's rules yourself, because they can change, and remember that you stay responsible for how you use any tool." },
+      { q: "Is it safe to use a growth tool on X?", a: `Not without risk, if it follows or unfollows for you. ${X_FOLLOW_RULE} Following by hand is the safest choice. If you use a tool, pick one that works in your own browser session, never asks for your X password, keeps a slow, human pace and stops when X shows a warning. No tool can promise zero risk on X, and you stay responsible for how you use it.` },
       { q: "What does GrowX do for free?", a: "The free plan includes auto follow at the Slow pace (about 100 a day), up to 10 scheduled posts waiting, analytics for your latest 30 posts, who followed you back, the Growth Score and AI Growth Coach, 7 days of follower history, fresh posts to reply to by hand, the cleanup scan with up to 200 unfollows per run and List follow for 50 accounts at a time. AI writing, AI reply drafts and automatic cleanup are Premium, with a free 14-day trial and no credit card needed." },
     ],
   },

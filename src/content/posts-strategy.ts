@@ -16,24 +16,23 @@ export const strategyPosts: Post[] = [
   {
     slug: "twitter-algorithm-explained",
     seoTitle: "Twitter Algorithm Explained: How the X Algorithm Works",
-    title: "The Twitter Algorithm Explained: How the X For You Feed Ranks Posts in 2026",
+    title: "The Twitter Algorithm Explained: How the X For You Feed Ranks Posts in 2027",
     description:
-      "The Twitter algorithm in 2026: what is publicly known about how X ranks posts, what is not, and the habits that help, plus where GrowX fits in.",
+      "The Twitter algorithm in 2027: what is publicly known about how X ranks posts, what is not, and the habits that help, plus where GrowX fits in.",
     excerpt:
       "What is actually known about how X ranks posts in the For you feed, what is guesswork, and the practical habits that give your posts a fair chance.",
     category: "Guides",
     keywords: [
       "Twitter algorithm",
       "how the X algorithm works",
-      "X algorithm 2026",
+      "X algorithm 2027",
       "Twitter algorithm explained",
       "For you feed",
       "X ranking signals",
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-20",
-    linksModified: "2027-01-01",
+    dateModified: "2027-01-01",
     readMinutes: 7,
     related: ["how-to-increase-twitter-engagement", "twitter-reply-strategy", "best-time-to-post-on-twitter"],
     takeaways: [
@@ -48,7 +47,7 @@ export const strategyPosts: Post[] = [
         heading: "What people mean by \"the Twitter algorithm\"",
         blocks: [
           p("When people talk about **the Twitter algorithm**, they usually mean the system that decides which posts appear in the **For you** feed on X, and in what order. It is not one formula. It is a set of systems that collect candidate posts, predict how likely you are to engage with each one, filter out what you should not see, and blend the result into a feed."),
-          p("The details change often. X now publishes much of the code behind the For you feed, but it also tests changes on part of its traffic and reads many settings from a live configuration. This guide sticks to what X has published, avoids made-up numbers and turns it into habits you can act on this week, with notes on where **GrowX**, a Chrome extension for X (Twitter), can help. If someone tells you one reply is worth exactly so many likes, be careful: X's own notes say its weights apply to each reader's predicted chance of acting, not to raw counts."),
+          p("The details change often. X now publishes much of the code behind the For you feed, but it also tests changes on part of its traffic and reads many settings from a live configuration. This guide sticks to what X has published, avoids made-up numbers and turns it into habits you can act on this week, with notes on where **GrowX**, a browser extension for X (Twitter), can help. If someone tells you one reply is worth exactly so many likes, be careful: X's own notes say its weights apply to each reader's predicted chance of acting, not to raw counts."),
         ],
       },
       {
@@ -75,6 +74,7 @@ export const strategyPosts: Post[] = [
             "**Ranking.** A machine learning model reads your recent activity and predicts, for each post, how likely you are to like, reply, repost, quote, share, click, spend time on it or follow the author, and also how likely you are to mark it as not interesting, mute or block the author, or report it. The predictions are combined into one score with weights, then adjusted so one author does not dominate and posts from accounts you do not follow score a bit lower.",
           ),
           p("Two caveats matter. First, X says many settings come from a live configuration system, that it copies the main live values into the public code, and that it runs experiments on a small share of traffic, so the code is a close guide, not an exact copy of what you see today. Second, code shows how signals are combined, not what the live model has learned from data. So the useful lessons are about the shape of the system, not exact numbers."),
+          p("X also writes down some of its changes with their dates. In July 2026 it gave posts between people who follow each other more weight, and in October 2026 it made the model better at predicting how long you will spend on a post. We read the code and these notes on 1 January 2027."),
         ],
       },
       {
@@ -84,9 +84,11 @@ export const strategyPosts: Post[] = [
           p("The published code and weights make a few principles clear. X can change any of them at any time, so read them as a direction, not a scoring sheet:"),
           ul(
             "**Engagement from interested people.** In the published weights, a predicted reply, quote, share or follow counts for much more than a predicted like, and time spent reading counts too. Because each weight multiplies one reader's predicted chance of acting, engagement from people likely to care about the topic matters more than random attention. Our guide on [how to get more likes on Twitter](/blog/how-to-get-more-likes-on-twitter) is built around that idea.",
+            "**People who follow each other.** Since July 2026 an original post counts for more when you and its author [follow each other](https://github.com/xai-org/x-algorithm/blob/main/docs/BIDIRECTIONAL_BOOST_CHANGE.md). The extra weight goes to one prediction: that you will reply. So it helps with people you really talk to, and much less with traded follows.",
             "**Conversation.** Replies, especially when the author answers back, show that a post started a real discussion rather than collecting a passive tap.",
             "**Relevance.** Posts tend to reach people who already engage with similar topics and accounts. A clear niche makes it easier for the system to find your readers.",
             "**Recency.** The For you feed favours fresh posts. In the published code, posts older than 48 hours are not even candidates, so the first hours after posting are when a post has its best chance to be picked up.",
+            "**A chance for small accounts.** The published code can move up a post that is less than two hours old and has fewer than 200 views in the feed, when its author has up to 50,000 followers. It lifts one such post each time a feed is built, so it is a chance and not a promise.",
             "**Good standing.** Accounts that follow X's rules, look authentic and are not flagged for spam tend to do better. X's enforcement approach, which it describes as \"freedom of speech, not freedom of reach\", can limit the visibility of posts that break certain rules. Since August 2026, X has been testing an **Under the Hood** report that shows some accounts whether such labels were applied; our [Twitter shadowban](/blog/twitter-shadowban) guide explains it.",
           ),
         ],

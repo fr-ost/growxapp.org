@@ -1,11 +1,12 @@
-import { SOFTWARE_REQUIREMENTS, PRICES, xFollowAnswer } from "@/config/site-facts";
+import { AI_LANGUAGE_COUNT, APP_LANGUAGES_LINE, BROWSERS, SOFTWARE_REQUIREMENTS, PRICES, X_FOLLOW_RULE_LINKED, xFollowAnswer } from "@/config/site-facts";
+import { TH } from "./tweet-hunter-facts";
 import type { Block, Post } from "./posts";
 import { byCard } from "@/config/payment-copy";
 
 /**
  * Round 5 guides: getting more followers, tweet hooks, unfollowing inactive accounts, Chrome extensions for X,
  * a 30-day growth plan and analytics tools.
- * Rules as in posts.ts: GrowX claims match docs/PRODUCT_FACTS.md (extension v2.4.7). Other products are described by
+ * Rules as in posts.ts: GrowX claims match docs/PRODUCT_FACTS.md. Other products are described by
  * category, not by invented features, prices or ratings. X's own rules and screens change, so claims about X stay
  * generic and send readers to X to check.
  */
@@ -22,7 +23,7 @@ export const round5Posts: Post[] = [
   {
     slug: "how-to-get-more-followers-on-twitter",
     seoTitle: "How to Get More Followers on Twitter (X): 30 Tactics",
-    title: "How to Get More Followers on Twitter (X): 30 Practical Tactics for 2026",
+    title: "How to Get More Followers on Twitter (X): 30 Practical Tactics for 2027",
     description:
       "How to get more followers and grow on Twitter (X): 30 practical tactics for your profile, posts, replies and network, a weekly routine and what to avoid.",
     excerpt:
@@ -40,8 +41,7 @@ export const round5Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-29",
-    linksModified: "2027-01-01",
+    dateModified: "2027-01-01",
     readMinutes: 12,
     related: ["how-to-grow-on-x", "first-1000-followers-on-x", "twitter-growth-plan"],
     sections: [
@@ -110,7 +110,7 @@ export const round5Posts: Post[] = [
           ul(
             "**19. Follow active people in your niche.** When you follow someone, they may look at your profile, and if it matches their interests some will follow back. Keep it to a human pace; the guide to the [Twitter follow limit per day](/blog/mass-follow-twitter-limits) covers delays and daily limits.",
             "**20. Follow the newest followers of accounts in your niche.** Someone who followed a niche account a few hours ago is active and interested in the topic right now. This is how GrowX [smart auto follow](/features/twitter-auto-follow) picks people.",
-            "**21. Join X Communities for your topic.** Posts inside a community reach people who chose that topic. The [X Communities guide](/blog/x-communities-guide) explains how to contribute without spamming.",
+            "**21. Join a group chat for your topic.** X closed Communities in May 2026. The closest thing today is a group chat with a public join link, where you meet the regulars of your niche. Our [X Communities guide](/blog/x-communities-guide) shows what replaced them and how to take part without spamming.",
             "**22. Build a small peer circle.** A few people at your level who genuinely read and reply to each other help everyone get started. A [Twitter circle generator](/features/twitter-circle-generator) shows who you already talk with most. Keep it voluntary; coordinated like-trading is a different thing, explained in [engagement groups](/blog/twitter-engagement-groups).",
             "**23. Keep your key accounts in an X List.** A private list of the 30 or 50 accounts you most want to build relationships with makes it easy to see their posts first and reply early. See the [X Lists guide](/blog/twitter-lists-guide).",
           ),
@@ -175,10 +175,10 @@ export const round5Posts: Post[] = [
         id: "growx",
         heading: "Where GrowX helps",
         blocks: [
-          p("Most of these tactics are habits only you can build: your profile, your posts, your replies. GrowX, a Chrome extension for X, takes over the repetitive parts so you have more time for them."),
+          p("Most of these tactics are habits only you can build: your profile, your posts, your replies. GrowX, a browser extension for X, takes over the repetitive parts so you have more time for them."),
           ul(
             "**Grow**: [smart auto follow](/features/twitter-auto-follow) follows the newest followers of your source accounts and ranks everyone else by a follow-back score from 1 to 99, with random delays, breaks and daily caps. The **source leaderboard** shows the follow-back rate, retention and cost of each source.",
-            "**AI Creator Studio**: a [post scheduler](/features/twitter-post-scheduler) for posts and threads (up to 25 parts and 4 images per post) with queue slots (09:00, 13:00 and 18:30 by default), a best-time-to-post heat map built from your own posts and 52 templates. The free plan keeps up to 10 posts waiting; Premium removes the limit and adds GrowX AI, which drafts on your own computer. The [AI Reply Assistant](/features/twitter-reply-targets) lists fresh posts from your sources and VIPs so you can reply early. Nothing is sent until you press the button.",
+            "**AI Creator Studio**: a [post scheduler](/features/twitter-post-scheduler) for posts and threads (up to 25 parts and 4 images per post) with queue slots (09:00, 13:00 and 18:30 by default), a best-time-to-post heat map built from your own posts and 52 templates. The free plan keeps up to 10 posts waiting; Premium removes the limit and adds GrowX AI, which by default drafts on your own computer. The [AI Reply Assistant](/features/twitter-reply-targets) lists fresh posts from your sources and VIPs so you can reply early. Nothing is sent until you press the button.",
             "**Analytics**: who followed you back, a Growth Score, post analytics, **What works** for topics and formats, a daily follower tracker and, on Premium, which posts brought followers.",
             "**Goals**: daily goals for posts, replies and new followers, streaks and milestones, and a monthly goal planner that shows the daily pace a target would need.",
             "**Cleanup**: find accounts that don't follow back or have gone inactive, and unfollow them at a careful pace.",
@@ -567,8 +567,9 @@ export const round5Posts: Post[] = [
   },
   {
     slug: "best-chrome-extensions-for-twitter",
-    seoTitle: "Best Chrome Extensions for Twitter (X) in 2026",
-    title: "The Best Chrome Extensions for Twitter (X) in 2026, Organised by the Job You Need Done",
+    newer: ["openAi", "newFollowerDm", "aiLanguages", "xSchedule"],
+    seoTitle: "Best Chrome Extensions for Twitter (X) in 2027",
+    title: "The Best Chrome Extensions for Twitter (X) in 2027, Organised by the Job You Need Done",
     description:
       "The best Chrome extensions for Twitter (X) by job: growth, scheduling, AI writing, analytics and focus, plus how to vet one before you install it.",
     excerpt:
@@ -584,8 +585,7 @@ export const round5Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-28",
-    linksModified: "2027-01-01",
+    dateModified: "2027-01-01",
     readMinutes: 8,
     related: ["best-twitter-growth-tools", "twitter-analytics-tools", "typefully-vs-tweet-hunter"],
     sections: [
@@ -602,17 +602,17 @@ export const round5Posts: Post[] = [
         id: "growth",
         heading: "1. Growth and all-in-one: GrowX",
         blocks: [
-          p("GrowX is a Chrome extension for growing on X. It brings the daily jobs of an X account into one dashboard that works inside your own signed-in x.com tab:"),
+          p(`GrowX is a ${BROWSERS} extension for growing on X. It brings the daily jobs of an X account into one dashboard that works inside your own signed-in x.com tab:`),
           ul(
             "**Grow**: [smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche and ranks everyone else by a follow-back score from 1 to 99, with the Slow pace (about 100 a day) on the free plan. [List follow](/features/twitter-list-follow) follows exactly the accounts on your own list.",
             "**AI Creator Studio**: a [post scheduler](/features/twitter-post-scheduler) for posts and threads with queue slots, a best-time-to-post heat map, a calendar, drafts and 52 templates.",
-            "**GrowX AI (Premium)**: Write, Improve, Hooks, Thread it and AI replies in 54 languages, on your own computer by default with Chrome's built-in AI model.",
+            `**GrowX AI (Premium)**: Write, Improve, Hooks, Thread it and AI replies in ${AI_LANGUAGE_COUNT} languages. By default it runs on your own computer with the AI model built into Chrome. You can pick OpenAI with your own API key instead.`,
             "**AI Reply Assistant** (in AI Creator Studio): [fresh posts](/features/twitter-reply-targets) so you can reply early. Likes and replies are only sent when you press the button, and the only direct message GrowX sends is your own welcome to new followers, if you turn on [New follower DM](/features/twitter-auto-dm).",
             "**Analytics**: who followed back, a Growth Score, post analytics, what works, top fans and a daily [unfollower tracker](/features/twitter-unfollower-tracker).",
             "**Cleanup**: find accounts that don't follow back or are inactive and unfollow them at a careful pace.",
           ),
           p(`GrowX has a free plan forever. Premium costs ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime, ` + byCard("prepaid with no automatic renewal", "by card (renewing until you cancel) or prepaid in crypto") + ", and every Premium feature can be tried free for 14 days without a card. See [pricing](/pricing)."),
-          note("Honest limits: because GrowX works in your browser, auto follow and most scheduled posts need the computer on with Chrome open. The exception is single posts on Premium, which X's own scheduler sends. GrowX is built only for X, so it won't post to other networks. And no tool can promise zero risk on X; GrowX slows down by itself after any warning and stops if your account needs attention."),
+          note(`Honest limits: because GrowX works in your browser, auto follow and most scheduled posts need the computer on with the browser open. The exception is single posts on Premium, which X's own scheduler sends. GrowX is built only for X, so it won't post to other networks. ${X_FOLLOW_RULE_LINKED} So auto follow always carries some risk, and no tool can promise zero risk on X: GrowX slows down by itself after any warning and stops if your account needs attention.`),
         ],
       },
       {
@@ -696,22 +696,23 @@ export const round5Posts: Post[] = [
       },
       {
         id: "setup",
-        heading: "Setting up GrowX in Chrome",
+        heading: "How do you set up GrowX?",
         blocks: [
-          p(`GrowX needs ${SOFTWARE_REQUIREMENTS}; it isn't a mobile app. It works inside your signed-in x.com session, never asks for your X password and doesn't use X's OAuth app access. Your settings, queue, history and analytics stay in Chrome's storage on your computer, and optional anonymous usage statistics can be switched off. The extension is available in 21 languages.`),
-          p("After installing, open x.com in the same Chrome profile and finish the setup wizard. Then add a few source accounts in your niche, set your queue slots and choose a pace. " + TRY),
+          p(`GrowX needs ${SOFTWARE_REQUIREMENTS}; it isn't a mobile app. It works inside your signed-in x.com session, never asks for your X password and doesn't use X's OAuth app access. Your settings, queue, history and analytics stay in your browser's storage on your computer, and optional anonymous usage statistics can be switched off. ${APP_LANGUAGES_LINE}.`),
+          p("After installing, open x.com in the same browser profile and finish the setup wizard. Then add a few source accounts in your niche, set your queue slots and choose a pace. " + TRY),
         ],
       },
     ],
     faq: [
       { q: "What is the best Chrome extension for growing on Twitter?", a: "It depends on the job. For growth, look for paced following with good targeting, scheduling, analytics and cleanup in one place. That is what GrowX does, and since we make it, judge it with the same checks as any other tool. For writing help or focus, pick a tool built for that job." },
-      { q: "Are Twitter Chrome extensions safe?", a: "Many are, but check the permissions, the developer, the update history and where data is stored, and never type your X password into an extension. No tool can promise zero risk on X." },
+      { q: "Are Twitter Chrome extensions safe?", a: "Many are, but check the permissions, the developer, the update history and where data is stored, and never type your X password into an extension. One that follows or unfollows for you always carries some risk, because X does not allow automated following. No tool can promise zero risk on X." },
       { q: "Does GrowX work on the X mobile app?", a: `No. GrowX is a browser extension for computers. It needs ${SOFTWARE_REQUIREMENTS}.` },
       { q: "Can I use GrowX with other X extensions?", a: "Yes, but don't run two tools that follow or unfollow automatically at the same time, and let only one tool publish a given post." },
     ],
   },
   {
     slug: "twitter-growth-plan",
+    newer: ["xSchedule"],
     seoTitle: "Twitter Growth Plan: 30 Days on X, Week by Week",
     title: "A Week-by-Week Twitter (X) Growth Plan: 30 Days of Daily Tasks and Weekly Reviews",
     description:
@@ -729,8 +730,7 @@ export const round5Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-29",
-    linksModified: "2027-01-01",
+    dateModified: "2027-01-01",
     readMinutes: 10,
     related: ["how-to-get-more-followers-on-twitter", "first-1000-followers-on-x", "twitter-content-calendar"],
     sections: [
@@ -783,7 +783,7 @@ export const round5Posts: Post[] = [
         blocks: [
           ul(
             "**Reply early.** Pick a handful of bigger accounts in your niche and reply within the first hour of their posts, adding an example, a number or a counterpoint. Our [reply strategy](/blog/twitter-reply-strategy) covers the details.",
-            "**Join one or two X Communities** for your topic and contribute there a few times this week. See the [X Communities guide](/blog/x-communities-guide).",
+            "**Join one group chat for your topic** and take part a few times this week. X closed Communities in May 2026, and our [X Communities guide](/blog/x-communities-guide) shows what replaced them.",
             "**Follow relevant people at a human pace**, starting with people who recently followed accounts in your niche. Slow and steady, not in bursts.",
             "**Publish your first thread of the month** on the topic you know best. [How to write a thread](/blog/how-to-write-a-twitter-thread) has a structure to reuse.",
             "**Start a posting queue** so a busy day doesn't break your rhythm. [How to schedule tweets](/blog/how-to-schedule-tweets) shows how.",
@@ -862,7 +862,7 @@ export const round5Posts: Post[] = [
         id: "growx",
         heading: "Run the plan with GrowX",
         blocks: [
-          p("GrowX, a Chrome extension for X, has a tool for most steps of this plan:"),
+          p("GrowX, a browser extension for X, has a tool for most steps of this plan:"),
           ul(
             "**Goals**: the monthly goal planner, daily goals for posts, replies and new followers, and streaks and milestones keep the daily checklist honest.",
             "**AI Creator Studio**: queue slots, a best-time-to-post heat map from your own posts and followers, a calendar, drafts and 52 templates (see the [post scheduler](/features/twitter-post-scheduler)), and the [AI Reply Assistant](/features/twitter-reply-targets), which lists fresh posts from your sources and VIPs, ranked by freshness and how fast they take off.",
@@ -870,7 +870,7 @@ export const round5Posts: Post[] = [
             "**Analytics**: who followed back, your Growth Score and the AI Growth Coach's next steps, post analytics, what works and a daily follower tracker. Premium adds which posts brought followers and a weekly report every Monday, handy for the weekly review.",
             "**Cleanup and evergreen**: unfollow non-followers and inactive accounts at a careful pace, and with Premium let evergreen recycling bring your best posts back with variants.",
           ),
-          p("Scheduled posts and auto follow run from your own Chrome, so keep the computer on with Chrome open when they are due. " + TRY),
+          p("Auto follow and most scheduled posts run from your own browser, so keep the computer on with the browser open when they are due. The exception is single posts on Premium, which X itself sends. " + TRY),
         ],
       },
     ],
@@ -883,8 +883,9 @@ export const round5Posts: Post[] = [
   },
   {
     slug: "twitter-analytics-tools",
+    newer: ["accountHealth"],
     seoTitle: "Twitter Analytics Tools: What to Use and What to Measure",
-    title: "Twitter Analytics Tools in 2026: What to Measure, What X Shows You and When You Need More",
+    title: "Twitter Analytics Tools in 2027: What to Measure, What X Shows You and When You Need More",
     description:
       "Twitter analytics tools by type: what X's own analytics show, what extensions and dashboards add, what to measure and how to pick a tool for X.",
     excerpt:
@@ -900,8 +901,7 @@ export const round5Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-20",
-    linksModified: "2026-12-25",
+    dateModified: "2027-01-01",
     readMinutes: 9,
     related: ["twitter-analytics-guide", "who-unfollowed-me-on-twitter", "best-chrome-extensions-for-twitter"],
     sections: [
@@ -940,6 +940,7 @@ export const round5Posts: Post[] = [
         blocks: [
           p("X shows a view count under each post, along with its likes, reposts, replies and bookmarks. X also has analytics screens for your account, but what they include, and which accounts can see them, has changed several times and can depend on your account type and subscription. Check what your own account shows today rather than relying on any guide, this one included."),
           p("X's numbers are the **official record**, so use them as the reference when tools disagree. Where they are thinner is in the comparisons that turn numbers into decisions: grouping posts by topic or format, linking a post to the followers who arrived after it, and keeping a list of who unfollowed you. X doesn't notify you when someone unfollows, which is why [unfollower trackers](/blog/who-unfollowed-me-on-twitter) exist."),
+          p("One newer report is worth knowing. Since August 2026 X has been testing **Under the Hood**, a monthly report that shows some accounts whether X put labels on them or their posts that limit who sees them. Our [Twitter shadowban](/blog/twitter-shadowban) guide explains how to read it."),
         ],
       },
       {
@@ -972,7 +973,7 @@ export const round5Posts: Post[] = [
         id: "closed",
         heading: "If your analytics tool closed or left X",
         blocks: [
-          p("X tools come and go. In July 2026 **BlackMagic**, an X analytics tool owned by Hypefury, shut down. If your routine depended on a tool like that, a short checklist helps:"),
+          p(`X tools come and go. In July 2026 **BlackMagic**, an X analytics tool owned by Hypefury, shut down. **Tweet Hunter**, which has post analytics too, closes on ${TH.closes}; here is [what to export first](/alternatives/tweet-hunter). If your routine depends on a tool like that, a short checklist helps:`),
           ol(
             "**Save what you still can**: any exports, screenshots of your best posts and your follower numbers.",
             "**Write down your baseline**: followers, typical views and engagement rate, best topics. That is what you will compare the new tool against.",
@@ -1000,17 +1001,19 @@ export const round5Posts: Post[] = [
         id: "growx",
         heading: "GrowX Analytics: what it measures",
         blocks: [
-          p("GrowX is a Chrome extension for X with analytics built in next to its scheduler and growth tools. It reads your numbers through an **x.com tab that is already open**, one small step per minute at most, refreshes your post analytics every 3 hours while x.com is open, and keeps everything in Chrome's storage on your computer."),
+          p(`GrowX is a ${BROWSERS} extension for X with analytics built in next to its scheduler and growth tools. It reads your numbers through an **x.com tab that is already open**, one small step per minute at most, refreshes your post analytics every 3 hours while x.com is open, and keeps everything in your browser's storage on your computer.`),
           ul(
-            "**Who followed back** and **Growth Score 2.0** (new in 2.5.1): which follows turned into followers and how fast, and one score from 0 to 100 from six parts of your own numbers, with an AI Growth Coach.",
+            "**Who followed back** and the **Growth Score**: which follows turned into followers and how fast, and one score from 0 to 100 from six parts of your own numbers, with an AI Growth Coach.",
             "**Post analytics**: views, likes, reposts, replies, bookmarks and engagement rate for your recent posts. The free plan covers your latest 30 posts.",
             "**What works**: topics and formats (questions, images, text, threads, links) compared by engagement.",
             "**Best time to post**: a week-by-24-hour heat map from your own posts and when your followers are active.",
             "**Follower tracker**: once a day, who followed and who unfollowed you, with 7 days of history free. Premium keeps the full history and adds one-click unfollow back. See the [unfollower tracker](/features/twitter-unfollower-tracker).",
+            "**Audience**: who follows you, worked out from public profiles on your own computer, such as countries, account age and [how many look like bots](/features/twitter-audience-quality).",
+            "**Account Health**, since version 2.7.0: it reads X's own monthly report about your account and explains every label on it.",
             "**Top fans**, a growth chart, daily goals, streaks and a monthly goal planner.",
             "**Premium extras**: which posts brought followers (new followers in the 24 hours after each post, above your usual pace), follower quality and a weekly report every Monday.",
           ),
-          p("The trade-off is coverage: GrowX only knows what it has seen while Chrome was running with x.com open, so history starts on the day you install it. X's own analytics remain the official record. Details on the [analytics feature page](/features/twitter-analytics)."),
+          p("The trade-off is coverage: GrowX only knows what it has seen while your browser was running with x.com open, so history starts on the day you install it. X's own analytics remain the official record. Details on the [analytics feature page](/features/twitter-analytics)."),
         ],
       },
       {

@@ -37,7 +37,7 @@ Created 29 Nov 2026 (branch `seo-keywords`). Current title = the live title befo
 | 21 | x analytics free | twitter analytics free, twitter analytics extension | /features/twitter-analytics | Retitle and optimize | Twitter Analytics Chrome Extension: Free Post Stats \| GrowX | X Analytics Free: Twitter Analytics Extension \| GrowX |
 | 22 | twitter shadowban checker | twitter shadowban test, x shadowban checker | /tools/twitter-shadowban-checker | Optimize | Free Twitter Shadowban Checker: Test Your X Account \| GrowX | Twitter Shadowban Checker: Free Test for X Accounts \| GrowX |
 | 23 | twitter follow limit per day | does twitter have a follow limit, twitter follow limit reached, twitter follow limit 7500 | /blog/mass-follow-twitter-limits | Optimize with official facts | Twitter (X) Follow Limit Per Day: How Many Is Safe? \| GrowX | Twitter Follow Limit Per Day: How Many Is Safe? \| GrowX |
-| 24 | how to grow on x | how to grow on x 2026, how to grow on x fast, how to grow x account | /blog/how-to-grow-on-x | New post | (new) | How to Grow on X in 2026: A Simple, Safe Plan \| GrowX |
+| 24 | how to grow on x | how to grow on x 2027, how to grow on x fast, how to grow x account | /blog/how-to-grow-on-x | New post | (new) | How to Grow on X in 2027: A Simple, Safe Plan \| GrowX |
 | 25 | reply guy strategy | reply guy twitter, how to get followers by replying | /blog/twitter-reply-strategy | Retitle | Twitter Reply Strategy: Get Followers by Replying \| GrowX | Reply Guy Strategy on X: Get Followers by Replying \| GrowX |
 | 26 | twitter tools extension | x tools extension, twitter tools chrome extension, twitter toolkit | /features/twitter-toolkit | New page (2.6.0) | (new) | Twitter Tools Extension: 11 X Tools in One Place \| GrowX |
 | 27 | twitter following tracker | see who someone follows on twitter, twitter follow tracker | /features/twitter-following-tracker | New page (2.6.0) | (new) | Twitter Following Tracker: See Who They Follow \| GrowX |
@@ -52,7 +52,7 @@ Created 29 Nov 2026 (branch `seo-keywords`). Current title = the live title befo
 | 36 | twitter circle generator | x circle generator, twitter interaction circle | /features/twitter-circle-generator | New page (2.6.0) | (new) | Twitter Circle Generator: Your Top Interactions \| GrowX |
 | 37 | twitter auto follow back | auto follow back on x, follow back new followers automatically | /features/twitter-auto-follow-back | New page (2.6.3) | (new) | Twitter Auto Follow Back: Follow Back New Followers \| GrowX |
 | 38 | twitter auto dm | auto dm new followers on x, twitter welcome message for new followers | /features/twitter-auto-dm | New page (2.6.2) | (new) | Twitter Auto DM for New Followers: Welcome Messages \| GrowX |
-| 39 | twitter growth hacks | twitter growth hack, growth hacking twitter, twitter growth hacking | /blog/twitter-growth-hacks | New post (25 Dec 2026) | (new; Google showed /blog) | Twitter Growth Hacks in 2026: What Works, What Backfires \| GrowX |
+| 39 | twitter growth hacks | twitter growth hack, growth hacking twitter, twitter growth hacking | /blog/twitter-growth-hacks | New post (25 Dec 2026) | (new; Google showed /blog) | Twitter Growth Hacks in 2027: What Works, What Backfires \| GrowX |
 | 40 | circleboom alternatives | best circleboom alternatives, free circleboom alternative, circleboom alternatives for twitter | /blog/circleboom-alternatives | Bring back the post (1 Jan 2027) | (redirected to /alternatives/circleboom) | Best Circleboom Alternatives for X (Twitter) in 2027 \| GrowX |
 
 ## Other owners kept on purpose

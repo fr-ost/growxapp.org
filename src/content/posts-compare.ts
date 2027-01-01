@@ -24,6 +24,7 @@ const note = (text: string): Block => ({ type: "note", text });
 export const comparePosts: Post[] = [
   {
     slug: "circleboom-alternatives",
+    newer: ["xSchedule"],
     seoTitle: "Best Circleboom Alternatives for X (Twitter) in 2027",
     title: "The Best Circleboom Alternatives for X (Twitter) in 2027, by Job",
     description:

@@ -470,6 +470,7 @@ export const round6Posts: Post[] = [
   },
   {
     slug: "circleboom-pricing",
+    newer: ["xSchedule"],
     seoTitle: "Circleboom Pricing in 2027: Every Plan Explained",
     title: "Circleboom Pricing in 2027: Every Plan Explained",
     description:
