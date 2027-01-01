@@ -62,7 +62,7 @@ export const featureRows: readonly {
   },
   {
     title: "Clean up who you follow",
-    body: "Find accounts that don't follow back or went quiet. Look through the list, select who can go, and GrowX unfollows them one at a time at a safe pace.",
+    body: "Find accounts that don't follow back or went quiet. Look through the list, select who can go, and GrowX unfollows them one at a time, with pauses.",
     points: ["The scan is free, and so are 200 unfollows a day at the Safe pace", "Filter by last post: 30, 90, 180 or 365 days ago", "Bulk unfollow and automatic cleanup come with Premium"],
     image: "/screens/cleanup-280.webp",
     alt: "The GrowX Cleanup page: 656 accounts that don't follow back and 448 inactive ones, with four accounts selected to review and unfollow (demo data)",

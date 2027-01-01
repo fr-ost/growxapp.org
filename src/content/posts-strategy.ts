@@ -151,7 +151,7 @@ export const strategyPosts: Post[] = [
             "**Scheduler and best time to post.** The [post scheduler](/features/twitter-post-scheduler) has queue slots and a week by 24-hour heat map built from your own posts' engagement and from when your followers are active.",
             "**AI Reply Assistant.** The [AI Reply Assistant](/features/twitter-reply-targets) collects fresh posts (younger than 120 minutes by default) from your sources, VIPs and anyone you add, ranked by freshness and how fast they are taking off. GrowX never replies or likes by itself; you write the reply and press the button. On Premium, [AI reply buttons on x.com](/features/x-reply-buttons) can draft one right under a post.",
             "**Analytics.** Post analytics show views, likes, reposts, replies, bookmarks and engagement rate for your recent posts (your latest 30 on the free plan), and **What works** compares topics and formats.",
-            "**Safe pacing.** Auto follow uses random delays, breaks and hourly and daily caps, and posting has a daily cap (20 by default) and a 5-minute minimum gap. Both slow down or pause when X shows a warning.",
+            "**Careful pacing.** Auto follow uses random delays, breaks and hourly and daily caps, and posting has a daily cap (20 by default) and a 5-minute minimum gap. Both slow down or pause when X shows a warning.",
           ),
           note("No tool can promise zero risk on X. GrowX is designed to respect the limits X signals, but you remain responsible for following X's rules."),
         ],
@@ -827,7 +827,7 @@ export const strategyPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-11-28",
-    linksModified: "2026-12-25",
+    linksModified: "2027-01-01",
     readMinutes: 6,
     related: ["how-to-get-more-views-on-twitter", "how-to-increase-twitter-engagement", "twitter-algorithm-explained"],
     sections: [
@@ -934,7 +934,7 @@ export const strategyPosts: Post[] = [
           ul(
             "**Follow-back boost words.** A bio with follow-back words, such as \"follow back\", \"mutuals\" or #followback, raises an account's follow-back score, because those accounts are more likely to follow back. The score also weighs recent activity, account age and profile quality, and you can edit the boost list.",
             "**Exclude keywords.** Adult-content terms are excluded by default, so accounts whose bios match them are skipped. Add your own words to keep other topics out.",
-            "**Safe pacing.** Follows run one at a time with random delays, breaks and hourly and daily caps, and GrowX slows down after any warning from X.",
+            "**Careful pacing.** Follows run one at a time with random delays, breaks and hourly and daily caps, and GrowX slows down after any warning from X.",
           ),
           p("Read [how the follow-back score works](/features/twitter-auto-follow) for the full list of signals."),
           note("No tool can promise zero risk on X. GrowX is designed to respect the limits X signals, but you remain responsible for following X's rules."),

@@ -45,7 +45,7 @@ export const useCases: UseCase[] = [
     blurb: "Grow a crypto or Web3 account on X by following the right crowd, replying early and pacing every follow.",
     seoTitle: "Grow a Crypto Twitter Account: A Safe Plan for X",
     description:
-      "Grow a crypto or Web3 account on X with GrowX: follow the newest followers of big crypto accounts, follow your own lists and reply early, at a safe pace.",
+      "Grow a crypto or Web3 account on X with GrowX: follow the newest followers of big crypto accounts, follow your own lists and reply early, at a human pace.",
     keywords: [
       "crypto Twitter growth",
       "how to grow on crypto Twitter",
@@ -148,7 +148,7 @@ export const useCases: UseCase[] = [
       },
       {
         title: "Review the results weekly",
-        text: "Check **Who followed back** and the source leaderboard, replace sources that bring nobody and clean up non-followers at a safe pace.",
+        text: "Check **Who followed back** and the source leaderboard, replace sources that bring nobody and clean up non-followers at a careful pace.",
       },
     ],
     features: ["twitter-auto-follow", "twitter-list-follow", "twitter-reply-targets", "twitter-analytics", "twitter-toolkit"],
@@ -188,7 +188,7 @@ export const useCases: UseCase[] = [
     blurb: "A careful plan for a brand-new X account: profile first, a slow warm-up, then steady growth.",
     seoTitle: "Grow a New X (Twitter) Account Safely From Day One",
     description:
-      "Grow a new X (Twitter) account safely from day one: finish your profile, warm up slowly, post daily and reply early, with the free Slow pace in GrowX.",
+      "Grow a new X (Twitter) account carefully from day one: finish your profile, warm up slowly, post daily and reply early, with the free Slow pace in GrowX.",
     keywords: [
       "grow a new Twitter account",
       "how to grow a new X account",
@@ -199,7 +199,7 @@ export const useCases: UseCase[] = [
       "Twitter growth for beginners",
     ],
     eyebrow: "New accounts",
-    h1: "How to grow a new X (Twitter) account safely, from day one",
+    h1: "How to grow a new X (Twitter) account carefully, from day one",
     answer:
       "Grow a new X account by finishing your profile first, picking one niche, posting daily and replying early to bigger accounts in it. **GrowX**, a Chrome extension that is free to start, handles the repetitive parts: it follows people likely to follow back at a pace gentle on new accounts, queues your posts and shows what works. Nobody can promise a date for 1,000 followers.",
     sections: [
@@ -289,7 +289,7 @@ export const useCases: UseCase[] = [
       },
       {
         title: "Clean up, then move up slowly",
-        text: "After a couple of weeks, unfollow the non-followers you choose at the safe pace. Move to Balanced only after several clean days.",
+        text: "After a couple of weeks, unfollow the non-followers you choose at the Safe pace. Move to Balanced only after several clean days.",
       },
     ],
     features: ["twitter-auto-follow", "twitter-post-scheduler", "twitter-reply-targets", "twitter-analytics", "twitter-unfollow-tool"],

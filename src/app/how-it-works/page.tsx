@@ -13,7 +13,7 @@ import { BROWSERS, CURRENT_VERSION, EXTENSION_KIND, INSTALL_FROM, OFFLINE_POSTS_
 export const metadata = pageMetadata({
   title: "How GrowX Works: Grow on X (Twitter) Step by Step",
   description:
-    `How GrowX works in ${BROWSERS}: auto follow safely, schedule posts for your best times, reply early, read your analytics and clean up.`,
+    `How GrowX works in ${BROWSERS}: auto follow at a human pace, schedule posts for your best times, reply early, read your analytics and clean up.`,
   path: "/how-it-works",
   defaultImage: false,
   keywords: ["how to grow on Twitter", "how GrowX works", "Twitter growth routine", "how X auto follow works", "X follow limits per day", "schedule tweets"],
@@ -31,7 +31,7 @@ const steps: { name: string; text: string; picture?: { src: string; alt: string 
     picture: { src: "/screens/ai-reply-264.webp", alt: "The AI Reply Assistant settings in GrowX: tone, length and approach of the replies, and the button Draft replies for all (demo data)" } },
   { name: "Check your analytics every week", text: "See who followed you back and how fast, your Growth Score and the AI Growth Coach's next steps, every post's numbers, who followed and who unfollowed you, and which sources bring follow-backs. Keep what works and drop the rest.",
     picture: { src: "/screens/analytics-280.webp", alt: "GrowX Analytics: a heat map of the best times to post, and which kinds of posts work best (demo data)" } },
-  { name: "Clean up when you are ready", text: "Scan your following list for accounts that don't follow back or went quiet, review the results and unfollow the ones you pick at a safe pace.",
+  { name: "Clean up when you are ready", text: "Scan your following list for accounts that don't follow back or went quiet, review the results and unfollow the ones you pick at a careful pace.",
     picture: { src: "/screens/cleanup-280.webp", alt: "The GrowX Cleanup page: accounts that don't follow back and inactive ones, with four selected to review and unfollow (demo data)" } },
 ];
 
@@ -48,7 +48,7 @@ const practices = [
 ];
 
 const faqs = [
-  { q: "How many people can GrowX follow per day?", a: "It depends on the pace: about 100 a day on Slow (free forever), and with Premium 280 on Balanced, 390 on Turbo and 800 on the X Premium pace, always within rolling hourly and daily caps. X allows roughly 400 follows a day on a normal account, so the higher presets are meant for aged accounts or accounts with X Premium." },
+  { q: "How many people can GrowX follow per day?", a: "It depends on the pace: about 100 a day on Slow (free forever), and with Premium 280 on Balanced, 390 on Turbo and 800 on the X Premium pace, always within rolling hourly and daily caps. X has its own daily limit and does not allow automated following at any pace, so a faster preset means more risk. The higher ones are only for aged accounts or accounts with X Premium." },
   { q: "Does GrowX work if I close the popup or the X tab?", a: "Yes. The engine runs in the extension's background service worker and keeps going until you press Stop. It uses an open x.com tab or a small pinned one, and resumes after Chrome restarts. Chrome itself needs to stay open." },
   { q: "Do scheduled posts go out when my computer is off?", a: OFFLINE_POSTS_ANSWER },
   { q: "What happens if X shows a warning?", a: "GrowX backs off automatically: it lowers its limits and rests before continuing, and posting pauses too. If you are signed out, the account is locked or X issues repeated automation warnings, it stops completely and never clicks through a challenge." },
@@ -67,7 +67,7 @@ export default function HowItWorksPage() {
             "@context": "https://schema.org",
             "@type": "HowTo",
             name: "Grow on X (Twitter) with GrowX, step by step",
-            description: "Set up the GrowX extension, auto follow likely follow-backs at a safe pace, schedule posts for your best times, reply early and measure what works.",
+            description: "Set up the GrowX extension, auto follow likely follow-backs at a human pace, schedule posts for your best times, reply early and measure what works.",
             totalTime: "PT10M",
             tool: [{ "@type": "HowToTool", name: `GrowX ${EXTENSION_KIND}` }],
             step: steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.name, text: s.text, url: `${abs("/how-it-works")}#step-${i + 1}` })),
@@ -156,7 +156,7 @@ export default function HowItWorksPage() {
 
       <Section>
         <Container>
-          <SectionHeading title="Nine habits for growing safely">
+          <SectionHeading title="Nine habits for careful growth">
             Practical tips for your first weeks with GrowX. They lower the risk, but no tool can promise zero risk on X.
           </SectionHeading>
           <ul className="mt-11 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">

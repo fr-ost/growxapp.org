@@ -1,5 +1,18 @@
-import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, CURRENT_VERSION, FEATURE_VERSIONS, OFFLINE_POSTS_ANSWER, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
+import {
+  AI_LANGUAGE_COUNT,
+  APP_LANGUAGE_COUNT,
+  CURRENT_VERSION,
+  FEATURE_VERSIONS,
+  OFFLINE_POSTS_ANSWER,
+  TEMPLATE_LANGUAGE_COUNT,
+  X_ALLOWS_AUTO_FOLLOW_ANSWER,
+  X_AUTOMATION_URL,
+  X_RULES_CHECKED,
+  X_RULES_URL,
+  xFollowAnswer,
+} from "@/config/site-facts";
 import { AI_LANGUAGES, languageNames, ON_DEVICE_AI_LANGUAGES } from "./ai-languages";
+import { longDate } from "./compare-shared";
 import type { FeaturePage } from "./feature-types";
 
 /**
@@ -13,7 +26,7 @@ export const featurePages: FeaturePage[] = [
     nav: "Smart auto follow",
     blurb: "A Twitter auto follow extension that follows people likely to follow back, at a human pace.",
     icon: "target",
-    seoTitle: "Twitter Auto Follow Extension: Smart, Safe Follows",
+    seoTitle: "Twitter Auto Follow Extension: Smart, Paced Follows",
     description:
       "GrowX is a Twitter auto follow extension for Chrome: it follows the newest followers of accounts in your niche, scored 1-99 for follow-back, at a human pace.",
     keywords: [
@@ -111,6 +124,15 @@ export const featurePages: FeaturePage[] = [
         ],
       },
       {
+        id: "does-x-allow-auto-follow",
+        heading: "Does X allow auto follow tools?",
+        paragraphs: [
+          X_ALLOWS_AUTO_FOLLOW_ANSWER,
+          `You can read the rule yourself in [X's rules and best practices](${X_RULES_URL}). X's [automation rules](${X_AUTOMATION_URL}) add that you may not follow or unfollow accounts "in a bulk, aggressive, or indiscriminate manner", and that apps which claim to get you more followers are prohibited. We read both pages on ${longDate(X_RULES_CHECKED)}, and X can change them. GrowX never promises followers.`,
+          "If you would rather not take that risk, leave auto follow off and follow people by hand. The [post scheduler](/features/twitter-post-scheduler), [analytics](/features/twitter-analytics), the [unfollower tracker](/features/twitter-unfollower-tracker) and the [AI Reply Assistant](/features/twitter-reply-targets) all work without it.",
+        ],
+      },
+      {
         heading: "Pace presets and safety controls",
         paragraphs: [
           "GrowX follows one account at a time from the extension's background, so it keeps working when the popup is closed and resumes after Chrome restarts. The pace preset sets the delay between follows, how often it rests and the rolling caps. **Slow** (about 100 a day, 50 to 120 seconds apart) is free forever and gentle on new accounts. **Balanced** (about 280 a day) is recommended for most accounts, **Turbo** (about 390) is for aged accounts and the **X Premium** pace (about 800) is only for accounts with X Premium; these three come with GrowX Premium and the 14-day trial.",
@@ -169,7 +191,7 @@ export const featurePages: FeaturePage[] = [
     faq: [
       {
         q: "Is auto follow on Twitter (X) safe?",
-        a: "No tool can promise zero risk on X. GrowX lowers the risk with random delays, breaks, hourly and daily caps, warm-up, an automatic slow-down after any X warning and an emergency stop (Alt+Shift+S).",
+        a: xFollowAnswer("Not fully."),
       },
       {
         q: "How many people can I auto follow per day on X?",
@@ -887,7 +909,7 @@ export const featurePages: FeaturePage[] = [
         heading: "Twitter unfollow tracker vs. checking by hand",
         paragraphs: [
           "A Twitter unfollow tracker, free on the GrowX plan for the last 7 days, replaces a chore. Without one, finding unfollowers means scrolling your follower list and trying to remember who used to be there, which stops working after a few hundred followers. Many web-based unfollower apps ask you to connect your X account through an app login. GrowX keeps the comparison in your own browser, inside your signed-in x.com session, and never asks for your X password.",
-          "If you want to act on the result, the [unfollow tool](/features/twitter-unfollow-tool) scans everyone you follow and finds accounts that do not follow you back or have gone inactive, so you can clean up at a safe pace. For every way to check, read [how to see who unfollowed you on X](/blog/who-unfollowed-me-on-twitter).",
+          "If you want to act on the result, the [unfollow tool](/features/twitter-unfollow-tool) scans everyone you follow and finds accounts that do not follow you back or have gone inactive, so you can clean up at a careful pace. For every way to check, read [how to see who unfollowed you on X](/blog/who-unfollowed-me-on-twitter).",
         ],
       },
     ],
@@ -943,11 +965,11 @@ export const featurePages: FeaturePage[] = [
   {
     slug: "twitter-unfollow-tool",
     nav: "Unfollow tool",
-    blurb: "A Twitter unfollow tool for non-followers and inactive accounts, with review first and a safe pace.",
+    blurb: "A Twitter unfollow tool for non-followers and inactive accounts, with review first and a careful pace.",
     icon: "userX",
     seoTitle: "Twitter Unfollow Tool: Unfollow Non-Followers Safely",
     description:
-      "GrowX is a Twitter unfollow tool for Chrome: find who doesn't follow you back or went inactive on X, review the list and unfollow them at a safe pace.",
+      "GrowX is a Twitter unfollow tool for Chrome: find who doesn't follow you back or went inactive on X, review the list and unfollow them at a careful pace.",
     keywords: [
       "Twitter unfollow tool",
       "unfollow non-followers on Twitter",
@@ -1002,7 +1024,7 @@ export const featurePages: FeaturePage[] = [
         text: "Filter by not following back or inactive, search and sort, then select the accounts you want to unfollow.",
       },
       {
-        title: "Unfollow at a safe pace",
+        title: "Unfollow at a careful pace",
         text: "Start the run. GrowX re-checks each account, unfollows one at a time and stays within the hourly and daily caps.",
       },
     ],
@@ -1015,7 +1037,7 @@ export const featurePages: FeaturePage[] = [
         ],
       },
       {
-        heading: "Unfollowing at a safe pace",
+        heading: "Unfollowing at a careful pace",
         paragraphs: [
           "Unfollowing hundreds of accounts in a few minutes looks nothing like a person using X. GrowX unfollows one account at a time instead. On the free **Safe** pace it does up to 30 an hour and 200 a day, and the free plan handles up to 200 accounts per run. Right before each unfollow it checks the account again, so the decision is based on its current state rather than an old scan.",
           "**Premium** adds **bulk unfollow**, which lets you select all and unfollow up to 5,000 accounts in one run, and a **Balanced** unfollow pace of 45 an hour and 320 a day. A big run simply takes several days, because the caps stay in place. **No tool can promise zero risk on X**, so start with Safe and move up only if everything stays quiet.",
@@ -1025,11 +1047,11 @@ export const featurePages: FeaturePage[] = [
         heading: "Automatic cleanup for GrowX follows (Premium)",
         paragraphs: [
           "If you use the [auto follow](/features/twitter-auto-follow) autopilot, your following count grows quickly. **Automatic cleanup** keeps it in balance: it unfollows accounts GrowX followed for you that did not follow back after 2, 5 or 7 days, whichever you choose. It only runs during autopilot breaks, waits 40 to 90 seconds between unfollows and stays within the same caps of 30 an hour and 200 a day. See [auto unfollow](/features/auto-unfollow-non-followers) for how to pick the wait.",
-          "It never touches accounts you followed yourself or accounts you imported, so your hand-picked follows stay put. That separation matters: the people you chose to follow are not part of a numbers game, and cleanup should only reverse what automation did. The sections below on unfollowing non-followers safely cover when to clean up and how often.",
+          "It never touches accounts you followed yourself or accounts you imported, so your hand-picked follows stay put. That separation matters: the people you chose to follow are not part of a numbers game, and cleanup should only reverse what automation did. The sections below on unfollowing non-followers cover when to clean up and how often.",
         ],
       },
       {
-        heading: "How to unfollow non-followers on Twitter (X) safely",
+        heading: "How to unfollow non-followers on Twitter (X) with care",
         paragraphs: [
           "Unfollowing non-followers on X is easy to overdo. Start by narrowing the list: accounts that do not follow you back **and** have not posted for 90 days are the easiest decisions, so review that short list first, then widen the filters. Reviewing a few dozen accounts carefully beats skimming thousands.",
           "Keep the accounts you follow for a reason, whether or not they follow back: friends, customers, partners, news sources and the large creators you learn from. A big account that posts every day and never follows back is often worth keeping; a small account that ignored you and went quiet a year ago is not. Each selected account is re-checked with X right before the unfollow, so someone who followed you back in the meantime is not removed by mistake.",
@@ -1076,7 +1098,7 @@ export const featurePages: FeaturePage[] = [
     faq: [
       {
         q: "How do I unfollow non-followers on Twitter?",
-        a: "Run a cleanup scan in GrowX, filter by not following back, review the list and deselect anyone you want to keep, then start the run. GrowX unfollows the selected accounts one at a time at a safe pace.",
+        a: "Run a cleanup scan in GrowX, filter by not following back, review the list and deselect anyone you want to keep, then start the run. GrowX unfollows the selected accounts one at a time, with pauses.",
       },
       {
         q: "How many accounts can I unfollow per day on X?",
@@ -1293,7 +1315,7 @@ export const featurePages: FeaturePage[] = [
     icon: "list",
     seoTitle: "Follow a List of Twitter Accounts: Paste or Upload",
     description:
-      "Follow a list of Twitter accounts from pasted usernames, links or a CSV or TXT file. GrowX List follow works at a safe pace, free for 50 at a time.",
+      "Follow a list of Twitter accounts from pasted usernames, links or a CSV or TXT file. GrowX List follow works at a human pace, free for 50 at a time.",
     keywords: [
       "follow a list of Twitter accounts",
       "bulk follow Twitter list",
@@ -1386,7 +1408,7 @@ export const featurePages: FeaturePage[] = [
         a: "Not with List follow: it reads usernames, @mentions and profile or post links, not List links. To follow the members of an X List, add the List as a source in smart auto follow (Premium). The autopilot then works through its members with your filters and pace.",
       },
     ],
-    xHeading: "List follow: follow a whole list on X at a safe pace",
+    xHeading: "List follow: follow a whole list on X at a human pace",
     limits: [
       { label: "List size", free: "Up to 50 accounts at a time", premium: "Up to 5,000 accounts" },
       { label: "Input", free: "Paste names or links, or a CSV or TXT file", premium: "Same" },

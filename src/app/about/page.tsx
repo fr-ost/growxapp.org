@@ -13,7 +13,7 @@ import { CwsLink, EdgeLink } from "@/components/cws-link";
 
 export const metadata = pageMetadata({
   title: "About GrowX: The X (Twitter) Growth Tool",
-  description: `GrowX is an independent X (Twitter) growth tool for ${BROWSERS} by ${site.author}: safe pacing, private by design, free to start.`,
+  description: `GrowX is an independent X (Twitter) growth tool for ${BROWSERS} by ${site.author}: careful pacing, private by design, free to start.`,
   path: "/about",
   defaultImage: false,
   keywords: ["about GrowX", "GrowX developer", "Shahriar Ahmed", "X growth Chrome extension developer"],

@@ -101,13 +101,19 @@ export const OFFLINE_POSTS_ANSWER =
  */
 export const X_RULES_URL = "https://help.x.com/en/rules-and-policies/x-rules-and-best-practices";
 export const X_AUTOMATION_URL = "https://help.x.com/en/rules-and-policies/x-automation";
+/** The day both pages were last read. */
+export const X_RULES_CHECKED = "2027-01-01";
 /** X's rule in one line, for pages where following or unfollowing is only part of the story. */
 export const X_FOLLOW_RULE = `X's Help Center says "Automated proactive following and automated un-following are not allowed."`;
+/** The same line with a link to X's page, for text that can hold links. */
+export const X_FOLLOW_RULE_LINKED = X_FOLLOW_RULE.replace("X's Help Center", `[X's Help Center](${X_RULES_URL})`);
 /** The full answer, opened in the words that fit the question ("No.", "Yes."). */
 export const xFollowAnswer = (opening: string) =>
   `${opening} ${X_FOLLOW_RULE} GrowX is an independent extension that X has not approved, so auto follow puts your account at some risk, including limits or suspension. GrowX lowers that risk with a slow default pace, breaks, hourly and daily caps and a slow-down after any warning from X, but it cannot remove it. Following by hand is the safest choice.`;
 /** "Does X allow auto follow tools?" */
 export const X_ALLOWS_AUTO_FOLLOW_ANSWER = xFollowAnswer("No.");
+/** "Is GrowX safe for my X account?": the same answer, and which parts of GrowX it is not about. */
+export const GROWX_SAFE_ANSWER = `${xFollowAnswer("Not without risk.")} The scheduler, analytics and the unfollower tracker never follow anyone, so you can use them with auto follow off.`;
 
 /** Limits of the All Tools pages that the copy repeats (docs/PRODUCT_FACTS.md, All Tools). */
 export const TOOL_LIMITS = {

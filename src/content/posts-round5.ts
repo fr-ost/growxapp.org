@@ -1,4 +1,4 @@
-import { SOFTWARE_REQUIREMENTS, PRICES } from "@/config/site-facts";
+import { SOFTWARE_REQUIREMENTS, PRICES, xFollowAnswer } from "@/config/site-facts";
 import type { Block, Post } from "./posts";
 import { byCard } from "@/config/payment-copy";
 
@@ -137,7 +137,7 @@ export const round5Posts: Post[] = [
             "**27. Stay on the topic people followed you for.** Occasional personal posts are fine; a sudden switch to a different subject is a common reason people leave.",
             "**28. Watch who unfollows and when.** A cluster of unfollows after a certain kind of post tells you something. See [who unfollowed me on Twitter](/blog/who-unfollowed-me-on-twitter).",
             "**29. Measure which posts bring followers, not only likes.** A post can collect likes from your existing audience and bring in nobody new. The [analytics guide](/blog/twitter-analytics-guide) shows how to spot the posts that grow you.",
-            "**30. Keep your following tidy.** A profile that follows far more people than follow it can look like a follow-spammer to visitors. Check your [follower ratio](/blog/twitter-follower-ratio) and [unfollow non-followers on Twitter](/features/twitter-unfollow-tool) at a safe pace when it gets out of balance. Then look for [accounts that went inactive](/features/unfollow-inactive-twitter-accounts).",
+            "**30. Keep your following tidy.** A profile that follows far more people than follow it can look like a follow-spammer to visitors. Check your [follower ratio](/blog/twitter-follower-ratio) and [unfollow non-followers on Twitter](/features/twitter-unfollow-tool) at a careful pace when it gets out of balance. Then look for [accounts that went inactive](/features/unfollow-inactive-twitter-accounts).",
           ),
         ],
       },
@@ -165,7 +165,7 @@ export const round5Posts: Post[] = [
             "**Every day (15 minutes):** reply early to three to five fresh posts in your niche, and answer everyone who replied to you.",
             "**Every day (in the background):** follow relevant people at a slow, human pace. GrowX smart auto follow can do this while Chrome is open.",
             "**Friday (15 minutes):** check which posts and which follows brought followers and who unfollowed you, then change one thing for next week.",
-            "**Every two weeks:** review the accounts that never followed back and unfollow them at a safe pace.",
+            "**Every two weeks:** review the accounts that never followed back and unfollow them at a careful pace.",
           ),
           p("Set goals you control. \"Two posts and ten replies a day\" is a goal you can hit every day; \"100 followers a day\" is not, because it depends on other people. Hit the controllable goals for a month and the follower number tends to move with them, though no one can promise by how much."),
           p("Want it laid out day by day? The [week-by-week Twitter growth plan](/blog/twitter-growth-plan) turns these tactics into 30 days of tasks. If your account is brand new, start with [your first 1,000 followers on X](/blog/first-1000-followers-on-x) instead."),
@@ -181,7 +181,7 @@ export const round5Posts: Post[] = [
             "**AI Creator Studio**: a [post scheduler](/features/twitter-post-scheduler) for posts and threads (up to 25 parts and 4 images per post) with queue slots (09:00, 13:00 and 18:30 by default), a best-time-to-post heat map built from your own posts and 52 templates. The free plan keeps up to 10 posts waiting; Premium removes the limit and adds GrowX AI, which drafts on your own computer. The [AI Reply Assistant](/features/twitter-reply-targets) lists fresh posts from your sources and VIPs so you can reply early. Nothing is sent until you press the button.",
             "**Analytics**: who followed you back, a Growth Score, post analytics, **What works** for topics and formats, a daily follower tracker and, on Premium, which posts brought followers.",
             "**Goals**: daily goals for posts, replies and new followers, streaks and milestones, and a monthly goal planner that shows the daily pace a target would need.",
-            "**Cleanup**: find accounts that don't follow back or have gone inactive, and unfollow them at a safe pace.",
+            "**Cleanup**: find accounts that don't follow back or have gone inactive, and unfollow them at a careful pace.",
           ),
           p("On a new account, start with 3 to 5 sources in your niche (or let **Find sources for me** suggest them) and the free **Slow** pace with warm-up turned on. With Premium, move to **Balanced** after a few clean days. GrowX slows down or stops by itself when X shows a warning, and Alt + Shift + S stops it at once. No tool can promise zero risk on X."),
           p(TRY),
@@ -196,7 +196,7 @@ export const round5Posts: Post[] = [
       { q: "Is it better to follow people or to post?", a: "Both. Posting gives people a reason to follow you; following relevant people and replying early tell them you exist. GrowX schedules your posts and automates the following part, so your own time goes into writing and conversations." },
       { q: "Do I need a paid X subscription to grow?", a: "No. Free X accounts grow the same way: a clear profile, regular posts, early replies and relevant follows. GrowX works with free X accounts. It also has an X Premium pace (part of GrowX Premium) for accounts with X's own Premium subscription, because those accounts have higher platform limits." },
       { q: "Should I buy Twitter followers?", a: "No. Bought followers don't read or engage, X can remove them, and they make your account look less credible to the real people who visit your profile." },
-      { q: "Is auto following against X's rules?", a: "X restricts spam-like and aggressive automation, and its rules can change, so read them yourself. GrowX is built to be conservative: human-like pacing, caps and hard stops. You stay responsible for how you use it." },
+      { q: "Is auto following against X's rules?", a: xFollowAnswer("Yes.") },
       { q: "Does GrowX get me followers automatically?", a: "GrowX follows relevant people at a paced rhythm, schedules your posts and shows what works, but whether people follow you still depends on your profile and posts. No tool can promise zero risk on X." },
       { q: "Can GrowX post for me?", a: "Only what you schedule. Scheduled posts go out at the time or queue slot you chose, with a daily cap and a minimum gap between posts. A post that is more than 6 hours late, for example because your computer was off, is never posted by itself; it waits as \"missed\" for you to decide." },
     ],
@@ -418,11 +418,11 @@ export const round5Posts: Post[] = [
   {
     slug: "unfollow-inactive-accounts-twitter",
     seoTitle: "Inactive Twitter Accounts I Follow: How to Find Them",
-    title: "Inactive Twitter Accounts I Follow: How to Find Them and Unfollow the Rest Safely",
+    title: "Inactive Twitter Accounts I Follow: How to Find Them and Unfollow the Rest Carefully",
     description:
-      "Inactive Twitter accounts I follow: how to find them on X, which cut-off to pick, who to keep and how to unfollow the rest safely, by hand or with GrowX.",
+      "Inactive Twitter accounts I follow: how to find them on X, which cut-off to pick, who to keep and how to unfollow the rest with care, by hand or with GrowX.",
     excerpt:
-      "\"Which inactive Twitter accounts I follow should go?\" Accounts that stopped posting months ago still take up room in your following. Here is how to find them, decide who to keep and unfollow the rest safely.",
+      "\"Which inactive Twitter accounts I follow should go?\" Accounts that stopped posting months ago still take up room in your following. Here is how to find them, decide who to keep and unfollow the rest with care.",
     category: "Guides",
     keywords: [
       "inactive Twitter accounts I follow",
@@ -435,6 +435,7 @@ export const round5Posts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-03",
+    linksModified: "2027-01-01",
     readMinutes: 8,
     related: ["twitter-follower-ratio", "who-unfollowed-me-on-twitter", "mass-follow-twitter-limits"],
     sections: [
@@ -449,7 +450,7 @@ export const round5Posts: Post[] = [
             "**A following list that no longer reflects you.** Who you follow is public. A list full of abandoned accounts says less about your interests than a current one.",
             "**Accounts that can change hands.** An abandoned account can later be taken over or renamed and start posting things you'd rather not have in your following list.",
           ),
-          p("This guide is about accounts that **stopped posting**. Removing people who never followed you back is a separate job: check who doesn't follow you back with the [Twitter follow back checker](/features/twitter-follow-back-checker), then unfollow them at a safe pace."),
+          p("This guide is about accounts that **stopped posting**. Removing people who never followed you back is a separate job: check who doesn't follow you back with the [Twitter follow back checker](/features/twitter-follow-back-checker), then unfollow them at a careful pace."),
         ],
       },
       {
@@ -517,7 +518,7 @@ export const round5Posts: Post[] = [
             "Choose the **Inactive** view and a threshold: latest post older than 30, 90, 180 or 365 days.",
             "Review the list. Search, filter and sort, and deselect anyone you want to keep.",
             "Narrow it further if you like. Accounts that are inactive **and** not following back are the easiest decisions.",
-            "Start the unfollow run. Accounts are unfollowed one at a time at a safe pace, and each one is re-checked right before it is unfollowed.",
+            "Start the unfollow run. Accounts are unfollowed one at a time at a careful pace, and each one is re-checked right before it is unfollowed.",
           ),
           p("Two safeguards are worth knowing. If GrowX can't tell when an account last posted, its activity is **unknown**, and unknown is never called inactive. If a scan couldn't be read to the end, its results are marked **unverified** and bulk select is turned off, so you review those accounts one by one or run the scan again."),
         ],
@@ -553,7 +554,7 @@ export const round5Posts: Post[] = [
             "**Repeat the inactive scan every few months.** Accounts go quiet all the time; a 365-day pass once or twice a year keeps the list current with little effort.",
           ),
           p(TRY),
-          { type: "p", text: "For the tool side of this job, see [unfollow inactive Twitter accounts](/features/unfollow-inactive-twitter-accounts): the scan, the cut-offs and the safe pace in one place." },
+          { type: "p", text: "For the tool side of this job, see [unfollow inactive Twitter accounts](/features/unfollow-inactive-twitter-accounts): the scan, the cut-offs and the pace in one place." },
         ],
       },
     ],
@@ -561,7 +562,7 @@ export const round5Posts: Post[] = [
       { q: "How do I find inactive accounts on X?", a: "On X you have to open each profile in your Following list and check the date of the latest post below any pinned post. GrowX Cleanup scans your following and lists accounts whose latest post is older than 30, 90, 180 or 365 days." },
       { q: "What counts as an inactive Twitter account?", a: "Usually an account that hasn't posted for several months. GrowX lets you choose 30, 90, 180 or 365 days, and never calls an account inactive when its activity is unknown." },
       { q: "How many inactive accounts can I unfollow at once?", a: "Up to 200 per run on GrowX's free plan at the Safe pace (30 an hour, 200 a day). Premium adds select-all bulk unfollow of up to 5,000 in one run and a Balanced pace of 45 an hour and 320 a day." },
-      { q: "Is it safe to unfollow a lot of inactive accounts?", a: "Spread it over several days at a slow pace and stop if X shows a warning. That keeps the risk low, but no tool can promise zero risk on X." },
+      { q: "Is it safe to unfollow a lot of inactive accounts?", a: "Spread it over several days at a slow pace and stop if X shows a warning. That lowers the risk, but no tool can promise zero risk on X." },
     ],
   },
   {
@@ -608,7 +609,7 @@ export const round5Posts: Post[] = [
             "**GrowX AI (Premium)**: Write, Improve, Hooks, Thread it and AI replies in 54 languages, on your own computer by default with Chrome's built-in AI model.",
             "**AI Reply Assistant** (in AI Creator Studio): [fresh posts](/features/twitter-reply-targets) so you can reply early. Likes and replies are only sent when you press the button, and the only direct message GrowX sends is your own welcome to new followers, if you turn on [New follower DM](/features/twitter-auto-dm).",
             "**Analytics**: who followed back, a Growth Score, post analytics, what works, top fans and a daily [unfollower tracker](/features/twitter-unfollower-tracker).",
-            "**Cleanup**: find accounts that don't follow back or are inactive and unfollow them at a safe pace.",
+            "**Cleanup**: find accounts that don't follow back or are inactive and unfollow them at a careful pace.",
           ),
           p(`GrowX has a free plan forever. Premium costs ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime, ` + byCard("prepaid with no automatic renewal", "by card (renewing until you cancel) or prepaid in crypto") + ", and every Premium feature can be tried free for 14 days without a card. See [pricing](/pricing)."),
           note("Honest limits: because GrowX works in your browser, auto follow and most scheduled posts need the computer on with Chrome open. The exception is single posts on Premium, which X's own scheduler sends. GrowX is built only for X, so it won't post to other networks. And no tool can promise zero risk on X; GrowX slows down by itself after any warning and stops if your account needs attention."),
@@ -729,6 +730,7 @@ export const round5Posts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-11-29",
+    linksModified: "2027-01-01",
     readMinutes: 10,
     related: ["how-to-get-more-followers-on-twitter", "first-1000-followers-on-x", "twitter-content-calendar"],
     sections: [
@@ -866,7 +868,7 @@ export const round5Posts: Post[] = [
             "**AI Creator Studio**: queue slots, a best-time-to-post heat map from your own posts and followers, a calendar, drafts and 52 templates (see the [post scheduler](/features/twitter-post-scheduler)), and the [AI Reply Assistant](/features/twitter-reply-targets), which lists fresh posts from your sources and VIPs, ranked by freshness and how fast they take off.",
             "**Grow**: [smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche. Slow is the free pace and a good start for a quiet or young account, with warm-up turned on; Balanced and the faster paces come with Premium.",
             "**Analytics**: who followed back, your Growth Score and the AI Growth Coach's next steps, post analytics, what works and a daily follower tracker. Premium adds which posts brought followers and a weekly report every Monday, handy for the weekly review.",
-            "**Cleanup and evergreen**: unfollow non-followers and inactive accounts at a safe pace, and with Premium let evergreen recycling bring your best posts back with variants.",
+            "**Cleanup and evergreen**: unfollow non-followers and inactive accounts at a careful pace, and with Premium let evergreen recycling bring your best posts back with variants.",
           ),
           p("Scheduled posts and auto follow run from your own Chrome, so keep the computer on with Chrome open when they are due. " + TRY),
         ],

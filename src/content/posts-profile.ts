@@ -207,6 +207,7 @@ export const profilePosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-20",
+    linksModified: "2027-01-01",
     readMinutes: 7,
     related: ["mass-follow-twitter-limits", "twitter-algorithm-explained", "follow-for-follow-twitter"],
     takeaways: [
@@ -328,7 +329,7 @@ export const profilePosts: Post[] = [
             "**Posting safety**: a daily post cap (20 by default), a minimum gap of 5 minutes between posts and a pause on any X warning.",
             "**Emergency stop**: press **Alt+Shift+S** to stop everything at once.",
           ),
-          p("GrowX never replies to or likes other people's posts by itself, and the only direct message GrowX sends is your own welcome to new followers, if you turn on [New follower DM](/features/twitter-auto-dm). The [Twitter auto follow](/features/twitter-auto-follow) page lists every safety setting, and the guide to [X follow limits and bulk following safely](/blog/mass-follow-twitter-limits) explains the paces in detail."),
+          p("GrowX never replies to or likes other people's posts by itself, and the only direct message GrowX sends is your own welcome to new followers, if you turn on [New follower DM](/features/twitter-auto-dm). The [Twitter auto follow](/features/twitter-auto-follow) page lists every safety setting, and the guide to [X follow limits and bulk following](/blog/mass-follow-twitter-limits) explains the paces in detail."),
           note("No tool can promise zero risk on X. GrowX lowers the chance of tripping limits, but you remain responsible for following X's rules."),
         ],
       },
@@ -398,7 +399,7 @@ export const profilePosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-20",
-    linksModified: "2026-12-25",
+    linksModified: "2027-01-01",
     readMinutes: 5,
     related: ["mass-follow-twitter-limits", "unfollow-inactive-accounts-twitter", "twitter-follower-ratio"],
     sections: [
@@ -473,7 +474,7 @@ export const profilePosts: Post[] = [
         blocks: [
           p("Whichever approach you choose, some people will not follow back. Leaving them in your following list inflates your following count, hurts your ratio and uses up room under X's following limit. The fix is a regular, gradual cleanup."),
           ul(
-            "**Cleanup scan (free)**: GrowX scans your following and followers and lists who is **not following back** and who is inactive, so you can [unfollow inactive accounts](/features/unfollow-inactive-twitter-accounts) too. You review, filter and select, then GrowX unfollows at a safe pace of up to 30 an hour and 200 a day, re-checking each account right before it unfollows. The free plan handles up to 200 per run.",
+            "**Cleanup scan (free)**: GrowX scans your following and followers and lists who is **not following back** and who is inactive, so you can [unfollow inactive accounts](/features/unfollow-inactive-twitter-accounts) too. You review, filter and select, then GrowX unfollows at a careful pace of up to 30 an hour and 200 a day, re-checking each account right before it unfollows. The free plan handles up to 200 per run.",
             "**Automatic cleanup (Premium)**: GrowX unfollows its own follows that did not follow back after 2, 5 or 7 days, only during autopilot breaks and 40 to 90 seconds apart, within the same caps. It never touches accounts you followed yourself or imported.",
           ),
           p("Give people a few days before you unfollow. Following and unfollowing within hours is exactly the churn X frowns on. And keep the accounts you follow for their content, whether or not they follow you back. The [Twitter follow back checker](/features/twitter-follow-back-checker) shows who is on that list, and the [Twitter unfollow tool](/features/twitter-unfollow-tool) page has the details."),
@@ -540,7 +541,7 @@ export const profilePosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-03",
-    linksModified: "2026-12-25",
+    linksModified: "2027-01-01",
     readMinutes: 5,
     related: ["unfollow-inactive-accounts-twitter", "mass-follow-twitter-limits", "follow-for-follow-twitter"],
     sections: [
@@ -615,7 +616,7 @@ export const profilePosts: Post[] = [
         blocks: [
           p("GrowX's **Cleanup** area scans your following and followers and sorts accounts into **Not following back** and **Inactive**, where inactive means the latest post is older than 30, 90, 180 or 365 days, as you choose. Unknown activity is never called inactive, and partial scans are marked unverified with bulk select switched off, so you never unfollow on incomplete data."),
           ul(
-            "**Free**: review, filter and select, then unfollow up to 200 per run at a safe pace of up to 30 an hour and 200 a day. Each account is re-checked right before it is unfollowed.",
+            "**Free**: review, filter and select, then unfollow up to 200 per run at a careful pace of up to 30 an hour and 200 a day. Each account is re-checked right before it is unfollowed.",
             "**Premium**: select-all bulk unfollow of up to 5,000 in one run, a Balanced unfollow pace of 45 an hour and 320 a day, and automatic cleanup of GrowX's own follows that did not follow back after 2, 5 or 7 days.",
           ),
           p("See the [Twitter unfollow tool](/features/twitter-unfollow-tool) page for how a cleanup run works from start to finish. For a long list, [mass unfollow on Twitter](/features/mass-unfollow-twitter) explains how batches spread over several days."),

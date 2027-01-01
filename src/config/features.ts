@@ -33,7 +33,7 @@ export const featureGroups: readonly FeatureGroup[] = [
     id: "grow",
     title: "Grow: smart auto follow",
     short: "Auto follow",
-    summary: "Follows the newest followers of accounts in your niche, the people most likely to follow you back, at a safe pace.",
+    summary: "Follows the newest followers of accounts in your niche, the people most likely to follow you back, at a human pace.",
     detail: [
       "Add source profiles, or press Find sources for me. GrowX reads each source's newest followers every hour and follows the most recent ones first. Everyone else is ranked by a follow-back score from 1 to 99 and must pass your filters.",
       "It runs in the background with random delays, breaks and rolling hourly and daily caps, slows down by itself after any warning from X, and stops when your account needs attention. If X limits follows for the day, GrowX waits just under the number X allowed, then returns to your full pace by itself.",
@@ -158,10 +158,10 @@ export const featureGroups: readonly FeatureGroup[] = [
     id: "cleanup",
     title: "Cleanup: unfollow tool",
     short: "Cleanup",
-    summary: "Find accounts that don't follow you back or went quiet, review them, then unfollow at a safe pace.",
+    summary: "Find accounts that don't follow you back or went quiet, review them, then unfollow at a careful pace.",
     detail: [
       "The scan reads who you follow and your followers, then sorts accounts into not following back and inactive (no post in 30, 90, 180 or 365 days). Unknown activity is never called inactive, and partial scans are marked unverified.",
-      "You choose who to unfollow. Each account is checked with X right before it is unfollowed, at a safe pace with rolling caps.",
+      "You choose who to unfollow. Each account is checked with X right before it is unfollowed, at a careful pace with rolling caps.",
     ],
     page: "twitter-unfollow-tool",
     features: [

@@ -1,4 +1,4 @@
-import { FEATURE_VERSIONS } from "@/config/site-facts";
+import { FEATURE_VERSIONS, X_FOLLOW_RULE_LINKED } from "@/config/site-facts";
 import type { JobPage } from "../feature-types";
 
 /**
@@ -74,9 +74,9 @@ export const page: JobPage = {
     {
       heading: "Inside your daily follow limit, not on top of it",
       paragraphs: [
-        "Every follow-back counts toward your daily follow limit, the same limit your pace sets for the [smart auto follow](/features/twitter-auto-follow) autopilot. If GrowX follows back 20 people today, the autopilot follows 20 fewer. The two never add up to more than your pace allows, which matters because X counts every follow the same way. The [follow limit guide](/blog/mass-follow-twitter-limits) explains why staying well under X's own limit is the safe choice.",
+        "Every follow-back counts toward your daily follow limit, the same limit your pace sets for the [smart auto follow](/features/twitter-auto-follow) autopilot. If GrowX follows back 20 people today, the autopilot follows 20 fewer. The two never add up to more than your pace allows, which matters because X counts every follow the same way. The [follow limit guide](/blog/mass-follow-twitter-limits) explains why staying well under X's own limit is the careful choice.",
         "On the free plan the pace is Slow, about 100 follows a day, so a busy day of new followers leaves less room for the autopilot. That is on purpose: your account stays at a pace X is used to seeing from a person.",
-        "Auto follow back also keeps its distance from everything else GrowX does. It never runs right next to another follow, a message or another action, so a follow-back, an autopilot follow, [List follow](/features/twitter-list-follow) and a tool's actions take turns at a safe pace.",
+        "Auto follow back also keeps its distance from everything else GrowX does. It never runs right next to another follow, a message or another action, so a follow-back, an autopilot follow, [List follow](/features/twitter-list-follow) and a tool's actions take turns at a careful pace.",
       ],
     },
     {
@@ -95,6 +95,7 @@ export const page: JobPage = {
   ],
   safety: {
     question: "Is auto follow back safe for my X account?",
+    rule: `${X_FOLLOW_RULE_LINKED} X has not approved GrowX, so following back with it carries some risk too. Following back by hand is the safest choice.`,
     points: [
       "One follow-back at a time, 1 to 3 minutes apart, with a longer break of 10 to 20 minutes after 10 in a row.",
       "At most 15 an hour and your daily number, only inside your active hours if you set them, and every follow-back counts toward your daily follow limit.",

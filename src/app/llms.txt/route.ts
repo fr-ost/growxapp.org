@@ -20,6 +20,7 @@ import {
   STORE_NAME,
   TEMPLATE_LANGUAGE_COUNT,
   TRIAL_DAYS,
+  X_FOLLOW_RULE,
   edgePendingLine,
 } from "@/config/site-facts";
 import { byCard } from "@/config/payment-copy";
@@ -102,6 +103,7 @@ export function GET() {
     "## Safety and privacy",
     "- Runs in your own signed-in x.com tab. It never asks for your X password and does not use X OAuth.",
     "- Your queue, history and analytics stay in your browser. GrowX AI runs on your computer with the AI model built into Chrome by default (no API key). You can pick OpenAI with your own API key instead; then your request goes to OpenAI, with a few of your own posts as style examples while Write like me is on. Drafts are never sent to GrowX.",
+    `- What X allows: ${X_FOLLOW_RULE} GrowX is an independent extension that X has not approved, so auto follow carries some risk. Following by hand is the safest choice.`,
     "- Human pace: random delays, breaks, hourly and daily caps, a slow-down after any X warning and an emergency stop. Safety is never paywalled.",
     "- Replies and likes are only sent when you press the button. The only direct message GrowX sends is your own welcome to people who follow you, and only if you turn on New follower DM.",
     `- Scheduled posts while the computer is off: ${OFFLINE_POSTS_ANSWER}`,

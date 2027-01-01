@@ -32,7 +32,7 @@ export interface FeatureBodyData {
   steps: { title: string; text: string }[];
   comparison: { label: string; them: string; growx: string }[] | null;
   sections: PageSection[];
-  safety: { question: string; points: string[] };
+  safety: { question: string; rule?: string; points: string[] };
   limits: { label: string; free: string; premium: string }[];
   plans: { free: string[]; premium: string[] } | null;
   prices: { monthly: string; yearly: string; lifetime: string };
@@ -61,7 +61,7 @@ function heights(d: FeatureBodyData) {
     steps: [557, 326, 278] as FarHeight,
     byHand: add([d.comparison?.length ?? 0, 297, 150, 107], [1, -109, 16, 115]),
     text: add([letters(text), 0.79, 0.38, 0.42], [d.sections.length, 135, 107, 62], [text.length, 27, 25, 25], [d.sections.filter((s) => s.image).length, 283, 496, 540]),
-    safety: add([letters([d.safety.question, ...d.safety.points]), 0.5, 0.3, 0.33], [d.safety.points.length, 92, 32, 37], [1, 62, 138, 0]),
+    safety: add([letters([d.safety.question, d.safety.rule ?? "", ...d.safety.points]), 0.5, 0.3, 0.33], [d.safety.points.length, 92, 32, 37], [1, 62, 138, 0]),
     plans: add([d.limits.length, 174, 65, 57], [(d.plans?.free.length ?? 0) + (d.plans?.premium.length ?? 0), 76, 44, 31], [1, 316, 316, 319]),
     faq: [540, 470, 400] as FarHeight,
     more: add(
@@ -145,7 +145,7 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
         <Container>
           <div className="split-list">
             {d.sections.map((s) => (
-              <section key={s.heading} className="split">
+              <section key={s.heading} id={s.id} className="split scroll-mt-24">
                 <h2 className="dd-h2">{s.heading}</h2>
                 <div className="dd-body">
                   {s.paragraphs.map((p, i) => (
@@ -177,6 +177,11 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
         <Container className="grid gap-x-16 gap-y-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div>
             <h2 className="text-section font-extrabold">{d.safety.question}</h2>
+            {d.safety.rule ? (
+              <p className="mt-5 text-lg leading-relaxed">
+                <RichText text={d.safety.rule} />
+              </p>
+            ) : null}
             <p className="mt-5 leading-relaxed text-white/80">
               No tool can promise zero risk on X. GrowX is independent and not affiliated with X Corp. Read{" "}
               <IntentLink href="/how-it-works" className="text-link">

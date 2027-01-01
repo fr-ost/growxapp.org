@@ -18,7 +18,7 @@ export const MANUAL_COMPARISONS: Record<FeatureSlug, ManualComparisonRow[]> = {
   "twitter-auto-follow": [
     { task: "Find people to follow", byHand: "Scroll other accounts' follower lists and pick names yourself.", growx: "Reads the newest followers of the source profiles you add: people active on X right now." },
     { task: "Decide who is worth it", byHand: "Guess from a quick look at each profile.", growx: "Scores every candidate 1-99 for follow-back and skips anyone below your minimum (55 by default)." },
-    { task: "Keep a safe pace", byHand: "Easy to follow too many in a burst.", growx: "Random delays, breaks, hourly and daily caps, a slow-down after any X warning and an Alt+Shift+S emergency stop." },
+    { task: "Keep a careful pace", byHand: "Easy to follow too many in a burst.", growx: "Random delays, breaks, hourly and daily caps, a slow-down after any X warning and an Alt+Shift+S emergency stop." },
     { task: "Learn what works", byHand: "Keep notes, if you remember to.", growx: "The source leaderboard shows the follow-back rate, retention and cost of each source." },
   ],
   "twitter-post-scheduler": [
@@ -51,7 +51,7 @@ export const MANUAL_COMPARISONS: Record<FeatureSlug, ManualComparisonRow[]> = {
     { task: "Find who does not follow back", byHand: "Open profiles one by one.", growx: "Every account you follow that does not follow you back, with filters, search and sorting." },
     { task: "Find inactive accounts", byHand: "Check each account's last post.", growx: "Accounts whose latest post is older than 30, 90, 180 or 365 days; unknown activity is never labelled inactive." },
     { task: "Avoid mistakes", byHand: "Easy to unfollow someone you meant to keep.", growx: "Nothing is unfollowed until you select it, and each account is re-checked right before the unfollow." },
-    { task: "Keep a safe pace", byHand: "Easy to go too fast.", growx: "Up to 30 unfollows an hour and 200 a day on the free plan; Balanced (45 an hour, 320 a day) on Premium." },
+    { task: "Keep a careful pace", byHand: "Easy to go too fast.", growx: "Up to 30 unfollows an hour and 200 a day on the free plan; Balanced (45 an hour, 320 a day) on Premium." },
   ],
   "twitter-reply-targets": [
     { task: "Find fresh posts to reply to", byHand: "Refresh timelines and hope you are early.", growx: "Posts younger than 120 minutes from your sources, VIPs and accounts you add, ranked by freshness." },
@@ -62,7 +62,7 @@ export const MANUAL_COMPARISONS: Record<FeatureSlug, ManualComparisonRow[]> = {
   ],
   "twitter-list-follow": [
     { task: "Follow a list of accounts", byHand: "Open each profile and press Follow.", growx: "Paste names, @mentions or x.com links, or drop a CSV or TXT file; GrowX follows them in order." },
-    { task: "Keep a safe pace", byHand: "Easy to follow too many in a burst.", growx: "Random delays, breaks, hourly and daily caps and a stop on any warning from X." },
+    { task: "Keep a careful pace", byHand: "Easy to follow too many in a burst.", growx: "Random delays, breaks, hourly and daily caps and a stop on any warning from X." },
     { task: "Keep track", byHand: "Lose your place in a long list.", growx: "Every account is marked followed, requested or skipped with the reason; Stop keeps your progress." },
     { task: "Long lists", byHand: "Hours of clicking.", growx: "Lists of 50 at a time on the free plan, up to 5,000 on Premium." },
   ],

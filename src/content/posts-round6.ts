@@ -1,4 +1,4 @@
-import { ANY_BROWSER, BASE_X_ACCOUNT_SLOTS, FEATURE_VERSIONS, PRICES } from "@/config/site-facts";
+import { ANY_BROWSER, BASE_X_ACCOUNT_SLOTS, FEATURE_VERSIONS, PRICES, xFollowAnswer } from "@/config/site-facts";
 import { CIRCLEBOOM } from "./circleboom-facts";
 import { longDate } from "./compare-shared";
 import type { Block, Post } from "./posts";
@@ -186,7 +186,7 @@ export const round6Posts: Post[] = [
     seoTitle: "How to Auto Follow Back on Twitter (X)",
     title: "How to Auto Follow Back on Twitter (X), and When You Should Not",
     description:
-      "How to auto follow back on Twitter (X) safely: a simple table of who to follow back and who to skip, how to do it by hand, and when a tool is worth it.",
+      "How to auto follow back on Twitter (X) with care: a simple table of who to follow back and who to skip, how to do it by hand, and when a tool is worth it.",
     excerpt:
       "Following back is a friendly habit, but not every follower deserves it. Here is a simple table of who to follow back and who to skip, by hand or with a tool.",
     category: "Guides",
@@ -200,6 +200,7 @@ export const round6Posts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-25",
+    linksModified: "2027-01-01",
     readMinutes: 7,
     related: ["follow-for-follow-twitter", "mass-follow-twitter-limits", "twitter-follower-ratio"],
     takeaways: [
@@ -350,7 +351,7 @@ export const round6Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-25",
+    dateModified: "2027-01-01",
     readMinutes: 8,
     related: ["mass-follow-twitter-limits", "best-twitter-growth-tools", "auto-follow-back-twitter"],
     takeaways: [
@@ -463,7 +464,7 @@ export const round6Posts: Post[] = [
       },
       {
         q: "Is automated following against X's rules?",
-        a: "X's rules prohibit aggressive following and follow churn, and its developer guidelines for API apps say \"No bulk, aggressive, or automated following.\" A slow, capped pace is far from bulk following, but X makes its own decisions and no tool can promise zero risk.",
+        a: xFollowAnswer("Yes."),
       },
     ],
   },

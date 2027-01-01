@@ -130,7 +130,7 @@ export default function Page() {
         If you use a growth tool, how it behaves when X pushes back matters more than its top speed. GrowX&apos;s{" "}
         <Link href="/features/twitter-auto-follow">smart auto follow</Link> works one account at a time with random delays, breaks, hourly and daily
         caps, optional warm-up and active hours, and it slows down or stops by itself after any warning from X. See{" "}
-        <Link href="/how-it-works">how it works</Link>, or clean up safely with the <Link href="/features/twitter-unfollow-tool">unfollow tool</Link>.
+        <Link href="/how-it-works">how it works</Link>, or clean up at a careful pace with the <Link href="/features/twitter-unfollow-tool">unfollow tool</Link>.
       </p>
     </ToolPage>
   );

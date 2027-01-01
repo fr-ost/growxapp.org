@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 const faqs = [
   { q: "What is the following limit on X (Twitter)?", a: "X limits how many accounts you can follow in total, and X does not publish an exact number. This calculator uses a common working estimate: 5,000 following, or about 10% above your follower count once that is higher." },
   { q: "What is a good follower ratio?", a: "There is no official number. A profile that follows far more people than follow it can look like a follow-for-follow account, while a ratio near or above one usually reads as more credible. What matters most is that the people you follow and who follow you are real and relevant." },
-  { q: "How do I improve my ratio?", a: "Follow fewer, better-targeted accounts, post content that earns follows on its own, and regularly unfollow accounts that never followed back or have gone inactive, at a safe pace." },
+  { q: "How do I improve my ratio?", a: "Follow fewer, better-targeted accounts, post content that earns follows on its own, and regularly unfollow accounts that never followed back or have gone inactive, at a careful pace." },
   { q: "Why can't I follow more people?", a: "You may have hit the following limit for your follower count, or a daily follow limit after following many accounts quickly. Wait, grow your followers, and clean up your following list." },
   { q: "Is my data saved?", a: "No. The calculator runs in your browser and nothing you enter is stored or sent anywhere." },
 ];
@@ -45,7 +45,7 @@ export default function Page() {
       <h2>Improve your ratio with GrowX</h2>
       <p>
         GrowX&apos;s <Link href="/features/twitter-unfollow-tool">unfollow tool</Link> finds accounts that don&apos;t follow you back so you can
-        review and unfollow them at a safe pace. It can also{" "}
+        review and unfollow them at a careful pace. It can also{" "}
         <Link href="/features/unfollow-inactive-twitter-accounts">unfollow inactive Twitter accounts</Link>, the ones that stopped posting. Its <Link href="/features/twitter-auto-follow">smart auto follow</Link> targets people
         likely to follow back, and rests whenever X refuses a follow instead of hammering the button.
       </p>

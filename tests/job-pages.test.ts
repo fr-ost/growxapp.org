@@ -20,6 +20,7 @@ function bodyWords(j: (typeof jobPages)[number]) {
     ...j.steps.flatMap((s) => [s.title, s.text]),
     ...j.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...(s.bullets ?? [])]),
     j.safety.question,
+    j.safety.rule ?? "",
     ...j.safety.points,
     ...j.faq.flatMap((f) => [f.q, f.a]),
   ];

@@ -20,6 +20,8 @@ export type FeatureIcon =
 
 /** One part of a page's long text. */
 export interface PageSection {
+  /** For links to this part (/features/<slug>#<id>). */
+  id?: string;
   heading: string;
   /** A real screenshot under the heading (demo data or example settings, said in the alt text). */
   image?: { src: string; alt: string };
@@ -115,7 +117,12 @@ export interface JobPage {
   steps: { title: string; text: string }[];
   sections: PageSection[];
   /** "Is it safe?" plus the limits that apply to this job. */
-  safety: { question: string; points: string[] };
+  safety: {
+    question: string;
+    /** What X itself says about this job, shown first, right under the question. */
+    rule?: string;
+    points: string[];
+  };
   /** Heading over the highlights. */
   xHeading: string;
   /** Free vs Premium at a glance, real limits only ("-" = not included). */

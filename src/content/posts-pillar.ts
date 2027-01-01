@@ -184,7 +184,7 @@ export const pillarPosts: Post[] = [
           ul(
             "**Posts:** the [Twitter scheduler extension](/features/twitter-post-scheduler) queues posts and threads for your best hours, with up to 10 posts waiting on the free plan. On the free plan posts go out from your own Chrome, so keep the computer on and Chrome open when they are due. With Premium, X itself sends single posts, even when the computer is off.",
             "**Replies:** the [AI Twitter reply generator](/features/twitter-reply-targets) lists fresh posts from your sources, your VIPs and anyone you add, ranked so you can reply early. Replying and liking by hand are free. AI reply drafts are Premium, and GrowX never replies by itself: you read and approve every reply.",
-            "**Cleanup:** the [Twitter unfollow tool](/features/twitter-unfollow-tool) finds accounts that never followed you back or have gone quiet. On the free plan you can unfollow up to 200 per run at a safe pace.",
+            "**Cleanup:** the [Twitter unfollow tool](/features/twitter-unfollow-tool) finds accounts that never followed you back or have gone quiet. On the free plan you can unfollow up to 200 per run at a careful pace.",
           ),
           p("AI writing and automatic cleanup are Premium too, and you can try every Premium feature free for 14 days, with no credit card needed."),
         ],

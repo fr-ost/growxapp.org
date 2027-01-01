@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const metadataTitle = "GrowX: Auto Follow & Growth Chrome Extension for X (Twitter)";
 const metadataDescription =
-  "Auto follow, unfollow tool, tweet scheduler, unfollower tracker and AI replies for X (Twitter). Safe pacing, no password. GrowX is free to start.";
+  "Auto follow, unfollow tool, tweet scheduler, unfollower tracker and AI replies for X (Twitter). Careful pacing, no password. GrowX is free to start.";
 
 export const metadata: Metadata = {
   ...pageMetadata({

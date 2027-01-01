@@ -23,7 +23,7 @@ export const metadata = pageMetadata({
 
 /** One or two more sentences under each card: who the case is for and what the plan covers. */
 const CASE_DETAILS: Record<string, string> = {
-  "crypto-twitter": "For crypto and Web3 accounts that want followers who care about their lane. The plan covers choosing source accounts, replying early under the big names and keeping every follow slow and safe.",
+  "crypto-twitter": "For crypto and Web3 accounts that want followers who care about their lane. The plan covers choosing source accounts, replying early under the big names and keeping every follow slow and careful.",
   "new-x-account": "For accounts that are days or weeks old. The plan starts with the profile, then a slow warm-up where the daily follow cap starts at 60 and rises by 20 a day, then steady posting.",
   "creators-and-founders": "For people who build in public. The plan covers a posting rhythm you can keep, threads and templates, honest numbers in analytics and replying early to people in your space.",
 };
@@ -79,7 +79,7 @@ export default function UseCasesPage() {
         }
       >
         <p>
-          GrowX is a {BROWSERS} extension that grows an X (Twitter) account with safe auto follow, scheduling, on-device AI writing and replies,
+          GrowX is a {BROWSERS} extension that helps you grow an X (Twitter) account with paced auto follow, scheduling, on-device AI writing and replies,
           analytics and an unfollower tracker. The same tools fit different accounts in different ways. Pick the case closest to yours for a
           concrete plan.
         </p>

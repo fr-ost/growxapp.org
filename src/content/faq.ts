@@ -2,7 +2,7 @@ import { TRIAL_DAYS, formatUsd, getTier } from "@/config/pricing";
 import { CURRENT_VERSION } from "@/content/releases";
 import { byCard } from "@/config/payment-copy";
 import { PAYOUT_NETWORKS, REFERRAL, commissionCents } from "@/config/referrals";
-import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, BROWSERS, BROWSER_SUPPORT_ANSWER, INSTALL_FROM, OFFLINE_POSTS_ANSWER, PRICES, SLOT_FACTS, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
+import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, BROWSERS, BROWSER_SUPPORT_ANSWER, GROWX_SAFE_ANSWER, INSTALL_FROM, OFFLINE_POSTS_ANSWER, PRICES, SLOT_FACTS, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
 
 /**
  * The /faq page: every common question in one place, grouped by topic. Answers are plain text (they are also
@@ -160,8 +160,8 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Is GrowX safe for my X account?",
-        a: "No tool can promise zero risk; X makes its own decisions. GrowX is built to behave like a careful person: random delays, breaks, hourly and daily caps, optional active hours and warm-up, an automatic slow-down after any X warning, a rest of a few hours whenever X refuses a follow, and an emergency stop with Alt+Shift+S. Start new accounts on the free Slow pace.",
-        more: { href: "/blog/mass-follow-twitter-limits", label: "How to follow safely" },
+        a: GROWX_SAFE_ANSWER,
+        more: { href: "/blog/mass-follow-twitter-limits", label: "Follow limits and risks" },
       },
       {
         q: "How can I check if my X account is shadowbanned?",
@@ -286,7 +286,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "Can GrowX unfollow people who don't follow me back?",
-        a: "Yes. Cleanup scans your following and followers, lists accounts that are not following back or inactive, and unfollows the ones you select at a safe pace, up to 30 an hour and 200 a day. Each account is re-checked right before it is unfollowed.",
+        a: "Yes. Cleanup scans your following and followers, lists accounts that are not following back or inactive, and unfollows the ones you select at a careful pace, up to 30 an hour and 200 a day. Each account is re-checked right before it is unfollowed.",
         more: { href: "/features/twitter-unfollow-tool", label: "Unfollow tool" },
       },
       {

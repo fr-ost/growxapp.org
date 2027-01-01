@@ -2,7 +2,14 @@ import type { JobGroup, JobPage } from "./feature-types";
 import type { JobSlug, LandingSlug } from "./feature-slugs";
 import { featureMenu } from "@/config/nav";
 import { toolPages } from "./job-pages-tools";
-import { SLOT_FACTS, X_ACCOUNT_SLOT_PRICE_LABEL as SLOT, MAX_PURCHASED_X_ACCOUNT_SLOTS as MAX_SLOTS, MAX_X_ACCOUNTS } from "@/config/site-facts";
+import {
+  SLOT_FACTS,
+  X_ACCOUNT_SLOT_PRICE_LABEL as SLOT,
+  MAX_PURCHASED_X_ACCOUNT_SLOTS as MAX_SLOTS,
+  MAX_X_ACCOUNTS,
+  X_FOLLOW_RULE_LINKED,
+  xFollowAnswer,
+} from "@/config/site-facts";
 
 /**
  * Job pages (/features/<slug>): one page per job a person searches for, on the feature page template (SEO gap fix,
@@ -21,7 +28,7 @@ const corePages: JobPage[] = [
     primaryKeyword: "followers of any X account",
     seoTitle: "Follow the Followers of Any X Account",
     description:
-      "Follow the newest followers of any X account in your niche: add it to GrowX as a source, set your filters and it follows them at a safe pace. Free to start.",
+      "Follow the newest followers of any X account in your niche: add it to GrowX as a source, set your filters and it follows them at a human pace. Free to start.",
     keywords: [
       "follow followers of any account",
       "follow someone's followers on Twitter",
@@ -131,7 +138,7 @@ const corePages: JobPage[] = [
     primaryKeyword: "follow people who liked",
     seoTitle: "Follow People Who Liked or Replied to a Post on X",
     description:
-      "Follow people who liked, replied to or reposted a post on X: GrowX turns any post into a source and follows them at a safe pace. Premium, with a free trial.",
+      "Follow people who liked, replied to or reposted a post on X: GrowX turns any post into a source and follows them at a human pace. Premium, with a free trial.",
     keywords: [
       "follow people who liked a tweet",
       "follow people who replied to a tweet",
@@ -243,7 +250,7 @@ const corePages: JobPage[] = [
     primaryKeyword: "follow Twitter users by hashtag",
     seoTitle: "Follow Twitter Users by Hashtag or Keyword",
     description:
-      "Follow Twitter users by hashtag or keyword: GrowX turns a #hashtag or a search into a source and follows active people at a safe pace. Premium, with a trial.",
+      "Follow Twitter users by hashtag or keyword: GrowX turns a #hashtag or a search into a source and follows active people at a human pace. Premium, with a trial.",
     keywords: [
       "follow Twitter users by hashtag",
       "follow by keyword on Twitter",
@@ -378,9 +385,9 @@ const corePages: JobPage[] = [
       "GrowX",
     ],
     eyebrow: "List follow",
-    h1: "Bulk follow on Twitter, safely, from your own list",
+    h1: "Bulk follow on Twitter from your own list, at a human pace",
     lead:
-      "To bulk follow on Twitter safely, give GrowX your list: paste usernames, @mentions or profile links, or upload a CSV or TXT file. List follow works through it one account at a time, with random delays, breaks and hourly and daily caps, and shows what happened to every name. Lists of 50 are free; Premium takes up to 5,000.",
+      "To bulk follow on Twitter from your own list, give it to GrowX: paste usernames, @mentions or profile links, or upload a CSV or TXT file. List follow works through it one account at a time, with random delays, breaks and hourly and daily caps, and shows what happened to every name. Lists of 50 are free; Premium takes up to 5,000.",
     image: {
       src: "/screens/listfollow-260.webp",
       alt: "GrowX List follow: Start List follow, the Slow pace of up to 14 an hour and 100 a day, and a box to paste usernames, links or a CSV or TXT file",
@@ -441,6 +448,7 @@ const corePages: JobPage[] = [
     ],
     safety: {
       question: "Is bulk following safe on X?",
+      rule: `${X_FOLLOW_RULE_LINKED} List follow is automated following, so it always carries some risk, at any pace.`,
       points: [
         "List follow follows one account at a time with random delays, breaks and rolling hourly and daily caps. Slow allows up to 14 an hour and about 100 a day.",
         "If X refuses follows for the day, GrowX holds just under the number X allowed for 24 hours, then returns to your pace by itself.",
@@ -473,7 +481,7 @@ const corePages: JobPage[] = [
       },
       {
         q: "Is bulk following against X's rules?",
-        a: "X restricts aggressive, spam-like following, such as following many accounts quickly in bursts. GrowX is built to follow like a careful person, with caps and breaks, but no tool can promise zero risk on X.",
+        a: xFollowAnswer("Yes, when a tool does it."),
       },
     ],
     tools: ["/tools/x-profile-checker", "/tools/twitter-follower-ratio-calculator"],
@@ -490,7 +498,7 @@ const corePages: JobPage[] = [
     primaryKeyword: "Twitter auto unfollow non-followers",
     seoTitle: "Twitter Auto Unfollow Non-Followers: Safe Cleanup",
     description:
-      "Twitter auto unfollow for non-followers: GrowX unfollows its own follows that didn't follow back after 2, 5 or 7 days, at a safe pace. Premium, 14-day trial.",
+      "Twitter auto unfollow for non-followers: GrowX unfollows its own follows that didn't follow back after 2, 5 or 7 days, at a careful pace. Premium, 14-day trial.",
     keywords: [
       "Twitter auto unfollow non-followers",
       "auto unfollow Twitter",
@@ -513,9 +521,9 @@ const corePages: JobPage[] = [
       { title: "Only GrowX's own follows", text: "Automatic cleanup never touches accounts you followed yourself or imported.", premium: true },
       { title: "You set the wait", text: "Unfollow after 2, 5 or 7 days, so people have time to follow back.", premium: true },
       { title: "Runs in the breaks", text: "Unfollows happen only during the autopilot's breaks, 40 to 90 seconds apart." },
-      { title: "Safe caps", text: "Up to 30 unfollows an hour and 200 a day, the same caps as the free Safe unfollow pace." },
+      { title: "Hourly and daily caps", text: "Up to 30 unfollows an hour and 200 a day, the same caps as the free Safe unfollow pace." },
       { title: "A free way, too", text: "The Cleanup scan lists everyone who doesn't follow you back; review and unfollow up to 200 per run." },
-      { title: "Bulk unfollow", text: "Select all and unfollow up to 5,000 in one run, at a safe pace.", premium: true },
+      { title: "Bulk unfollow", text: "Select all and unfollow up to 5,000 in one run, at a careful pace.", premium: true },
     ],
     steps: [
       { title: "Run the autopilot", text: "Automatic cleanup works on the people GrowX followed for you, so it runs next to auto follow." },
@@ -533,8 +541,8 @@ const corePages: JobPage[] = [
       {
         heading: "For everyone else: the Cleanup scan",
         paragraphs: [
-          "To clean up accounts you followed by hand, use **Cleanup** (free). It scans the accounts you follow and your followers, and lists everyone who is **not following back** and everyone who is **inactive**. You review, filter and select, then GrowX unfollows at a safe pace and re-checks each account right before it unfollows.",
-          "The free plan unfollows up to 200 per run at the Safe pace (30 an hour, 200 a day). Premium adds **bulk unfollow** of up to 5,000 in one run and the **Balanced unfollow** pace (45 an hour, 320 a day). For the manual method and what to keep, read [how to unfollow non-followers on X safely](/features/twitter-unfollow-tool).",
+          "To clean up accounts you followed by hand, use **Cleanup** (free). It scans the accounts you follow and your followers, and lists everyone who is **not following back** and everyone who is **inactive**. You review, filter and select, then GrowX unfollows at a careful pace and re-checks each account right before it unfollows.",
+          "The free plan unfollows up to 200 per run at the Safe pace (30 an hour, 200 a day). Premium adds **bulk unfollow** of up to 5,000 in one run and the **Balanced unfollow** pace (45 an hour, 320 a day). For the manual method and what to keep, read [how to unfollow non-followers on X](/features/twitter-unfollow-tool).",
         ],
       },
       {
@@ -554,6 +562,7 @@ const corePages: JobPage[] = [
     ],
     safety: {
       question: "Is auto unfollow safe on X?",
+      rule: `${X_FOLLOW_RULE_LINKED} Automatic cleanup is automated un-following, so it always carries some risk. Unfollowing by hand is the safest choice.`,
       points: [
         "Automatic cleanup runs only in the autopilot's breaks, 40 to 90 seconds apart, within 30 unfollows an hour and 200 a day.",
         "It only unfollows GrowX's own follows after the wait you chose, never accounts you followed yourself or imported.",
@@ -578,7 +587,7 @@ const corePages: JobPage[] = [
       },
       {
         q: "Is there a free way to unfollow non-followers?",
-        a: "Yes. The free Cleanup scan lists everyone who doesn't follow you back, and GrowX unfollows the ones you select at a safe pace, up to 200 per run.",
+        a: "Yes. The free Cleanup scan lists everyone who doesn't follow you back, and GrowX unfollows the ones you select at a careful pace, up to 200 per run.",
       },
       {
         q: "How many accounts can it unfollow per day?",
@@ -602,12 +611,12 @@ const corePages: JobPage[] = [
     group: "cleanup",
     parent: "twitter-unfollow-tool",
     nav: "Unfollow inactive accounts",
-    blurb: "Unfollow inactive Twitter accounts with no post in 30 to 365 days, safely.",
+    blurb: "Unfollow inactive Twitter accounts with no post in 30 to 365 days, after you review the list.",
     icon: "userX",
     primaryKeyword: "unfollow inactive Twitter accounts",
     seoTitle: "Unfollow Inactive Twitter Accounts: Cleanup Tool",
     description:
-      "Unfollow inactive Twitter accounts with GrowX Cleanup: find accounts on X with no post in 30 to 365 days, review them and unfollow at a safe pace. Free.",
+      "Unfollow inactive Twitter accounts with GrowX Cleanup: find accounts on X with no post in 30 to 365 days, review them and unfollow at a careful pace. Free.",
     keywords: [
       "unfollow inactive Twitter accounts",
       "Twitter unfollow inactive accounts",
@@ -621,7 +630,7 @@ const corePages: JobPage[] = [
     eyebrow: "Cleanup",
     h1: "Unfollow inactive Twitter accounts with a cleanup tool",
     lead:
-      "To unfollow inactive Twitter accounts, run a Cleanup scan in GrowX. It lists the accounts you follow whose latest post is older than 30, 90, 180 or 365 days, lets you review and select them, then unfollows at a safe pace and re-checks each account first. The free plan unfollows up to 200 per run.",
+      "To unfollow inactive Twitter accounts, run a Cleanup scan in GrowX. It lists the accounts you follow whose latest post is older than 30, 90, 180 or 365 days, lets you review and select them, then unfollows at a careful pace and re-checks each account first. The free plan unfollows up to 200 per run.",
     image: {
       src: "/screens/cleanup-280.webp",
       alt: "GrowX Cleanup page with two lists, 448 inactive accounts and 656 not following back, sorted by the most inactive first (demo data)",
@@ -638,7 +647,7 @@ const corePages: JobPage[] = [
     steps: [
       { title: "Scan", text: "Open **Cleanup** and scan the accounts you follow and your followers." },
       { title: "Choose the cut-off and review", text: "Pick 30, 90, 180 or 365 days, then filter and select the accounts you want to unfollow." },
-      { title: "Unfollow at a safe pace", text: "GrowX unfollows the selected accounts one by one, re-checking each first, within the hourly and daily caps." },
+      { title: "Unfollow at a careful pace", text: "GrowX unfollows the selected accounts one by one, re-checking each first, within the hourly and daily caps." },
     ],
     sections: [
       {
@@ -676,7 +685,7 @@ const corePages: JobPage[] = [
         heading: "On Twitter, unfollow inactive accounts before they pile up",
         paragraphs: [
           "There is no fixed rule, but a few moments are good times to run a scan:",
-          "If the list is long, spread it out. The free plan unfollows up to 200 per run at 30 an hour, so a big cleanup simply takes a few days, which is also the safer way to do it.",
+          "If the list is long, spread it out. The free plan unfollows up to 200 per run at 30 an hour, so a big cleanup simply takes a few days, which is also the more careful way to do it.",
         ],
         bullets: [
           "**Once a month,** as a habit, so the list never gets long.",
@@ -735,12 +744,12 @@ const corePages: JobPage[] = [
     group: "cleanup",
     parent: "twitter-unfollow-tool",
     nav: "Mass unfollow",
-    blurb: "Mass unfollow on Twitter in safe batches: 200 per run free, up to 5,000 on Premium.",
+    blurb: "Mass unfollow on Twitter in paced batches: 200 per run free, up to 5,000 on Premium.",
     icon: "userX",
     primaryKeyword: "mass unfollow on Twitter",
     seoTitle: "Mass Unfollow on Twitter (X): Bulk and Safe",
     description:
-      "Mass unfollow on Twitter in safe batches: GrowX unfollows one account at a time with pauses, up to 200 per run free or up to 5,000 per run on Premium.",
+      "Mass unfollow on Twitter in paced batches: GrowX unfollows one account at a time with pauses, up to 200 per run free or up to 5,000 per run on Premium.",
     keywords: [
       "mass unfollow Twitter",
       "mass unfollow on X",
@@ -752,9 +761,9 @@ const corePages: JobPage[] = [
       "GrowX",
     ],
     eyebrow: "Cleanup",
-    h1: "Mass unfollow on Twitter, in safe batches",
+    h1: "Mass unfollow on Twitter, in paced batches",
     lead:
-      "To mass unfollow on Twitter safely, run a Cleanup scan in GrowX, select the accounts you want gone and start a run. GrowX unfollows one account at a time with pauses, checks each account first and stops at the first warning from X. The free plan handles up to 200 accounts per run; Premium selects all, up to 5,000 per run.",
+      "To mass unfollow on Twitter without a burst, run a Cleanup scan in GrowX, select the accounts you want gone and start a run. GrowX unfollows one account at a time with pauses, checks each account first and stops at the first warning from X. The free plan handles up to 200 accounts per run; Premium selects all, up to 5,000 per run.",
     image: {
       src: "/screens/cleanup-280.webp",
       alt: "GrowX Cleanup page: four accounts are selected, with the buttons Select all 656 and Review and unfollow below the list (demo data)",
@@ -779,7 +788,7 @@ const corePages: JobPage[] = [
         paragraphs: [
           "A mass unfollow in GrowX is a queue, not a button that empties your following list in one second. The Cleanup scan reads who you follow and who follows you and sorts the result into two lists: accounts that **do not follow you back** and accounts that are **inactive**, with no post for 30, 90, 180 or 365 days. You review those lists, select the accounts you want gone and start a run.",
           "From there GrowX works through the selection one account at a time, with a pause between unfollows and rolling hourly and daily caps. Right before each unfollow it checks the account with X again, so someone who followed you back since the scan is not removed by mistake. If X answers with a rate limit or a warning, or you are signed out or locked, the run stops instead of pushing through. That is the part that matters most: pushing through warnings is how a cleanup turns into a restricted account.",
-          "A big selection never runs faster than its pace allows. It simply takes more days, which is the safer way to do it anyway. See the [Twitter unfollow tool](/features/twitter-unfollow-tool) for the whole Cleanup area.",
+          "A big selection never runs faster than its pace allows. It simply takes more days, which is the more careful way to do it anyway. See the [Twitter unfollow tool](/features/twitter-unfollow-tool) for the whole Cleanup area.",
         ],
       },
       {
@@ -792,7 +801,7 @@ const corePages: JobPage[] = [
       {
         heading: "Can you unfollow everyone on Twitter at once?",
         paragraphs: [
-          "Not safely, and not with any tool in one instant action. People search for a Twitter unfollow all button, or a way to unfollow all Twitter following at once, but X restricts aggressive unfollowing, and hundreds of unfollows in a few minutes look nothing like a person. The honest version is unfollowing in safe batches, by running it more than once:",
+          "Not safely, and not with any tool in one instant action. People search for a Twitter unfollow all button, or a way to unfollow all Twitter following at once, but X restricts aggressive unfollowing, and hundreds of unfollows in a few minutes look nothing like a person. The honest version is unfollowing in paced batches, by running it more than once:",
           "One thing to know before you plan an \"unfollow everyone\" day: Cleanup lists accounts that do not follow you back and accounts that went quiet. People who follow you back and still post are not on either list, so they stay. For most people that is the point: they want to clear out the dead weight, not the friends.",
         ],
         bullets: [
@@ -822,6 +831,7 @@ const corePages: JobPage[] = [
     ],
     safety: {
       question: "Is it safe to mass unfollow on Twitter?",
+      rule: `${X_FOLLOW_RULE_LINKED} A run that GrowX works through for you is automated un-following, so it always carries some risk.`,
       points: [
         "GrowX unfollows one account at a time with pauses: up to 30 an hour and 200 a day at the Safe pace, 45 an hour and 320 a day at Balanced (Premium).",
         "Each account is re-checked right before it is unfollowed, and nothing is unfollowed unless you selected it.",
@@ -838,7 +848,7 @@ const corePages: JobPage[] = [
     faq: [
       {
         q: "Can I unfollow everyone on Twitter at once?",
-        a: "Not in one instant action, and not safely with any tool. With GrowX you unfollow in safe batches: up to 200 per run on the free plan or up to 5,000 per run with Premium bulk unfollow, one account at a time within hourly and daily caps. Run it again until the lists are clear. Accounts that follow you back and still post are not on the Cleanup lists, so they stay.",
+        a: "Not in one instant action, and not safely with any tool. With GrowX you unfollow in paced batches: up to 200 per run on the free plan or up to 5,000 per run with Premium bulk unfollow, one account at a time within hourly and daily caps. Run it again until the lists are clear. Accounts that follow you back and still post are not on the Cleanup lists, so they stay.",
       },
       {
         q: "How many accounts can I mass unfollow per day on X?",
@@ -901,7 +911,7 @@ const corePages: JobPage[] = [
     steps: [
       { title: "Scan", text: "Open **Cleanup** and scan the accounts you follow and your followers, through the x.com tab you are signed in to." },
       { title: "Read the two lists", text: "Not following back is in Cleanup. Who followed back, with the wait and the source, opens first in **Analytics**." },
-      { title: "Decide", text: "Keep the accounts you value and unfollow the rest at a safe pace, or let [auto unfollow](/features/auto-unfollow-non-followers) handle GrowX's own follows." },
+      { title: "Decide", text: "Keep the accounts you value and unfollow the rest at a careful pace, or let [auto unfollow](/features/auto-unfollow-non-followers) handle GrowX's own follows." },
     ],
     sections: [
       {

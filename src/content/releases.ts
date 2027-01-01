@@ -117,13 +117,13 @@ export const releases: Release[] = [
     version: "2.6.3",
     date: "2026-12-17",
     title: "Follow back new followers automatically",
-    intro: "Turn on Auto follow back in Settings and GrowX follows back people who follow you, one at a time, at a safe pace.",
+    intro: "Turn on Auto follow back in Settings and GrowX follows back people who follow you, one at a time, at a careful pace.",
     groups: [
       {
         title: "New",
         items: [
           "Auto follow back: GrowX follows back people who follow you, from your X account, turned on in Settings. [See auto follow back](/features/twitter-auto-follow-back)",
-          "Safe by default: one at a time, 1 to 3 minutes apart, at most 15 an hour and your daily number (50 unless you change it), and every follow-back counts toward your daily follow limit",
+          "Careful by default: one at a time, 1 to 3 minutes apart, at most 15 an hour and your daily number (50 unless you change it), and every follow-back counts toward your daily follow limit",
           "Your never-follow list, accounts you already follow and accounts that look like bots are skipped, nobody is followed back twice, and any warning from X stops it until you resume",
           "With New follower DM on too, one check for new followers feeds both: the follow-back first, then your message",
         ],
@@ -141,7 +141,7 @@ export const releases: Release[] = [
         items: [
           "New follower DM: your own welcome message to people who follow you, from your X account, turned on in Settings. [See New follower DM](/features/twitter-auto-dm)",
           "Up to 3 versions take turns, with each person's name filled in, a preview and an example to start from",
-          "Safe by default: one message at a time, at most 6 an hour and your daily number (20 unless you change it), never next to a follow, and nobody gets two",
+          "Careful by default: one message at a time, at most 6 an hour and your daily number (20 unless you change it), never next to a follow, and nobody gets two",
           "People you already talk to, closed messages and accounts that look like bots are skipped, and any warning from X stops it until you resume",
         ],
       },

@@ -82,7 +82,7 @@ export const page: JobPage = {
       heading: "Account watcher, follower tracker or unfollower tracker?",
       paragraphs: [
         "GrowX has a few trackers, and each answers a different question. The Account watcher looks at **other** accounts: who they follow or unfollow next and, for smaller accounts, who follows them. The [follower tracker](/features/twitter-follower-tracker) looks at **your** followers over time, once a day, and the [unfollower tracker](/features/twitter-unfollower-tracker) shows who unfollowed **you**.",
-        "The watcher only reads. It never follows anyone for you. If it finds accounts you want to follow, follow them yourself or paste them into [List follow](/features/twitter-list-follow), which follows exactly the accounts on your list at a safe pace. And if a watched account's audience fits you, add it as a source to [follow its newest followers](/features/follow-followers-of-any-account).",
+        "The watcher only reads. It never follows anyone for you. If it finds accounts you want to follow, follow them yourself or paste them into [List follow](/features/twitter-list-follow), which follows exactly the accounts on your list at a human pace. And if a watched account's audience fits you, add it as a source to [follow its newest followers](/features/follow-followers-of-any-account).",
       ],
     },
   ],
@@ -122,7 +122,7 @@ export const page: JobPage = {
     },
     {
       q: "Does the watcher follow the accounts it finds?",
-      a: "No. It only reads and tells you what changed. To follow someone it found, follow them yourself, or paste them into List follow, which follows exactly the accounts on your list at a safe pace.",
+      a: "No. It only reads and tells you what changed. To follow someone it found, follow them yourself, or paste them into List follow, which follows exactly the accounts on your list at a human pace.",
     },
   ],
   tools: ["/tools/twitter-follower-ratio-calculator"],

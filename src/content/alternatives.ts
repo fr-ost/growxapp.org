@@ -381,7 +381,7 @@ export const alternativePages: AlternativePage[] = [
           "[Smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche and ranks everyone else by a follow-back score from 1 to 99, at a human pace with breaks and caps. The Slow pace (about 100 a day) is free.",
           "The [AI Reply Assistant](/features/twitter-reply-targets) lists fresh posts from your sources and VIPs, so you can reply early. You read and approve every reply.",
           "The [unfollower tracker](/features/twitter-unfollower-tracker) shows who followed and who unfollowed you each day.",
-          "[Cleanup](/features/twitter-unfollow-tool) finds accounts that don't follow back or have gone inactive, and unfollows them at a safe pace.",
+          "[Cleanup](/features/twitter-unfollow-tool) finds accounts that don't follow back or have gone inactive, and unfollows them at a careful pace.",
           "No tool can promise zero risk on X. Start on the free Slow pace; GrowX slows down by itself after any warning from X.",
         ],
       },
@@ -710,7 +710,7 @@ export const alternativePages: AlternativePage[] = [
         paragraphs: ["Before you compare names, decide which jobs you need done. A good X tool should be clear about each of these:"],
         bullets: [
           "**Growth:** does it help new, relevant people find you, or does it only manage the followers you already have?",
-          "**Cleanup:** can it find accounts that don't follow back and inactive accounts, and unfollow them at a safe, human pace?",
+          "**Cleanup:** can it find accounts that don't follow back and inactive accounts, and unfollow them at a careful, human pace?",
           "**Scheduling:** posts and threads, images, a queue and a sense of your best time to post.",
           "**Analytics:** which posts and formats work, and who followed or unfollowed you.",
           "**Safety:** daily and hourly caps, random delays and a stop when X shows a warning. No tool can promise zero risk on X, but a good one is built to behave like a careful person.",
@@ -733,8 +733,8 @@ export const alternativePages: AlternativePage[] = [
         heading: "Cleanup: non-followers and inactive accounts",
         paragraphs: [
           "Both tools help you find accounts that don't follow you back and inactive accounts, and unfollow them. This is Circleboom's best-known feature, with filters for accounts that look fake, inactive or spammy.",
-          "GrowX's **Cleanup** scans your following and followers for **Not following back** and **Inactive** (latest post older than 30, 90, 180 or 365 days). Accounts with unknown activity are never called inactive. You review, filter and select, and GrowX unfollows at a safe pace, up to 30 an hour and 200 a day, re-checking each account right before it unfollows.",
-          "The free plan allows up to 200 per run. Premium adds bulk unfollow of up to 5,000 in one run and **automatic cleanup** of GrowX's own follows that didn't follow back after 2, 5 or 7 days. More on how to [unfollow non-followers safely](/features/twitter-unfollow-tool).",
+          "GrowX's **Cleanup** scans your following and followers for **Not following back** and **Inactive** (latest post older than 30, 90, 180 or 365 days). Accounts with unknown activity are never called inactive. You review, filter and select, and GrowX unfollows at a careful pace, up to 30 an hour and 200 a day, re-checking each account right before it unfollows.",
+          "The free plan allows up to 200 per run. Premium adds bulk unfollow of up to 5,000 in one run and **automatic cleanup** of GrowX's own follows that didn't follow back after 2, 5 or 7 days. More on how to [unfollow non-followers](/features/twitter-unfollow-tool).",
         ],
       },
       {
@@ -823,7 +823,7 @@ export const alternativePages: AlternativePage[] = [
           "**Day 1:** pause any follow or unfollow automation in other tools, so only one tool acts on your account at a time.",
           "**Before your next Circleboom renewal:** if you are leaving, cancel on its account page. You keep access until the period you paid for ends. The X tool and Publish are canceled separately.",
           "**Day 2:** add three to five source accounts in your niche, or press **Find sources for me**, and start auto follow on the free **Slow** pace (or Balanced with Premium for an established account).",
-          "**Day 3:** run a **Cleanup** scan and unfollow non-followers in small batches at the safe pace.",
+          "**Day 3:** run a **Cleanup** scan and unfollow non-followers in small batches at the free Safe pace.",
           "**Day 4:** move your scheduled X posts into GrowX's queue and set your queue slots in **AI Creator Studio**.",
           "**Day 5 to 7:** check Analytics (who followed back) and the source leaderboard, and drop weak sources. Use the free 14-day Premium trial, which starts with your account, to try the AI writer, smart score and full analytics.",
         ],
@@ -844,7 +844,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "Can GrowX unfollow people who don't follow me back?",
-        a: "Yes. GrowX Cleanup finds accounts that don't follow you back and inactive accounts, and unfollows the ones you select at a safe pace, up to 30 an hour and 200 a day, re-checking each account first. Premium adds bulk unfollow of up to 5,000 in one run.",
+        a: "Yes. GrowX Cleanup finds accounts that don't follow you back and inactive accounts, and unfollows the ones you select at a careful pace, up to 30 an hour and 200 a day, re-checking each account first. Premium adds bulk unfollow of up to 5,000 in one run.",
       },
       {
         q: "Is GrowX cheaper than Circleboom?",
@@ -1112,7 +1112,7 @@ export const alternativePages: AlternativePage[] = [
         heading: "Unfollow tracking and cleanup",
         paragraphs: [
           "Fedica's tracker shows who unfollowed you, flags everyone who doesn't follow back and unfollows them in a click, with a dated history and a reason for each drop: an unfollow, a deactivated account or a suspension. Tracking starts when you connect your account and needs the Grow plan or higher.",
-          "GrowX's [follower tracker](/features/twitter-follower-tracker) checks once a day who followed and who unfollowed you, free with 7 days of history, and Premium keeps the full history with one-click unfollow back. **Cleanup** scans your following for non-followers and inactive accounts and unfollows the ones you select at a safe pace, and Premium's [auto unfollow](/features/auto-unfollow-non-followers) removes GrowX's own follows that didn't follow back after 2, 5 or 7 days.",
+          "GrowX's [follower tracker](/features/twitter-follower-tracker) checks once a day who followed and who unfollowed you, free with 7 days of history, and Premium keeps the full history with one-click unfollow back. **Cleanup** scans your following for non-followers and inactive accounts and unfollows the ones you select at a careful pace, and Premium's [auto unfollow](/features/auto-unfollow-non-followers) removes GrowX's own follows that didn't follow back after 2, 5 or 7 days.",
         ],
       },
       {

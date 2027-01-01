@@ -132,7 +132,7 @@ Find articles ranking for "best Twitter tools", "best Twitter scheduler", "Twitt
 >
 > Hi {name},
 >
-> I enjoyed your article "{title}". I'm the developer of GrowX, a Chrome extension that combines a post scheduler, an unfollower tracker, analytics and safe auto follow for X. It has a free plan, and the AI writer runs on the user's own computer, which I haven't seen elsewhere.
+> I enjoyed your article "{title}". I'm the developer of GrowX, a Chrome extension that combines a post scheduler, an unfollower tracker, analytics and paced auto follow for X. It has a free plan, and the AI writer runs on the user's own computer, which I haven't seen elsewhere.
 >
 > If it fits your next update, everything you need (screenshots, descriptions, logo) is at https://www.growxapp.org/press, and I'm happy to give you Premium to test it.
 >

@@ -270,7 +270,7 @@ on-device AI writer. He writes about browser extensions, privacy and building to
 > first-person piece: "What I learned building a Chrome extension for X (Twitter) growth."
 >
 > It covers lessons other builders can reuse: treating a platform's limits as the real spec, verifying actions instead of assuming them,
-> making safe pacing the default, the trade-offs of keeping data local, shipping on-device AI with Chrome's built-in model, and marketing
+> making careful pacing the default, the trade-offs of keeping data local, shipping on-device AI with Chrome's built-in model, and marketing
 > without invented numbers.
 >
 > It's just under 1,000 words, unpublished, and light on self-promotion: a two-line bio with one link and one optional link to a technical

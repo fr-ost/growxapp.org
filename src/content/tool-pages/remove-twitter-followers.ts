@@ -16,7 +16,7 @@ export const page: JobPage = {
   primaryKeyword: "remove followers on Twitter",
   seoTitle: "Remove Followers on Twitter Without Blocking",
   description:
-    "Remove followers on Twitter without blocking them. GrowX finds likely bots and inactive or empty accounts, then removes them one at a time at a safe pace.",
+    "Remove followers on Twitter without blocking them. GrowX finds likely bots and inactive or empty accounts, then removes them one at a time at a careful pace.",
   keywords: [
     "remove followers on Twitter",
     "remove followers without blocking",

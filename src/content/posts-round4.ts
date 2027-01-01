@@ -455,11 +455,11 @@ export const round4Posts: Post[] = [
   {
     slug: "how-to-build-a-twitter-follow-list",
     seoTitle: "How to Build a Twitter Follow List and Follow It Safely",
-    title: "How to Build a Twitter Follow List (CSV or Pasted) and Follow It Safely on X",
+    title: "How to Build a Twitter Follow List (CSV or Pasted) and Follow It Carefully on X",
     description:
-      "How to build a list of X (Twitter) accounts worth following, format it as a CSV or plain list, and follow every account safely with GrowX List follow.",
+      "How to build a list of X (Twitter) accounts worth following, format it as a CSV or plain list, and follow every account at a human pace with GrowX List follow.",
     excerpt:
-      "Sometimes you already know exactly who you want to follow: speakers, community members, customers. Here is how to build that list and follow it at a safe pace.",
+      "Sometimes you already know exactly who you want to follow: speakers, community members, customers. Here is how to build that list and follow it at a human pace.",
     category: "Guides",
     keywords: [
       "Twitter follow list",
@@ -471,8 +471,7 @@ export const round4Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-11-29",
-    linksModified: "2026-12-25",
+    dateModified: "2027-01-01",
     readMinutes: 7,
     related: ["follow-for-follow-twitter", "twitter-lists-guide", "mass-follow-twitter-limits"],
     sections: [
@@ -521,7 +520,7 @@ export const round4Posts: Post[] = [
       },
       {
         id: "follow",
-        heading: "How to follow the list safely",
+        heading: "How to follow the list at a human pace",
         blocks: [
           p("Following hundreds of accounts in one sitting is exactly the kind of burst X watches for. Spread it out:"),
           ul(
@@ -530,7 +529,7 @@ export const round4Posts: Post[] = [
             "Stop if X shows any warning, and give it a day.",
             "Engage with the people you follow: reply to a post or two, so the follow means something.",
           ),
-          p("More on safe pacing in [how to bulk follow on X safely](/blog/mass-follow-twitter-limits)."),
+          p("More on pacing in [the guide to X's follow limits](/blog/mass-follow-twitter-limits)."),
         ],
       },
       {
@@ -550,7 +549,7 @@ export const round4Posts: Post[] = [
         id: "healthy",
         heading: "Keep your following healthy",
         blocks: [
-          p("Following a list adds to your following count, and X caps how many accounts you can follow relative to your followers. Every few weeks, check who never followed back or went inactive and tidy up at a safe pace. GrowX **Cleanup** scans for accounts that are not following back or have been inactive for 30 to 365 days, and unfollows the ones you select, up to 30 an hour and 200 a day, re-checking each account first. See the [unfollow tool](/features/twitter-unfollow-tool)."),
+          p("Following a list adds to your following count, and X caps how many accounts you can follow relative to your followers. Every few weeks, check who never followed back or went inactive and tidy up at a careful pace. GrowX **Cleanup** scans for accounts that are not following back or have been inactive for 30 to 365 days, and unfollows the ones you select, up to 30 an hour and 200 a day, re-checking each account first. See the [unfollow tool](/features/twitter-unfollow-tool)."),
         ],
       },
       {
@@ -572,7 +571,7 @@ export const round4Posts: Post[] = [
     faq: [
       { q: "Can I follow a list of Twitter accounts from a CSV?", a: "Yes. GrowX List follow accepts a CSV or TXT file (upload or drop it) or pasted names and links, and follows exactly those accounts at your pace." },
       { q: "How many accounts can I follow from a list?", a: "On GrowX's free plan, 50 at a time; on Premium, lists of up to 5,000. Daily caps still apply, so a long list is followed over several days." },
-      { q: "Is following a list safe?", a: "Following at a human pace with breaks and daily caps, and stopping after any warning, keeps risk low, but no tool can promise zero risk on X." },
+      { q: "Is following a list safe?", a: "By hand and at a normal pace, it is the safest way. With a tool there is always some risk, because X does not allow automated following. A human pace, breaks, daily caps and a stop after any warning lower that risk, but no tool can promise zero risk on X." },
       { q: "What is the difference between an X List and a follow list?", a: "An X List lets you read a group of accounts without following them. A follow list is a set of accounts you actually want to follow." },
     ],
   },
