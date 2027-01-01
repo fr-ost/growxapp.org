@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" path="/privacy" description={metadata.description as string} updated="December 2026">
+    <LegalPage title="Privacy Policy" path="/privacy" description={metadata.description as string} updated="January 2027">
       <p>
         This policy describes how the GrowX website handles personal data. The GrowX {EXTENSION_KIND} has its own
         privacy policy inside the extension; this page covers the website, the optional account system and the
@@ -77,7 +77,7 @@ export default function PrivacyPage() {
         your email or password, tokens, cookies, links or the pages you visit. Until you answer, feature-usage events wait on your computer only
         (at most 3 days); &ldquo;No thanks&rdquo; deletes them unsent. Turning either setting off stops sending and deletes anything waiting.
       </p>
-      <h2 id="growx-ai">GrowX AI: on your computer by default, OpenAI only if you choose it</h2>
+      <h2 id="growx-ai">GrowX AI: on your computer by default, another AI service only if you choose it</h2>
       <p>
         By default GrowX AI runs on your computer, using the AI model built into the browser. What you write, the posts you ask it to answer and
         what it writes back never leave your computer through GrowX, and there is no API key and no AI server. For a language the model does not
@@ -85,16 +85,18 @@ export default function PrivacyPage() {
         model, and the translator for a language, once when you choose to. That download is between you and your browser&apos;s maker.
       </p>
       <p>
-        OpenAI is used only if you pick it in the extension&apos;s Settings and add your own OpenAI API key (possible since version 2.6.1). Then each
-        request you start goes from the extension straight to OpenAI (api.openai.com) with your key. Depending on what you ask for, it contains:
+        OpenAI, Anthropic and DeepSeek are used only if you pick one of them in the extension&apos;s Settings and add your own API key from that
+        service (OpenAI since version 2.6.1, Anthropic and DeepSeek since version 2.8.5). Then each request you start goes from the extension
+        straight to the service you picked, and to no other, with your key: OpenAI (api.openai.com), Anthropic (api.anthropic.com) or DeepSeek
+        (api.deepseek.com). Depending on what you ask for, it contains:
       </p>
       <ul>
         <li>the topic or text you asked about;</li>
         <li>your niche and voice from Settings, AI writer;</li>
         <li>
-          for a reply: the post you are replying to, its author&apos;s username, the post it quotes or answers, links to its pictures on X&apos;s
-          image server (OpenAI opens them there), and the replies you sent recently and the drafts you passed over, so that GrowX AI does not
-          repeat itself;
+          for a reply: the post you are replying to, its author&apos;s username, the post it quotes or answers, its pictures (OpenAI gets
+          links and opens them on X&apos;s image server; Anthropic and DeepSeek get small copies from GrowX), and the replies you sent recently and
+          the drafts you passed over, so that GrowX AI does not repeat itself;
         </li>
         <li>
           while <strong>Write like me</strong> is on (since version 2.6.4, on by default): up to 6 posts or replies you wrote yourself on the X
@@ -104,10 +106,13 @@ export default function PrivacyPage() {
         <li>for the weekly summary and the AI Growth Coach: only your numbers.</li>
       </ul>
       <p>
-        The extension asks OpenAI not to store these requests. OpenAI handles them under its own terms and privacy policy and bills your OpenAI
-        account. None of it goes to GrowX or this website. When you save a key, the extension checks it with OpenAI first. Your key stays in the
-        extension&apos;s own storage on your computer, is only sent to OpenAI, and is never synced, included in a backup or part of the usage data
-        above.
+        The service handles these requests under its own terms and privacy policy, which also say how long it keeps them, and bills your account
+        there. None of it goes to GrowX or this website. The extension asks OpenAI not to store them; Anthropic and DeepSeek offer no such switch
+        for a request. DeepSeek says in its privacy policy that it stores data in China and may use it to improve its models, and how to opt out.
+      </p>
+      <p>
+        When you save a key, the extension checks it with its service first. Your keys stay in the extension&apos;s own storage on your computer.
+        Each key is only sent to its own service, and is never synced, included in a backup or part of the usage data above.
       </p>
       <h2>New follower DM and Auto follow back (since versions 2.6.2 and 2.6.3)</h2>
       <p>
@@ -137,8 +142,16 @@ export default function PrivacyPage() {
         no X account is linked yet, GrowX links the X account you are using by itself.
       </p>
       <p>
-        The new features above work between your browser and x.com. What they read and write is not sent to GrowX or this website. If you use OpenAI
-        with your own key, the reply you answer and your post, or the post you write your own take on, go to OpenAI for that request.
+        The new features above work between your browser and x.com. What they read and write is not sent to GrowX or this website. If you use
+        OpenAI, Anthropic or DeepSeek with your own key, the reply you answer and your post, or the post you write your own take on, go to that
+        service for that request.
+      </p>
+      <h2>The first start (since version 2.8.5)</h2>
+      <p>
+        At the first start GrowX asks what your account is about. It then uses X&apos;s own people search for that topic, or looks up the account
+        you name, to find accounts to begin with. Your answer is kept in your browser, and GrowX AI, the post ideas and Rising in your niche use
+        it too. The search happens on x.com. Your answer is not sent to GrowX or this website. If you use OpenAI, Anthropic or DeepSeek with your
+        own key, the topic can be part of what goes to that service for a request.
       </p>
       <h2>TwitterScore (removed in version 2.5.2)</h2>
       <p>
