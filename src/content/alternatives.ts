@@ -1,6 +1,7 @@
 import { ANY_BROWSER, BROWSERS, EXTENSION_KIND, MAX_PURCHASED_X_ACCOUNT_SLOTS, OFFLINE_POSTS_ANSWER, PLATFORM_LINE, PRICES, X_ACCOUNT_SLOT_PRICE_LABEL, type FeatureVersionKey } from "@/config/site-facts";
 import { TRIAL_DAYS, getTier, type PaidPlanId } from "@/config/pricing";
 import { CIRCLEBOOM } from "./circleboom-facts";
+import { TH, TWEET_HUNTER } from "./tweet-hunter-facts";
 import { longDate } from "./compare-shared";
 import type { FeatureSlug } from "./feature-slugs";
 import { byCard } from "@/config/payment-copy";
@@ -15,6 +16,8 @@ import { byCard } from "@/config/payment-copy";
  *
  * Inline text supports **bold** and [label](/path) in summary, theyDoWell, growxDiffers, sections and GrowX table cells.
  * The lead, the answer, the other tool's table cells, the pick lists and FAQ answers are shown as plain text.
+ *
+ * Tweet Hunter closes on 31 January 2027, so its page is a guide for people who must move: see tweet-hunter-facts.ts.
  */
 
 /**
@@ -24,6 +27,8 @@ import { byCard } from "@/config/payment-copy";
  */
 export const FACTS_CHECKED = "2026-12-20";
 const CHECKED = longDate(FACTS_CHECKED);
+/** Hypefury's pricing page, where every Hypefury cell comes from, was read again on this day. */
+const HYPEFURY_CHECKED = "2027-01-01";
 /** Circleboom's plans, help pages and terms were all read again on this day. */
 const CB_CHECKED = longDate(CIRCLEBOOM.checked);
 
@@ -37,6 +42,13 @@ export interface ComparisonRow {
   label: string;
   them: string;
   growx: string;
+}
+
+export interface ComparisonSection {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+  steps?: string[];
 }
 
 export interface AlternativePage {
@@ -60,6 +72,10 @@ export interface AlternativePage {
   lead: string;
   /** One sentence under the lead that sends people to a page with more options. Inline links work. */
   more?: string;
+  /** A section right under the hero, before everything else (Tweet Hunter: what to do before it closes). */
+  first?: ComparisonSection;
+  /** A second page the facts come from, linked next to the pricing page. */
+  alsoRead?: { label: string; href: string };
   /** Newer GrowX features the page talks about, when they are not the ones in GROWX_COLUMN_NEWER. */
   newer?: FeatureVersionKey[];
   /** One line for cards on the hub. */
@@ -67,6 +83,8 @@ export interface AlternativePage {
   keywords: string[];
   /** The short answer, 2-3 paragraphs. */
   summary: string[];
+  /** Heading over theyDoWell, when "What <name> does well" does not fit. */
+  theyDoWellHeading?: string;
   theyDoWell: string[];
   growxDiffers: string[];
   /**
@@ -80,10 +98,11 @@ export interface AlternativePage {
    * and dashboard. Never from reviews.
    */
   billingTerms?: { heading: string; intro: string; checked: string; rows: ComparisonRow[]; sources: { label: string; href: string }[] };
-  /** "When to choose <name> instead": an honest list. */
+  /** "When to choose <name> instead": an honest list. pickThemHeading replaces that heading. */
   pickThem: string[];
+  pickThemHeading?: string;
   pickGrowx: string[];
-  sections: { heading: string; paragraphs: string[]; bullets?: string[]; steps?: string[] }[];
+  sections: ComparisonSection[];
   faq: { q: string; a: string }[];
   /** Guides that cover the same comparison in more depth. */
   relatedPosts: string[];
@@ -129,104 +148,147 @@ export const alternativePages: AlternativePage[] = [
     name: "Tweet Hunter",
     site: "tweethunter.io",
     pricingUrl: "https://tweethunter.io/",
-    factsChecked: FACTS_CHECKED,
-    answer: cheaperAnswer("Tweet Hunter"),
-    seoTitle: "Tweet Hunter Alternative for X: GrowX Compared",
+    alsoRead: { label: "Tweet Hunter's closing notice", href: TWEET_HUNTER.noticeUrl },
+    factsChecked: TWEET_HUNTER.checked,
+    answer: `GrowX is a Tweet Hunter alternative for X that takes new users: the Free plan costs ${PRICES.free} and Premium costs ${PRICES.yearly} a year.`,
+    seoTitle: "Tweet Hunter Alternative for X (It Closes Jan 31, 2027)",
     description:
-      "Looking for a Tweet Hunter alternative? Compare GrowX on scheduling, AI, growth and price, see what each does well and who should pick which. Try it free.",
-    h1: "A Tweet Hunter alternative built for growing on X",
+      "Tweet Hunter closes on January 31, 2027. See what to export first, what GrowX replaces on X, what it does not, and what it costs. Free plan, no card.",
+    h1: "A Tweet Hunter alternative for X, now that Tweet Hunter is closing",
     lead:
-      `For growing on X (Twitter), the best Tweet Hunter alternative is GrowX. It is a ${BROWSERS} extension with a post scheduler and an on-device AI writer, plus the growth work around them: it follows the right people, helps you reply early and tracks who unfollowed you. It has a free plan forever. Tweet Hunter still fits better if you want a big library of popular posts.`,
-    blurb: "An X content suite with an inspiration library, compared with a growth extension.",
-    keywords: ["Tweet Hunter alternative", "Tweet Hunter alternatives", "Tweet Hunter vs GrowX", "Twitter growth tool", "X scheduler", "GrowX"],
+      `Tweet Hunter closes on ${TH.closes} and has taken no new customers since ${TH.closedToNew}. For X (Twitter), GrowX can take over scheduling, AI writing and post analytics, and it adds paced auto follow, reply help and an unfollower tracker. It has a free plan. It has no library of viral posts, so choose another tool if that library was your main reason.`,
+    newer: [...GROWX_COLUMN_NEWER, "rising"],
+    blurb: `An X content suite that closes on ${TH.closes}: what to export first, and what GrowX replaces.`,
+    keywords: ["Tweet Hunter alternative", "Tweet Hunter alternatives", "Tweet Hunter closing", "Tweet Hunter replacement", "Tweet Hunter shutting down", "X scheduler", "GrowX"],
+    first: {
+      heading: "What to do before Tweet Hunter closes",
+      paragraphs: [`These steps follow [Tweet Hunter's own notice](${TWEET_HUNTER.noticeUrl}), which we read on ${TH.checked}. Do the first four before ${TH.closes}:`],
+      steps: [
+        "**Export your posts.** Press **Export as CSV** on the Drafts page, on the Published page, in your saved tweets and in your lists.",
+        `**Copy scheduled posts by hand.** Tweet Hunter can't export them. Posts scheduled up to ${TH.closes} still go out. Later ones do not, so move them to another tool.`,
+        `**Replace auto-DM now.** It stopped on ${TH.autoDmStopped}. If one of your posts still promises a DM, answer those people yourself.`,
+        `**Start with the new tool while the old one still works.** Writing, scheduling, auto-retweet and analytics work until ${TH.closes}. Schedule each post in only one tool, so nothing goes out twice.`,
+        `**Wait for your refund.** You don't have to ask. Tweet Hunter refunds the days or months after ${TH.closes} to the card you used.`,
+        `**Don't leave anything behind.** All accounts and data are deleted by ${TWEET_HUNTER.dataDeletedBy}.`,
+      ],
+    },
     summary: [
-      "**Tweet Hunter** is an X content suite. It is known for a large library of popular posts to borrow structures from, AI writing, scheduling and automation, all in a web app that connects to your X account and posts for you.",
-      `**GrowX** is a ${BROWSERS} extension for growing on X. It schedules posts and threads, writes with AI on your own computer, and adds what a content suite is not built for: smart auto follow, an AI Reply Assistant, an unfollower tracker and cleanup.`,
-      "If your main problem is what to write, Tweet Hunter's library is a real strength. If you write fine but too few people see it, GrowX covers more of the daily work that brings new followers.",
+      `**Tweet Hunter** is known as an X content suite: a web app with a large library of popular posts, AI writing, scheduling, automation and a CRM. Its notice says that X is changing its API and that Tweet Hunter can't run in a stable way any more, so it closes on ${TH.closes}.`,
+      `**GrowX** is a ${BROWSERS} extension for growing on X. It schedules posts and threads, writes with AI on your own computer and shows how your posts did. It adds what a content suite is not built for: smart auto follow, an AI Reply Assistant, an unfollower tracker and cleanup.`,
+      "GrowX is not a copy of Tweet Hunter. It has no library of viral posts, no full CRM and no phone app. If you used Tweet Hunter to plan, write and measure posts for X, GrowX covers that work.",
     ],
+    theyDoWellHeading: "What people used Tweet Hunter for",
     theyDoWell: [
-      "**An inspiration library.** A large collection of popular posts helps when you are stuck for ideas or formats.",
+      "**An inspiration library.** A large collection of popular posts, for days without an idea of your own.",
       "**Writing and scheduling in one web app,** with AI writing help on its higher plan.",
-      "**Posting through its X app connection,** so scheduled posts go out while your computer is off.",
+      `**Automation around each post:** auto-retweet, auto-plug, evergreen posts and, until ${TH.autoDmStopped}, a DM to people who reacted to a post.`,
+      "**A CRM for X:** lists of people to follow up with and reply to.",
     ],
     growxDiffers: sharedDiffers,
     table: [
-      { label: "Free plan", them: "No free plan. Every plan starts with a 7-day free trial", growx: GROWX.free },
-      { label: "Starting price", them: "Creator: $49 a month. AI writing starts on Team at $99 a month (plans listed on tweethunter.io)", growx: GROWX.price },
-      { label: "Platform", them: "Web app for X, plus a free sidebar extension for X (Tweet Hunter X)", growx: GROWX.platform },
+      { label: "Free plan", them: TH.noNewCustomers, growx: GROWX.free },
+      { label: "Starting price", them: TH.noNewCustomers, growx: GROWX.price },
+      { label: "Platform", them: `Web app for X, until ${TH.closes}`, growx: GROWX.platform },
       { label: "Auto follow", them: "Not listed on tweethunter.io", growx: GROWX.follow },
-      { label: "Scheduler", them: "Yes, on every plan: posts and threads, plus evergreen tweets", growx: GROWX.schedule },
-      { label: "AI writing", them: "Only on its higher plan, not on the starting plan", growx: GROWX.ai },
-      { label: "Analytics", them: "Yes, on every plan: follower growth, impressions, profile visits and engagement per post", growx: GROWX.analytics },
+      { label: "Scheduler", them: `Yes, until ${TH.closes}: posts and threads, plus evergreen tweets`, growx: GROWX.schedule },
+      { label: "AI writing", them: `Yes, on its higher plan, until ${TH.closes}`, growx: GROWX.ai },
+      { label: "Analytics", them: `Yes, until ${TH.closes}: follower growth, impressions, profile visits and engagement per post`, growx: GROWX.analytics },
       { label: "Unfollower tracking", them: "Not listed on tweethunter.io", growx: GROWX.unfollowers },
-      { label: "Inspiration library of popular posts", them: "Yes: its homepage lists a searchable library of 2M+ viral tweets (3M+ in another place on the same page)", growx: "No. 52 templates and an AI writer that works from your niche and voice" },
-      { label: "Welcome DM to new followers", them: "Its Auto DM messages people who interact with your posts. Only one tweethunter.io marketing page mentions greeting new followers", growx: GROWX.welcomeDm },
+      {
+        label: "Library of viral posts",
+        them: "Yes: its homepage lists a searchable library of 2M+ viral tweets (3M+ in another place on the same page)",
+        growx: "No. Rising in your niche shows posts that do unusually well right now, and there are 52 templates and an AI writer that works from your niche and voice",
+      },
+      { label: "Welcome DM to new followers", them: `No. Its auto-DM stopped on ${TH.autoDmStopped}`, growx: GROWX.welcomeDm },
       { label: "Auto follow back", them: "Not listed on tweethunter.io", growx: GROWX.followBack },
-      { label: "How it reaches X", them: "You sign in with X and allow its app to post and send DMs for you", growx: GROWX.connect },
-      { label: "Posts while your computer is off", them: "Yes: it posts for you through its X app connection, and evergreen tweets go out while you sleep", growx: GROWX.offline },
-      { label: "Billing", them: "Monthly or yearly plans, with a 30-day refund policy", growx: GROWX.billing },
+      { label: "How it reaches X", them: `Through its X app connection, which it stops using on ${TH.closes}`, growx: GROWX.connect },
+      { label: "Posts while your computer is off", them: `Yes, for posts scheduled up to ${TH.closes}. Later ones are not published`, growx: GROWX.offline },
+      { label: "Billing", them: `${TH.noNewCustomers}. Time after ${TH.closes} is refunded to the card you used`, growx: GROWX.billing },
     ],
+    pickThemHeading: "When another kind of tool fits better",
     pickThem: [
-      "You want a big library of popular posts to borrow ideas and structures from.",
-      "Your scheduled threads, not only single posts, must go out while your computer is off.",
-      `You prefer a web app to a browser extension, or you don't use ${ANY_BROWSER} on a computer.`,
-      "You want writing, scheduling and automation in one X content suite, and reach is not your main problem.",
+      `You work from a phone. GrowX runs only in ${ANY_BROWSER} on a computer.`,
+      "You post to several networks. GrowX is only for X.",
+      "You need a library of viral posts to borrow ideas from. GrowX does not have one.",
+      "Your scheduled threads must go out while your computer is off. GrowX sends threads only while your browser is open.",
     ],
     pickGrowx: [
+      "You used Tweet Hunter to write, schedule and measure posts for X.",
       "Reach is your problem: you want to follow the right people, reply early and see who unfollows.",
-      "You would rather keep drafts on your computer and never hand over your X password.",
       byCard("You want to pay once for a period you choose, with no subscription renewing in the background.", "You want a free plan forever and Premium from a few dollars, by card or prepaid in crypto (crypto plans never renew)."),
       `You work on X from ${ANY_BROWSER} on a computer most days anyway.`,
     ],
     sections: [
       {
-        heading: "Writing: a library versus your own voice",
-        paragraphs: [
-          "Tweet Hunter's best-known feature is its library of popular posts. Seeing what already worked is a fast way to learn hooks and formats, and many people use it exactly that way.",
-          "GrowX approaches writing from your side instead. It has 52 fill-in templates for hooks, threads, lists and stories, a thread splitter, and **GrowX AI** (Premium), which writes, improves, finds hooks, turns notes into threads and suggests replies using your niche and voice settings and the style of your own posts, in 54 languages. It is built not to make up facts. See the [GrowX AI writer](/features/ai-tweet-writer).",
+        heading: "What GrowX replaces, job by job",
+        paragraphs: ["These are the Tweet Hunter jobs that GrowX can take over on X:"],
+        bullets: [
+          "**Scheduling:** posts and threads of up to 25 parts, queue slots (09:00, 13:00 and 18:30 by default), a calendar, drafts and a best time to post from your own numbers. The free plan keeps up to 10 posts waiting, and Premium removes the limit. See the [X post scheduler](/features/twitter-post-scheduler).",
+          "**AI writing (Premium):** GrowX AI writes, improves, finds hooks and turns notes into threads, in the style of your own posts and in 54 languages. It is built not to make up facts. See the [GrowX AI writer](/features/ai-tweet-writer).",
+          "**Auto-retweet and evergreen posts (Premium):** your best posts go out again every 30 days by default, as a rotating variant or as a repost.",
+          "**Auto-plug (Premium):** GrowX replies to your post with your call to action once it takes off (50 likes by default).",
+          "**Analytics:** views, likes, reposts, replies, bookmarks and engagement rate for each post. See [Twitter analytics](/features/twitter-analytics).",
+        ],
+      },
+      {
+        heading: "What GrowX does not replace",
+        paragraphs: ["Be clear about the gaps before you move:"],
+        bullets: [
+          "**The library of viral posts.** GrowX has none. Its closest feature is **Rising in your niche** (since version 2.8.0), which shows posts from the last two days that do far better than usual for the account that wrote them. It is not a library of old viral posts. Free shows the top 3 for 1 topic, and Premium shows all of them for up to 6 topics.",
+          "**The CRM.** GrowX has a **People** page with tags, notes and a VIP mark. It is not a full CRM for finding and tracking clients.",
+          "**A DM to people who react to a post.** GrowX has no such tool. Its free [New follower DM](/features/twitter-auto-dm) only welcomes people who just followed you.",
+          "**Posting everything from a server.** With Premium, X's own scheduler sends your single posts while the computer is off. Threads, polls and everything on the free plan need your browser open.",
+        ],
+      },
+      {
+        heading: "How to move from Tweet Hunter to GrowX",
+        paragraphs: ["A simple order that keeps your posting steady:"],
+        steps: [
+          "Add GrowX to your browser, open x.com in the same browser profile and finish the setup wizard.",
+          "Recreate your posting times as queue slots in **AI Creator Studio**.",
+          "Copy the text of your exported drafts into GrowX's own CSV template and import it. Free takes 10 rows per import, Premium up to 1,000. See how to [bulk schedule tweets from a CSV](/features/bulk-schedule-tweets).",
+          "Add the scheduled posts you copied by hand, with their dates.",
+          "Add three to five source accounts in your niche, or press **Find sources for me**, and start on the free Slow pace.",
+          `Try every Premium feature free for ${TRIAL_DAYS} days, no credit card, before you decide whether you need it.`,
         ],
       },
       {
         heading: "Growth: the part a content suite leaves out",
         paragraphs: [
           "Good posts still need people to see them. On a small or medium account, most new followers come from the people you follow, the replies you write and the times you post. That daily work is GrowX's core.",
-          "Smart auto follow reads the newest followers of accounts in your niche every hour, follows the most recent ones first and ranks everyone else by a follow-back score from 1 to 99. The Slow pace (about 100 follows a day) is free forever, with Balanced, Turbo and X Premium in Premium; random delays, breaks, hourly and daily caps and an automatic slow-down after any X warning are always on, and active hours and warm-up are there when you want them. The [AI Reply Assistant](/features/twitter-reply-targets) lists fresh posts from your sources and VIPs so you can reply while it still counts (with Premium, GrowX AI drafts replies you approve), and [Cleanup](/features/twitter-unfollow-tool) finds accounts that don't follow back.",
+          "Smart auto follow reads the newest followers of accounts in your niche every hour, follows the most recent ones first and ranks everyone else by a follow-back score from 1 to 99. The Slow pace (about 100 follows a day) is free forever, with Balanced, Turbo and X Premium in Premium. Random delays, breaks, hourly and daily caps and a slow-down after any warning from X are always on. The [AI Reply Assistant](/features/twitter-reply-targets) lists fresh posts from your sources and VIPs so you can reply while it still counts, and [Cleanup](/features/twitter-unfollow-tool) finds accounts that don't follow back.",
         ],
-        bullets: ["No tool can promise zero risk on X. Start with the free Slow pace and let GrowX slow down by itself when X shows a warning."],
-      },
-      {
-        heading: "Scheduling: an X app connection versus your own browser",
-        paragraphs: [
-          "Tweet Hunter posts for you through its X app connection, so a post scheduled for 3 a.m. goes out even with your laptop closed. GrowX keeps your X login on your computer. With Premium it hands single posts to X's own scheduler, so those go out with the laptop closed too. Threads, polls and everything on the free plan need your browser running at the scheduled time.",
-          "On top of that come posting safety and planning: queue slots (09:00, 13:00 and 18:30 by default), a best time to post heat map built from your own posts, a calendar, drafts, a daily cap (20 by default), a 5-minute minimum gap and a pause on any X warning. The free plan keeps up to 10 posts waiting; Premium removes the limit. See the [X post scheduler](/features/twitter-post-scheduler).",
+        bullets: [
+          "X does not allow automated following, so auto follow always carries some risk. Read [what X says about it](/features/twitter-auto-follow#does-x-allow-auto-follow) first. You can leave auto follow off and use the rest.",
         ],
       },
       {
-        heading: "Switching from Tweet Hunter to GrowX",
-        paragraphs: ["You don't have to switch everything at once. A simple order that keeps your posting steady:"],
-        steps: [
-          "Add GrowX to your browser, open x.com in the same browser profile and finish the setup wizard.",
-          "Recreate your posting times as queue slots in **AI Creator Studio**, then move your next week of drafts across.",
-          "Add three to five source accounts in your niche, or press **Find sources for me**, and start on the free Slow pace.",
-          "After two weeks, read [Analytics](/features/twitter-analytics): who followed back, which topics and formats worked, and your best time to post.",
-          "Try every Premium feature free for 14 days, no credit card, before deciding whether you need it.",
-        ],
-      },
-      {
-        heading: "Using both together",
-        paragraphs: [
-          "Plenty of people keep a writing tool and add GrowX for growth. That works fine, with one rule: let only one tool post any given post, so nothing goes out twice. A common split is drafting and inspiration in one place, and following, replying, analytics and cleanup in GrowX.",
+        heading: "Other Tweet Hunter alternatives, by job",
+        paragraphs: [`GrowX is not the right tool for everyone. We read these facts on each tool's own site on ${TH.checked}:`],
+        bullets: [
+          "**Writing posts and threads:** Typefully, a writing app that also posts to other networks. See [Typefully vs GrowX](/alternatives/typefully).",
+          "**Reposting your best posts on several networks:** Hypefury. It posts to X through your own X developer app, and X bills you for those posts. See [Hypefury vs GrowX](/alternatives/hypefury).",
+          "**Working from a phone:** SocialDog has iPhone and Android apps. See [SocialDog vs GrowX](/alternatives/socialdog).",
+          "**Audience analysis:** Fedica. See [Fedica vs GrowX](/alternatives/fedica).",
         ],
       },
     ],
     faq: [
       {
+        q: "When does Tweet Hunter close?",
+        a: `Tweet Hunter closes on ${TH.closes}, according to its own help center. It has taken no new trials or subscriptions since ${TH.closedToNew}, and its auto-DM stopped on ${TH.autoDmStopped}. Accounts and data are deleted by ${TWEET_HUNTER.dataDeletedBy}.`,
+      },
+      {
+        q: "Can I export my Tweet Hunter posts?",
+        a: `Yes, most of them. Drafts, published posts, saved tweets and lists have an Export as CSV button. Scheduled posts can't be exported, so copy the ones you want to keep by hand. Do both before ${TH.closes}.`,
+      },
+      {
         q: "Is GrowX a full Tweet Hunter replacement?",
-        a: "For scheduling, AI writing and analytics on X, yes. GrowX does not have a library of other people's popular posts; it has 52 templates and an AI writer that works from your own niche instead. It adds smart auto follow, an AI Reply Assistant, an unfollower tracker and cleanup.",
+        a: "No. GrowX covers scheduling, AI writing and post analytics for X, and it adds auto follow, reply help and an unfollower tracker. It has no library of viral posts, no full CRM, no DM to people who react to a post and no phone app, and it sends threads only while your browser is open.",
       },
       {
         q: "Is there a free alternative to Tweet Hunter?",
-        a: "GrowX has a free plan forever with auto follow at the Slow pace, the scheduler with up to 10 posts waiting, analytics for your latest 30 posts, who followed back and 52 templates. Every Premium feature can be tried free for 14 days, no credit card.",
+        a: `Yes. GrowX has a free plan forever with the scheduler (up to 10 posts waiting), 52 templates, analytics for your latest 30 posts, auto follow at the Slow pace and 7 days of follower history. Every Premium feature can be tried free for ${TRIAL_DAYS} days, no credit card.`,
       },
       {
         q: "Does GrowX need my X password?",
@@ -238,14 +300,14 @@ export const alternativePages: AlternativePage[] = [
       },
     ],
     relatedPosts: ["typefully-vs-tweet-hunter", "best-twitter-growth-tools", "how-to-schedule-tweets"],
-    relatedFeatures: ["twitter-auto-follow", "ai-tweet-writer", "twitter-post-scheduler"],
+    relatedFeatures: ["twitter-post-scheduler", "ai-tweet-writer", "twitter-analytics"],
   },
   {
     slug: "hypefury",
     name: "Hypefury",
     site: "hypefury.com",
     pricingUrl: "https://hypefury.com/pricing",
-    factsChecked: FACTS_CHECKED,
+    factsChecked: HYPEFURY_CHECKED,
     answer: `GrowX is a cheaper Hypefury alternative for X with no X developer app to set up: the Free plan costs ${PRICES.free} and Premium costs ${PRICES.yearly} a year.`,
     seoTitle: "Hypefury Alternative for X (Twitter): GrowX",
     description:
@@ -275,7 +337,7 @@ export const alternativePages: AlternativePage[] = [
       { label: "AI writing", them: "Yes: 20 AI posts a month on Flexible, 300 on Creator, 1,000 on Pro", growx: GROWX.ai },
       { label: "Analytics", them: "Yes, for Instagram, Threads, LinkedIn and X", growx: GROWX.analytics },
       { label: "Unfollower tracking", them: "Not listed on hypefury.com", growx: GROWX.unfollowers },
-      { label: "Welcome DM to new followers", them: "Not listed on hypefury.com. Its auto DMs go to people who comment a keyword you choose (Instagram and X)", growx: GROWX.welcomeDm },
+      { label: "Welcome DM to new followers", them: "Not in its plans. Its auto DMs go to people who comment a keyword you choose (Instagram and X)", growx: GROWX.welcomeDm },
       { label: "Auto follow back", them: "Not listed on hypefury.com", growx: GROWX.followBack },
       { label: "How it reaches X", them: "Through your own X developer app, which X bills for each post", growx: GROWX.connect },
       { label: "Evergreen recycling", them: "Yes, on every plan: evergreen posts reposted in empty slots (X, Bluesky, LinkedIn)", growx: "Premium: best posts again every N days (30 by default) with rotating variants, or reposted" },
@@ -346,9 +408,9 @@ export const alternativePages: AlternativePage[] = [
         paragraphs: ["No single tool fits everyone. These are well-known options and the job each one is mainly used for. Check each vendor's site for current features and prices; they change often."],
         bullets: [
           "**Typefully:** a writing and scheduling app built around threads, good if drafting is the part you care most about. See [Typefully vs GrowX](/alternatives/typefully).",
-          "**Tweet Hunter:** an X writing and scheduling suite known for its library of popular posts and its automation features. See [Tweet Hunter vs GrowX](/alternatives/tweet-hunter), or all three side by side in [Typefully vs Tweet Hunter vs GrowX](/blog/typefully-vs-tweet-hunter).",
           "**Buffer:** a calendar for many networks with a free plan, fine if X is one channel among several.",
           "**X's own composer:** it can schedule single posts, which is enough for occasional use.",
+          `**Not Tweet Hunter:** it closes on ${TH.closes} and takes no new customers. If you use it today, read [what to do before Tweet Hunter closes](/alternatives/tweet-hunter).`,
         ],
       },
       {

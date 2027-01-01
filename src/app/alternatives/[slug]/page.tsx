@@ -14,7 +14,7 @@ import { LinkButton } from "@/components/ui/button";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { TRIAL_DAYS } from "@/config/pricing";
 import { edgePendingLine } from "@/config/site-facts";
-import { GROWX_COLUMN_NEWER, alternativePages, getAlternative } from "@/content/alternatives";
+import { GROWX_COLUMN_NEWER, alternativePages, getAlternative, type ComparisonSection } from "@/content/alternatives";
 import { lastModifiedFor } from "@/app/sitemap";
 import { getFeaturePage } from "@/content/feature-pages";
 import { getPost } from "@/content/posts";
@@ -49,6 +49,18 @@ function Bullets({ items, as: List = "ul" }: { items: readonly string[]; as?: "u
         </li>
       ))}
     </List>
+  );
+}
+
+function SectionBody({ section }: { section: ComparisonSection }) {
+  return (
+    <div className="dd-body">
+      {section.paragraphs.map((t) => (
+        <Prose key={t} text={t} />
+      ))}
+      {section.bullets?.length ? <Bullets items={section.bullets} /> : null}
+      {section.steps?.length ? <Bullets as="ol" items={section.steps} /> : null}
+    </div>
   );
 }
 
@@ -117,6 +129,18 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
         </p>
       </PageHero>
 
+      {/* WHAT CAN'T WAIT (Tweet Hunter: what to do before it closes) */}
+      {page.first ? (
+        <Section className="bg-tint">
+          <Container>
+            <section className="split">
+              <h2 className="dd-h2">{page.first.heading}</h2>
+              <SectionBody section={page.first} />
+            </section>
+          </Container>
+        </Section>
+      ) : null}
+
       {/* RENEWALS, CANCELING, REFUNDS (only where the other tool's own terms were read) */}
       {page.billingTerms ? (
         <Section id="billing" className="scroll-mt-24 bg-tint">
@@ -153,7 +177,7 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
             </div>
           </section>
           <section className="split">
-            <h2 className="dd-h2">What {page.name} does well</h2>
+            <h2 className="dd-h2">{page.theyDoWellHeading ?? `What ${page.name} does well`}</h2>
             <div className="dd-body">
               <Bullets items={page.theyDoWell} />
             </div>
@@ -171,17 +195,27 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
       <Section className="bg-tint">
         <Container>
           <SectionHeading title={`${page.name} vs GrowX`}>
-            Every {page.name} fact below comes from {page.site}. Where its site does not say, the table says &ldquo;Not listed on{" "}
+            Every {page.name} fact below comes from its own site and help pages. Where they do not say, the table says &ldquo;Not listed on{" "}
             {page.site}&rdquo; rather than guess.
           </SectionHeading>
           <div className="mt-10">
             <ComparisonTable name={page.name} rows={page.table} caption={`${page.name} and GrowX compared`} />
           </div>
           <p className="mt-4 text-sm text-text-2">
-            {page.name} facts checked on <time dateTime={page.factsChecked}>{formatPostDate(page.factsChecked)}</time>. Source:{" "}
+            {page.name} facts checked on <time dateTime={page.factsChecked}>{formatPostDate(page.factsChecked)}</time>. {page.alsoRead ? "Sources" : "Source"}:{" "}
             <a href={page.pricingUrl} target="_blank" rel="nofollow noopener" className="text-link">
-              {page.name} pricing<span className="sr-only"> (opens in a new tab)</span>
+              {page.alsoRead ? page.site : `${page.name} pricing`}
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
+            {page.alsoRead ? (
+              <>
+                {" "}and{" "}
+                <a href={page.alsoRead.href} target="_blank" rel="nofollow noopener" className="text-link">
+                  {page.alsoRead.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </>
+            ) : null}
             . GrowX details from our{" "}
             <Link href="/whats-new" className="text-link">
               release notes
@@ -201,7 +235,7 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
           <SectionHeading title="Who should pick which" />
           <div className="mt-10 grid overflow-clip rounded-3xl md:grid-cols-2">
             <div className="border border-hairline-strong p-7 max-md:rounded-t-3xl max-md:border-b-0 sm:p-9 md:rounded-l-3xl md:border-r-0">
-              <h3 className="text-xl font-bold">When to choose {page.name} instead</h3>
+              <h3 className="text-xl font-bold">{page.pickThemHeading ?? `When to choose ${page.name} instead`}</h3>
               <ul className="mt-5 space-y-3 text-text-2">
                 {page.pickThem.map((t) => (
                   <li key={t} className="flex gap-2.5">
@@ -233,13 +267,7 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
           {page.sections.map((s) => (
             <section key={s.heading} className="split">
               <h2 className="dd-h2">{s.heading}</h2>
-              <div className="dd-body">
-                {s.paragraphs.map((t) => (
-                  <Prose key={t} text={t} />
-                ))}
-                {s.bullets?.length ? <Bullets items={s.bullets} /> : null}
-                {s.steps?.length ? <Bullets as="ol" items={s.steps} /> : null}
-              </div>
+              <SectionBody section={s} />
             </section>
           ))}
         </Container>

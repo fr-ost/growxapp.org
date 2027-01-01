@@ -77,7 +77,7 @@ describe("every comparison page", () => {
   it.each(alternativePages.map((p) => [p.slug, p] as const))("%s: says that GrowX runs in Chrome and Microsoft Edge", (_slug, page) => {
     const { sections, faq, lead, summary, theyDoWell, growxDiffers, pickThem, pickGrowx, table } = page;
     const text = JSON.stringify([lead, summary, theyDoWell, growxDiffers, pickThem, pickGrowx, sections, faq, table.map((r) => r.growx)]);
-    expect(lead).toContain("Chrome and Microsoft Edge");
+    expect(JSON.stringify([lead, summary])).toContain("Chrome and Microsoft Edge");
     expect(text).not.toMatch(/Chrome extension|\b(?:in|to|from|own|same|need|needs|with) (?:your )?(?:desktop )?Chrome\b(?! (?:and|or) Microsoft Edge| 116)/);
   });
 

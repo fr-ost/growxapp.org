@@ -1,5 +1,6 @@
 import { SOFTWARE_REQUIREMENTS } from "@/config/site-facts";
 import type { Block, Post } from "./posts";
+import { TH } from "./tweet-hunter-facts";
 import { byCard } from "@/config/payment-copy";
 
 /**
@@ -322,8 +323,7 @@ export const growthPosts: Post[] = [
     category: "Guides",
     keywords: ["best Twitter growth tools", "Twitter growth tool", "X growth tool", "best Twitter auto follow", "Twitter post scheduler", "Twitter analytics tool", "GrowX"],
     datePublished: DATE,
-    dateModified: "2026-12-22",
-    linksModified: "2026-12-25",
+    dateModified: "2027-01-01",
     readMinutes: 9,
     related: ["how-to-get-more-followers-on-twitter", "best-chrome-extensions-for-twitter", "typefully-vs-tweet-hunter"],
     sections: [
@@ -333,7 +333,7 @@ export const growthPosts: Post[] = [
         blocks: [
           p("We make GrowX. This list includes it, and we explain the trade-offs. The **best Twitter (X) growth tool** is the one that protects your account with a human pace, chooses who to follow, helps you post consistently, shows what is working, is clear about your login and data, and lets you try it free. Judge every tool, ours included, by that checklist."),
           p("Search for the best Twitter growth tool and you will meet many options with similar promises. Some only follow people, some only schedule posts, and a few try to do everything. Instead of trusting a ranking, run each one through the eight questions below."),
-          p("GrowX is an X (Twitter) growth tool for Chrome that combines smart auto follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker, an AI Reply Assistant and cleanup tools. We built it to do well on these points, and we will say plainly where it has limits. The [features overview](/features) lists everything in one place."),
+          p("GrowX is an X (Twitter) growth tool for Chrome and Microsoft Edge that combines smart auto follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker, an AI Reply Assistant and cleanup tools. We built it to do well on these points, and we will say plainly where it has limits. The [features overview](/features) lists everything in one place."),
         ],
       },
       {
@@ -413,9 +413,9 @@ export const growthPosts: Post[] = [
           ),
           p("So another tool can be the better pick:"),
           ul(
-            "**Posts that go out while your computer is off.** A web app that posts from its own servers, such as Tweet Hunter or Typefully, fits better.",
+            "**Threads that go out while your computer is off.** A web app that posts from its own servers, such as Typefully, fits better. With GrowX Premium, X's own scheduler sends your single posts, but not threads.",
             "**Several networks.** GrowX only covers X. Typefully supports X and several other networks.",
-            "**A library of popular posts.** Tweet Hunter is known for one. GrowX has 52 templates and, on Premium, an AI writer that works from your own niche instead.",
+            `**A library of viral posts.** GrowX has none. Tweet Hunter does, but it closes on ${TH.closes} and takes no new customers: see [what to use instead of Tweet Hunter](/alternatives/tweet-hunter). GrowX has 52 templates and, on Premium, an AI writer that works from your own niche.`,
           ),
           p("Our [comparison pages](/alternatives) say what each of these tools does well and when to choose it instead of GrowX."),
         ],

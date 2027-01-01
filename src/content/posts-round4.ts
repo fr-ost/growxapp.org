@@ -1,9 +1,10 @@
-import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, PRICES, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
+import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, BROWSERS, PRICES, TEMPLATE_LANGUAGE_COUNT, TRIAL_DAYS, edgePendingLine } from "@/config/site-facts";
+import { TH } from "./tweet-hunter-facts";
 import type { Block, Post } from "./posts";
 import { byCard } from "@/config/payment-copy";
 
 /**
- * Round 4 guides: a feature comparison with Typefully and Tweet Hunter, verification, engagement groups, finding a
+ * Round 4 guides: a feature comparison with Typefully and Tweet Hunter (which closes on 31 January 2027), verification, engagement groups, finding a
  * niche, building a follow list and growing in your own language. The Hypefury guide (hypefury-alternatives) was merged
  * into /alternatives/hypefury (src/content/alternatives.ts) on 27 Nov 2026; its old URL redirects there.
  * Rules as in posts.ts: GrowX claims match docs/PRODUCT_FACTS.md (extension v2.4.7). Other products are described only by
@@ -23,23 +24,24 @@ export const round4Posts: Post[] = [
   {
     slug: "typefully-vs-tweet-hunter",
     seoTitle: "Typefully vs Tweet Hunter vs GrowX: X Tools Compared",
-    title: "Typefully vs Tweet Hunter vs GrowX: Which X (Twitter) Tool Fits You in 2026?",
+    title: "Typefully vs Tweet Hunter vs GrowX: Which X (Twitter) Tool Fits You in 2027?",
     description:
-      "Typefully vs Tweet Hunter vs GrowX compared on writing, scheduling, AI, growth, analytics and privacy, with a simple way to pick the right X tool for you.",
+      "Typefully vs Tweet Hunter vs GrowX: Tweet Hunter closes on January 31, 2027. See how the other two compare on writing, scheduling, AI, growth and price.",
     excerpt:
-      "Three popular X tools, three different jobs: a writing app, an X content suite and a growth extension. Here is how they compare and how to choose.",
+      `Tweet Hunter closes on ${TH.closes}, so the real choice is now Typefully or GrowX. Here is how all three compare, and which one fits your work.`,
     category: "Guides",
     keywords: [
       "Typefully vs Tweet Hunter",
       "Typefully alternative",
       "Tweet Hunter alternative",
-      "best Twitter tool 2026",
+      "Tweet Hunter closing",
+      "best Twitter tool 2027",
       "X scheduling tool comparison",
       "Twitter growth tool comparison",
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-28",
+    dateModified: "2027-01-01",
     readMinutes: 8,
     related: ["best-twitter-growth-tools", "how-to-write-a-twitter-thread", "how-to-schedule-tweets"],
     sections: [
@@ -47,29 +49,31 @@ export const round4Posts: Post[] = [
         id: "short",
         heading: "The short answer",
         blocks: [
-          p("Pick Typefully if writing is the job. Pick Tweet Hunter if you want an inspiration library and an all-in-one content suite. Pick GrowX if you want to grow your audience and handle daily X work in one inexpensive tool on your desktop."),
-          p("These three tools are often compared, but they are built for different jobs:"),
+          p(`**Tweet Hunter closes on ${TH.closes}** and has taken no new customers since ${TH.closedToNew}, so the choice is between the other two. Pick Typefully if writing is the job. Pick GrowX, which we make, if you want to grow your audience and handle daily X work in one inexpensive tool on your computer.`),
+          p("If you use Tweet Hunter today, export your drafts and lists first. The steps and the dates are on our [Tweet Hunter alternative](/alternatives/tweet-hunter) page."),
+          p("The three tools were built for different jobs:"),
           ul(
             "**Typefully** is a writing and scheduling app. Its strength is a calm editor for posts and threads, drafts and scheduling, with support for several networks besides X.",
-            "**Tweet Hunter** is an X content suite. It is known for a large library of popular posts for inspiration, AI writing, scheduling and automation.",
-            "**GrowX** is a Chrome extension for growing on X. It combines smart auto follow, a scheduler, an on-device AI writer, analytics, an unfollower tracker, an AI Reply Assistant and cleanup.",
+            `**Tweet Hunter** is an X content suite with a library of popular posts, AI writing, scheduling and automation. It works until ${TH.closes}.`,
+            `**GrowX** is a ${BROWSERS} extension for growing on X. It combines smart auto follow, a scheduler, an on-device AI writer, analytics, an unfollower tracker, an AI Reply Assistant and cleanup.`,
           ),
-          p("For side-by-side tables, see GrowX as a [Typefully alternative](/alternatives/typefully) and as a [Tweet Hunter alternative](/alternatives/tweet-hunter)."),
+          p("For a side-by-side table, see GrowX as a [Typefully alternative](/alternatives/typefully)."),
         ],
       },
       {
         id: "writing",
         heading: "Writing and scheduling",
         blocks: [
-          p("All three let you write posts and threads and schedule them. Typefully is the most writing-focused, which suits people who draft long threads and care about the editor itself. Tweet Hunter pairs its editor with a library of popular posts to borrow structures from."),
+          p("All three were made to write posts and threads and schedule them. Typefully is the most writing-focused, which suits people who draft long threads and care about the editor itself. Tweet Hunter paired its editor with a library of popular posts to borrow structures from."),
           p("GrowX's composer counts characters the way X does, splits threads up to 25 parts, adds up to 4 images, and posts now, at a time you pick, or into queue slots. It suggests your **best time to post** from your own numbers and includes 52 templates in 22 languages. Premium adds unlimited scheduling, evergreen recycling and auto-plug. See the [post scheduler](/features/twitter-post-scheduler)."),
+          p(`GrowX has no library of viral posts. Its closest feature is **Rising in your niche** (since version 2.8.0): it shows posts from the last two days that do far better than usual for the account that wrote them. ${edgePendingLine(["rising"])}`.trim()),
         ],
       },
       {
         id: "ai",
         heading: "AI writing and privacy",
         blocks: [
-          p("Typefully and Tweet Hunter offer AI writing help in their web apps; check each for what is included in which plan."),
+          p("Typefully has AI writing help in its web app, on its paid plans."),
           p("**GrowX AI** (Premium) works differently: by default it runs on your own computer using the AI model built into Chrome, with no API key, and you can pick OpenAI with your own key instead. Your drafts are not sent to GrowX either way, and when no AI is available the buttons fall back to templates. It writes, improves, finds hooks, turns notes into threads and suggests replies, in the style of your own posts and in 54 languages. See the [GrowX AI writer](/features/ai-tweet-writer)."),
         ],
       },
@@ -77,16 +81,16 @@ export const round4Posts: Post[] = [
         id: "growth",
         heading: "Growth: the biggest difference",
         blocks: [
-          p("Typefully and Tweet Hunter help you publish better content. Neither is built to find and follow new people for you."),
+          p("Typefully and Tweet Hunter were made to publish better content. Neither was built to find and follow new people for you."),
           p("That is GrowX's core. [Smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, ranks everyone else by a follow-back score from 1 to 99, and works at a human pace with random delays, breaks and caps. [List follow](/features/twitter-list-follow) follows exactly the accounts on your own list. The AI Reply Assistant surfaces fresh posts from big accounts so you can reply early, and Cleanup finds accounts that don't follow back."),
-          note("No tool can promise zero risk on X. GrowX slows down by itself after any warning from X and stops completely if your account needs attention."),
+          note("X does not allow automated following, so no tool can promise zero risk. Read [what X says about auto follow](/features/twitter-auto-follow#does-x-allow-auto-follow) before you turn it on. GrowX slows down by itself after any warning from X and stops completely if your account needs attention."),
         ],
       },
       {
         id: "analytics",
         heading: "Analytics",
         blocks: [
-          p("All three show post performance. GrowX focuses on what to do next: views, likes, reposts, replies, bookmarks and engagement rate for your recent posts, which topics and formats work, and on Premium which posts brought followers and a weekly report. Its [unfollower tracker](/features/twitter-unfollower-tracker) shows who followed and unfollowed you each day."),
+          p("Typefully shows X analytics on its paid plans. GrowX focuses on what to do next: views, likes, reposts, replies, bookmarks and engagement rate for your recent posts, which topics and formats work, and on Premium which posts brought followers and a weekly report. Its [unfollower tracker](/features/twitter-unfollower-tracker) shows who followed and unfollowed you each day."),
         ],
       },
       {
@@ -95,10 +99,10 @@ export const round4Posts: Post[] = [
         blocks: [
           p("Answer these four questions honestly and the choice usually makes itself:"),
           ol(
-            "**Is your main problem writing or reach?** If you struggle to write, a writing-first app helps. If you write fine but nobody sees it, you need growth tools: following the right people, replying early and posting at your best times.",
+            "**Is your main problem writing or reach?** If you struggle to write, a writing-first app such as Typefully helps. If you write fine but nobody sees it, you need growth tools: following the right people, replying early and posting at your best times.",
             "**Do you post to several networks?** Typefully supports networks besides X. GrowX is built only for X. The [Typefully vs GrowX table](/alternatives/typefully) shows the other differences.",
-            "**Do you want an inspiration library?** Tweet Hunter is known for one. GrowX offers 52 templates and an AI writer that works from your own niche and voice instead. See the [Tweet Hunter vs GrowX table](/alternatives/tweet-hunter) for the rest.",
-            `**How much do you want to spend?** Compare a full year, not one month. GrowX's free plan covers a lot, and yearly Premium is ${PRICES.yearly}. For the others, check their current pricing pages.`,
+            "**Did you use Tweet Hunter for its library?** GrowX offers 52 templates, Rising in your niche and an AI writer that works from your own niche and voice, but no library of viral posts. If that was your main reason, look for a tool that has one.",
+            `**How much do you want to spend?** Compare a full year, not one month. GrowX's free plan covers a lot, and yearly Premium is ${PRICES.yearly}. Typefully's free plan covers 10 posts a month, and its Creator plan cost $99 a year when we checked on ${TH.checked}.`,
           ),
         ],
       },
@@ -107,19 +111,21 @@ export const round4Posts: Post[] = [
         heading: "How each one runs, and what it costs",
         blocks: [
           ul(
-            "**Typefully and Tweet Hunter** are web apps that connect to your X account and post from their servers, so posts go out while your computer is off.",
-            "**GrowX** works inside the x.com tab you are already signed in to, never asks for your X password and keeps your data in your browser. With Premium, X's own scheduler sends single posts even when your computer is off; threads and the free plan need Chrome running at the time.",
+            "**Typefully** is a web app that connects to your X account and posts from its servers, so posts go out while your computer is off. You can add it to your phone too.",
+            `**Tweet Hunter** works the same way, but it does not publish posts scheduled for after ${TH.closes}.`,
+            "**GrowX** works inside the x.com tab you are already signed in to, never asks for your X password and keeps your data in your browser. With Premium, X's own scheduler sends single posts even when your computer is off; threads and the free plan need your browser open at the time.",
           ),
-          p(`GrowX has a free plan forever, and Premium costs ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime, ` + byCard("prepaid with no automatic renewal", "by card (renewing until you cancel) or prepaid in crypto") + ". Typefully and Tweet Hunter sell subscription plans; check their pricing pages for current prices."),
-          p("Coming from another tool? We also compare GrowX with [Hypefury](/alternatives/hypefury), which now posts to X through your own X developer app, with [Circleboom](/alternatives/circleboom), an X account manager (see [what Circleboom costs](/blog/circleboom-pricing)), with [PhantomBuster](/alternatives/phantombuster), a cloud automation platform, and with [Fedica](/alternatives/fedica) and [SocialDog](/alternatives/socialdog), two social media management suites. Every side-by-side table is on the [comparisons page](/alternatives)."),
+          p(`GrowX has a free plan forever, and Premium costs ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} lifetime, ` + byCard("prepaid with no automatic renewal", "by card (renewing until you cancel) or prepaid in crypto") + ". For Typefully's plans, see [its pricing page](https://typefully.com/pricing). Tweet Hunter sells no new plans."),
+          p("Coming from another tool? We also compare GrowX with [Hypefury](/alternatives/hypefury), which posts to X through your own X developer app, with [Circleboom](/alternatives/circleboom), an X account manager (see [what Circleboom costs](/blog/circleboom-pricing)), with [PhantomBuster](/alternatives/phantombuster), a cloud automation platform, and with [Fedica](/alternatives/fedica) and [SocialDog](/alternatives/socialdog), two social media management suites. Every side-by-side table is on the [comparisons page](/alternatives)."),
           p("Many creators combine tools: a writing app for drafting and GrowX for growth and daily X work. " + TRY),
         ],
       },
     ],
     faq: [
-      { q: "Is Typefully or Tweet Hunter better?", a: "They suit different people. Typefully is focused on writing and scheduling across several networks; Tweet Hunter is an X content suite with an inspiration library and automation. Try both with your own drafts." },
+      { q: "When does Tweet Hunter close?", a: `On ${TH.closes}, according to its own notice. It has taken no new trials or subscriptions since ${TH.closedToNew}. Posts scheduled up to the closing date still go out, and later ones do not.` },
+      { q: "Is Typefully or Tweet Hunter better?", a: `Typefully, because Tweet Hunter closes on ${TH.closes} and takes no new customers. Typefully is focused on writing and scheduling across several networks. If you also want to grow on X, compare it with GrowX, which we make.` },
       { q: "What is a good Typefully alternative for growth?", a: "If you want to grow your audience, not only publish, GrowX adds smart auto follow, List follow, an AI Reply Assistant, an unfollower tracker and cleanup on top of a scheduler and an on-device AI writer." },
-      { q: "Is there a free alternative to Tweet Hunter?", a: "GrowX has a free plan forever with auto follow at the Slow pace, the scheduler with up to 10 posts waiting, analytics for your latest 30 posts and 52 templates. Every Premium feature can be tried free for 14 days." },
+      { q: "Is there a free alternative to Tweet Hunter?", a: `GrowX has a free plan forever with the scheduler (up to 10 posts waiting), 52 templates, analytics for your latest 30 posts and auto follow at the Slow pace. Every Premium feature can be tried free for ${TRIAL_DAYS} days. Typefully has a free plan for 10 posts a month.` },
       { q: "Can I use GrowX together with Typefully?", a: "Yes. Just let only one tool post a given post, so nothing goes out twice." },
     ],
   },
