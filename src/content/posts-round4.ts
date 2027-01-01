@@ -525,7 +525,7 @@ export const round4Posts: Post[] = [
           p("Following hundreds of accounts in one sitting is exactly the kind of burst X watches for. Spread it out:"),
           ul(
             "Follow at a human pace with random delays and breaks, not as fast as possible.",
-            "Respect daily limits. X caps how many accounts you can follow per day and in total, and X does not publish an exact number. See where you stand with the [follower ratio calculator](/tools/twitter-follower-ratio-calculator).",
+            "Respect daily limits. X's Help Center gives a technical limit of 400 follows a day, and after 5,000 follows in total your own ratio decides. A new account should stay far below that. See where you stand with the [follower ratio calculator](/tools/twitter-follower-ratio-calculator).",
             "Stop if X shows any warning, and give it a day.",
             "Engage with the people you follow: reply to a post or two, so the follow means something.",
           ),

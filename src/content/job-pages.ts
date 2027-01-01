@@ -555,7 +555,7 @@ const corePages: JobPage[] = [
       {
         heading: "Why unfollowing non-followers matters",
         paragraphs: [
-          "X limits how many accounts you can follow in total, and X does not publish an exact number (a common estimate is 5,000, or about 10% above your follower count). Every non-follower you keep uses room you need for new people. A tidy following list also keeps your follower ratio healthy and your timeline relevant.",
+          "X limits how many accounts you can follow in total: after 5,000, your own ratio of followers to following decides (a common estimate is about 10% above your follower count). Every non-follower you keep uses room you need for new people. A tidy following list also keeps your follower ratio healthy and your timeline relevant.",
           "Keep it slow, though. X restricts aggressive follow and unfollow churn, which is why automatic cleanup waits days before unfollowing and stays inside hourly and daily caps.",
         ],
       },
@@ -660,7 +660,7 @@ const corePages: JobPage[] = [
       {
         heading: "Why unfollow inactive accounts",
         paragraphs: [
-          "Inactive accounts take up room under X's following limit (X does not publish an exact number; a common estimate is 5,000, or about 10% above your follower count) without adding anything to your timeline or your conversations. Clearing them out leaves room to follow active people in your niche and keeps your follower ratio healthy.",
+          "Inactive accounts take up room under X's following limit (after 5,000 accounts, your own ratio of followers to following decides how many more you can follow) without adding anything to your timeline or your conversations. Clearing them out leaves room to follow active people in your niche and keeps your follower ratio healthy.",
           "For the full manual method, and what to keep even when it looks quiet, read our guide on [how to unfollow inactive accounts](/blog/unfollow-inactive-accounts-twitter).",
         ],
       },
@@ -836,7 +836,7 @@ const corePages: JobPage[] = [
         "GrowX unfollows one account at a time with pauses: up to 30 an hour and 200 a day at the Safe pace, 45 an hour and 320 a day at Balanced (Premium).",
         "Each account is re-checked right before it is unfollowed, and nothing is unfollowed unless you selected it.",
         "A rate limit, a warning, a sign-out or a lock stops the run; GrowX never works around them.",
-        "X restricts aggressive unfollowing and does not publish an exact number. Spread big lists over days, avoid heavy following on the same day, and remember no tool can promise zero risk.",
+        "X restricts aggressive unfollowing, and we found no daily number for it in its Help Center. Spread big lists over days, avoid heavy following on the same day, and remember no tool can promise zero risk.",
       ],
     },
     limits: [
@@ -852,7 +852,7 @@ const corePages: JobPage[] = [
       },
       {
         q: "How many accounts can I mass unfollow per day on X?",
-        a: "GrowX's Safe pace stops at 30 an hour and 200 a day, and Premium's Balanced pace at 45 an hour and 320 a day. X does not publish an exact number for its own limits, so start with Safe.",
+        a: "GrowX's Safe pace stops at 30 an hour and 200 a day, and Premium's Balanced pace at 45 an hour and 320 a day. We found no number for unfollowing in X's Help Center, so start with Safe.",
       },
       {
         q: "Can I mass unfollow on Twitter for free?",

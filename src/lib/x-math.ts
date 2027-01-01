@@ -22,12 +22,12 @@ export function engagementRateByFollowers(i: Interactions, followers: number): n
   return n(followers) ? (totalInteractions(i) / n(followers)) * 100 : null;
 }
 
-/** A common working estimate of the following cap for every account (X does not publish an exact number). */
+/** How many accounts every account can follow (X's Help Center; X_RATIO_LIMIT_FROM in site-facts.ts). */
 export const BASE_FOLLOWING_CAP = 5000;
 
 /**
- * Estimated following cap, by a common working estimate: 5,000 for everyone, or about 10% above the follower count once
- * that is higher. X does not publish an exact number. The extension has no cap guard since 2.5.2: X decides.
+ * Estimated following cap: 5,000 for everyone (X's own number), or about 10% above the follower count once that is higher
+ * (a common estimate; X says only that the account's own ratio decides). The extension has no cap guard since 2.5.2.
  */
 export const estimatedFollowingCap = (followers: number) => Math.max(BASE_FOLLOWING_CAP, Math.floor(n(followers) * 1.1));
 

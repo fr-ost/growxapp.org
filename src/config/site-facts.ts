@@ -115,6 +115,22 @@ export const X_ALLOWS_AUTO_FOLLOW_ANSWER = xFollowAnswer("No.");
 /** "Is GrowX safe for my X account?": the same answer, and which parts of GrowX it is not about. */
 export const GROWX_SAFE_ANSWER = `${xFollowAnswer("Not without risk.")} The scheduler, analytics and the unfollower tracker never follow anyone, so you can use them with auto follow off.`;
 
+/**
+ * X's own limits on following, from two pages of its Help Center ("About X limits" and "About following on X", read on
+ * 1 January 2027): "The technical follow limit is 400 per day", and after 5,000 follows the number "is different for each
+ * account" and comes from the account's ratio of followers to following. X can change both; read the pages again before you
+ * change a word.
+ */
+export const X_LIMITS_URL = "https://help.x.com/en/rules-and-policies/x-limits";
+export const X_FOLLOWING_URL = "https://help.x.com/en/using-x/x-follow-limit";
+export const X_DAILY_FOLLOW_LIMIT = 400;
+/** Every account can follow this many; after that its own ratio decides. */
+export const X_RATIO_LIMIT_FROM = 5_000;
+/** Both limits in two sentences, so no two pages disagree. */
+export const X_FOLLOW_LIMITS = `X's Help Center gives a technical limit of ${X_DAILY_FOLLOW_LIMIT} follows a day. After ${X_RATIO_LIMIT_FROM.toLocaleString("en-US")} follows in total, your own ratio of followers to following decides how many more accounts you can follow.`;
+/** The same with a link to X's page, for text that can hold links. */
+export const X_FOLLOW_LIMITS_LINKED = X_FOLLOW_LIMITS.replace("X's Help Center", `[X's Help Center](${X_LIMITS_URL})`);
+
 /** Limits of the All Tools pages that the copy repeats (docs/PRODUCT_FACTS.md, All Tools). */
 export const TOOL_LIMITS = {
   giveawayEntries: { free: "2,000", premium: "20,000" },

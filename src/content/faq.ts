@@ -156,7 +156,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "How many people can GrowX follow per day?",
-        a: "It depends on the pace: about 100 a day on Slow, the free pace, and with Premium about 280 on Balanced, 390 on Turbo and 800 on the X Premium pace, always within rolling hourly and daily caps. Turbo and X Premium are meant for aged accounts and accounts with X Premium.",
+        a: "It depends on the pace: about 100 a day on Slow, the free pace, and with Premium about 280 on Balanced, 390 on Turbo and 800 on the X Premium pace, always within rolling hourly and daily caps. Turbo and X Premium are meant for aged accounts and accounts with X Premium. X has its own technical limit of 400 follows a day, so X may refuse follows on the X Premium pace.",
       },
       {
         q: "Is GrowX safe for my X account?",

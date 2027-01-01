@@ -2,13 +2,23 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { GET } from "@/app/llms.txt/route";
-import { X_ALLOWS_AUTO_FOLLOW_ANSWER, X_AUTOMATION_URL, X_RULES_URL } from "@/config/site-facts";
+import {
+  X_ALLOWS_AUTO_FOLLOW_ANSWER,
+  X_AUTOMATION_URL,
+  X_DAILY_FOLLOW_LIMIT,
+  X_FOLLOW_LIMITS,
+  X_FOLLOW_LIMITS_LINKED,
+  X_LIMITS_URL,
+  X_RATIO_LIMIT_FROM,
+  X_RULES_URL,
+} from "@/config/site-facts";
 import { allFaqs } from "@/content/faq";
 import { getFeaturePage } from "@/content/feature-pages";
 import { faqs as homeFaqs } from "@/content/home-faqs";
 import { jobPages } from "@/content/job-pages";
 import { getPost } from "@/content/posts";
 import { plainText } from "@/lib/plain-text";
+import { BASE_FOLLOWING_CAP } from "@/lib/x-math";
 
 /** X's own sentence, read on help.x.com on 1 January 2027. */
 const RULE = '"Automated proactive following and automated un-following are not allowed."';
@@ -105,5 +115,56 @@ describe("no page promises that following or unfollowing with a tool is safe", (
 
   it("the auto follow page's title says paced, not safe", () => {
     expect(getFeaturePage("twitter-auto-follow")?.seoTitle).toBe("Twitter Auto Follow Extension: Smart, Paced Follows");
+  });
+});
+
+/**
+ * X's Help Center, "About X limits" and "About following on X" (read through the search index on 1 January 2027): "The
+ * technical follow limit is 400 per day", and after 5,000 follows the number "is different for each account and is
+ * automatically calculated based on your unique ratio of followers to following". Until then our pages said that X gives no
+ * number (29 November 2026: help.x.com could not be read).
+ */
+describe("X's own follow limits, with X's numbers", () => {
+  it("one shared sentence, built from the two numbers", () => {
+    expect(X_DAILY_FOLLOW_LIMIT).toBe(400);
+    expect(X_RATIO_LIMIT_FROM).toBe(5_000);
+    expect(X_FOLLOW_LIMITS).toBe(
+      "X's Help Center gives a technical limit of 400 follows a day. After 5,000 follows in total, your own ratio of followers to following decides how many more accounts you can follow.",
+    );
+    expect(plainText(X_FOLLOW_LIMITS_LINKED)).toBe(X_FOLLOW_LIMITS);
+    expect(X_FOLLOW_LIMITS_LINKED).toContain(`](${X_LIMITS_URL})`);
+  });
+
+  it("the calculators use the same 5,000", () => {
+    expect(BASE_FOLLOWING_CAP).toBe(X_RATIO_LIMIT_FROM);
+  });
+
+  it("no page says that X keeps these numbers to itself", () => {
+    // Still true, so still allowed: X gives no number for welcome messages.
+    const pattern = /publish(?:es)? (?:an? |the |one |any )?(?:exact |safe |fixed )?(?:number|formula)[^.]{0,40}/g;
+    const found = copyFiles().flatMap((f) => [...f.text.matchAll(pattern)].map((m) => `${f.path}: ${m[0]}`).filter((m) => !m.includes("welcome messages")));
+    expect(found).toEqual([]);
+  });
+
+  it("the guide on follow limits answers with the number in its first lines, and links X's page", () => {
+    const post = getPost("mass-follow-twitter-limits")!;
+    const first = post.sections[0].blocks[0];
+    const opening = first.type === "p" ? first.text : "";
+    for (const text of [post.excerpt, post.description, opening]) expect(text).toMatch(/follow limit per day\*{0,2} (?:on X )?is 400/);
+    expect(opening).toContain(`](${X_LIMITS_URL})`);
+    for (const q of ["Does Twitter have a follow limit?", "Is the Twitter follow limit 7,500?"]) {
+      const answer = plainText(answerTo(post.faq, q));
+      expect(answer, q).toContain("400 follows a day");
+      expect(answer, q).toContain("5,000");
+    }
+  });
+
+  it.each([
+    ["the auto follow page", getFeaturePage("twitter-auto-follow")?.faq],
+    ["/faq", allFaqs],
+  ])("%s says that the X Premium pace is above X's number", (_, list) => {
+    const answer = list!.find((f) => /how many (?:people|accounts) can (?:growx|i) (?:auto )?follow/i.test(f.q))?.a ?? "";
+    expect(answer).toMatch(/about 800|800 on/);
+    expect(answer).toContain("400 follows a day");
   });
 });

@@ -7,6 +7,8 @@ import {
   TEMPLATE_LANGUAGE_COUNT,
   X_ALLOWS_AUTO_FOLLOW_ANSWER,
   X_AUTOMATION_URL,
+  X_DAILY_FOLLOW_LIMIT,
+  X_FOLLOW_LIMITS_LINKED,
   X_RULES_CHECKED,
   X_RULES_URL,
   xFollowAnswer,
@@ -152,7 +154,8 @@ export const featurePages: FeaturePage[] = [
         paragraphs: [
           "The hourly and daily caps are **rolling**: the hourly cap counts the last 60 minutes and the daily cap the last 24 hours, not calendar days. Per hour, that means at most 14 follows on Slow, 28 on Balanced, 40 on Turbo and 60 on the X Premium pace. On top of every preset, about 8% of follows get a longer pause.",
           "**Active hours are off by default.** Turn them on if you want a daily rhythm. GrowX then follows only between 08:00 and 23:30 (the default window) on the days you choose, the hours a real person is awake.",
-          "GrowX also respects X's own limits. X limits how many accounts you can follow per day and in total, and X does not publish an exact number. So GrowX watches what X actually allows instead of guessing: since version 2.5.2 it no longer stops at 5,000 following by itself, and keeps following as long as X accepts the follows. If X refuses follows for the day, GrowX holds just under the number X allowed for the next 24 hours, then returns to your full pace by itself. Your pace setting never changes, and Start or **Try again now** asks X again at once. When X shows a challenge, GrowX never clicks through it; it stops and leaves it to you.",
+          `X has its own limits too. ${X_FOLLOW_LIMITS_LINKED} X can refuse follows sooner, and the X Premium pace aims above ${X_DAILY_FOLLOW_LIMIT}, so X may not accept every follow on it.`,
+          "So GrowX watches what X actually allows. Since version 2.5.2 it no longer stops at 5,000 following by itself, and keeps following as long as X accepts the follows. If X refuses follows for the day, GrowX holds just under the number X allowed for the next 24 hours, then returns to your full pace by itself. Your pace setting never changes, and Start or **Try again now** asks X again at once. When X shows a challenge, GrowX never clicks through it; it stops and leaves it to you.",
         ],
       },
       {
@@ -195,7 +198,7 @@ export const featurePages: FeaturePage[] = [
       },
       {
         q: "How many people can I auto follow per day on X?",
-        a: "GrowX's free Slow pace aims for about 100 a day. With Premium, Balanced aims for about 280, Turbo about 390 and the X Premium pace about 800 (X Premium accounts only). X's own limits can change, so start low and move up only after clean days.",
+        a: `GrowX's free Slow pace aims for about 100 a day. With Premium, Balanced aims for about 280, Turbo about 390 and the X Premium pace about 800 (X Premium accounts only). X's own technical limit is ${X_DAILY_FOLLOW_LIMIT} follows a day, and X can change it, so start low and move up only after clean days.`,
       },
       {
         q: "Does the GrowX auto follow extension need my X password?",
@@ -1109,7 +1112,7 @@ export const featurePages: FeaturePage[] = [
       },
       {
         q: "How many accounts can I unfollow per day on X?",
-        a: "X does not publish a fixed number and its limits can change. GrowX's Safe pace stops at 30 an hour and 200 a day, and the Premium Balanced pace at 45 an hour and 320 a day.",
+        a: "We found no number for unfollowing in X's Help Center, and X can change its limits. GrowX's Safe pace stops at 30 an hour and 200 a day, and the Premium Balanced pace at 45 an hour and 320 a day.",
       },
       {
         q: "Can I unfollow non-followers on Twitter for free?",

@@ -40,7 +40,7 @@ const practices = [
   { name: "Start slow", text: "Use the free Slow pace, and turn on warm-up for a new or quiet account. Move up to Balanced (Premium) only once the account has a clean history." },
   { name: "Keep the defaults for a few days", text: "Leave the default filters and minimum score on at first. If the queue looks too noisy, raise the minimum score in small steps." },
   { name: "Give the autopilot a rhythm", text: "Active hours are off by default. Turn them on (08:00 to 23:30 by default) to keep following to the hours a real person is awake." },
-  { name: "Stay well under X's limits", text: "X sets and changes its own limits and automation rules, and you are responsible for following them. The faster presets are for aged accounts, and the X Premium pace is only for accounts with X Premium." },
+  { name: "Stay well under X's limits", text: "X's Help Center gives a technical limit of 400 follows a day. X can change its limits and automation rules, and you are responsible for following them. The faster presets are for aged accounts, and the X Premium pace is only for accounts with X Premium." },
   { name: "Respect warnings", text: "If GrowX rests after a warning from X, let it rest. Do not restart at full speed." },
   { name: "Post and reply", text: "Keep a steady queue of posts and reply early to fresh posts in your niche. Following brings people to your profile, and what they find there decides whether they follow back." },
   { name: "Check your numbers weekly", text: "Once a week, look at Who followed back, the source leaderboard and your Growth Score. Keep the best sources and replace the weakest." },
@@ -48,7 +48,7 @@ const practices = [
 ];
 
 const faqs = [
-  { q: "How many people can GrowX follow per day?", a: "It depends on the pace: about 100 a day on Slow (free forever), and with Premium 280 on Balanced, 390 on Turbo and 800 on the X Premium pace, always within rolling hourly and daily caps. X has its own daily limit and does not allow automated following at any pace, so a faster preset means more risk. The higher ones are only for aged accounts or accounts with X Premium." },
+  { q: "How many people can GrowX follow per day?", a: "It depends on the pace: about 100 a day on Slow (free forever), and with Premium 280 on Balanced, 390 on Turbo and 800 on the X Premium pace, always within rolling hourly and daily caps. X's Help Center gives a technical limit of 400 follows a day and does not allow automated following at any pace, so a faster preset means more risk. The higher ones are only for aged accounts or accounts with X Premium." },
   { q: "Does GrowX work if I close the popup or the X tab?", a: "Yes. The engine runs in the extension's background service worker and keeps going until you press Stop. It uses an open x.com tab or a small pinned one, and resumes after Chrome restarts. Chrome itself needs to stay open." },
   { q: "Do scheduled posts go out when my computer is off?", a: OFFLINE_POSTS_ANSWER },
   { q: "What happens if X shows a warning?", a: "GrowX backs off automatically: it lowers its limits and rests before continuing, and posting pauses too. If you are signed out, the account is locked or X issues repeated automation warnings, it stops completely and never clicks through a challenge." },

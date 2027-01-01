@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { RatioCalculator } from "@/components/tools/ratio-calculator";
 import { ToolPage } from "@/components/tools/tool-page";
+import { X_FOLLOWING_URL, X_LIMITS_URL } from "@/config/site-facts";
 import { pageMetadata } from "@/lib/seo";
 
 const PATH = "/tools/twitter-follower-ratio-calculator";
@@ -13,7 +14,7 @@ export const metadata = pageMetadata({
 });
 
 const faqs = [
-  { q: "What is the following limit on X (Twitter)?", a: "X limits how many accounts you can follow in total, and X does not publish an exact number. This calculator uses a common working estimate: 5,000 following, or about 10% above your follower count once that is higher." },
+  { q: "What is the following limit on X (Twitter)?", a: "Every account can follow 5,000 accounts. After that, X's Help Center says, the number is different for each account and depends on its ratio of followers to following. For that part, this calculator uses a common estimate: about 10% above your follower count. X also has a technical limit of 400 follows a day." },
   { q: "What is a good follower ratio?", a: "There is no official number. A profile that follows far more people than follow it can look like a follow-for-follow account, while a ratio near or above one usually reads as more credible. What matters most is that the people you follow and who follow you are real and relevant." },
   { q: "How do I improve my ratio?", a: "Follow fewer, better-targeted accounts, post content that earns follows on its own, and regularly unfollow accounts that never followed back or have gone inactive, at a careful pace." },
   { q: "Why can't I follow more people?", a: "You may have hit the following limit for your follower count, or a daily follow limit after following many accounts quickly. Wait, grow your followers, and clean up your following list." },
@@ -38,9 +39,16 @@ export default function Page() {
       </p>
       <h2>How the following cap works</h2>
       <ul>
-        <li>X does not publish an exact number for its following limit, so this calculator uses a common working estimate.</li>
-        <li>By that estimate: up to <strong>5,000</strong> following for everyone, and above that about <strong>10% above your follower count</strong>.</li>
-        <li>Separately, X limits how many accounts you can follow per day, and following in bursts can trigger temporary limits.</li>
+        <li>
+          Every account can follow up to <strong>5,000</strong> accounts. After that,{" "}
+          <a href={X_FOLLOWING_URL} target="_blank" rel="noopener noreferrer">X&apos;s Help Center</a> says, the number is different for each account
+          and comes from its ratio of followers to following.
+        </li>
+        <li>For that second part, this calculator uses a common estimate: about <strong>10% above your follower count</strong>.</li>
+        <li>
+          Separately, X has a technical limit of{" "}
+          <a href={X_LIMITS_URL} target="_blank" rel="noopener noreferrer">400 follows a day</a>, and following in bursts can trigger temporary limits.
+        </li>
       </ul>
       <h2>Improve your ratio with GrowX</h2>
       <p>

@@ -17,7 +17,7 @@ const faqs = [
   { q: "How is the estimate calculated?", a: "Followers needed is your goal minus your followers now. Follows needed is that number divided by your follow-back rate. Days to goal is follows needed divided by your follows per day. The formula is printed on this page." },
   { q: "What follow-back rate should I enter?", a: "Your own. It differs a lot between accounts, niches and sources, so a number from someone else can be far off. If you use GrowX, the Who followed back page in Analytics shows your rate among follows old enough to judge." },
   { q: "Is the result a promise?", a: "No. It is an estimate that ignores unfollows, followers you gain without following anyone, and any limit X sets on a given day. Use it to plan, then compare it with what really happens." },
-  { q: "How many accounts can I follow per day?", a: "X does not publish one safe number, and it can limit follows on any day. GrowX's paces give a sense of scale: about 100 a day on the free Slow pace, about 280 on Balanced (Premium)." },
+  { q: "How many accounts can I follow per day?", a: "X's Help Center gives a technical limit of 400 follows a day, and X can refuse follows sooner. That is a ceiling, not a target. GrowX's paces give a sense of scale: about 100 a day on the free Slow pace, about 280 on Balanced (Premium)." },
   { q: "Is my data saved?", a: "No. The calculator runs in your browser and nothing you enter is stored or sent anywhere." },
 ];
 
@@ -65,8 +65,8 @@ export default function Page() {
           <strong>Growth without following.</strong> Good posts and replies bring followers on their own, which makes the real number better than the estimate.
         </li>
         <li>
-          <strong>X&apos;s limits.</strong> X limits how many accounts you can follow and does not publish an exact number (a common estimate is 5,000, then about 10% above your followers), and it can limit
-          follows on any day. Check yours with the <Link href="/tools/twitter-follower-ratio-calculator">follower ratio calculator</Link>.
+          <strong>X&apos;s limits.</strong> X has a technical limit of 400 follows a day, and after 5,000 follows your own ratio of followers to following decides how many more you can
+          follow. X can also refuse follows sooner. Check yours with the <Link href="/tools/twitter-follower-ratio-calculator">follower ratio calculator</Link>.
         </li>
         <li>
           <strong>Your rate changes.</strong> A better profile and better sources raise it; a weak source lowers it.

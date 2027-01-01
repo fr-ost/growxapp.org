@@ -1,4 +1,5 @@
-import { SOFTWARE_REQUIREMENTS, X_FOLLOW_RULE_LINKED } from "@/config/site-facts";
+import { SOFTWARE_REQUIREMENTS, X_FOLLOWING_URL, X_FOLLOW_LIMITS, X_FOLLOW_RULE_LINKED, X_LIMITS_URL, X_RULES_CHECKED } from "@/config/site-facts";
+import { longDate } from "./compare-shared";
 import type { Block, Post } from "./posts";
 import { TH } from "./tweet-hunter-facts";
 import { byCard } from "@/config/payment-copy";
@@ -146,9 +147,9 @@ export const growthPosts: Post[] = [
     seoTitle: "Twitter Follow Limit Per Day: How Many Is Safe?",
     title: "The Twitter Follow Limit Per Day on X, Explained: Limits, Risks and Careful Bulk Following",
     description:
-      "What is the Twitter follow limit per day? What X limits, why accounts get restricted, what to do when you hit a limit and how to follow in bulk at a human pace.",
+      "The Twitter follow limit per day is 400 on X, and after 5,000 follows your own ratio decides. What gets accounts restricted, and how to follow at a human pace.",
     excerpt:
-      "The Twitter follow limit per day, the limit on how many accounts you can follow in total, the behaviour that gets accounts restricted, and how to follow in bulk at a slow, human pace.",
+      "The Twitter follow limit per day is 400 accounts, says X's Help Center. What changes after 5,000 follows in total, the behaviour that gets accounts restricted, and how to follow in bulk at a slow, human pace.",
     category: "Guides",
     keywords: ["Twitter follow limit per day", "does Twitter have a follow limit", "Twitter follow limit reached", "Twitter follow limit 7500", "X follow limit per day", "mass follow Twitter", "bulk follow Twitter", "GrowX"],
     datePublished: DATE,
@@ -160,7 +161,7 @@ export const growthPosts: Post[] = [
         id: "intro",
         heading: "What is the Twitter follow limit per day?",
         blocks: [
-          p("Yes, Twitter has a follow limit per day, but X does not publish an exact number. It limits how many accounts you can follow each day and in total, short bursts can be limited too, and it can change these limits without notice. That is why the only sensible plan is a slow, human pace: GrowX's free Slow pace aims for about 100 follows a day."),
+          p(`The **Twitter follow limit per day** is 400: [X's Help Center](${X_LIMITS_URL}) calls it a technical limit. After 5,000 follows in total, your own ratio of followers to following decides how many more accounts you can follow. X can refuse follows sooner, and it does not allow automated following at any pace, so slow is better than close to 400. GrowX's free Slow pace aims for about 100 follows a day.`),
           p("Staying under X's limits is not the whole story. **Mass follow** means following a very large number of accounts quickly, hoping some follow back. X treats sudden, repetitive following as spam-like behaviour. Possible consequences range from a temporary \"you are unable to follow more accounts\" message to locked or suspended accounts."),
           p(`**Bulk following** can be the same goal done carefully: following many relevant accounts without clicking the follow button hundreds of times. Know the rule first: ${X_FOLLOW_RULE_LINKED} So a tool always carries some risk, and how you use it decides how much. Following as fast as possible gets accounts rate-limited, locked or suspended, and it fills your list with people who will never follow back.`),
           p("This guide explains how the limits work, which behaviours look automated, and how to follow in bulk with GrowX, an X (Twitter) growth tool whose smart auto follow is built around pacing. It cannot make mass following risk-free, and neither can any other tool."),
@@ -170,10 +171,10 @@ export const growthPosts: Post[] = [
         id: "limits",
         heading: "How X follow limits work",
         blocks: [
-          p("Two kinds of limits matter, and X does not publish an exact number for either of them:"),
+          p(`Two kinds of limits matter, and X's Help Center gives a number for both (read on ${longDate(X_RULES_CHECKED)}; X can change them):`),
           ul(
-            "**The daily follow limit**: how many accounts you can follow in a day. Short bursts can be limited too, and newer or lower-trust accounts tend to be treated more strictly.",
-            "**The total following limit**: how many accounts you can follow at all, which depends on how many people follow you. X does not publish the exact number; a common estimate is 5,000 following, or about 10% above your follower count. The [follower ratio guide](/blog/twitter-follower-ratio) and the free [follower ratio calculator](/tools/twitter-follower-ratio-calculator) show where you stand.",
+            `**The daily follow limit**: [400 follows a day](${X_LIMITS_URL}). X calls it a technical limit only and adds that its rules against aggressive following still apply. X can refuse follows sooner, short bursts can be limited too, and newer or lower-trust accounts tend to be treated more strictly.`,
+            `**The total following limit**: every account can follow 5,000 accounts. After that, X says, the number [is different for each account](${X_FOLLOWING_URL}) and comes from its ratio of followers to following. A common estimate is about 10% above your follower count. The [follower ratio guide](/blog/twitter-follower-ratio) and the free [follower ratio calculator](/tools/twitter-follower-ratio-calculator) show where you stand.`,
           ),
           p("Hitting a limit once is a sign to slow down, not to try again harder. Repeatedly pushing against limits is what leads to restrictions."),
         ],
@@ -216,9 +217,9 @@ export const growthPosts: Post[] = [
             ["**Slow** (the default)", "Free forever", "50 to 120 seconds", "20 minutes every 10 follows", "Up to 14", "About 100", "New accounts"],
             ["**Balanced**", "Premium", "30 to 75 seconds", "14 minutes every 18 follows", "Up to 28", "About 280", "Most accounts"],
             ["**Turbo**", "Premium", "18 to 45 seconds", "10 minutes every 25 follows", "Up to 40", "About 390", "Aged accounts with a clean record"],
-            ["**X Premium pace**", "Premium", "12 to 32 seconds", "8 minutes every 35 follows", "Up to 60", "About 800", "Only accounts with X's own Premium subscription, which have higher limits on X"],
+            ["**X Premium pace**", "Premium", "12 to 32 seconds", "8 minutes every 35 follows", "Up to 60", "About 800", "Only accounts with X's own Premium subscription"],
           ),
-          p("These are the extension's own caps; X also enforces limits that it can change at any time. Balanced, Turbo and the X Premium pace are included in the free 14-day Premium trial."),
+          p("These are the extension's own caps. X's limit stays on top of them: 400 follows a day by its Help Center, so on the X Premium pace X may refuse follows before the day is over. Balanced, Turbo and the X Premium pace are included in the free 14-day Premium trial."),
         ],
       },
       {
@@ -303,10 +304,10 @@ export const growthPosts: Post[] = [
     ],
     faq: [
       qa("What does \"you are unable to follow more accounts at this time\" mean?", "It means X has temporarily limited your following, usually because of volume or pace. Stop following for a while. GrowX treats such warnings as a signal to throttle and rest."),
-      qa("Does Twitter have a follow limit?", "Yes. X limits how many accounts you can follow per day and in total, and it can limit short bursts too. X does not publish an exact number, so GrowX keeps its own caps low: about 100 a day on the free Slow pace."),
-      qa("Is the Twitter follow limit 7,500?", "X does not publish an exact number. You will see 7,500 and other figures quoted on other sites, but they are not official, and X can change its limits at any time. GrowX does not rely on a fixed figure: it watches what X actually allows and backs off when X refuses follows."),
-      qa("How many follows per day is safe?", "There is no number that is safe for every account, and X does not publish an exact number. New and low-trust accounts need to stay well below whatever X allows. That is why GrowX starts every new install on the Slow pace (about 100 a day), recommends warm-up for new accounts and slows down by itself after warnings."),
-      qa("How many people can I bulk follow per day with GrowX?", "On the free Slow pace GrowX follows up to about 100 a day, with hourly caps as well. The faster presets are part of GrowX Premium: Balanced at about 280, Turbo at about 390 and the X Premium pace at about 800. Turbo is meant for aged accounts and the X Premium pace only for accounts with X Premium. X applies its own limits too."),
+      qa("Does Twitter have a follow limit?", `Yes. ${X_FOLLOW_LIMITS} X can limit short bursts too. GrowX's free Slow pace stays far below that, at about 100 a day.`),
+      qa("Is the Twitter follow limit 7,500?", "No. X's Help Center gives two other numbers: 400 follows a day, and 5,000 follows in total before your own ratio of followers to following decides. You will see 7,500 on other sites, but trust X's own page first, because X can change its limits at any time. GrowX does not rely on a fixed figure: it watches what X actually allows and backs off when X refuses follows."),
+      qa("How many follows per day is safe?", "There is no number that is safe for every account. X's 400 a day is a technical limit, not a target, and X does not allow automated following at any pace. New and low-trust accounts need to stay well below it. That is why GrowX starts every new install on the Slow pace (about 100 a day), recommends warm-up for new accounts and slows down by itself after warnings."),
+      qa("How many people can I bulk follow per day with GrowX?", "On the free Slow pace GrowX follows up to about 100 a day, with hourly caps as well. The faster presets are part of GrowX Premium: Balanced at about 280, Turbo at about 390 and the X Premium pace at about 800. Turbo is meant for aged accounts and the X Premium pace only for accounts with X Premium. X's own limit, 400 follows a day by its Help Center, applies too."),
       qa("Can I bulk follow a list of usernames I already have?", "Yes. List follow follows exactly the accounts on your own list, pasted or uploaded as a CSV or TXT file, at the same pace and with the same safety as the autopilot. The free plan takes 50 accounts at a time; Premium takes lists of up to 5,000."),
       qa("Will everyone I follow follow back?", "No. Only some will. Recent followers first, the filters and the follow-back score raise the odds by putting likelier accounts first, but no tool can promise a follow-back rate."),
       qa("Is following and then unfollowing risky?", "Rapid follow and unfollow cycles look manipulative. Give follows time to be returned and unfollow gradually. GrowX's Premium automatic cleanup waits 2, 5 or 7 days and only runs during autopilot breaks, within the hourly and daily unfollow caps."),

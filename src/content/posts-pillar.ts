@@ -1,4 +1,4 @@
-import { SOFTWARE_REQUIREMENTS } from "@/config/site-facts";
+import { SOFTWARE_REQUIREMENTS, X_FOLLOW_LIMITS, X_LIMITS_URL } from "@/config/site-facts";
 import type { Block, Post } from "./posts";
 
 /**
@@ -6,7 +6,7 @@ import type { Block, Post } from "./posts";
  * X" and sends readers to the followers pillar (how-to-get-more-followers-on-twitter), the 30-day plan and the follow
  * limit guide instead of repeating them. It does not target "how to get more followers".
  * Rules as in posts.ts: GrowX claims match docs/PRODUCT_FACTS.md (extension v2.6.0) and src/config/features.ts. X's
- * own limits are described without numbers, because X does not publish them. No invented statistics, testimonials or
+ * own limits come from site-facts.ts (X's Help Center, read on 1 January 2027). No invented statistics, testimonials or
  * result promises; made-up examples are labelled as made up. Questions live in the post's `faq` field (rendered once
  * by the page, with FAQPage structured data).
  */
@@ -122,7 +122,7 @@ export const pillarPosts: Post[] = [
             "**Stop when X tells you to.** If X says you can't follow more accounts right now, pause for the day and come back at a slower pace.",
             "**Tidy up now and then.** Unfollow accounts that never followed back after a week or two, a few at a time, and [unfollow inactive Twitter accounts](/features/unfollow-inactive-twitter-accounts) now and then. Following and unfollowing hundreds of people within a day is the kind of churn X's rules warn about.",
           ),
-          p("How many follows a day is too many? X does not publish an exact number, and its limits can change without notice. Our guide to the [Twitter follow limit per day](/blog/mass-follow-twitter-limits) explains how X's limits work and how to stay well inside them."),
+          p(`How many follows a day is too many? [X's Help Center](${X_LIMITS_URL}) gives a technical limit of 400 a day. That is a ceiling, not a target, and X can refuse follows sooner. Our guide to the [Twitter follow limit per day](/blog/mass-follow-twitter-limits) explains how X's limits work and how to stay well inside them.`),
           p("If following by hand takes too long, a [Twitter auto follow extension](/features/twitter-auto-follow) can do the repetitive part. GrowX follows the newest followers of accounts you choose in your niche. On the free Slow pace it makes about 100 follows a day, 50 to 120 seconds apart, with a 20-minute rest every 10 follows. It slows down after any warning from X, and Alt+Shift+S stops it at once."),
           note("No tool can promise zero risk on X. Start slowly, turn on GrowX's warm-up on a new account (it starts the daily cap at 60 and adds 20 a day), and watch how your account responds before you go faster."),
         ],
@@ -193,7 +193,7 @@ export const pillarPosts: Post[] = [
     faq: [
       { q: "How do I grow my X account from zero?", a: "Start before you follow anyone. Add a clear photo, write a bio that says what you post and pin a short post that shows it. Post on one topic for a week or two, reply to people in your niche every day, then start following relevant accounts at a slow pace. Early on, replies and follows usually bring in more people than your own posts." },
       { q: "How long does it take to grow on X?", a: "There is no fixed timeline, and anyone who promises one is guessing. It depends on your niche, how often you post and reply, and how well your profile turns visits into follows. Give a plan at least four weeks, compare your numbers with where you started, and judge the trend rather than a single day." },
-      { q: "How fast can I follow people on X?", a: "X does not publish an exact number for its follow limits, and they can change without notice. Newer accounts tend to be treated more strictly. Spread follows across the day, stay slow on a new account, and stop for the day if X says you can't follow more. GrowX's free Slow pace aims for about 100 follows a day." },
+      { q: "How fast can I follow people on X?", a: `${X_FOLLOW_LIMITS} Newer accounts tend to be treated more strictly. Spread follows across the day, stay slow on a new account, and stop for the day if X says you can't follow more. GrowX's free Slow pace aims for about 100 follows a day.` },
       { q: "Can I grow on X without posting every day?", a: "Yes. Consistency matters more than volume, so three good posts a week that you keep up for months are worth more than a daily streak that stops after ten days. Write a few posts when you have time, schedule them for the hours your followers are online, and keep replying on the days you don't post." },
       { q: "Is it safe to use a growth tool on X?", a: "No tool can promise zero risk on X. Pick one that works in your own browser session, never asks for your X password, keeps a slow, human pace and stops when X shows a warning. Read X's rules yourself, because they can change, and remember that you stay responsible for how you use any tool." },
       { q: "What does GrowX do for free?", a: "The free plan includes auto follow at the Slow pace (about 100 a day), up to 10 scheduled posts waiting, analytics for your latest 30 posts, who followed you back, the Growth Score and AI Growth Coach, 7 days of follower history, fresh posts to reply to by hand, the cleanup scan with up to 200 unfollows per run and List follow for 50 accounts at a time. AI writing, AI reply drafts and automatic cleanup are Premium, with a free 14-day trial and no credit card needed." },
