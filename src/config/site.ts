@@ -42,9 +42,9 @@ export const site = {
   /** When GrowX first launched (YYYY-MM-DD). TODO: fill in; the fact sheet row stays hidden while it is empty. */
   launchDate: "" as string,
   /** The founder's own public profiles (Person sameAs). */
-  founderProfiles: ["https://x.com/0x_nation", "https://bd.linkedin.com/in/shahriar-bmb", "https://www.shahriarahmed.net"],
+  founderProfiles: ["https://x.com/shahriar_bmb", "https://bd.linkedin.com/in/shahriar-bmb", "https://www.shahriarahmed.net"],
   /** The founder's X handle: twitter:creator on every page. */
-  creatorHandle: "@0x_nation",
+  creatorHandle: "@shahriar_bmb",
   /**
    * GrowX's own profiles: the Organization's sameAs and the "Find GrowX on" block on /press. Fill a slot only with a
    * real URL for GrowX's own listing or account (never a guess). Empty slots are left out everywhere; twitter:site is set

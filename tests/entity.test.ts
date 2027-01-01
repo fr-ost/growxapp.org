@@ -61,7 +61,8 @@ describe("one GrowX entity, described the same way everywhere", () => {
 
   it("the founder's profiles", () => {
     expect(founderLd.name).toBe("Shahriar Ahmed");
-    expect(founderLd.sameAs).toEqual(["https://x.com/0x_nation", "https://bd.linkedin.com/in/shahriar-bmb", "https://www.shahriarahmed.net"]);
+    expect(founderLd.sameAs).toEqual(["https://x.com/shahriar_bmb", "https://bd.linkedin.com/in/shahriar-bmb", "https://www.shahriarahmed.net"]);
+    expect(TWITTER_HANDLES).toHaveProperty("creator", "@shahriar_bmb");
   });
 });
 
