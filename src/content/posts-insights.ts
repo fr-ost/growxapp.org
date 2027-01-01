@@ -1,3 +1,4 @@
+import { OFFLINE_POSTS_ANSWER } from "@/config/site-facts";
 import type { Block, Post } from "./posts";
 
 /**
@@ -538,7 +539,7 @@ export const insightPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-20",
-    linksModified: "2026-12-25",
+    linksModified: "2027-01-01",
     readMinutes: 7,
     related: ["twitter-reply-strategy", "twitter-analytics-guide", "how-to-get-more-followers-on-twitter"],
     sections: [
@@ -662,7 +663,7 @@ export const insightPosts: Post[] = [
       },
       {
         q: "Does GrowX post scheduled tweets when my computer is off?",
-        a: "No. GrowX runs in Chrome, so your computer and Chrome need to be on at posting time. If a post ends up more than 6 hours late, it is never posted by itself; it waits as missed so you can decide.",
+        a: OFFLINE_POSTS_ANSWER,
       },
       {
         q: "Can GrowX like or reply to posts for me?",

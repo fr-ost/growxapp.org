@@ -1,6 +1,6 @@
 import type { FeatureSlug } from "./feature-slugs";
 import { byCard } from "@/config/payment-copy";
-import { PRICES, SLOT_FACTS } from "@/config/site-facts";
+import { OFFLINE_POSTS_ANSWER, PRICES, SLOT_FACTS } from "@/config/site-facts";
 
 /**
  * Use-case pages (/use-cases/<slug>): how one kind of account grows on X with GrowX. Real and specific, 900 to 1,400
@@ -354,7 +354,7 @@ export const useCases: UseCase[] = [
         paragraphs: [
           "In the GrowX [post scheduler](/features/twitter-post-scheduler) you can post now, pick a time or press **Add to queue**, which fills your next free slot (09:00, 13:00 and 18:30 by default). Threads can have up to 25 parts and each post up to 4 images, which suits screenshots and before-and-after shots. The free plan keeps up to 10 posts or threads waiting at once; Premium removes the limit.",
           "The 52 templates, in 22 languages, include a **Build in public** category with four formats: **Weekly update**, **Milestone**, **The real numbers** and **Feature shipped**. Fill in the {placeholders} and save your own variations, so a weekly update takes minutes. With Premium, **evergreen recycling** posts your best posts again every N days (30 by default), and **auto-plug** replies to your own post with your call to action once it takes off (50 likes by default).",
-          "One honest limit: GrowX posts from Chrome on your computer, so Chrome must be running at the scheduled time. A post more than 6 hours late is not posted by itself. It waits as \"missed\", so a stale update never goes out by surprise.",
+          "One honest limit: on the free plan, and for threads and polls, GrowX posts from your own browser, so it must be running at the scheduled time. With Premium, X itself sends single posts, even when your computer is off. A post more than 6 hours late is not posted by itself. It waits as \"missed\", so a stale update never goes out by surprise.",
         ],
       },
       {
@@ -427,7 +427,7 @@ export const useCases: UseCase[] = [
       },
       {
         q: "Will my scheduled posts go out if my laptop is closed?",
-        a: "No. GrowX posts from Chrome on your computer, so Chrome and the computer must be on. A post more than 6 hours late is not posted by itself; it waits as missed until you decide what to do with it.",
+        a: OFFLINE_POSTS_ANSWER,
       },
       {
         q: "Can I manage my personal and company X accounts in GrowX?",

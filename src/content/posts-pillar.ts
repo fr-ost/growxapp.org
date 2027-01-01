@@ -40,7 +40,7 @@ export const pillarPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2027-01-01",
-    readMinutes: 11,
+    readMinutes: 13,
     related: ["twitter-growth-plan", "how-to-get-more-followers-on-twitter", "mass-follow-twitter-limits"],
     sections: [
       {

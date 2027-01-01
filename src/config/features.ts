@@ -166,7 +166,7 @@ export const featureGroups: readonly FeatureGroup[] = [
     page: "twitter-unfollow-tool",
     features: [
       { id: "scan", title: "Cleanup scan and review", description: "Not following back and inactive accounts, with search, filters and sorting.", tier: "free" },
-      { id: "manual", title: "Safe unfollow runs", description: "Up to 200 per run at the Safe pace (30 an hour, 200 a day).", tier: "free" },
+      { id: "manual", title: "Careful unfollow runs", description: "Up to 200 per run at the Safe pace (30 an hour, 200 a day).", tier: "free" },
       { id: "bulk", title: "Bulk unfollow and Balanced pace", description: "Select all and unfollow up to 5,000 in one run, up to 45 an hour and 320 a day.", tier: "premium" },
       { id: "auto-clean", title: "Automatic cleanup", description: "Unfollows GrowX's own follows that didn't follow back after 2, 5 or 7 days.", tier: "premium" },
     ],

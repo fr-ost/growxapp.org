@@ -41,7 +41,7 @@ export const comparePosts: Post[] = [
     ],
     datePublished: "2026-10-31",
     dateModified: "2027-01-01",
-    readMinutes: 7,
+    readMinutes: 8,
     related: ["circleboom-pricing", "best-twitter-growth-tools", "who-unfollowed-me-on-twitter"],
     sections: [
       {

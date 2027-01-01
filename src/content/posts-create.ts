@@ -1,3 +1,4 @@
+import { OFFLINE_POSTS_ANSWER } from "@/config/site-facts";
 import type { Block, Post } from "./posts";
 
 /**
@@ -159,7 +160,7 @@ export const createPosts: Post[] = [
       },
       {
         q: "Do I need to keep my computer on for scheduled tweets to post?",
-        a: "With GrowX, yes. It posts through your signed-in x.com tab in Chrome, so the computer and Chrome must be running, and a post more than 6 hours late waits as missed instead of going out by itself.",
+        a: OFFLINE_POSTS_ANSWER,
       },
       {
         q: "Can I schedule a Twitter thread?",
@@ -195,6 +196,7 @@ export const createPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-11-28",
+    linksModified: "2027-01-01",
     readMinutes: 6,
     related: ["how-to-schedule-tweets", "how-often-to-post-on-twitter", "first-1000-followers-on-x"],
     sections: [
@@ -275,7 +277,7 @@ export const createPosts: Post[] = [
         heading: "Turn your best times into queue slots",
         blocks: [
           p("Knowing your best times only helps if you actually post then. That is what queue slots are for. GrowX's queue starts with three slots a day, at 09:00, 13:00 and 18:30. Replace them with the hours your heat map highlights, then use **Add to queue** and each new post drops into the next open slot. The [post scheduler](/features/twitter-post-scheduler) also has a calendar for anything that needs a fixed date."),
-          p("Scheduled posts go out through your signed-in x.com tab, so Chrome and your computer need to be on at those times. Pick slots when your computer is usually awake. Our guide on [how to schedule tweets](/blog/how-to-schedule-tweets) covers the details, including what happens to a post that is running late."),
+          p("On the free plan, scheduled posts go out through your signed-in x.com tab, so your browser and your computer need to be on at those times: pick slots when your computer is usually awake. With Premium, X's own scheduler sends single posts, even when your computer is off. Our guide on [how to schedule tweets](/blog/how-to-schedule-tweets) covers the details, including what happens to a post that is running late."),
         ],
       },
       {

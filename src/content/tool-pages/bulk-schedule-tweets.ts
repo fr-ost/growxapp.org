@@ -1,10 +1,10 @@
-import { FEATURE_VERSIONS } from "@/config/site-facts";
+import { FEATURE_VERSIONS, OFFLINE_POSTS_ANSWER } from "@/config/site-facts";
 import type { JobPage } from "../feature-types";
 
 /**
  * CSV bulk scheduling (AI Creator Studio > Queue & calendar > Bulk import (CSV), 2.6.0), with polls and hashtag ideas.
  * Every claim is from docs/PRODUCT_FACTS.md (AI Creator Studio: polls, CSV bulk scheduling, hashtag ideas, posting
- * safety). Posts go out only while Chrome is open on the computer.
+ * safety). On Premium, X's own scheduler can send the single posts; everything else goes out while the browser is open.
  */
 export const page: JobPage = {
   slug: "bulk-schedule-tweets",
@@ -151,7 +151,7 @@ export const page: JobPage = {
     },
     {
       q: "Do scheduled posts go out if my computer is off?",
-      a: "No. GrowX posts from Chrome on your computer, so Chrome must be open at the scheduled time. A post more than 6 hours late is never posted by itself; it waits as missed until you decide.",
+      a: OFFLINE_POSTS_ANSWER,
     },
   ],
   tools: ["/tools/tweet-character-counter", "/tools/twitter-thread-maker"],

@@ -1177,7 +1177,7 @@ const corePages: JobPage[] = [
       {
         heading: "When the thread goes out",
         paragraphs: [
-          "GrowX posts from your own Chrome, so the computer must be on with Chrome running at the scheduled time. Posting has its own safety rules: a daily cap (20 by default), a minimum gap between posts (5 minutes) and a pause after any warning from X.",
+          "GrowX sends threads from your own browser, so the computer must be on with the browser open at the scheduled time. Posting has its own safety rules: a daily cap (20 by default), a minimum gap between posts (5 minutes) and a pause after any warning from X.",
           "If the computer was off and a thread is more than 6 hours late, GrowX never posts it by itself; it waits as **missed** so you can decide. Every thread goes out only as the X account it was written for.",
         ],
       },
@@ -1221,7 +1221,7 @@ const corePages: JobPage[] = [
       },
       {
         q: "Does my computer need to be on?",
-        a: "Yes. GrowX posts from your own Chrome, so Chrome must be running at the scheduled time. A thread more than 6 hours late waits as missed instead of going out late.",
+        a: "Yes. GrowX sends threads from your own browser, so it must be open at the scheduled time. A thread more than 6 hours late waits as missed instead of going out late.",
       },
       {
         q: "Is the thread scheduler free?",

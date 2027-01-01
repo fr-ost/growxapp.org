@@ -35,6 +35,7 @@ export const brandPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-20",
+    linksModified: "2027-01-01",
     readMinutes: 7,
     related: ["how-to-schedule-tweets", "best-time-to-post-on-twitter", "how-often-to-post-on-twitter"],
     takeaways: [
@@ -142,7 +143,7 @@ export const brandPosts: Post[] = [
             "**Polls**: 2 to 4 choices, open from 5 minutes to 7 days, for the slots where you want a quick vote from your audience.",
           ),
           p("On the free plan, up to **10 posts or threads can wait in the queue at once**, which covers a week of daily posts with a few to spare. **Unlimited scheduling** is part of Premium."),
-          note("GrowX posts from your own Chrome, so your computer needs to be on with Chrome open around the scheduled time. A post that would go out more than 6 hours late is never posted by itself; it waits as \"missed\" so you can decide what to do. GrowX also keeps a daily cap (20 posts by default), a minimum gap of 5 minutes between posts, and pauses on any X warning."),
+          note("On the free plan GrowX posts from your own browser, so your computer needs to be on with the browser open around the scheduled time. With Premium, X's own scheduler sends single posts, even when your computer is off; threads and polls still need the browser. A post that would go out more than 6 hours late is never posted by itself; it waits as \"missed\" so you can decide what to do. GrowX also keeps a daily cap (20 posts by default), a minimum gap of 5 minutes between posts, and pauses on any X warning."),
         ],
       },
       {

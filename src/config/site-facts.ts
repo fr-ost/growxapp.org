@@ -93,7 +93,7 @@ export const INSTALL_FROM = HAS_EDGE ? "the Chrome Web Store or Microsoft Edge A
  * them). Said the same way in every FAQ and comparison (docs/PRODUCT_FACTS.md, "Posts with the computer off").
  */
 export const OFFLINE_POSTS_ANSWER =
-  "With Premium, single posts do, since version 2.7.0: GrowX hands them to X's own scheduler, and X sends them at their time. Threads, polls, long posts and everything on the free plan go out from your own browser, so the computer must be on with the browser open. A post that is more than 6 hours late is never posted by itself; it waits for you as missed.";
+  "On Premium, single posts go out even when your computer is off, since version 2.7.0: GrowX hands them to X's own scheduler, and X sends them at their time. Threads, polls, long posts and everything on the free plan go out from your own browser, so the computer must be on with the browser open. A post that is more than 6 hours late is never posted by itself; it waits for you as missed.";
 
 /**
  * What X says about tools that follow for you. Both pages were read on 1 January 2027; read them again before you change a

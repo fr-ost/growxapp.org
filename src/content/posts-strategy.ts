@@ -33,7 +33,7 @@ export const strategyPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2027-01-01",
-    readMinutes: 7,
+    readMinutes: 10,
     related: ["how-to-increase-twitter-engagement", "twitter-reply-strategy", "best-time-to-post-on-twitter"],
     takeaways: [
       "The **For you** feed gathers recent posts from accounts you follow and accounts you don't, filters them, then ranks them by how likely you are to engage with each one.",
@@ -380,7 +380,7 @@ export const strategyPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-11-28",
-    linksModified: "2026-12-25",
+    linksModified: "2027-01-01",
     readMinutes: 6,
     related: ["how-to-schedule-tweets", "best-time-to-post-on-twitter", "tweet-ideas"],
     sections: [
@@ -457,7 +457,7 @@ export const strategyPosts: Post[] = [
           ul(
             "**Free plan:** up to 10 posts or threads can wait in the queue at once, which covers several days of steady posting.",
             "**Premium:** unlimited scheduling, so you can fill weeks ahead.",
-            "**Your computer must be on:** GrowX posts through your signed-in x.com tab in Chrome. A post that ends up more than 6 hours late is never posted by itself; it waits as \"missed\" so you can decide what to do with it.",
+            "**Your computer must be on for most posts:** on the free plan, and for threads and polls, GrowX posts through your signed-in x.com tab. With Premium, X's own scheduler sends single posts, even when your computer is off. A post that ends up more than 6 hours late is never posted by itself; it waits as \"missed\" so you can decide what to do with it.",
           ),
         ],
       },
