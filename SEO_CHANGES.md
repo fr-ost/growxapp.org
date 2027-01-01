@@ -863,7 +863,7 @@ Number of pages that link to each page from inside `<main>`:
 
 | Page | Before | After |
 |---|---|---|
-| /blog/circleboom-alternatives | 0 (redirect) | 11 |
+| /blog/circleboom-alternatives | 0 (redirect) | 12 |
 | /alternatives/circleboom | 9 | 11 |
 | /alternatives/tweet-hunter | 8 | 11 |
 | /blog/circleboom-pricing | 4 | 6 |
