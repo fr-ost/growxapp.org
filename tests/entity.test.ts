@@ -4,6 +4,7 @@ import { BROWSERS, EDGE_STORE_URL, HAS_EDGE, SOURCEFORGE_URL } from "@/config/si
 import { founderLd, organizationLd, ORG_ID, PERSON_ID, softwareLd, softwareOffers, sameAsLinks, websiteLd } from "@/components/json-ld";
 import { pricingTiers } from "@/config/pricing";
 import { site } from "@/config/site";
+import { allFaqs } from "@/content/faq";
 import { CURRENT_VERSION } from "@/content/releases";
 import { CWS_URL } from "@/lib/cws";
 
@@ -76,6 +77,14 @@ describe("brand signals (SEO gap fix, Task 5)", () => {
     expect(organizationLd.sameAs).toHaveLength(1 + (HAS_EDGE ? 1 : 0) + filled + 1);
     expect(sameAsLinks.map((l) => l.url)).toEqual(organizationLd.sameAs);
     for (const k of ["x", "productHunt", "g2", "capterra", "alternativeTo", "crunchbase", "youtube"] as const) expect(site.profiles).toHaveProperty(k);
+  });
+  it("names the GoodFirms listing the owner gave", () => {
+    expect(sameAsLinks).toContainEqual({ label: "GoodFirms", url: "https://www.goodfirms.co/software/growx" });
+  });
+  it("/faq tells GrowX apart from other products with the same name", () => {
+    const answer = allFaqs.find((f) => f.q === "Is this the same GrowX as other apps with that name?")?.a ?? "";
+    expect(answer).toContain(site.disambiguation);
+    expect(answer).toContain(`](${CWS_URL})`);
   });
   it("twitter:site appears only once GrowX's own X handle is filled in", () => {
     if (site.profiles.x) expect(TWITTER_HANDLES).toHaveProperty("site", site.profiles.x);

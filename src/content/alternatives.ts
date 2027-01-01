@@ -142,7 +142,331 @@ const sharedDiffers = [
   byCard("**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.", "**Simple pricing.** A free plan forever, then Premium monthly, yearly or lifetime: by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews)."),
 ];
 
+/**
+ * In the order of the list on /alternatives, its structured data, its share picture and /llms.txt: Circleboom and Tweet
+ * Hunter first, because most people look for a replacement for these two.
+ */
 export const alternativePages: AlternativePage[] = [
+  {
+    slug: "circleboom",
+    name: "Circleboom",
+    site: "circleboom.com",
+    pricingUrl: CIRCLEBOOM.pricingUrl,
+    factsChecked: CIRCLEBOOM.checked,
+    answer: `GrowX is a cheaper Circleboom alternative for X: Premium costs ${PRICES.yearly} a year, and Circleboom Pro costs ${CIRCLEBOOM.pro.year} a year for up to 25,000 followers.`,
+    seoTitle: "Circleboom Alternative for X (Twitter): GrowX Compared",
+    description:
+      "Need a Circleboom alternative? Compare GrowX on auto follow, cleanup, scheduling, analytics and price, and see when Circleboom fits better. Try it free.",
+    h1: "A Circleboom alternative that grows your X account, not only manages it",
+    lead:
+      `GrowX is a Circleboom alternative for people who want to grow an X (Twitter) account, not only manage it. It is a ${BROWSERS} extension that follows the right people for you, cleans up accounts that don't follow back, schedules posts, writes with on-device AI and tracks who unfollowed you. It has a free plan. Circleboom fits better if you work from a phone or manage clients.`,
+    more: "Looking for more options? See the [Circleboom alternatives by job](/blog/circleboom-alternatives).",
+    blurb: "An X account manager for cleanup and audience analysis, compared with a growth extension.",
+    keywords: [
+      "Circleboom alternative",
+      "Circleboom alternatives",
+      "apps like Circleboom",
+      "Circleboom replacement",
+      "Circleboom vs GrowX",
+      "Circleboom pricing",
+      "Twitter unfollow tool",
+      "GrowX",
+    ],
+    summary: [
+      "**Circleboom** is one of the best-known tools for managing an X (Twitter) account. Its X product is a web app that connects to your account. It helps you search and filter your followers and the accounts you follow, find accounts that don't follow back or look inactive, unfollow them in bulk, see audience analytics and delete old posts. For scheduling, its X tool has an X Post Planner, and Circleboom Publish is a separate scheduler for several social networks.",
+      `**GrowX** is a ${BROWSERS} extension built around **growing** an X account. Smart auto follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker, an AI Reply Assistant and cleanup sit in one dashboard and one plan, with a free plan forever.`,
+      "Choose GrowX if you want growth and daily X work in one inexpensive tool on your desktop. Choose Circleboom if you need to work from any device, publish to several networks or manage client accounts as a team.",
+    ],
+    theyDoWell: [
+      "**Cleanup, its best-known feature.** It finds accounts that don't follow back or look fake, inactive or spammy, and unfollows them in bulk. It can also delete old posts.",
+      "**Audience search and analytics.** You can find accounts by keywords, location and other criteria, and see breakdowns of your followers and the accounts you follow.",
+      "**Any device.** It is a web app that works in any browser, including on a phone, with an iPhone app, and scheduled posts go out from your Circleboom outbox, so your computer can be off.",
+      "**Several networks and teams.** Circleboom Publish schedules for networks such as Facebook, Instagram and LinkedIn, and Circleboom suits agencies that manage client accounts as a team.",
+    ],
+    growxDiffers: [
+      "**Growth, not only management.** [Smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, scored 1-99 for follow-back, at a human pace with breaks and caps. Cleanup alone does not bring new followers.",
+      "**One plan for all of X.** Auto follow, cleanup, the scheduler, GrowX AI, analytics, the unfollower tracker and the AI Reply Assistant are in the same plan. There is no separate scheduling product to add.",
+      "**No X password, no X app connection.** GrowX works inside the x.com tab you are already signed in to, and your queue, history and analytics stay in your browser.",
+      "**AI on your computer.** By default GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key or per-use fee.",
+      byCard("**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.", "**Simple pricing.** A free plan forever, then Premium monthly, yearly or lifetime: by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews)."),
+    ],
+    table: [
+      { label: "Free plan", them: "Yes: a free plan to try its features on 1 X profile, without Analytics, and lists capped at 20 results", growx: GROWX.free },
+      { label: "Starting price", them: `Limited Plan (deleting posts, plus post planner and AI writer): ${CIRCLEBOOM.limited.yearly} a month billed yearly or ${CIRCLEBOOM.limited.monthly} monthly. Pro (up to 25,000 followers): ${CIRCLEBOOM.pro.yearly} a month billed yearly or ${CIRCLEBOOM.pro.monthly} monthly`, growx: GROWX.price },
+      { label: "Platform", them: "Web app that also works in a phone browser, plus an iPhone app (no Android app)", growx: GROWX.platform },
+      {
+        label: "Auto follow",
+        them: "Yes, on Pro and higher: auto-follows accounts behind new tweets that match your keyword and filters",
+        growx: GROWX.follow,
+      },
+      { label: "Scheduler", them: "X Post Planner (queue, bulk scheduling, auto RT) in the Limited plan or as a Pro add-on; Circleboom Publish is a separate scheduler for 10 networks", growx: GROWX.schedule },
+      { label: "AI writing", them: "AI Writer in its X Post Planner (Limited plan, add-on on Pro); unlimited AI Writer on Publish", growx: GROWX.ai },
+      {
+        label: "Analytics",
+        them: "Audience analytics (demographics and a location map) on Pro and higher; post and video engagement analytics are part of an add-on on Pro and higher",
+        growx: GROWX.analytics,
+      },
+      { label: "Unfollower tracking", them: "Yes, on Pro: Who Unfollowed Me and unfollower alerts, only for accounts with up to 25,000 followers", growx: GROWX.unfollowers },
+      {
+        label: "Unfollow non-followers and inactive accounts",
+        them: "Yes, its best-known feature, with filters for accounts that look fake, inactive or spammy, and bulk unfollow (Not Following Back works for accounts up to 300,000 followers)",
+        growx: "Cleanup: not following back, or no post for 30, 90, 180 or 365 days. Up to 30 an hour and 200 a day, each account re-checked first. 200 per run free, up to 5,000 at once on Premium",
+      },
+      { label: "Welcome DM to new followers", them: "Not on any plan on circleboom.com; its blog announced an auto-DM feature as coming soon in 2024 and 2025", growx: GROWX.welcomeDm },
+      { label: "Auto follow back", them: "No: its blog describes following back new followers as an action you choose yourself, in one click from a list", growx: GROWX.followBack },
+      { label: "How it reaches X", them: "Connects to your X account; it says it is an official X Enterprise Developer", growx: GROWX.connect },
+      { label: "Posts while your computer is off", them: "Yes: scheduled posts wait in your Circleboom outbox, and RSS auto-posts are checked every 5 minutes", growx: GROWX.offline },
+      { label: "Billing", them: "Monthly or yearly (Elite is yearly only); the X tool and Publish are priced separately", growx: GROWX.billing },
+    ],
+    // Read again on 1 Jan 2027, unchanged: circleboom.com/terms-of-service (last revised 21 Sep 2021) and help.circleboom.com
+    // "How to Cancel Your Subscription" (updated 7 Apr 2022). GrowX: /refund-policy, the dashboard's Card billing and the Freemius
+    // checkout, which says it emails a reminder 30 days before a yearly plan renews. Only shown once card payments are live.
+    billingTerms: byCard(undefined, {
+      heading: "Renewals, canceling and refunds",
+      intro:
+        "Check these before you pay for any tool. This is what Circleboom's own terms and help pages say, next to how GrowX works. The GrowX trial asks for no card, so it can't turn into a charge.",
+      checked: CIRCLEBOOM.checked,
+      rows: [
+        {
+          label: "Automatic renewal",
+          them: "All plans renew automatically at the end of the term, and you are billed unless you cancel",
+          growx: "Your choice. By card, monthly and yearly renew until you cancel. In crypto, you prepay 30 or 365 days and it never renews. Lifetime is one payment",
+        },
+        {
+          label: "Before a renewal",
+          them: "Its terms do not mention a reminder",
+          growx: "Yearly card plans: a reminder email 30 days before, sent by Freemius, our reseller. For monthly and yearly, your dashboard shows the next renewal date and price",
+        },
+        {
+          label: "How to cancel",
+          them: "With the cancel button on its account page. Its terms say a request by email, chat or phone does not count. The X tool and Publish are canceled separately",
+          growx: "Press **Cancel renewal** under Card billing on your dashboard. Crypto and lifetime plans have nothing to cancel",
+        },
+        {
+          label: "After you cancel",
+          them: "You keep access until the end of the period you paid for and are not charged again",
+          growx: "The same: Premium stays on until the end of the period you paid for, and nothing more is charged. Then you are on the free plan",
+        },
+        {
+          label: "Refunds",
+          them: "Its terms say subscriptions are non-refundable for the period they were bought for",
+          growx: "You can ask within 14 days of a purchase if you have not used Premium extensively. Later requests are at our discretion. Crypto refunds are sent by hand, minus network fees. See the [refund policy](/refund-policy)",
+        },
+      ],
+      sources: [
+        { label: "Circleboom terms", href: "https://circleboom.com/terms-of-service" },
+        { label: "Circleboom's cancellation guide", href: "https://help.circleboom.com/common/subscriptions-and-account-settings/how-to-cancel-your-subscription" },
+      ],
+    }),
+    pickThem: [
+      "You manage X from a phone or tablet most of the time, or on a computer where you can't install browser extensions.",
+      "Your scheduled threads, not only single posts, must go out while your computer is off.",
+      "You need to schedule for several networks, such as Facebook, Instagram or LinkedIn, from one place.",
+      "You manage accounts for clients as a team or agency.",
+      ...byCard(["You need to pay by card rather than crypto."], []),
+      "You mainly want to search, filter and study your audience.",
+    ],
+    pickGrowx: [
+      "You want to grow an X account, not only manage it: follow the right people, reply early and see who unfollows.",
+      "You want auto follow, cleanup, scheduling, AI writing and analytics in one plan.",
+      "You would rather never give a tool your X password or an X app connection.",
+      `You work from ${ANY_BROWSER} on a computer most days.`,
+      byCard("You prefer prepaid plans that never renew by themselves.", "You want to pay by card or prepay in crypto (crypto plans never renew)."),
+    ],
+    sections: [
+      {
+        heading: "Why people look for a Circleboom alternative",
+        paragraphs: ["Circleboom is a solid toolkit for **managing** an account. People usually start looking for an alternative for one of four reasons:"],
+        bullets: [
+          "**They want growth, not only management.** Cleaning up your following is useful, but it does not bring new followers by itself. Many people want a tool that also finds and follows the right people for them.",
+          "**Cost.** Monthly subscriptions add up over a year, and needing both the X tool and a scheduler can mean paying for two products.",
+          "**Everything in one place.** Following, scheduling, writing, analytics and cleanup in one dashboard instead of several tabs and logins.",
+          "**Privacy and access.** Some people prefer a tool that works inside their own browser to one that connects to their X account through an app permission.",
+        ],
+      },
+      {
+        heading: "What to look for in a Circleboom alternative",
+        paragraphs: ["Before you compare names, decide which jobs you need done. A good X tool should be clear about each of these:"],
+        bullets: [
+          "**Growth:** does it help new, relevant people find you, or does it only manage the followers you already have?",
+          "**Cleanup:** can it find accounts that don't follow back and inactive accounts, and unfollow them at a careful, human pace?",
+          "**Scheduling:** posts and threads, images, a queue and a sense of your best time to post.",
+          "**Analytics:** which posts and formats work, and who followed or unfollowed you.",
+          "**Safety:** daily and hourly caps, random delays and a stop when X shows a warning. No tool can promise zero risk on X, but a good one is built to behave like a careful person.",
+          "**Access and privacy:** what you have to give the tool, and where your data lives.",
+          "**Price and billing:** what a full year really costs, and whether the plan renews by itself.",
+        ],
+      },
+      {
+        heading: "Growth: finding new followers",
+        paragraphs: [
+          "This is the biggest difference. GrowX's [smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, because people who just followed a similar account are active and interested in your topic. Everyone else is ranked by a follow-back score from 1 to 99. On Premium, a **smart score** learns from your own follow-backs. A source leaderboard shows which sources bring followers who stay.",
+          "It runs at a human pace. The Slow pace (about 100 follows a day) is free forever; Balanced (about 280 a day), Turbo and X Premium are part of Premium. Random delays, breaks and hourly and daily caps are always on.",
+          "Circleboom's strength is search and filtering: finding accounts by keywords, location and other criteria in its interface. Its Pro plan can also auto-follow the accounts behind new tweets that match your keywords.",
+        ],
+        bullets: [
+          "Any tool that follows accounts for you carries some risk on X, and no tool can promise zero risk. GrowX is built to behave like a careful person: optional warm-up and active hours, a slow-down after any X warning and an emergency stop (Alt+Shift+S).",
+        ],
+      },
+      {
+        heading: "Cleanup: non-followers and inactive accounts",
+        paragraphs: [
+          "Both tools help you find accounts that don't follow you back and inactive accounts, and unfollow them. This is Circleboom's best-known feature, with filters for accounts that look fake, inactive or spammy.",
+          "GrowX's **Cleanup** scans your following and followers for **Not following back** and **Inactive** (latest post older than 30, 90, 180 or 365 days). Accounts with unknown activity are never called inactive. You review, filter and select, and GrowX unfollows at a careful pace, up to 30 an hour and 200 a day, re-checking each account right before it unfollows.",
+          "The free plan allows up to 200 per run. Premium adds bulk unfollow of up to 5,000 in one run and **automatic cleanup** of GrowX's own follows that didn't follow back after 2, 5 or 7 days. More on how to [unfollow non-followers](/features/twitter-unfollow-tool).",
+        ],
+      },
+      {
+        heading: "Scheduling and writing",
+        paragraphs: [
+          "Circleboom handles scheduling in **Circleboom Publish**, a separate product that supports several social networks. That is a real advantage if you post beyond X.",
+          "GrowX's scheduler is built only for X and is part of the same plan: posts and threads up to 25 parts, up to 4 images, X's own character counting, queue slots, a calendar, drafts, 52 templates and a best time to post heat map from your own posts. Premium adds unlimited scheduling, evergreen recycling and auto-plug. **GrowX AI** (Premium) writes, improves and threads posts with the AI built into Chrome on your own computer, so drafts are not sent to a server unless you pick OpenAI with your own key. See the [X post scheduler](/features/twitter-post-scheduler).",
+          "One practical difference: Circleboom posts everything from its servers. With GrowX Premium, X's own scheduler sends single posts, even when the computer is off, but threads, polls and everything on the free plan need the computer on with your browser open. A post that would go out more than 6 hours late is never posted by itself; it waits as missed.",
+        ],
+      },
+      {
+        heading: "Analytics and unfollower tracking",
+        paragraphs: [
+          "Circleboom offers audience analytics, such as breakdowns of your followers and the accounts you follow, plus tools to look at your posts.",
+          "GrowX's [analytics](/features/twitter-analytics) focus on what to do next: views, likes, reposts, replies, bookmarks and engagement rate for your recent posts, and which topics and formats work. Premium adds which posts brought followers, follower quality and a weekly report. The [unfollower tracker](/features/twitter-unfollower-tracker) checks once a day who followed and who unfollowed you.",
+        ],
+      },
+      {
+        heading: "Access, privacy and where it runs",
+        paragraphs: [
+          "**Connection.** Circleboom connects to your X account and says it is an official X Enterprise Developer. GrowX works inside the x.com tab you are already signed in to and never asks for your password.",
+          "**Data.** GrowX keeps your settings, queue, history and analytics in your browser's storage, with optional browser sync and export. Circleboom, as a web service, stores what it needs on its servers.",
+          `**Devices and accounts.** Circleboom works in any browser, including on a phone. GrowX needs ${ANY_BROWSER} on a computer with Windows, macOS or Linux (Chrome also on ChromeOS). GrowX links 2 X usernames free per account, with a workspace per X account on Premium; each Circleboom paid plan covers one X account, and more cost extra as add-ons.`,
+          "Circleboom is a trademark of its owner. GrowX is an independent product and is not affiliated with or endorsed by Circleboom or X Corp.",
+        ],
+      },
+      {
+        heading: "What GrowX costs, in plain numbers",
+        paragraphs: [
+          `On ${CB_CHECKED} Circleboom's X tool cost ${CIRCLEBOOM.limited.yearly} a month billed yearly for its Limited Plan and ${CIRCLEBOOM.pro.yearly} a month billed yearly for Pro (accounts up to 25,000 followers), with Publish priced separately from ${CIRCLEBOOM.publish.pro.yearly} a month billed yearly. Our [Circleboom pricing guide](/blog/circleboom-pricing) breaks down every plan, add-on and what a year really costs.`,
+          byCard("Every GrowX Premium plan is **prepaid and does not renew by itself**. When your days run out, you go back to the free plan, and nothing is charged unless you buy again. Payment is in crypto through NOWPayments. Full details are on the [pricing page](/pricing).", "With crypto, every GrowX Premium plan is **prepaid and does not renew by itself**: when your days run out, you go back to the free plan. By card (through Freemius, our reseller), monthly and yearly renew until you cancel, which you can do any time from your dashboard. Full details are on the [pricing page](/pricing)."),
+          "Premium includes everything: the Balanced, Turbo and X Premium paces, the smart score, unlimited scheduling, evergreen recycling, GrowX AI, full analytics with the weekly report, follower quality, bulk unfollow and automatic cleanup.",
+        ],
+        bullets: [
+          "**Free plan, forever:** auto follow at the Slow pace (about 100 a day), the scheduler with up to 10 posts waiting, analytics for your latest 30 posts, 7 days of unfollower history, fresh posts to reply to and cleanup runs of up to 200 accounts.",
+          "**14-day Premium trial:** every Premium feature free for 14 days, no credit card, once per account. It starts by itself when a new account is ready.",
+          `**Premium, 30 days:** ${PRICES.monthly}.`,
+          `**Premium, 365 days:** ${PRICES.yearly}, about ${PRICES.yearlyPerMonth} a month.`,
+          `**Premium, lifetime:** ${PRICES.lifetime} once.`,
+          `**More X accounts:** every GrowX account links 2 X usernames for free. Extra slots are ${X_ACCOUNT_SLOT_PRICE_LABEL} each, one time, up to ${MAX_PURCHASED_X_ACCOUNT_SLOTS} extra slots per account.`,
+        ],
+      },
+      {
+        heading: "Where the savings come from",
+        paragraphs: ["GrowX's prices are low, but the savings also come from how it is built:"],
+        bullets: [
+          "**One product instead of several.** Auto follow, cleanup, the scheduler, the AI writer, analytics, the unfollower tracker and the AI Reply Assistant are all in the same plan, so there is nothing to add on.",
+          "**No X API costs to pass on.** GrowX works inside your own signed-in x.com tab instead of through an X developer app, so there are no X API fees to cover.",
+          "**AI that costs nothing to run.** By default GrowX AI uses the model built into Chrome on your own computer: no API key and no per-word fees.",
+          "**No servers holding your data.** Your queue, history and analytics stay in your browser, which keeps running costs low.",
+          byCard("**Prepaid, no auto-renew.** You never pay for months you forgot about.", "**Card or crypto, your choice.** Cancel a card subscription any time from your dashboard, or prepay in crypto and never be charged again."),
+          "**A free plan you can stay on.** It never ends, so you can grow on it and buy Premium only when you need a faster pace, unlimited scheduling or AI.",
+        ],
+      },
+      {
+        heading: "Three common cases",
+        paragraphs: [
+          "**The new creator.** You post a few times a week and want your first 1,000 followers. The free plan covers auto follow at the Slow pace, up to 10 queued posts and basic analytics, so the cost can be $0. Add the 14-day trial when you want to try the AI writer and full analytics. See [how to get your first 1,000 followers](/blog/first-1000-followers-on-x).",
+          `**The consistent poster.** You post daily and want unlimited scheduling, evergreen posts and the weekly report. Yearly Premium at ${PRICES.yearly} covers all of it, about ${PRICES.yearlyPerMonth} a month.`,
+          `**The long-term user.** You plan to use X seriously for years. Lifetime Premium is ${PRICES.lifetime} once, about the same as three years of the yearly plan, with no renewals after that.`,
+        ],
+      },
+      {
+        heading: "Work out what a year really costs",
+        paragraphs: ["Use these steps for Circleboom or any other tool. Write the numbers down; it takes five minutes."],
+        steps: [
+          "**List the jobs you need:** finding new followers, unfollowing non-followers, scheduling, analytics, AI writing.",
+          "**List the products or plans that cover them.** With some vendors, X management and multi-network scheduling are separate products. Circleboom, for example, sells Circleboom Publish separately from its X tool.",
+          "**Take the plan that fits how you work,** not the cheapest one on the page. Check the limits that matter to you, such as how many accounts you can unfollow per day or how many posts you can schedule.",
+          "**Multiply monthly prices by 12,** or use the yearly price if you will really commit for a year.",
+          "**Add the products together,** then add any extra cost per X account if you manage more than one.",
+          "**Check the renewal terms:** does the plan renew by itself, and can you get a refund if you forget to cancel?",
+        ],
+      },
+      {
+        heading: "Other Circleboom alternatives, by job",
+        paragraphs: [
+          "No single tool is right for everyone, so we keep a list of [Circleboom alternatives by job](/blog/circleboom-alternatives). It compares GrowX, Fedica, SocialDog, Typefully, Hypefury and PhantomBuster on price, auto follow, unfollower tracking and phone use.",
+        ],
+      },
+      {
+        heading: "How to switch from Circleboom to GrowX in one week",
+        paragraphs: ["A one-week plan that keeps your account steady. If you still need Circleboom Publish for other networks, keep it for those and use GrowX for X."],
+        steps: [
+          "**Day 1:** install GrowX, open x.com in the same browser profile and finish the setup wizard. Write down your current follower and following counts so you can compare later.",
+          "**Day 1:** pause any follow or unfollow automation in other tools, so only one tool acts on your account at a time.",
+          "**Before your next Circleboom renewal:** if you are leaving, cancel on its account page. You keep access until the period you paid for ends. The X tool and Publish are canceled separately.",
+          "**Day 2:** add three to five source accounts in your niche, or press **Find sources for me**, and start auto follow on the free **Slow** pace (or Balanced with Premium for an established account).",
+          "**Day 3:** run a **Cleanup** scan and unfollow non-followers in small batches at the free Safe pace.",
+          "**Day 4:** move your scheduled X posts into GrowX's queue and set your queue slots in **AI Creator Studio**.",
+          "**Day 5 to 7:** check Analytics (who followed back) and the source leaderboard, and drop weak sources. Use the free 14-day Premium trial, which starts with your account, to try the AI writer, smart score and full analytics.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "What is the best Circleboom alternative?",
+        a: "It depends on the job. For growing an X account with auto follow, cleanup, scheduling, analytics and AI writing in one place, GrowX is built for that. For scheduling across many networks, a multi-network scheduler such as Buffer may fit better.",
+      },
+      {
+        q: "Is there a free Circleboom alternative?",
+        a: "Yes. GrowX has a free plan forever with auto follow at the Slow pace, up to 10 posts waiting in the queue, analytics for your latest 30 posts, 7 days of unfollower history and cleanup runs of up to 200 accounts. Every Premium feature can also be tried free for 14 days without a card.",
+      },
+      {
+        q: "What is the main difference between Circleboom and GrowX?",
+        a: `Circleboom is a web-based account manager focused on audience analysis and cleanup, with scheduling in a separate product. GrowX is a ${BROWSERS} extension focused on growth, with smart auto follow, scheduling, AI writing, analytics, an unfollower tracker and cleanup in one plan.`,
+      },
+      {
+        q: "Can GrowX unfollow people who don't follow me back?",
+        a: "Yes. GrowX Cleanup finds accounts that don't follow you back and inactive accounts, and unfollows the ones you select at a careful pace, up to 30 an hour and 200 a day, re-checking each account first. Premium adds bulk unfollow of up to 5,000 in one run.",
+      },
+      {
+        q: "Is GrowX cheaper than Circleboom?",
+        a: `Yes. GrowX has a free plan forever, and yearly Premium is ${PRICES.yearly} with growth, cleanup, scheduling, analytics and AI in one plan. Circleboom's cheapest paid X plan, Limited, is ${CIRCLEBOOM.limited.yearly} a month billed yearly, and Pro is ${CIRCLEBOOM.pro.yearly} a month billed yearly (prices on its site on ${CB_CHECKED}).`,
+      },
+      {
+        q: "How much does GrowX cost, and does it renew?",
+        a: byCard(
+          `GrowX has a free plan forever. Premium is ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} for lifetime access. Every plan is prepaid and never renews by itself: when it ends you move back to the free plan, and nothing is charged unless you buy again.`,
+          `GrowX has a free plan forever. Premium is ${PRICES.monthly} a month, ${PRICES.yearly} a year or ${PRICES.lifetime} for lifetime access. By card, monthly and yearly renew until you cancel, which you can do any time from your dashboard. In crypto, every plan is prepaid and never renews by itself: when it ends you move back to the free plan.`,
+        ),
+      },
+      {
+        q: "Can I cancel GrowX or get a refund?",
+        a: byCard(
+          "There is nothing to cancel: plans are prepaid in crypto and never renew by themselves. You can ask for a refund within 14 days of a purchase if you have not used Premium extensively in that time. Crypto refunds, where granted, are sent by hand, minus network fees.",
+          "Yes, you can cancel a card plan any time: press Cancel renewal under Card billing on your dashboard. Premium stays on until the end of the period you paid for, and nothing more is charged. You can ask for a refund within 14 days of a purchase if you have not used Premium extensively in that time, by emailing support from your account email.",
+        ),
+      },
+      {
+        q: "How do I cancel Circleboom before I switch?",
+        a: `Circleboom's help pages say to use the Cancel Subscription button on its account page. Its terms say a request by email, chat or phone does not count, and a subscription bought through Apple is canceled in your Apple account. If you pay for both the X tool and Publish, cancel each one. You keep access until the period you paid for ends (checked on ${CB_CHECKED}).`,
+      },
+      {
+        q: "How do I pay for GrowX?",
+        a: byCard("Premium is paid in crypto through NOWPayments. The free plan and the 14-day trial need no payment at all.", "Premium is paid by card through Freemius, our reseller, or in crypto through NOWPayments. The free plan and the 14-day trial need no payment at all."),
+      },
+      {
+        q: "Does GrowX need my X password?",
+        a: "No. GrowX works inside the x.com tab you are already signed in to in your browser. It never asks for your X password and does not use an X app connection.",
+      },
+      {
+        q: "Does GrowX work on my phone?",
+        a: `No. GrowX is an extension for ${BROWSERS} on a computer. If you manage X mainly from a phone, a web-based tool is a better fit.`,
+      },
+      {
+        q: "Can I use GrowX and Circleboom together?",
+        a: "Yes. They do not depend on each other, and switching itself does nothing to your account. Just run only one tool that follows or unfollows at a time, so your daily activity stays at a careful level, and start GrowX on the free Slow pace.",
+      },
+    ],
+    relatedPosts: ["circleboom-pricing", "unfollow-inactive-accounts-twitter", "who-unfollowed-me-on-twitter"],
+    relatedFeatures: ["twitter-auto-follow", "twitter-unfollow-tool", "twitter-post-scheduler"],
+  },
   {
     slug: "tweet-hunter",
     name: "Tweet Hunter",
@@ -567,326 +891,6 @@ export const alternativePages: AlternativePage[] = [
     ],
     relatedPosts: ["typefully-vs-tweet-hunter", "how-to-write-a-twitter-thread", "best-twitter-growth-tools"],
     relatedFeatures: ["ai-tweet-writer", "twitter-auto-follow", "twitter-post-scheduler"],
-  },
-  {
-    slug: "circleboom",
-    name: "Circleboom",
-    site: "circleboom.com",
-    pricingUrl: CIRCLEBOOM.pricingUrl,
-    factsChecked: CIRCLEBOOM.checked,
-    answer: `GrowX is a cheaper Circleboom alternative for X: Premium costs ${PRICES.yearly} a year, and Circleboom Pro costs ${CIRCLEBOOM.pro.year} a year for up to 25,000 followers.`,
-    seoTitle: "Circleboom Alternative for X (Twitter): GrowX Compared",
-    description:
-      "Need a Circleboom alternative? Compare GrowX on auto follow, cleanup, scheduling, analytics and price, and see when Circleboom fits better. Try it free.",
-    h1: "A Circleboom alternative that grows your X account, not only manages it",
-    lead:
-      `GrowX is a Circleboom alternative for people who want to grow an X (Twitter) account, not only manage it. It is a ${BROWSERS} extension that follows the right people for you, cleans up accounts that don't follow back, schedules posts, writes with on-device AI and tracks who unfollowed you. It has a free plan. Circleboom fits better if you work from a phone or manage clients.`,
-    more: "Looking for more options? See the [Circleboom alternatives by job](/blog/circleboom-alternatives).",
-    blurb: "An X account manager for cleanup and audience analysis, compared with a growth extension.",
-    keywords: [
-      "Circleboom alternative",
-      "Circleboom alternatives",
-      "apps like Circleboom",
-      "Circleboom replacement",
-      "Circleboom vs GrowX",
-      "Circleboom pricing",
-      "Twitter unfollow tool",
-      "GrowX",
-    ],
-    summary: [
-      "**Circleboom** is one of the best-known tools for managing an X (Twitter) account. Its X product is a web app that connects to your account. It helps you search and filter your followers and the accounts you follow, find accounts that don't follow back or look inactive, unfollow them in bulk, see audience analytics and delete old posts. For scheduling, its X tool has an X Post Planner, and Circleboom Publish is a separate scheduler for several social networks.",
-      `**GrowX** is a ${BROWSERS} extension built around **growing** an X account. Smart auto follow, a post scheduler, an on-device AI writer, analytics, an unfollower tracker, an AI Reply Assistant and cleanup sit in one dashboard and one plan, with a free plan forever.`,
-      "Choose GrowX if you want growth and daily X work in one inexpensive tool on your desktop. Choose Circleboom if you need to work from any device, publish to several networks or manage client accounts as a team.",
-    ],
-    theyDoWell: [
-      "**Cleanup, its best-known feature.** It finds accounts that don't follow back or look fake, inactive or spammy, and unfollows them in bulk. It can also delete old posts.",
-      "**Audience search and analytics.** You can find accounts by keywords, location and other criteria, and see breakdowns of your followers and the accounts you follow.",
-      "**Any device.** It is a web app that works in any browser, including on a phone, with an iPhone app, and scheduled posts go out from your Circleboom outbox, so your computer can be off.",
-      "**Several networks and teams.** Circleboom Publish schedules for networks such as Facebook, Instagram and LinkedIn, and Circleboom suits agencies that manage client accounts as a team.",
-    ],
-    growxDiffers: [
-      "**Growth, not only management.** [Smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, scored 1-99 for follow-back, at a human pace with breaks and caps. Cleanup alone does not bring new followers.",
-      "**One plan for all of X.** Auto follow, cleanup, the scheduler, GrowX AI, analytics, the unfollower tracker and the AI Reply Assistant are in the same plan. There is no separate scheduling product to add.",
-      "**No X password, no X app connection.** GrowX works inside the x.com tab you are already signed in to, and your queue, history and analytics stay in your browser.",
-      "**AI on your computer.** By default GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key or per-use fee.",
-      byCard("**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.", "**Simple pricing.** A free plan forever, then Premium monthly, yearly or lifetime: by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews)."),
-    ],
-    table: [
-      { label: "Free plan", them: "Yes: a free plan to try its features on 1 X profile, without Analytics, and lists capped at 20 results", growx: GROWX.free },
-      { label: "Starting price", them: `Limited Plan (deleting posts, plus post planner and AI writer): ${CIRCLEBOOM.limited.yearly} a month billed yearly or ${CIRCLEBOOM.limited.monthly} monthly. Pro (up to 25,000 followers): ${CIRCLEBOOM.pro.yearly} a month billed yearly or ${CIRCLEBOOM.pro.monthly} monthly`, growx: GROWX.price },
-      { label: "Platform", them: "Web app that also works in a phone browser, plus an iPhone app (no Android app)", growx: GROWX.platform },
-      {
-        label: "Auto follow",
-        them: "Yes, on Pro and higher: auto-follows accounts behind new tweets that match your keyword and filters",
-        growx: GROWX.follow,
-      },
-      { label: "Scheduler", them: "X Post Planner (queue, bulk scheduling, auto RT) in the Limited plan or as a Pro add-on; Circleboom Publish is a separate scheduler for 10 networks", growx: GROWX.schedule },
-      { label: "AI writing", them: "AI Writer in its X Post Planner (Limited plan, add-on on Pro); unlimited AI Writer on Publish", growx: GROWX.ai },
-      {
-        label: "Analytics",
-        them: "Audience analytics (demographics and a location map) on Pro and higher; post and video engagement analytics are part of an add-on on Pro and higher",
-        growx: GROWX.analytics,
-      },
-      { label: "Unfollower tracking", them: "Yes, on Pro: Who Unfollowed Me and unfollower alerts, only for accounts with up to 25,000 followers", growx: GROWX.unfollowers },
-      {
-        label: "Unfollow non-followers and inactive accounts",
-        them: "Yes, its best-known feature, with filters for accounts that look fake, inactive or spammy, and bulk unfollow (Not Following Back works for accounts up to 300,000 followers)",
-        growx: "Cleanup: not following back, or no post for 30, 90, 180 or 365 days. Up to 30 an hour and 200 a day, each account re-checked first. 200 per run free, up to 5,000 at once on Premium",
-      },
-      { label: "Welcome DM to new followers", them: "Not on any plan on circleboom.com; its blog announced an auto-DM feature as coming soon in 2024 and 2025", growx: GROWX.welcomeDm },
-      { label: "Auto follow back", them: "No: its blog describes following back new followers as an action you choose yourself, in one click from a list", growx: GROWX.followBack },
-      { label: "How it reaches X", them: "Connects to your X account; it says it is an official X Enterprise Developer", growx: GROWX.connect },
-      { label: "Posts while your computer is off", them: "Yes: scheduled posts wait in your Circleboom outbox, and RSS auto-posts are checked every 5 minutes", growx: GROWX.offline },
-      { label: "Billing", them: "Monthly or yearly (Elite is yearly only); the X tool and Publish are priced separately", growx: GROWX.billing },
-    ],
-    // Read again on 1 Jan 2027, unchanged: circleboom.com/terms-of-service (last revised 21 Sep 2021) and help.circleboom.com
-    // "How to Cancel Your Subscription" (updated 7 Apr 2022). GrowX: /refund-policy, the dashboard's Card billing and the Freemius
-    // checkout, which says it emails a reminder 30 days before a yearly plan renews. Only shown once card payments are live.
-    billingTerms: byCard(undefined, {
-      heading: "Renewals, canceling and refunds",
-      intro:
-        "Check these before you pay for any tool. This is what Circleboom's own terms and help pages say, next to how GrowX works. The GrowX trial asks for no card, so it can't turn into a charge.",
-      checked: CIRCLEBOOM.checked,
-      rows: [
-        {
-          label: "Automatic renewal",
-          them: "All plans renew automatically at the end of the term, and you are billed unless you cancel",
-          growx: "Your choice. By card, monthly and yearly renew until you cancel. In crypto, you prepay 30 or 365 days and it never renews. Lifetime is one payment",
-        },
-        {
-          label: "Before a renewal",
-          them: "Its terms do not mention a reminder",
-          growx: "Yearly card plans: a reminder email 30 days before, sent by Freemius, our reseller. For monthly and yearly, your dashboard shows the next renewal date and price",
-        },
-        {
-          label: "How to cancel",
-          them: "With the cancel button on its account page. Its terms say a request by email, chat or phone does not count. The X tool and Publish are canceled separately",
-          growx: "Press **Cancel renewal** under Card billing on your dashboard. Crypto and lifetime plans have nothing to cancel",
-        },
-        {
-          label: "After you cancel",
-          them: "You keep access until the end of the period you paid for and are not charged again",
-          growx: "The same: Premium stays on until the end of the period you paid for, and nothing more is charged. Then you are on the free plan",
-        },
-        {
-          label: "Refunds",
-          them: "Its terms say subscriptions are non-refundable for the period they were bought for",
-          growx: "You can ask within 14 days of a purchase if you have not used Premium extensively. Later requests are at our discretion. Crypto refunds are sent by hand, minus network fees. See the [refund policy](/refund-policy)",
-        },
-      ],
-      sources: [
-        { label: "Circleboom terms", href: "https://circleboom.com/terms-of-service" },
-        { label: "Circleboom's cancellation guide", href: "https://help.circleboom.com/common/subscriptions-and-account-settings/how-to-cancel-your-subscription" },
-      ],
-    }),
-    pickThem: [
-      "You manage X from a phone or tablet most of the time, or on a computer where you can't install browser extensions.",
-      "Your scheduled threads, not only single posts, must go out while your computer is off.",
-      "You need to schedule for several networks, such as Facebook, Instagram or LinkedIn, from one place.",
-      "You manage accounts for clients as a team or agency.",
-      ...byCard(["You need to pay by card rather than crypto."], []),
-      "You mainly want to search, filter and study your audience.",
-    ],
-    pickGrowx: [
-      "You want to grow an X account, not only manage it: follow the right people, reply early and see who unfollows.",
-      "You want auto follow, cleanup, scheduling, AI writing and analytics in one plan.",
-      "You would rather never give a tool your X password or an X app connection.",
-      `You work from ${ANY_BROWSER} on a computer most days.`,
-      byCard("You prefer prepaid plans that never renew by themselves.", "You want to pay by card or prepay in crypto (crypto plans never renew)."),
-    ],
-    sections: [
-      {
-        heading: "Why people look for a Circleboom alternative",
-        paragraphs: ["Circleboom is a solid toolkit for **managing** an account. People usually start looking for an alternative for one of four reasons:"],
-        bullets: [
-          "**They want growth, not only management.** Cleaning up your following is useful, but it does not bring new followers by itself. Many people want a tool that also finds and follows the right people for them.",
-          "**Cost.** Monthly subscriptions add up over a year, and needing both the X tool and a scheduler can mean paying for two products.",
-          "**Everything in one place.** Following, scheduling, writing, analytics and cleanup in one dashboard instead of several tabs and logins.",
-          "**Privacy and access.** Some people prefer a tool that works inside their own browser to one that connects to their X account through an app permission.",
-        ],
-      },
-      {
-        heading: "What to look for in a Circleboom alternative",
-        paragraphs: ["Before you compare names, decide which jobs you need done. A good X tool should be clear about each of these:"],
-        bullets: [
-          "**Growth:** does it help new, relevant people find you, or does it only manage the followers you already have?",
-          "**Cleanup:** can it find accounts that don't follow back and inactive accounts, and unfollow them at a careful, human pace?",
-          "**Scheduling:** posts and threads, images, a queue and a sense of your best time to post.",
-          "**Analytics:** which posts and formats work, and who followed or unfollowed you.",
-          "**Safety:** daily and hourly caps, random delays and a stop when X shows a warning. No tool can promise zero risk on X, but a good one is built to behave like a careful person.",
-          "**Access and privacy:** what you have to give the tool, and where your data lives.",
-          "**Price and billing:** what a full year really costs, and whether the plan renews by itself.",
-        ],
-      },
-      {
-        heading: "Growth: finding new followers",
-        paragraphs: [
-          "This is the biggest difference. GrowX's [smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, because people who just followed a similar account are active and interested in your topic. Everyone else is ranked by a follow-back score from 1 to 99. On Premium, a **smart score** learns from your own follow-backs. A source leaderboard shows which sources bring followers who stay.",
-          "It runs at a human pace. The Slow pace (about 100 follows a day) is free forever; Balanced (about 280 a day), Turbo and X Premium are part of Premium. Random delays, breaks and hourly and daily caps are always on.",
-          "Circleboom's strength is search and filtering: finding accounts by keywords, location and other criteria in its interface. Its Pro plan can also auto-follow the accounts behind new tweets that match your keywords.",
-        ],
-        bullets: [
-          "Any tool that follows accounts for you carries some risk on X, and no tool can promise zero risk. GrowX is built to behave like a careful person: optional warm-up and active hours, a slow-down after any X warning and an emergency stop (Alt+Shift+S).",
-        ],
-      },
-      {
-        heading: "Cleanup: non-followers and inactive accounts",
-        paragraphs: [
-          "Both tools help you find accounts that don't follow you back and inactive accounts, and unfollow them. This is Circleboom's best-known feature, with filters for accounts that look fake, inactive or spammy.",
-          "GrowX's **Cleanup** scans your following and followers for **Not following back** and **Inactive** (latest post older than 30, 90, 180 or 365 days). Accounts with unknown activity are never called inactive. You review, filter and select, and GrowX unfollows at a careful pace, up to 30 an hour and 200 a day, re-checking each account right before it unfollows.",
-          "The free plan allows up to 200 per run. Premium adds bulk unfollow of up to 5,000 in one run and **automatic cleanup** of GrowX's own follows that didn't follow back after 2, 5 or 7 days. More on how to [unfollow non-followers](/features/twitter-unfollow-tool).",
-        ],
-      },
-      {
-        heading: "Scheduling and writing",
-        paragraphs: [
-          "Circleboom handles scheduling in **Circleboom Publish**, a separate product that supports several social networks. That is a real advantage if you post beyond X.",
-          "GrowX's scheduler is built only for X and is part of the same plan: posts and threads up to 25 parts, up to 4 images, X's own character counting, queue slots, a calendar, drafts, 52 templates and a best time to post heat map from your own posts. Premium adds unlimited scheduling, evergreen recycling and auto-plug. **GrowX AI** (Premium) writes, improves and threads posts with the AI built into Chrome on your own computer, so drafts are not sent to a server unless you pick OpenAI with your own key. See the [X post scheduler](/features/twitter-post-scheduler).",
-          "One practical difference: Circleboom posts everything from its servers. With GrowX Premium, X's own scheduler sends single posts, even when the computer is off, but threads, polls and everything on the free plan need the computer on with your browser open. A post that would go out more than 6 hours late is never posted by itself; it waits as missed.",
-        ],
-      },
-      {
-        heading: "Analytics and unfollower tracking",
-        paragraphs: [
-          "Circleboom offers audience analytics, such as breakdowns of your followers and the accounts you follow, plus tools to look at your posts.",
-          "GrowX's [analytics](/features/twitter-analytics) focus on what to do next: views, likes, reposts, replies, bookmarks and engagement rate for your recent posts, and which topics and formats work. Premium adds which posts brought followers, follower quality and a weekly report. The [unfollower tracker](/features/twitter-unfollower-tracker) checks once a day who followed and who unfollowed you.",
-        ],
-      },
-      {
-        heading: "Access, privacy and where it runs",
-        paragraphs: [
-          "**Connection.** Circleboom connects to your X account and says it is an official X Enterprise Developer. GrowX works inside the x.com tab you are already signed in to and never asks for your password.",
-          "**Data.** GrowX keeps your settings, queue, history and analytics in your browser's storage, with optional browser sync and export. Circleboom, as a web service, stores what it needs on its servers.",
-          `**Devices and accounts.** Circleboom works in any browser, including on a phone. GrowX needs ${ANY_BROWSER} on a computer with Windows, macOS or Linux (Chrome also on ChromeOS). GrowX links 2 X usernames free per account, with a workspace per X account on Premium; each Circleboom paid plan covers one X account, and more cost extra as add-ons.`,
-          "Circleboom is a trademark of its owner. GrowX is an independent product and is not affiliated with or endorsed by Circleboom or X Corp.",
-        ],
-      },
-      {
-        heading: "What GrowX costs, in plain numbers",
-        paragraphs: [
-          `On ${CB_CHECKED} Circleboom's X tool cost ${CIRCLEBOOM.limited.yearly} a month billed yearly for its Limited Plan and ${CIRCLEBOOM.pro.yearly} a month billed yearly for Pro (accounts up to 25,000 followers), with Publish priced separately from ${CIRCLEBOOM.publish.pro.yearly} a month billed yearly. Our [Circleboom pricing guide](/blog/circleboom-pricing) breaks down every plan, add-on and what a year really costs.`,
-          byCard("Every GrowX Premium plan is **prepaid and does not renew by itself**. When your days run out, you go back to the free plan, and nothing is charged unless you buy again. Payment is in crypto through NOWPayments. Full details are on the [pricing page](/pricing).", "With crypto, every GrowX Premium plan is **prepaid and does not renew by itself**: when your days run out, you go back to the free plan. By card (through Freemius, our reseller), monthly and yearly renew until you cancel, which you can do any time from your dashboard. Full details are on the [pricing page](/pricing)."),
-          "Premium includes everything: the Balanced, Turbo and X Premium paces, the smart score, unlimited scheduling, evergreen recycling, GrowX AI, full analytics with the weekly report, follower quality, bulk unfollow and automatic cleanup.",
-        ],
-        bullets: [
-          "**Free plan, forever:** auto follow at the Slow pace (about 100 a day), the scheduler with up to 10 posts waiting, analytics for your latest 30 posts, 7 days of unfollower history, fresh posts to reply to and cleanup runs of up to 200 accounts.",
-          "**14-day Premium trial:** every Premium feature free for 14 days, no credit card, once per account. It starts by itself when a new account is ready.",
-          `**Premium, 30 days:** ${PRICES.monthly}.`,
-          `**Premium, 365 days:** ${PRICES.yearly}, about ${PRICES.yearlyPerMonth} a month.`,
-          `**Premium, lifetime:** ${PRICES.lifetime} once.`,
-          `**More X accounts:** every GrowX account links 2 X usernames for free. Extra slots are ${X_ACCOUNT_SLOT_PRICE_LABEL} each, one time, up to ${MAX_PURCHASED_X_ACCOUNT_SLOTS} extra slots per account.`,
-        ],
-      },
-      {
-        heading: "Where the savings come from",
-        paragraphs: ["GrowX's prices are low, but the savings also come from how it is built:"],
-        bullets: [
-          "**One product instead of several.** Auto follow, cleanup, the scheduler, the AI writer, analytics, the unfollower tracker and the AI Reply Assistant are all in the same plan, so there is nothing to add on.",
-          "**No X API costs to pass on.** GrowX works inside your own signed-in x.com tab instead of through an X developer app, so there are no X API fees to cover.",
-          "**AI that costs nothing to run.** By default GrowX AI uses the model built into Chrome on your own computer: no API key and no per-word fees.",
-          "**No servers holding your data.** Your queue, history and analytics stay in your browser, which keeps running costs low.",
-          byCard("**Prepaid, no auto-renew.** You never pay for months you forgot about.", "**Card or crypto, your choice.** Cancel a card subscription any time from your dashboard, or prepay in crypto and never be charged again."),
-          "**A free plan you can stay on.** It never ends, so you can grow on it and buy Premium only when you need a faster pace, unlimited scheduling or AI.",
-        ],
-      },
-      {
-        heading: "Three common cases",
-        paragraphs: [
-          "**The new creator.** You post a few times a week and want your first 1,000 followers. The free plan covers auto follow at the Slow pace, up to 10 queued posts and basic analytics, so the cost can be $0. Add the 14-day trial when you want to try the AI writer and full analytics. See [how to get your first 1,000 followers](/blog/first-1000-followers-on-x).",
-          `**The consistent poster.** You post daily and want unlimited scheduling, evergreen posts and the weekly report. Yearly Premium at ${PRICES.yearly} covers all of it, about ${PRICES.yearlyPerMonth} a month.`,
-          `**The long-term user.** You plan to use X seriously for years. Lifetime Premium is ${PRICES.lifetime} once, about the same as three years of the yearly plan, with no renewals after that.`,
-        ],
-      },
-      {
-        heading: "Work out what a year really costs",
-        paragraphs: ["Use these steps for Circleboom or any other tool. Write the numbers down; it takes five minutes."],
-        steps: [
-          "**List the jobs you need:** finding new followers, unfollowing non-followers, scheduling, analytics, AI writing.",
-          "**List the products or plans that cover them.** With some vendors, X management and multi-network scheduling are separate products. Circleboom, for example, sells Circleboom Publish separately from its X tool.",
-          "**Take the plan that fits how you work,** not the cheapest one on the page. Check the limits that matter to you, such as how many accounts you can unfollow per day or how many posts you can schedule.",
-          "**Multiply monthly prices by 12,** or use the yearly price if you will really commit for a year.",
-          "**Add the products together,** then add any extra cost per X account if you manage more than one.",
-          "**Check the renewal terms:** does the plan renew by itself, and can you get a refund if you forget to cancel?",
-        ],
-      },
-      {
-        heading: "Other Circleboom alternatives, by job",
-        paragraphs: [
-          "No single tool is right for everyone, so we keep a list of [Circleboom alternatives by job](/blog/circleboom-alternatives). It compares GrowX, Fedica, SocialDog, Typefully, Hypefury and PhantomBuster on price, auto follow, unfollower tracking and phone use.",
-        ],
-      },
-      {
-        heading: "How to switch from Circleboom to GrowX in one week",
-        paragraphs: ["A one-week plan that keeps your account steady. If you still need Circleboom Publish for other networks, keep it for those and use GrowX for X."],
-        steps: [
-          "**Day 1:** install GrowX, open x.com in the same browser profile and finish the setup wizard. Write down your current follower and following counts so you can compare later.",
-          "**Day 1:** pause any follow or unfollow automation in other tools, so only one tool acts on your account at a time.",
-          "**Before your next Circleboom renewal:** if you are leaving, cancel on its account page. You keep access until the period you paid for ends. The X tool and Publish are canceled separately.",
-          "**Day 2:** add three to five source accounts in your niche, or press **Find sources for me**, and start auto follow on the free **Slow** pace (or Balanced with Premium for an established account).",
-          "**Day 3:** run a **Cleanup** scan and unfollow non-followers in small batches at the free Safe pace.",
-          "**Day 4:** move your scheduled X posts into GrowX's queue and set your queue slots in **AI Creator Studio**.",
-          "**Day 5 to 7:** check Analytics (who followed back) and the source leaderboard, and drop weak sources. Use the free 14-day Premium trial, which starts with your account, to try the AI writer, smart score and full analytics.",
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "What is the best Circleboom alternative?",
-        a: "It depends on the job. For growing an X account with auto follow, cleanup, scheduling, analytics and AI writing in one place, GrowX is built for that. For scheduling across many networks, a multi-network scheduler such as Buffer may fit better.",
-      },
-      {
-        q: "Is there a free Circleboom alternative?",
-        a: "Yes. GrowX has a free plan forever with auto follow at the Slow pace, up to 10 posts waiting in the queue, analytics for your latest 30 posts, 7 days of unfollower history and cleanup runs of up to 200 accounts. Every Premium feature can also be tried free for 14 days without a card.",
-      },
-      {
-        q: "What is the main difference between Circleboom and GrowX?",
-        a: `Circleboom is a web-based account manager focused on audience analysis and cleanup, with scheduling in a separate product. GrowX is a ${BROWSERS} extension focused on growth, with smart auto follow, scheduling, AI writing, analytics, an unfollower tracker and cleanup in one plan.`,
-      },
-      {
-        q: "Can GrowX unfollow people who don't follow me back?",
-        a: "Yes. GrowX Cleanup finds accounts that don't follow you back and inactive accounts, and unfollows the ones you select at a careful pace, up to 30 an hour and 200 a day, re-checking each account first. Premium adds bulk unfollow of up to 5,000 in one run.",
-      },
-      {
-        q: "Is GrowX cheaper than Circleboom?",
-        a: `Yes. GrowX has a free plan forever, and yearly Premium is ${PRICES.yearly} with growth, cleanup, scheduling, analytics and AI in one plan. Circleboom's cheapest paid X plan, Limited, is ${CIRCLEBOOM.limited.yearly} a month billed yearly, and Pro is ${CIRCLEBOOM.pro.yearly} a month billed yearly (prices on its site on ${CB_CHECKED}).`,
-      },
-      {
-        q: "How much does GrowX cost, and does it renew?",
-        a: byCard(
-          `GrowX has a free plan forever. Premium is ${PRICES.monthly} for 30 days, ${PRICES.yearly} for 365 days or ${PRICES.lifetime} for lifetime access. Every plan is prepaid and never renews by itself: when it ends you move back to the free plan, and nothing is charged unless you buy again.`,
-          `GrowX has a free plan forever. Premium is ${PRICES.monthly} a month, ${PRICES.yearly} a year or ${PRICES.lifetime} for lifetime access. By card, monthly and yearly renew until you cancel, which you can do any time from your dashboard. In crypto, every plan is prepaid and never renews by itself: when it ends you move back to the free plan.`,
-        ),
-      },
-      {
-        q: "Can I cancel GrowX or get a refund?",
-        a: byCard(
-          "There is nothing to cancel: plans are prepaid in crypto and never renew by themselves. You can ask for a refund within 14 days of a purchase if you have not used Premium extensively in that time. Crypto refunds, where granted, are sent by hand, minus network fees.",
-          "Yes, you can cancel a card plan any time: press Cancel renewal under Card billing on your dashboard. Premium stays on until the end of the period you paid for, and nothing more is charged. You can ask for a refund within 14 days of a purchase if you have not used Premium extensively in that time, by emailing support from your account email.",
-        ),
-      },
-      {
-        q: "How do I cancel Circleboom before I switch?",
-        a: `Circleboom's help pages say to use the Cancel Subscription button on its account page. Its terms say a request by email, chat or phone does not count, and a subscription bought through Apple is canceled in your Apple account. If you pay for both the X tool and Publish, cancel each one. You keep access until the period you paid for ends (checked on ${CB_CHECKED}).`,
-      },
-      {
-        q: "How do I pay for GrowX?",
-        a: byCard("Premium is paid in crypto through NOWPayments. The free plan and the 14-day trial need no payment at all.", "Premium is paid by card through Freemius, our reseller, or in crypto through NOWPayments. The free plan and the 14-day trial need no payment at all."),
-      },
-      {
-        q: "Does GrowX need my X password?",
-        a: "No. GrowX works inside the x.com tab you are already signed in to in your browser. It never asks for your X password and does not use an X app connection.",
-      },
-      {
-        q: "Does GrowX work on my phone?",
-        a: `No. GrowX is an extension for ${BROWSERS} on a computer. If you manage X mainly from a phone, a web-based tool is a better fit.`,
-      },
-      {
-        q: "Can I use GrowX and Circleboom together?",
-        a: "Yes. They do not depend on each other, and switching itself does nothing to your account. Just run only one tool that follows or unfollows at a time, so your daily activity stays at a careful level, and start GrowX on the free Slow pace.",
-      },
-    ],
-    relatedPosts: ["circleboom-pricing", "unfollow-inactive-accounts-twitter", "who-unfollowed-me-on-twitter"],
-    relatedFeatures: ["twitter-auto-follow", "twitter-unfollow-tool", "twitter-post-scheduler"],
   },
   // PhantomBuster: every detail read on its own pages on 13 Dec 2026, re-checked 20 Dec 2026 (SEO_CHANGES.md lists the URLs):
   // phantombuster.com/pricing, support.phantombuster.com "What Each PhantomBuster Plan Includes" (updated 23 Oct 2026),

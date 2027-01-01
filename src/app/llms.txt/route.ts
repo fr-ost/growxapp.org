@@ -1,3 +1,4 @@
+import { alternativePages } from "@/content/alternatives";
 import { featurePages } from "@/content/feature-pages";
 import { JOB_GROUPS, jobPages } from "@/content/job-pages";
 import { releases } from "@/content/releases";
@@ -40,6 +41,7 @@ const TOP_GUIDES = [
   "why-twitter-auto-follow-tools-broke",
   "who-unfollowed-me-on-twitter",
   "twitter-algorithm-explained",
+  "circleboom-alternatives",
   "circleboom-pricing",
 ];
 
@@ -118,6 +120,11 @@ export function GET() {
     "",
     "## Key pages",
     ...KEY_PAGES.map(([label, path]) => `- [${label}](${site.url}${path === "/" ? "/" : path})`),
+    "",
+    "## Comparisons",
+    "We make GrowX. Facts about the other tools come from their own sites, and each page shows the day we read them.",
+    `- [All comparisons](${site.url}/alternatives)`,
+    ...alternativePages.map((a) => `- [GrowX vs ${a.name}](${site.url}/alternatives/${a.slug}): ${a.blurb}`),
     "",
     "## Top guides",
     ...guides.map((p) => `- [${p.title}](${site.url}/blog/${p.slug})`),

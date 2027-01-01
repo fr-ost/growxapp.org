@@ -9,15 +9,16 @@ import { CwsButton } from "@/components/cws-link";
 import { LinkButton } from "@/components/ui/button";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { TRIAL_DAYS, getTier } from "@/config/pricing";
+import { BROWSERS, EXTENSION_KIND, SOFTWARE_REQUIREMENTS, edgePendingLine } from "@/config/site-facts";
 import { alternativePages } from "@/content/alternatives";
-
-const checkedDates = alternativePages.map((a) => a.factsChecked).sort();
 import { getPost } from "@/content/posts";
 import { pageMetadata } from "@/lib/seo";
 import { byCard } from "@/config/payment-copy";
 
+const checkedDates = alternativePages.map((a) => a.factsChecked).sort();
+
 const description =
-  "Compare GrowX with Tweet Hunter, Hypefury, Typefully and Circleboom: what each does well, where GrowX differs and who should pick which. Free to start.";
+  "Compare GrowX with Circleboom, Tweet Hunter, Fedica, SocialDog, Typefully, Hypefury and PhantomBuster: prices, features and who should pick which.";
 
 export const metadata = pageMetadata({
   title: "X (Twitter) Tool Alternatives: GrowX Compared",
@@ -25,10 +26,7 @@ export const metadata = pageMetadata({
   path: "/alternatives",
   defaultImage: false,
   keywords: [
-    "Tweet Hunter alternative",
-    "Hypefury alternative",
-    "Typefully alternative",
-    "Circleboom alternative",
+    ...alternativePages.map((a) => `${a.name} alternative`),
     "Twitter tool alternatives",
     "X growth tool comparison",
     "GrowX",
@@ -38,7 +36,7 @@ export const metadata = pageMetadata({
 const differences: { title: string; text: string }[] = [
   {
     title: "No X password, no X OAuth",
-    text: "GrowX works inside the x.com tab you are already signed in to. It never asks for your X password, and your queue, history and analytics stay in Chrome's storage on your computer.",
+    text: "GrowX works inside the x.com tab you are already signed in to. It never asks for your X password, and your queue, history and analytics stay in your browser's storage on your computer.",
   },
   {
     title: "AI that runs on your computer",
@@ -50,28 +48,29 @@ const differences: { title: string; text: string }[] = [
   },
   {
     title: byCard("Prepaid, no subscription", "Card or crypto, your choice"),
-    text: byCard("A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself, and every Premium feature can be tried free for 14 days first.", "A free plan forever, then Premium monthly, yearly or lifetime, by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews). Every Premium feature can be tried free for 14 days first."),
+    text: byCard(`A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself, and every Premium feature can be tried free for ${TRIAL_DAYS} days first.`, `A free plan forever, then Premium monthly, yearly or lifetime, by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews). Every Premium feature can be tried free for ${TRIAL_DAYS} days first.`),
   },
 ];
 
 const faqs = [
   {
     q: "Which X tools does GrowX replace?",
-    a: "GrowX covers scheduling posts and threads, AI writing, post analytics, an unfollower tracker, an AI Reply Assistant, cleanup and smart auto follow in one Chrome extension. Many people still keep a separate writing app and use GrowX for growth.",
+    a: `GrowX covers scheduling posts and threads, AI writing, post analytics, an unfollower tracker, an AI Reply Assistant, cleanup and smart auto follow in one ${EXTENSION_KIND}. Many people still keep a separate writing app and use GrowX for growth.`,
   },
   {
     q: "What does GrowX not do that web apps do?",
-    a: "Web apps post everything from their own servers. With GrowX, only single posts on Premium go out while your computer is off, sent by X's own scheduler. Threads, polls and the free plan need Chrome running at the scheduled time. GrowX is also built only for X and runs in desktop Chrome 116 or newer.",
+    a: `Web apps post everything from their own servers. With GrowX, only single posts on Premium go out while your computer is off, sent by X's own scheduler. Threads, polls and the free plan need your browser running at the scheduled time. GrowX is also built only for X. It needs ${SOFTWARE_REQUIREMENTS}, and it has no phone app.`,
   },
   {
     q: "Are these comparisons fair?",
-    a: "We say what each tool does well and only state facts our guides have checked. Where we are not sure, the table says Check, and each page links to the tool's own pricing page. Products change, so confirm details on each tool's own website.",
+    a: 'We make GrowX, so we show where every fact comes from. We say what each tool does well, and we read every fact about another tool on its own site, on the day shown on the page. Where a site does not say, the table shows "Not listed on" and the name of that site. Each page links to the tool\'s own pricing page. Products change, so confirm the details there before you buy.',
   },
 ];
 
 /** Hub for the "[tool] alternative" pages. */
 export default function AlternativesPage() {
   const yearly = getTier("PRO_YEARLY");
+  const edgeLine = edgePendingLine(["openAi", "xSchedule"]);
   const guides = ["typefully-vs-tweet-hunter", "best-twitter-growth-tools", "best-chrome-extensions-for-twitter", "twitter-analytics-tools"]
     .map((s) => getPost(s))
     .filter((p): p is NonNullable<typeof p> => !!p);
@@ -114,8 +113,8 @@ export default function AlternativesPage() {
         }
       >
         <p>
-          Fair, side-by-side comparisons of GrowX with popular X (Twitter) tools: what each one does well, where GrowX is different and who should pick
-          which.
+          Side-by-side comparisons of GrowX with popular X (Twitter) tools: what each one does well, where GrowX is different and who should pick
+          which. We make GrowX, so every fact about another tool comes from its own site.
         </p>
       </PageHero>
 
@@ -152,9 +151,10 @@ export default function AlternativesPage() {
             <div>
               <h2 className="dd-h2">What makes GrowX different</h2>
               <p className="mt-4 leading-relaxed text-text-2">
-                Most X tools are web apps for writing and scheduling. GrowX is a Chrome extension that does the daily work of growing an account, with a
-                scheduler and an AI writer built in. Four differences come up in every comparison:
+                Most X tools are web apps for writing and scheduling. GrowX is a {BROWSERS} extension that does the daily work of growing an account,
+                with a scheduler and an AI writer built in. Four differences come up in every comparison:
               </p>
+              {edgeLine ? <p className="mt-3 text-sm text-text-2">{edgeLine}</p> : null}
             </div>
             <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
               {differences.map((d) => (
@@ -178,7 +178,7 @@ export default function AlternativesPage() {
                   <RichText text="**Do you post to several networks?** GrowX is built only for X. Tools that cover several networks fit people who publish the same ideas everywhere." />
                 </li>
                 <li>
-                  <RichText text="**Must posts go out while your computer is off?** Web apps that post from their servers can. GrowX Premium can too for single posts, which X's own scheduler sends. Threads, polls and the free plan need Chrome running at the time." />
+                  <RichText text="**Must posts go out while your computer is off?** Web apps that post from their servers can. GrowX Premium can too for single posts, which X's own scheduler sends. Threads, polls and the free plan need your browser running at the time." />
                 </li>
                 <li>
                   <RichText
@@ -187,8 +187,12 @@ export default function AlternativesPage() {
                 </li>
               </ol>
               <p>
-                No tool can promise zero risk on X. GrowX slows down by itself after any warning from X and stops completely if your account needs attention.
-                Start with the free Slow pace.
+                No tool can promise zero risk on X, and X does not allow automated following. Read{" "}
+                <Link href="/features/twitter-auto-follow#does-x-allow-auto-follow" className="text-link">
+                  what X allows
+                </Link>{" "}
+                before you turn on auto follow in any tool. GrowX slows down by itself after any warning from X and stops completely if your account needs
+                attention. Start with the free Slow pace.
               </p>
             </div>
           </section>

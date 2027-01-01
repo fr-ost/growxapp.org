@@ -398,7 +398,7 @@ export const round6Posts: Post[] = [
         blocks: [
           p("Most web-based follow tools worked the same way. You signed in with X and pressed Authorize app, which let the tool act for you through the API. The tool's servers then followed and unfollowed accounts on your behalf. When X removed the follow endpoint from a plan, every tool on that plan lost the ability to follow, whatever its own website still said."),
           p("Price mattered too. Under pay-per-use every request costs money; X's October 2025 pilot priced creating a user interaction at $0.015 per request. Some tools dropped X entirely. The automation platform Make [discontinued its X integration](https://help.make.com/x-formerly-twitter-app-integration-discontinued) in 2025 \"due to X's API policy requirements and pricing\", and the scheduler HeyOrca [removed X on 6 April 2026](https://help.heyorca.com/en/articles/13863296-x-formerly-twitter-integration-discontinuation) after it \"saw a steep price increase\". Neither was a follow tool, but both show how API costs pushed tools away from X."),
-          p("The April announcement covers self-serve tiers only and does not mention Enterprise. Circleboom, for example, calls itself an Official X Enterprise Developer and still listed auto follow on its paid plans when we checked on 20 December 2026. Our [Circleboom pricing guide](/blog/circleboom-pricing) has the details."),
+          p(`The April announcement covers self-serve tiers only and does not mention Enterprise. Circleboom, for example, calls itself an Official X Enterprise Developer and still listed auto follow on its paid plans when we checked on ${CB_CHECKED}. Our [Circleboom pricing guide](/blog/circleboom-pricing) has the details.`),
           p("We found no announcement from a named follow tool saying it removed auto follow because of these changes, so we don't name any here. If a tool you used stopped following people in 2025 or 2026, the API changes above are the likely reason. Ask the tool to be sure."),
         ],
       },
@@ -445,7 +445,7 @@ export const round6Posts: Post[] = [
             "**Build a list first.** Collect names for a week, then choose. See [how to build a Twitter follow list](/blog/how-to-build-a-twitter-follow-list).",
             "**Tidy up slowly.** Look every few weeks at who never followed back, and unfollow a few at a time.",
           ),
-          p("If you still want help with the clicking, GrowX's [smart auto follow](/features/twitter-auto-follow) works in your own signed-in x.com tab, without the X API. Its page explains the pace, the limits and the risks. GrowX is independent and not affiliated with X Corp."),
+          p("If you still want help with the clicking, GrowX, which we make, has a [smart auto follow](/features/twitter-auto-follow) that works in your own signed-in x.com tab, without the X API. Its page explains the pace, the limits and the risks. GrowX is independent and not affiliated with X Corp."),
         ],
       },
     ],

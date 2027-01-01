@@ -2,7 +2,8 @@ import { TRIAL_DAYS, formatUsd, getTier } from "@/config/pricing";
 import { CURRENT_VERSION } from "@/content/releases";
 import { byCard } from "@/config/payment-copy";
 import { PAYOUT_NETWORKS, REFERRAL, commissionCents } from "@/config/referrals";
-import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, BROWSERS, BROWSER_SUPPORT_ANSWER, GROWX_SAFE_ANSWER, INSTALL_FROM, OFFLINE_POSTS_ANSWER, PRICES, SLOT_FACTS, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
+import { site } from "@/config/site";
+import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, BROWSERS, BROWSER_SUPPORT_ANSWER, CWS_URL, EDGE_STORE_URL, GROWX_SAFE_ANSWER, HAS_EDGE, INSTALL_FROM, OFFLINE_POSTS_ANSWER, PRICES, SLOT_FACTS, STORE_NAME, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
 
 /**
  * The /faq page: every common question in one place, grouped by topic. Answers are plain text (they are also
@@ -60,6 +61,10 @@ export const faqGroups: FaqGroup[] = [
         q: "Is GrowX made by X or Twitter?",
         a: "No. GrowX is an independent product built by Shahriar Ahmed. It is not affiliated with or endorsed by X Corp.",
         more: { href: "/about", label: "About GrowX" },
+      },
+      {
+        q: "Is this the same GrowX as other apps with that name?",
+        a: `No. ${site.disambiguation} Other products use the name too, and one of them is also a Chrome extension for X. This one is listed as "${STORE_NAME}" on the [Chrome Web Store](${CWS_URL})${HAS_EDGE ? ` and on [Microsoft Edge Add-ons](${EDGE_STORE_URL})` : ""}.`,
       },
     ],
   },

@@ -1001,7 +1001,7 @@ export const round5Posts: Post[] = [
         id: "growx",
         heading: "GrowX Analytics: what it measures",
         blocks: [
-          p(`GrowX is a ${BROWSERS} extension for X with analytics built in next to its scheduler and growth tools. It reads your numbers through an **x.com tab that is already open**, one small step per minute at most, refreshes your post analytics every 3 hours while x.com is open, and keeps everything in your browser's storage on your computer.`),
+          p(`GrowX, which we make, is a ${BROWSERS} extension for X with analytics built in next to its scheduler and growth tools. It reads your numbers through an **x.com tab that is already open**, one small step per minute at most, refreshes your post analytics every 3 hours while x.com is open, and keeps everything in your browser's storage on your computer.`),
           ul(
             "**Who followed back** and the **Growth Score**: which follows turned into followers and how fast, and one score from 0 to 100 from six parts of your own numbers, with an AI Growth Coach.",
             "**Post analytics**: views, likes, reposts, replies, bookmarks and engagement rate for your recent posts. The free plan covers your latest 30 posts.",

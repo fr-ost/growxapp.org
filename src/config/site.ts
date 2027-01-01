@@ -55,6 +55,8 @@ export const site = {
     x: "@growx_app" as string,
     /** The Product Hunt listing behind the badge on /featured (src/data/badges.ts). */
     productHunt: "https://www.producthunt.com/products/growx-smarter-audience-growth-on-x" as string,
+    /** The GoodFirms listing, as given by the owner on 1 January 2027 (the site refuses automatic readers). */
+    goodFirms: "https://www.goodfirms.co/software/growx" as string,
     /** TODO: the G2 listing URL once it exists. */
     g2: "" as string,
     /** TODO: the Capterra listing URL once it exists. */
@@ -72,6 +74,7 @@ export const site = {
   profileLabels: {
     x: "X",
     productHunt: "Product Hunt",
+    goodFirms: "GoodFirms",
     g2: "G2",
     capterra: "Capterra",
     alternativeTo: "AlternativeTo",
