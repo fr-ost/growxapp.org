@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { TierBadge } from "@/components/feature-lists";
 import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
 import { TrialTicket } from "@/components/conversion/trial-ticket";
-import { IconCheck, IconSend } from "@/components/icons";
+import { IconSend } from "@/components/icons";
+import { PlanComparison } from "@/components/plan-comparison";
 import { PricingCards } from "@/components/pricing-cards";
 import { JsonLd, breadcrumbLd, faqLd, softwareLdFor, webPageLd } from "@/components/json-ld";
 import { LastUpdated, dateModifiedFor } from "@/components/last-updated";
@@ -23,6 +23,9 @@ const yearly = getTier("PRO_YEARLY");
 const lifetime = getTier("PRO_LIFETIME");
 /** 12 Monthly payments vs one Yearly payment, from the configured prices (tests/pricing-savings.test.ts). */
 const save = yearlySavings();
+
+/** Free vs Premium: only what the table shows, because all of it also travels in the page's hydration data. */
+const comparison = featureGroups.map((g) => ({ id: g.id, title: g.title, features: g.features }));
 
 export const metadata = pageMetadata({
   title: "GrowX Pricing: Free Plan, Premium & 14-Day Trial",
@@ -154,52 +157,7 @@ export default function PricingPage() {
       <Section>
         <Container>
           <SectionHeading title="Free vs Premium">Premium includes everything in Free.</SectionHeading>
-          <table className="vs-table mt-10 rounded-3xl border border-hairline-strong">
-            <caption className="sr-only">Free and Premium feature comparison</caption>
-            <thead className="max-sm:sr-only lg:sticky lg:top-16 lg:z-10">
-              <tr>
-                <th scope="col" className="rounded-tl-3xl bg-white">Feature</th>
-                <th scope="col" className="hidden w-32 bg-white text-center sm:table-cell">Free</th>
-                <th scope="col" className="hidden w-32 rounded-tr-3xl text-center sm:table-cell">Premium</th>
-              </tr>
-            </thead>
-            {featureGroups.map((g) => (
-              <tbody key={g.id} className="last:[&>tr:last-child>*:first-child]:rounded-bl-3xl last:[&>tr:last-child>*:last-child]:rounded-br-3xl">
-                <tr>
-                  <th colSpan={3} scope="colgroup" className="border-t border-hairline-strong pb-3 pt-9 text-xl">
-                    {g.title}
-                  </th>
-                </tr>
-                {g.features.map((f) => (
-                  <tr key={f.id}>
-                    <th scope="row">
-                      <span className="flex flex-wrap items-center gap-2">
-                        {f.title} <span className="sm:hidden"><TierBadge tier={f.tier} /></span>
-                      </span>
-                      <span className="mt-1 block max-w-[72ch] text-sm font-normal leading-relaxed text-text-2">{f.description}</span>
-                    </th>
-                    <td className="hidden text-center sm:table-cell">
-                      {f.tier === "free" ? (
-                        <>
-                          <IconCheck size={20} className="mx-auto text-text-2" />
-                          <span className="sr-only">Included</span>
-                        </>
-                      ) : (
-                        <>
-                          <span aria-hidden="true" className="text-muted">-</span>
-                          <span className="sr-only">Not included</span>
-                        </>
-                      )}
-                    </td>
-                    <td className="hidden text-center sm:table-cell">
-                      <IconCheck size={20} className="mx-auto text-accent" />
-                      <span className="sr-only">Included</span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            ))}
-          </table>
+          <PlanComparison groups={comparison} />
         </Container>
       </Section>
 

@@ -1,9 +1,9 @@
-import { IconCheck, IconStar } from "@/components/icons";
 import { Screenshot } from "@/components/marketing/screenshot";
+import { TierBadge } from "@/components/tier-badge";
 import { IntentLink } from "@/components/ui/intent-link";
-import { Badge, Container, farHeight } from "@/components/ui/primitives";
+import { Container, farHeight } from "@/components/ui/primitives";
 import { StickyColumn } from "@/components/ui/sticky-column";
-import { featureGroups, type Feature, type FeatureGroup } from "@/config/features";
+import { featureGroups, type FeatureGroup } from "@/config/features";
 import { featureMenu } from "@/config/nav";
 
 /** GrowX at the job each group is about (demo data). */
@@ -17,18 +17,6 @@ const pictures: Record<FeatureGroup["id"], { src: string; alt: string }> = {
   tools: { src: "/screens/tools-280.webp", alt: "The GrowX All Tools page: List follow, Audience exporter and Account Health tiles with their plan badges" },
   more: { src: "/screens/overview-280.webp", alt: "The GrowX dashboard with today's follows, the Growth Score and the next posts" },
 };
-
-export function TierBadge({ tier }: { tier: Feature["tier"] }) {
-  return tier === "free" ? (
-    <Badge tone="ok">
-      <IconCheck size={12} /> Free
-    </Badge>
-  ) : (
-    <Badge tone="accent">
-      <IconStar size={12} /> Premium
-    </Badge>
-  );
-}
 
 /** What each feature page is called in the menu: the link to it says the same. */
 const pageName = new Map(featureMenu.flatMap((m) => m.items.map((i) => [i.slug as string, i.label])));
