@@ -510,7 +510,7 @@ export const featurePages: FeaturePage[] = [
           `GrowX AI writes a post in the language of your topic, and a reply in the language of the post you answer. If you always want the same language, pick it in **Settings > AI writer** or in the language menu on the Write page. There are ${AI_LANGUAGE_COUNT} to choose from, and GrowX AI aims for the way people really talk in each of them.`,
           `The two engines differ here. OpenAI writes all of them. The on-device model writes ${languageNames(ON_DEVICE_AI_LANGUAGES)} itself. For other languages Chrome's own translator turns the text into English and the answer back, also on your computer, after one download per language. OpenAI sounds more natural there, and when Chrome has no translator for a language, GrowX tells you and suggests OpenAI.`,
           `The ${AI_LANGUAGE_COUNT} languages are ${languageNames(AI_LANGUAGES.map((l) => l.english))}.`,
-          `The 52 free templates come in ${TEMPLATE_LANGUAGE_COUNT} of these languages, and the GrowX dashboard itself is available in [${APP_LANGUAGE_COUNT} languages](/whats-new#languages).`,
+          `The 52 free templates come in ${TEMPLATE_LANGUAGE_COUNT} of these languages, and the GrowX dashboard itself is available in [${APP_LANGUAGE_COUNT} languages](/whats-new#languages). Our guide on [growing on X in your own language](/blog/grow-on-twitter-in-your-language) helps you choose which one to post in.`,
         ],
       },
       {
@@ -913,7 +913,7 @@ export const featurePages: FeaturePage[] = [
       {
         heading: "Twitter unfollow tracker vs. checking by hand",
         paragraphs: [
-          "A Twitter unfollow tracker, free on the GrowX plan for the last 7 days, replaces a chore. Without one, finding unfollowers means scrolling your follower list and trying to remember who used to be there, which stops working after a few hundred followers. Many web-based unfollower apps ask you to connect your X account through an app login. GrowX keeps the comparison in your own browser, inside your signed-in x.com session, and never asks for your X password.",
+          "A Twitter unfollow tracker, free on the GrowX plan for the last 7 days, replaces a chore. Without one, finding unfollowers means scrolling your follower list and trying to remember who used to be there, which stops working after a few hundred followers. Many web-based unfollower apps ask you to connect your X account through an app login. GrowX keeps the comparison in your own browser, inside your signed-in x.com session, and never asks for your X password. If a web app suits you better, our list of [Circleboom alternatives](/blog/circleboom-alternatives) shows which tools track unfollowers and what they cost.",
           "If you want to act on the result, the [unfollow tool](/features/twitter-unfollow-tool) scans everyone you follow and finds accounts that do not follow you back or have gone inactive, so you can clean up at a careful pace. For every way to check, read [how to see who unfollowed you on X](/blog/who-unfollowed-me-on-twitter).",
         ],
       },
@@ -1087,6 +1087,7 @@ export const featurePages: FeaturePage[] = [
         paragraphs: [
           "Unfollowing by hand means opening your following list, checking each profile and trying to remember who followed you back. It is slow, and it is easy to unfollow someone you meant to keep. A scan shows the whole picture at once, and the review step means GrowX only unfollows the accounts you selected, nothing more.",
           "As an X unfollower Chrome extension, GrowX keeps the work in your own browser. It uses the x.com session you are already signed in to, never asks for your X password and does not post, like or send DMs while cleaning up. To see who unfollowed you rather than who you follow, use the [unfollower tracker](/features/twitter-unfollower-tracker).",
+          "Would you rather use a web app, for example on a phone? Circleboom and others do this job too. Our list of [Circleboom alternatives](/blog/circleboom-alternatives) compares their prices and limits.",
         ],
       },
     ],

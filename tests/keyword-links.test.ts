@@ -1,16 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { KEYWORD_LINKS, addKeywordLinks } from "@/content/keyword-links";
-import { getPost, posts } from "@/content/posts";
-import { getLanding } from "@/content/landing";
-import { toolNav } from "@/config/nav";
+import { KEYWORD_LINKS, addKeywordLinks, isLivePage as exists } from "@/content/keyword-links";
+import { posts } from "@/content/posts";
 
-const exists = (href: string) =>
-  href.startsWith("/blog/") ? !!getPost(href.slice(6)) : href.startsWith("/features/") ? !!getLanding(href.slice(10)) : toolNav.some((t) => t.href === href);
 const count = (text: string, href: string) => text.split(`](${href})`).length - 1;
 
 describe("keyword links in posts (keyword map, Task 5)", () => {
   it("every target is a live page", () => {
-    for (const t of KEYWORD_LINKS) expect(exists(t.href) || t.href === "/blog/how-to-grow-on-x", t.href).toBe(true);
+    for (const t of KEYWORD_LINKS) expect(exists(t.href), t.href).toBe(true);
+    for (const gone of ["/blog/no-such-post", "/features/no-such-page", "/alternatives/no-such-tool", "/tools/no-such-tool"]) expect(exists(gone), gone).toBe(false);
   });
 
   it.each(posts.map((p) => [p.slug, p] as const))("%s: one link per target, never to itself, headings untouched", (slug, post) => {

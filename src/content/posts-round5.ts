@@ -41,7 +41,7 @@ export const round5Posts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-11-29",
-    linksModified: "2026-12-25",
+    linksModified: "2027-01-01",
     readMinutes: 12,
     related: ["how-to-grow-on-x", "first-1000-followers-on-x", "twitter-growth-plan"],
     sections: [
@@ -66,7 +66,7 @@ export const round5Posts: Post[] = [
             "**4. Put your topic in your display name, if it fits naturally.** A few words such as \"Sam | SaaS marketing\" tell readers what you do before they open your profile and can help people find you in X's search.",
             "**5. Make the header and the link do a job.** Use the header to repeat your promise or show your work, and link to the one place you want new readers to go next, such as a newsletter or a portfolio.",
           ),
-          p("Then test it. Ask a friend to look at your profile for five seconds and say what you post about. If they can't answer, rewrite the bio before you try anything else, because every other tactic here sends people to this page."),
+          p("Then test it. Ask a friend to look at your profile for five seconds and say what you post about. If they can't answer, rewrite the bio before you try anything else, because every other tactic here sends people to this page. A blue check is no shortcut: our guide on [how to get verified on Twitter](/blog/how-to-get-verified-on-twitter) explains what it does and doesn't do."),
         ],
       },
       {
@@ -75,7 +75,7 @@ export const round5Posts: Post[] = [
         blocks: [
           p("People follow for what they expect next, not for what they just read. These tactics make that expectation clear and worth having."),
           ul(
-            "**6. Pick a niche and two or three content pillars.** A visitor who sees ten posts on ten topics can't tell what following you means. Our method for [finding your niche](/blog/how-to-find-your-niche-on-twitter) takes an afternoon.",
+            "**6. Pick a niche and two or three content pillars.** A visitor who sees ten posts on ten topics can't tell what following you means. Our method for [finding your niche](/blog/how-to-find-your-niche-on-twitter) takes an afternoon. If English isn't your first language, [posting in your own language](/blog/grow-on-twitter-in-your-language) can be part of it.",
             "**7. Spend most of your writing time on the first line.** In a busy feed, the opening line decides whether anyone reads the rest. Our [Twitter hooks guide](/blog/twitter-hooks) has 40 fill-in formulas.",
             "**8. Post at a pace you can keep for months.** One good post a day that you can sustain beats five a day for a week followed by silence. See [how often to post](/blog/how-often-to-post-on-twitter), and plan the week with a simple [Twitter content calendar](/blog/twitter-content-calendar).",
             "**9. Post when your own followers are online.** Generic best-time charts average other people's audiences. Test your own hours, as described in [best time to post](/blog/best-time-to-post-on-twitter).",
@@ -585,7 +585,7 @@ export const round5Posts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-28",
-    linksModified: "2026-12-25",
+    linksModified: "2027-01-01",
     readMinutes: 8,
     related: ["best-twitter-growth-tools", "twitter-analytics-tools", "typefully-vs-tweet-hunter"],
     sections: [
@@ -595,7 +595,7 @@ export const round5Posts: Post[] = [
         blocks: [
           p("We make GrowX. This list includes it, and we explain the trade-offs. The **best Chrome extensions for Twitter (X)** are one per job: a growth tool for following, scheduling and analytics (GrowX is ours) and, only if you need them, a writing helper or a feed-control tool. Before you install any of them, check its permissions, its developer and where it stores your data."),
           p("Many \"best extensions\" lists are a set of names that go out of date quickly: tools change owners, change features or stop supporting X. So this guide is organised by **job** instead. For each job it explains what a good extension does, what to watch out for and what X already does on its own."),
-          p("Because we build **GrowX**, it comes first and is the only product we describe in detail. For the other jobs we describe the kind of tool to look for rather than naming products, because we can't keep other companies' features and prices accurate. Check each extension's Chrome Web Store page for what it does today."),
+          p("Because we build **GrowX**, it comes first and is the only product we describe in detail. For the other jobs we describe the kind of tool to look for rather than naming products. If you want names and prices, our list of [Circleboom alternatives](/blog/circleboom-alternatives) compares GrowX with six other X tools, checked on each tool's own site. Check each extension's Chrome Web Store page for what it does today."),
         ],
       },
       {
@@ -770,7 +770,7 @@ export const round5Posts: Post[] = [
         blocks: [
           ul(
             "**Days 1-2: profile.** Rewrite your bio so a stranger knows what you post and who it is for, pin your best post or a short \"start here\" post, and check your photo and header. Use [bio ideas](/blog/twitter-bio-ideas) and [pinned tweet ideas](/blog/pinned-tweet-ideas).",
-            "**Day 3: content pillars.** Choose two or three topics you will post about all month. If you aren't sure, work through [how to find your niche](/blog/how-to-find-your-niche-on-twitter).",
+            "**Day 3: content pillars.** Choose two or three topics you will post about all month. If you aren't sure, work through [how to find your niche](/blog/how-to-find-your-niche-on-twitter). Decide on a [main language](/blog/grow-on-twitter-in-your-language) too, if you speak more than one.",
             "**Day 4: idea bank.** Write down 20 post ideas across your pillars. [Tweet ideas](/blog/tweet-ideas) and the [52 tweet templates](/tools/tweet-templates) help.",
             "**Days 5-7: start the rhythm.** Post once or twice a day and reply to 10 posts a day from accounts in your niche. Write tomorrow's posts today, so you never post in a rush.",
           ),
@@ -850,7 +850,7 @@ export const round5Posts: Post[] = [
         heading: "If your numbers are flat after two weeks",
         blocks: [
           ul(
-            "**Few views**: the problem is distribution. Reply more and earlier, check your posting times and sharpen your first lines.",
+            "**Few views**: the problem is distribution. Reply more and earlier, check your posting times and sharpen your first lines. Our guide on [how to get more views on Twitter](/blog/how-to-get-more-views-on-twitter) goes through the causes.",
             "**Views but few follows**: usually the profile, or a niche that isn't clear. Make your bio and pinned post say what people get by following.",
             "**Follows but many unfollows**: your posts may not match what new followers expected, or you are following people outside your niche. Check [who unfollowed you](/blog/who-unfollowed-me-on-twitter) and after which posts.",
             "**Few replies**: ask more questions, take clearer positions and answer every reply you do get.",

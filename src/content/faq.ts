@@ -123,7 +123,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Can I use GrowX with more than one X account?",
-        a: `Yes. ${SLOT_FACTS.short} ${SLOT_FACTS.swap} On Premium, each X account gets its own workspace with its own settings, queue and history.`,
+        a: `Yes. ${SLOT_FACTS.short} ${SLOT_FACTS.swap} On Premium, each X account gets its own workspace with its own settings, queue and history. The page on [managing multiple X accounts](/features/manage-multiple-x-accounts) explains how to switch.`,
       },
       {
         q: "On how many devices can I use GrowX?",

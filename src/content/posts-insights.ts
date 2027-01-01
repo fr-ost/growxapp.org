@@ -214,7 +214,7 @@ export const insightPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-11-28",
-    linksModified: "2026-12-25",
+    linksModified: "2027-01-01",
     readMinutes: 6,
     related: ["how-to-increase-twitter-engagement", "who-unfollowed-me-on-twitter", "how-to-get-more-followers-on-twitter"],
     sections: [
@@ -278,7 +278,7 @@ export const insightPosts: Post[] = [
         blocks: [
           p("Most analytics errors come from reading too much into too little data, or from measuring the wrong thing."),
           ul(
-            "**Chasing views alone.** Reach without interactions or new followers is mostly people scrolling past.",
+            "**Chasing views alone.** Reach without interactions or new followers is mostly people scrolling past. Learn [how to get more views on Twitter](/blog/how-to-get-more-views-on-twitter), but judge a post by what people did after they saw it.",
             "**Overreacting to one viral post.** A single outlier tells you little. Patterns that repeat across several posts are what you can act on.",
             "**Changing everything at once.** If you change topic, format and timing in the same week, you cannot tell which change helped.",
             "**Ignoring replies.** Replies are conversations waiting for an answer, and answering them is part of how a post performs.",

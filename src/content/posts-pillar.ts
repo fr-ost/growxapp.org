@@ -39,7 +39,7 @@ export const pillarPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-28",
-    linksModified: "2026-12-25",
+    linksModified: "2027-01-01",
     readMinutes: 11,
     related: ["twitter-growth-plan", "how-to-get-more-followers-on-twitter", "mass-follow-twitter-limits"],
     sections: [
@@ -63,6 +63,7 @@ export const pillarPosts: Post[] = [
             "**Bio:** who you help, what you post and one line of proof. \"Baker for 12 years. Simple sourdough fixes for busy home bakers.\" (also made up) says far more than a list of hobbies. Our [Twitter bio ideas](/blog/twitter-bio-ideas) help you fit yours into 160 characters.",
             "**Pinned post:** a short \"start here\" post or your best thread, so visitors see what they get by following you.",
             "**Header and link:** use the header to repeat your promise or show your work, and link to the one place you want new readers to go next.",
+            "**Blue check:** optional. It comes with a paid X subscription and does not fix an unclear profile. Read [how to get verified on Twitter](/blog/how-to-get-verified-on-twitter) before you pay for it.",
           ),
           p("Then test it: show your profile to a friend for five seconds and ask what you post about. If they can't say, rewrite your bio. The free [X profile checker](/tools/x-profile-checker) also scores your profile from six quick answers and lists fixes, biggest first."),
         ],
@@ -78,7 +79,7 @@ export const pillarPosts: Post[] = [
             "**Check that people care.** Find 10 to 20 active accounts that already post about your topic. If there are none, the niche may be too narrow; if it is crowded, aim at one audience, such as beginners.",
             "**Write 20 post ideas before you commit.** If the list comes easily, you have found your niche. If you are stuck at five, try a different angle.",
           ),
-          p("Your niche can change later, but start narrow. It is easier to widen a clear account than to fix a confusing one. Our guide on [how to find your niche on Twitter](/blog/how-to-find-your-niche-on-twitter) goes through it step by step."),
+          p("Your niche can change later, but start narrow. It is easier to widen a clear account than to fix a confusing one. Our guide on [how to find your niche on Twitter](/blog/how-to-find-your-niche-on-twitter) goes through it step by step. You don't have to post in English either: see how to [grow on X in your own language](/blog/grow-on-twitter-in-your-language)."),
         ],
       },
       {
@@ -93,7 +94,7 @@ export const pillarPosts: Post[] = [
             "**Post when your followers are online.** Generic best-time charts average other people's audiences. Try different hours for two weeks and compare your own results.",
             "**Write in batches.** Write several posts in one sitting and schedule them, so a busy day doesn't break your rhythm.",
           ),
-          p("Don't chase every trend. A post that takes off outside your niche can bring followers who leave as soon as you go back to your topic. Steady posts on one subject build an audience that stays."),
+          p("Don't chase every trend, and don't build your plan on [going viral on Twitter](/blog/how-to-go-viral-on-twitter). A post that takes off outside your niche can bring followers who leave as soon as you go back to your topic. Steady posts on one subject build an audience that stays."),
         ],
       },
       {
@@ -139,7 +140,7 @@ export const pillarPosts: Post[] = [
             "**Which posts brought followers.** Note your follower count before a post and a day later. Some posts collect likes from people who already follow you and bring in nobody new.",
             "**Follow-backs.** If you follow people, check how many followed back and where you found them, so you can find more of the right ones.",
           ),
-          p("Then change one thing for the next week. If you change topic, format and timing at once, you can't tell which change helped."),
+          p("Then change one thing for the next week. If you change topic, format and timing at once, you can't tell which change helped. If few people see your posts at all, start with our guide on [how to get more views on Twitter](/blog/how-to-get-more-views-on-twitter)."),
           p("GrowX gives you [X analytics free](/features/twitter-analytics) for your latest 30 posts: views, likes, reposts, replies, bookmarks and engagement rate, refreshed every three hours while x.com is open. The free plan also shows who followed you back, a Growth Score from 0 to 100 with next steps from the AI Growth Coach, and a daily [Twitter follower tracker](/features/twitter-follower-tracker) with 7 days of history."),
         ],
       },
@@ -173,7 +174,7 @@ export const pillarPosts: Post[] = [
             ["Friday", "Review the week: followers gained and lost, your best and weakest posts and your follow-backs. Choose one change for next week.", "20 minutes"],
             ["Sunday", "Unfollow a few accounts that never followed back, add new ideas to your list and check that your bio and pinned post still fit.", "10 minutes"],
           ),
-          p("Run the same plan for four weeks before you judge it. Set goals you control, such as \"two posts and ten replies a day\", rather than a follower number, which depends on other people. If you want every day mapped out, our [30-day Twitter growth plan](/blog/twitter-growth-plan) turns these steps into a full month of tasks."),
+          p("Run the same plan for four weeks before you judge it. Set goals you control, such as \"two posts and ten replies a day\", rather than a follower number, which depends on other people. If you want every day mapped out, our [30-day Twitter growth plan](/blog/twitter-growth-plan) turns these steps into a full month of tasks. The [use cases](/use-cases) show the same steps for a new account, for crypto and for creators and founders."),
         ],
       },
       {

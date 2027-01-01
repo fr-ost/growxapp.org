@@ -99,7 +99,8 @@ export default function HowItWorksPage() {
             Want the details? Read{" "}
             <Link href="/features/twitter-auto-follow" className="text-link">how GrowX auto follow works</Link>,{" "}
             <Link href="/blog/how-to-schedule-tweets" className="text-link">how to schedule tweets</Link> or see every{" "}
-            <Link href="/features" className="text-link">feature</Link>.
+            <Link href="/features" className="text-link">feature</Link>. For settings that fit a new account, crypto, or creators and founders,
+            open the <Link href="/use-cases" className="text-link">use cases</Link>.
           </p>
         </Container>
       </Section>

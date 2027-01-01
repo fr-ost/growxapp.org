@@ -224,7 +224,7 @@ export const profilePosts: Post[] = [
         blocks: [
           p("A **Twitter shadowban** is the sense that X is hiding your account or your posts without telling you. You keep posting and everything looks normal on your screen, but views drop, replies dry up and friends say they cannot find you in search. Searches for **am I shadowbanned on X** usually start right there."),
           p("X's rules talk about limiting visibility or reach rather than about shadowbans, and it has described limiting the visibility of some posts and accounts as part of how it enforces its rules: leaving accounts out of search suggestions, excluding posts from search results, ranking replies lower in a conversation and showing posts to fewer people. These measures are sometimes called **visibility filtering**. So in everyday use, a shadowban is a catch-all name for several real mechanisms that X can apply without always sending a notice."),
-          p("Keep one more thing in mind before you worry: reach on X also moves for ordinary reasons. A weaker week of posts, a change of topic, a holiday or a shift in what the timeline favours can all cut your views. Treat \"shadowban\" as a theory to test, not as the first explanation."),
+          p("Keep one more thing in mind before you worry: reach on X also moves for ordinary reasons. A weaker week of posts, a change of topic, a holiday or a shift in what the timeline favours can all cut your views; our guide on [how to get more views on Twitter](/blog/how-to-get-more-views-on-twitter) covers what moves them. Treat \"shadowban\" as a theory to test, not as the first explanation."),
         ],
       },
       {

@@ -104,6 +104,17 @@ export default function PricingPage() {
                   </span>
                 </p>
               )}
+              <p className="mt-3">
+                Comparing prices? See our{" "}
+                <Link href="/alternatives/circleboom" className="text-link">
+                  GrowX vs Circleboom comparison
+                </Link>{" "}
+                and{" "}
+                <Link href="/blog/circleboom-pricing" className="text-link">
+                  what every Circleboom plan costs
+                </Link>
+                .
+              </p>
             </div>
           </div>
         </Container>

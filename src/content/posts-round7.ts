@@ -27,6 +27,7 @@ export const round7Posts: Post[] = [
     keywords: ["Twitter growth hacks", "Twitter growth hack", "growth hacking Twitter", "Twitter growth hacking", "X growth hacks", "GrowX"],
     datePublished: DATE,
     dateModified: DATE,
+    linksModified: "2027-01-01",
     readMinutes: 8,
     related: ["how-to-grow-on-x", "how-to-get-more-followers-on-twitter", "why-twitter-auto-follow-tools-broke"],
     takeaways: [
@@ -77,7 +78,7 @@ export const round7Posts: Post[] = [
             "**Mass DMs with a link.** Bulk DMs are on the same list of banned activities. The guidelines even count an automatic welcome message to a new follower as unsolicited contact. If you still want to send one, read [how to do it without looking like spam](/blog/auto-dm-new-followers-twitter), and the risk, first.",
             "**\"Follow, repost and tag three friends\" giveaways.** The guidelines warn that asking for follows or reposts to enter can be seen as engagement manipulation. You also collect prize hunters, and many of them leave when the prize is gone.",
             "**Jumping on trends that aren't yours.** Posting to trending topics just to be seen is listed as trend manipulation. One or two tags that fit your post are fine. Our [Twitter hashtags guide](/blog/twitter-hashtags-guide) shows where the line is.",
-            "**The same post from several accounts.** Identical content across accounts is on X's banned list as well. If you run two accounts, give each one its own job and its own words.",
+            "**The same post from several accounts.** Identical content across accounts is on X's banned list as well. If you [manage multiple X accounts](/features/manage-multiple-x-accounts), give each one its own job and its own words.",
             "**Copying viral posts.** The likes belong to an idea that isn't yours. When someone asks a question, you have no answer, and people who know the original will say so in the replies. Copy the structure, never the text.",
           ),
         ],

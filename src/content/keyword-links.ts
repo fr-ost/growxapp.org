@@ -1,4 +1,7 @@
-import type { Block, Post } from "./posts";
+import { toolNav } from "@/config/nav";
+import { alternativePages } from "./alternatives";
+import { getLanding } from "./landing";
+import { getPost, type Block, type Post } from "./posts";
 
 /**
  * Keyword links for blog posts (docs/keyword-map.md, Task 5): the first natural mention of a mapped keyword in a post
@@ -19,6 +22,12 @@ export const KEYWORD_LINKS: readonly { href: string; phrases: readonly string[] 
   { href: "/blog/unfollow-inactive-accounts-twitter", phrases: ["inactive Twitter accounts I follow", "inactive accounts you follow", "find inactive accounts on X"] },
   { href: "/features/unfollow-inactive-twitter-accounts", phrases: ["unfollow inactive Twitter accounts", "unfollow inactive accounts"] },
   { href: "/features/twitter-unfollow-tool", phrases: ["Twitter unfollow tool", "X unfollow tool", "unfollow tool", "unfollow non-followers", "cleanup scan"] },
+  // Other tools: the list first, because its plural phrase is the more specific one
+  { href: "/blog/circleboom-alternatives", phrases: ["Circleboom alternatives"] },
+  { href: "/alternatives/circleboom", phrases: ["Circleboom alternative"] },
+  { href: "/blog/circleboom-pricing", phrases: ["Circleboom pricing"] },
+  { href: "/features/twitter-giveaway-picker", phrases: ["Twitter giveaway picker", "giveaway picker"] },
+  { href: "/features/export-twitter-followers", phrases: ["export Twitter followers", "export your followers"] },
   // Follow
   { href: "/features/twitter-auto-follow", phrases: ["Twitter auto follow extension", "X auto follow extension", "auto follow extension", "Twitter auto follow", "smart auto follow", "auto follow"] },
   { href: "/blog/mass-follow-twitter-limits", phrases: ["Twitter follow limit per day", "follow limit per day", "Twitter follow limit", "follow limits", "follow limit"] },
@@ -40,6 +49,15 @@ export const KEYWORD_LINKS: readonly { href: string; phrases: readonly string[] 
   { href: "/blog/how-to-get-more-followers-on-twitter", phrases: ["how to get more followers on Twitter", "get more followers on Twitter", "get more followers on X", "get more followers"] },
   { href: "/blog/best-time-to-post-on-twitter", phrases: ["best time to post on Twitter", "best time to tweet"] },
 ];
+
+/** Whether `href` is a page of this site today, so that a link never points at a page that isn't there. */
+export function isLivePage(href: string): boolean {
+  const [, folder, slug] = href.split("/");
+  if (folder === "blog") return !!getPost(slug);
+  if (folder === "features") return !!getLanding(slug);
+  if (folder === "alternatives") return alternativePages.some((a) => a.slug === slug);
+  return toolNav.some((t) => t.href === href);
+}
 
 /** Bold, code and links: no link may start inside one (src/components/rich-text.tsx cannot nest them). */
 const PROTECTED = /\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\)/g;

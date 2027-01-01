@@ -1111,7 +1111,7 @@ export const alternativePages: AlternativePage[] = [
       {
         heading: "Unfollow tracking and cleanup",
         paragraphs: [
-          "Fedica's tracker shows who unfollowed you, flags everyone who doesn't follow back and unfollows them in a click, with a dated history and a reason for each drop: an unfollow, a deactivated account or a suspension. Tracking starts when you connect your account and needs the Grow plan or higher.",
+          "Fedica's tracker shows who unfollowed you, flags everyone who doesn't follow back and unfollows them in a click, with a dated history and a reason for each drop: an unfollow, a deactivated account or a suspension. Tracking starts when you connect your account and needs the Grow plan or higher. To see which other tools show who left, read our list of [Circleboom alternatives](/blog/circleboom-alternatives).",
           "GrowX's [follower tracker](/features/twitter-follower-tracker) checks once a day who followed and who unfollowed you, free with 7 days of history, and Premium keeps the full history with one-click unfollow back. **Cleanup** scans your following for non-followers and inactive accounts and unfollows the ones you select at a careful pace, and Premium's [auto unfollow](/features/auto-unfollow-non-followers) removes GrowX's own follows that didn't follow back after 2, 5 or 7 days.",
         ],
       },
@@ -1238,7 +1238,7 @@ export const alternativePages: AlternativePage[] = [
       {
         heading: "Follower management vs. auto follow",
         paragraphs: [
-          "SocialDog's follower management tracks your follower data every day, shows new followers and lists accounts that don't follow back or are inactive, so you can follow or unfollow from the list. On the Free plan the daily limits are 25 follows and 100 unfollows, and SocialDog notes that X or its own safety limits can stop you earlier.",
+          "SocialDog's follower management tracks your follower data every day, shows new followers and lists accounts that don't follow back or are inactive, so you can follow or unfollow from the list. On the Free plan the daily limits are 25 follows and 100 unfollows, and SocialDog notes that X or its own safety limits can stop you earlier. Our list of [Circleboom alternatives](/blog/circleboom-alternatives) shows which tools follow for you and which leave it to you.",
           "GrowX does the following itself: it reads the newest followers of accounts in your niche, ranks them by a follow-back score and follows them one at a time with random delays, breaks and caps, about 100 a day free on the Slow pace. Its [follower tracker](/features/twitter-follower-tracker) and **Cleanup** cover the same daily record and non-follower lists, and Premium's [auto unfollow](/features/auto-unfollow-non-followers) tidies up GrowX's own follows.",
         ],
       },

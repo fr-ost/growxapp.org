@@ -136,6 +136,13 @@ export default function AlternativesPage() {
               </li>
             ))}
           </ul>
+          <p className="mt-8 max-w-[76ch] leading-relaxed text-text-2">
+            Not sure which one fits? Our list of{" "}
+            <Link href="/blog/circleboom-alternatives" className="text-link">
+              Circleboom alternatives
+            </Link>{" "}
+            puts GrowX and the six tools you can still sign up for in one table: free plan, cheapest plan and what each tool does for you.
+          </p>
         </Container>
       </Section>
 

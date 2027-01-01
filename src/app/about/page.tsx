@@ -61,7 +61,8 @@ export default function AboutPage() {
               mentions, clean up followers, delete old posts, export lists and pick giveaway winners, each going through the same safety
               engine. This website adds free accounts, a {TRIAL_DAYS}-day Premium trial and paid plans, while a useful free plan stays free. The
               full history is on <Link href="/whats-new" className="text-link">What&apos;s new</Link>, and you can see{" "}
-              <Link href="/featured" className="text-link">where GrowX has been featured</Link>.
+              <Link href="/featured" className="text-link">where GrowX has been featured</Link>. To see it at work for one kind of account, such
+              as a new one, pick from the <Link href="/use-cases" className="text-link">use cases</Link>.
             </p>
             <p>
               If you like GrowX and want to recommend it, the free <Link href="/earn" className="text-link">GrowX affiliate program</Link> pays you a

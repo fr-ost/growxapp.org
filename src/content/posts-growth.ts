@@ -418,7 +418,7 @@ export const growthPosts: Post[] = [
             "**Several networks.** GrowX only covers X. Typefully supports X and several other networks.",
             `**A library of viral posts.** GrowX has none. Tweet Hunter does, but it closes on ${TH.closes} and takes no new customers: see [what to use instead of Tweet Hunter](/alternatives/tweet-hunter). GrowX has 52 templates and, on Premium, an AI writer that works from your own niche.`,
           ),
-          p("Our [comparison pages](/alternatives) say what each of these tools does well and when to choose it instead of GrowX."),
+          p("Our [comparison pages](/alternatives) say what each of these tools does well and when to choose it instead of GrowX. The list of [Circleboom alternatives](/blog/circleboom-alternatives) puts seven tools side by side: free plan, cheapest plan and what each one does for you."),
         ],
       },
       {

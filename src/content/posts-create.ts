@@ -33,7 +33,7 @@ export const createPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-28",
-    linksModified: "2026-12-25",
+    linksModified: "2027-01-01",
     newer: ["xSchedule"],
     readMinutes: 7,
     related: ["best-time-to-post-on-twitter", "how-to-write-a-twitter-thread", "how-often-to-post-on-twitter"],
@@ -136,7 +136,7 @@ export const createPosts: Post[] = [
           ol(
             "Once a week, block an hour to write. Aim for one post per queue slot you plan to fill, plus one thread. A [Twitter content calendar](/blog/twitter-content-calendar) gives you a topic for each day.",
             "Read every draft aloud, cut filler and check that each post makes sense without extra context.",
-            "Add the posts to the queue, then use the calendar to pin anything time-sensitive to a specific day.",
+            "Add the posts to the queue, then use the calendar to pin anything time-sensitive to a specific day. If you write in a spreadsheet, you can [bulk schedule tweets from a CSV file](/features/bulk-schedule-tweets) instead.",
             "Leave room for live posts. Scheduled content keeps you consistent; reacting to your niche in real time is what makes you part of the conversation.",
             "At the end of the week, check which posts and which times did best, and adjust your slots.",
           ),

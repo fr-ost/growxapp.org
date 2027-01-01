@@ -3,9 +3,11 @@ import { Container } from "@/components/ui/primitives";
 
 /**
  * "Popular tools" above the footer on the home page: the owner pages of the main keywords in docs/keyword-map.md
- * (rows 1, 4, 6, 9, 12, 14, 16 and 19), each linked with its primary keyword as the anchor.
+ * (rows 1, 4, 6, 9, 12, 14, 16 and 19), each linked with its primary keyword as the anchor. The last four (rows 35, 32
+ * and 40, and the Tweet Hunter comparison) came on 1 January 2027: AI answers send people to the first two, and people
+ * who look for another tool need the last two.
  */
-const POPULAR: { href: string; label: string }[] = [
+export const POPULAR: { href: string; label: string }[] = [
   { href: "/features/twitter-unfollower-tracker", label: "Who unfollowed me on Twitter" },
   { href: "/features/twitter-unfollow-tool", label: "Twitter unfollow tool" },
   { href: "/features/mass-unfollow-twitter", label: "Mass unfollow on X" },
@@ -14,6 +16,10 @@ const POPULAR: { href: string; label: string }[] = [
   { href: "/features/twitter-follower-tracker", label: "Twitter follower tracker" },
   { href: "/features/twitter-reply-targets", label: "AI Twitter reply generator" },
   { href: "/features/twitter-post-scheduler", label: "Twitter scheduler extension" },
+  { href: "/features/twitter-giveaway-picker", label: "Twitter giveaway picker" },
+  { href: "/features/export-twitter-followers", label: "Export Twitter followers" },
+  { href: "/blog/circleboom-alternatives", label: "Circleboom alternatives" },
+  { href: "/alternatives/tweet-hunter", label: "Tweet Hunter alternative" },
 ];
 
 export function PopularTools() {

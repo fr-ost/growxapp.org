@@ -33,7 +33,7 @@ export const strategyPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-20",
-    linksModified: "2026-12-25",
+    linksModified: "2027-01-01",
     readMinutes: 7,
     related: ["how-to-increase-twitter-engagement", "twitter-reply-strategy", "best-time-to-post-on-twitter"],
     takeaways: [
@@ -115,6 +115,7 @@ export const strategyPosts: Post[] = [
             "**\"Hashtags boost reach.\"** One or two relevant tags can help people find a post about an event or community. Piling them on mostly makes a post harder to read.",
             "**\"Every dip means a shadowban.\"** Reach rises and falls with topics, timing and whatever else is happening on X. Look at several weeks of data before concluding something is wrong.",
             "**\"Links get zero reach.\"** Zero is an exaggeration: the published weights even give a predicted link click a small positive value. But the system also values time spent reading on X, and many creators see link posts reach fewer people. If it matters to you, test a link in the post against a link in a reply on your own account.",
+            "**\"You need a blue check to be seen.\"** The weights X published have no entry for a paid subscription. X does say that it looks at Premium when it puts replies in order. Our guide on [how to get verified on Twitter](/blog/how-to-get-verified-on-twitter) helps you decide whether it is worth paying for.",
             "**\"One report cancels out hundreds of likes.\"** X's own notes call this a misreading. The weights multiply each reader's predicted chance of acting, not the raw number of likes or reports a post has.",
           ),
         ],
@@ -139,7 +140,7 @@ export const strategyPosts: Post[] = [
         heading: "Measure instead of guessing",
         blocks: [
           p("Even with the code public, your own data is the most reliable guide you have, because the model's predictions depend on who your readers are and how they behave. Track a few numbers for each post: views, replies, reposts, likes, bookmarks and the **engagement rate**, which is engagements divided by views. Engagement rate adjusts for reach, so you can fairly compare a post seen by a few hundred people with one seen by thousands. The free [engagement rate calculator](/tools/twitter-engagement-rate-calculator) does the arithmetic."),
-          p("Look for patterns over weeks, not single posts. If questions keep earning more replies than links, or evening posts keep beating morning ones, that is a signal worth acting on. One viral post is a nice surprise, not a strategy."),
+          p("Look for patterns over weeks, not single posts. If questions keep earning more replies than links, or evening posts keep beating morning ones, that is a signal worth acting on. One viral post is a nice surprise, not a strategy: our guide on [how to go viral on Twitter](/blog/how-to-go-viral-on-twitter) says what you can and can't control. If your numbers stay low, read [how to get more views on Twitter](/blog/how-to-get-more-views-on-twitter) next."),
         ],
       },
       {
@@ -207,7 +208,7 @@ export const strategyPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-20",
-    linksModified: "2026-12-25",
+    linksModified: "2027-01-01",
     readMinutes: 6,
     related: ["how-to-write-a-twitter-thread", "how-to-increase-twitter-engagement", "twitter-algorithm-explained"],
     takeaways: [
@@ -282,7 +283,7 @@ export const strategyPosts: Post[] = [
         heading: "Replies: the overlooked route to going viral",
         blocks: [
           p("Your own posts are not the only way to get seen. A sharp, useful reply on a fresh post from a bigger account in your niche can reach more people than anything on your profile, because it appears in front of that account's audience while the post is still climbing."),
-          p("The key word is fresh. X does not list replies by time: it ranks them, and says it looks at things like whether the author replied, whether the reader follows the person replying and whether that person subscribes to X Premium. Still, a useful reply posted in the first minutes has the most time to collect likes and answers while the conversation is small; one posted hours later is easily buried. GrowX's [AI Reply Assistant](/features/twitter-reply-targets) collects fresh posts from your sources, VIPs and anyone you add, ranked by freshness and how fast they are taking off, so you can spot them early. On Premium, [reply buttons under each post](/features/x-reply-buttons) can draft one for you. You have the final word on every reply, and nothing is sent until you press the button."),
+          p("The key word is fresh. X does not list replies by time: it ranks them, and says it looks at things like whether the author replied, whether the reader follows the person replying and whether that person subscribes to X Premium (see [how to get verified on Twitter](/blog/how-to-get-verified-on-twitter)). Still, a useful reply posted in the first minutes has the most time to collect likes and answers while the conversation is small; one posted hours later is easily buried. GrowX's [AI Reply Assistant](/features/twitter-reply-targets) collects fresh posts from your sources, VIPs and anyone you add, ranked by freshness and how fast they are taking off, so you can spot them early. On Premium, [reply buttons under each post](/features/x-reply-buttons) can draft one for you. You have the final word on every reply, and nothing is sent until you press the button."),
         ],
       },
       {
@@ -546,6 +547,7 @@ export const strategyPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-25",
+    linksModified: "2027-01-01",
     readMinutes: 9,
     related: ["how-to-write-a-twitter-thread", "twitter-hooks", "how-often-to-post-on-twitter"],
     takeaways: [
@@ -744,7 +746,7 @@ export const strategyPosts: Post[] = [
         heading: "How do you turn this list into a week of posts?",
         blocks: [
           ol(
-            "Pick one idea from five different groups. Variety shows you which formats your audience likes.",
+            "Pick one idea from five different groups. Variety shows you which formats your audience likes. The posts you saved are a good source too: the [Twitter bookmarks manager](/features/twitter-bookmarks-manager) searches them and sends one to your drafts.",
             "Fill every {placeholder} with a real detail. If you have no real number or story for a template, skip it.",
             "Rewrite the template in your own words. The structure should be invisible by the time you post.",
             "Check each post against X's character rules with the free [tweet character counter](/tools/tweet-character-counter).",

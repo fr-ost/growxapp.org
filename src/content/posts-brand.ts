@@ -210,6 +210,7 @@ export const brandPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-22",
+    linksModified: "2027-01-01",
     readMinutes: 7,
     related: ["how-to-write-a-twitter-thread", "tweet-ideas", "twitter-content-calendar"],
     takeaways: [
@@ -310,6 +311,7 @@ export const brandPosts: Post[] = [
         blocks: [
           p("You can repurpose with nothing but a notes app, but a few tools remove the fiddly parts:"),
           ul(
+            "**Your bookmarks.** A post you saved is often a better starting point than an empty page. GrowX's [Twitter bookmarks manager](/features/twitter-bookmarks-manager) searches them and turns one into a draft, with the link and a short note.",
             "**A thread splitter.** The free [Twitter thread maker](/tools/twitter-thread-maker) takes pasted text and splits it into numbered posts that each fit 280 characters, cutting at natural breaks. Add a line with just `---` wherever you want a new post to start. No sign-up needed.",
             "**Thread it in GrowX.** The GrowX composer has a **Thread it** button that splits a long draft into parts that fit X's character counting, right where you schedule the thread.",
             "**GrowX AI (Premium).** With the [AI writer](/features/ai-tweet-writer), Thread it can also help shape a long draft into a thread, and Write, Improve and Hooks help you rework a paragraph into a post. By default it runs on your own computer with the AI model built into Chrome, so no API key is needed; you can also pick OpenAI with your own API key. Nothing is sent to GrowX either way. It uses your niche and voice settings and the style of your own posts, and is built not to make up facts.",
@@ -543,6 +545,7 @@ export const brandPosts: Post[] = [
     ],
     datePublished: DATE,
     dateModified: "2026-12-22",
+    linksModified: "2027-01-01",
     readMinutes: 6,
     related: ["how-to-get-more-followers-on-twitter", "twitter-bio-ideas", "twitter-reply-strategy"],
     sections: [
@@ -599,7 +602,7 @@ export const brandPosts: Post[] = [
         blocks: [
           p("Your profile is where people decide whether to follow, so every part of it should repeat the same positioning:"),
           ul(
-            "**Name and photo**: a clear photo of your face for a personal brand, and a display name people can remember and search for.",
+            "**Name and photo**: a clear photo of your face for a personal brand, and a display name people can remember and search for. Settle both first if you want a blue check: X removes it after a change until the account is reviewed again. Our guide on [how to get verified on Twitter](/blog/how-to-get-verified-on-twitter) has the steps.",
             "**Bio**: who you help, what you post, one piece of proof and one call to action. The free [Twitter bio generator](/tools/twitter-bio-generator) gives you starting points.",
             "**Header**: repeat your promise in a few words, or show your work.",
             "**Pinned post**: your best introduction, thread or resource. These [pinned tweet ideas](/blog/pinned-tweet-ideas) include fill-in examples.",

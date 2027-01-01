@@ -19,8 +19,7 @@ import { ExtensionCta } from "@/components/blog/extension-cta";
 import { UseCaseLinks } from "@/components/use-case-links";
 import { useCases } from "@/content/use-cases";
 import { getPost, latestFirst, posts } from "@/content/posts";
-import { addKeywordLinks } from "@/content/keyword-links";
-import { getLanding } from "@/content/landing";
+import { addKeywordLinks, isLivePage } from "@/content/keyword-links";
 import { toolNav } from "@/config/nav";
 import { site } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
@@ -60,13 +59,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const tool = toolForPost(post, features[0]?.tools[0]);
   const campaign = `blog-${post.slug}`;
   // Keyword links (src/content/keyword-links.ts): the first mention of a mapped keyword links to its owner page.
-  const linkedPost = addKeywordLinks(post, (href) =>
-    href.startsWith("/blog/")
-      ? !!getPost(href.slice("/blog/".length))
-      : href.startsWith("/features/")
-        ? !!getLanding(href.slice("/features/".length))
-        : toolNav.some((t) => t.href === href),
-  );
+  const linkedPost = addKeywordLinks(post, isLivePage);
   // Use-case pages that cite this guide.
   const cases = useCases.filter((u) => u.posts.includes(post.slug));
 
