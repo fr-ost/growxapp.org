@@ -9,6 +9,7 @@ import { Screenshot } from "@/components/marketing/screenshot";
 import { RichText } from "@/components/rich-text";
 import { CwsButton } from "@/components/cws-link";
 import { EdgeNote } from "@/components/edge-note";
+import { PhoneHandoff } from "@/components/phone-handoff";
 import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/primitives";
 import { toolNav } from "@/config/nav";
@@ -52,6 +53,7 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
   const updated = lastModifiedFor(path);
   const comparison = found.kind === "feature" ? MANUAL_COMPARISONS[found.page.slug].map((r) => ({ label: r.task, them: r.byHand, growx: r.growx })) : null;
   const safety = found.kind === "feature" ? SAFETY[found.page.slug] : found.page.safety;
+  const install = found.kind === "feature" ? found.page.install : undefined;
   const plans = found.kind === "feature" ? found.page.plans : null;
   const cases = found.kind === "feature" ? useCases.filter((u) => u.features.includes(found.page.slug)) : [];
   // A feature page links every job page that names it as its parent.
@@ -65,6 +67,7 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
     xHeading: page.xHeading,
     highlights: page.highlights,
     steps: page.steps,
+    install,
     comparison,
     sections: page.sections,
     safety,
@@ -119,13 +122,14 @@ export default async function FeatureLandingPage({ params }: { params: Promise<{
               <RichText text={page.lead} />
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <CwsButton campaign={`feature-${page.slug}`} content="hero" since={page.since} size="lg">
+              <CwsButton campaign={`feature-${page.slug}`} content="hero" since={page.since} size="lg" className={install ? "pointer-coarse:hidden" : ""}>
                 Add to Chrome, free
               </CwsButton>
               <LinkButton href="/signup" variant="secondary" size="lg">
                 Try Premium free for {TRIAL_DAYS} days
               </LinkButton>
             </div>
+            {install ? <PhoneHandoff path={path} className="mt-5" /> : null}
             <EdgeNote since={page.since} newer={page.newer} className="mt-4" />
             <TrustStrip campaign={`feature-${page.slug}`} facts={FEATURE_FACTS} className="mt-5" />
             {updated ? (

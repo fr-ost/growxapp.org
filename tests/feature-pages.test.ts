@@ -65,3 +65,17 @@ describe("feature landing pages (A5)", () => {
     expect(text).not.toMatch(/\b(guarantee|100% safe|risk-free|undetectable)\b/i);
   });
 });
+
+describe("install prompt on the three tool pages people search for most", () => {
+  const withInstall = featurePages.filter((f) => f.install);
+
+  it("is on the scheduler, the unfollower tracker and the unfollow tool only", () => {
+    expect(withInstall.map((f) => f.slug).sort()).toEqual(["twitter-post-scheduler", "twitter-unfollow-tool", "twitter-unfollower-tracker"]);
+  });
+
+  it.each(withInstall.map((f) => [f.slug, f] as const))("%s says what is free and makes no safety or human-likeness claim", (_slug, f) => {
+    expect(f.install!.text).toMatch(/free/i);
+    expect(f.lead).toMatch(/free/i);
+    expect(`${f.seoTitle} ${f.lead} ${f.install!.title} ${f.install!.text}`).not.toMatch(/safe|human|guarantee/i);
+  });
+});
