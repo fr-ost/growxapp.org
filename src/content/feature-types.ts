@@ -54,6 +54,11 @@ export interface FeaturePage {
   /** 1-2 sentences under the H1. */
   lead: string;
   image: { src: string; alt: string };
+  /**
+   * A store button right after the three steps, with this line above it, and on phones a way to send the page to a
+   * computer instead of a store button that cannot install anything. Only on the pages that set it.
+   */
+  install?: { title: string; text: string };
   /** Six short benefit cards. */
   highlights: { title: string; text: string; premium?: boolean }[];
   /** Three "how it works" steps. */

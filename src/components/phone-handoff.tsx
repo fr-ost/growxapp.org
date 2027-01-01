@@ -9,8 +9,8 @@ import { PRODUCTION_URL } from "@/config/site";
 import { currentAdVisit } from "@/lib/ad-visit";
 
 /** The link a phone visitor sends to their computer. It keeps the ad's campaign, so the install is still credited to it. */
-function handoffUrl(): string {
-  const url = new URL(AD_LANDING_PATH, PRODUCTION_URL);
+function handoffUrl(path: string): string {
+  const url = new URL(path, PRODUCTION_URL);
   const ad = currentAdVisit();
   if (ad) {
     url.searchParams.set("utm_source", ad.source);
@@ -22,22 +22,23 @@ function handoffUrl(): string {
 
 /**
  * Shown on touch devices only (CSS, so it never flashes on a computer): GrowX is a desktop extension, so instead of a
- * dead end a phone visitor gets a link to open on their computer. Nothing is sent to GrowX.
+ * dead end a phone visitor gets a link to open on their computer. Nothing is sent to GrowX. `path`: the page the link
+ * opens (the ad landing page unless the page has its own).
  */
-export function PhoneHandoff({ className = "" }: { className?: string }) {
+export function PhoneHandoff({ path = AD_LANDING_PATH, className = "" }: { path?: string; className?: string }) {
   const [note, setNote] = useState("");
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(handoffUrl());
+      await navigator.clipboard.writeText(handoffUrl(path));
       setNote("Link copied. Open it on your computer.");
     } catch {
-      setNote(`Open ${new URL(PRODUCTION_URL).host}${AD_LANDING_PATH} on your computer.`);
+      setNote(`Open ${new URL(PRODUCTION_URL).host}${path} on your computer.`);
     }
   };
   const share = async () => {
     if (typeof navigator.share !== "function") return copy();
     try {
-      await navigator.share({ title: "Add GrowX to your browser", url: handoffUrl() });
+      await navigator.share({ title: "Add GrowX to your browser", url: handoffUrl(path) });
     } catch (e) {
       // Closing the share sheet is not an error.
       if (!(e instanceof DOMException && e.name === "AbortError")) await copy();
@@ -56,9 +57,9 @@ export function PhoneHandoff({ className = "" }: { className?: string }) {
             <IconCopy size={18} /> Copy link
           </Button>
           <a
-            href={`mailto:?subject=${encodeURIComponent("Add GrowX to your browser")}&body=${encodeURIComponent(PRODUCTION_URL + AD_LANDING_PATH)}`}
+            href={`mailto:?subject=${encodeURIComponent("Add GrowX to your browser")}&body=${encodeURIComponent(PRODUCTION_URL + path)}`}
             onClick={(e) => {
-              e.currentTarget.href = `mailto:?subject=${encodeURIComponent("Add GrowX to your browser")}&body=${encodeURIComponent(handoffUrl())}`;
+              e.currentTarget.href = `mailto:?subject=${encodeURIComponent("Add GrowX to your browser")}&body=${encodeURIComponent(handoffUrl(path))}`;
             }}
             className={buttonClasses("secondary")}
           >

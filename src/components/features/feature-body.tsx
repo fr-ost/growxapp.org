@@ -8,6 +8,7 @@ import { ComparisonTable } from "@/components/alternatives/comparison-table";
 import { FeatureLinkCard } from "@/components/features/feature-card";
 import { LimitsTable } from "@/components/features/limits-table";
 import { CtaBand } from "@/components/home/cta-band";
+import { CwsButton } from "@/components/cws-link";
 import { Faq } from "@/components/home/faq";
 import { IconCheck, IconStar } from "@/components/icons";
 import { Screenshot } from "@/components/marketing/screenshot";
@@ -30,6 +31,8 @@ export interface FeatureBodyData {
   xHeading: string;
   highlights: { title: string; text: string; premium?: boolean }[];
   steps: { title: string; text: string }[];
+  /** A store button under the steps (FeaturePage.install). */
+  install?: { title: string; text: string };
   comparison: { label: string; them: string; growx: string }[] | null;
   sections: PageSection[];
   safety: { question: string; rule?: string; points: string[] };
@@ -53,12 +56,15 @@ type Counted = [count: number, phone: number, tablet: number, desktop: number];
 const add = (...parts: Counted[]) => [1, 2, 3].map((at) => Math.round(parts.reduce((sum, p) => sum + p[0] * p[at], 0))) as unknown as FarHeight;
 const letters = (texts: string[]) => plainText(texts.join("")).length;
 
+/** What the store button under the steps adds (phones do not show it: nothing to install there). */
+const INSTALL = [0, 111, 111];
+
 function heights(d: FeatureBodyData) {
   const text = d.sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])]);
   const lists = [d.jobs, d.related, d.cases, d.tools, d.posts];
   const threes = lists.map((l) => Math.ceil(l.length / 3));
   return {
-    steps: [557, 326, 278] as FarHeight,
+    steps: add([1, 557, 326, 278], [d.install ? 1 : 0, INSTALL[0], INSTALL[1], INSTALL[2]]),
     byHand: add([d.comparison?.length ?? 0, 297, 150, 107], [1, -109, 16, 115]),
     text: add([letters(text), 0.79, 0.38, 0.42], [d.sections.length, 135, 107, 62], [text.length, 27, 25, 25], [d.sections.filter((s) => s.image).length, 283, 496, 540]),
     safety: add([letters([d.safety.question, d.safety.rule ?? "", ...d.safety.points]), 0.5, 0.3, 0.33], [d.safety.points.length, 92, 32, 37], [1, 62, 138, 0]),
@@ -123,6 +129,17 @@ export function FeatureBody({ d }: { d: FeatureBodyData }) {
               </li>
             ))}
           </ol>
+          {d.install ? (
+            <div className="mt-12 flex flex-col gap-5 border-t border-hairline-strong pt-8 pointer-coarse:hidden sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-xl font-bold">{d.install.title}</p>
+                <p className="mt-1 text-text-2">{d.install.text}</p>
+              </div>
+              <CwsButton campaign={`feature-${d.slug}`} content="inline-cta" since={d.since} size="lg" className="shrink-0">
+                Add to Chrome, free
+              </CwsButton>
+            </div>
+          ) : null}
         </Container>
       </Section>
 

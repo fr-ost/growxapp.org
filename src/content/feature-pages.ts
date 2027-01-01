@@ -249,8 +249,9 @@ export const featurePages: FeaturePage[] = [
     eyebrow: "Post scheduler",
     h1: "A free Twitter scheduler extension for posts and threads on X",
     lead:
-      "GrowX is a Twitter scheduler extension for Chrome. Write a post or a thread, then post it now, pick a time or drop it into your next queue slot. GrowX publishes from your own x.com session, shows when your followers are most active and keeps drafts, templates and a calendar in one place.",
+      "GrowX is a Twitter scheduler extension for Chrome, free for up to 10 waiting posts or threads. Write one, then post it now, pick a time or drop it into your next queue slot. A heat map shows when your followers are most active, and drafts, templates and a calendar keep your week in one place.",
     image: { src: "/screens/studio-280.webp", alt: "GrowX Twitter scheduler extension: the post composer with a date and time to schedule, Add to queue and Post now, a post check and a preview (demo data)" },
+    install: { title: "Schedule your first post today", text: "Free for up to 10 waiting posts or threads. No credit card." },
     highlights: [
       {
         title: "Posts and threads",
@@ -839,6 +840,7 @@ export const featurePages: FeaturePage[] = [
     lead:
       "\"Who unfollowed me on Twitter?\" X never answers that, so you have to compare your follower list over time. GrowX, a Chrome extension that is free to start, does it once a day and shows who followed you and who left, plus your top fans. The free plan keeps 7 days of history; Premium adds the full history and follower quality checks.",
     image: { src: "/screens/followers-280.webp", alt: "GrowX follower page showing who unfollowed you on Twitter and when, 26 new followers and 6 unfollowers in 7 days, and an unfollow back button (demo data)" },
+    install: { title: "The sooner it starts, the sooner you know", text: "GrowX can only show changes after its first check. The daily check is free, with 7 days of history." },
     highlights: [
       {
         title: "Daily follower comparison",
@@ -946,6 +948,10 @@ export const featurePages: FeaturePage[] = [
         a: "No. GrowX reads your follower list through the x.com session you are already signed in to in Chrome and never asks for your password.",
       },
       {
+        q: "Can I see who unfollowed me before I installed GrowX?",
+        a: "No. X keeps no public list of past unfollowers, so a tracker can only compare from its first check onward. GrowX saves your follower list on the first daily check and shows changes from the next one.",
+      },
+      {
         q: "How often does GrowX check for unfollowers on X?",
         a: "Once a day, while Chrome is running with x.com open. Someone who follows and unfollows between two checks will not show up.",
       },
@@ -967,9 +973,9 @@ export const featurePages: FeaturePage[] = [
     nav: "Unfollow tool",
     blurb: "A Twitter unfollow tool for non-followers and inactive accounts, with review first and a careful pace.",
     icon: "userX",
-    seoTitle: "Twitter Unfollow Tool: Unfollow Non-Followers Safely",
+    seoTitle: "Twitter Unfollow Tool: Unfollow Non-Followers Free",
     description:
-      "GrowX is a Twitter unfollow tool for Chrome: find who doesn't follow you back or went inactive on X, review the list and unfollow them at a careful pace.",
+      "GrowX is a Twitter unfollow tool for Chrome: find who doesn't follow you back or went inactive on X, review the list and unfollow up to 200 per run, free.",
     keywords: [
       "Twitter unfollow tool",
       "unfollow non-followers on Twitter",
@@ -984,8 +990,9 @@ export const featurePages: FeaturePage[] = [
     eyebrow: "Cleanup",
     h1: "A Twitter unfollow tool for non-followers and inactive accounts",
     lead:
-      "GrowX is a Twitter unfollow tool for Chrome. Its Cleanup scan finds everyone you follow who does not follow you back or has stopped posting, and you review and select before anyone is unfollowed. Each account is re-checked right before the unfollow, one at a time, at a pace built to look human.",
+      "GrowX is a Twitter unfollow tool for Chrome. Its Cleanup scan finds everyone you follow who does not follow you back or has stopped posting. You choose who goes, and GrowX checks each account again before unfollowing it, one at a time. The scan is free, and so are up to 200 unfollows per run, within a limit of 200 a day.",
     image: { src: "/screens/cleanup-280.webp", alt: "GrowX Twitter unfollow tool, Cleanup page: 656 accounts that do not follow back, four of them selected, and the button Review and unfollow (demo data)" },
+    install: { title: "See who doesn't follow you back", text: "The scan is free, and nothing is unfollowed until you select it." },
     highlights: [
       {
         title: "Not following back",
