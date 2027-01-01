@@ -30,6 +30,14 @@ describe("/alternatives, the list of comparisons (round 5, Part 6)", () => {
     expect(list.map((i: { name: string }) => i.name)).toEqual(names.map((n) => `${n} alternative`));
   });
 
+  it("shows the four differences right after the sentence that announces them", () => {
+    const announced = html.indexOf("Four differences come up in every comparison:");
+    expect(announced).toBeGreaterThan(0);
+    const between = html.slice(announced, html.indexOf("No X password, no X OAuth"));
+    expect(between).not.toContain("In Microsoft Edge");
+    expect(text).toContain("In Microsoft Edge");
+  });
+
   it("says what the tables really show when a site does not say", () => {
     const answer = text.slice(text.indexOf("Are these comparisons fair?"));
     expect(answer).toContain('"Not listed on"');

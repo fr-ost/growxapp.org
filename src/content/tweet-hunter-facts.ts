@@ -5,7 +5,9 @@ import { longDate } from "./compare-shared";
  * about it takes the dates from here.
  *
  * From 1 February 2027 the texts must say "closed" and "stopped" instead of "closes" and "stops": search for TWEET_HUNTER
- * and for "Tweet Hunter" in src/content. The dates stay as they are.
+ * and for "Tweet Hunter" in src/content. The dates stay as they are. The section "What to do before Tweet Hunter closes" on
+ * /alternatives/tweet-hunter needs more than one word then: posts no longer go out, and the data is deleted by the end of
+ * February. tests/tweet-hunter.test.ts holds some of today's wording, so change it in the same commit.
  */
 export const TWEET_HUNTER = {
   checked: "2027-01-01",

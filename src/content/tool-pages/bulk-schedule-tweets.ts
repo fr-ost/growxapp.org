@@ -151,7 +151,7 @@ export const page: JobPage = {
     },
     {
       q: "Do scheduled posts go out if my computer is off?",
-      a: OFFLINE_POSTS_ANSWER,
+      a: `${OFFLINE_POSTS_ANSWER} Single posts that you import from a CSV need one click more: it sends them to X's scheduler.`,
     },
   ],
   tools: ["/tools/tweet-character-counter", "/tools/twitter-thread-maker"],

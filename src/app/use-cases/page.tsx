@@ -1,7 +1,7 @@
 import { CtaBand } from "@/components/home/cta-band";
 import { JsonLd, breadcrumbLd, faqLd, webPageLd } from "@/components/json-ld";
 import { Faq } from "@/components/home/faq";
-import { BROWSERS } from "@/config/site-facts";
+import { BROWSERS, GROWX_SAFE_ANSWER } from "@/config/site-facts";
 import { TRIAL_DAYS } from "@/config/pricing";
 import { CwsButton } from "@/components/cws-link";
 import { LinkButton } from "@/components/ui/button";
@@ -40,7 +40,7 @@ const USE_CASES_FAQ = [
   },
   {
     q: "Is it safe to use GrowX on a new or small account?",
-    a: "No tool can promise zero risk on X. GrowX lowers the risk with random delays, breaks, hourly and daily caps, warm-up for new accounts, a slow-down after any X warning and an emergency stop. It never asks for your X password.",
+    a: `${GROWX_SAFE_ANSWER} On a new or small account, start on the free Slow pace and turn on warm-up.`,
   },
   {
     q: "Do I need Premium to follow these plans?",

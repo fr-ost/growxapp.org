@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { OFFLINE_POSTS_ANSWER } from "@/config/site-facts";
+import { alternativePages } from "@/content/alternatives";
 import { faqGroups } from "@/content/faq";
 import { featurePages } from "@/content/feature-pages";
 import { jobPages } from "@/content/job-pages";
@@ -15,6 +16,7 @@ const pages: { where: string; faq: { q: string; a: string }[]; page: unknown }[]
   ...posts.map((p) => ({ where: p.slug, faq: p.faq ?? [], page: p })),
   ...useCases.map((p) => ({ where: p.slug as string, faq: p.faq, page: p })),
   ...faqGroups.map((g) => ({ where: "faq", faq: g.items, page: g })),
+  ...alternativePages.map((p) => ({ where: `alternatives/${p.slug}`, faq: p.faq, page: p })),
 ];
 
 const strings = (x: unknown): string[] => (typeof x === "string" ? [x] : x && typeof x === "object" ? Object.values(x).flatMap(strings) : []);
@@ -27,7 +29,23 @@ describe("scheduled posts and a computer that is off", () => {
     expect(asked.length).toBeGreaterThanOrEqual(6);
   });
 
-  it.each(asked.map((f) => [`${f.where}: ${f.q}`, f.a] as const))("%s", (_, a) => expect(a).toBe(OFFLINE_POSTS_ANSWER));
+  it.each(asked.map((f) => [`${f.where}: ${f.q}`, f.a] as const))("%s", (_, a) => expect(a.startsWith(OFFLINE_POSTS_ANSWER), a).toBe(true));
+
+  it("the CSV page adds the one click that imported posts need", () => {
+    const answer = jobPages.find((j) => j.slug === "bulk-schedule-tweets")!.faq.find((f) => /computer is off/.test(f.q))!.a;
+    expect(answer).toMatch(/import from a CSV[^.]*one click/);
+  });
+
+  const offRows = alternativePages.flatMap((p) => p.table.filter((r) => /computer is off/i.test(r.label)).map((r) => [p.slug, r.growx] as const));
+  it("most comparison tables have a row about it (Hypefury's page answers it in its questions)", () => expect(offRows.length).toBeGreaterThanOrEqual(6));
+  it.each(offRows)("/alternatives/%s: the table says which posts go out then", (_, growx) => {
+    expect(growx).toMatch(/single posts on Premium: yes, X's own scheduler sends them/i);
+  });
+
+  it("the PhantomBuster page says it in its answer about the cloud, too", () => {
+    const answer = alternativePages.find((p) => p.slug === "phantombuster")!.faq.find((f) => /run in the cloud/.test(f.q))!.a;
+    expect(answer).toMatch(/single (?:scheduled )?posts[^.]*X's own scheduler|X's own scheduler[^.]*single (?:scheduled )?posts/);
+  });
 
   it("no paragraph says that posts need the computer without saying for whom", () => {
     const needs = /\b(?:Chrome|computer|browser|laptop)\b[^.]*\b(?:must|needs? to) be (?:on|running|open)\b/i;

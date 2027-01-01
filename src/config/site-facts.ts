@@ -112,6 +112,9 @@ export const xFollowAnswer = (opening: string) =>
   `${opening} ${X_FOLLOW_RULE} GrowX is an independent extension that X has not approved, so auto follow puts your account at some risk, including limits or suspension. GrowX lowers that risk with a slow default pace, breaks, hourly and daily caps and a slow-down after any warning from X, but it cannot remove it. Following by hand is the safest choice.`;
 /** "Does X allow auto follow tools?" */
 export const X_ALLOWS_AUTO_FOLLOW_ANSWER = xFollowAnswer("No.");
+/** One line for pages that compare tools: what X allows, with a link to the section that explains it. */
+export const X_FOLLOW_RISK_LINKED =
+  "No tool can promise zero risk on X, and X does not allow automated following. Read [what X allows](/features/twitter-auto-follow#does-x-allow-auto-follow) before you turn on auto follow in any tool.";
 /** "Is GrowX safe for my X account?": the same answer, and which parts of GrowX it is not about. */
 export const GROWX_SAFE_ANSWER = `${xFollowAnswer("Not without risk.")} The scheduler, analytics and the unfollower tracker never follow anyone, so you can use them with auto follow off.`;
 
@@ -119,7 +122,7 @@ export const GROWX_SAFE_ANSWER = `${xFollowAnswer("Not without risk.")} The sche
  * X's own limits on following, from two pages of its Help Center ("About X limits" and "About following on X", read on
  * 1 January 2027): "The technical follow limit is 400 per day", and after 5,000 follows the number "is different for each
  * account" and comes from the account's ratio of followers to following. X can change both; read the pages again before you
- * change a word.
+ * change a word. Some guides write the 400 out in their own sentences, so search src for "400" as well.
  */
 export const X_LIMITS_URL = "https://help.x.com/en/rules-and-policies/x-limits";
 export const X_FOLLOWING_URL = "https://help.x.com/en/using-x/x-follow-limit";
@@ -130,6 +133,8 @@ export const X_RATIO_LIMIT_FROM = 5_000;
 export const X_FOLLOW_LIMITS = `X's Help Center gives a technical limit of ${X_DAILY_FOLLOW_LIMIT} follows a day. After ${X_RATIO_LIMIT_FROM.toLocaleString("en-US")} follows in total, your own ratio of followers to following decides how many more accounts you can follow.`;
 /** The same with a link to X's page, for text that can hold links. */
 export const X_FOLLOW_LIMITS_LINKED = X_FOLLOW_LIMITS.replace("X's Help Center", `[X's Help Center](${X_LIMITS_URL})`);
+/** Goes with every text that offers the X Premium pace (about 800 follows a day), because that is above X's own number. */
+export const X_PREMIUM_PACE_LIMIT = `X's own technical limit is ${X_DAILY_FOLLOW_LIMIT} follows a day, so X may refuse follows on the X Premium pace.`;
 
 /** Limits of the All Tools pages that the copy repeats (docs/PRODUCT_FACTS.md, All Tools). */
 export const TOOL_LIMITS = {

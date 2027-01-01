@@ -1,4 +1,4 @@
-import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, BROWSERS, PRICES, TEMPLATE_LANGUAGE_COUNT, TRIAL_DAYS, edgePendingLine } from "@/config/site-facts";
+import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, BROWSERS, PRICES, TEMPLATE_LANGUAGE_COUNT, TRIAL_DAYS, X_FOLLOW_RULE_LINKED, X_PREMIUM_PACE_LIMIT, edgePendingLine } from "@/config/site-facts";
 import { TH } from "./tweet-hunter-facts";
 import type { Block, Post } from "./posts";
 import { byCard } from "@/config/payment-copy";
@@ -148,7 +148,7 @@ export const round4Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: "2027-01-01",
     readMinutes: 7,
     related: ["twitter-bio-ideas", "personal-branding-on-twitter", "how-to-get-more-followers-on-twitter"],
     sections: [
@@ -213,7 +213,8 @@ export const round4Posts: Post[] = [
         id: "growx",
         heading: "Where GrowX fits for verified accounts",
         blocks: [
-          p("If your account has X Premium, GrowX offers an **X Premium pace** (about 800 follows a day, Premium in GrowX) for [smart auto follow](/features/twitter-auto-follow), meant only for accounts with X's own Premium subscription, and its composer supports long posts of up to 25,000 characters for X Premium accounts. Every pace keeps the same safety rules: random delays, breaks, hourly and daily caps and a slow-down after any X warning."),
+          p(`If your account has X Premium, GrowX offers an **X Premium pace** (about 800 follows a day, Premium in GrowX) for [smart auto follow](/features/twitter-auto-follow), meant only for accounts with X's own Premium subscription, and its composer supports long posts of up to 25,000 characters for X Premium accounts. Every pace keeps the same safety rules: random delays, breaks, hourly and daily caps and a slow-down after any X warning. ${X_PREMIUM_PACE_LIMIT}`),
+          p(`${X_FOLLOW_RULE_LINKED} So auto follow carries some risk at any pace, and following by hand is the safest choice.`),
           p(TRY),
         ],
       },

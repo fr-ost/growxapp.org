@@ -9,7 +9,7 @@ import { CwsButton } from "@/components/cws-link";
 import { LinkButton } from "@/components/ui/button";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { TRIAL_DAYS, getTier } from "@/config/pricing";
-import { BROWSERS, EXTENSION_KIND, SOFTWARE_REQUIREMENTS, edgePendingLine } from "@/config/site-facts";
+import { BROWSERS, EXTENSION_KIND, SOFTWARE_REQUIREMENTS, X_FOLLOW_RISK_LINKED, edgePendingLine } from "@/config/site-facts";
 import { alternativePages } from "@/content/alternatives";
 import { getPost } from "@/content/posts";
 import { pageMetadata } from "@/lib/seo";
@@ -154,15 +154,17 @@ export default function AlternativesPage() {
                 Most X tools are web apps for writing and scheduling. GrowX is a {BROWSERS} extension that does the daily work of growing an account,
                 with a scheduler and an AI writer built in. Four differences come up in every comparison:
               </p>
-              {edgeLine ? <p className="mt-3 text-sm text-text-2">{edgeLine}</p> : null}
             </div>
-            <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-              {differences.map((d) => (
-                <section key={d.title}>
-                  <h3 className="text-lg font-bold">{d.title}</h3>
-                  <p className="mt-2 leading-relaxed text-text-2">{d.text}</p>
-                </section>
-              ))}
+            <div>
+              <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+                {differences.map((d) => (
+                  <section key={d.title}>
+                    <h3 className="text-lg font-bold">{d.title}</h3>
+                    <p className="mt-2 leading-relaxed text-text-2">{d.text}</p>
+                  </section>
+                ))}
+              </div>
+              {edgeLine ? <p className="mt-8 text-sm text-text-2">{edgeLine}</p> : null}
             </div>
           </section>
 
@@ -187,12 +189,9 @@ export default function AlternativesPage() {
                 </li>
               </ol>
               <p>
-                No tool can promise zero risk on X, and X does not allow automated following. Read{" "}
-                <Link href="/features/twitter-auto-follow#does-x-allow-auto-follow" className="text-link">
-                  what X allows
-                </Link>{" "}
-                before you turn on auto follow in any tool. GrowX slows down by itself after any warning from X and stops completely if your account needs
-                attention. Start with the free Slow pace.
+                <RichText
+                  text={`${X_FOLLOW_RISK_LINKED} GrowX slows down by itself after any warning from X and stops completely if your account needs attention. Start with the free Slow pace.`}
+                />
               </p>
             </div>
           </section>

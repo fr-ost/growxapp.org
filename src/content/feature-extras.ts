@@ -1,3 +1,4 @@
+import { X_FOLLOW_RULE_LINKED } from "@/config/site-facts";
 import type { FeatureSlug } from "./feature-slugs";
 
 /**
@@ -79,6 +80,8 @@ export const MANUAL_COMPARISONS: Record<FeatureSlug, ManualComparisonRow[]> = {
 export interface SafetyBlock {
   /** The section heading, asked the way people search it. */
   question: string;
+  /** What X itself says about this job, shown first, right under the question. */
+  rule?: string;
   points: string[];
 }
 
@@ -135,6 +138,7 @@ export const SAFETY: Record<FeatureSlug, SafetyBlock> = {
   },
   "twitter-unfollow-tool": {
     question: "Is the GrowX unfollow tool safe to use?",
+    rule: `${X_FOLLOW_RULE_LINKED} A run that GrowX works through for you is automated un-following, so it always carries some risk.`,
     points: [
       "Nothing is unfollowed until you select it, and each account is re-checked right before the unfollow.",
       "One account at a time: up to 30 an hour and 200 a day on the free plan, or 45 an hour and 320 a day on Premium's Balanced pace. A big run takes several days because the caps stay in place.",
@@ -154,6 +158,7 @@ export const SAFETY: Record<FeatureSlug, SafetyBlock> = {
   },
   "twitter-list-follow": {
     question: "Is GrowX List follow safe to use?",
+    rule: `${X_FOLLOW_RULE_LINKED} List follow is automated following, so it always carries some risk, at any pace.`,
     points: [
       "The same pace presets and safety as the autopilot: random delays, breaks, hourly and daily caps and a stop on any warning from X.",
       "Only one of List follow and the autopilot runs at a time.",

@@ -75,7 +75,7 @@ export const page: JobPage = {
       heading: "Inside your daily follow limit, not on top of it",
       paragraphs: [
         "Every follow-back counts toward your daily follow limit, the same limit your pace sets for the [smart auto follow](/features/twitter-auto-follow) autopilot. If GrowX follows back 20 people today, the autopilot follows 20 fewer. The two never add up to more than your pace allows, which matters because X counts every follow the same way. The [follow limit guide](/blog/mass-follow-twitter-limits) explains why staying well under X's own limit is the careful choice.",
-        "On the free plan the pace is Slow, about 100 follows a day, so a busy day of new followers leaves less room for the autopilot. That is on purpose: your account stays at a pace X is used to seeing from a person.",
+        "On the free plan the pace is Slow, about 100 follows a day, so a busy day of new followers leaves less room for the autopilot. That is on purpose: a slower pace lowers the risk.",
         "Auto follow back also keeps its distance from everything else GrowX does. It never runs right next to another follow, a message or another action, so a follow-back, an autopilot follow, [List follow](/features/twitter-list-follow) and a tool's actions take turns at a careful pace.",
       ],
     },

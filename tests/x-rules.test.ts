@@ -1,8 +1,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { GET } from "@/app/llms.txt/route";
+import UseCasesPage from "@/app/use-cases/page";
 import {
+  GROWX_SAFE_ANSWER,
   X_ALLOWS_AUTO_FOLLOW_ANSWER,
   X_AUTOMATION_URL,
   X_DAILY_FOLLOW_LIMIT,
@@ -13,10 +16,13 @@ import {
   X_RULES_URL,
 } from "@/config/site-facts";
 import { allFaqs } from "@/content/faq";
+import { SAFETY } from "@/content/feature-extras";
 import { getFeaturePage } from "@/content/feature-pages";
+import type { FeatureSlug } from "@/content/feature-slugs";
 import { faqs as homeFaqs } from "@/content/home-faqs";
 import { jobPages } from "@/content/job-pages";
 import { getPost } from "@/content/posts";
+import { useCases } from "@/content/use-cases";
 import { plainText } from "@/lib/plain-text";
 import { BASE_FOLLOWING_CAP } from "@/lib/x-math";
 
@@ -64,10 +70,46 @@ describe("what X allows, said the same way everywhere (round 5, Part 3)", () => 
     expect(answer.indexOf(SHARED)).toBeLessThanOrEqual(45);
   });
 
-  it.each(["auto-unfollow-non-followers", "twitter-auto-follow-back", "bulk-follow-twitter", "mass-unfollow-twitter"])("/features/%s quotes the rule right under its safety question", (slug) => {
-    const rule = jobPages.find((j) => j.slug === slug)!.safety.rule ?? "";
+  /** Every page about a tool that follows or unfollows for you, except auto follow itself, which has its own section. */
+  const FOLLOWS_OR_UNFOLLOWS = [
+    "auto-unfollow-non-followers",
+    "twitter-auto-follow-back",
+    "bulk-follow-twitter",
+    "mass-unfollow-twitter",
+    "follow-followers-of-any-account",
+    "follow-from-post-likes-and-replies",
+    "follow-from-hashtags-and-search",
+    "unfollow-inactive-twitter-accounts",
+    "twitter-list-follow",
+    "twitter-unfollow-tool",
+  ];
+  it.each(FOLLOWS_OR_UNFOLLOWS)("/features/%s quotes the rule right under its safety question", (slug) => {
+    const rule = (jobPages.find((j) => j.slug === slug)?.safety ?? SAFETY[slug as FeatureSlug]).rule ?? "";
     expect(plainText(rule)).toContain(`X's Help Center says ${RULE}`);
     expect(rule).toContain(`](${X_RULES_URL})`);
+  });
+
+  it.each(["auto-follow-back-twitter", "why-twitter-auto-follow-tools-broke", "how-to-get-verified-on-twitter"])("the guide %s quotes the rule, not a softer version of it", (slug) => {
+    const text = plainText(JSON.stringify(getPost(slug)!.sections)).replaceAll('\\"', '"');
+    expect(text).toContain(`X's Help Center says ${RULE}`);
+    expect(JSON.stringify(getPost(slug))).not.toMatch(/X's rules on aggressive following still|X's rules prohibit aggressive following/);
+  });
+
+  it("the guide on following back answers its first question with the rule", () => {
+    expect(plainText(answerTo(getPost("auto-follow-back-twitter")?.faq, "Can you auto follow back on Twitter (X)?"))).toContain(`X's Help Center says ${RULE}`);
+  });
+
+  it("the use cases answer 'is it safe' with the shared answer", () => {
+    expect(answerTo(useCases.find((u) => u.slug === "crypto-twitter")?.faq, "Is it safe to use GrowX on a crypto account?")).toBe(GROWX_SAFE_ANSWER);
+    const html = renderToStaticMarkup(UseCasesPage()).replace(/<script[\s\S]*?<\/script>/g, "").replace(/&#x27;/g, "'").replace(/&quot;/g, '"');
+    expect(html).toContain(GROWX_SAFE_ANSWER);
+  });
+
+  it("the plan for a new account says that X does not allow it", () => {
+    const plan = useCases.find((u) => u.slug === "new-x-account")!;
+    const pace = plan.sections.find((s) => s.id === "how-many-follows")!.paragraphs.join(" ");
+    expect(pace).toContain("X does not allow automated following");
+    expect(answerTo(plan.faq, "Can following people get a new account limited?")).toContain("X does not allow automated following");
   });
 
   it("/llms.txt quotes the rule in its safety part", async () => {
@@ -107,6 +149,7 @@ describe("no page promises that following or unfollowing with a tool is safe", (
   // "Safe" with a capital S is the name of the free unfollow pace (30 an hour, 200 a day), so it stays.
   it.each([
     ["a safe pace, safe pacing, safe batches, safe auto follow", /\b(?:safe,? (?:human )?pace|safe pacing|Safe pacing|safe batches|safe auto follow|safe(?:,)? follows|Safe Follows|safe bulk following|Safe Bulk Following)\b/g],
+    ["what X is used to", /X is used to/g],
     ["following or unfollowing safely", /\b(?:un)?follow(?:ing|s|ers)?\b[^.?!"`]{0,45}\bsafely\b|\bsafely\b[^.?!"`]{0,25}\b(?:un)?follow/gi],
   ])("%s", (_, pattern) => {
     const found = copyFiles().flatMap((f) => [...f.text.matchAll(pattern)].map((m) => `${f.path}: ${m[0]}`));
@@ -157,6 +200,17 @@ describe("X's own follow limits, with X's numbers", () => {
       expect(answer, q).toContain("400 follows a day");
       expect(answer, q).toContain("5,000");
     }
+  });
+
+  it("every text that offers the 800 a day also gives X's 400", () => {
+    // Short lines and the plan table (src/config/features.ts) are labels: they only name the setting.
+    const silent = copyFiles().filter((f) => !f.path.startsWith("src/config")).flatMap((f) =>
+      f.text
+        .split("\n")
+        .filter((l) => l.length > 200 && /(?<![,\d])800\b(?! accounts)/.test(l) && !/\b400\b|X_DAILY_FOLLOW_LIMIT|X_PREMIUM_PACE_LIMIT/.test(l))
+        .map((l) => `${f.path}: ${l.trim().slice(0, 110)}`),
+    );
+    expect(silent).toEqual([]);
   });
 
   it.each([

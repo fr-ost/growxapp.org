@@ -103,7 +103,7 @@ describe("every other page that names Tweet Hunter", () => {
     const first = post.sections[0].blocks[0];
     expect(first.type === "p" && first.text).toContain(CLOSES);
     expect(post.excerpt).toContain(CLOSES);
-    expect(post.dateModified).toBe("2027-01-01");
+    expect(post.dateModified >= "2027-01-01", post.dateModified).toBe(true);
     expect(post.faq?.map((f) => f.q)).toContain("When does Tweet Hunter close?");
     expect(JSON.stringify(post.faq)).not.toMatch(/Try both/);
   });

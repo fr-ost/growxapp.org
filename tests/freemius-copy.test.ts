@@ -53,6 +53,8 @@ describe("card payments switch", () => {
     const unqualified = sentences.filter((x) => noRenew.test(x) && !/crypto/i.test(x));
     expect(unqualified).toEqual([]);
     expect(sentences.filter((x) => /pay another way/i.test(x))).toEqual([]);
+    // the monthly and yearly card plans renew, so the plans as a whole are not "prepaid"
+    expect(sentences.filter((x) => /prepaid Premium plans/i.test(x))).toEqual([]);
     // paying by card is no longer a reason to pick a competitor
     expect(sentences.filter((x) => /need to pay by card/i.test(x))).toEqual([]);
     const { allFaqs } = await import("@/content/faq");

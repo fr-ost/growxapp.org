@@ -8,6 +8,7 @@ import {
   MAX_PURCHASED_X_ACCOUNT_SLOTS as MAX_SLOTS,
   MAX_X_ACCOUNTS,
   X_FOLLOW_RULE_LINKED,
+  X_PREMIUM_PACE_LIMIT,
   xFollowAnswer,
 } from "@/config/site-facts";
 
@@ -88,6 +89,7 @@ const corePages: JobPage[] = [
     ],
     safety: {
       question: "Is it safe to follow another account's followers?",
+      rule: `${X_FOLLOW_RULE_LINKED} The autopilot is automated following, so it always carries some risk, at any pace.`,
       points: [
         "GrowX follows one account at a time, with random delays, breaks and rolling hourly and daily caps. Slow allows up to 14 follows an hour and about 100 a day.",
         "It slows down by itself after any warning from X and stops when your account needs attention, for example after a sign-out or a challenge.",
@@ -197,6 +199,7 @@ const corePages: JobPage[] = [
     ],
     safety: {
       question: "Is it safe to follow people from a post's likes and replies?",
+      rule: `${X_FOLLOW_RULE_LINKED} The autopilot is automated following, so it always carries some risk, at any pace.`,
       points: [
         "The same safety as every GrowX follow: one account at a time, random delays, breaks and rolling hourly and daily caps.",
         "Following is all the autopilot does. Replies and likes in GrowX only go out when you press the button, and the only direct message GrowX sends is your own welcome to new followers, if you turn on [New follower DM](/features/twitter-auto-dm).",
@@ -322,6 +325,7 @@ const corePages: JobPage[] = [
     ],
     safety: {
       question: "Is following people from a hashtag safe?",
+      rule: `${X_FOLLOW_RULE_LINKED} The autopilot is automated following, so it always carries some risk, at any pace.`,
       points: [
         "GrowX follows one account at a time with random delays, breaks and rolling hourly and daily caps, whatever the source.",
         "Exclude keywords skip anyone whose profile matches them; adult terms are excluded from the start.",
@@ -469,7 +473,7 @@ const corePages: JobPage[] = [
       },
       {
         q: "How many accounts can I bulk follow per day?",
-        a: "It depends on the pace: about 100 a day on Slow (free), about 280 on Balanced, about 390 on Turbo and about 800 on X Premium (the last three with Premium; X Premium only for accounts with X Premium). X can still set a lower limit on any given day.",
+        a: `It depends on the pace: about 100 a day on Slow (free), about 280 on Balanced, about 390 on Turbo and about 800 on X Premium (the last three with Premium; X Premium only for accounts with X Premium). ${X_PREMIUM_PACE_LIMIT} It can also refuse them sooner, on any pace.`,
       },
       {
         q: "Can I follow a list of Twitter accounts from a CSV?",
@@ -696,6 +700,7 @@ const corePages: JobPage[] = [
     ],
     safety: {
       question: "Is it safe to unfollow many inactive accounts?",
+      rule: `${X_FOLLOW_RULE_LINKED} A run that GrowX works through for you is automated un-following, so it always carries some risk.`,
       points: [
         "GrowX unfollows one account at a time, up to 30 an hour and 200 a day at the Safe pace (45 an hour and 320 a day on Balanced, Premium).",
         "Each account is re-checked right before it is unfollowed.",

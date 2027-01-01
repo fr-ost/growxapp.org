@@ -13,7 +13,7 @@ import { CwsButton } from "@/components/cws-link";
 import { LinkButton } from "@/components/ui/button";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { TRIAL_DAYS } from "@/config/pricing";
-import { edgePendingLine } from "@/config/site-facts";
+import { X_FOLLOW_RISK_LINKED, edgePendingLine } from "@/config/site-facts";
 import { GROWX_COLUMN_NEWER, alternativePages, getAlternative, type ComparisonSection } from "@/content/alternatives";
 import { lastModifiedFor } from "@/app/sitemap";
 import { getFeaturePage } from "@/content/feature-pages";
@@ -225,6 +225,9 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
               pricing
             </Link>
             .{edgeLine ? ` ${edgeLine}` : ""}
+          </p>
+          <p className="mt-4 text-text-2">
+            <RichText text={X_FOLLOW_RISK_LINKED} />
           </p>
         </Container>
       </Section>

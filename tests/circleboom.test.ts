@@ -35,6 +35,16 @@ describe("the list of Circleboom alternatives", () => {
     expect(post().sections.flatMap((s) => s.blocks).filter((b) => b.type === "table")).toHaveLength(1);
   });
 
+  it("never promises followers", () => {
+    expect(JSON.stringify(post())).not.toMatch(/(?:want|get|gain|need|bring you) more followers/i);
+  });
+
+  it("is where the guide on broken follow tools sends people for a comparison with dates", () => {
+    const text = JSON.stringify(getPost("why-twitter-auto-follow-tools-broke"));
+    expect(text).toMatch(/\]\(\/blog\/circleboom-alternatives\)[^.]*date we checked/);
+    expect(text).not.toMatch(/best-twitter-growth-tools\) compares/);
+  });
+
   it("says what X allows in the shared words, and names its own limits", () => {
     expect(post().faq?.find((f) => f.q === "Does X allow auto follow tools?")?.a).toBe(X_ALLOWS_AUTO_FOLLOW_ANSWER);
     const growx = JSON.stringify(post().sections.find((s) => s.heading.startsWith("1. GrowX")));
@@ -71,6 +81,19 @@ describe("/alternatives/circleboom", () => {
   });
 });
 
+describe("/alternatives/circleboom on Circleboom's own scheduler", () => {
+  it("says the same in every part: a planner inside its X tool, and Publish for other networks", () => {
+    const page = getAlternative("circleboom")!;
+    expect(page.sections.find((s) => s.heading === "Scheduling and writing")!.paragraphs[0]).toContain("X Post Planner");
+    expect(page.faq.find((f) => /main difference/i.test(f.q))!.a).toMatch(/post planner/i);
+    expect(JSON.stringify(page)).not.toMatch(/scheduling in (?:\*\*Circleboom Publish\*\*|a separate product)/);
+  });
+
+  it("gives the small print of the AI writer in the Limited plan", () => {
+    expect(getAlternative("circleboom")!.table.find((r) => r.label === "AI writing")!.them).toContain("first invoice period");
+  });
+});
+
 describe("every comparison page", () => {
   const html = async (slug: string) => renderToStaticMarkup(await AlternativePage({ params: Promise.resolve({ slug }) }));
 
@@ -86,6 +109,17 @@ describe("every comparison page", () => {
     expect(page.slice(0, page.indexOf("<h2"))).toContain("We make GrowX.");
     const pending = edgePendingLine(["newFollowerDm", "autoFollowBack", "xSchedule"]);
     for (const name of ["New follower DM", "Auto follow back", "scheduled posts with the computer off"]) if (pending.includes(name)) expect(page).toMatch(new RegExp(`In Microsoft Edge, [^.]*${name}[^.]* with the next update\\.`));
+  });
+
+  it.each(alternativePages.map((p) => [p.slug, p] as const))("%s: compares, and does not call GrowX the best", (_slug, page) => {
+    expect(JSON.stringify(page)).not.toMatch(/\bbest\b[^.]{0,80}\bis GrowX\b|GrowX is the best/i);
+  });
+
+  it.each(alternativePages.map((p) => [p.slug] as const))("%s: says under the table that X does not allow automated following", async (slug) => {
+    const page = await html(slug);
+    const under = page.slice(page.lastIndexOf("</table>"));
+    expect(under).toContain("No tool can promise zero risk on X, and X does not allow automated following.");
+    expect(under).toContain('href="/features/twitter-auto-follow#does-x-allow-auto-follow"');
   });
 
   it("circleboom: the link to the list stands before the first heading", async () => {

@@ -132,7 +132,7 @@ export const comparePosts: Post[] = [
         blocks: [
           p("Choose the tool that does the job you do most. These are the short answers:"),
           ul(
-            "**You want more followers on X:** GrowX. Its [auto follow](/features/twitter-auto-follow) finds people in your niche, follows them slowly and shows who followed back.",
+            "**You want to find and follow people in your niche:** GrowX. Its [auto follow](/features/twitter-auto-follow) follows them slowly and shows who followed back.",
             "**You want to clean up who you follow:** GrowX or Circleboom. Our [Twitter unfollow tool](/features/twitter-unfollow-tool) is free for up to 200 accounts in one run.",
             "**You want to study your audience:** Fedica.",
             "**You work from a phone:** SocialDog.",

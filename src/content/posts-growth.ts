@@ -445,7 +445,7 @@ export const growthPosts: Post[] = [
             "**AI Creator Studio**: posts and threads, a scheduler with queue slots, a best-time heat map, 52 templates, the AI Reply Assistant and a People list with tags, notes and VIPs; GrowX AI on Premium.",
             "**Analytics**: who followed back, Growth Score 2.0 and an AI Growth Coach, post analytics, a follower and unfollower tracker, top fans, goals, streaks and milestones.",
             "**Cleanup**: a scan for inactive and not-following-back accounts, with paced unfollowing.",
-            "A free plan, a 14-day Premium trial without a credit card and prepaid Premium plans.",
+            byCard("A free plan, a 14-day Premium trial without a credit card and prepaid Premium plans.", "A free plan, a 14-day Premium trial without a credit card, and Premium by card or prepaid in crypto."),
           ),
           p("If that matches what you need, the quickest way to know is to try it on the free plan. If it does not, the checklist above will help you evaluate the next tool the same way."),
         ],

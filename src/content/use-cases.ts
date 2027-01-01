@@ -1,6 +1,6 @@
 import type { FeatureSlug } from "./feature-slugs";
 import { byCard } from "@/config/payment-copy";
-import { OFFLINE_POSTS_ANSWER, PRICES, SLOT_FACTS } from "@/config/site-facts";
+import { GROWX_SAFE_ANSWER, OFFLINE_POSTS_ANSWER, PRICES, SLOT_FACTS, X_PREMIUM_PACE_LIMIT } from "@/config/site-facts";
 
 /**
  * Use-case pages (/use-cases/<slug>): how one kind of account grows on X with GrowX. Real and specific, 900 to 1,400
@@ -115,7 +115,7 @@ export const useCases: UseCase[] = [
         id: "safe-pace",
         heading: "How fast can a crypto account follow people?",
         paragraphs: [
-          "There is no number that is safe for every account, and **no tool can promise zero risk on X**. GrowX starts on **Slow**, free forever: 50 to 120 seconds between follows, up to 14 an hour and about 100 a day. With Premium, **Balanced** (about 280 a day) is recommended for most accounts, **Turbo** (about 390) is for aged accounts and the **X Premium** pace (about 800) only for accounts with X Premium.",
+          `X does not allow automated following at any pace, so there is no number that is safe for every account, and **no tool can promise zero risk on X**. GrowX starts on **Slow**, free forever: 50 to 120 seconds between follows, up to 14 an hour and about 100 a day. With Premium, **Balanced** (about 280 a day) is recommended for most accounts, **Turbo** (about 390) is for aged accounts and the **X Premium** pace (about 800) only for accounts with X Premium. ${X_PREMIUM_PACE_LIMIT}`,
           "Turn on warm-up for a new or quiet account, so the daily cap starts at 60 and rises by 20 a day. GrowX slows down after any X warning, stops on a lock or a challenge, and **Alt+Shift+S** stops everything. Read [X follow limits and risks](/blog/mass-follow-twitter-limits) before you move up a pace.",
           "Keep your following lean, too. The [cleanup scan](/features/twitter-unfollow-tool) finds accounts that do not follow you back and unfollows the ones you select, at up to 30 an hour and 200 a day.",
         ],
@@ -157,7 +157,7 @@ export const useCases: UseCase[] = [
     faq: [
       {
         q: "Is it safe to use GrowX on a crypto account?",
-        a: "No tool can promise zero risk on X. GrowX lowers the risk with random delays, breaks, hourly and daily caps, warm-up, a slow-down after X warnings and an emergency stop (Alt+Shift+S). You stay responsible for following X's rules.",
+        a: GROWX_SAFE_ANSWER,
       },
       {
         q: "Does GrowX need my X password?",
@@ -230,7 +230,7 @@ export const useCases: UseCase[] = [
         heading: "How many people should a new account follow per day?",
         paragraphs: [
           "Fewer than you think. GrowX installs on **Slow**, the free pace built to be gentle on new accounts: 50 to 120 seconds between follows, a 20-minute rest every 10 follows, up to 14 an hour and about 100 a day. Turn on **warm-up** too, so the daily cap starts at 60 and rises by 20 a day, and consider **active hours** (off by default, 08:00 to 23:30 when on) so the autopilot does not run all night.",
-          "The free 14-day Premium trial unlocks faster paces, but do not rush. Stay on Slow for the first week or two, and move to **Balanced** (about 280 a day) only after several clean days with no warnings. Turbo is meant for aged accounts. If X refuses follows for the day, GrowX holds just under the number X allowed for 24 hours. **No tool can promise zero risk on X**, so read [X follow limits and risks](/blog/mass-follow-twitter-limits) first.",
+          "The free 14-day Premium trial unlocks faster paces, but do not rush. Stay on Slow for the first week or two, and move to **Balanced** (about 280 a day) only after several clean days with no warnings. Turbo is meant for aged accounts. If X refuses follows for the day, GrowX holds just under the number X allowed for 24 hours. **No tool can promise zero risk on X**, and X does not allow automated following, so read [what X allows](/features/twitter-auto-follow#does-x-allow-auto-follow) and [X follow limits and risks](/blog/mass-follow-twitter-limits) first.",
         ],
       },
       {
@@ -310,7 +310,7 @@ export const useCases: UseCase[] = [
       },
       {
         q: "Can following people get a new account limited?",
-        a: "Yes, it can, and new accounts tend to be treated more strictly. Following relevant people slowly, with breaks and daily caps, and pausing after any warning lowers the risk, but no tool can promise zero risk on X.",
+        a: "Yes, it can, and new accounts tend to be treated more strictly. X does not allow automated following, so a tool always adds some risk, and following by hand is the safest choice. With a tool, a slow pace, breaks, daily caps and a pause after any warning lower the risk, but no tool can promise zero risk on X.",
       },
       {
         q: "Should I start the 14-day Premium trial on a new account?",

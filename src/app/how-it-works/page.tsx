@@ -8,7 +8,7 @@ import { Screenshot } from "@/components/marketing/screenshot";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
 import { PACE_PRESETS } from "@/config/paces";
 import { pageMetadata } from "@/lib/seo";
-import { BROWSERS, CURRENT_VERSION, EXTENSION_KIND, INSTALL_FROM, OFFLINE_POSTS_ANSWER, SOFTWARE_REQUIREMENTS } from "@/config/site-facts";
+import { BROWSERS, CURRENT_VERSION, EXTENSION_KIND, INSTALL_FROM, OFFLINE_POSTS_ANSWER, SOFTWARE_REQUIREMENTS, X_PREMIUM_PACE_LIMIT } from "@/config/site-facts";
 
 export const metadata = pageMetadata({
   title: "How GrowX Works: Grow on X (Twitter) Step by Step",
@@ -48,7 +48,7 @@ const practices = [
 ];
 
 const faqs = [
-  { q: "How many people can GrowX follow per day?", a: "It depends on the pace: about 100 a day on Slow (free forever), and with Premium 280 on Balanced, 390 on Turbo and 800 on the X Premium pace, always within rolling hourly and daily caps. X's Help Center gives a technical limit of 400 follows a day and does not allow automated following at any pace, so a faster preset means more risk. The higher ones are only for aged accounts or accounts with X Premium." },
+  { q: "How many people can GrowX follow per day?", a: `It depends on the pace: about 100 a day on Slow (free forever), and with Premium 280 on Balanced, 390 on Turbo and 800 on the X Premium pace, always within rolling hourly and daily caps. ${X_PREMIUM_PACE_LIMIT} X does not allow automated following at any pace, so a faster preset means more risk. The higher ones are only for aged accounts or accounts with X Premium.` },
   { q: "Does GrowX work if I close the popup or the X tab?", a: "Yes. The engine runs in the extension's background service worker and keeps going until you press Stop. It uses an open x.com tab or a small pinned one, and resumes after Chrome restarts. Chrome itself needs to stay open." },
   { q: "Do scheduled posts go out when my computer is off?", a: OFFLINE_POSTS_ANSWER },
   { q: "What happens if X shows a warning?", a: "GrowX backs off automatically: it lowers its limits and rests before continuing, and posting pauses too. If you are signed out, the account is locked or X issues repeated automation warnings, it stops completely and never clicks through a challenge." },

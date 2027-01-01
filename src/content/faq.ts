@@ -3,7 +3,7 @@ import { CURRENT_VERSION } from "@/content/releases";
 import { byCard } from "@/config/payment-copy";
 import { PAYOUT_NETWORKS, REFERRAL, commissionCents } from "@/config/referrals";
 import { site } from "@/config/site";
-import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, BROWSERS, BROWSER_SUPPORT_ANSWER, CWS_URL, EDGE_STORE_URL, GROWX_SAFE_ANSWER, HAS_EDGE, INSTALL_FROM, OFFLINE_POSTS_ANSWER, PRICES, SLOT_FACTS, STORE_NAME, TEMPLATE_LANGUAGE_COUNT } from "@/config/site-facts";
+import { AI_LANGUAGE_COUNT, APP_LANGUAGE_COUNT, BROWSERS, BROWSER_SUPPORT_ANSWER, CWS_URL, EDGE_STORE_URL, GROWX_SAFE_ANSWER, HAS_EDGE, INSTALL_FROM, OFFLINE_POSTS_ANSWER, PRICES, SLOT_FACTS, STORE_NAME, TEMPLATE_LANGUAGE_COUNT, X_PREMIUM_PACE_LIMIT } from "@/config/site-facts";
 
 /**
  * The /faq page: every common question in one place, grouped by topic. Answers are plain text (they are also
@@ -64,7 +64,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Is this the same GrowX as other apps with that name?",
-        a: `No. ${site.disambiguation} Other products use the name too, and one of them is also a Chrome extension for X. This one is listed as "${STORE_NAME}" on the [Chrome Web Store](${CWS_URL})${HAS_EDGE ? ` and on [Microsoft Edge Add-ons](${EDGE_STORE_URL})` : ""}.`,
+        a: `No. ${site.disambiguation} Other products use the name too, and one of them is also a Chrome extension for X. Ours is listed as "${STORE_NAME}" on the [Chrome Web Store](${CWS_URL})${HAS_EDGE ? ` and on [Microsoft Edge Add-ons](${EDGE_STORE_URL})` : ""}.`,
       },
     ],
   },
@@ -161,7 +161,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "How many people can GrowX follow per day?",
-        a: "It depends on the pace: about 100 a day on Slow, the free pace, and with Premium about 280 on Balanced, 390 on Turbo and 800 on the X Premium pace, always within rolling hourly and daily caps. Turbo and X Premium are meant for aged accounts and accounts with X Premium. X has its own technical limit of 400 follows a day, so X may refuse follows on the X Premium pace.",
+        a: `It depends on the pace: about 100 a day on Slow, the free pace, and with Premium about 280 on Balanced, 390 on Turbo and 800 on the X Premium pace, always within rolling hourly and daily caps. Turbo and X Premium are meant for aged accounts and accounts with X Premium. ${X_PREMIUM_PACE_LIMIT}`,
       },
       {
         q: "Is GrowX safe for my X account?",

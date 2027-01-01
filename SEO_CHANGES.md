@@ -851,7 +851,11 @@ replacement. The facts about other tools were read on their own sites on 1 Janua
 7. **/pricing: 310 KB to 206 KB of HTML.** Two thirds of the hidden data was the Free vs Premium table, sent twice. It is
    now drawn by a client component from plain data (`src/components/plan-comparison.tsx`), the same fix as the home page.
 8. **Posts with the computer off.** Three guides, the CSV page and a use case still said no; since 2.7.0 X's own scheduler
-   sends single posts on Premium. One shared answer, and a test that reads every paragraph.
+   sends single posts on Premium. One shared answer, and a test that reads every paragraph, comparison pages included.
+9. **After a fresh review of all of the above.** Every page about a tool that follows or unfollows for you quotes X's rule
+   under its safety question, every comparison page says under its table that X does not allow automated following, and every
+   text that offers about 800 follows a day also names X's own limit of 400. Five comparison pages no longer open with "the
+   best ... alternative is GrowX". The Circleboom page tells one story about its post planner.
 
 ## Links to the pages that earn visitors
 
@@ -876,6 +880,7 @@ Number of pages that link to each page from inside `<main>`:
 
 ## Look again later
 
-- **1 February 2027:** "closes" becomes "closed" on the Tweet Hunter pages (see the comment in `tweet-hunter-facts.ts`).
+- **1 February 2027:** "closes" becomes "closed" on the Tweet Hunter pages, and the steps under "What to do before Tweet Hunter
+  closes" change (see the comment in `tweet-hunter-facts.ts`; `tests/tweet-hunter.test.ts` holds some of the wording).
 - **When Edge gets version 2.8.0:** change `EDGE_VERSION`; the small "comes with the next update" notes then go away.
 - **X's rules and limits:** read both Help Center pages again before changing a word of the quotes.

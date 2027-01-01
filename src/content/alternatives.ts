@@ -68,7 +68,7 @@ export interface AlternativePage {
   /** Meta description, 140-155 characters (scripts/seo-check.mjs wants 140-160, tests/seo.test.ts at most 155). */
   description: string;
   h1: string;
-  /** First paragraph under the H1: a 40-70 word direct answer to "What is the best <name> alternative?". Plain text. */
+  /** First paragraph under the H1: a 40-70 word direct answer, whom GrowX suits and whom the other tool suits. Never "the best". Plain text. */
   lead: string;
   /** One sentence under the lead that sends people to a page with more options. Inline links work. */
   more?: string;
@@ -185,7 +185,7 @@ export const alternativePages: AlternativePage[] = [
     ],
     growxDiffers: [
       "**Growth, not only management.** [Smart auto follow](/features/twitter-auto-follow) follows the newest followers of accounts in your niche, scored 1-99 for follow-back, at a human pace with breaks and caps. Cleanup alone does not bring new followers.",
-      "**One plan for all of X.** Auto follow, cleanup, the scheduler, GrowX AI, analytics, the unfollower tracker and the AI Reply Assistant are in the same plan. There is no separate scheduling product to add.",
+      "**One plan for all of X.** Auto follow, cleanup, the scheduler, GrowX AI, analytics, the unfollower tracker and the AI Reply Assistant are in the same plan. There is no scheduling add-on to buy.",
       "**No X password, no X app connection.** GrowX works inside the x.com tab you are already signed in to, and your queue, history and analytics stay in your browser.",
       "**AI on your computer.** By default GrowX AI (Premium) uses the AI model built into Chrome, so drafts are not sent to GrowX and there is no API key or per-use fee.",
       byCard("**Prepaid pricing.** A free plan forever, then Premium for 30 days, 365 days or lifetime, prepaid in crypto. Nothing renews by itself.", "**Simple pricing.** A free plan forever, then Premium monthly, yearly or lifetime: by card (monthly and yearly renew until you cancel) or prepaid in crypto (never renews)."),
@@ -200,7 +200,7 @@ export const alternativePages: AlternativePage[] = [
         growx: GROWX.follow,
       },
       { label: "Scheduler", them: "X Post Planner (queue, bulk scheduling, auto RT) in the Limited plan or as a Pro add-on; Circleboom Publish is a separate scheduler for 10 networks", growx: GROWX.schedule },
-      { label: "AI writing", them: "AI Writer in its X Post Planner (Limited plan, add-on on Pro); unlimited AI Writer on Publish", growx: GROWX.ai },
+      { label: "AI writing", them: "AI Writer in its X Post Planner: in the Limited plan (included free during the first invoice period, its plan card says) or as an add-on on Pro; unlimited AI Writer on Publish", growx: GROWX.ai },
       {
         label: "Analytics",
         them: "Audience analytics (demographics and a location map) on Pro and higher; post and video engagement analytics are part of an add-on on Pro and higher",
@@ -319,7 +319,7 @@ export const alternativePages: AlternativePage[] = [
       {
         heading: "Scheduling and writing",
         paragraphs: [
-          "Circleboom handles scheduling in **Circleboom Publish**, a separate product that supports several social networks. That is a real advantage if you post beyond X.",
+          "Circleboom schedules X posts with its **X Post Planner**, which is in the Limited plan or an add-on on Pro. **Circleboom Publish** is a separate product that posts to several social networks. That is a real advantage if you post beyond X.",
           "GrowX's scheduler is built only for X and is part of the same plan: posts and threads up to 25 parts, up to 4 images, X's own character counting, queue slots, a calendar, drafts, 52 templates and a best time to post heat map from your own posts. Premium adds unlimited scheduling, evergreen recycling and auto-plug. **GrowX AI** (Premium) writes, improves and threads posts with the AI built into Chrome on your own computer, so drafts are not sent to a server unless you pick OpenAI with your own key. See the [X post scheduler](/features/twitter-post-scheduler).",
           "One practical difference: Circleboom posts everything from its servers. With GrowX Premium, X's own scheduler sends single posts, even when the computer is off, but threads, polls and everything on the free plan need the computer on with your browser open. A post that would go out more than 6 hours late is never posted by itself; it waits as missed.",
         ],
@@ -419,7 +419,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "What is the main difference between Circleboom and GrowX?",
-        a: `Circleboom is a web-based account manager focused on audience analysis and cleanup, with scheduling in a separate product. GrowX is a ${BROWSERS} extension focused on growth, with smart auto follow, scheduling, AI writing, analytics, an unfollower tracker and cleanup in one plan.`,
+        a: `Circleboom is a web-based account manager focused on audience analysis and cleanup. Its X post planner is in the Limited plan or an add-on on Pro. GrowX is a ${BROWSERS} extension focused on growth, with smart auto follow, scheduling, AI writing, analytics, an unfollower tracker and cleanup in one plan.`,
       },
       {
         q: "Can GrowX unfollow people who don't follow me back?",
@@ -616,7 +616,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "Does GrowX need my X password?",
-        a: "No. GrowX works through the x.com session already signed in to in your browser. It never asks for or stores your X password and does not use X OAuth.",
+        a: "No. GrowX works in your browser, through the x.com session you are already signed in to. It never asks for or stores your X password and does not use X OAuth.",
       },
       {
         q: "Does GrowX post when my computer is off?",
@@ -630,7 +630,7 @@ export const alternativePages: AlternativePage[] = [
     slug: "hypefury",
     name: "Hypefury",
     site: "hypefury.com",
-    pricingUrl: "https://hypefury.com/pricing",
+    pricingUrl: "https://hypefury.com/features-pricing",
     factsChecked: HYPEFURY_CHECKED,
     answer: `GrowX is a cheaper Hypefury alternative for X with no X developer app to set up: the Free plan costs ${PRICES.free} and Premium costs ${PRICES.yearly} a year.`,
     seoTitle: "Hypefury Alternative for X (Twitter): GrowX",
@@ -638,7 +638,7 @@ export const alternativePages: AlternativePage[] = [
       "Hypefury now posts to X through your own X developer app. Compare GrowX on the queue, evergreen posts, auto-plug, growth tools and price, side by side.",
     h1: "A Hypefury alternative for X, with growth built in",
     lead:
-      `For X (Twitter), the best Hypefury alternative is GrowX if you want growth tools and no developer app. Hypefury posts to X through your own X developer app, and X bills you for each post. GrowX is a ${BROWSERS} extension with a posting queue, evergreen recycling and auto-plug (the last two on Premium), plus smart auto follow and an unfollower tracker, free forever.`,
+      `GrowX is a Hypefury alternative for people who want growth tools for X (Twitter) and no developer app. Hypefury posts to X through your own X developer app, and X bills you for each post. GrowX is a ${BROWSERS} extension with a posting queue, evergreen recycling and auto-plug (the last two on Premium), plus smart auto follow and an unfollower tracker. It has a free plan forever.`,
     blurb: "A scheduler for seven networks that posts to X through your own developer app, compared with a growth extension.",
     keywords: ["Hypefury alternative", "Hypefury alternatives", "Hypefury for X", "Hypefury replacement", "evergreen tweets", "auto plug Twitter", "GrowX"],
     summary: [
@@ -796,7 +796,7 @@ export const alternativePages: AlternativePage[] = [
       ),
     h1: "A Typefully alternative for when you need reach, not only a better editor",
     lead:
-      `For growing on X (Twitter), the best Typefully alternative is GrowX. It is a ${BROWSERS} extension for X with a composer, queue slots and an on-device AI writer, plus growth tools: smart auto follow, an AI Reply Assistant and an unfollower tracker. It has a free plan forever. Typefully still fits better if you mainly care about the editor or post to several networks.`,
+      `GrowX is a Typefully alternative for people who want to grow on X (Twitter). It is a ${BROWSERS} extension for X with a composer, queue slots and an on-device AI writer, plus growth tools: smart auto follow, an AI Reply Assistant and an unfollower tracker. It has a free plan forever. Typefully still fits better if you mainly care about the editor or post to several networks.`,
     blurb: "A writing-first editor for several networks, compared with an X growth extension.",
     keywords: ["Typefully alternative", "Typefully alternatives", "Typefully vs GrowX", "thread writer", "X scheduler", "GrowX"],
     summary: [
@@ -908,7 +908,7 @@ export const alternativePages: AlternativePage[] = [
       "Looking for a PhantomBuster alternative for X? Compare GrowX on auto follow, unfollow, safety and price, and see when PhantomBuster fits better. Try free.",
     h1: "A PhantomBuster alternative built for growing on X",
     lead:
-      `For auto follow on X (Twitter), the best PhantomBuster alternative is GrowX. It is a ${BROWSERS} extension that finds people likely to follow you back, follows them at a human pace, cleans up non-followers, schedules posts and tracks who unfollowed you, with a free plan forever. PhantomBuster still fits better if you automate many platforms, need runs while your computer is off, or feed a CRM.`,
+      `GrowX is a PhantomBuster alternative for auto follow on X (Twitter). It is a ${BROWSERS} extension that finds people likely to follow you back, follows them at a human pace, cleans up non-followers, schedules posts and tracks who unfollowed you, with a free plan forever. PhantomBuster still fits better if you automate many platforms, need runs while your computer is off, or feed a CRM.`,
     blurb: "A cloud automation platform for many networks, compared with an X growth extension.",
     keywords: [
       "PhantomBuster alternative",
@@ -957,7 +957,7 @@ export const alternativePages: AlternativePage[] = [
         growx: "Cleanup: not following back, or no post for 30, 90, 180 or 365 days. Up to 30 an hour and 200 a day, each account re-checked first. 200 per run free, up to 5,000 at once on Premium",
       },
       { label: "How it reaches X", them: "Your X session cookie, connected through the PhantomBuster browser extension", growx: GROWX.connect },
-      { label: "Runs while your computer is off", them: "Yes, it runs in the cloud", growx: "No. GrowX runs in your browser, which must be running; it keeps the computer awake while the autopilot runs" },
+      { label: "Runs while your computer is off", them: "Yes, it runs in the cloud", growx: "Auto follow and cleanup: no, they need your browser running. Single posts on Premium: yes, X's own scheduler sends them" },
       { label: "Billing", them: "Monthly or yearly subscription, charged at the start of each billing cycle; cancel any time", growx: GROWX.billing },
     ],
     pickThem: [
@@ -1022,7 +1022,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "Does GrowX run in the cloud like PhantomBuster?",
-        a: "No. GrowX runs in your own browser, inside the x.com tab you are signed in to, so the browser must be running. That is also why it never needs your X password or a session cookie.",
+        a: "No. Auto follow and cleanup run in your own browser, inside the x.com tab you are signed in to, so the browser must be running. That is also why GrowX never needs your X password or a session cookie. Scheduling is the exception: with Premium, X's own scheduler sends your single posts, even when your computer is off.",
       },
       {
         q: "Can I use GrowX and PhantomBuster together?",
@@ -1046,7 +1046,7 @@ export const alternativePages: AlternativePage[] = [
       "Need a Fedica alternative? Compare GrowX on auto follow, unfollow tracking, scheduling, analytics and price, and see when Fedica fits better. Try it free.",
     h1: "A Fedica alternative that grows your X account",
     lead:
-      `For growing an X (Twitter) account, the best Fedica alternative is GrowX. It is a ${BROWSERS} extension that follows the right people for you, cleans up non-followers, schedules posts and threads, writes with on-device AI and tracks who unfollowed you, with follower tracking on the free plan. Fedica still fits better if you publish to many networks or need deep audience research.`,
+      `GrowX is a Fedica alternative for growing an X (Twitter) account. It is a ${BROWSERS} extension that follows the right people for you, cleans up non-followers, schedules posts and threads, writes with on-device AI and tracks who unfollowed you, with follower tracking on the free plan. Fedica still fits better if you publish to many networks or need deep audience research.`,
     blurb: "A publishing and audience analytics platform, compared with an X growth extension.",
     keywords: ["Fedica alternative", "Fedica alternatives", "Fedica vs GrowX", "Twitter unfollow tracker", "X analytics tool", "GrowX"],
     summary: [
@@ -1173,7 +1173,7 @@ export const alternativePages: AlternativePage[] = [
       "Looking for a SocialDog alternative? Compare GrowX on auto follow, follower management, scheduling, AI and price, and see when SocialDog fits better.",
     h1: "A SocialDog alternative for growing on X",
     lead:
-      `For growing on X (Twitter), the best SocialDog alternative is GrowX. It is a ${BROWSERS} extension that follows people likely to follow you back at a human pace, cleans up non-followers, schedules posts and threads, writes with on-device AI and tracks unfollowers, with a free plan forever. SocialDog still fits better if you manage several social networks or work as a team.`,
+      `GrowX is a SocialDog alternative for growing on X (Twitter). It is a ${BROWSERS} extension that follows people likely to follow you back at a human pace, cleans up non-followers, schedules posts and threads, writes with on-device AI and tracks unfollowers, with a free plan forever. SocialDog still fits better if you manage several social networks or work as a team.`,
     blurb: "A social media management suite with follower tools, compared with an X growth extension.",
     keywords: ["SocialDog alternative", "SocialDog alternatives", "SocialDog vs GrowX", "Twitter follower management tool", "X growth tool", "GrowX"],
     summary: [

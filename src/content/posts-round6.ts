@@ -1,4 +1,4 @@
-import { ANY_BROWSER, BASE_X_ACCOUNT_SLOTS, FEATURE_VERSIONS, PRICES, xFollowAnswer } from "@/config/site-facts";
+import { ANY_BROWSER, BASE_X_ACCOUNT_SLOTS, FEATURE_VERSIONS, PRICES, X_FOLLOW_RULE, X_FOLLOW_RULE_LINKED, xFollowAnswer } from "@/config/site-facts";
 import { CIRCLEBOOM } from "./circleboom-facts";
 import { longDate } from "./compare-shared";
 import type { Block, Post } from "./posts";
@@ -199,8 +199,7 @@ export const round6Posts: Post[] = [
       "GrowX",
     ],
     datePublished: DATE,
-    dateModified: "2026-12-25",
-    linksModified: "2027-01-01",
+    dateModified: "2027-01-01",
     readMinutes: 7,
     related: ["follow-for-follow-twitter", "mass-follow-twitter-limits", "twitter-follower-ratio"],
     takeaways: [
@@ -305,7 +304,7 @@ export const round6Posts: Post[] = [
         id: "safe",
         heading: "Is auto follow back safe for your account?",
         blocks: [
-          p("No tool can promise zero risk, and X makes its own decisions. X's rules prohibit aggressive following and follow churn. Its [developer guidelines](https://docs.x.com/developer-guidelines) for apps built on its API go further: \"No bulk, aggressive, or automated following.\" GrowX does not use the X API, but X decides what it treats as automation, whatever the tool. Following back by hand is the safest way."),
+          p(`Not fully, with any tool. ${X_FOLLOW_RULE_LINKED} Its [developer guidelines](https://docs.x.com/developer-guidelines) for apps built on its API say it too: "No bulk, aggressive, or automated following." GrowX does not use the X API and X has not approved it, so following back with it carries some risk as well. Following back by hand is the safest way.`),
           p("If you do use a tool, keep the daily number low on a new account, never pair follow-backs with mass unfollowing, and stop if X shows a warning. GrowX runs in your own signed-in x.com tab, never asks for your X password and is not affiliated with X Corp."),
         ],
       },
@@ -313,7 +312,7 @@ export const round6Posts: Post[] = [
     faq: [
       {
         q: "Can you auto follow back on Twitter (X)?",
-        a: "Yes, with a tool. X has no built-in auto follow back. A browser extension such as GrowX can follow back new followers one at a time from your own account, but X's rules on aggressive following still apply, so keep the number low.",
+        a: `Yes, with a tool, but it always carries some risk. ${X_FOLLOW_RULE} X has no built-in auto follow back. A browser extension such as GrowX can follow back new followers one at a time from your own account. If you use one, keep the number low. Following back by hand is the safest way.`,
       },
       {
         q: "Should I follow back everyone on Twitter?",
@@ -357,7 +356,7 @@ export const round6Posts: Post[] = [
     takeaways: [
       "X removed the follow and like endpoints from its free API tier on 22 August 2025.",
       "On 16 April 2026 it announced their removal from every self-serve tier, unfollowing included, from 20 April.",
-      "Browser extensions that work in your own x.com tab don't use the API, so those changes don't apply, but X's rules on aggressive following still do.",
+      "Browser extensions that work in your own x.com tab don't use the API, so those changes don't apply. X's own rule does: it does not allow automated following.",
       "Before you trust a follow tool, check how it connects, its default pace and that it never asks for your password.",
     ],
     sections: [
@@ -414,8 +413,9 @@ export const round6Posts: Post[] = [
             "**It depends on X's web page.** When X changes its page, an extension may need an update. GrowX 2.5.1, for example, was an update for a change on x.com.",
             "**No password and no app permission.** Because it uses your existing session, a good extension never asks for your X password and doesn't need you to authorize an app.",
           ),
-          p("What an extension does not do is put you outside X's rules. X's rules on spam and platform manipulation apply to your account, whatever tool you use. Its [2017 policy on aggressive following](https://devcommunity.x.com/t/policy-clarification-aggressive-following-and-inorganic-following-behavior/92769) gives an example of what not to do: \"following 100 users, waiting 24 hours, then unfollowing the users who haven't followed you back\"."),
-          p("X's [developer guidelines](https://docs.x.com/developer-guidelines) are stricter still. They say \"No bulk, aggressive, or automated following\", and they tell developers to use the official API and not browser scripting. They are written for apps that use the API, but they show what X thinks of automation. So an extension that follows for you still works, and it still carries a risk that you choose to take. Following by hand carries the least."),
+          p(`What an extension does not do is put you outside X's rules. ${X_FOLLOW_RULE_LINKED} That goes for your account, whatever tool you use.`),
+          p("X's [2017 policy on aggressive following](https://devcommunity.x.com/t/policy-clarification-aggressive-following-and-inorganic-following-behavior/92769) gives an example of what not to do: \"following 100 users, waiting 24 hours, then unfollowing the users who haven't followed you back\"."),
+          p("X's [developer guidelines](https://docs.x.com/developer-guidelines) say the same to people who build apps: \"No bulk, aggressive, or automated following\". They also tell them to use the official API and not browser scripting. So an extension that follows for you still works, but X does not allow it, and the risk is yours to take. Following by hand carries the least."),
         ],
       },
       {
@@ -431,7 +431,7 @@ export const round6Posts: Post[] = [
             "**Does it promise numbers?** \"1,000 followers a week\" is a red flag. No tool can promise results or zero risk.",
             "**When were its facts checked?** X changed its API several times in one year. A review or comparison without a date may be out of date.",
           ),
-          p("Our [Twitter follow limits guide](/blog/mass-follow-twitter-limits) explains how X's daily and total follow limits work, and our list of the [best Twitter growth tools](/blog/best-twitter-growth-tools) compares the main options with the date we checked them."),
+          p("Our [Twitter follow limits guide](/blog/mass-follow-twitter-limits) explains how X's daily and total follow limits work. Our checklist for the [best Twitter growth tools](/blog/best-twitter-growth-tools) helps you judge any tool, and our list of [Circleboom alternatives](/blog/circleboom-alternatives) shows which tools follow accounts for you, with the date we checked each one."),
         ],
       },
       {

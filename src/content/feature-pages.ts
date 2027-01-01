@@ -9,6 +9,7 @@ import {
   X_AUTOMATION_URL,
   X_DAILY_FOLLOW_LIMIT,
   X_FOLLOW_LIMITS_LINKED,
+  X_PREMIUM_PACE_LIMIT,
   X_RULES_CHECKED,
   X_RULES_URL,
   xFollowAnswer,
@@ -137,7 +138,7 @@ export const featurePages: FeaturePage[] = [
       {
         heading: "Pace presets and safety controls",
         paragraphs: [
-          "GrowX follows one account at a time from the extension's background, so it keeps working when the popup is closed and resumes after Chrome restarts. The pace preset sets the delay between follows, how often it rests and the rolling caps. **Slow** (about 100 a day, 50 to 120 seconds apart) is free forever and gentle on new accounts. **Balanced** (about 280 a day) is recommended for most accounts, **Turbo** (about 390) is for aged accounts and the **X Premium** pace (about 800) is only for accounts with X Premium; these three come with GrowX Premium and the 14-day trial.",
+          `GrowX follows one account at a time from the extension's background, so it keeps working when the popup is closed and resumes after Chrome restarts. The pace preset sets the delay between follows, how often it rests and the rolling caps. **Slow** (about 100 a day, 50 to 120 seconds apart) is free forever and gentle on new accounts. **Balanced** (about 280 a day) is recommended for most accounts, **Turbo** (about 390) is for aged accounts and the **X Premium** pace (about 800) is only for accounts with X Premium; these three come with GrowX Premium and the 14-day trial. ${X_PREMIUM_PACE_LIMIT}`,
           "These controls lower risk; they cannot remove it. **No tool can promise zero risk on X**, and X can change its limits at any time. Start on Slow with warm-up turned on for a new or quiet account, watch for warnings, and move up only after a few days without any. See [how GrowX auto follow works](/how-it-works) for the full pacing logic.",
         ],
         bullets: [

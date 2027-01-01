@@ -86,6 +86,8 @@ describe("brand signals (SEO gap fix, Task 5)", () => {
     const answer = allFaqs.find((f) => f.q === "Is this the same GrowX as other apps with that name?")?.a ?? "";
     expect(answer).toContain(site.disambiguation);
     expect(answer).toContain(`](${CWS_URL})`);
+    // "This one is listed as" came right after another company's extension and could mean that one.
+    expect(answer).toContain("Ours is listed as");
   });
   it("twitter:site appears only once GrowX's own X handle is filled in", () => {
     if (site.profiles.x) expect(TWITTER_HANDLES).toHaveProperty("site", site.profiles.x);
